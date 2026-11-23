@@ -76,7 +76,7 @@ async function withPage(options, run) {
         if (p === '/marketplace-floor.js') {
           state.floorRequests += 1;
           if (state.floor === 'fail') return route.fulfill({ status: 500, body: 'boom' });
-          if (state.floor === 'real') { /* fall through to the real file */ } else return route.fulfill({ contentType: 'text/javascript; charset=utf-8', body: FAKE_FLOOR });
+          if (state.floor === 'real') { /* fall through to the real file */ } else return route.fulfill({ contentType: 'text/javascript; charset=utf-8', body: state.floor === 'tr' ? FAKE_FLOOR_TR : FAKE_FLOOR });
         }
         const file = fileFor(p);
         if (!file) return route.fulfill({ status: 404, body: 'not found' });
@@ -643,4 +643,384 @@ test('MKFLOOR: a tablet and a desktop keep the scene one screen high and the car
     });
     assert.deepEqual(errors, []);
   }
+});
+
+/* ---------------------------------------------------------------- MKTRANS: the transition between the scene and the main menu */
+// The same fake scene, now with the three calls the transition makes (beginTransition, setTransition, endTransition).
+// Every frame the page draws is recorded with its progress t, so the tests read the story back without a GPU.
+const FAKE_FLOOR_TR = `
+export async function mountFloor(host, items, opts) {
+  const log = window.__floor = { items, opts, progress: [], themes: [], paused: 0, resumed: 0, destroyed: 0, picked: [], down: 0, held: [],
+    begin: [], frames: [], ended: 0, order: [] };
+  window.__mounts = (window.__mounts || 0) + 1;
+  const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); canvas.className = 'mk-floor-canvas';
+  host.append(canvas);
+  return {
+    setProgress(p) { log.progress.push(p); }, setTheme(dark, o) { log.themes.push([dark, o]); },
+    pause() { log.paused += 1; log.order.push('pause'); }, resume() { log.resumed += 1; log.order.push('resume'); },
+    destroy() { log.destroyed += 1; canvas.remove(); },
+    projectPoster() { return { x: 0, y: 0, width: 10, height: 10 }; },
+    pickUp(i) { log.picked.push(i); return Promise.resolve(); }, putDown() { log.down += 1; return Promise.resolve(); },
+    setHeldVisible(v) { log.held.push(v); }, stats() { return {}; },
+    beginTransition(from) {
+      const p = Math.round(from && Number.isFinite(from.progress) ? from.progress : 0);
+      log.begin.push(p); log.order.push('begin');
+      return { progress: p, count: Math.min(items.length - p, 6), aspect: 0.75 };
+    },
+    setTransition(st, rect) { log.frames.push({ t: st.t, handoff: st.handoff, rise: st.cameraRise, lift: st.posterLift.length, rect }); log.order.push('frame'); },
+    endTransition() { log.ended += 1; log.order.push('end'); },
+  };
+}`;
+
+const trLog = page => page.evaluate(() => {
+  const log = window.__floor;
+  return log && { begin: log.begin.slice(), frames: log.frames.map(f => ({ t: f.t, handoff: f.handoff, rise: f.rise, lift: f.lift, rect: f.rect })),
+    ended: log.ended, paused: log.paused, resumed: log.resumed, order: log.order.slice() };
+});
+const hashIs = (page, hash) => page.waitForFunction(h => location.hash === h, hash, { timeout: 6000 });
+const isScene = page => page.waitForFunction(() => !document.getElementById('popular-scene').hidden && document.getElementById('all-materials').hidden, null, { timeout: 6000 });
+const trIdle = page => page.waitForFunction(() => !document.body.classList.contains('mk-tr') && !document.querySelector('.mk-tr-clone'), null, { timeout: 6000 });
+const noTrStyle = page => page.evaluate(() => {
+  const main = document.getElementById('all-materials');
+  return { layer: main.classList.contains('mk-tr-layer'), top: main.style.getPropertyValue('--mk-tr-top'), vis: main.style.visibility,
+    h1: document.querySelector('#all-materials h1').style.opacity, clone: document.querySelectorAll('.mk-tr-clone').length,
+    cover: document.getElementById('scene-stage').style.getPropertyValue('--mk-cover-o'), arriving: document.getElementById('open-popular').classList.contains('is-arriving'),
+    bump: document.getElementById('open-popular').style.getPropertyValue('--mk-bump') };
+});
+
+test('MKTRANS: the files, the real-DOM stack icon and count in the button, no hex color', () => {
+  assert.match(html, /<script src="\/marketplace-transition\.js"><\/script>/);
+  assert.ok(html.indexOf('src="/marketplace-transition.js"') < html.indexOf('src="/marketplace-popular.js"'), 'the pure module loads first');
+  assert.match(html, /id="mk-tr-live" role="status" aria-live="polite"/);
+  assert.match(html, /id="mk-main-wood"[^>]*aria-hidden="true"/);
+  assert.match(scriptSource, /className: 'mk-stack-icon'/);
+  assert.match(popularSource, /scene\.pause\(\);\s*\/\/ 1\.0초/);
+  const at = css.indexOf('MKTRANS:');
+  assert.ok(at > 0);
+  const block = css.slice(at);
+  assert.doesNotMatch(block, /#[0-9a-fA-F]{3,8}\b/);
+  assert.doesNotMatch(block, /rgba?\(/);
+  assert.match(block, /\.mk-tr-clone/);
+  assert.match(block, /prefers-reduced-motion: reduce/);
+  // the scroll room after the last poster only exists when the scene can play the transition
+  assert.match(css, /var\(--mk-tail, 0px\)/);
+});
+
+test('MKTRANS: the stack icon and the count are real DOM in the popular button (after the main menu opens straight away)', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html#all');
+    await page.locator('.mk-row').first().waitFor();
+    assert.equal(await page.locator('#open-popular .mk-stack-icon').count(), 1);
+    assert.equal(await page.locator('#open-popular .mk-count').textContent(), '10');
+    assert.equal(await page.locator('#open-popular').evaluate(b => b.classList.contains('is-arriving')), false);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: 모든 자료 찾기 plays the transition (1.1 s), then #all, focus on the title, the scene stops drawing', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, state, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    const started = Date.now();
+    await page.locator('#open-all').click();
+    // while it runs: the scene is still there, the menu is a fixed layer, the copy of the top poster flies to the button's icon
+    assert.equal(await sceneShown(page), true);
+    assert.notEqual(new URL(page.url()).hash, '#all', 'the address changes at the end');
+    await page.waitForFunction(() => document.body.classList.contains('mk-tr') && document.getElementById('all-materials').classList.contains('mk-tr-layer'));
+    assert.equal(await page.locator('#open-popular').isVisible(), true, 'the button is there to fly into');
+    await page.locator('.mk-tr-clone:not([hidden])').waitFor();
+    // the copy ends on the very pixels of the icon in the button
+    await page.waitForFunction(() => {
+      const clone = document.querySelector('.mk-tr-clone:not([hidden])'), icon = document.querySelector('#open-popular .mk-stack-icon');
+      if (!clone || !icon) return false;
+      const a = clone.getBoundingClientRect(), b = icon.getBoundingClientRect();
+      return Math.abs(a.left - b.left) < 0.6 && Math.abs(a.top - b.top) < 0.6 && Math.abs(a.width - b.width) < 0.6 && Math.abs(a.height - b.height) < 0.6;
+    }, null, { timeout: 4000 });
+    await hashIs(page, '#all');
+    const took = Date.now() - started;
+    assert.ok(took >= 900, 'the transition takes about 1.1 s, took ' + took);
+    await trIdle(page);
+    assert.equal(await sceneShown(page), false);
+    assert.equal(await mainShown(page), true);
+    assert.equal(await page.evaluate(() => document.activeElement.tagName + ':' + document.activeElement.textContent), 'H1:모든 자료');
+    assert.equal(await page.locator('#mk-tr-live').textContent(), '모든 자료');
+    assert.deepEqual(await noTrStyle(page), { layer: false, top: '', vis: '', h1: '', clone: 0, cover: '', arriving: false, bump: '' });
+    assert.match(await page.locator('#open-popular').textContent(), /인기 자료\s*10/);
+    assert.equal(await page.locator('#open-popular').isVisible(), true);
+    const log = await trLog(page);
+    assert.deepEqual(log.begin, [0], 'one start, from the first poster');
+    assert.equal(log.paused, 1, 'drawing stops at the end');
+    assert.ok(log.ended >= 1);
+    assert.ok(log.order.indexOf('end') < log.order.lastIndexOf('pause'), 'the scene is released, then paused');
+    // every frame is a function of t: first 0, last 1, never going back, the hand-over happens once
+    const ts = log.frames.map(f => f.t);
+    assert.equal(ts[0], 0);
+    assert.equal(ts.at(-1), 1);
+    for (let i = 1; i < ts.length; i += 1) assert.ok(ts[i] >= ts[i - 1], 'forwards only');
+    assert.ok(ts.length >= 10, 'frames: ' + ts.length);
+    assert.equal(log.frames.filter((f, i) => i && f.handoff !== log.frames[i - 1].handoff).length, 1);
+    assert.equal(log.frames.at(-1).rise, 1);
+    assert.equal(log.frames[0].lift, 6, 'six posters make the pile');
+    assert.equal(state.floorRequests, 1);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: 인기 자료 pill goes back the same story: first frame drawn first, resume(), the last poster seen, focus and reading', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    await page.evaluate(() => window.scrollTo(0, innerHeight * 0.8 * 3));
+    await page.waitForFunction(() => document.getElementById('scene-rank').textContent === '04 / 10');
+    await page.locator('#open-all').click();
+    await hashIs(page, '#all');
+    await trIdle(page);
+    const forward = await trLog(page);
+    assert.deepEqual(forward.begin, [3], 'the pile starts from the poster the visitor stood at');
+    await page.locator('#open-popular').click();
+    await isScene(page);
+    await trIdle(page);
+    const log = await trLog(page);
+    assert.deepEqual(log.begin, [3, 3], 'back stands at the same poster');
+    assert.ok(log.resumed >= 1, 'the scene is resumed');
+    const back = log.frames.slice(forward.frames.length);
+    assert.equal(back[0].t, 1, 'the first frame is drawn at the end state before it starts');
+    assert.equal(back.at(-1).t, 0);
+    for (let i = 1; i < back.length; i += 1) assert.ok(back[i].t <= back[i - 1].t, 'backwards only');
+    const order = log.order.slice(forward.order.length);
+    assert.ok(order.indexOf('resume') < order.indexOf('frame'), 'resume() comes before the first frame');
+    assert.equal(await page.locator('#scene-rank').textContent(), '04 / 10');
+    assert.equal(await page.locator('#open-popular').isHidden(), true, 'the pill is for coming back');
+    assert.equal(new URL(page.url()).hash, '');
+    assert.equal(await page.evaluate(() => document.activeElement.className + '|' + document.activeElement.textContent), 'mk-index-btn|4위 인기 자료 4');
+    assert.equal(await page.locator('#mk-tr-live').textContent(), '인기 자료, 4위, 인기 자료 4');
+    assert.deepEqual(await noTrStyle(page), { layer: false, top: '', vis: '', h1: '', clone: 0, cover: '', arriving: false, bump: '' });
+    // the same place again: the page scroll is where poster 4 is
+    const place = await page.evaluate(() => scrollY / (innerHeight * 0.8));
+    assert.ok(Math.abs(place - 3) < 0.05, 'scroll place ' + place);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: the back button plays it backwards too', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    await page.locator('#open-all').click();
+    await hashIs(page, '#all');
+    await trIdle(page);
+    await page.goBack();
+    await isScene(page);
+    await trIdle(page);
+    const log = await trLog(page);
+    assert.deepEqual(log.begin, [0, 0], 'a first visit goes back to the first poster');
+    assert.equal(log.frames.at(-1).t, 0);
+    assert.equal(new URL(page.url()).hash, '');
+    assert.equal(await page.locator('#scene-rank').textContent(), '01 / 10');
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: pressing 모든 자료 찾기 again while it plays is ignored: one start, one #all, one history step', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    const before = await page.evaluate(() => history.length);
+    await page.locator('#open-all').click();
+    await page.waitForTimeout(150);
+    await page.locator('#open-all').click({ force: true });
+    await page.locator('#open-all').click({ force: true });
+    await hashIs(page, '#all');
+    await trIdle(page);
+    const log = await trLog(page);
+    assert.equal(log.begin.length, 1, 'one start only');
+    assert.equal(await page.evaluate(() => history.length), before + 1, 'one history step');
+    assert.equal(log.frames.at(-1).t, 1);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: another request while it plays jumps it to its end first, then is handled once', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    await page.locator('#open-all').click();
+    await page.waitForFunction(() => document.body.classList.contains('mk-tr'));
+    await page.waitForTimeout(200);
+    // the top bar's pill (visible for the flight) asks for the scene while the scene is leaving
+    await page.locator('#open-popular').click();
+    await page.waitForFunction(() => window.__floor.begin.length === 2);
+    const mid = await trLog(page);
+    assert.ok(mid.frames.some(f => f.t === 1), 'the first one was jumped to its end state');
+    assert.equal(new URL(page.url()).hash, '', 'the address is the scene again');
+    await isScene(page);
+    await trIdle(page);
+    const log = await trLog(page);
+    assert.deepEqual(log.begin, [0, 0]);
+    assert.equal(log.frames.at(-1).t, 0);
+    assert.equal(await page.locator('#scene-rank').textContent(), '01 / 10');
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: a window size change or a hidden tab jumps the transition to its end', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    await page.locator('#open-all').click();
+    await page.waitForFunction(() => document.body.classList.contains('mk-tr'));
+    await page.setViewportSize({ width: 1000, height: 700 });
+    await hashIs(page, '#all');
+    await trIdle(page);
+    assert.equal(await mainShown(page), true);
+    assert.equal((await trLog(page)).frames.at(-1).t, 1);
+    // a hidden tab (the visibility event is faked: the page is told it is hidden)
+    await page.goBack();
+    await isScene(page);
+    await trIdle(page);
+    await page.locator('#open-all').click();
+    await page.waitForFunction(() => document.body.classList.contains('mk-tr'));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await hashIs(page, '#all');
+    await trIdle(page);
+    assert.equal(await mainShown(page), true);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: scrolling past the last poster: let go at 0.4 and it goes back to 0, at 0.6 it goes on to the end', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    // 60svh more scroll after the last poster
+    const sizes = await page.evaluate(() => ({ section: document.getElementById('popular-scene').offsetHeight, vh: innerHeight }));
+    assert.ok(Math.abs(sizes.section - (sizes.vh * (1 + 9 * 0.8 + 0.6))) < 2, 'section ' + sizes.section);
+    const lastAt = sizes.vh * 0.8 * 9, tail = sizes.vh * 0.6;
+    // 0.4: stops (150 ms), goes back to 0 in 0.3 s
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), lastAt + tail * 0.4);
+    await page.waitForFunction(() => window.__floor.frames.length > 0 && window.__floor.frames.at(-1).t > 0.3);
+    const mid = await trLog(page);
+    assert.ok(Math.abs(mid.frames.find(f => f.t > 0.3).t - 0.4) < 0.02, 'the scroll amount is t');
+    assert.deepEqual(mid.begin, [9], 'it starts from the last poster');
+    await trIdle(page);
+    assert.equal(await sceneShown(page), true);
+    assert.equal(await mainShown(page), false);
+    assert.equal(new URL(page.url()).hash, '');
+    assert.equal((await trLog(page)).frames.at(-1).t, 0);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - lastAt) < 2, 'back on the last poster');
+    assert.equal(await page.locator('#open-popular').isHidden(), true);
+    assert.equal(await page.locator('#scene-rank').textContent(), '10 / 10');
+    // 0.6: goes on to the end by itself
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), lastAt + tail * 0.6);
+    await hashIs(page, '#all');
+    await trIdle(page);
+    assert.equal(await sceneShown(page), false);
+    assert.equal(await mainShown(page), true);
+    assert.equal(await page.evaluate(() => scrollY), 0, 'the top of the main menu');
+    assert.equal((await trLog(page)).frames.at(-1).t, 1);
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), '모든 자료');
+    // scrolling all the way is the same as the button
+    await page.goBack();
+    await isScene(page);
+    await trIdle(page);
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), lastAt + tail);
+    await hashIs(page, '#all');
+    assert.equal(await mainShown(page), true);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: 3 materials play it too, from the first poster', { skip }, async () => {
+  const errors = await withPage({ count: 3, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    await page.locator('#open-all').click();
+    await hashIs(page, '#all');
+    await trIdle(page);
+    const log = await trLog(page);
+    assert.deepEqual(log.begin, [0]);
+    assert.equal(log.frames[0].lift, 3, 'a pile of three');
+    assert.match(await page.locator('#open-popular').textContent(), /인기 자료\s*3/);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: reduced motion: no scene module, no transition, the list and the main menu change at once', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr', reducedMotion: 'reduce' }, async ({ page, state, open }) => {
+    await open('/marketplace.html');
+    await page.locator('#popular-fallback').waitFor({ state: 'visible' });
+    assert.equal(state.floorRequests, 0);
+    await page.locator('#open-all-fallback').click();
+    await page.locator('.mk-row').first().waitFor();
+    assert.equal(await page.locator('#popular-fallback').isHidden(), true);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('mk-tr') || document.querySelectorAll('.mk-tr-clone').length > 0), false);
+    assert.equal(await page.evaluate(() => typeof window.__floor), 'undefined');
+    assert.match(await page.locator('#open-popular').textContent(), /인기 자료\s*10/);
+    // the pill goes back without a transition too
+    await page.locator('#open-popular').click();
+    await page.locator('#popular-fallback').waitFor({ state: 'visible' });
+    assert.equal(await page.evaluate(() => document.querySelectorAll('.mk-tr-clone').length), 0);
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: the skip link is still at once, with no transition', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    await page.locator('#skip-all').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !document.getElementById('all-materials').hidden && document.getElementById('popular-scene').hidden);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'all-materials');
+    assert.deepEqual((await trLog(page)).begin, [], 'the scene was not asked to play anything');
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: a phone (390) plays it without sideways scroll; the pile flies into the Menu button', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr', viewport: { width: 390, height: 844 } }, async ({ page, open }) => {
+    await open('/marketplace.html');
+    await page.waitForFunction(() => window.__floor);
+    const wide = () => page.evaluate(() => ({ doc: document.documentElement.scrollWidth, win: innerWidth }));
+    await page.locator('#open-all').click();
+    await page.locator('.mk-tr-clone:not([hidden])').waitFor();
+    const during = await wide();
+    assert.ok(during.doc <= during.win, 'during: ' + JSON.stringify(during));
+    // the Menu button is on the screen (the top bar sticks for the flight) and the copy goes to it
+    const menu = await page.locator('#open-sheet').boundingBox();
+    assert.ok(menu && menu.y >= 0 && menu.y < 120, JSON.stringify(menu));
+    await hashIs(page, '#all');
+    await trIdle(page);
+    const after = await wide();
+    assert.ok(after.doc <= after.win, 'after: ' + JSON.stringify(after));
+    await page.goBack();
+    await isScene(page);
+    await trIdle(page);
+    const back = await wide();
+    assert.ok(back.doc <= back.win, 'back: ' + JSON.stringify(back));
+    assert.equal(await page.locator('#scene-rank').textContent(), '01 / 10');
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('MKTRANS: the wood backdrop of the main menu is only kept in the dark theme', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, open }) => {
+    await open('/marketplace.html#all');
+    await page.locator('.mk-row').first().waitFor();
+    assert.equal(await page.locator('#mk-main-wood').evaluate(e => getComputedStyle(e).opacity), '0', 'light: none');
+    assert.equal(await page.evaluate(() => document.getElementById('mk-main-wood').style.backgroundImage === ''), true, 'light: not even drawn');
+    await page.locator('#theme-toggle').click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    await page.waitForFunction(() => document.getElementById('mk-main-wood').classList.contains('is-on'));
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('mk-main-wood')).opacity === '0.22');
+    assert.match(await page.evaluate(() => document.getElementById('mk-main-wood').style.backgroundImage), /^url\("data:image\/jpeg/);
+    const box = await page.locator('#mk-main-wood').boundingBox();
+    assert.equal(box.y, 0, 'it starts at the very top of the page');
+    assert.match(await page.locator('#mk-main-wood').evaluate(e => getComputedStyle(e).backgroundSize), /^420px/);
+    assert.equal(await page.locator('#mk-main-wood').evaluate(e => getComputedStyle(e).pointerEvents), 'none');
+  });
+  assert.deepEqual(errors, []);
 });

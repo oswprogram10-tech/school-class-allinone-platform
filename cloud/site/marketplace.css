@@ -341,7 +341,7 @@ body.market-page.theme-high-contrast .mk-card-cover, body.market-page.theme-high
 @keyframes mk-rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* 장면 칸: 스크롤 길이는 (포스터 수 - 1) × 80svh 에 무대 한 화면을 더한 것. 무대는 화면에 붙어 있고 위쪽 막대(64px) 밑까지 깐다. */
-.mk-scene { position: relative; margin-top: -64px; height: calc(100vh + var(--mk-steps, 9) * 80vh); height: calc(100svh + var(--mk-steps, 9) * 80svh); }
+.mk-scene { position: relative; margin-top: -64px; height: calc(100vh + var(--mk-steps, 9) * 80vh + var(--mk-tail, 0px)); height: calc(100svh + var(--mk-steps, 9) * 80svh + var(--mk-tail, 0px)); }
 .mk-scene-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--tg-surface-2); }
 .mk-floor-host { position: absolute; inset: 0; background-repeat: repeat; background-color: var(--tg-surface-2); }
 .mk-floor-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
@@ -452,4 +452,39 @@ body.market-page.theme-high-contrast .mk-scenelist { background: var(--tg-bg); c
 @media (prefers-reduced-motion: reduce) {
   .mk-all.mk-fade, .mk-scene-info.is-swap > p, body.market-page .mk-scenelist[open] { animation: none; }
   .mk-index-line, .mk-scene-hint { transition: none; }
+}
+
+/* ================================================================== MKTRANS: 인기 자료 장면 ↔ 본 메뉴 넘어가기 (포스터 모아 쥐기 + 일어서기)
+   모든 값은 marketplace-popular.js 가 진행값 t 에서 정해 인라인으로 준다. 여기는 놓는 자리와 모양만 있고 새 색은 없다(tokens.css 값과 black 키워드뿐). */
+/* 버튼 안 작은 묶음 아이콘: 진짜 DOM. 연출이 끝나면 복제 포스터가 이 자리를 넘겨준다. */
+.mk-stack-icon { position: relative; isolation: isolate; flex: none; box-sizing: border-box; display: inline-block; width: 22px; height: 28px; border: 1.5px solid currentColor; border-radius: 4px; background: var(--tg-surface); transform: scale(var(--mk-bump, 1)); }
+.mk-stack-icon::before, .mk-stack-icon::after { content: ''; position: absolute; inset: -1.5px; z-index: -1; border: 1.5px solid currentColor; border-radius: 4px; background: var(--tg-surface); opacity: .55; }
+.mk-stack-icon::before { transform: translate(4px, -3px) rotate(6deg); }
+.mk-stack-icon::after { transform: translate(-3px, -4px) rotate(-5deg); }
+body.market-page .mk-pill .mk-count { transform: scale(var(--mk-bump, 1)); }
+body.market-page .mk-pill.is-arriving .mk-stack-icon, body.market-page .mk-pill.is-arriving .mk-count { visibility: hidden; }
+
+/* 마루가 납작해지며 본 메뉴 바탕색으로 덮이고(--mk-cover-o), 캔버스가 거둬진다(--mk-canvas-o). */
+.mk-floor-canvas { opacity: var(--mk-canvas-o, 1); }
+.mk-floor-host::after { content: ''; position: absolute; inset: 0; background: var(--tg-bg); opacity: var(--mk-cover-o, 0); pointer-events: none; }
+
+/* 본 메뉴 맨 위 옅은 나뭇결: 장면 바닥과 같은 나뭇결 정지 그림(한 장 420px). 아래로 갈수록 사라진다. 어두운 화면에서만 남고, 밝은 화면은 넘어간 뒤 0.6초에 흐려진다. */
+body.market-page .market-main { position: relative; }
+.mk-main-wood { position: absolute; z-index: 0; left: 0; right: 0; top: calc(-1 * var(--mk-bar-h, 64px)); height: min(80svh, 720px); background-repeat: repeat; background-size: 420px; background-position: 0 0; -webkit-mask-image: linear-gradient(black, transparent); mask-image: linear-gradient(black, transparent); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+:root[data-theme="dark"] .mk-main-wood.is-on { opacity: .22; }
+body.market-page.mk-scene-mode:not(.mk-tr) .mk-main-wood { display: none; }
+body.market-page.mk-tr .mk-main-wood { position: fixed; top: 0; z-index: 40; transition: none; }
+body.market-page .mk-all { position: relative; z-index: 1; }
+
+/* 넘어가는 동안: 본 메뉴는 화면에 고정한 층(제자리와 같은 자리)이고, 묶음 복제 포스터는 맨 위에서 버튼으로 날아 들어간다. */
+body.market-page .mk-all.mk-tr-layer { position: fixed; top: var(--mk-tr-top, 64px); left: 0; right: 0; z-index: 41; pointer-events: none; }
+.mk-tr-clone { position: fixed; z-index: 75; margin: 0; padding: 0; overflow: hidden; border-radius: 4px; background: var(--tg-surface); box-shadow: 0 8px 22px var(--mk-shadow); pointer-events: none; }
+.mk-tr-clone[hidden] { display: none; }
+.mk-tr-clone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 767px) {
+  /* 흐름 속에 있던 위쪽 막대를 넘어가는 동안 화면 위에 붙여 '메뉴' 버튼이 보이게 한다(자리는 그대로) */
+  body.market-page.mk-tr .mk-topbar { position: sticky; top: 0; z-index: 60; animation: mk-fade .2s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-main-wood { transition: none; }
 }

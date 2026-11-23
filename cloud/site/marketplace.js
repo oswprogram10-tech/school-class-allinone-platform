@@ -301,12 +301,13 @@ async function boot() {
     if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
   }
   const syncFromLocation = async () => {
+    if (popular && popular.transitioning) popular.settle({ url: false });   // a running transition jumps to its end first
     const currentHash = locationKey();
     if (currentHash === handledHash) return;
     handledHash = currentHash;
     const wanted = window.MarketPopular.modeFor(location.search, location.hash, popularCount);
     if (wanted === 'scene') {
-      if (mode !== 'scene') { if (detailDialog.open) detailDialog.close(); applyMode('scene', { restore: true }); }
+      if (mode !== 'scene') { if (detailDialog.open) detailDialog.close(); goScene(); }
       return;
     }
     if (mode === 'scene') applyMode('all');
@@ -2245,7 +2246,8 @@ function kindLabelOf(item) {
 }
 function updateOpenPopular() {
   openPopular.hidden = !(popularCount > 0) || mode === 'scene';
-  openPopular.replaceChildren(document.createTextNode('인기 자료'),
+  // MKTRANS: the small stack icon and the count are real DOM; the poster stack of the transition flies into the icon's place.
+  openPopular.replaceChildren(Object.assign(document.createElement('span'), { className: 'mk-stack-icon' }), document.createTextNode('인기 자료'),
     Object.assign(document.createElement('span'), { className: 'mk-count', textContent: String(popularCount) }));
 }
 function popularEnv() {
@@ -2257,46 +2259,70 @@ function popularEnv() {
     refreshDetail: item => (detailDialog.open ? openDetail(item.id, item.type, { writeUrl: false }) : null),
     kindLine: cardKindLine, kindLabel: kindLabelOf,
     showMain: options => showMain(options),
+    prepareMain, commitMain, commitScene: () => applyMode('scene', { restore: true, fade: false }), refreshButton: updateOpenPopular,
     onCount: count => { popularCount = count; updateOpenPopular(); },
     say: text => popup(text), fail: error => popup(error.message, true),
   };
 }
 /* Which of the two screens is shown. The scene (or its card list) and the main menu are never shown together. */
-function applyMode(next, { restore = false } = {}) {
+function applyMode(next, { restore = false, fade = true } = {}) {
   mode = next;
   const scene = next === 'scene';
   mainSection.hidden = scene;
   skipAll.hidden = !scene;
   document.body.classList.toggle('mk-scene-mode', scene);
   updateOpenPopular();
-  if (!scene && !reducedMotion()) {
+  if (!scene && fade && !reducedMotion()) {
     mainSection.classList.remove('mk-fade'); void mainSection.offsetWidth; mainSection.classList.add('mk-fade');
   }
   if (popular) popular.setActive(scene, { restore });
 }
-/* "모든 자료 찾기": the main menu with the conditions the page had (back goes to the scene). */
-function showMain(options = {}) {
-  if (mode === 'all') return;
+/* MKTRANS: the main menu's data is asked for as the transition starts, so the rows are there when they rise. */
+function prepareMain() {
   state.detail = ''; state.detailType = '';
-  applyMode('all');
-  window.scrollTo(0, 0);
   if (!mainSearched) { mainSearched = true; search(true); }
-  writeHash({ replace: Boolean(options.replace) });
+}
+function commitMain(options = {}) {
+  state.detail = ''; state.detailType = '';
+  applyMode('all', { fade: !options.fromTransition });
+  window.scrollTo({ top: 0, behavior: 'instant' });   // the page has a smooth scroll; the menu's top must be there at once
+  if (!mainSearched) { mainSearched = true; search(true); }
+  if (options.url !== false) writeHash({ replace: Boolean(options.replace) });
+}
+/* "모든 자료 찾기": the main menu with the conditions the page had (back goes to the scene). With the scene running it is the
+   "gather the posters and stand up" transition; a request in the same direction while it runs is ignored, any other request
+   first jumps the running one to its end. options.instant: no transition (the skip link). */
+function showMain(options = {}) {
+  if (popular) {
+    if (options.instant) popular.settle();
+    else if (mode === 'scene' && popular.transitionTo('all')) return;
+  }
+  if (mode === 'all') return;
+  commitMain(options);
 }
 /* "인기 자료" in the top bar: back to the scene (the address loses ?tab= and the hash). */
 function showScene() {
+  if (popular && popular.transitioning) {
+    if (popular.direction === 'scene') return;     // the same direction is ignored
+    popular.settle();
+  }
   if (mode === 'scene' || !popularCount) return;
   if (detailDialog.open) detailDialog.close();
   const query = new URLSearchParams(location.search);
   query.delete('tab');
   history.pushState(null, '', location.pathname + (query.toString() ? '?' + query : ''));
   handledHash = locationKey();
+  goScene();
+}
+/* The scene comes back as the same story backwards (the transition), or at once when there is no running scene to play it with. */
+function goScene() {
+  if (popular && popular.transitionTo('scene')) return;
   applyMode('scene', { restore: true });
 }
 openPopular.addEventListener('click', showScene);
 skipAll.addEventListener('click', event => {
   event.preventDefault();
-  showMain();
+  showMain({ instant: true });
   mainSection.focus({ preventScroll: true });
 });
 
