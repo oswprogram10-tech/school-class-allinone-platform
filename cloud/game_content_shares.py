@@ -36,6 +36,7 @@ from typing import Any, Callable, Dict, Optional, Set
 from urllib.parse import parse_qs, urlsplit
 
 from .identity import IdentityError
+from .marketplace_popular import MarketplacePopularStore
 
 COLLECTION = "gameContentShares"
 REPORT_COLLECTION = "gameContentShareReports"
@@ -659,6 +660,9 @@ class GameContentShareService:
         if purpose == "import" and status == "published" and not is_owner:
             if self._count_import(teacher_id, share_id):
                 row["import_count"] = row["import_count"] + 1
+            # MKPOP: the import also counts as a use for the popularity ranking (never blocks).
+            MarketplacePopularStore(self.db, self._clock).record_usage(
+                "game_content", share_id, teacher_id, "import", now=self._clock())
         row["data"] = data
         return row
 

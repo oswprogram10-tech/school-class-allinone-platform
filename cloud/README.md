@@ -52,6 +52,7 @@ python -B scripts/firebase_local.py start
 | 독립 투표·룰렛 API (`/api/vote/*`, `/vote/api/*`) | 독립 투표 생성, 6자리 코드 검증, 기기 토큰 SHA-256 해시 트랜잭션 중복 방지(1인 1표), 비공개 결과 마스킹, 확률 룰렛 스핀, 보존 정책 게이트 및 만료 해시 자동 정리 |
 | 실시간 게임 룸 및 모듈 API (`/api/games/*`) | 단일 학급 엔진 바인딩(`gameScopes`), 룸 시작/종료/해제, 4자리 PIN 학생 입장, 진행 상태 동기화 및 재접속 복구, 승인 카탈로그 패키지 검사(ZipSlip 방어) 및 설치/롤백 |
 | 마켓플레이스 테스트 결제 (`/api/marketplace/payments/*`) | PortOne TEST 채널만 허용, 서버 금액·주문·상태 검증 뒤 권한 부여, 환불 확인 웹훅. 기본 비활성, 실결제·정산 미지원 |
+| 마켓플레이스 인기 자료 (`/api/marketplace/popular`, `featured`, `featured/save`, `featured/remove`, `search?sort=popular`) | 담기·가져오기·내려받기·복사 배정을 교사·자료 한 쌍마다 한 문서로 기록(`marketplaceUsage`, 주인 본인 제외), 최근 30일 서로 다른 교사 수로 하루 한 번 계산(`marketplacePopular`), 3명 이상만 자동 순위, 검토자 전용 추천(`marketplaceFeatured`, `auditLogs` 기록)을 4·7·10번째에 섞어 10개. 응답에 교사 신원 없음. 인기순 검색은 `p:<위치>` 커서 |
 
 `firestore.rules`, `storage.rules`는 로그인 여부와 관계없이 클라이언트 자료 접근을 차단한다. Admin SDK는 규칙을 우회하므로 각 서버 경로가 요청마다 소유자·공동 교사 범위를 검사한다. 현재 서버는 기존 SQLite를 불러오지 않으며 학급·명부·교사용 문제은행·교육과정 연결 기능, 서술형 평가 핵심 워크플로, 평가 자료/미디어/AI/포트폴리오/CSV/보존 기능, 독립 투표·룰렛 및 실시간 게임 룸·모듈 기능을 제공한다. 온라인 서비스는 배포됐지만 제한 시범판이며 전체 운영 완료나 로컬판과의 완전한 기능 동등성을 의미하지 않는다. `ready`와 `/ready`의 현재 운영 상태는 이 섹션의 오래된 준비 단계 기록이 아니라 [배포 보고서](DEPLOYMENT_REPORT.md)와 `deployment-state.json`에서 확인한다. Firebase를 설정하지 않은 상태에서 실제 운영 로그인이 성공한다고 표시하지 않는다.
 
