@@ -109,7 +109,7 @@ export const LOOK = {
   day: { sun: 0xffead0, sunI: 2.3, hemiSky: 0xdfe8ff, hemiGround: 0xc4aa86, hemiI: 1.0, exposure: 1.0,
     fog: 0xe6dac1, win: 0xffd699, winI: 0.85, lampI: 0, sunDir: [-0.8, 0.5, 0.33] },
   night: { sun: 0x7d98ff, sunI: 0.95, hemiSky: 0x1d2a4c, hemiGround: 0x140f0b, hemiI: 0.62, exposure: 0.95,
-    fog: 0x15110e, win: 0x6f8bea, winI: 0.7, lampI: 5, sunDir: [-0.62, 0.62, 0.42] },
+    fog: 0x15110e, win: 0x6f8bea, winI: 0.7, lampI: 3.2, sunDir: [-0.62, 0.62, 0.42] },
 };
 export const WIND_WORLD = [0.72, 0, -0.69];   // 창으로 들어온 바람이 부는 쪽(오른쪽 앞)
 
@@ -179,11 +179,11 @@ varying vec3 vMkWorld;
 float mkWindowLight(vec3 P) {
   // P 에서 빛 쪽으로 쏜 선이 창(왼쪽 벽 x=-2.6, 높이 0.3~2.8m)을 지나는 자리의 마스크 값
   float t = (-2.6 - P.x) / uSunDir.x;
-  if (t < 0.0) return 0.0;
   vec3 H = P + uSunDir * t;
   float v = (H.y - 0.3) / 2.5;
-  if (v < 0.0 || v > 1.0) return 0.0;
-  return texture2D(uWinMask, vec2(H.z / 3.2, v)).r;
+  // 분기 안에서 텍스처를 읽으면 경계에서 미분이 깨져 점선이 생기므로, 먼저 읽고 곱해서 거른다
+  float m = texture2D(uWinMask, vec2(H.z / 3.2, clamp(v, 0.0, 1.0))).r;
+  return m * step(0.0, t) * step(0.0, v) * step(v, 1.0);
 }
 `;
 
@@ -269,10 +269,11 @@ export async function mountFloor(host, items, opts = {}) {
   if (shadows) {
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.camera.left = -4.5; sun.shadow.camera.right = 4.5;
-    sun.shadow.camera.top = 4.5; sun.shadow.camera.bottom = -4.5;
-    sun.shadow.camera.near = 1; sun.shadow.camera.far = 30;
-    sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+    // 그림자 범위 가장자리가 바닥에 선으로 보이지 않게 보이는 바닥보다 넓게 잡는다
+    sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+    sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
+    sun.shadow.camera.near = 1; sun.shadow.camera.far = 40;
+    sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   }
   const lamp = new THREE.PointLight(0xffb466, 0, 7, 2);   // 밤에만 켜지는 낮은 따뜻한 조명
   scene.add(hemi, sun, sun.target, lamp);
@@ -310,7 +311,7 @@ export async function mountFloor(host, items, opts = {}) {
   woodTex.colorSpace = THREE.SRGBColorSpace;
   woodTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const TILE = 3.6;
-  const floorLen = maxP * SPACING + 26, floorW = 26;
+  const floorLen = maxP * SPACING + 26, floorW = 70;   // 옆 가장자리는 안개 너머에 둔다
   woodTex.repeat.set(floorW / TILE, floorLen / TILE);
   const floorMat = track(new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.58, metalness: 0 }));
   injectWindow(floorMat, 'mk-floor');
@@ -500,7 +501,7 @@ export async function mountFloor(host, items, opts = {}) {
     const tx = c.position[0], tz = c.position[2] - 2.2;
     sun.target.position.set(tx, 0, tz);
     const d = winUniforms.uSunDir.value;
-    sun.position.set(tx + d.x * 14, d.y * 14, tz + d.z * 14);
+    sun.position.set(tx + d.x * 18, d.y * 18, tz + d.z * 18);
     lamp.position.set(tx + 1.1, 0.5, c.position[2] - 1.2);
     return moving;
   }
