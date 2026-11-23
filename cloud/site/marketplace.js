@@ -14,6 +14,12 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
   copyDialog = $('copy-dialog'), copyResult = $('copy-result'), filterPanel = $('filter-panel'),
   rowView = $('row-view'), popularNote = $('popular-note'), chosenFilters = $('chosen-filters'),
   nextWrap = $('detail-next-wrap'), nextButton = $('detail-next');
+// MKFLOOR: the first screen is the popular-materials scene; the main menu below it is #all-materials.
+const mainSection = $('all-materials'), skipAll = $('skip-all'), openPopular = $('open-popular');
+let popular = null;          // MarketPopular controller (marketplace-popular.js)
+let popularCount = 0;
+let mode = 'all';            // 'scene' (popular materials: scene or its list) | 'all' (main menu)
+let mainSearched = false;
 
 let actor = null;
 let isReviewer = false;
@@ -49,6 +55,8 @@ function localCompatText(local) {
 function popup(message, isError = false) {
   statusLine.textContent = message;
   statusLine.classList.toggle('error', isError);
+  // The main menu (and its status line) is hidden while the popular scene is shown: say it there too.
+  if (mode === 'scene' && !isError && $('scene-live')) $('scene-live').textContent = message;
   if (isError) window.marketAlert?.(message);
 }
 
@@ -232,14 +240,18 @@ function writeHash(options = {}) {
   if (state.material_subtype) params.set('material_subtype', state.material_subtype);
   if (state.app_kind) params.set('app_kind', state.app_kind);
   if (state.detail) { params.set('id', state.detail); params.set('type', state.detailType); }
-  const next = '#' + params.toString();
+  let next = '#' + params.toString();
+  // MKFLOOR: an empty hash means the popular scene, so the main menu without conditions is '#all'.
+  if (next === '#' && popularCount > 0) next = '#all';
   // ?tab= is written only by "모두 보기"; every other change drops it so the two never disagree.
   const query = new URLSearchParams(location.search);
   query.delete('tab');
   if (options.queryTab && state.tab !== 'all') query.set('tab', state.tab);
   const search = query.toString() ? '?' + query.toString() : '';
   const sameHash = location.hash === next || (next === '#' && location.hash === '');
-  if (!sameHash || location.search !== search) history.pushState(null, '', location.pathname + search + next);
+  if (!sameHash || location.search !== search) {
+    history[options.replace ? 'replaceState' : 'pushState'](null, '', location.pathname + search + next);
+  }
   handledHash = locationKey();
 }
 
@@ -276,14 +288,31 @@ async function boot() {
     $('open-reports').hidden = reportAccess.reviewer !== true;
     isReviewer = reportAccess.reviewer === true;
   } catch { $('open-reports').hidden = true; }
-  await search(true);
-  if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
+  // MKFLOOR: ask for the popular materials first; none (or no answer) means the main menu opens straight away.
+  popular = window.MarketPopular.create(popularEnv());
+  try { await popular.load(); } catch { /* the session text is already set; the main menu says the rest */ }
+  popularCount = popular.count;
+  popular.start();
+  mode = window.MarketPopular.modeFor(location.search, location.hash, popularCount);
+  applyMode(mode);
+  if (mode === 'all') {
+    mainSearched = true;
+    await search(true);
+    if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
+  }
   const syncFromLocation = async () => {
     const currentHash = locationKey();
     if (currentHash === handledHash) return;
     handledHash = currentHash;
+    const wanted = window.MarketPopular.modeFor(location.search, location.hash, popularCount);
+    if (wanted === 'scene') {
+      if (mode !== 'scene') { if (detailDialog.open) detailDialog.close(); applyMode('scene', { restore: true }); }
+      return;
+    }
+    if (mode === 'scene') applyMode('all');
     readHash(); syncControls();
     if (!state.detail && detailDialog.open) detailDialog.close();
+    mainSearched = true;
     await search(true);
     if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
   };
@@ -711,7 +740,9 @@ function cardSourceText(item) {
   const base = typeof item.source_label === 'string' && item.source_label ? item.source_label
     : item.source_type === 'builtin' || item.runtime === 'builtin' ? '생각쑥쑥 기본 제공' : '선생님 공유';
   const teachers = item.popular && Number.isInteger(item.popular.teachers) ? item.popular.teachers : 0;
-  return state.sort === 'popular' && teachers > 0 ? base + ' · 담은 선생님 ' + teachers + '명' : base;
+  // The popular ranking (sort) and the popular scene's list cards (rows with a rank) both say how many teachers took it.
+  const ranked = state.sort === 'popular' || Boolean(item.popular && item.popular.rank);
+  return ranked && teachers > 0 ? base + ' · 담은 선생님 ' + teachers + '명' : base;
 }
 /* Only one status label per card: the most useful one first. */
 function cardFlag(item) {
@@ -830,6 +861,12 @@ function decorateDetail(detail) {
   const layout = document.createElement('div'); layout.className = 'mk-pick-grid';
   layout.append(figure, info);
   detailBody.replaceChildren(layout);
+  const pickButton = popular && popular.isReviewer ? popular.featuredButton({ type: detail.type, id: detail.id }) : null;
+  if (pickButton) {
+    const pickActions = document.createElement('div'); pickActions.className = 'dialog-actions';
+    pickActions.append(pickButton);
+    info.append(pickActions);
+  }
   if (isReviewer && detail.cover && window.MarketCover) {
     const actions = document.createElement('div'); actions.className = 'dialog-actions';
     actions.append(actionButton('표지만 내리기', false, async () => {
@@ -846,6 +883,7 @@ function decorateDetail(detail) {
 
 /* The material after this one in what is on the screen: the grid order, or the order of its own row. */
 function neighborOf(detail) {
+  if (mode === 'scene' && popular) return popular.neighbor(detail);
   let list = state.items;
   if (state.view === 'rows') {
     const row = state.rows.find(entry => entry.items.some(item => item.type === detail.type && item.id === detail.id));
@@ -858,7 +896,7 @@ function updateNext(detail) {
   const next = neighborOf(detail);
   state.nextItem = next;
   nextWrap.hidden = !next;
-  nextButton.textContent = next ? '다음 자료: ' + (next.title || '(제목 없음)') : '';
+  nextButton.textContent = next ? (mode === 'scene' ? '다음 인기 자료: ' : '다음 자료: ') + (next.title || '(제목 없음)') : '';
 }
 /* The poster grows from the card it was picked from (0.25 s). Not with reduced motion. */
 function animatePick(from) {
@@ -886,7 +924,7 @@ async function openDetail(id, type, { writeUrl = true, from = null } = {}) {
     updateNext(detail);
     state.detail = id;
     state.detailType = type;
-    if (writeUrl) writeHash();
+    if (writeUrl && mode === 'all') writeHash();
     const wasOpen = detailDialog.open;
     if (!wasOpen) detailDialog.showModal();
     detailDialog.scrollTop = 0; detailBody.scrollTop = 0;
@@ -1213,12 +1251,7 @@ function renderDetail(detail) {
     detailBody.append(priceControl);
   }
   if (isMaterial) {
-    actions.append(actionButton('파일 다운로드', true, async () => {
-      const confirmed = await marketConfirm('수업 자료 파일을 내려받을까요? 파일 형식·크기·SHA-256은 서버가 검증합니다.', { okLabel: '내려받기' });
-      if (!confirmed) return;
-      download('class_material', detail.id, detail.version);
-      popup('다운로드를 시작했습니다. 브라우저 저장 위치를 확인하세요.');
-    }));
+    actions.append(actionButton('파일 다운로드', true, async () => downloadMaterialFile(detail)));
     if (detail.is_owner) {
       actions.append(actionButton('자료 게시 철회', false, async () => {
         if (!await marketConfirm('이 수업 자료의 게시를 철회할까요? 철회된 자료는 신규 검색과 다운로드가 차단됩니다.', { okLabel: '게시 철회', danger: true })) return;
@@ -1258,32 +1291,14 @@ function renderDetail(detail) {
       actions.append(reviewBox);
     }
   } else if (isProblem) {
-    actions.append(actionButton('내 문제은행에 담기', true, async () => {
-      const confirmed = await marketConfirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.', { okLabel: '가져오기' });
-      if (!confirmed) return;
-      const preview = await call('/api/essay/problem-share-detail?id=' + encodeURIComponent(detail.id));
-      await call('/api/essay/package-import', {
-        package: preview.package, preview_hash: preview.package.manifest.sha256, reviewed: true,
-        share_id: detail.id,
-      });
-      popup('내 문제은행에 사본을 만들었습니다. 교사 화면에서 확인하세요.');
-    }));
+    actions.append(actionButton('내 문제은행에 담기', true, async () => importProblemCopy(detail)));
   } else if (detail.runtime === 'server') {
     const note = document.createElement('p');
     note.textContent = '승인·배포 해시가 일치하는 서버형 게임만 내 계정에 설치됩니다. 아래 “설치 후 바로 배정”은 기존 승인·설치 계약으로 실행본을 설치하고 성찰 활동을 배정하며, 수업 시작은 게임 관제실의 학급 방에서 이 설치 ID로 진행합니다.';
     actions.append(note);
-    actions.append(actionButton('설치 후 바로 배정', true, async () => {
-      const confirmed = await marketConfirm('승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 설치되지 않습니다.', { okLabel: '설치하고 배정' });
-      if (!confirmed) return;
-      openCopy(detail);
-    }));
+    actions.append(actionButton('설치 후 바로 배정', true, async () => installServerGame(detail)));
   } else {
-    actions.append(actionButton('내 게임에 추가(설치)', true, async () => {
-      const confirmed = await marketConfirm('이 게임을 내 계정의 설치 목록으로 복사할까요? 상세 내용과 검증 결과를 확인했습니다.', { okLabel: '복사하기' });
-      if (!confirmed) return;
-      await call('/api/games/shares/' + encodeURIComponent(detail.id) + '/install', { reviewed: true });
-      popup('내 게임 목록에 설치했습니다. 게임 관제실에서 확인하세요.');
-    }));
+    actions.append(actionButton('내 게임에 추가(설치)', true, async () => installStaticGame(detail)));
   }
   if (!(kind === 'game' && detail.runtime === 'server')) {
     actions.append(actionButton('복사 후 바로 배정', true, async () => openCopy(detail)));
@@ -1760,7 +1775,7 @@ detailDialog.addEventListener('close', () => {
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
   params.delete('id'); params.delete('type');
   const hash = params.toString();
-  history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : ''));
+  history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : popularCount > 0 && mode === 'all' ? '#all' : ''));
   handledHash = locationKey();
 });
 $('mine-close').addEventListener('click', () => mineDialog.close());
@@ -2175,5 +2190,114 @@ if (materialUploadForm) {
   });
 }
 
+
+/* ------------------------------------------------------------------ MKFLOOR: the popular-materials scene */
+/* The same actions as the detail panel (the same text and the same requests), so the picked-up panel can offer them too. */
+async function downloadMaterialFile(detail) {
+  const confirmed = await marketConfirm('수업 자료 파일을 내려받을까요? 파일 형식·크기·SHA-256은 서버가 검증합니다.', { okLabel: '내려받기' });
+  if (!confirmed) return;
+  download('class_material', detail.id, detail.version);
+  popup('다운로드를 시작했습니다. 브라우저 저장 위치를 확인하세요.');
+}
+async function importProblemCopy(detail) {
+  const confirmed = await marketConfirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.', { okLabel: '가져오기' });
+  if (!confirmed) return;
+  const preview = await call('/api/essay/problem-share-detail?id=' + encodeURIComponent(detail.id));
+  await call('/api/essay/package-import', {
+    package: preview.package, preview_hash: preview.package.manifest.sha256, reviewed: true,
+    share_id: detail.id,
+  });
+  popup('내 문제은행에 사본을 만들었습니다. 교사 화면에서 확인하세요.');
+}
+async function installServerGame(detail) {
+  const confirmed = await marketConfirm('승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 설치되지 않습니다.', { okLabel: '설치하고 배정' });
+  if (!confirmed) return;
+  openCopy(detail);
+}
+async function installStaticGame(detail) {
+  const confirmed = await marketConfirm('이 게임을 내 계정의 설치 목록으로 복사할까요? 상세 내용과 검증 결과를 확인했습니다.', { okLabel: '복사하기' });
+  if (!confirmed) return;
+  await call('/api/games/shares/' + encodeURIComponent(detail.id) + '/install', { reviewed: true });
+  popup('내 게임 목록에 설치했습니다. 게임 관제실에서 확인하세요.');
+}
+/* The main button of the picked-up panel: take it into my account (or download a file). The detail is read again first,
+   so a priced material goes to the detail panel (the test purchase is there) and nothing is decided from the list row alone. */
+function quickActions(item) {
+  if (item.type === 'game_content') return [];   // game content is taken inside the game, never here
+  const withDetail = fn => async () => {
+    const detail = await call('/api/marketplace/item?type=' + encodeURIComponent(item.type) + '&id=' + encodeURIComponent(item.id));
+    if (detail.payment_required && !detail.can_access) { await openDetail(item.id, item.type, { writeUrl: false }); return; }
+    await fn(detail);
+  };
+  if (item.type === 'class_material') return [{ label: '내려받기', primary: true, run: withDetail(downloadMaterialFile) }];
+  if (item.type === 'problem') return [{ label: '내 계정에 담기', primary: true, run: withDetail(importProblemCopy) }];
+  return [{ label: '내 계정에 담기', primary: true, run: withDetail(async detail => {
+    if (detail.type === 'game' && detail.source_type === 'builtin') {
+      if (detail.in_library) { popup('이미 게임 관제실에 담겨 있습니다.'); return; }
+      await call('/api/games/' + encodeURIComponent(detail.builtin_game_id) + '/library-add', {});
+      popup('게임 관제실에 담았습니다. 수업 운영 목록에서 확인하세요.');
+    } else if (detail.runtime === 'server') await installServerGame(detail);
+    else await installStaticGame(detail);
+  }) }];
+}
+function kindLabelOf(item) {
+  return item.type === 'problem' && item.bundle ? '문항 묶음' : KIND_NAMES[item.type] || '자료';
+}
+function updateOpenPopular() {
+  openPopular.hidden = !(popularCount > 0) || mode === 'scene';
+  openPopular.replaceChildren(document.createTextNode('인기 자료'),
+    Object.assign(document.createElement('span'), { className: 'mk-count', textContent: String(popularCount) }));
+}
+function popularEnv() {
+  return {
+    call, loadScene: () => import('/marketplace-floor.js'),
+    makeCard: (item, index) => card(item, index, false),
+    coverCell, actionButton, quickActions,
+    openDetail: (item, options) => openDetail(item.id, item.type, { writeUrl: false, ...options }),
+    refreshDetail: item => (detailDialog.open ? openDetail(item.id, item.type, { writeUrl: false }) : null),
+    kindLine: cardKindLine, kindLabel: kindLabelOf,
+    showMain: options => showMain(options),
+    onCount: count => { popularCount = count; updateOpenPopular(); },
+    say: text => popup(text), fail: error => popup(error.message, true),
+  };
+}
+/* Which of the two screens is shown. The scene (or its card list) and the main menu are never shown together. */
+function applyMode(next, { restore = false } = {}) {
+  mode = next;
+  const scene = next === 'scene';
+  mainSection.hidden = scene;
+  skipAll.hidden = !scene;
+  document.body.classList.toggle('mk-scene-mode', scene);
+  updateOpenPopular();
+  if (!scene && !reducedMotion()) {
+    mainSection.classList.remove('mk-fade'); void mainSection.offsetWidth; mainSection.classList.add('mk-fade');
+  }
+  if (popular) popular.setActive(scene, { restore });
+}
+/* "모든 자료 찾기": the main menu with the conditions the page had (back goes to the scene). */
+function showMain(options = {}) {
+  if (mode === 'all') return;
+  state.detail = ''; state.detailType = '';
+  applyMode('all');
+  window.scrollTo(0, 0);
+  if (!mainSearched) { mainSearched = true; search(true); }
+  writeHash({ replace: Boolean(options.replace) });
+}
+/* "인기 자료" in the top bar: back to the scene (the address loses ?tab= and the hash). */
+function showScene() {
+  if (mode === 'scene' || !popularCount) return;
+  if (detailDialog.open) detailDialog.close();
+  const query = new URLSearchParams(location.search);
+  query.delete('tab');
+  history.pushState(null, '', location.pathname + (query.toString() ? '?' + query : ''));
+  handledHash = locationKey();
+  applyMode('scene', { restore: true });
+}
+openPopular.addEventListener('click', showScene);
+skipAll.addEventListener('click', event => {
+  event.preventDefault();
+  showMain();
+  mainSection.focus({ preventScroll: true });
+});
 
 boot();
