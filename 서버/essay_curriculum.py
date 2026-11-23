@@ -80,11 +80,13 @@ class EssayCurriculumMixin:
                 except (TypeError,ValueError):document={}
                 if not isinstance(document,dict) or document.get('review_status')!='unverified':
                     curriculum=True;break
+            inquiry=bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_activities'").fetchone()) and                 db.execute('SELECT 1 FROM inquiry_activities WHERE teacher_id=? LIMIT 1',(actor,)).fetchone() is not None
             graded=db.execute(
                 'SELECT 1 FROM grading_results g JOIN answer_versions v ON v.id=g.answer_version_id '
                 'JOIN answers an ON an.id=v.answer_id JOIN assignments a ON a.id=an.assignment_id '
                 'JOIN classes c ON c.id=a.class_id WHERE g.confirmed=1 AND c.teacher_id=? LIMIT 1',(actor,)).fetchone() is not None
-        return {'curriculum':curriculum,'graded':graded}
+        # The course-design and adaptive-path screens exist only online, so they are never present here.
+        return {'curriculum':curriculum,'graded':graded,'inquiry':inquiry,'courses':False,'adaptive':False}
 
     def curriculum_preview(self, actor, payload):
         with self.read_connection() as db:self.role(db,actor,'teacher')

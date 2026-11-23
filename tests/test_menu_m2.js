@@ -36,7 +36,7 @@ function harness({ cloud = true, role = 'teacher', userId = 't1', problems = [],
   const context = {
     console, Date, JSON, Set, Array, Object, Number, String, Promise,
     window: { THINK_GROW_CLOUD: cloud, THINK_GROW_CLOUD_GAME_LINKS: cloud },
-    el: makeEl, role, user: { id: userId }, problems,
+    el: makeEl, role, user: { id: userId }, problems, assignments: [], classes: [],
     navContext: { group: '', label: '' },
     localStorage: { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => { store.set(k, v); } },
     closePrimaryNav: () => calls.push('close'),
@@ -211,22 +211,30 @@ test('menu: step numbers 1, 2, 3 only on curriculum, problem bank and inquiry ro
   assert.ok(nodes.every(n => !n.node.classes.has('is-locked')));
 });
 
-test('menu: pressing a locked item opens the guide, not the screen; confirming opens the first thing to do', async () => {
+test('menu: a new teacher pressing the assignment item gets one guide that leads to the first openable step', async () => {
   const h = harness();
   h.t.setReadiness({ loaded: true, curriculum: false, graded: false });
   const { nodes } = groupItems(h, 'learn');
   const assignments = nodes.find(n => n.item.label === '과제 내기·채점').node;
   assert.ok(assignments.classes.has('is-locked'));
-  h.ctx.answers = [true, true];
   await assignments.click();
-  assert.equal(h.dialogs.length, 2, 'assignments guide, then the problem bank is itself locked');
+  assert.equal(h.dialogs.length, 1, 'only one guide');
   assert.deepEqual(plain(h.calls), ['close', 'render:curriculum']);
   assert.equal(h.dialogs[0].options.title, '먼저 할 일이 있어요');
   assert.equal(h.dialogs[0].text, "'과제 내기·채점'은 아직 잠겨 있어요. 문항을 1개 이상 만들면 열려요.");
-  assert.equal(h.dialogs[0].options.okLabel, '문제은행·출제 열기');
-  assert.equal(h.dialogs[1].options.okLabel, '교육과정 자료 열기');
+  assert.equal(h.dialogs[0].options.okLabel, '교육과정 자료 열기');
   assert.ok(!h.calls.includes('render:assignments'));
   assert.deepEqual(plain(h.errors), []);
+});
+
+test('menu: when the first thing to do is open, the guide names it directly', async () => {
+  const h = harness();
+  h.t.setReadiness({ loaded: true, curriculum: false, graded: false });
+  h.t.saveCurriculumLater();
+  const { nodes } = groupItems(h, 'learn');
+  await nodes.find(n => n.item.label === '과제 내기·채점').node.click();
+  assert.equal(h.dialogs[0].options.okLabel, '문제은행·출제 열기');
+  assert.deepEqual(plain(h.calls), ['close', 'render:problems']);
 });
 
 test('menu: cancelling the guide does nothing; a locked tool panel item never opens its panel', async () => {
@@ -363,4 +371,69 @@ test('source: hero dock marks locked items, the curriculum card and the post-sav
   for (const f of ['teacher-nav-morph.js', 'teacher-nav-lens.js']) {
     assert.doesNotMatch(fs.readFileSync(path.join(root, '학생용_프로그램', f), 'utf8'), /teacher-readiness|is-locked|aria-disabled/);
   }
+});
+
+test('gate: material that already exists keeps its own screen open, one item at a time', () => {
+  const h = harness();
+  const base = facts();
+  assert.equal(gateFor(h, 'assignments', facts({ assignments: 1 })).state, null);
+  assert.equal(gateFor(h, 'assignments', facts({ assignments: 0 })).state, 'locked');
+  assert.equal(gateFor(h, 'u:inquiry', facts({ inquiry: true })).state, null);
+  assert.equal(gateFor(h, 'u:inquiry', base).state, 'locked');
+  assert.equal(gateFor(h, 'courses', facts({ courses: true })).state, null);
+  assert.equal(gateFor(h, 'courses', base).state, 'locked');
+  assert.equal(gateFor(h, 'u:adaptive-diagnostics', facts({ adaptive: true })).state, null);
+  assert.equal(gateFor(h, 'u:adaptive-diagnostics', base).state, 'locked');
+  // each value opens only its own item
+  assert.equal(gateFor(h, 'courses', facts({ inquiry: true, adaptive: true, assignments: 2 })).state, 'locked');
+  assert.equal(gateFor(h, 'statistics', facts({ assignments: 2, inquiry: true })).state, 'locked', 'learning analysis still needs a grading');
+});
+
+test('gate: a co-teacher is never locked, and the marks still follow the facts', () => {
+  const h = harness();
+  const all = stateMap(h, facts({ shared: true }));
+  for (const key of TABLE_KEYS) assert.notEqual(all[key].state, 'locked', key);
+  assert.equal(all.curriculum.state, 'todo');
+  assert.equal(all.problems.state, 'todo');
+  const later = stateMap(h, facts({ shared: true, later: true, problems: 1 }));
+  assert.equal(later.curriculum.state, 'later');
+  assert.equal(later.problems.state, 'done');
+  assert.equal(all.curriculum.step, 1);
+});
+
+test('facts: shared comes from classes owner === false, assignments from the loaded list', async () => {
+  const h = harness();
+  h.t.setReadiness({ loaded: true, curriculum: false, graded: false });
+  const { nodes } = groupItems(h, 'learn');
+  assert.ok(nodes.find(n => n.item.label === '과제 내기·채점').node.classes.has('is-locked'));
+  h.ctx.assignments.push({ id: 'a1' });
+  assert.ok(!groupItems(h, 'learn').nodes.find(n => n.item.label === '과제 내기·채점').node.classes.has('is-locked'));
+  h.ctx.assignments.length = 0;
+  h.ctx.classes.push({ id: 'c1', owner: true });
+  assert.ok(groupItems(h, 'learn').nodes.find(n => n.item.label === '과제 내기·채점').node.classes.has('is-locked'));
+  h.ctx.classes.push({ id: 'c2', owner: false });
+  assert.ok(!groupItems(h, 'learn').nodes.find(n => n.item.label === '과제 내기·채점').node.classes.has('is-locked'));
+});
+
+test('readiness: the three new answers are stored, and a failed read clears them', async () => {
+  const h = harness();
+  h.ctx.api = async () => ({ curriculum: false, graded: false, inquiry: true, courses: true, adaptive: true });
+  await h.t.loadTeacherReadiness({ repaint: false });
+  const r = plain(h.t.getReadiness());
+  assert.deepEqual([r.inquiry, r.courses, r.adaptive], [true, true, true]);
+  h.ctx.api = async () => { throw new Error('x'); };
+  await h.t.loadTeacherReadiness({ repaint: false });
+  const f = plain(h.t.getReadiness());
+  assert.deepEqual([f.loaded, f.inquiry, f.courses, f.adaptive], [false, false, false, false]);
+});
+
+test('guide: a loop in the "open first" chain ends without a dialog target', async () => {
+  const h = harness();
+  h.t.setReadiness({ loaded: true, curriculum: false, graded: false });
+  vm.runInContext("TEACHER_NAV_WHY.curriculumOrLater.open = 'problems';", h.ctx);
+  const { nodes } = groupItems(h, 'prepare');
+  await nodes.find(n => n.item.label === '문제은행·출제').node.click();
+  assert.equal(h.dialogs.length, 1);
+  assert.equal(h.dialogs[0].options.okLabel, '확인');
+  assert.deepEqual(plain(h.calls), ['close']);
 });

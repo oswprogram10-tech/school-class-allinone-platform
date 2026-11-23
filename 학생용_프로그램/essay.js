@@ -288,6 +288,14 @@ const TEACHER_NAV_NEEDS = {
   'u:adaptive-diagnostics':['curriculum','problems'],
   statistics:['graded']
 };
+// An item whose own screen already has material never locks, whatever else is missing.
+// Value: the fact that says so (facts.assignments is a count, the rest are booleans).
+const TEACHER_NAV_OPEN_IF = {
+  assignments:'assignments',
+  'u:inquiry':'inquiry',
+  courses:'courses',
+  'u:adaptive-diagnostics':'adaptive'
+};
 // Why an unmet need keeps an item shut, and which menu item to open first.
 const TEACHER_NAV_WHY = {
   curriculumOrLater:{reason:"교육과정 자료를 넣거나 '나중에 하기'를 누르면 열려요", open:'curriculum'},
@@ -346,9 +354,15 @@ function teacherNavGate(keys, facts){
     graded: f.graded === true,
     later: f.later === true
   };
+  const present = key => {
+    const fact = TEACHER_NAV_OPEN_IF[key] && f[TEACHER_NAV_OPEN_IF[key]];
+    return typeof fact === 'number' ? fact >= 1 : fact === true;
+  };
   const met = need => need === 'curriculumOrLater' ? has.curriculum || has.later || has.problems : has[need];
   const needKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_NEEDS, key));
-  if(needKey !== undefined){
+  // A co-teacher works on the owner's material, so nothing is locked for them.
+  const openKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_OPEN_IF, key));
+  if(needKey !== undefined && f.shared !== true && !(openKey !== undefined && present(openKey))){
     const missing = TEACHER_NAV_NEEDS[needKey].find(need => !met(need));
     if(missing){
       result.state = 'locked';
@@ -362,7 +376,7 @@ function teacherNavGate(keys, facts){
   return result;
 }
 // Teacher readiness (server: teacher-readiness). 'later' lives only in this browser.
-let teacherReadiness = {loaded:false, curriculum:false, graded:false};
+let teacherReadiness = {loaded:false, curriculum:false, graded:false, inquiry:false, courses:false, adaptive:false};
 let teacherReadinessAt = 0, navRepaintPending = false;
 const curriculumLaterMemory = new Set();
 function curriculumLaterKey(){ return 'thinkgrow-curriculum-later:' + (user && user.id); }
@@ -378,7 +392,10 @@ function saveCurriculumLater(){
 }
 function teacherNavFacts(){
   return {loaded:teacherReadiness.loaded, problems:Array.isArray(problems) ? problems.length : 0,
-    curriculum:teacherReadiness.curriculum, graded:teacherReadiness.graded, later:readCurriculumLater()};
+    curriculum:teacherReadiness.curriculum, graded:teacherReadiness.graded, later:readCurriculumLater(),
+    assignments:Array.isArray(assignments) ? assignments.length : 0,
+    shared:Array.isArray(classes) && classes.some(room => room && room.owner === false),
+    inquiry:teacherReadiness.inquiry, courses:teacherReadiness.courses, adaptive:teacherReadiness.adaptive};
 }
 function teacherItemGate(item){ return teacherNavGate(teacherNavKeys(item), teacherNavFacts()); }
 // A repaint that arrives while a menu panel is open waits for it to close: the panel is
@@ -402,9 +419,10 @@ async function loadTeacherReadiness({repaint = true} = {}){
   const before = JSON.stringify(teacherReadiness);
   try {
     const result = await api('teacher-readiness');
-    teacherReadiness = {loaded:true, curriculum:result?.curriculum === true, graded:result?.graded === true};
+    teacherReadiness = {loaded:true, curriculum:result?.curriculum === true, graded:result?.graded === true,
+      inquiry:result?.inquiry === true, courses:result?.courses === true, adaptive:result?.adaptive === true};
   } catch {
-    teacherReadiness = {loaded:false, curriculum:false, graded:false};
+    teacherReadiness = {loaded:false, curriculum:false, graded:false, inquiry:false, courses:false, adaptive:false};
   }
   if(repaint && JSON.stringify(teacherReadiness) !== before) requestNavRepaint();
 }
@@ -421,11 +439,25 @@ function findTeacherNavTarget(key){
   }
   return null;
 }
+// Follows "open this first" through items that are locked themselves, to the first one
+// that can open. A loop (never expected) ends the search.
+function firstOpenableTarget(key){
+  const seen = new Set();
+  while(key && !seen.has(key)){
+    seen.add(key);
+    const found = findTeacherNavTarget(key);
+    if(!found) return null;
+    const gate = teacherItemGate(found.item);
+    if(gate.state !== 'locked') return found;
+    key = gate.needKey;
+  }
+  return null;
+}
 async function showTeacherLockGuide(label, gate){
-  const found = findTeacherNavTarget(gate.needKey);
+  const found = firstOpenableTarget(gate.needKey);
   const ok = await appConfirm(`'${label}'${topicParticle(label)} 아직 잠겨 있어요. ${gate.reason}.`,
     {title:'먼저 할 일이 있어요', okLabel:found ? found.item.label + ' 열기' : '확인'});
-  if(ok && found) await openTeacherItem(found.item, found.group);
+  if(ok && found) await teacherHeroOpen(found.item, found.group);
 }
 // Opens an item unless it is locked; a locked one shows the guide instead.
 async function openTeacherItem(item, group){

@@ -1906,7 +1906,34 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 break
         graded = any(True for _ in self.db.collection("gradingResults")
                      .where("grader_id", "==", teacher_id).where("confirmed", "==", True).limit(1).stream())
-        return {"curriculum": curriculum, "graded": graded}
+        if not graded:
+            # A co-teacher may do the grading for a class this teacher owns; do not lock the analysis then.
+            for room in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+                if (room.to_dict() or {}).get("active") is not True:
+                    continue
+                for grant in self.db.collection("classTeacherGrants").where("class_id", "==", room.id).stream():
+                    if grant_is_active(grant.to_dict()):
+                        graded = True
+                        break
+                if graded:
+                    break
+        inquiry = any(True for _ in self.db.collection("inquiryActivities")
+                      .where("teacher_id", "==", teacher_id).limit(1).stream())
+        # Same set the course-design screen lists as "내 수업": own or shared-to-me plans, never the built-in one.
+        courses = any(not (s.to_dict() or {}).get("is_builtin")
+                      for s in self.db.collection("lessonTemplates").where("created_by", "==", teacher_id).stream())
+        if not courses:
+            for snap in self.db.collection("lessonTemplateEditors").where("teacher_id", "==", teacher_id).stream():
+                grant = snap.to_dict() or {}
+                if grant.get("active") is not True:
+                    continue
+                template = self.db.collection("lessonTemplates").document(grant.get("template_id") or "").get()
+                if template.exists and not (template.to_dict() or {}).get("is_builtin"):
+                    courses = True
+                    break
+        adaptive = any((s.to_dict() or {}).get("archived") is not True
+                       for s in self.db.collection("adaptiveDiagnosticPaths").where("owner_id", "==", teacher_id).stream())
+        return {"curriculum": curriculum, "graded": graded, "inquiry": inquiry, "courses": courses, "adaptive": adaptive}
 
     def archive_class(self, actor, payload):
         teacher_id = self._teacher(actor)
