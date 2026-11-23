@@ -3196,6 +3196,41 @@ class LearningSecurityUnitTests(unittest.TestCase):
                 self.assertEqual(len(list(self.db.collection("problems").stream())), before)
 
 
+    def test_CALHOLI_academic_schedules_are_date_only_and_teacher_only(self):
+        def save(**overrides):
+            payload = {"class_id": "class_1", "kind": "academic", "title": "여름방학",
+                       "academic_type": "vacation", "starts_on": "2026-07-24", "ends_on": "2026-08-16"}
+            payload.update(overrides)
+            return self.service.write(self.t_alice, "schedule-save", payload)
+
+        def status(**overrides):
+            with self.assertRaises(IdentityError) as caught:
+                save(**overrides)
+            return caught.exception.status
+
+        vacation = save()["entry"]
+        self.assertEqual((vacation["kind"], vacation["academic_type"]), ("academic", "vacation"))
+        self.assertEqual((vacation["starts_on"], vacation["ends_on"]), ("2026-07-24", "2026-08-16"))
+        for name in ("starts_at", "ends_at", "weekday", "period", "start_time", "end_time"):
+            self.assertIsNone(vacation[name])
+        one_day = save(title="개교기념일", academic_type="anniversary", starts_on="2026-10-05", ends_on=None)["entry"]
+        self.assertEqual(one_day["ends_on"], "2026-10-05")
+        self.assertEqual(status(starts_on="2026-08-16", ends_on="2026-07-24"), 400)
+        self.assertEqual(status(starts_on="2026-01-01", ends_on="2026-05-01"), 400)
+        self.assertEqual(save(title="딱 120일", starts_on="2026-01-01", ends_on="2026-04-30")["entry"]["ends_on"], "2026-04-30")
+        self.assertEqual(status(title="틀린 종류", academic_type="holiday"), 400)
+        self.assertEqual(status(), 409)
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_bob, "schedule-save", {
+                "class_id": "class_1", "kind": "academic", "title": "침입",
+                "academic_type": "other", "starts_on": "2026-10-05"})
+        teacher = self.service.read(self.t_alice, "schedules", {"class_id": ["class_1"]})
+        self.assertEqual(len([e for e in teacher["entries"] if e["kind"] == "academic"]), 3)
+        self.assertIn("academic", teacher["limits"]["kinds"])
+        student = self.service.read(self.s_charlie, "schedules", {})
+        self.assertEqual([e for e in student["entries"] if e["kind"] == "academic"], [])
+        self.assertNotIn("academic", student["limits"]["kinds"])
+
     def test_A03_weekly_timetable_and_dated_schedules_are_class_scoped(self):
         slot = self.service.write(self.t_alice, "schedule-save", {
             "class_id": "class_1", "kind": "timetable", "title": "과학",

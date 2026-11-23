@@ -9,7 +9,7 @@ import re
 import secrets
 import time
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from cloud import learning_analysis
@@ -61,8 +61,13 @@ ANONYMOUS_RATE_MAX_FAILURES = 40
 # attached to an existing class; they never modify assignments, inquiries, games,
 # or announcements. Timetable rows are weekly (weekday + period); dated rows hold
 # an explicit ISO timestamp and are never given a guessed date.
-SCHEDULE_KINDS = frozenset({'timetable', 'activity', 'game', 'inquiry'})
+SCHEDULE_KINDS = frozenset({'timetable', 'activity', 'game', 'inquiry', 'academic'})
 SCHEDULE_DATED_KINDS = frozenset({'activity', 'game', 'inquiry'})
+# CALHOLI: school-calendar days (vacation, closure, ...). Date-only, teacher-only.
+SCHEDULE_ALLDAY_KINDS = frozenset({'academic'})
+ACADEMIC_TYPES = frozenset({'vacation', 'closure', 'anniversary', 'term_start', 'term_end', 'other'})
+SCHEDULE_ACADEMIC_MAX_DAYS = 120
+SCHEDULE_DATE_PATTERN = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 SCHEDULE_MAX_PERIOD = 12
 SCHEDULE_TITLE_LIMIT = 120
 SCHEDULE_NOTE_LIMIT = 1000
@@ -217,6 +222,11 @@ class EssayFeatureMixin:
                 );
             ''')
 
+            existing_columns = {row['name'] for row in db.execute('PRAGMA table_info(essay_class_schedules)')}
+            for column in ('academic_type', 'starts_on', 'ends_on'):
+                if column not in existing_columns:
+                    db.execute('ALTER TABLE essay_class_schedules ADD COLUMN ' + column + ' TEXT')
+
     def problem_data(self, db, problem_id):
         result=super().problem_data(db,problem_id)
         result['attachments']=[dict(r) for r in db.execute('SELECT id,name,mime,sha256,length(content) AS bytes FROM essay_attachments WHERE problem_id=? ORDER BY created_at,id',(problem_id,))]
@@ -284,6 +294,18 @@ class EssayFeatureMixin:
             self.feature_error(label + '에는 시간대를 포함해 주세요.')
         return parsed.astimezone(timezone.utc).isoformat(timespec='seconds')
 
+    def _schedule_day(self, value, label, required=False):
+        if value in (None, ''):
+            if required:
+                self.feature_error(label + '을 입력해 주세요.')
+            return None
+        if not isinstance(value, str) or not SCHEDULE_DATE_PATTERN.match(value.strip()):
+            self.feature_error(label + '을 YYYY-MM-DD 형식으로 입력해 주세요.')
+        try:
+            return date.fromisoformat(value.strip())
+        except ValueError:
+            self.feature_error(label + '을 확인해 주세요.')
+
     def _schedule_view(self, row):
         item = dict(row)
         item.pop('owner_id', None)
@@ -332,21 +354,28 @@ class EssayFeatureMixin:
                         "WHERE m.student_id=? AND m.status='active' AND c.status='active' "
                         "ORDER BY c.created_at", (actor,))]
             if not class_ids:
-                return {'entries': [], 'classes': [], 'limits': self._schedule_limits()}
+                return {'entries': [], 'classes': [], 'limits': self._schedule_limits(teacher)}
             placeholders = ','.join('?' for _ in class_ids)
+            hide_allday = '' if teacher else " AND s.kind NOT IN ('academic')"  # teacher-only school days
             rows = [self._schedule_view(row) for row in db.execute(
                 "SELECT s.*,c.name AS class_name FROM essay_class_schedules s "
-                "JOIN classes c ON c.id=s.class_id WHERE s.class_id IN (" + placeholders + ") "
-                "ORDER BY s.kind,s.weekday,s.period,s.starts_at,s.created_at", class_ids)]
+                "JOIN classes c ON c.id=s.class_id WHERE s.class_id IN (" + placeholders + ")" + hide_allday +
+                " ORDER BY s.kind,s.weekday,s.period,s.starts_at,s.starts_on,s.created_at", class_ids)]
             rooms = [{'id': row['id'], 'name': row['name']} for row in db.execute(
                 "SELECT id,name FROM classes WHERE id IN (" + placeholders + ") ORDER BY created_at", class_ids)]
-        return {'entries': rows, 'classes': rooms, 'limits': self._schedule_limits()}
+        return {'entries': rows, 'classes': rooms, 'limits': self._schedule_limits(teacher)}
 
-    def _schedule_limits(self):
-        return {'max_period': SCHEDULE_MAX_PERIOD, 'title_limit': SCHEDULE_TITLE_LIMIT,
-                'note_limit': SCHEDULE_NOTE_LIMIT,
-                'kinds': sorted(SCHEDULE_KINDS),
-                'dated_kinds': sorted(SCHEDULE_DATED_KINDS)}
+    def _schedule_limits(self, teacher=True):
+        kinds = SCHEDULE_KINDS if teacher else SCHEDULE_KINDS - SCHEDULE_ALLDAY_KINDS
+        limits = {'max_period': SCHEDULE_MAX_PERIOD, 'title_limit': SCHEDULE_TITLE_LIMIT,
+                  'note_limit': SCHEDULE_NOTE_LIMIT,
+                  'kinds': sorted(kinds),
+                  'dated_kinds': sorted(SCHEDULE_DATED_KINDS)}
+        if teacher:
+            limits['allday_kinds'] = sorted(SCHEDULE_ALLDAY_KINDS)
+            limits['academic_types'] = sorted(ACADEMIC_TYPES)
+            limits['academic_max_days'] = SCHEDULE_ACADEMIC_MAX_DAYS
+        return limits
 
     def save_class_schedule(self, actor, payload):
         class_id = self.feature_text(payload.get('class_id'), '학급 ID', 64)
@@ -363,7 +392,19 @@ class EssayFeatureMixin:
 
         weekday = period = None
         start_time = end_time = starts_at = ends_at = activity_id = None
-        if kind == 'timetable':
+        academic_type = starts_on = ends_on = None
+        if kind == 'academic':
+            academic_type = payload.get('academic_type')
+            if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
+                self.feature_error('학사 일정의 세부 종류를 확인해 주세요.')
+            first_day = self._schedule_day(payload.get('starts_on'), '시작 날짜', True)
+            last_day = self._schedule_day(payload.get('ends_on'), '끝 날짜') or first_day
+            if last_day < first_day:
+                self.feature_error('끝 날짜는 시작 날짜와 같거나 이후여야 합니다.')
+            if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
+                self.feature_error('학사 일정은 최대 %d일까지 넣을 수 있습니다.' % SCHEDULE_ACADEMIC_MAX_DAYS)
+            starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
+        elif kind == 'timetable':
             if type(payload.get('weekday')) is not int or not 1 <= payload['weekday'] <= 7:
                 self.feature_error('요일을 월요일부터 일요일 사이에서 선택해 주세요.')
             if type(payload.get('period')) is not int or not 1 <= payload['period'] <= SCHEDULE_MAX_PERIOD:
@@ -394,7 +435,14 @@ class EssayFeatureMixin:
                     self.feature_error('수정할 일정을 찾을 수 없습니다.', 404)
                 if existing['class_id'] != class_id:
                     self.feature_error('일정의 학급을 변경할 수 없습니다.', 409)
-            if kind == 'timetable':
+            if kind == 'academic':
+                duplicate = db.execute(
+                    "SELECT id FROM essay_class_schedules WHERE class_id=? AND kind='academic' "
+                    "AND academic_type=? AND starts_on=? AND title=? AND id<>?",
+                    (class_id, academic_type, starts_on, title, entry_id or '')).fetchone()
+                if duplicate:
+                    self.feature_error('같은 날짜에 동일한 학사 일정이 이미 있습니다.', 409)
+            elif kind == 'timetable':
                 duplicate = db.execute(
                     "SELECT id FROM essay_class_schedules WHERE class_id=? AND kind='timetable' "
                     "AND weekday=? AND period=? AND id<>?",
@@ -413,16 +461,19 @@ class EssayFeatureMixin:
             if existing:
                 db.execute(
                     "UPDATE essay_class_schedules SET kind=?,title=?,weekday=?,period=?,start_time=?,"
-                    "end_time=?,starts_at=?,ends_at=?,activity_id=?,notes=?,updated_at=? WHERE id=?",
+                    "end_time=?,starts_at=?,ends_at=?,activity_id=?,notes=?,updated_at=?,"
+                    "academic_type=?,starts_on=?,ends_on=? WHERE id=?",
                     (kind, title, weekday, period, start_time, end_time, starts_at, ends_at,
-                     activity_id, notes, now, entry_id))
+                     activity_id, notes, now, academic_type, starts_on, ends_on, entry_id))
                 saved_id = entry_id
             else:
                 saved_id = uuid.uuid4().hex
                 db.execute(
-                    "INSERT INTO essay_class_schedules VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO essay_class_schedules (id,class_id,owner_id,kind,title,weekday,period,"
+                    "start_time,end_time,starts_at,ends_at,activity_id,notes,created_at,updated_at,"
+                    "academic_type,starts_on,ends_on) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (saved_id, class_id, actor, kind, title, weekday, period, start_time, end_time,
-                     starts_at, ends_at, activity_id, notes, now, now))
+                     starts_at, ends_at, activity_id, notes, now, now, academic_type, starts_on, ends_on))
             self._audit(db, actor, 'schedule_save', 'class', class_id,
                         {'schedule_id': saved_id, 'kind': kind})
             row = db.execute(

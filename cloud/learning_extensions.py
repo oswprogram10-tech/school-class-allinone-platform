@@ -17,7 +17,7 @@ import re
 import secrets
 import time
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from .identity import IdentityError, _digest, _email_key, _timestamp, grant_is_active
@@ -367,8 +367,13 @@ WORKSHEET_ANNOTATION_MAX_BODY = 2000
 WORKSHEET_ANNOTATION_MAX_PAGE = 500
 
 # A03 weekly timetable and dated activity schedules.
-SCHEDULE_KINDS = frozenset({"timetable", "activity", "game", "inquiry"})
+SCHEDULE_KINDS = frozenset({"timetable", "activity", "game", "inquiry", "academic"})
 SCHEDULE_DATED_KINDS = frozenset({"activity", "game", "inquiry"})
+# CALHOLI: school-calendar days (vacation, closure, ...). Date-only, teacher-only.
+SCHEDULE_ALLDAY_KINDS = frozenset({"academic"})
+ACADEMIC_TYPES = frozenset({"vacation", "closure", "anniversary", "term_start", "term_end", "other"})
+SCHEDULE_ACADEMIC_MAX_DAYS = 120
+SCHEDULE_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SCHEDULE_MAX_PERIOD = 12
 SCHEDULE_TITLE_LIMIT = 120
 SCHEDULE_NOTE_LIMIT = 1000
@@ -1634,11 +1639,26 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "end_time": data.get("end_time"),
             "starts_at": _iso(data.get("starts_at")),
             "ends_at": _iso(data.get("ends_at")),
+            "academic_type": data.get("academic_type"),
+            "starts_on": data.get("starts_on"),
+            "ends_on": data.get("ends_on"),
             "activity_id": data.get("activity_id"),
             "notes": data.get("notes", ""),
             "created_at": _iso(data.get("created_at")),
             "updated_at": _iso(data.get("updated_at")),
         }
+
+    def _schedule_day(self, value, label, required=False):
+        if value in (None, ""):
+            if required:
+                raise IdentityError(f"{label}을 입력해 주세요.", 400, "INVALID_REQUEST")
+            return None
+        if not isinstance(value, str) or not SCHEDULE_DATE_PATTERN.match(value.strip()):
+            raise IdentityError(f"{label}을 YYYY-MM-DD 형식으로 입력해 주세요.", 400, "INVALID_REQUEST")
+        try:
+            return date.fromisoformat(value.strip())
+        except ValueError:
+            raise IdentityError(f"{label}을 확인해 주세요.", 400, "INVALID_REQUEST")
 
     def _schedule_teacher_classes(self, actor):
         teacher_id = self._teacher(actor)
@@ -1705,22 +1725,32 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         for cid, room in rooms.items():
             for snap in (self.db.collection("classScheduleEntries")
                          .where("class_id", "==", cid).stream()):
+                data = snap.to_dict() or {}
+                if role == "student" and data.get("kind") in SCHEDULE_ALLDAY_KINDS:
+                    continue  # school-calendar days are a teacher-only view
                 entries.append(self._schedule_view(
-                    snap.id, snap.to_dict() or {}, (room or {}).get("name", "")))
+                    snap.id, data, (room or {}).get("name", "")))
         entries.sort(key=lambda item: (
             item.get("kind") or "", item.get("weekday") or 0, item.get("period") or 0,
-            str(item.get("starts_at") or ""), str(item.get("created_at") or "")))
+            str(item.get("starts_at") or ""), str(item.get("starts_on") or ""),
+            str(item.get("created_at") or "")))
+        kinds = SCHEDULE_KINDS if role == "teacher" else SCHEDULE_KINDS - SCHEDULE_ALLDAY_KINDS
+        limits = {
+            "max_period": SCHEDULE_MAX_PERIOD,
+            "title_limit": SCHEDULE_TITLE_LIMIT,
+            "note_limit": SCHEDULE_NOTE_LIMIT,
+            "kinds": sorted(kinds),
+            "dated_kinds": sorted(SCHEDULE_DATED_KINDS),
+        }
+        if role == "teacher":
+            limits["allday_kinds"] = sorted(SCHEDULE_ALLDAY_KINDS)
+            limits["academic_types"] = sorted(ACADEMIC_TYPES)
+            limits["academic_max_days"] = SCHEDULE_ACADEMIC_MAX_DAYS
         return {
             "entries": entries,
             "classes": [{"id": cid, "name": (room or {}).get("name", "")}
                         for cid, room in rooms.items()],
-            "limits": {
-                "max_period": SCHEDULE_MAX_PERIOD,
-                "title_limit": SCHEDULE_TITLE_LIMIT,
-                "note_limit": SCHEDULE_NOTE_LIMIT,
-                "kinds": sorted(SCHEDULE_KINDS),
-                "dated_kinds": sorted(SCHEDULE_DATED_KINDS),
-            },
+            "limits": limits,
         }
 
     def save_class_schedule(self, actor, payload):
@@ -1741,7 +1771,19 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
         weekday = period = None
         start_time = end_time = starts_at = ends_at = activity_id = None
-        if kind == "timetable":
+        academic_type = starts_on = ends_on = None
+        if kind == "academic":
+            academic_type = payload.get("academic_type")
+            if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
+                raise IdentityError("학사 일정의 세부 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+            first_day = self._schedule_day(payload.get("starts_on"), "시작 날짜", True)
+            last_day = self._schedule_day(payload.get("ends_on"), "끝 날짜") or first_day
+            if last_day < first_day:
+                raise IdentityError("끝 날짜는 시작 날짜와 같거나 이후여야 합니다.", 400, "INVALID_REQUEST")
+            if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
+                raise IdentityError(f"학사 일정은 최대 {SCHEDULE_ACADEMIC_MAX_DAYS}일까지 넣을 수 있습니다.", 400, "INVALID_REQUEST")
+            starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
+        elif kind == "timetable":
             if type(payload.get("weekday")) is not int or not 1 <= payload["weekday"] <= 7:
                 raise IdentityError("요일을 월요일부터 일요일 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
             if type(payload.get("period")) is not int or not 1 <= payload["period"] <= SCHEDULE_MAX_PERIOD:
@@ -1772,7 +1814,14 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             raise IdentityError("수정할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
         if existing_data and existing_data.get("class_id") != class_id:
             raise IdentityError("일정의 학급을 변경할 수 없습니다.", 409, "CONFLICT")
-        if kind == "timetable":
+        if kind == "academic":
+            for snap in (collection.where("class_id", "==", class_id)
+                         .where("kind", "==", "academic").stream()):
+                data = snap.to_dict() or {}
+                if (snap.id != entry_id and data.get("academic_type") == academic_type
+                        and data.get("starts_on") == starts_on and data.get("title") == title):
+                    raise IdentityError("같은 날짜에 동일한 학사 일정이 이미 있습니다.", 409, "CONFLICT")
+        elif kind == "timetable":
             for snap in (collection.where("class_id", "==", class_id)
                          .where("kind", "==", "timetable").stream()):
                 data = snap.to_dict() or {}
@@ -1802,6 +1851,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "end_time": end_time,
             "starts_at": starts_at,
             "ends_at": ends_at,
+            "academic_type": academic_type,
+            "starts_on": starts_on,
+            "ends_on": ends_on,
             "activity_id": activity_id,
             "notes": notes,
             "created_at": (existing_data or {}).get("created_at") or now,

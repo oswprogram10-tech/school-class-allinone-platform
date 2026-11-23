@@ -5357,6 +5357,9 @@ async function weeklyCalendarView(parent) {
   let scheduleEntries = [];
   let scheduleClasses = [];
   let editingScheduleId = null;
+  // CALHOLI: national holidays (bundled file) for the teacher calendar only.
+  let holidayData = null;
+  let holidays = new Map();
   // CALMONTH: the week/month/year switch exists only on the teacher page that loaded teacher-calendar.js.
   // Everyone else keeps the plain week view below, untouched.
   const teacherCal = role === 'teacher' && typeof window !== 'undefined' && window.TeacherCalendar ? window.TeacherCalendar : null;
@@ -5400,6 +5403,9 @@ async function weeklyCalendarView(parent) {
   add(controls,previous,today,next,range);
   const legend = el('div',null,{className:'week-calendar-legend'});
   [['assignment-start','과제 시작'],['assignment-due','과제 마감'],['task-due','일반 과제 마감'],['announcement','알림장 게시'],['timetable','시간표'],['schedule-game','게임 일정'],['schedule-inquiry','탐구 일정'],['schedule-activity','활동 일정']].forEach(([kind,label])=>{
+    legend.append(el('span',label,{className:'week-calendar-key week-calendar-key-'+kind}));
+  });
+  if (teacherCal) [['holiday','공휴일'],['academic','학사 일정']].forEach(([kind,label])=>{
     legend.append(el('span',label,{className:'week-calendar-key week-calendar-key-'+kind}));
   });
   const timetable = el('div',null,{className:'week-timetable'});
@@ -5447,7 +5453,10 @@ async function weeklyCalendarView(parent) {
     return read.acknowledged ? '다시 확인 필요' : '확인 필요';
   }
   function scheduleKindLabel(kind) {
-    return {timetable:'시간표',game:'게임 일정',inquiry:'탐구 일정',activity:'활동 일정'}[kind] || '일정';
+    return {timetable:'시간표',game:'게임 일정',inquiry:'탐구 일정',activity:'활동 일정',academic:'학사 일정'}[kind] || '일정';
+  }
+  function scheduleAcademicLabel(type) {
+    return {vacation:'방학',closure:'재량휴업일',anniversary:'개교기념일',term_start:'학기 시작',term_end:'학기 끝',other:'기타'}[type] || '학사 일정';
   }
   function scheduleClassList() {
     const seen = new Set();
@@ -5466,6 +5475,7 @@ async function weeklyCalendarView(parent) {
   const editorClass = field(editor,'학급','schedule_class_id','','select');
   const editorKind = field(editor,'종류','schedule_kind','','select');
   [['timetable','시간표'],['game','게임 일정'],['inquiry','탐구 일정'],['activity','활동 일정']]
+    .concat(teacherCal ? [['academic','학사 일정']] : [])
     .forEach(([value,label]) => option(editorKind,value,label));
   const editorName = field(editor,'제목·과목','schedule_title');
   const timetableFields = el('div',null,{className:'schedule-fields'});
@@ -5480,7 +5490,18 @@ async function weeklyCalendarView(parent) {
   const editorStartsAt = field(datedFields,'날짜·시작 시각','schedule_starts_at','','datetime-local');
   const editorEndsAt = field(datedFields,'날짜·종료 시각(선택)','schedule_ends_at','','datetime-local');
   const editorActivity = field(datedFields,'연결 활동 ID(선택)','schedule_activity_id');
-  add(editor,timetableFields,datedFields);
+  // CALHOLI: school-calendar days are date-only (vacation, closure, anniversary, term start/end).
+  const academicFields = el('div',null,{className:'schedule-fields'});
+  const editorAcademicType = field(academicFields,'세부 종류','schedule_academic_type','','select');
+  [['vacation','방학'],['closure','재량휴업일'],['anniversary','개교기념일'],['term_start','학기 시작'],['term_end','학기 끝'],['other','기타']]
+    .forEach(([value,label]) => option(editorAcademicType,value,label));
+  const editorStartsOn = field(academicFields,'시작 날짜','schedule_starts_on','','date');
+  const editorEndsOn = field(academicFields,'끝 날짜(비우면 시작 날짜와 같음)','schedule_ends_on','','date');
+  const allClassesBox = el('div',null,{className:'schedule-all-classes'});
+  const editorAllClasses = field(allClassesBox,'내 학급 모두에 넣기','schedule_all_classes',false,'checkbox');
+  editorAllClasses.checked = false;
+  add(academicFields,allClassesBox);
+  add(editor,timetableFields,datedFields,academicFields);
   const editorNotes = field(editor,'메모(선택)','schedule_notes','','textarea');
   const editorActions = el('div',null,{className:'schedule-editor-actions'});
   const saveScheduleButton = button('일정 저장',() => saveSchedule(), true);
@@ -5500,8 +5521,11 @@ async function weeklyCalendarView(parent) {
   }
   function syncScheduleFields() {
     const isTimetable = editorKind.value === 'timetable';
+    const isAcademic = editorKind.value === 'academic';
     timetableFields.hidden = !isTimetable;
-    datedFields.hidden = isTimetable;
+    datedFields.hidden = isTimetable || isAcademic;
+    academicFields.hidden = !isAcademic;
+    allClassesBox.hidden = !isAcademic || !!editingScheduleId;
     deleteScheduleButton.hidden = !editingScheduleId;
   }
   function resetScheduleEditor() {
@@ -5517,6 +5541,10 @@ async function weeklyCalendarView(parent) {
     editorStartsAt.value = '';
     editorEndsAt.value = '';
     editorActivity.value = '';
+    editorAcademicType.value = 'vacation';
+    editorStartsOn.value = '';
+    editorEndsOn.value = '';
+    editorAllClasses.checked = false;
     editorNotes.value = '';
     syncScheduleFields();
   }
@@ -5535,6 +5563,10 @@ async function weeklyCalendarView(parent) {
     editorStartsAt.value = scheduleLocalInput(entry?.starts_at);
     editorEndsAt.value = scheduleLocalInput(entry?.ends_at);
     editorActivity.value = entry?.activity_id || '';
+    editorAcademicType.value = entry?.academic_type || 'vacation';
+    editorStartsOn.value = entry?.starts_on || '';
+    editorEndsOn.value = entry?.ends_on && entry.ends_on !== entry.starts_on ? entry.ends_on : '';
+    editorAllClasses.checked = false;
     editorNotes.value = entry?.notes || '';
     syncScheduleFields();
     editor.hidden = false;
@@ -5547,9 +5579,40 @@ async function weeklyCalendarView(parent) {
       title:editorName.value.trim(), notes:editorNotes.value,
     };
     if (!payload.class_id) { notice('학급을 선택해 주세요.',true); return; }
+    if (kind === 'academic' && !payload.title) payload.title = scheduleAcademicLabel(editorAcademicType.value);
     if (!payload.title) { notice('제목·과목을 입력해 주세요.',true); return; }
     if (editingScheduleId) payload.id = editingScheduleId;
-    if (kind === 'timetable') {
+    if (kind === 'academic') {
+      const startsOn = editorStartsOn.value;
+      const endsOn = editorEndsOn.value || startsOn;
+      if (!startsOn) { notice('시작 날짜를 입력해 주세요.',true); return; }
+      const first = teacherCal ? teacherCal.parseDayKey(startsOn) : null;
+      const last = teacherCal ? teacherCal.parseDayKey(endsOn) : null;
+      if (!first || !last) { notice('시작 날짜와 끝 날짜를 확인해 주세요.',true); return; }
+      if (last.getTime() < first.getTime()) { notice('끝 날짜는 시작 날짜와 같거나 이후여야 합니다.',true); return; }
+      if (Math.round((Date.UTC(last.getFullYear(),last.getMonth(),last.getDate()) - Date.UTC(first.getFullYear(),first.getMonth(),first.getDate())) / 86400000) + 1 > 120) {
+        notice('학사 일정은 최대 120일까지 넣을 수 있습니다.',true); return;
+      }
+      payload.academic_type = editorAcademicType.value;
+      payload.starts_on = startsOn;
+      payload.ends_on = endsOn;
+      if (!editingScheduleId && editorAllClasses.checked) {
+        const rooms = scheduleClassList();
+        const failed = [];
+        let saved = 0;
+        for (const room of rooms) {
+          try { await api('schedule-save',{...payload,class_id:room.id}); saved += 1; }
+          catch (error) { failed.push(room.name); }
+        }
+        cancelScheduleButton.dataset.busy = 'false';
+        resetScheduleEditor();
+        await load();
+        notice(failed.length
+          ? '학사 일정을 ' + saved + '개 학급에 저장했습니다. 저장하지 못한 학급: ' + failed.join(', ')
+          : '학사 일정을 ' + saved + '개 학급에 저장했습니다.',failed.length > 0);
+        return;
+      }
+    } else if (kind === 'timetable') {
       payload.weekday = Number(editorWeekday.value);
       payload.period = Number(editorPeriod.value);
       if (editorStartTime.value) payload.start_time = editorStartTime.value;
@@ -5685,6 +5748,24 @@ async function weeklyCalendarView(parent) {
     });
     (Array.isArray(schedules) ? schedules : []).forEach(entry => {
       if (!entry || entry.kind === 'timetable') return;
+      if (entry.kind === 'academic') {
+        // CALHOLI: school-calendar days belong to the teacher calendar only; drawn as bands, not cards.
+        if (role !== 'teacher' || !teacherCal) return;
+        const first = teacherCal.parseDayKey(entry.starts_on);
+        const last = teacherCal.parseDayKey(entry.ends_on || entry.starts_on);
+        if (!first || !last || last.getTime() < first.getTime()) { missingCount.schedules += 1; return; }
+        const range = teacherCal.spanRange({start:first,end:last});
+        rows.push({
+          keyPrefix:'schedule:' + entry.id,
+          kind:'academic-' + (entry.academic_type || 'other'),
+          sourceLabel:'학사 일정',when:first,spanStart:first,spanEnd:last,
+          title:entry.title || scheduleAcademicLabel(entry.academic_type),
+          classId:entry.class_id || '',className:entry.class_name || classNameFor(entry.class_id),
+          status:scheduleAcademicLabel(entry.academic_type) + ' · ' + range,
+          scheduleId:entry.id,open:() => openScheduleEditor(entry),actionLabel:'일정 수정',
+        });
+        return;
+      }
       if (!addEvent(rows,{
         keyPrefix:'schedule:' + entry.id,
         kind:'schedule-' + entry.kind,sourceLabel:scheduleKindLabel(entry.kind),
@@ -5723,9 +5804,14 @@ async function weeklyCalendarView(parent) {
     const taskPromise = role === 'teacher' ? loadClassScoped('general-tasks') : api('general-tasks');
     const announcementPromise = role === 'teacher' ? loadClassScoped('announcements') : api('announcements');
     const schedulePromise = api('schedules');
-    const [assignmentResult,taskResult,announcementResult,scheduleResult] = await Promise.allSettled([
-      assignmentPromise,taskPromise,announcementPromise,schedulePromise]);
+    const holidayPromise = teacherCal ? teacherCal.loadHolidays() : Promise.resolve(null);
+    const [assignmentResult,taskResult,announcementResult,scheduleResult,holidayResult] = await Promise.allSettled([
+      assignmentPromise,taskPromise,announcementPromise,schedulePromise,holidayPromise]);
     if (stopped) return;
+    if (teacherCal && holidayResult.status === 'fulfilled' && holidayResult.value) {
+      holidayData = holidayResult.value;
+      holidays = teacherCal.holidayMap(holidayData);
+    }
     if (assignmentResult.status === 'rejected') {
       errors.push('과제 일정을 불러오지 못했습니다: ' + (assignmentResult.reason?.message || '알 수 없는 오류'));
     }
@@ -5763,6 +5849,15 @@ async function weeklyCalendarView(parent) {
     missing = built.missingCount;
     loading = false;
     renderView();
+  }
+  // School-calendar spans are not cards: counts, day lists and the week list use these.
+  function plainEvents() { return events.filter(event => !event.spanStart); }
+  function dayTagsFor(day) {
+    const tags = [];
+    const holiday = holidays.get(weeklyCalendarDayKey(day));
+    if (holiday) tags.push({text:holiday.name,kind:'holiday',label:'공휴일 ' + holiday.name});
+    if (teacherCal) teacherCal.spansOnDay(teacherCal.academicSpans(events),day).forEach(span => tags.push({text:span.title,kind:'academic',label:'학사 일정 ' + span.title}));
+    return tags;
   }
   function eventCard(event) {
     const item = el('article',null,{className:'week-event week-event-'+event.kind});
@@ -5914,7 +6009,7 @@ async function weeklyCalendarView(parent) {
     }
     range.textContent = year + '년 ' + (month + 1) + '월';
     const from = new Date(year,month,1).getTime(), to = new Date(year,month + 1,1).getTime();
-    const monthEvents = events.filter(event => event.when.getTime() >= from && event.when.getTime() < to);
+    const monthEvents = plainEvents().filter(event => event.when.getTime() >= from && event.when.getTime() < to);
     const countOf = kind => monthEvents.filter(event => event.kind === kind).length;
     summary.textContent = loading
       ? '저장된 일정을 확인하는 중입니다.'
@@ -5923,7 +6018,7 @@ async function weeklyCalendarView(parent) {
         + ' · 게임 일정 ' + countOf('schedule-game') + ' · 탐구 일정 ' + countOf('schedule-inquiry')
         + ' · 활동 일정 ' + countOf('schedule-activity') + ' · 주간 시간표 ' + scheduleEntries.filter(entry => entry.kind === 'timetable').length + '칸';
     teacherCal.renderMonth(monthGrid,{
-      year, month, events: loading ? [] : events, today: new Date(),
+      year, month, events: loading ? [] : events, holidays, today: new Date(),
       selectedKey: weeklyCalendarDayKey(selectedDay), focusKey, el,
       onSelectDay: day => {
         selectedDay = new Date(day.getFullYear(),day.getMonth(),day.getDate());
@@ -5954,7 +6049,7 @@ async function weeklyCalendarView(parent) {
     const schoolYear = teacherCal.schoolYearOf(cursor);
     range.textContent = schoolYear + '학년도 (' + schoolYear + '년 3월 – ' + (schoolYear + 1) + '년 2월)';
     const from = new Date(schoolYear,2,1).getTime(), to = new Date(schoolYear + 1,2,1).getTime();
-    const yearEvents = events.filter(event => event.when.getTime() >= from && event.when.getTime() < to);
+    const yearEvents = plainEvents().filter(event => event.when.getTime() >= from && event.when.getTime() < to);
     const countOf = kind => yearEvents.filter(event => event.kind === kind).length;
     summary.textContent = loading
       ? '저장된 일정을 확인하는 중입니다.'
@@ -5963,7 +6058,7 @@ async function weeklyCalendarView(parent) {
         + ' · 게임 일정 ' + countOf('schedule-game') + ' · 탐구 일정 ' + countOf('schedule-inquiry')
         + ' · 활동 일정 ' + countOf('schedule-activity') + ' · 주간 시간표 ' + scheduleEntries.filter(entry => entry.kind === 'timetable').length + '칸';
     teacherCal.renderYear(yearView,{
-      schoolYear, events: loading ? [] : events, today: new Date(), focusKey, el,
+      schoolYear, events: loading ? [] : events, holidays, holidayData: loading ? null : holidayData, today: new Date(), focusKey, el,
       onOpenMonth: (year,month) => openMonthOf(year,month,null),
       onOpenDay: day => openMonthOf(day.getFullYear(),day.getMonth(),day),
       onMoveYear: (step,day) => {
@@ -6020,10 +6115,21 @@ async function weeklyCalendarView(parent) {
         button('과제 열기',bar.startEvent.open,true));
       side.append(line);
     });
-    const dayEvents = loading ? [] : events.filter(event => weeklyCalendarDayKey(event.when) === key);
+    const dayEvents = loading ? [] : plainEvents().filter(event => weeklyCalendarDayKey(event.when) === key);
+    // CALHOLI: the holiday and school-calendar lines come first.
+    const holiday = loading ? null : holidays.get(key);
+    if (holiday) side.append(el('p','공휴일 · ' + holiday.name + (holiday.substitute ? ' (대체공휴일)' : ''),{className:'tcal-side-holiday'}));
+    const daySpans = loading ? [] : teacherCal.spansOnDay(teacherCal.academicSpans(events),selectedDay);
+    daySpans.forEach(span => {
+      const line = el('div',null,{className:'tcal-side-academic'});
+      line.append(
+        el('p','학사 일정 · ' + span.title + ' · ' + teacherCal.academicTypeLabel(span.type) + ' · ' + teacherCal.spanRange(span),{className:'tcal-side-bar-text'}),
+        button('일정 수정',span.event.open,true));
+      side.append(line);
+    });
     const list = el('div',null,{className:'week-calendar-day-events'});
     if (loading) list.append(el('p','일정을 불러오는 중입니다.',{className:'week-calendar-empty'}));
-    else if (!dayEvents.length && !covering.length) list.append(el('p','저장된 일정 없음',{className:'week-calendar-empty'}));
+    else if (!dayEvents.length && !covering.length && !holiday && !daySpans.length) list.append(el('p','저장된 일정 없음',{className:'week-calendar-empty'}));
     else dayEvents.forEach(event => list.append(eventCard(event)));
     side.append(list);
   }
@@ -6036,7 +6142,7 @@ async function weeklyCalendarView(parent) {
     const startMs = start.getTime();
     const end = new Date(start.getFullYear(),start.getMonth(),start.getDate() + 7);
     const endMs = end.getTime();
-    const weekEvents = events.filter(event => event.when.getTime() >= startMs && event.when.getTime() < endMs);
+    const weekEvents = plainEvents().filter(event => event.when.getTime() >= startMs && event.when.getTime() < endMs);
     renderTimetable();
     const todayKey = weeklyCalendarDayKey(new Date());
     const weekdayNames = ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
@@ -6057,7 +6163,19 @@ async function weeklyCalendarView(parent) {
       } else {
         dayEvents.forEach(event => list.append(eventCard(event)));
       }
-      add(dayBox,heading,list);
+      add(dayBox,heading);
+      // CALHOLI (teacher week only): holiday and school-calendar names under the weekday heading.
+      const tags = teacherCal && !loading ? dayTagsFor(day) : [];
+      if (tags.length) {
+        const tagBox = el('p',null,{className:'tcal-week-tags'});
+        tags.forEach(tag => {
+          const node = el('span',tag.text,{className:'tcal-week-tag tcal-week-tag-' + tag.kind});
+          node.setAttribute('aria-label',tag.label);
+          tagBox.append(node);
+        });
+        dayBox.append(tagBox);
+      }
+      dayBox.append(list);
       grid.append(dayBox);
     }
     const startCount = weekEvents.filter(event => event.kind === 'assignment-start').length;
