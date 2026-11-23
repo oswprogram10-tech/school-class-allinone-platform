@@ -276,6 +276,26 @@ const TEACHER_NAV_LAYOUT = {
   records:['statistics','stage4'],
   settings:['setup','records','/notifications.html','u:settings']
 };
+// Step numbers for the '수업 자료' group, in preparation order.
+const TEACHER_NAV_STEPS = { curriculum:1, problems:2, 'u:inquiry':3 };
+// What must exist before an item opens. Keys follow TEACHER_NAV_LAYOUT. The menu and the
+// '오늘' screen read this one table; the server still decides what is allowed.
+const TEACHER_NAV_NEEDS = {
+  problems:['curriculumOrLater'],
+  'u:inquiry':['problems'],
+  courses:['problems'],
+  assignments:['problems'],
+  'u:adaptive-diagnostics':['curriculum','problems'],
+  statistics:['graded']
+};
+// Why an unmet need keeps an item shut, and which menu item to open first.
+const TEACHER_NAV_WHY = {
+  curriculumOrLater:{reason:"교육과정 자료를 넣거나 '나중에 하기'를 누르면 열려요", open:'curriculum'},
+  problems:{reason:'문항을 1개 이상 만들면 열려요', open:'problems'},
+  curriculum:{reason:'교육과정 자료를 넣으면 열려요', open:'curriculum'},
+  graded:{reason:'채점을 1건 이상 확정하면 열려요', open:'assignments'}
+};
+const TEACHER_NAV_STATE_TEXT = { done:'완료', todo:'할 차례', later:'나중에', locked:'잠김' };
 const TEACHER_NAV_RENAME = {
   'u:attendance':'출결 참고', 'u:interactive-materials':'퀘스트 제작기'
 };
@@ -310,6 +330,113 @@ function arrangeTeacherNav(groups){
       .map(row => row[2]);
   });
   return groups;
+}
+// Pure decision for one menu item. facts = {loaded, problems, curriculum, graded, later}.
+// Until the facts are loaded (or when reading them failed) nothing is locked: a wrong
+// guess must leave the teacher able to work, not shut out.
+function teacherNavGate(keys, facts){
+  const list = Array.isArray(keys) ? keys : [];
+  const f = facts || {};
+  const stepKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_STEPS, key));
+  const result = {step: stepKey === undefined ? null : TEACHER_NAV_STEPS[stepKey], state:null, reason:'', needKey:null};
+  if(f.loaded !== true) return result;
+  const has = {
+    problems: Number(f.problems) >= 1,
+    curriculum: f.curriculum === true,
+    graded: f.graded === true,
+    later: f.later === true
+  };
+  const met = need => need === 'curriculumOrLater' ? has.curriculum || has.later || has.problems : has[need];
+  const needKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_NEEDS, key));
+  if(needKey !== undefined){
+    const missing = TEACHER_NAV_NEEDS[needKey].find(need => !met(need));
+    if(missing){
+      result.state = 'locked';
+      result.reason = TEACHER_NAV_WHY[missing].reason;
+      result.needKey = TEACHER_NAV_WHY[missing].open;
+      return result;
+    }
+  }
+  if(stepKey === 'curriculum') result.state = has.curriculum ? 'done' : has.later ? 'later' : 'todo';
+  else if(stepKey === 'problems') result.state = has.problems ? 'done' : 'todo';
+  return result;
+}
+// Teacher readiness (server: teacher-readiness). 'later' lives only in this browser.
+let teacherReadiness = {loaded:false, curriculum:false, graded:false};
+let teacherReadinessAt = 0, navRepaintPending = false;
+const curriculumLaterMemory = new Set();
+function curriculumLaterKey(){ return 'thinkgrow-curriculum-later:' + (user && user.id); }
+function readCurriculumLater(){
+  if(!user || !user.id) return false;
+  if(curriculumLaterMemory.has(user.id)) return true;
+  try { return localStorage.getItem(curriculumLaterKey()) === '1'; } catch { return false; }
+}
+function saveCurriculumLater(){
+  if(!user || !user.id) return;
+  curriculumLaterMemory.add(user.id);
+  try { localStorage.setItem(curriculumLaterKey(), '1'); } catch { /* kept for this session only */ }
+}
+function teacherNavFacts(){
+  return {loaded:teacherReadiness.loaded, problems:Array.isArray(problems) ? problems.length : 0,
+    curriculum:teacherReadiness.curriculum, graded:teacherReadiness.graded, later:readCurriculumLater()};
+}
+function teacherItemGate(item){ return teacherNavGate(teacherNavKeys(item), teacherNavFacts()); }
+// A repaint that arrives while a menu panel is open waits for it to close: the panel is
+// measured once when it opens.
+function requestNavRepaint(){
+  if(role !== 'teacher') return;
+  if(primaryNavOpen){ navRepaintPending = true; return; }
+  renderPrimaryNav();
+}
+function flushNavRepaint(){
+  if(!navRepaintPending) return;
+  setTimeout(() => {
+    if(!navRepaintPending || primaryNavOpen) return;
+    navRepaintPending = false;
+    renderPrimaryNav();
+  }, 240);
+}
+async function loadTeacherReadiness({repaint = true} = {}){
+  if(role !== 'teacher') return;
+  teacherReadinessAt = Date.now();
+  const before = JSON.stringify(teacherReadiness);
+  try {
+    const result = await api('teacher-readiness');
+    teacherReadiness = {loaded:true, curriculum:result?.curriculum === true, graded:result?.graded === true};
+  } catch {
+    teacherReadiness = {loaded:false, curriculum:false, graded:false};
+  }
+  if(repaint && JSON.stringify(teacherReadiness) !== before) requestNavRepaint();
+}
+function topicParticle(text){
+  const word = String(text || '').trim();
+  const code = word.charCodeAt(word.length - 1) - 0xAC00;
+  return code >= 0 && code < 11172 ? (code % 28 ? '은' : '는') : '은(는)';
+}
+function findTeacherNavTarget(key){
+  for(const group of (arrangeTeacherNav(teacherNavGroups()) || [])){
+    for(const item of (group.items || [])){
+      if(teacherNavKeys(item).includes(key)) return {item, group};
+    }
+  }
+  return null;
+}
+async function showTeacherLockGuide(label, gate){
+  const found = findTeacherNavTarget(gate.needKey);
+  const ok = await appConfirm(`'${label}'${topicParticle(label)} 아직 잠겨 있어요. ${gate.reason}.`,
+    {title:'먼저 할 일이 있어요', okLabel:found ? found.item.label + ' 열기' : '확인'});
+  if(ok && found) await openTeacherItem(found.item, found.group);
+}
+// Opens an item unless it is locked; a locked one shows the guide instead.
+async function openTeacherItem(item, group){
+  const gate = teacherItemGate(item);
+  if(gate.state === 'locked') return showTeacherLockGuide(item.label, gate);
+  return teacherHeroOpen(item, group);
+}
+async function openTeacherView(label, view){
+  const gate = teacherNavGate([view], teacherNavFacts());
+  if(gate.state === 'locked') return showTeacherLockGuide(label, gate);
+  return render(view);
 }
 function studentNavGroups(){
   const groups = [
@@ -637,14 +764,28 @@ function studentMetroDecorate(){
 }
 function primaryNavItem(item, group, index){
   const active = item.label === navContext.label;
+  const gate = role === 'teacher' ? teacherItemGate(item) : null;
+  const locked = !!gate && gate.state === 'locked';
   const appendContent = element => {
-    element.append(el('span', item.label, {className:'nav-item-label'}));
-    if(item.description) {
-      const description = el('span', item.description, {className:'nav-item-description'});
+    const label = el('span', item.label, {className:'nav-item-label'});
+    if(gate && (gate.step || gate.state)){
+      const head = el('span', null, {className:'nav-item-head'});
+      if(gate.step) head.append(el('span', String(gate.step), {className:'nav-item-step is-' + (gate.state || 'open')}));
+      head.append(label);
+      if(gate.state) head.append(el('span', TEACHER_NAV_STATE_TEXT[gate.state], {className:'nav-item-state is-' + gate.state}));
+      element.append(head);
+    } else element.append(label);
+    if(locked){
+      element.classList.add('is-locked');
+      element.setAttribute('aria-disabled', 'true');
+    }
+    const note = locked ? '잠김 · ' + gate.reason : item.description;
+    if(note) {
+      const description = el('span', note, {className:'nav-item-description'});
       description.id = `nav-description-${role}-${group.id}-${index}`;
       element.append(description);
       element.setAttribute('aria-describedby', description.id);
-      element.setAttribute('title', item.description);
+      element.setAttribute('title', note);
     }
     element.setAttribute('aria-label', item.label);
     if(active) element.setAttribute('aria-current','page');
@@ -669,6 +810,10 @@ function primaryNavItem(item, group, index){
   action.addEventListener('click', async () => {
     closePrimaryNav();
     try {
+      if(role === 'teacher'){
+        const now = teacherItemGate(item);
+        if(now.state === 'locked'){ await showTeacherLockGuide(item.label, now); return; }
+      }
       if(item.view) await render(item.view);
       else if(item.utility) await openUtilityPanel(item.utility, group.label, item.label);
     } catch(error) {
@@ -687,6 +832,7 @@ function renderPrimaryNav(){
     hidePrimaryNav();
     return;
   }
+  navRepaintPending = false;
   closePrimaryNav({immediate:true});
   nav.replaceChildren();
   const groups = role === 'student' ? studentNavGroups() : arrangeTeacherNav(teacherNavGroups());
@@ -910,6 +1056,7 @@ function closePrimaryNav({focus = false, immediate = false, switching = false} =
     }, 190);
     navHideTimers.set(previous.menu, timer);
   }
+  if(typeof flushNavRepaint === 'function') flushNavRepaint();
 }
 function hidePrimaryNav(){
   closePrimaryNav({immediate:true});
@@ -1679,6 +1826,12 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   }
   offlineSession=false;
   if(role==='student'&&offlineReady()){syncOfflineDrafts().catch(()=>{});refreshOfflineCourses().catch(()=>{});}
+  if(role==='teacher'){
+    // The menu needs these before its first paint; do not wait more than 2 seconds for them.
+    let waitTimer;
+    await Promise.race([loadTeacherReadiness({repaint:false}), new Promise(resolve=>{waitTimer=setTimeout(resolve,2000);})]);
+    clearTimeout(waitTimer);
+  }
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='student'&&currentView==='dashboard')currentView='student-start';
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof problemShareSections==='function'))currentView='problems';
@@ -2020,7 +2173,10 @@ async function studentPicturePasswordView(parent){
 }
 async function render(view=currentView) {
   await leaveCurrentView(); currentView=view;
-  if(role==='teacher') setNavContextForView(view);
+  if(role==='teacher'){
+    setNavContextForView(view);
+    if(Date.now() - teacherReadinessAt > 15000) loadTeacherReadiness();
+  }
   else if(role==='student') setNavContext('내 수업',view==='calendar'?'주간 일정':view==='student-courses'?'수업·차시':'과제 목록');
   renderPrimaryNav();
   const root=$('workspace'); root.replaceChildren();
@@ -2077,7 +2233,7 @@ function teacherSiteHero(parent){
     .forEach(text => bullets.append(el('li', text)));
   const pills = el('div', null, {className:'teacher-hero-pills'});
   const pill = (label, view, solid) => {
-    const b = button(label, () => render(view), !solid);
+    const b = button(label, () => openTeacherView(label, view), !solid);
     b.className = 'teacher-hero-pill' + (solid ? ' is-solid' : '');
     return b;
   };
@@ -2095,7 +2251,7 @@ function teacherSiteHero(parent){
   const clock = el('span', '', {className:'teacher-hero-clock'});
   const status = el('button', '', {type:'button', className:'teacher-hero-status'});
   status.setAttribute('aria-live', 'polite');
-  status.onclick = () => Promise.resolve().then(() => render('assignments')).catch(showError);
+  status.onclick = () => Promise.resolve().then(() => openTeacherView('과제 내기·채점', 'assignments')).catch(showError);
   top.append(clock, status);
   const picker = document.querySelector?.('#workspace .workspace-toolbar .class-picker');
   if(picker) top.append(picker);
@@ -2131,9 +2287,15 @@ function teacherSiteHero(parent){
       tool.setAttribute('aria-label', item.label + (item.description ? ' — ' + item.description : ''));
       tool.title = item.description || item.label;
       tool.append(el('span', Array.from(item.label)[0] || '·', {className:'teacher-hero-dock-icon'}), el('span', item.label, {className:'teacher-hero-dock-label'}));
+      const gate = teacherItemGate(item);
       const count = badgeFor(item);
-      if(count > 0) tool.append(el('span', count > 99 ? '99+' : String(count), {className:'teacher-hero-badge'}));
-      tool.onclick = () => Promise.resolve().then(() => teacherHeroOpen(item, group)).catch(showError);
+      if(gate.state === 'locked'){
+        tool.classList.add('is-locked');
+        tool.setAttribute('aria-disabled', 'true');
+        tool.title = '잠김 · ' + gate.reason;
+        tool.append(el('span', '잠김', {className:'teacher-hero-badge'}));
+      } else if(count > 0) tool.append(el('span', count > 99 ? '99+' : String(count), {className:'teacher-hero-badge'}));
+      tool.onclick = () => Promise.resolve().then(() => openTeacherItem(item, group)).catch(showError);
       dock.append(tool);
     });
     const summary = el('div', null, {className:'teacher-hero-card'});

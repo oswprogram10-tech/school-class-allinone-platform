@@ -93,6 +93,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "offline-key",
     "memberships",
     "archived-classes",
+    "teacher-readiness",
     "audit",
     "privacy-requests",
     "compare",
@@ -543,6 +544,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.get_memberships(actor)
         if action == "archived-classes":
             return self.get_archived_classes(actor)
+        if action == "teacher-readiness":
+            return self.get_teacher_readiness(actor)
         if action == "audit":
             return self.get_audit_logs(actor)
         if action == "privacy-requests":
@@ -1891,6 +1894,19 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 results.append({"id": snap.id, "name": doc.get("name", "")})
         results.sort(key=lambda item: item["name"])
         return results
+
+    def get_teacher_readiness(self, actor):
+        """Two booleans for the teacher menu's step locks. Reads only; never returns documents."""
+        teacher_id = self._teacher(actor)
+        curriculum = False
+        for snap in self.db.collection("curriculumReleases").where("owner_id", "==", teacher_id).stream():
+            doc = snap.to_dict() or {}
+            if doc.get("archived") is not True and (doc.get("document") or {}).get("review_status") != "unverified":
+                curriculum = True
+                break
+        graded = any(True for _ in self.db.collection("gradingResults")
+                     .where("grader_id", "==", teacher_id).where("confirmed", "==", True).limit(1).stream())
+        return {"curriculum": curriculum, "graded": graded}
 
     def archive_class(self, actor, payload):
         teacher_id = self._teacher(actor)

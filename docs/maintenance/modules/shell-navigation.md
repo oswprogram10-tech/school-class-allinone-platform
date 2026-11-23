@@ -38,6 +38,7 @@ related_checks: [tests/test_essay_browser.js, tests/test_essay_assets.py, tests/
 | 작업 유형 | 편집 원본·심볼 | 함께 확인할 경계 / 검사 |
 |---|---|---|
 | 메뉴 구성 | [essay.js](../../../학생용_프로그램/essay.js) `teacherNavGroups`, `studentNavGroups`, `renderPrimaryNav` | 양 역할 메뉴 및 [화면 시험](../../../tests/test_essay_browser.js). 열린 위쪽 메뉴는 창 스크롤·크기 변경 시 닫힘 |
+| 교사 메뉴 단계·잠금 | [essay.js](../../../학생용_프로그램/essay.js) `TEACHER_NAV_STEPS`·`TEACHER_NAV_NEEDS`·`teacherNavGate`, `loadTeacherReadiness`, `primaryNavItem` | 판정은 저장된 자료(`teacher-readiness`: 교실 PC `essay_curriculum.py`, 온라인 `learning_extensions.py`)와 문항 수로만 한다. 읽기 전·실패 때는 잠그지 않는다. '나중에 하기'는 localStorage `thinkgrow-curriculum-later:<user.id>`에만 둔다. 잠금은 화면 안내이며 서버 거절 규칙은 그대로다. 메뉴 판이 열려 있으면 다시 그리기는 닫힐 때 한다. [시험](../../../tests/test_menu_m2.js) |
 | 화면 전환 | 같은 파일 `leaveCurrentView`, `render`, `navigateTo` | 위 계약; 학급 변경과 저장 실패 경로 |
 | 답안·채점 이탈 | 같은 파일 `studentAnswer`, `gradeView` | 저장 guard·타이머/리스너 정리; [오프라인 시험](../../../tests/test_essay_offline.js) |
 | 분리된 화면 | [essay-picture-password.js](../../../학생용_프로그램/essay-picture-password.js) `mountPicturePasswordScreen` | 의존성은 인자로만 받고 `{dispose, ready}` 반환; 떠난 뒤 늦은 응답 무시. [시험](../../../tests/test_picture_password_ui.js) |

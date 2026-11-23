@@ -44,9 +44,22 @@ function downloadCurriculumExample(){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
+// Shown only to a teacher with no curriculum file and no problems yet (MENU-M2).
+function curriculumLaterCard(parent){
+  if(!teacherReadiness.loaded||teacherReadiness.curriculum||problems.length>0)return;
+  const box=card(parent,'교육과정 자료는 나중에 넣어도 됩니다');box.classList.add('curriculum-later-card');
+  if(readCurriculumLater()){
+    add(box,el('p','교육과정 자료를 건너뛴 상태입니다. 여기서 자료를 넣으면 적응형 진단과 성취기준별 분석이 열립니다.'));
+    return;
+  }
+  add(box,el('p','교육과정 자료는 나중에 넣어도 됩니다. 건너뛰면 적응형 진단과 성취기준별 분석만 잠기고, 문항을 만들면 나머지는 열립니다.'),
+    button('나중에 하기',async()=>{saveCurriculumLater();requestNavRepaint();await render('problems');}));
+}
+
 async function curriculumView(parent){
   const initial=await api('curriculum');
   const hasReleases=Array.isArray(initial.releases)&&initial.releases.length>0;
+  curriculumLaterCard(parent);
   const box=card(parent,'교육과정 자료');
   add(box,el('p','검수한 자료를 가져오면 문제 출제 화면에서 성취기준을 검색하고 연결할 수 있습니다.'),
     curriculumTeacherResponsibilityNotice());
@@ -74,7 +87,8 @@ async function curriculumView(parent){
     const responsibility=field(area,'자료를 직접 준비했고 출처·개정판·내용 정확성·이용 권리를 확인했으며, 등록·수업 사용 책임이 본인에게 있음을 확인합니다','catalogResponsibility','','checkbox');
     const save=button('검수한 교육과정 저장',async()=>{if(!preview||!reviewed.checked||!responsibility.checked)throw Error('원문과 이용 조건을 검수하고 자료 등록·사용 책임을 확인해 주세요.');
       const result=await api('curriculum-import',{package:proposed.package,preview_hash:proposed.preview_hash,reviewed:true});
-      await curriculumViewReload();notice(result.created?'교육과정 자료를 저장했습니다.':'이미 저장한 같은 자료입니다.');
+      await loadTeacherReadiness();await curriculumViewReload();
+      notice(result.created?'교육과정 자료를 저장했습니다.'+(problems.length>0?' 이미 만든 문항에 성취기준을 연결하면 학습 분석에 잡힙니다.':''):'이미 저장한 같은 자료입니다.');
     });
     const updateSaveState=()=>{save.disabled=!(reviewed.checked&&responsibility.checked);};
     reviewed.onchange=responsibility.onchange=updateSaveState;updateSaveState();area.append(save);
@@ -86,7 +100,7 @@ async function curriculumView(parent){
   initial.releases.filter(r=>!r.archived).forEach(r=>option(release,r.id,r.document.title+' · '+r.document.edition));
   const catalogList=card(box,'가져온 개정판');initial.releases.forEach(r=>{const row=el('div');add(row,el('p',r.document.title+' · '+r.document.edition+' · '+(r.archived?'보관됨':'사용 중')),
     el('p','자료 상태: '+curriculumStatusText(r.document),{className:'curriculum-status'+(curriculumStatusWarning(r.document)?' is-warning':'')}),
-    button(r.archived?'이 개정판 다시 사용':'이 개정판 보관',async()=>{if(!await appConfirm('이미 배포한 과제는 유지됩니다. 교육과정 자료의 사용 상태를 바꿀까요?',{okLabel:r.archived?'다시 사용':'보관'}))return;await api('curriculum-archive',{id:r.id,archived:!r.archived});await curriculumViewReload();},true));catalogList.append(row);});
+    button(r.archived?'이 개정판 다시 사용':'이 개정판 보관',async()=>{if(!await appConfirm('이미 배포한 과제는 유지됩니다. 교육과정 자료의 사용 상태를 바꿀까요?',{okLabel:r.archived?'다시 사용':'보관'}))return;await api('curriculum-archive',{id:r.id,archived:!r.archived});await loadTeacherReadiness();await curriculumViewReload();},true));catalogList.append(row);});
     async function search(offset=0){const result=await api('curriculum?'+new URLSearchParams({query:query.value,subject:subject.value,grade_band:grade.value,release_id:release.value,offset:String(offset)}));
     rows.replaceChildren(el('p','총 '+result.total+'개 · '+(result.total?offset+1:0)+'번째부터'));
     result.standards.forEach(s=>{const row=card(rows,s.code+' · '+s.subject+' · '+s.grade_band);add(row,el('p',s.body),el('p',s.content_area+' · '+s.release.edition+' · '+s.source_location),el('p','자료 상태: '+curriculumStatusText(s.release),{className:'curriculum-status'+(curriculumStatusWarning(s.release)?' is-warning':'')}));});

@@ -7480,3 +7480,44 @@ body.theme-high-contrast .tg-theme-switch:focus-visible { outline: 2px solid var
 .s4-dangerbox { background: var(--tg-danger-soft); border: 1px solid var(--tg-danger); }
 .s4-feedback { color: var(--tg-focus); }
 
+
+/* MENU-M2: step number, state and lock on teacher menu items. Same row as the name, so the
+   item keeps its height (the menu panel is measured once when it opens). Existing tokens only. */
+.nav-item-head { display: flex; align-items: center; gap: 6px; min-width: 0; height: 1.215em; }
+.nav-item-head .nav-item-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item-step {
+  flex: none; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.667em; height: 1.667em; border-radius: 50%; border: 1px solid var(--tg-line-strong);
+  color: var(--tg-text); font-size: 0.72em; font-weight: 700; line-height: 1;
+}
+.nav-item-step.is-done { background: var(--tg-accent-soft); border-color: var(--tg-accent-text); color: var(--tg-accent-text); }
+.nav-item-step.is-todo { background: var(--tg-text); border-color: var(--tg-text); color: var(--tg-bg); }
+.nav-item-step.is-later { background: var(--tg-warning-soft); border-color: var(--tg-warning); color: var(--tg-warning); }
+.nav-item-step.is-locked { color: var(--tg-text-muted); }
+.nav-item-state {
+  flex: none; box-sizing: border-box; padding: 2px 7px; border: 1px solid var(--tg-line-strong); border-radius: 9999px;
+  color: var(--tg-text-muted); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap;
+}
+.nav-item-state.is-done { background: var(--tg-accent-soft); border-color: transparent; color: var(--tg-accent-text); }
+.nav-item-state.is-todo { background: var(--tg-text); border-color: transparent; color: var(--tg-bg); }
+.nav-item-state.is-later { background: var(--tg-warning-soft); border-color: transparent; color: var(--tg-warning); }
+.nav-item.is-locked .nav-item-label,
+.nav-item.is-locked .nav-item-description { opacity: .72; }
+.teacher-hero-dock-item.is-locked .teacher-hero-dock-icon,
+.teacher-hero-dock-item.is-locked .teacher-hero-dock-label { opacity: .6; }
+.teacher-hero-dock-item.is-locked .teacher-hero-badge {
+  background: var(--tg-surface); color: var(--tg-text); border: 1px solid var(--tg-line-strong); box-sizing: border-box; line-height: 18px;
+}
+body.theme-high-contrast .nav-item-step,
+body.theme-high-contrast .nav-item-state { background: #111 !important; border: 1px solid #ffff00 !important; color: #fff !important; }
+body.theme-high-contrast .nav-item-step.is-todo,
+body.theme-high-contrast .nav-item-state.is-todo { background: #ffff00 !important; color: #000 !important; }
+body.theme-high-contrast .nav-item-step.is-done,
+body.theme-high-contrast .nav-item-state.is-done,
+body.theme-high-contrast .nav-item-step.is-later,
+body.theme-high-contrast .nav-item-state.is-later { color: #ffff00 !important; }
+body.theme-high-contrast .nav-item.is-locked .nav-item-label,
+body.theme-high-contrast .nav-item.is-locked .nav-item-description { opacity: 1; color: #ddd !important; }
+body.theme-high-contrast .teacher-hero-dock-item.is-locked .teacher-hero-dock-icon,
+body.theme-high-contrast .teacher-hero-dock-item.is-locked .teacher-hero-dock-label { opacity: 1; }
+body.theme-high-contrast .teacher-hero-dock-item.is-locked .teacher-hero-badge { background: #111 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
