@@ -534,3 +534,27 @@ body.game-console.gm-light .submission-visibility-select p { color: var(--consol
   .game-console .gm-col :is(.gm-item, .gm-label, .gm-board), .game-console .gm-lines, .game-console .gm-cap, .game-console .gm-line { transition: none !important; }
   body.game-console.gm-leaving :is(.gm-bar, .console-main) { transition: none; }
 }
+
+/* GMDOOR: 복도 ↔ 전체 게임 콜라주 넘어가기 '문 너머 빛으로'(games-door.js). 새 16진수 색 없음: 빛 막은 콜라주 미색(--gm-paper)이다.
+   연출 중에만 body 에 gm-door 가 붙고, 복도 칸과 콜라주 칸이 한 화면에 겹친다(콜라주는 연출이 칸마다 떠오르게 한다). */
+.hall {
+  height: calc(100vh + var(--hall-steps, 0) * 70vh + var(--hall-tail, 0vh));
+  height: calc(100svh + var(--hall-steps, 0) * 70svh + var(--hall-tail, 0svh));
+}
+.gm-door-veil { position: fixed; inset: 0; z-index: 30; background: var(--gm-paper); opacity: 0; }
+.gm-door-clone { position: fixed; left: 0; top: 0; z-index: 32; margin: 0; pointer-events: none; will-change: transform, opacity; }
+.gm-door-clone[hidden] { display: none; }
+body.game-console.gm-door .gm-collage { z-index: 31; background: transparent; pointer-events: none; visibility: hidden; }
+body.game-console.gm-door .gm-col { pointer-events: none; }
+body.game-console.gm-door .gm-col :is(.gm-item, .gm-label) { opacity: 0; transition: none; }
+body.game-console.gm-door .gm-col .gm-lines { transition: none; }
+body.game-console.gm-door :is(.gm-bar, .gm-foot) { opacity: 0; pointer-events: none; }
+body.game-console.gm-door .gm-bar {
+  --console-base: var(--gm-paper); --console-ink: var(--gm-ink); --console-muted: color-mix(in srgb, var(--gm-ink) 76%, var(--gm-paper));
+  --tg-bg: var(--gm-paper); --tg-surface: var(--gm-paper); --tg-line: var(--gm-line); --tg-text: var(--gm-ink); --tg-text-muted: color-mix(in srgb, var(--gm-ink) 76%, var(--gm-paper)); --tg-focus: var(--gm-ink);
+}
+body.game-console.gm-door .hall-bar:not([hidden]) { display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: linear-gradient(to bottom, var(--hall-black), transparent); color: white; pointer-events: none; opacity: var(--door-ui, 1); }
+body.game-console.gm-door .hall-ui { opacity: var(--door-ui, 1); }
+body.game-console.gm-door .hall-host { opacity: var(--door-canvas, 1); }
+.game-console .gm-label:focus { outline: none; }
+.game-console .gm-label:focus-visible { outline: 3px solid var(--gm-ink); outline-offset: 3px; }

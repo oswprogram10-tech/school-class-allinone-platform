@@ -249,6 +249,7 @@
         wrap.setAttribute('aria-label', group.name + ' ' + group.count + '개');
         wrap.dataset.kind = group.key;
         const label = el('p', 'gm-label');
+        label.tabIndex = -1;                                                // GMDOOR: 넘어간 뒤 첫 분류 이름으로 포커스가 온다
         label.append(el('span', 'gm-label-text', group.name), el('sup', 'gm-label-count', String(group.count)));
         wrap.append(label);
         labelEls.set(group.key, label);
@@ -518,8 +519,31 @@
         mode = value;
         apply({ animate, recenter: true });
       },
-      setFilter(fn) { filterFn = typeof fn === 'function' ? fn : null; apply({ animate: true, recenter: true }); },
+      setFilter(fn, options) { filterFn = typeof fn === 'function' ? fn : null; apply({ animate: !(options && options.animate === false), recenter: true }); },
       update(next) { list = Array.isArray(next) ? next.slice() : []; render(); board.dataset.placed = '1'; apply({ recenter: false }); },
+      /* GMDOOR: 보이는 자리를 바로 칠한다(끌기 틀의 rAF 를 기다리지 않는다). 자리를 재기 전에 쓴다. */
+      flushView() { if (viewRaf) { root.cancelAnimationFrame(viewRaf); viewRaf = 0; } paintView(); },
+      /* GMDOOR: 흩어 보기면 이 그림들(과 첫 분류 이름)이 화면에 가장 많이 들어오는 자리로 판을 옮긴다(판 안에서 허락하는 만큼). 같은 수면 그림들의 한가운데에 가까운 쪽.
+         정리해 보기면 처음 자리로. 보이는 자리는 바로 칠한다. */
+      centerOn(keys) {
+        const src = info.filtered ? info.part : info.full;
+        const boxes = (Array.isArray(keys) ? keys : []).map(key => (matchedKeys.has(key) ? info.part : info.full).items[key]).filter(Boolean);
+        if (mode === 'scatter' && boxes.length) {
+          const first = src.labels[Object.keys(src.labels)[0]];
+          const all = first ? boxes.concat([first]) : boxes;
+          const cx = all.reduce((sum, b) => sum + b.x + b.w / 2, 0) / all.length, cy = all.reduce((sum, b) => sum + b.y + b.h / 2, 0) / all.length;
+          const inside = (b, [x, y]) => b.x + x >= 16 && b.y + y >= 16 && b.x + b.w + x <= vw - 16 && b.y + b.h + y <= vh - 96;
+          let best = clampView(vw / 2 - cx, vh / 2 - cy), bestCount = all.filter(b => inside(b, best)).length, bestDist = 0;
+          for (const box of all) {
+            const cand = clampView(vw / 2 - (box.x + box.w / 2), vh / 2 - (box.y + box.h / 2));
+            const count = all.filter(b => inside(b, cand)).length, dist = Math.hypot(cand[0] - (vw / 2 - cx), cand[1] - (vh / 2 - cy));
+            if (count > bestCount || (count === bestCount && bestDist > 0 && dist < bestDist)) { best = cand; bestCount = count; bestDist = dist; }
+          }
+          setView(best[0], best[1], false);
+        } else resetView();
+        if (viewRaf) { root.cancelAnimationFrame(viewRaf); viewRaf = 0; }
+        paintView();
+      },
       focus(key) { const button = els.get(key); if (!button) return false; ensureVisible(key); button.focus({ preventScroll: true }); return true; },
       get mode() { return mode; },
       /* 정리해 보기 차례의 목록: 라이트박스 이전·다음, 번호. matched = 지금 조건에 맞는지 */
@@ -595,11 +619,11 @@
         mine: Boolean($('gm-mine-only') && $('gm-mine-only').checked), query: search ? search.value : '' };
     }
     const filterActive = c => Boolean(c.source !== 'all' || c.grade || c.subject || c.mode || c.mine || String(c.query).trim());
-    function applyFilter() {
+    function applyFilter(options) {
       const c = criteria();
       $('gm-cond-btn').dataset.active = filterActive(c) ? '1' : '0';
       if (!collage) return;
-      collage.setFilter(item => matches(item, c));
+      collage.setFilter(item => matches(item, c), options && options.animate === false ? { animate: false } : undefined);
       updateFoot();
       const navigable = collage.ordered().filter(row => row.matched).length;
       $('gm-empty').hidden = navigable > 0;
@@ -637,8 +661,8 @@
 
     /* ---- 콜라주 올리기·새로 반영 */
     const sig = data => JSON.stringify([data.classId, data.className, data.items.map(item => [item.key, item.title, item.mine, item.inHall, item.canInstall, item.canAdd, item.canCopy, item.previousVersion, item.grade, item.subject, item.description, item.source, item.mode, !!item.cover])]);
-    function sync() {
-      if (!inCollage()) { dirty = true; return; }
+    function sync(force) {
+      if (!force && !inCollage()) { dirty = true; return; }
       const data = ops.collage();
       const next = sig(data);
       if (collage && next === signature && !dirty) { model = data; updateFoot(); return; }
@@ -657,8 +681,9 @@
       body.classList.add('hall-arrive');
       setTimeout(() => body.classList.remove('hall-arrive'), FADE_MS + 40);
     }
-    function go(name, before) {
+    function go(name, before, options) {
       if (leaving || ui.current() === name) { if (before) before(); return; }
+      if (name === 'operation' && root.GamesDoor && root.GamesDoor.back({ origin: 'button', focusId: options && options.focusId })) return;     // GMDOOR: 문 너머 빛에서 거꾸로
       leaving = true;
       const done = () => {
         leaving = false;
@@ -784,7 +809,7 @@
     });
     /* '복도에서 보기': #operation 으로 가서 그 게임 앞에 선다(GMHALL 의 focusById). */
     function seeInHall(gameId) {
-      go('operation', () => { if (root.GameHall && root.GameHall.focusById) root.GameHall.focusById(gameId); });
+      go('operation', () => { if (root.GameHall && root.GameHall.focusById) root.GameHall.focusById(gameId); }, { focusId: gameId });
     }
 
     /* ---- 상세 보기 칸: 콜라주에서는 라이트박스 안, 목록 화면에서는 공유 게임 묶음 아래 */
@@ -805,13 +830,47 @@
       if (name === 'explore' || name === 'library') {
         $('gm-mine-only').checked = name === 'library';
         $('panel-explore').setAttribute('aria-label', name === 'library' ? '내 게임' : '전체 게임');
-        sync();
-        applyFilter();
-        updateFoot();
-        updateClock();
+        if (!doorArriving || dirty) { sync(); applyFilter(); updateFoot(); updateClock(); }          // GMDOOR: 문 너머로 넘어온 때는 미리 올려 둔 그대로(자리를 다시 잡지 않는다)
       } else { closeLightbox(false); setCond(false); }
-      if (previous && previous !== name) arrive();
+      if (previous && previous !== name && !doorArriving) arrive();
     }
+    /* ---- GMDOOR: 복도 ↔ 콜라주 넘어가기(games-door.js)가 쓰는 고리. 콜라주의 모양과 동작은 바꾸지 않는다. */
+    let doorArriving = false;
+    const door = {
+      /* fresh: 복도 쪽에서 오는 중 — 콜라주를 미리 올려(보이지 않게) 자리를 잰다. 아니면(콜라주에서 떠나는 중) 지금 모습 그대로의 노드만 모은다. */
+      nodes(fresh = true) {
+        const panel = $('panel-explore'), bar = $('gm-bar');
+        if (fresh) {
+          panel.hidden = false; bar.hidden = false; bar.dataset.view = 'collage';
+          $('gm-to-all').hidden = true; $('gm-to-manage').hidden = false;
+          $('gm-mine-only').checked = false;
+          panel.setAttribute('aria-label', '전체 게임');
+          seatDetail();
+          sync(true);
+          if (!collage) { panel.hidden = true; bar.hidden = true; return null; }
+          applyFilter({ animate: false });
+          updateFoot(); updateClock();
+        } else if (!collage) return null;
+        const items = [...host.querySelectorAll('.gm-item')];
+        const byKey = new Map(items.map(node => [node.dataset.key, node]));
+        return {
+          items, labels: [...host.querySelectorAll('.gm-label')], lines: [...host.querySelectorAll('.gm-line')], foot: $('gm-foot'), bar, collage: $('gm-collage'),
+          byGame(gameId) {
+            const item = model.items.find(row => row.gameId === gameId && row.inHall) || model.items.find(row => row.gameId === gameId);
+            const node = item && byKey.get(item.key);
+            return node ? { key: item.key, item, el: node } : null;
+          },
+        };
+      },
+      /* 흩어 보기면 복도에서 온 그림들의 한가운데가 화면 가운데에 오도록 판을 맞추고 바로 칠한다. */
+      arrange(keys) { if (collage) { collage.centerOn(keys); } },
+      artUrl: item => art(item, Math.round(SIZES[1].w * 2)),
+      release() { $('panel-explore').hidden = true; $('gm-bar').hidden = true; },
+      arriving(flag) { doorArriving = Boolean(flag); },
+      closeLightbox() { closeLightbox(false); },
+      focusFirst() { const label = host.querySelector('.gm-label:not([hidden])'); if (label) label.focus({ preventScroll: true }); },
+      total() { return Number.isFinite(model.total) ? model.total : model.items.length; },
+    };
     document.addEventListener('gameconsole:tab', event => onView(event.detail && event.detail.name, event.detail && event.detail.previous));
     window.addEventListener('popstate', () => { closeLightbox(false); });
 
@@ -829,7 +888,7 @@
     if (body.classList.contains('gm-list') !== (ui.current() !== 'operation' && ui.listMode())) relist();   // high contrast may have been switched on while the data was loading
     updateClock();
     clockTimer = setInterval(updateClock, 15000);
-    root.GamesCollageUI = { get collage() { return collage; }, get model() { return model; }, openLightbox, closeLightbox, startMode, go, stop() { clearInterval(clockTimer); } };
+    root.GamesCollageUI = { get collage() { return collage; }, get model() { return model; }, openLightbox, closeLightbox, startMode, go, door, stop() { clearInterval(clockTimer); } };
     onView(ui.current(), null);
   }
   boot();
