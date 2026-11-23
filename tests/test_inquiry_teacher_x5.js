@@ -33,7 +33,8 @@ test('essay.js: team menu entry is a utility, student menu keeps the page link',
   assert.doesNotMatch(teacher, /href:'inquiry\.html'/);
   const student = essaySource.slice(essaySource.indexOf('function studentNavGroups'));
   assert.match(student, /href:'inquiry\.html'/);
-  assert.match(essaySource, /live:\[[^\]]*'u:inquiry'/);
+  assert.match(essaySource, /prepare:\[[^\]]*'u:inquiry'/);
+  assert.doesNotMatch(essaySource, /live:\[[^\]]*'u:inquiry'/);
 });
 
 function loadParser(location) {
