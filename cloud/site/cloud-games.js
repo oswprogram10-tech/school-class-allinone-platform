@@ -10,6 +10,10 @@ const hallOps=window.CloudGamesOps={
 };
 function hallSettle(ok){hallOps.attached=ok;hallDone=true;for(const resolve of hallWaiters.splice(0))resolve(ok);}
 function hallEmit(){for(const fn of [...hallListeners]){try{fn();}catch(e){console.warn(e);}}}
+// GMCOLLAGE: the collage (games-collage.js) asks for the same data and the same actions through this export; it listens here for new data.
+const dataListeners=new Set();
+function dataEmit(){for(const fn of [...dataListeners]){try{fn();}catch(e){console.warn(e);}}}
+hallOps.onData=fn=>{dataListeners.add(fn);return()=>dataListeners.delete(fn);};
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 const note=text=>{document.getElementById('console-feedback').hidden=!text;document.getElementById('notice').textContent=text;};
 async function call(path,body){const r=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await r.json();}catch{d={};}if(!r.ok)throw Error(d.error||'요청을 완료하지 못했습니다.');return d;}
@@ -189,7 +193,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  }
  function updateMetadataFilters(){
   for(const [select,key,label] of [[gradeFilter,'grade_band','전체 학년'],[subjectFilter,'subject','전체 과목']]){
-   const values=[...new Set([...catalog,...shares].map(item=>String(item[key]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+   const values=[...new Set([...catalog,...shares,...(status.builtin_catalog||[]),...(status.games||[])].map(item=>String(item[key]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
    const previous=select.value;select.replaceChildren(new Option(values.length?label:'등록된 분류 없음',''));
    for(const value of values)select.append(new Option(value,value));select.value=values.includes(previous)?previous:'';select.disabled=!values.length;
   }
@@ -296,7 +300,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  async function refreshShares(){
   try{shares=(await call('/api/games/shares')).shares||[];}catch(e){note(e.message);shares=[];}
   try{myShares=(await call('/api/games/shares/mine')).shares||[];}catch(e){myShares=[];}
-  updateMetadataFilters();renderDiscovery();renderShareLists();hallEmit();
+  updateMetadataFilters();renderDiscovery();renderShareLists();hallEmit();dataEmit();
  }
  async function refreshSubmissions(){
   try{
@@ -420,6 +424,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   if(!activeCount){const empty=node('p',roomClassId?'열린 게임 방이 없습니다. 아래에서 게임 방을 열어 주세요.':'학급을 선택하면 해당 학급의 열린 방을 확인할 수 있습니다.');empty.className='empty-state';activeGrid.append(empty);}
   if(!grid.childElementCount)grid.append(node('p',available.length?'사용 가능한 게임은 위의 열린 방에서 운영 중입니다.':'아직 실행할 수 있는 게임이 없습니다. 마켓플레이스나 게임 탐색에서 게임을 담아 주세요.'));
  }
+ // Install, add, restore: the list buttons and the collage lightbox call the same three functions.
+ async function installFromCatalog(item){await call('/api/games/install',{catalog_id:item.id});await refreshStatus();note(item.name+' 설치를 완료했습니다.');}
+ async function addToLibrary(game){await call('/api/games/'+encodeURIComponent(game.id)+'/library-add',{});note('게임 관제실에 담았습니다. 수업 운영에서 학급 방을 열 수 있습니다.');await refreshStatus();}
+ async function restoreGame(game){if(!await appConfirm('이전 버전으로 복원할까요? 현재 버전은 복구할 수 있도록 보존됩니다.',{okLabel:'복원'}))return;const prefix=game.runtime_type==='server'?'/api/games/server-submissions/':'/api/games/';await call(prefix+encodeURIComponent(game.id)+'/rollback',{target_version:game.previous_version});await refreshStatus();note('이전 버전으로 복원했습니다.');}
  function renderBuiltinDiscovery(){
   const target=document.getElementById('builtin-catalog');target.replaceChildren();
   const builtins=status.builtin_catalog||(status.games||[]).filter(item=>item.is_builtin).map(item=>({...item,in_library:true}));
@@ -433,7 +441,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      await call('/api/games/'+encodeURIComponent(game.id)+'/library-remove',{});note('게임 관제실에서 뺐습니다.');await refreshStatus();
     }));
    }else{
-    box.append(action('관제실에 담기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/library-add',{});note('게임 관제실에 담았습니다. 수업 운영에서 학급 방을 열 수 있습니다.');await refreshStatus();}));
+    box.append(action('관제실에 담기',()=>addToLibrary(game)));
     const market=node('a','마켓플레이스에서 보기');market.href='/marketplace.html';box.append(market);
    }
    target.append(box);
@@ -453,7 +461,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    if(game.legacy_private)box.append(node('p','예전 방식 설치본(내 계정 전용 사본)'));
    if(game.module_status==='installed'&&!game.is_builtin)box.append(node('p',game.shared?(pointer?'공유 받은 게임입니다. 승인된 공용 파일을 함께 씁니다.':'공유 받은 게임입니다. 내 계정의 독립 설치본으로 저장되어 있습니다.'):'내 계정에 설치된 게임입니다. 학급 방을 열어 학생에게 QR을 나눠 줄 수 있습니다.'));
    if(pointer){const manager=versionPanel(game,refreshStatus);box.append(manager.toggle,manager.panel);}
-   if(game.has_rollback&&game.previous_version){box.append(action('이전 버전으로 복원 · '+game.previous_version,async()=>{if(!await appConfirm('이전 버전으로 복원할까요? 현재 버전은 복구할 수 있도록 보존됩니다.',{okLabel:'복원'}))return;const prefix=game.runtime_type==='server'?'/api/games/server-submissions/':'/api/games/';await call(prefix+encodeURIComponent(game.id)+'/rollback',{target_version:game.previous_version});await refreshStatus();note('이전 버전으로 복원했습니다.');}));}
+   if(game.has_rollback&&game.previous_version){box.append(action('이전 버전으로 복원 · '+game.previous_version,()=>restoreGame(game)));}
    if(game.module_status==='installed'&&!game.is_builtin)box.append(action('내 설치본 제거',async()=>{
     if(!await appConfirm(game.shared?'내 계정의 공유 사본을 설치 목록에서 제거할까요? 공유 자료와 다른 교사의 설치본은 삭제되지 않습니다.':'내 계정의 설치본을 설치 목록에서 제거할까요? 복원용 기록은 서버에 보존됩니다.',{okLabel:'제거',danger:true}))return;
     await call('/api/games/'+encodeURIComponent(game.id)+'/uninstall',{keep_data:true});await refreshStatus();await refreshShares();note('내 설치 목록에서 제거했습니다. 공유 자료와 다른 교사의 설치본은 유지됩니다.');
@@ -469,9 +477,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const allowed=item.can_install===true&&item.requires_operator_approval!==true&&item.runtime_type==='static';
    if(current?.module_status==='installed')box.append(node('p','이미 설치되어 있습니다.'));
    else if(!allowed)box.append(node('p',item.unavailable_reason||(item.requires_operator_approval?'운영자 확인 후 이용할 수 있습니다.':'현재 온라인에서 설치할 수 없는 항목입니다.')));
-   else box.append(action(current?'카탈로그에서 다시 설치':'내 계정에 설치',async()=>{
-    await call('/api/games/install',{catalog_id:item.id});await refreshStatus();note(item.name+' 설치를 완료했습니다.');
-   }));
+   else box.append(action(current?'카탈로그에서 다시 설치':'내 계정에 설치',()=>installFromCatalog(item)));
    catalogGrid.append(box);
   }
   if(!catalogGrid.childElementCount)catalogGrid.append(node('p',catalog.length?'검색 조건에 맞는 승인된 게임이 없습니다.':'현재 제공되는 승인 카탈로그가 없습니다.'));
@@ -1066,7 +1072,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    else {activeDetail=null;shareDetailBox.replaceChildren(node('p','이 공유 게임은 철회되었거나 더 이상 제공되지 않습니다.'));}
   }
  }
- function render(){renderGames();renderDiscovery();renderShareLists();renderSubmissions();renderReviewSubmissions();hallEmit();}
+ function render(){renderGames();renderDiscovery();renderShareLists();renderSubmissions();renderReviewSubmissions();hallEmit();dataEmit();}
  // GMHALL: what the corridor needs to know about the games of the selected class, and the room actions it may call.
  function hallGames(){
   const roomClassId=classId;
@@ -1092,6 +1098,47 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   return new Set([...builtins.map(item=>'b:'+item.id),...catalog.map(item=>'c:'+item.id),...shares.map(item=>'s:'+item.id)]).size;
  }
  const hallFind=id=>(status.games||[]).find(item=>item.id===id);
+ // GMCOLLAGE: every game the teacher can see, once each: built-in, approved catalog, teacher shares, and what is installed (an installed copy merges into the entry it came from).
+ function collageItems(){
+  const games=status.games||[];
+  const builtins=status.builtin_catalog||games.filter(item=>item.is_builtin).map(item=>({...item,in_library:true}));
+  const installedOf=game=>Boolean(game)&&!game.is_builtin&&game.module_status==='installed';
+  const owned=new Map(games.filter(game=>!game.is_builtin).map(game=>[game.source_module_id||game.id,game]));
+  const inHall=new Set(hallGames().map(game=>game.id));
+  const used=new Set(),items=[];
+  const searchText=(item,extra)=>[item.title,item.name,item.description,item.category,item.version,item.subject,item.grade_band,...(Array.isArray(item.tags)?item.tags:[]),...extra].map(value=>String(value||'').toLowerCase()).join('\u0001');
+  const base=(item,extra)=>({
+   description:String(item.description||''),category:String(item.category||''),mode:gameMode(item),version:item.version?String(item.version):'',
+   grade:String(item.grade_band||'').trim(),subject:String(item.subject||'').trim(),search:searchText(item,extra),
+  });
+  for(const entry of builtins){
+   const game=games.find(item=>item.id===entry.id);if(game)used.add(game.id);
+   const item=base({...entry,grade_band:game?.grade_band||entry.grade_band,subject:game?.subject||entry.subject,version:game?.version||entry.version},[]);
+   items.push({...item,key:'b:'+entry.id,source:'builtin',title:String(entry.title||entry.id),mine:Boolean(entry.in_library),gameId:entry.in_library?entry.id:'',builtinId:entry.id,isBuiltin:true,canAdd:!entry.in_library,inHall:Boolean(entry.in_library)&&inHall.has(entry.id)});
+  }
+  for(const entry of catalog){
+   const copy=owned.get(entry.id);if(copy)used.add(copy.id);
+   const installed=installedOf(copy);
+   const allowed=entry.can_install===true&&entry.requires_operator_approval!==true&&entry.runtime_type==='static';
+   items.push({...base(entry,[]),key:'c:'+entry.id,source:'catalog',title:String(entry.name||entry.id),mine:installed,gameId:installed?copy.id:'',catalogId:entry.id,
+    canInstall:!installed&&allowed,previousVersion:installed&&copy.has_rollback?String(copy.previous_version||''):'',inHall:installed&&inHall.has(copy.id)});
+  }
+  for(const entry of shares){
+   const copy=games.find(item=>item.module_status==='installed'&&item.shared_share_id===entry.id);if(copy)used.add(copy.id);
+   items.push({...base(entry,[]),key:'s:'+entry.id,source:'shared',title:String(entry.title||'제목 없음'),mine:Boolean(copy),gameId:copy?copy.id:'',shareId:entry.id,
+    canCopy:!copy&&!entry.is_owner,previousVersion:copy&&copy.has_rollback?String(copy.previous_version||''):'',inHall:Boolean(copy)&&inHall.has(copy.id),
+    cover:entry.cover&&Number(entry.cover.w)>0?{shareId:entry.id,...entry.cover}:null});
+  }
+  for(const game of games){
+   if(!installedOf(game)||used.has(game.id))continue;
+   const share=game.shared_share_id?shares.find(item=>item.id===game.shared_share_id):null;
+   const entry=catalog.find(item=>item.id===(game.catalog_id||game.source_module_id));
+   const pick=key=>String(game[key]||share?.[key]||entry?.[key]||'');
+   items.push({...base({...game,description:pick('description'),subject:pick('subject'),grade_band:pick('grade_band')},[]),key:'i:'+game.id,source:'own',title:String(game.title||game.id),mine:true,gameId:game.id,
+    previousVersion:game.has_rollback?String(game.previous_version||''):'',inHall:inHall.has(game.id)});
+  }
+  return items;
+ }
  Object.assign(hallOps,{
   snapshot(){return {classId,classes:classes.map(item=>({id:item.id,name:item.name})),games:hallGames(),total:hallTotal()};},
   async start(id){const game=hallFind(id);if(!game||!classId)throw Error('게임 방을 만들려면 학급을 선택해 주세요.');await startRoom(game,classId);note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');},
@@ -1099,6 +1146,13 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   showRoom(id){const game=hallFind(id);if(game)openRoomInfo(game);},
   async launch(id){const game=hallFind(id);if(game&&classId)await launchTeacher(game,classId);},
   refresh:()=>refreshStatus(),refreshReport:()=>refreshGameReport(),say:note,
+  collage(){const cls=classes.find(item=>item.id===classId);return {classId,className:cls?cls.name:'',items:collageItems(),total:hallTotal()};},
+  async install(catalogId){const entry=catalog.find(item=>item.id===catalogId);if(entry)await installFromCatalog(entry);},
+  async addToLibrary(id){const entry=(status.builtin_catalog||[]).find(item=>item.id===id)||hallFind(id);if(entry)await addToLibrary(entry);},
+  async openDetail(shareId){await openShareDetail(shareId);},
+  closeDetail(){activeDetail=null;shareDetailBox.replaceChildren();},
+  async copyShare(shareId){await openShareDetail(shareId);document.getElementById('shareInstallAck')?.focus();},
+  async restore(id){const game=hallFind(id);if(game&&game.has_rollback&&game.previous_version)await restoreGame(game);},
   async guard(fn){try{await fn();}catch(e){note(e.message);}},
  });
  try{catalog=(await call('/api/games/catalog')).catalog||[];}catch(e){note(e.message);}

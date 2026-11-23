@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..');
 const output=process.env.THINKGROW_CONSOLE_TEST_OUTPUT||path.join(root,'tmp','game-console-ui');
 const out=path.join(output,'screens');fs.mkdirSync(out,{recursive:true});
 const assets={
- '/cloud-games.html':'cloud/site/cloud-games.html','/cloud-games.js':'cloud/site/cloud-games.js','/cloud-games-ui.js':'cloud/site/cloud-games-ui.js','/cloud-games.css':'cloud/site/cloud-games.css',
+ '/cloud-games.html':'cloud/site/cloud-games.html','/cloud-games.js':'cloud/site/cloud-games.js','/cloud-games-ui.js':'cloud/site/cloud-games-ui.js','/cloud-games.css':'cloud/site/cloud-games.css','/games-collage.js':'cloud/site/games-collage.js',
  '/학생용_프로그램/essay.css':'학생용_프로그램/essay.css','/학생용_프로그램/essay-toolkit.js':'학생용_프로그램/essay-toolkit.js','/학생용_프로그램/app-dialog.js':'학생용_프로그램/app-dialog.js','/학생용_프로그램/app-dialog.css':'학생용_프로그램/app-dialog.css','/교사용_프로그램/qrcode.min.js':'교사용_프로그램/qrcode.min.js'
 };
 async function assetRoute(route){
@@ -59,12 +59,17 @@ async function api(route){
  try{
   const context=await browser.newContext({viewport:{width:1440,height:1000}});await context.route('**/*',assetRoute);await context.route('**/api/**',api);
   const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
+  // GMCOLLAGE: the row of four tabs is gone. The old screens are opened by address; "게임 탐색" and "내 게임" are the collage, and the plain lists they replaced
+  // are the high contrast screens, so the list checks below open them with forced colors on and every other screen with them off.
+  const addressOf={'수업 운영':'#operation','게임 탐색':'#explore','내 게임':'#library','공유·관리':'#manage'};
+  const cond=async()=>{if(await page.locator('#gm-cond-panel').isHidden())await page.locator('#gm-cond-btn').click();};   // the filters moved into the top bar's 조건 panel (same ids)
+  const goTab=async(name,list=true)=>{await page.emulateMedia({forcedColors:list&&['게임 탐색','내 게임'].includes(name)?'active':'none'});await page.evaluate(hash=>{location.hash=hash;},addressOf[name]);await page.waitForFunction(view=>window.GameConsoleUI.current()===view,{'수업 운영':'operation','게임 탐색':'explore','내 게임':'library','공유·관리':'manage'}[name]);await page.waitForTimeout(120);};
   await page.goto(origin+'/cloud-games.html?class_id=c1');await page.locator('#game-class-select').waitFor();
   await page.locator('#active-room-count').filter({hasText:'1개'}).waitFor();
   assert.equal(await page.locator('#panel-operation').isVisible(),true);assert.equal(await page.locator('#panel-manage').isVisible(),false);record('operation default and active room separated from available games');
   assert.equal(await page.locator('#games #console-game-alley8').count(),0);record('active room appears once');
-  const neumo=await page.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,card:getComputedStyle(document.querySelector('.console-game')).backgroundColor,shadow:getComputedStyle(document.querySelector('.console-game')).boxShadow,tab:getComputedStyle(document.querySelector('[aria-selected="true"]')).boxShadow}));
-  assert.equal(neumo.body,neumo.card);assert.ok(neumo.shadow.includes('rgb(255, 255, 255)'));assert.ok(neumo.tab.includes('inset'));record('same-color surfaces, dual shadows, inset active tab');
+  const neumo=await page.evaluate(()=>({body:getComputedStyle(document.body).backgroundColor,card:getComputedStyle(document.querySelector('.console-game')).backgroundColor,shadow:getComputedStyle(document.querySelector('.console-game')).boxShadow}));
+  assert.equal(neumo.body,neumo.card);assert.ok(neumo.shadow.includes('rgb(255, 255, 255)'));record('same-color surfaces, dual shadows');
   await page.locator('#console-game-alley8').getByRole('button',{name:'QR · 참여 정보',exact:true}).click();await page.getByRole('dialog').waitFor();
   const join=new URL(await page.locator('#game-room-detail a').getAttribute('href'));assert.equal(new URLSearchParams(join.hash.slice(1)).get('class_id'),'c1');
   assert.equal(await page.locator('#game-room-detail .game-join-qr canvas').count(),1);record('QR dialog uses actual QR renderer and selected class');
@@ -86,31 +91,31 @@ async function api(route){
   await edu.getByRole('button',{name:'학급 방 다시 열기 · QR 새로 만들기',exact:true}).click();await page.locator('#app-dialog-ok').click();
   await page.locator('#game-room-detail').waitFor();assert.equal(starts(),before+1);await page.getByRole('button',{name:'닫기',exact:true}).click();
   record('room reissue asks in the in-app dialog; cancel sends nothing and OK restarts');}
-  await page.getByRole('tab',{name:'게임 탐색',exact:true}).click();await page.locator('#game-source-filter').selectOption('shared');assert.equal(await page.locator('#catalog-section').isVisible(),false);assert.equal(await page.locator('#shared-section').isVisible(),true);record('source filter shows only selected source');
-  await page.locator('#game-grade-filter').selectOption('3학년');await page.locator('#game-subject-filter').selectOption('과학');await page.locator('#game-mode-filter').selectOption('browser');assert.equal(await page.locator('#shared-games .card').count(),1);await page.locator('#game-mode-filter').selectOption('together');assert.equal(await page.locator('#shared-games .card').count(),0);await page.locator('#game-grade-filter').selectOption('');await page.locator('#game-subject-filter').selectOption('');await page.locator('#game-mode-filter').selectOption('');record('grade, subject and play-mode filters use published metadata');
+  await goTab('게임 탐색');await cond();await page.locator('#game-source-filter').selectOption('shared');assert.equal(await page.locator('#catalog-section').isVisible(),false);assert.equal(await page.locator('#shared-section').isVisible(),true);record('source filter shows only selected source');
+  await cond();await page.locator('#game-grade-filter').selectOption('3학년');await page.locator('#game-subject-filter').selectOption('과학');await page.locator('#game-mode-filter').selectOption('browser');assert.equal(await page.locator('#shared-games .card').count(),1);await page.locator('#game-mode-filter').selectOption('together');assert.equal(await page.locator('#shared-games .card').count(),0);await page.locator('#game-grade-filter').selectOption('');await page.locator('#game-subject-filter').selectOption('');await page.locator('#game-mode-filter').selectOption('');record('grade, subject and play-mode filters use published metadata');
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('과학');assert.equal(await page.locator('#shared-games .card').count(),1);record('search matches education tags');
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('없는게임');assert.equal(await page.locator('#shared-games .card').count(),0);record('search empty state');
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('');await page.locator('#shared-games').getByRole('button',{name:'상세 내용과 검증 결과 보기',exact:true}).click();
   const installShared=page.locator('#share-detail').getByRole('button',{name:'확인한 게임을 내 설치 목록으로 복사',exact:true});assert.equal(await installShared.isDisabled(),true);
-  await page.locator('#shareInstallAck').check();assert.equal(await installShared.isEnabled(),true);await installShared.click();await page.getByRole('tab',{name:'내 게임',exact:true}).click();await page.locator('#installed .card').filter({hasText:share.title}).waitFor();record('shared installation retains explicit review gate and library entry');
-  await page.getByRole('tab',{name:'게임 탐색',exact:true}).click();await page.locator('#game-source-filter').selectOption('catalog');assert.equal(await page.locator('#catalog .card').filter({hasText:'검토 중 게임'}).getByRole('button').count(),0);record('operator approval restriction remains enforced in UI');
+  await page.locator('#shareInstallAck').check();assert.equal(await installShared.isEnabled(),true);await installShared.click();await goTab('내 게임');await page.locator('#installed .card').filter({hasText:share.title}).waitFor();record('shared installation retains explicit review gate and library entry');
+  await goTab('게임 탐색');await cond();await page.locator('#game-source-filter').selectOption('catalog');assert.equal(await page.locator('#catalog .card').filter({hasText:'검토 중 게임'}).getByRole('button').count(),0);record('operator approval restriction remains enforced in UI');
   await page.locator('#catalog .card').filter({hasText:'정리 퍼즐'}).getByRole('button',{name:'내 계정에 설치',exact:true}).click();
-  await page.getByRole('tab',{name:'내 게임',exact:true}).click();await page.locator('#installed .card').filter({hasText:'정리 퍼즐'}).waitFor();record('catalog installation uses catalog ID and updates library');
-  await page.goto(origin+'/cloud-games.html?class_id=c1#share');await page.locator('#gameSubmissionFile').waitFor();assert.equal(await page.locator('#tab-manage').getAttribute('aria-selected'),'true');record('existing marketplace share deep link opens management');
+  await goTab('내 게임');await page.locator('#installed .card').filter({hasText:'정리 퍼즐'}).waitFor();record('catalog installation uses catalog ID and updates library');
+  await page.goto(origin+'/cloud-games.html?class_id=c1#share');await page.locator('#gameSubmissionFile').waitFor();assert.equal(await page.evaluate(()=>window.GameConsoleUI.current()),'manage');record('existing marketplace share deep link opens management');
   assert.equal(await page.locator('#submission-review-section').isVisible(),false);assert.equal(await page.locator('#share-report-review-section').isVisible(),false);record('review controls remain hidden for ordinary teacher');
-  await page.getByRole('tab',{name:'수업 운영',exact:true}).click();await page.locator('#tab-operation').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#tab-explore').getAttribute('aria-selected'),'true');record('keyboard tab navigation');
+  await goTab('수업 운영');assert.equal(await page.locator('[role="tab"], .console-tabs').count(),0);await goTab('게임 탐색',false);assert.equal(await page.locator('#gm-collage').isVisible(),true);await goTab('내 게임',false);assert.equal(await page.locator('#gm-mine-only').isChecked(),true);record('the four-tab row is gone; the old screens open by address (collage, collage with my games only)');
   for(const width of [1440,1280,1024,768,600,390,320]){
    await page.setViewportSize({width,height:1000});
    for(const name of ['수업 운영','게임 탐색','내 게임','공유·관리']){
-    await page.getByRole('tab',{name,exact:true}).click();
+    await goTab(name);
     const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(dimensions.scroll<=dimensions.width+1,`${width} ${name} overflow: ${dimensions.scroll}`);
    }
    record('four panels fit viewport '+width);
   }
   if(await page.getByRole('button',{name:'알림 닫기',exact:true}).isVisible())await page.getByRole('button',{name:'알림 닫기',exact:true}).click();assert.equal(await page.locator('#console-feedback').isVisible(),false);record('notification can be dismissed');
-  await page.setViewportSize({width:1440,height:1000});await page.getByRole('tab',{name:'수업 운영',exact:true}).click();await page.screenshot({path:path.join(out,'operation-desktop.png'),fullPage:true});
-  await page.getByRole('tab',{name:'게임 탐색',exact:true}).click();await page.locator('#game-source-filter').selectOption('all');await page.locator('#share-detail').getByRole('button',{name:'상세 닫기',exact:true}).click();assert.equal(await page.locator('#share-detail > *').count(),0);record('shared detail closes and returns to the search field');await page.screenshot({path:path.join(out,'explore-desktop.png'),fullPage:true});
-  await page.setViewportSize({width:768,height:1024});await page.getByRole('tab',{name:'수업 운영',exact:true}).click();await page.screenshot({path:path.join(out,'operation-tablet.png'),fullPage:true});
+  await page.setViewportSize({width:1440,height:1000});await goTab('수업 운영');await page.screenshot({path:path.join(out,'operation-desktop.png'),fullPage:true});
+  await goTab('게임 탐색');await cond();await page.locator('#game-source-filter').selectOption('all');await page.locator('#share-detail').getByRole('button',{name:'상세 닫기',exact:true}).click();assert.equal(await page.locator('#share-detail > *').count(),0);record('shared detail closes and returns to the search field');await page.screenshot({path:path.join(out,'explore-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:768,height:1024});await goTab('수업 운영');await page.screenshot({path:path.join(out,'operation-tablet.png'),fullPage:true});
   await page.emulateMedia({forcedColors:'active'});const border=await page.locator('#console-game-eduworld-3d').evaluate(el=>getComputedStyle(el).borderTopStyle);assert.equal(border,'solid');record('forced colors retains card boundaries');await page.emulateMedia({forcedColors:'none'});
   reviewer=true;await page.goto(origin+'/cloud-games.html#manage');await page.locator('#submission-review-section').waitFor();record('review controls shown only for server-provided reviewer flag');reviewer=false;
   hasClasses=false;await page.goto(origin+'/cloud-games.html');await page.locator('#game-class-select').waitFor();await page.locator('#active-games').getByText('학급을 선택하면 해당 학급의 열린 방을 확인할 수 있습니다.',{exact:true}).waitFor();assert.equal(await page.locator('#games').getByRole('button',{name:'학급 방 열기 · QR/코드 만들기',exact:true}).count(),0);record('no-class state has no room-start action');hasClasses=true;

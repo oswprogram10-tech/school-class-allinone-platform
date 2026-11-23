@@ -142,6 +142,7 @@
     let panelIndex = -1, lastFocus = null, panelOpening = false;
     let pendingIndex = null, pendingTimer = 0, liveTimer = 0, scrollRaf = 0, leaveTimer = 0;
     let moduleCache = null, reason = null, sceneKey = '';
+    let focusWanted = null;                       // GMCOLLAGE: '복도에서 보기' — 다음에 복도에 들어오면 이 게임 앞에 선다
 
     const selectNode = () => $('game-class-select');
     const hasClass = () => Boolean(snapshot && snapshot.classId);
@@ -456,7 +457,11 @@
       snapshot = ops.snapshot();
       total = snapshot.total;
       const why = wantReason();
-      if (why) { showFallback(why); return; }
+      if (why) {
+        showFallback(why);
+        if (focusWanted) { const id = focusWanted; focusWanted = null; root.requestAnimationFrame(() => { const row = document.getElementById('console-game-' + id); if (row) row.scrollIntoView({ block: 'center' }); }); }
+        return;
+      }
       let sorted = null;
       try { const module = await loadModule(); sorted = module.placeOrder ? module.placeOrder(snapshot.games).map(i => snapshot.games[i]) : orderGames(snapshot.games); }
       catch (error) { sceneFailed = true; showFallback('failed'); if (root.console) console.warn('복도 장면을 불러오지 못해 목록으로 보입니다.', error && error.message); return; }
@@ -465,12 +470,15 @@
       if (scene && sceneKey !== games.map(game => game.id).join('')) destroyScene();   // 놓는 차례가 달라졌으면 새로 놓는다
       if (scene) {                                   // 이미 있는 장면: 입구로 돌아가 등장 연출을 다시
         showCorridor();
+        const focused = applyFocus();
         scene.setRooms(roomSet());
         scene.setTotal(total);
-        scene.setProgress(0, { jump: true });
-        scene.replayIntro(); scene.resume();
+        scene.setProgress(progress, { jump: true });
+        if (!focused) scene.replayIntro();
+        scene.resume();
       } else {
         showCorridor();
+        applyFocus();
         mountScene();
       }
     }
@@ -484,6 +492,18 @@
       document.documentElement.classList.remove('hall-snap-on');
       seatSelect(false);
       if (scene) { scene.pause(); leaveTimer = setTimeout(() => { if (!active) destroyScene(); }, LEAVE_MS); }
+    }
+    /* GMCOLLAGE: 콜라주 라이트박스 '복도에서 보기' — 그 게임 앞(걸어가지 않고 바로)에 선다. */
+    function applyFocus() {
+      const id = focusWanted;
+      focusWanted = null;
+      if (!id || view !== 'corridor') return false;
+      const i = games.findIndex(game => game.id === id);
+      if (i < 0) return false;
+      progress = i;
+      setCurrent(i);
+      root.scrollTo({ top: sectionTop() + i * stepPx(), behavior: 'instant' });
+      return true;
     }
     const roomSet = () => new Set(games.filter(game => game.running).map(game => game.id));
 
@@ -587,6 +607,7 @@
       get view() { return view; }, get reason() { return reason; }, get scene() { return scene; }, get games() { return games; },
       get current() { return current; }, get active() { return active; },
       openPanel, closePanel, walkTo,
+      focusById(id) { focusWanted = id; if (active && view === 'corridor' && applyFocus() && scene) scene.setProgress(progress, { jump: true }); },
     };
   }
 
