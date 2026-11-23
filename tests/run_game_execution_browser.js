@@ -252,7 +252,7 @@ async function verifyStudentHub(session, label) {
     if (opened[0].includes('return=')) fail('preview path still carries the old return=console query');
     record('teacher preview of a built-in game uses the admission ticket and opens a separate tab');
 
-    await session.evaluate("document.getElementById('tab-explore').click()");
+    await session.evaluate("location.hash = '#explore'");
     await session.waitFor("!document.getElementById('panel-explore').hidden && document.getElementById('catalog').textContent.includes('플래시 퀴즈 카드')", 'placeholder catalog');
     const placeholderText = await session.evaluate("document.getElementById('catalog').textContent");
     if (!placeholderText.includes('게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다.')) fail('placeholder reason missing from catalog');

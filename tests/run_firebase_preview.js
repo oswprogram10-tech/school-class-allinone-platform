@@ -279,13 +279,15 @@ async function unusedPort() {
       else if(path.endsWith('/engine-ticket')){engineTicket=route.request().postDataJSON();data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};}
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
+    // GMCOLLAGE: the row of four tabs is gone and the collage replaced the lists; the plain lists are the high contrast screen, so this part opens them with forced colors on.
+    await page.emulateMedia({forcedColors:'active'});
     await page.goto(origin+'/cloud-games.html#explore');
     await page.getByRole('heading',{name:'승인된 게임 카탈로그'}).waitFor();
     await page.getByRole('button',{name:'내 계정에 설치',exact:true}).click();
     await page.getByText('이미 설치되어 있습니다.',{exact:true}).waitFor();
     assert.equal(await page.locator('#installed').getByText('상태: installed · 버전 1.0.0',{exact:true}).count(),1,'Only this teacher’s installation should be shown');
     // GAME-P2: version picker on a pointer install.
-    pointerShown=true;await page.getByRole('tab',{name:'내 게임',exact:true}).click();
+    pointerShown=true;await page.evaluate(()=>{location.hash='#library';});
     await page.evaluate(()=>document.getElementById('game-status-refresh').click());
     const pointerCard=page.locator('#installed .card').filter({has:page.getByRole('heading',{name:'공용 파일 게임',exact:true})});
     await pointerCard.getByText('버전 1.0.0에 고정되어 있습니다',{exact:true}).waitFor();
@@ -309,7 +311,8 @@ async function unusedPort() {
     pointerShown=false;
     await page.evaluate(()=>document.getElementById('game-status-refresh').click());
     await pointerCard.waitFor({state:'detached'});
-    await page.getByRole('tab',{name:'수업 운영',exact:true}).click();
+    await page.emulateMedia({forcedColors:'none'});
+    await page.evaluate(()=>{location.hash='#operation';});
     const builtInCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'서랍 정리',exact:true})});
     await builtInCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
     const roomDialog=page.locator('#game-room-dialog');

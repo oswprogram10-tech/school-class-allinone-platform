@@ -65,7 +65,8 @@ async function withPage(playwright, options, run) {
   const state = {
     games: options.games || makeGames(5, [1]), classes: options.classes || [{ id: 'c1', name: '합성 학급 A' }, { id: 'c2', name: '합성 학급 B' }],
     gamesByClass: options.gamesByClass || null, calls: [], corridor: options.corridor || 'fake', corridorRequests: 0, errors: [], consoleErrors: [], artRequests: [],
-    catalog: options.catalog || [], shares: options.shares || [],
+    catalog: options.catalog || [], shares: options.shares || [], builtinCatalog: options.builtinCatalog || null,
+    submissions: options.submissions || [], reviewer: Boolean(options.reviewer), reviewList: options.reviewList || [], reports: options.reports || [],
   };
   try {
     const context = await browser.newContext({ viewport: options.viewport || { width: 1280, height: 800 }, reducedMotion: options.reducedMotion, forcedColors: options.forcedColors, ...(options.contextOptions || {}) });
@@ -93,16 +94,38 @@ async function withPage(playwright, options, run) {
         const cls = url.searchParams.get('class_id');
         const rows = (state.gamesByClass && state.gamesByClass[cls]) || state.games;
         value = { games: rows.map(game => ({ ...game })) };
+        if (state.builtinCatalog) value.builtin_catalog = state.builtinCatalog.map(row => ({ ...row }));
       } else if (p === '/api/games/usage') value = { storage_bytes: 1024, storage_limit_bytes: 10485760, daily_download_bytes: 2048, daily_download_limit_bytes: 104857600 };
       else if (p === '/api/games/catalog') value = { catalog: state.catalog };
       else if (p === '/api/games/shares') value = { shares: state.shares };
       else if (p === '/api/games/shares/mine') value = { shares: [] };
-      else if (p === '/api/games/submissions' || p === '/api/games/server-submissions') value = { submissions: [], reviewer: false };
+      else if (p === '/api/games/submissions') value = { submissions: state.submissions, reviewer: state.reviewer };
+      else if (p === '/api/games/server-submissions') value = { submissions: [], reviewer: state.reviewer };
+      else if (p === '/api/games/submissions/review') value = { submissions: state.reviewList };
       else if (p.endsWith('/review')) value = { submissions: [] };
-      else if (p === '/api/games/reports') value = { reports: [] };
+      else if (p === '/api/games/reports') value = { reports: state.reports };
       else if (p === '/api/games/report') value = { class_id: url.searchParams.get('class_id'), scope_note: '합성 리포트', games: [] };
       else if (p === '/api/marketplace/cover') return route.fulfill({ status: 404, body: '' });
-      else if (p.match(/^\/api\/games\/[^/]+\/(start|stop|release)$/)) {
+      else if (p === '/api/games/install') {                                   // GMCOLLAGE: the collage installs through the same call as the list
+        const id = 'inst-' + body.catalog_id, entry = state.catalog.find(item => item.id === body.catalog_id) || {};
+        state.games.push({ id, title: entry.name || id, is_builtin: false, module_status: 'installed', source_module_id: body.catalog_id, catalog_id: body.catalog_id, version: entry.version || '1.0.0',
+          runtime_type: 'static', running: false, room_code: null, participant_count: 0, has_rollback: Boolean(entry.has_rollback), previous_version: entry.has_rollback ? '0.9.0' : null });
+      } else if (p.match(/^\/api\/games\/shares\/[^/]+\/install$/)) {
+        const id = decodeURIComponent(p.split('/')[4]), entry = state.shares.find(item => item.id === id) || {};
+        state.games.push({ id: 'inst-' + id, title: entry.title || id, is_builtin: false, module_status: 'installed', shared_share_id: id, shared: true, version: entry.version || '1.0.0',
+          runtime_type: 'static', running: false, room_code: null, participant_count: 0 });
+        value = { already_installed: false };
+      } else if (p.match(/^\/api\/games\/shares\/[^/]+$/) && !['mine', 'publish', 'withdraw'].includes(p.split('/')[4])) {
+        const id = decodeURIComponent(p.split('/')[4]), entry = state.shares.find(item => item.id === id) || { id };
+        value = { ...entry, package: { manifest: {}, verification: { zip_inspection: 'passed', manifest_identity: 'matched', entry_file: 'present', sha256: 'pinned' }, files: [] } };
+      } else if (p.match(/^\/api\/games\/[^/]+\/library-(add|remove)$/) && state.builtinCatalog) {
+        const [, id, which] = p.match(/^\/api\/games\/([^/]+)\/library-(add|remove)$/);
+        const row = state.builtinCatalog.find(item => item.id === id);
+        if (row) row.in_library = which === 'add';
+        state.games = state.games.filter(item => item.id !== id);
+        if (which === 'add' && row) state.games.push({ id, title: row.title, is_builtin: true, module_status: null, version: '1.0', runtime_type: row.runtime_type || 'static', content_mode: Boolean(row.content_mode),
+          running: false, room_code: null, participant_count: 0, engine_configured: true, server_games_enabled: true, studentPath: '/api/games/' + id + '/content/index.html' });
+      } else if (p.match(/^\/api\/games\/[^/]+\/(start|stop|release)$/)) {
         const [, id, action] = p.match(/^\/api\/games\/([^/]+)\/(start|stop|release)$/);
         const rows = state.games;
         const game = rows.find(item => item.id === id);

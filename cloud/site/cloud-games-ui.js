@@ -1,50 +1,71 @@
 'use strict';
 // Presentation only. API authorization remains in cloud-games.js and the server.
 (() => {
-  const tabs = [...document.querySelectorAll('[data-console-tab]')];
   const panels = [...document.querySelectorAll('[data-console-panel]')];
+  const body = document.body;
   const titles = {
     operation: ['수업 운영', '학급을 선택하고 게임 방을 바로 운영해요.'],
-    explore: ['게임 탐색', '수업에 맞는 게임을 검색하고 살펴보세요.'],
-    library: ['내 게임', '설치 상태와 버전을 확인하고 게임을 관리해요.'],
+    explore: ['전체 게임', '수업에 맞는 게임을 검색하고 살펴보세요.'],
+    library: ['전체 게임', '내 게임만 모아 보고 관리해요.'],
     manage: ['공유·관리', '게임 자료를 공유하거나 제작한 게임을 제출해요.']
   };
+  /* GMCOLLAGE address rules: none and #operation = the corridor, #explore and #all = the collage, #library = the collage with "내 게임만",
+     #manage = the share and management page. An old link to anything inside a panel (#share, #server-submissions, ...) opens the panel that holds it. */
+  const ADDRESS = { operation: 'operation', explore: 'explore', all: 'explore', library: 'library', manage: 'manage' };
+  const mq = query => (window.matchMedia ? window.matchMedia(query) : { matches: false });
+  /* The high contrast screens show the plain lists (three groups + my games) instead of the collage. */
+  const listMode = () => body.classList.contains('theme-high-contrast') || mq('(forced-colors: active)').matches;
   let currentTab = 'operation';
+  function applyView(name) {
+    const light = name !== 'operation';
+    const list = listMode();
+    for (const panel of panels) {
+      const id = panel.dataset.consolePanel;
+      let show = id === name;
+      if (name === 'library' && id === 'explore') show = true;                    // the library is the collage plus "내 게임만"
+      if (list && (name === 'explore' || name === 'library') && id === 'library') show = true;
+      if (!list && id === 'library') show = false;
+      panel.hidden = !show;
+    }
+    body.dataset.gmView = name;
+    body.classList.toggle('gm-light', light);
+    body.classList.toggle('gm-list', light && list);
+    body.classList.toggle('gm-collage', light && !list && name !== 'manage');
+    const bar = document.getElementById('gm-bar');
+    if (bar) bar.hidden = !light;
+  }
+  function address(name) { return name === 'operation' ? '#operation' : '#' + name; }
   function activate(name, updateHash = false) {
     if (!Object.hasOwn(titles, name)) name = 'operation';
     const previous = currentTab;
     currentTab = name;
-    for (const tab of tabs) {
-      const active = tab.dataset.consoleTab === name;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-    }
-    for (const panel of panels) panel.hidden = panel.dataset.consolePanel !== name;
+    applyView(name);
     document.getElementById('console-title').textContent = titles[name][0];
     document.getElementById('console-subtitle').textContent = titles[name][1];
-    if (updateHash) history.replaceState(null, '', location.pathname + location.search + '#' + name);
+    if (updateHash && location.hash !== address(name)) { history.pushState(null, '', location.pathname + location.search + address(name)); seenHash = location.hash; }
     // GMHALL: the corridor (games-hall.js) listens to this to know when the operation tab is entered or left.
-    try { document.dispatchEvent(new CustomEvent('gameconsole:tab', { detail: { name, previous } })); } catch { /* no CustomEvent: the tab is already switched */ }
+    try { document.dispatchEvent(new CustomEvent('gameconsole:tab', { detail: { name, previous } })); } catch { /* no CustomEvent: the view is already switched */ }
   }
-  function fromHash() {
+  function viewFromHash() {
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
-    const target = document.getElementById(id);
+    if (Object.hasOwn(ADDRESS, id)) return ADDRESS[id];
+    const target = id ? document.getElementById(id) : null;
     const panel = target?.closest('[data-console-panel]');
-    activate(panel?.dataset.consolePanel || (Object.hasOwn(titles, id) ? id : 'operation'));
+    return panel?.dataset.consolePanel || 'operation';
   }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(tab.dataset.consoleTab, true));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = tabs.length - 1;
-      if (next === undefined) return;
-      event.preventDefault(); activate(tabs[next].dataset.consoleTab, true); tabs[next].focus();
-    });
-  });
+  let seenHash = null;
+  function fromHash() {
+    if (seenHash === location.hash) return;                    // going back fires popstate and hashchange: the first one is enough
+    seenHash = location.hash;
+    const name = viewFromHash();
+    activate(name);
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
+    const target = id && !Object.hasOwn(ADDRESS, id) ? document.getElementById(id) : null;
+    if (target && name !== 'operation') setTimeout(() => target.scrollIntoView({ block: 'start' }), 0);
+    else if (name === 'library' && listMode()) setTimeout(() => document.getElementById('panel-library')?.scrollIntoView({ block: 'start' }), 0);
+  }
   function closeRoom() {
     const dialog = document.getElementById('game-room-dialog');
     if (dialog.open && typeof dialog.close === 'function') dialog.close();
@@ -62,9 +83,10 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeRoom();
   });
   window.addEventListener('hashchange', fromHash);
+  window.addEventListener('popstate', fromHash);
   fromHash();
   window.GameConsoleUI = {
-    activate, closeRoom,
+    activate, closeRoom, listMode, viewFromHash, applyView,
     current: () => currentTab,
     openRoom(title) {
       document.getElementById('game-room-title').textContent = title + ' · 학생 참여 정보';

@@ -48,7 +48,7 @@ const varColor = (page, name) => page.evaluate(n => {
 }, name).then(text => [parseInt(text.slice(1, 3), 16), parseInt(text.slice(3, 5), 16), parseInt(text.slice(5, 7), 16), 1]);
 
 test('colors: the hall block adds five hex colors only (hall black, cream door, three kind colors) and no other', () => {
-  const block = css.slice(css.indexOf('/* GMHALL'));
+  const block = css.slice(css.indexOf('/* GMHALL'), css.indexOf('/* GMCOLLAGE'));   // GMCOLLAGE adds its own three colors after this block
   const hexes = block.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
   assert.equal(hexes.length, 5, 'five new hex colors');
   for (const name of ['--hall-black', '--hall-door', '--hall-kind-together', '--hall-kind-browser', '--hall-kind-content']) {
@@ -111,22 +111,22 @@ browserTest('address: none and #operation open the corridor; #explore, #library 
       await settle(page);
       const seen = await page.evaluate(() => ({
         hall: document.body.classList.contains('hall-corridor'), on: document.body.classList.contains('hall-on'),
-        tabs: getComputedStyle(document.querySelector('.console-tabs')).display, header: getComputedStyle(document.querySelector('.console-header')).display,
+        tabs: document.querySelectorAll('.console-tabs, [role="tab"]').length, header: getComputedStyle(document.getElementById('gm-bar')).display,
         stage: getComputedStyle(document.getElementById('hall')).display, bar: getComputedStyle(document.getElementById('hall-bar')).display,
-        theme: getComputedStyle(document.getElementById('theme-toggle')).display, current: window.GameConsoleUI.current(),
+        theme: document.getElementById('theme-toggle') ? 'present' : 'none', current: window.GameConsoleUI.current(),
       }));
       assert.equal(seen.hall, hall, url + ' corridor');
       if (hall) {
         assert.equal(seen.current, 'operation');
-        assert.equal(seen.header, 'none'); assert.equal(await page.locator('.console-tabs').isVisible(), false, 'the four tabs are hidden in the corridor');
+        assert.equal(seen.header, 'none', 'the shared top bar is not in the corridor'); assert.equal(seen.tabs, 0, 'there is no row of four tabs any more');
         assert.notEqual(seen.stage, 'none'); assert.notEqual(seen.bar, 'none');
-        assert.equal(await page.locator('#theme-toggle').isVisible(), false, 'no theme switch in the corridor');
+        assert.equal(seen.theme, 'none', 'no theme switch in the corridor');
         assert.equal(await page.locator('#hall-bar #theme-toggle').count(), 0);
         assert.equal(state.corridorRequests, 1);
       } else {
         assert.equal(seen.on, false); assert.equal(seen.current, tab);
-        assert.equal(await page.locator('.console-tabs').isVisible(), true, 'the tabs show on the other screens'); assert.equal(seen.stage, 'none'); assert.equal(seen.bar, 'none');
-        assert.equal(await page.locator('#panel-' + tab).isVisible(), true);
+        assert.notEqual(seen.header, 'none', 'the shared top bar shows on the other screens'); assert.equal(seen.stage, 'none'); assert.equal(seen.bar, 'none');
+        assert.equal(await page.locator(tab === 'manage' ? '#panel-manage' : '#gm-collage').isVisible(), true, 'the library is the collage with my games only');
         assert.equal(state.corridorRequests, 0, 'the scene module is not even asked for');
       }
     });
@@ -174,7 +174,7 @@ browserTest('no game for the class: an empty corridor with a note and the button
     assert.equal(await page.locator('#hall-index').isVisible(), false);
     assert.equal(await page.evaluate(() => window.__corridor.games.length), 0);
     await page.locator('#hall-empty').getByRole('button', { name: '전체 게임', exact: true }).click();
-    await page.locator('#panel-explore').waitFor({ state: 'visible', timeout: 3000 });
+    await page.locator('#gm-collage').waitFor({ state: 'visible', timeout: 3000 });
     assert.equal(await page.evaluate(() => location.hash), '#explore');
     assert.equal(await page.evaluate(() => document.body.classList.contains('hall-on')), false);
     assert.deepEqual(state.errors, []);
@@ -296,7 +296,8 @@ for (const [name, options] of [
       await page.keyboard.press('Escape');
       await page.locator('#active-room-count').filter({ hasText: '2개' }).waitFor();
       await page.locator('#hall-explore').click();
-      await page.locator('#panel-explore').waitFor({ state: 'visible' });
+      await page.locator('#gm-bar').waitFor({ state: 'visible' });                // the collage, or the plain lists in high contrast
+      await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore');
       assert.deepEqual(state.errors, []);
     });
   });
@@ -360,14 +361,14 @@ browserTest('"전체 게임" goes to #explore with a 0.2 second fade; the tab "�
     await page.waitForFunction(() => document.getElementById('hall-counter').textContent === '03 / 05');
     await page.locator('#hall-explore').click();
     assert.equal(await page.evaluate(() => document.body.classList.contains('hall-leaving')), true, 'fading out');
-    await page.locator('#panel-explore').waitFor({ state: 'visible', timeout: 3000 });
+    await page.locator('#gm-collage').waitFor({ state: 'visible', timeout: 3000 });
     assert.equal(await page.evaluate(() => location.hash), '#explore');
     assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'explore');
     assert.equal(await page.locator('#hall').isVisible(), false);
-    assert.equal(await page.locator('.console-tabs').isVisible(), true);
+    assert.equal(await page.locator('#gm-bar').isVisible(), true);
     assert.equal(await page.evaluate(() => document.getElementById('game-class-select').parentElement.id), 'controls', 'the class select is back in its own place');
     const replays = await page.evaluate(() => window.__corridor.replays);
-    await page.getByRole('tab', { name: '수업 운영', exact: true }).click();
+    await page.locator('#gm-to-hall').click();
     await page.locator('#hall').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#hall-counter').textContent(), '01 / 05', 'always the entrance, never the last place');
     await page.waitForFunction(r => window.__corridor.replays > r, replays);
@@ -590,12 +591,12 @@ realScene('draws only when needed, pauses when the corridor is left or the tab i
   await page.waitForTimeout(700);
   assert.equal(await drawn(), still, 'and stops again when it arrived');
   await page.locator('#hall-explore').click();                              // leaving the corridor pauses the scene
-  await page.locator('#panel-explore').waitFor({ state: 'visible' });
+  await page.locator('#gm-collage').waitFor({ state: 'visible' });
   assert.equal(await page.evaluate(() => window.GameHall.scene.isPaused()), true);
   const c = await drawn();
   await page.waitForTimeout(600);
   assert.equal(await drawn(), c);
-  await page.getByRole('tab', { name: '수업 운영', exact: true }).click();
+  await page.locator('#gm-to-hall').click();
   await page.waitForFunction(() => window.GameHall.scene && !window.GameHall.scene.isPaused());
   // destroy gives back the canvas
   assert.equal(await page.evaluate(() => { const scene = window.GameHall.scene; scene.destroy(); return document.querySelectorAll('#hall-host canvas').length; }), 0);
