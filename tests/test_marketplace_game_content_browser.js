@@ -106,7 +106,8 @@ async function newPage(browser, target) {
     assert.equal(await page.locator('#fit-row').isHidden(), true, 'fit filters do not apply to game content');
     assert.equal(calls.some(c => c.path === '/api/marketplace/search' && c.search.includes('type=game_content')), true);
     await page.locator('.tab[data-tab="all"]').click();
-    await page.locator('#market-status').filter({ hasText: '검색 조건에 맞는 게시 자료가 없습니다.' }).waitFor();
+    // MKMAIN: 'all' with no text or condition is the rows screen now; with nothing shared it says so.
+    await page.locator('#market-status').filter({ hasText: '아직 공유된 자료가 없습니다.' }).waitFor();
     assert.equal(await page.locator('#fit-row').evaluate(el => el.hidden), false);
     await page.locator('.tab[data-tab="problem"]').click();
     await page.locator('.tab[data-tab="problem"][aria-selected="true"]').waitFor();
@@ -123,13 +124,14 @@ async function newPage(browser, target) {
     await page.locator('.market-card').nth(2).waitFor();
     const cards = page.locator('.market-card');
     assert.equal(await cards.count(), 3);
-    assert.equal(await cards.nth(0).locator('.badge').textContent(), '게임 자료');
-    assert.equal(await cards.nth(0).locator('.badge').evaluate(el => el.classList.contains('badge-game-content')), true);
+    // MKMAIN: the kind is the first part of the info line (with its colour dot) instead of a badge.
+    assert.match(await cards.nth(0).locator('.mk-card-kind').textContent(), /^게임 자료 · /);
+    assert.equal(await cards.nth(0).locator('.mk-dot').getAttribute('data-kind'), 'game_content');
     const first = await cards.nth(0).textContent();
     assert.match(first, /에듀런 3D · 문제 세트/);
     assert.match(first, /수학/);
     assert.match(first, /초3-4/);
-    assert.match(first, /#분수/);
+    // MKMAIN: the poster card shows no tags (the detail does).
     assert.doesNotMatch(first, /검토 확인 불가|ZIP|다운로드/);
     assert.match(await cards.nth(2).textContent(), /EduWorld 3D · 수업/);
     // unknown ids are shown as they are, as text
@@ -140,7 +142,7 @@ async function newPage(browser, target) {
     assert.equal(await page.evaluate(() => window.__xss), undefined);
 
     // 3) detail of someone else's: no download or copy, guide, report path
-    await cards.nth(0).locator('a').click();
+    await cards.nth(0).locator('.mk-card-btn').click();
     const detail = page.locator('#detail-body');
     await detail.getByText('올린 사람').waitFor();
     const text = await detail.textContent();
@@ -167,7 +169,7 @@ async function newPage(browser, target) {
     await page.locator('#detail-close').click();
 
     // 4) detail of mine with hostile text: withdraw, no report; the text stays text
-    await cards.nth(1).locator('a').click();
+    await cards.nth(1).locator('.mk-card-btn').click();
     await detail.getByText('올린 사람').waitFor();
     assert.equal(await detail.locator('img:not([alt$="표지"]), script').count(), 0);  // MKCOVER: the detail shows its cover cell
     assert.match(await detail.textContent(), /<img src=x onerror=/);
@@ -180,12 +182,13 @@ async function newPage(browser, target) {
     assert.equal(await page.evaluate(() => window.__xss), undefined);
 
     // the server's own guide is replaced by the default one when it is empty
-    await cards.nth(2).locator('a').click();
+    await cards.nth(2).locator('.mk-card-btn').click();
     await detail.getByText('올린 사람').waitFor();
     assert.match(await detail.textContent(), /마켓에서 EduWorld 3D을\(를\) 설치한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요/);
     await page.locator('#detail-close').click();
 
     // 5) mine list
+    await page.locator('#mine-menu-button').click();   // MKMAIN: 내 자료 is in the 내 자료 menu now
     await page.locator('#open-mine').click();
     await page.locator('#mine-body').getByText('게임 자료 나눔').waitFor();
     const mine = await page.locator('#mine-body').textContent();
@@ -210,6 +213,7 @@ async function newPage(browser, target) {
     // 7) report review screen
     reviewer = true;
     page = await newPage(browser, '/marketplace.html');
+    await page.locator('#more-menu-button').click();   // MKMAIN: 자료 신고 검토 is in the 더 보기 menu now
     await page.locator('#open-reports').waitFor({ state: 'visible' });
     await page.locator('#open-reports').click();
     const reports = page.locator('#report-body');
