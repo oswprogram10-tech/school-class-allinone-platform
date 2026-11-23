@@ -211,6 +211,7 @@ browserTest('keyboard: arrow down moves on and is announced, Enter opens the pan
     assert.match(await page.locator('#notice').textContent(), /학급 게임 방을 열었습니다/);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#game-room-dialog').isVisible(), false);
+    await page.waitForFunction(() => !!document.activeElement.closest('#hall-panel'), null, { timeout: 2000 });   // the keyboard place stays inside the panel after the dialog closes
     // the panel now offers the QR and the close button
     await page.getByRole('button', { name: '참여 QR·코드 보기', exact: true }).waitFor();
     await page.getByRole('button', { name: '방 닫기', exact: true }).waitFor();
@@ -300,6 +301,25 @@ for (const [name, options] of [
     });
   });
 }
+
+browserTest('list screen when reduced motion or high contrast is switched on while the corridor is open', async () => {
+  await withPage(playwright, { games: makeGames(4, [1]) }, async (page, state) => {
+    await corridorReady(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => document.body.dataset.hallView === 'fallback');
+    assert.equal(await page.evaluate(() => document.body.dataset.hallReason), 'reduced');
+    assert.equal(await page.evaluate(() => window.__corridor.destroyed), 1, 'the scene is taken down');
+    await page.locator('#games .card').first().waitFor();
+    // and back to the corridor when it is switched off again
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.waitForFunction(() => document.body.dataset.hallView === 'corridor');
+    assert.equal(await page.locator('#hall').isVisible(), true);
+    await page.evaluate(() => document.body.classList.add('theme-high-contrast'));
+    await page.waitForFunction(() => document.body.dataset.hallView === 'fallback');
+    assert.equal(await page.evaluate(() => document.body.dataset.hallReason), 'contrast');
+    assert.deepEqual(state.errors, []);
+  });
+});
 
 browserTest('list screen instead of the corridor: the scene module fails to load', async () => {
   await withPage(playwright, { corridor: 'fail', games: makeGames(3, []) }, async (page, state) => {
@@ -446,6 +466,15 @@ browserTest('contrast: text and buttons on the dark corridor and on the cream li
       lines.push(label.padEnd(30) + r.toFixed(2) + ':1');
       assert.ok(r >= 4.5, label + ' ' + r.toFixed(2));
     }
+    // the notice toast and the QR dialog (both are the console's own, shown over the corridor)
+    await page.evaluate(() => { window.CloudGamesOps.say('합성 알림 문장'); window.CloudGamesOps.showRoom('game-1'); });
+    await page.locator('#game-room-dialog[open]').waitFor();
+    for (const [label, selector, bgSelector] of [['toast: notice text', '#notice', '#notice'], ['dialog: title', '#game-room-title', '#game-room-dialog'],
+      ['dialog: room code line', '#game-room-detail p', '#game-room-dialog'], ['dialog: participation link', '#game-room-detail a', '#game-room-dialog'], ['dialog: close button', '#game-room-dialog button', '#game-room-dialog']]) {
+      const bg = await colorOf(page, bgSelector, 'backgroundColor');
+      const r = ratio(over(await colorOf(page, selector), bg).map(Math.round), bg.slice(0, 3).map(Math.round));
+      lines.push(label.padEnd(30) + r.toFixed(2) + ':1'); assert.ok(r >= 4.5, label + ' ' + r.toFixed(2));
+    }
     // the big cream button carries black text on the cream door color
     const big = ratio(await colorOf(page, '#hall-panel .hall-big'), await colorOf(page, '#hall-panel .hall-big', 'backgroundColor'));
     lines.push('panel: big button (black on cream)'.padEnd(30) + big.toFixed(2) + ':1'); assert.ok(big >= 4.5);
@@ -460,16 +489,19 @@ browserTest('contrast: text and buttons on the dark corridor and on the cream li
     const doorOnBlack = ratio(door, black);
     lines.push('cream door on black'.padEnd(30) + doorOnBlack.toFixed(2) + ':1'); assert.ok(doorOnBlack >= 3);
   });
-  await withPage(playwright, { games: makeGames(5, [1]), flags: { __GM_CORRIDOR_OFF__: true } }, async (page) => {
+  await withPage(playwright, { games: makeGames(5, [1]).map(game => (game.id === 'game-3' ? { ...game, engine_configured: false } : game)), flags: { __GM_CORRIDOR_OFF__: true } }, async (page) => {
     await ready(page);
     await page.locator('#games .card').first().waitFor();
+    await page.evaluate(() => window.CloudGamesOps.say('합성 알림 문장'));
     const cream = await varColor(page, '--hall-door');
     for (const [label, selector] of [['list: bar title', '.hall-title'], ['list: pill', '#hall-explore'], ['list: section title', '#panel-operation h2'], ['list: card title', '#console-game-game-0 .game-title'],
       ['list: card meta (muted)', '#console-game-game-0 .game-meta'], ['list: button', '#console-game-game-0 .game-actions button'], ['list: description (muted)', '.section-description'],
-      ['list: running badge', '#console-game-game-1 .game-badge'], ['list: not-running badge', '#console-game-game-0 .game-badge']]) {
-      const bg = await colorOf(page, '#hall-bar', 'backgroundColor');
-      const fg = over(await colorOf(page, selector), bg[3] === 1 ? bg : cream);
-      const r = ratio(fg.map(Math.round), cream);
+      ['list: running badge', '#console-game-game-1 .game-badge'], ['list: not-running badge', '#console-game-game-0 .game-badge'],
+      ['list: blocked badge (warning)', '#console-game-game-3 .game-badge'], ['list: notice toast', '#notice']]) {
+      const own = await colorOf(page, selector === '#notice' ? '#notice' : '#hall-bar', 'backgroundColor');
+      const ground = own[3] === 1 ? own : cream;
+      const fg = over(await colorOf(page, selector), ground);
+      const r = ratio(fg.map(Math.round), ground.slice(0, 3).map(Math.round));
       lines.push(label.padEnd(30) + r.toFixed(2) + ':1'); assert.ok(r >= 4.5, label + ' ' + r.toFixed(2));
     }
   });
@@ -523,4 +555,86 @@ browserTest('game pictures: every built-in game that has a file is listed, and n
   const listed = require(path.join(site, 'games-hall.js')).ART_IDS.slice().sort();
   assert.deepEqual(listed, files, 'ART_IDS in games-hall.js matches cloud/site/game-art/*.webp');
   for (const id of files) assert.ok(fs.statSync(path.join(dir, id + '.webp')).size <= 80 * 1024, id + ' is at most 80 KB');
+});
+
+// ---- the real scene module (three.js with a software GL): what the fake cannot show
+const SOFT_GL = ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'];
+const realScene = (name, options, fn) => browserTest('real scene: ' + name, async () => {
+  await withPage(playwright, { corridor: 'real', flags: { __GM_CORRIDOR_FORCE__: true }, launch: { args: SOFT_GL }, ...options }, async (page, state, context) => {
+    await page.waitForFunction(() => document.body.dataset.hallView, null, { timeout: 20000 });
+    if (!(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2')))) { console.log('# no WebGL here: "' + name + '" is skipped'); return undefined; }
+    return fn(page, state, context);
+  });
+});
+
+realScene('draws only when needed, pauses when the corridor is left or the tab is hidden, and frees everything on destroy', { games: makeGames(5, []) }, async (page, state) => {
+  await page.waitForSelector('#hall-host[data-state="ready"]', { timeout: 20000 });
+  assert.equal(await page.evaluate(() => document.querySelector('#hall-host canvas').getAttribute('aria-hidden')), 'true');
+  await page.waitForTimeout(1500);                                         // the 0.6 second entrance is over
+  const drawn = () => page.evaluate(() => window.GameHall.scene.stats().drawn);
+  const a = await drawn();
+  await page.waitForTimeout(900);
+  assert.equal(await drawn(), a, 'nothing moves and no room is open: no frame is drawn');
+  assert.equal(await page.evaluate(() => window.GameHall.scene.stats().rendering), false);
+  await page.keyboard.press('ArrowDown');                                   // walking draws frames again
+  await page.waitForTimeout(900);
+  const b = await drawn();
+  assert.ok(b > a, 'walking draws');
+  let still = b;
+  for (let i = 0; i < 12; i += 1) {                                         // a software GL is slow: wait until the frame count stops growing
+    await page.waitForTimeout(700);
+    const now = await drawn();
+    if (now === still) break;
+    still = now;
+  }
+  await page.waitForTimeout(700);
+  assert.equal(await drawn(), still, 'and stops again when it arrived');
+  await page.locator('#hall-explore').click();                              // leaving the corridor pauses the scene
+  await page.locator('#panel-explore').waitFor({ state: 'visible' });
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isPaused()), true);
+  const c = await drawn();
+  await page.waitForTimeout(600);
+  assert.equal(await drawn(), c);
+  await page.getByRole('tab', { name: '수업 운영', exact: true }).click();
+  await page.waitForFunction(() => window.GameHall.scene && !window.GameHall.scene.isPaused());
+  // destroy gives back the canvas
+  assert.equal(await page.evaluate(() => { const scene = window.GameHall.scene; scene.destroy(); return document.querySelectorAll('#hall-host canvas').length; }), 0);
+  assert.deepEqual(state.errors, []);
+});
+
+realScene('an open room keeps breathing, at most about 30 frames a second', { games: makeGames(5, [0]) }, async (page) => {
+  await page.waitForSelector('#hall-host[data-state="ready"]', { timeout: 20000 });
+  await page.waitForTimeout(1500);
+  const before = await page.evaluate(() => window.GameHall.scene.stats().drawn);
+  await page.waitForTimeout(2000);
+  const frames = (await page.evaluate(() => window.GameHall.scene.stats().drawn)) - before;
+  assert.ok(frames > 5, 'the open room breathes: ' + frames);
+  assert.ok(frames <= 2 * 33 + 6, 'not faster than about 30 per second: ' + frames);
+});
+
+realScene('the entrance lights up in 0.6 seconds and a press or a scroll ends it at once', { games: makeGames(5, [1]) }, async (page) => {
+  await page.waitForSelector('#hall-host[data-state="ready"]', { timeout: 20000 });
+  assert.equal(await page.evaluate(() => { window.GameHall.scene.replayIntro(); return window.GameHall.scene.isIntroPlaying(); }), true, 'the entrance has just started');
+  await page.mouse.click(600, 400);
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isIntroPlaying()), false, 'a press ends it');
+  await page.evaluate(() => window.GameHall.scene.replayIntro());
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isIntroPlaying()), true);
+  await page.mouse.wheel(0, 120);
+  await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isIntroPlaying()), false, 'a scroll ends it');
+  await page.evaluate(() => window.GameHall.scene.replayIntro());
+  await page.waitForTimeout(900);
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isIntroPlaying()), false, 'it ends by itself after 0.6 seconds');
+});
+
+browserTest('real scene: WebGL that cannot start falls back to the list screen', async () => {
+  await withPage(playwright, { corridor: 'real', games: makeGames(4, [1]), flags: { __GM_CORRIDOR_FORCE__: true }, launch: { args: ['--disable-dev-shm-usage', '--disable-3d-apis'] } }, async (page, state) => {
+    await ready(page);
+    await page.waitForFunction(() => document.body.dataset.hallView === 'fallback', null, { timeout: 15000 });
+    assert.equal(await page.evaluate(() => document.body.dataset.hallReason), 'failed');
+    await page.locator('#games .card').first().waitFor();
+    assert.equal(await page.locator('#panel-operation').isVisible(), true);
+    assert.equal(await page.locator('#hall').isVisible(), false);
+    assert.equal(await page.locator('#hall-host canvas').count(), 0);
+  });
 });

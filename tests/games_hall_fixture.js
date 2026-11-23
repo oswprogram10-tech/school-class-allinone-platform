@@ -57,7 +57,8 @@ function fileFor(pathname) {
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 
 /* options: games (rows), classes, corridor 'fake' | 'real' | 'fail', viewport, reducedMotion, init (script run before the page),
-   flags (window flags set before the page), url (default /cloud-games.html), launch (playwright launch options override) */
+   flags (window flags set before the page), url (default /cloud-games.html), launch (playwright launch options override),
+   contextOptions (extra browser context options), beforeGoto(page, context) (runs just before the page is opened: the recordings install a virtual clock there) */
 async function withPage(playwright, options, run) {
   const launch = Object.assign({}, require('./browser_launch_options.js'), options.launch || {});
   const browser = await playwright.chromium.launch(launch);
@@ -67,7 +68,7 @@ async function withPage(playwright, options, run) {
     catalog: options.catalog || [], shares: options.shares || [],
   };
   try {
-    const context = await browser.newContext({ viewport: options.viewport || { width: 1280, height: 800 }, reducedMotion: options.reducedMotion, forcedColors: options.forcedColors });
+    const context = await browser.newContext({ viewport: options.viewport || { width: 1280, height: 800 }, reducedMotion: options.reducedMotion, forcedColors: options.forcedColors, ...(options.contextOptions || {}) });
     await context.route('**/*', async route => {
       const url = new URL(route.request().url());
       const p = url.pathname;
@@ -114,6 +115,7 @@ async function withPage(playwright, options, run) {
     page.on('console', message => { if (message.type() === 'error') state.consoleErrors.push(message.text()); });
     for (const [name, value] of Object.entries(options.flags || {})) await page.addInitScript(([k, v]) => { window[k] = v; }, [name, value]);
     if (options.init) await page.addInitScript(options.init);
+    if (options.beforeGoto) await options.beforeGoto(page, context);
     await page.goto(origin + (options.url || '/cloud-games.html'));
     return await run(page, state, context);
   } finally { await browser.close(); }

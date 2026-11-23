@@ -505,8 +505,17 @@
       buildIndex();
       for (const button of indexList.querySelectorAll('button')) button.removeAttribute('aria-current');
       renderInfo(false);
-      if (panelIndex >= 0) fillPanel(panelIndex);
+      if (panelIndex >= 0) refillPanel();
     }
+    /* 설명 판 버튼을 다시 만들 때(방이 열리거나 닫힘) 키보드 자리가 사라지지 않게 같은 판 안에서 이어 준다. */
+    function refillPanel() {
+      const had = panel.contains(document.activeElement);
+      fillPanel(panelIndex);
+      if (had && !panel.contains(document.activeElement)) (panel.querySelector('.hall-big') || $('hall-panel-close')).focus({ preventScroll: true });
+    }
+    $('game-room-dialog').addEventListener('close', () => {          // QR 대화 상자를 닫으면 눌렀던 버튼이 바뀌었을 수 있다
+      if (active && panelIndex >= 0 && (!document.activeElement || document.activeElement === document.body)) (panel.querySelector('.hall-big') || $('hall-panel-close')).focus({ preventScroll: true });
+    });
 
     /* ---- '전체 게임'(지금은 #explore, 0.2초 서서히) */
     let leaving = false;
