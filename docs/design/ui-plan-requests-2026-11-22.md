@@ -14,6 +14,9 @@
 | 8 | 마켓플레이스 첫 페이지를 인기 자료 소개 페이지로 (레퍼런스: Oversight Supply 'Pavement'), 본 메뉴(모든 자료 찾기)도 같은 디자인으로 (Refero 참고) | 계획만 |
 | 9 | 학생 로그인 QR을 교사 화면 어디서나 바로 열 수 있게 위쪽 막대 버튼으로 따로 빼기 (화면 가득 띄우기) | 계획만 |
 | 10 | 게임 관제실: 처음 화면은 Corridor처럼, 전체 메뉴는 Collage처럼, 둘 사이 넘어가기 (레퍼런스: Oversight Supply) | 계획만 |
+| 11 | 교사 메뉴 정리: 순서 있는 기능을 한 메뉴로 묶고 단계 잠금, 겹치는 기능 통합, 하위로 옮기기 (2026-11-23). 내용은 `teacher-menu-restructure-plan-2026-11-23.md` | 계획만 (2026-11-24에 다시 분석해 고침) |
+| 12 | 교사 버튼을 유리 느낌으로: 불투명 초록 버튼을 초록으로 물든 유리로, 떠 있는 버튼만 진짜 유리 (2026-11-23, 레퍼런스: Apple Liquid Glass, Refero의 Superwhisper·The Resonance). 내용은 `teacher-button-glass-plan-2026-11-23.md` | 계획만 |
+| 13 | 교사 로그인 잎 연출 고치기: 잎 움직임, 로그인 중 카드 확대, 한국 풍경 선 그림 배경(레퍼런스: Inspora 'line art animation'), 성공 뒤 잎 클로즈업에서 물러나 나무를 반 바퀴 돌며 착지 (2026-11-23). 내용은 `teacher-login-leaf-motion-plan-2026-11-23.md` | 계획만 |
 
 ---
 
