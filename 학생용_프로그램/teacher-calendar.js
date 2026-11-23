@@ -1,5 +1,6 @@
 'use strict';
 // CALMONTH: month grid for the teacher calendar (teacher page only). CALYEAR adds the school-year view.
+// CALHOLI adds national holidays (korean-holidays.json) and school-calendar days (vacation, closure, ...).
 // Pure helpers (no DOM) plus renderMonth(), which builds the grid with the
 // element helper essay.js hands over. Weeks start on Monday; assignments are
 // paired by keyPrefix and drawn as bars that are cut at every week edge.
@@ -15,6 +16,93 @@
   function dayKey(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
   function timeOf(date) { return pad(date.getHours()) + ':' + pad(date.getMinutes()); }
   function dayLabel(date) { return (date.getMonth() + 1) + '월 ' + date.getDate() + '일'; }
+
+  // ---- CALHOLI: holidays and school-calendar days -------------------------------------------
+  const HOLIDAY_URL = '/학생용_프로그램/korean-holidays.json';
+  const ACADEMIC_LABELS = { vacation: '방학', closure: '재량휴업일', anniversary: '개교기념일', term_start: '학기 시작', term_end: '학기 끝', other: '기타' };
+  const MAX_BANDS = 2;
+  let holidayLoad = null;
+
+  function academicTypeLabel(type) { return ACADEMIC_LABELS[type] || '학사 일정'; }
+
+  // Reads the bundled file once. Any failure (offline, missing file, bad JSON) gives an empty list, no message.
+  function loadHolidays() {
+    if (!holidayLoad) {
+      holidayLoad = (async () => {
+        const empty = { years: {} };
+        try {
+          if (typeof fetch !== 'function') return empty;
+          const response = await fetch(HOLIDAY_URL);
+          if (!response || !response.ok) return empty;
+          const data = await response.json();
+          return data && typeof data === 'object' && data.years && typeof data.years === 'object' ? data : empty;
+        } catch (error) { return empty; }
+      })();
+    }
+    return holidayLoad;
+  }
+
+  // Map<dayKey, {name, substitute}> from the file data.
+  function holidayMap(data) {
+    const map = new Map();
+    const years = data && typeof data === 'object' && data.years && typeof data.years === 'object' ? data.years : {};
+    Object.keys(years).forEach(year => {
+      const days = years[year] && Array.isArray(years[year].days) ? years[year].days : [];
+      days.forEach(day => {
+        if (!day || typeof day.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || map.has(day.date)) return;
+        map.set(day.date, { name: String(day.name || '공휴일'), substitute: day.substitute === true });
+      });
+    });
+    return map;
+  }
+
+  // 'verified', 'provisional' or 'missing' for one calendar year.
+  function holidayStatus(data, year) {
+    const entry = data && data.years ? data.years[String(year)] : null;
+    if (!entry || !Array.isArray(entry.days)) return 'missing';
+    return entry.status === 'provisional' ? 'provisional' : 'verified';
+  }
+
+  // Small note above the year view: unknown years and provisional years.
+  function holidayNotice(data, years) {
+    const list = Array.isArray(years) ? years : [];
+    const parts = [];
+    if (list.some(year => holidayStatus(data, year) === 'missing')) parts.push('이 해의 공휴일 정보가 아직 없습니다.');
+    const provisional = list.filter(year => holidayStatus(data, year) === 'provisional');
+    if (provisional.length) parts.push(provisional.join('·') + '년 공휴일은 잠정입니다.');
+    return parts.join(' ');
+  }
+
+  function isAcademicEvent(event) { return !!event && typeof event.kind === 'string' && event.kind.indexOf('academic-') === 0; }
+  function parseDayKey(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    if (!match) return null;
+    const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    return date.getMonth() === Number(match[2]) - 1 ? date : null;
+  }
+
+  // School-calendar events ({kind:'academic-<type>', keyPrefix, title, spanStart, spanEnd}) as whole-day spans.
+  function academicSpans(events) {
+    const spans = [];
+    (Array.isArray(events) ? events : []).forEach(event => {
+      if (!isAcademicEvent(event) || !(event.spanStart instanceof Date) || !(event.spanEnd instanceof Date)) return;
+      const start = dayStart(event.spanStart);
+      const end = dayStart(event.spanEnd);
+      if (end.getTime() < start.getTime()) return;
+      spans.push({ key: event.keyPrefix || event.title, title: event.title, type: event.kind.slice('academic-'.length), start, end, event });
+    });
+    spans.sort((left, right) => left.start - right.start || String(left.key).localeCompare(String(right.key)));
+    return spans;
+  }
+
+  function spansOnDay(spans, date) {
+    const time = dayStart(date).getTime();
+    return (Array.isArray(spans) ? spans : []).filter(span => span.start.getTime() <= time && time <= span.end.getTime());
+  }
+
+  function spanRange(span) {
+    return span.start.getTime() === span.end.getTime() ? dayLabel(span.start) : dayLabel(span.start) + '~' + dayLabel(span.end);
+  }
 
   // Weeks (Monday first) that cover the month: [{start:Date, days:[Date x7]}].
   function monthMatrix(year, month) {
@@ -158,12 +246,18 @@
     const make = typeof opts.el === 'function' ? opts.el : fallbackElement;
     const year = opts.year;
     const month = opts.month;
-    const events = Array.isArray(opts.events) ? opts.events : [];
+    const allEvents = Array.isArray(opts.events) ? opts.events : [];
+    const events = allEvents.filter(event => !isAcademicEvent(event));
+    const holidays = opts.holidays instanceof Map ? opts.holidays : new Map();
+    const spans = academicSpans(allEvents);
+    const bandSpans = spans.filter(span => span.end.getTime() > span.start.getTime());
+    const singleSpans = spans.filter(span => span.end.getTime() === span.start.getTime());
     const today = opts.today instanceof Date ? opts.today : new Date();
     const todayKey = dayKey(today);
     const weeks = monthMatrix(year, month);
     const paired = assignmentBars(events);
     const pieces = layoutLanes(paired.bars, weeks);
+    const bandPieces = layoutLanes(bandSpans, weeks).filter(piece => piece.lane < MAX_BANDS);
     const laneOfBar = new Map();
     pieces.forEach(piece => laneOfBar.set(piece.bar.key, piece.lane));
     const monthKeys = [];
@@ -238,9 +332,12 @@
     weeks.forEach((week, weekIndex) => {
       const weekPieces = pieces.filter(piece => piece.week === weekIndex);
       const laneRows = weekPieces.length ? Math.min(MAX_LINES, Math.max(...weekPieces.map(piece => piece.lane)) + 1) : 0;
+      const weekBands = bandPieces.filter(piece => piece.week === weekIndex);
+      const bandRows = weekBands.length ? Math.max(...weekBands.map(piece => piece.lane)) + 1 : 0;
       const wrap = make('div', null, { className: 'tcal-week' });
       wrap.setAttribute('role', 'presentation');
       wrap.setAttribute('data-lanes', String(laneRows));
+      wrap.setAttribute('data-alanes', String(bandRows));
       const row = make('div', null, { className: 'tcal-row' });
       row.setAttribute('role', 'row');
 
@@ -250,10 +347,13 @@
         const dayEvents = events.filter(event => event.when instanceof Date && dayKey(event.when) === key);
         const covering = paired.bars.filter(bar => bar.start.getTime() <= day.getTime() && day.getTime() <= bar.end.getTime());
         const hiddenBars = covering.filter(bar => (laneOfBar.get(bar.key) || 0) >= MAX_LINES).length;
-        const chips = paired.chipEvents.filter(event => dayKey(event.when) === key);
+        const daySingles = singleSpans.filter(span => dayKey(span.start) === key);
+        const chips = daySingles.concat(paired.chipEvents.filter(event => dayKey(event.when) === key && !isAcademicEvent(event)));
         const slots = Math.max(0, MAX_LINES - laneRows);
         const shown = chips.slice(0, slots);
         const more = chips.length - shown.length + hiddenBars;
+        const holiday = holidays.get(key);
+        const daySpans = spansOnDay(spans, day);
 
         const cell = make('div', null, { className: 'tcal-cell' });
         cell.setAttribute('role', 'gridcell');
@@ -261,6 +361,7 @@
         cell.dataset.date = key;
         if (!inMonth) cell.classList.add('is-other-month');
         if (key === todayKey) cell.classList.add('is-today');
+        if (holiday) cell.classList.add('is-holiday');
         const selected = key === opts.selectedKey;
         if (selected) cell.classList.add('is-selected');
         cell.setAttribute('aria-selected', selected ? 'true' : 'false');
@@ -268,14 +369,25 @@
         const parts = [dayLabel(day)];
         if (dayEvents.length) parts.push('일정 ' + dayEvents.length + '개');
         if (covering.length) parts.push('걸친 과제 ' + covering.length + '개');
+        if (holiday) parts.push('공휴일 ' + holiday.name);
+        daySpans.forEach(span => parts.push(span.title));
         const dayButton = make('button', null, { type: 'button', className: 'tcal-day' });
         dayButton.setAttribute('aria-label', parts.join(', '));
         dayButton.setAttribute('tabindex', key === rovingKey ? '0' : '-1');
         dayButton.dataset.date = key;
         dayButton.setAttribute('data-date', key);
-        dayButton.append(make('span', String(day.getDate()), { className: 'tcal-daynum' }));
+        const dayHead = make('span', null, { className: 'tcal-dayhead' });
+        dayHead.append(make('span', String(day.getDate()), { className: 'tcal-daynum' }));
+        if (holiday) dayHead.append(make('span', holiday.name, { className: 'tcal-hname' }));
+        dayButton.append(dayHead);
         const chipBox = make('span', null, { className: 'tcal-chips' });
         shown.forEach(event => {
+          if (event.type && event.start) {
+            const academicChip = make('span', null, { className: 'tcal-chip tcal-chip-academic' });
+            academicChip.append(make('span', null, { className: 'tcal-dot tcal-dot-academic' }), make('span', event.title, { className: 'tcal-chip-title' }));
+            chipBox.append(academicChip);
+            return;
+          }
           const chip = make('span', null, { className: 'tcal-chip tcal-chip-' + event.kind });
           chip.append(make('span', null, { className: 'tcal-dot tcal-dot-' + event.kind }));
           const time = timeOf(event.when);
@@ -319,6 +431,26 @@
         layer.append(node);
       });
       wrap.append(layer);
+      if (weekBands.length) {
+        const bandLayer = make('div', null, { className: 'tcal-academic' });
+        bandLayer.setAttribute('role', 'presentation');
+        weekBands.forEach(piece => {
+          const span = piece.bar;
+          const classes = ['tcal-aband', 'tcal-aband-' + span.type];
+          if (piece.capStart) classes.push('is-cap-start');
+          if (piece.capEnd) classes.push('is-cap-end');
+          const node = make('button', null, { type: 'button', className: classes.join(' ') });
+          node.setAttribute('style', 'grid-column:' + (piece.colStart + 1) + ' / ' + (piece.colEnd + 2) + ';grid-row:' + (piece.lane + 1));
+          node.setAttribute('aria-label', '학사 일정 ' + span.title + ', ' + spanRange(span));
+          node.setAttribute('tabindex', '-1');
+          node.dataset.academicKey = String(span.key);
+          node.append(make('span', span.title, { className: 'tcal-aband-name' }));
+          const pickDay = week.days[piece.colStart];
+          node.onclick = () => { if (typeof opts.onSelectDay === 'function') opts.onSelectDay(pickDay); };
+          bandLayer.append(node);
+        });
+        wrap.append(bandLayer);
+      }
       grid.append(wrap);
     });
 
@@ -336,7 +468,10 @@
     const opts = options || {};
     const make = typeof opts.el === 'function' ? opts.el : fallbackElement;
     const schoolYear = opts.schoolYear;
-    const events = Array.isArray(opts.events) ? opts.events : [];
+    const allEvents = Array.isArray(opts.events) ? opts.events : [];
+    const events = allEvents.filter(event => !isAcademicEvent(event));
+    const holidays = opts.holidays instanceof Map ? opts.holidays : new Map();
+    const spans = academicSpans(allEvents);
     const today = opts.today instanceof Date ? opts.today : new Date();
     const todayKey = dayKey(today);
     const kindsByDay = dayKinds(events);
@@ -354,11 +489,34 @@
     const lastKey = dayKey(new Date(months[11].year, months[11].month + 1, 0));
     const buttons = new Map();
     const rovingOfMonth = new Map();
+    // CALHOLI: vacation shading, term flags and one dot for the other school-calendar days.
+    const vacationDays = new Set();
+    const termStarts = new Set();
+    const termEnds = new Set();
+    const academicNames = new Map();
+    spans.forEach(span => {
+      if (span.type === 'term_start') termStarts.add(dayKey(span.start));
+      if (span.type === 'term_end') termEnds.add(dayKey(span.end));
+      for (let day = span.start; day.getTime() <= span.end.getTime(); day = addDays(day, 1)) {
+        const key = dayKey(day);
+        if (key < firstKey || key > lastKey) continue;
+        if (span.type === 'vacation') vacationDays.add(key);
+        else if (span.type !== 'term_start' && span.type !== 'term_end') {
+          const list = kindsByDay.get(key) || [];
+          if (list.indexOf('academic') < 0) list.push('academic');
+          kindsByDay.set(key, list);
+        }
+        if (!academicNames.has(key)) academicNames.set(key, []);
+        academicNames.get(key).push(span.title);
+      }
+    });
 
     const root = make('div', null, { className: 'tcal-year' });
     root.setAttribute('role', 'group');
     root.setAttribute('aria-label', schoolYear + '학년도');
     root.append(make('h3', schoolYear + '학년도', { className: 'tcal-year-title' }));
+    const holidayNote = holidayNotice(opts.holidayData, [schoolYear, schoolYear + 1]);
+    if (holidayNote && opts.holidayData) root.append(make('p', holidayNote, { className: 'tcal-year-holiday-note' }));
     const gridBox = make('div', null, { className: 'tcal-year-grid' });
     const useFragment = typeof document !== 'undefined' && document && typeof document.createDocumentFragment === 'function';
     const fragment = useFragment ? document.createDocumentFragment() : null;
@@ -429,7 +587,9 @@
       const section = make('section', null, { className: 'tcal-ymonth' });
       const nameText = (wantsYear ? item.year + '년 ' : '') + (item.month + 1) + '월';
       const nameButton = make('button', nameText, { type: 'button', className: 'tcal-ymonth-name' });
-      nameButton.setAttribute('aria-label', nameText + ', 일정 ' + (countByMonth.get(monthKey) || 0) + '개');
+      const monthSpans = spans.filter(span => dayKey(span.start).slice(0, 7) <= monthKey && monthKey <= dayKey(span.end).slice(0, 7));
+      nameButton.setAttribute('aria-label', nameText + ', 일정 ' + (countByMonth.get(monthKey) || 0) + '개'
+        + monthSpans.map(span => ', ' + span.title + ' ' + spanRange(span)).join(''));
       nameButton.onclick = () => { if (typeof opts.onOpenMonth === 'function') opts.onOpenMonth(item.year, item.month); };
       section.append(nameButton);
 
@@ -460,7 +620,14 @@
           const key = dayKey(day);
           const count = countByDay.get(key) || 0;
           const dayButton = make('button', null, { type: 'button', className: 'tcal-yday' });
-          dayButton.setAttribute('aria-label', dayLabel(day) + (count ? ', 일정 ' + count + '개' : ''));
+          const holiday = holidays.get(key);
+          const names = academicNames.get(key) || [];
+          dayButton.setAttribute('aria-label', dayLabel(day) + (count ? ', 일정 ' + count + '개' : '')
+            + (holiday ? ', 공휴일 ' + holiday.name : '') + names.map(name => ', ' + name).join(''));
+          if (holiday) dayButton.classList.add('is-holiday');
+          if (vacationDays.has(key)) dayButton.classList.add('is-vacation');
+          if (termStarts.has(key)) dayButton.classList.add('is-term-start');
+          if (termEnds.has(key)) dayButton.classList.add('is-term-end');
           dayButton.setAttribute('tabindex', key === wanted ? '0' : '-1');
           dayButton.dataset.date = key;
           dayButton.setAttribute('data-date', key);
@@ -489,7 +656,10 @@
     return root;
   }
 
-  const api = { monthMatrix, assignmentBars, layoutLanes, schoolYearOf, renderMonth, schoolYearMonths, dayKinds, renderYear };
+  const api = {
+    monthMatrix, assignmentBars, layoutLanes, schoolYearOf, renderMonth, schoolYearMonths, dayKinds, renderYear,
+    loadHolidays, holidayMap, holidayStatus, holidayNotice, academicSpans, spansOnDay, spanRange, academicTypeLabel, parseDayKey, isAcademicEvent,
+  };
   if (root && typeof root === 'object') root.TeacherCalendar = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : null);

@@ -7371,6 +7371,49 @@ body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday.is-today .tc
 body[data-role="teacher"].theme-high-contrast .tcal-ydot { border: 1px solid white; }
 body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday:focus-visible, body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-ymonth-name:focus-visible { outline-color: yellow; }
 
+/* CALHOLI: 공휴일·학사 일정 (교사 달력만). 색은 기존 --tg 토큰을 재사용·조합한다. */
+body[data-role="teacher"] { --tcal-holiday: var(--tg-danger); --tcal-academic: var(--tg-accent-soft); --tcal-academic-ink: var(--tg-accent-text); }
+body[data-role="teacher"] .week-calendar-key-holiday::before { background: var(--tcal-holiday); }
+body[data-role="teacher"] .week-calendar-key-academic::before { background: var(--tcal-academic); box-shadow: inset 0 0 0 1px var(--tcal-academic-ink); }
+body[data-role="teacher"] .tcal-week { --tcal-alanes: 0; --tcal-band-h: 16px; padding-top: calc(var(--tcal-alanes) * var(--tcal-band-h)); }
+body[data-role="teacher"] .tcal-week[data-alanes="1"] { --tcal-alanes: 1; }
+body[data-role="teacher"] .tcal-week[data-alanes="2"] { --tcal-alanes: 2; }
+body[data-role="teacher"] .tcal-bars { top: calc(var(--tcal-top) + var(--tcal-alanes) * var(--tcal-band-h)); }
+body[data-role="teacher"] .tcal-academic { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--tcal-band-h); pointer-events: none; }
+body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband { position: relative; display: flex; align-items: center; min-width: 0; min-height: 0; margin: 0; padding: 0 6px; border: 0; border-top: 1px solid var(--tg-surface); border-radius: 0; background: var(--tcal-academic); color: var(--tcal-academic-ink); font: inherit; font-size: 11px; font-weight: 700; line-height: 1; text-align: left; overflow: hidden; cursor: pointer; pointer-events: auto; }
+body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband:hover { background: color-mix(in srgb, var(--tcal-academic) 70%, var(--tg-accent)); }
+body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband:focus-visible { outline: 2px solid var(--tg-focus); outline-offset: -2px; }
+body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband.is-cap-start { margin-left: 2px; border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband.is-cap-end { margin-right: 2px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband-closure { background: var(--tg-warning-soft); color: var(--tg-warning); }
+body[data-role="teacher"] .tcal-aband-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body[data-role="teacher"] .tcal-dayhead { display: flex; align-items: center; gap: 4px; min-width: 0; }
+body[data-role="teacher"] .tcal-hname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tcal-holiday); font-size: var(--tg-text-xs); font-weight: 700; }
+body[data-role="teacher"] .tcal-cell.is-holiday .tcal-daynum { color: var(--tcal-holiday); }
+body[data-role="teacher"] .tcal-cell.is-holiday.is-today .tcal-daynum { background: var(--tg-accent); color: var(--tg-on-accent); }
+body[data-role="teacher"] .tcal-dot-academic { background: var(--tcal-academic-ink); }
+body[data-role="teacher"] .tcal-chip-academic .tcal-chip-title { color: var(--tcal-academic-ink); font-weight: 700; }
+body[data-role="teacher"] .tcal-year-holiday-note { margin: 0 0 8px; color: var(--tg-text-muted); font-size: var(--tg-text-xs); }
+body[data-role="teacher"] .tcal-year .tcal-yday { position: relative; }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-holiday .tcal-ynum { color: var(--tcal-holiday); font-weight: 700; }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-holiday.is-today .tcal-ynum { background: var(--tg-accent); color: var(--tg-on-accent); }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-vacation { background: var(--tcal-academic); }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-term-start::before, body[data-role="teacher"] .tcal-year .tcal-yday.is-term-end::before { content: ""; position: absolute; top: 1px; width: 0; height: 0; border-style: solid; border-color: var(--tcal-academic-ink) transparent transparent transparent; }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-term-start::before { left: 1px; border-width: 8px 8px 0 0; }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-term-end::before { right: 1px; border-width: 8px 0 0 8px; border-color: var(--tg-warning) transparent transparent transparent; }
+body[data-role="teacher"] .tcal-week-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; }
+body[data-role="teacher"] .tcal-week-tag { padding: 1px 8px; border-radius: 999px; font-size: var(--tg-text-xs); font-weight: 700; }
+body[data-role="teacher"] .tcal-week-tag-holiday { background: var(--tg-danger-soft); color: var(--tcal-holiday); }
+body[data-role="teacher"] .tcal-week-tag-academic { background: var(--tcal-academic); color: var(--tcal-academic-ink); }
+body[data-role="teacher"] .tcal-side-holiday { margin: 0; color: var(--tcal-holiday); font-size: var(--tg-text-sm); font-weight: 700; }
+body[data-role="teacher"] .tcal-side-academic { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--tg-line); border-left: 4px solid var(--tcal-academic-ink); border-radius: var(--tg-radius-sm); background: var(--tcal-academic); }
+@media (max-width: 700px) {
+  body[data-role="teacher"] .tcal-week { --tcal-band-h: 12px; }
+  body[data-role="teacher"] .tcal-month-view .tcal-month .tcal-aband { padding: 0 2px; font-size: 9px; }
+  body[data-role="teacher"] .tcal-hname { font-size: 9px; }
+}
+body[data-role="teacher"].theme-high-contrast .tcal-month-view .tcal-month .tcal-aband, body[data-role="teacher"].theme-high-contrast .tcal-side-academic { background: black; color: yellow; border: 1px solid white; }
+body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday.is-vacation { background: black; box-shadow: inset 0 0 0 1px white; }
 /* Theme switch (THEMESW, theme-switch.js): the track draws the glass, so the button itself is transparent.
    Heights: 50px on the top bar and dock, 44px on the phone and on the teacher login. High contrast shows the text button again. */
 html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch { --tg-theme-switch-h: 50px; }

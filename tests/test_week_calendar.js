@@ -119,9 +119,11 @@ function harness(options = {}) {
     FormData: class { constructor() {} },
     fetch: async (url, init) => {
       calls.push(url);
+      if (url.includes('korean-holidays.json')) return response(200, options.holidayData || { years: {} });
       if (url.includes('/api/essay/schedule-save') || url.includes('/api/essay/schedule-delete')) {
         const body = init && init.body ? JSON.parse(init.body) : {};
         writes.push({url, body});
+        if (options.failSaveFor && body.class_id === options.failSaveFor) return response(409, { error: '같은 날짜에 동일한 학사 일정이 이미 있습니다.' });
         return response(200, {id: body.id || 'saved', status: 'saved'});
       }
       if (url.includes('/api/essay/assignments')) {
@@ -729,4 +731,170 @@ test('CALMONTH students and teachers without the script keep the plain week view
   assert.equal(byRole(teacher, 'radio').length, 0);
   assert.equal(monthGrid(teacher), undefined);
   assert.ok(buttonByText(teacher, '이전 주'));
+});
+
+// ---- CALHOLI: holidays and school-calendar days on the teacher calendar ----
+const pad2 = value => String(value).padStart(2, '0');
+const keyOfDate = date => date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+const shiftDay = (date, count) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + count);
+const holidayRooms = [{ id: 'c1', name: '1반' }, { id: 'c2', name: '2반' }];
+
+function editorParts(h) {
+  const editor = nodes(h, 'schedule-editor')[0];
+  const input = name => all(editor).find(node => node.name === name);
+  const group = name => all(editor).filter(node => node.className === 'schedule-fields').find(box => all(box).includes(input(name)));
+  return { editor, input, group, allBox: all(editor).find(node => node.className === 'schedule-all-classes') };
+}
+function pickAcademic(parts) {
+  parts.input('schedule_kind').value = 'academic';
+  parts.input('schedule_kind').onchange();
+}
+
+test('CALHOLI teacher editor offers 학사 일정 and shows only the date fields for it', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, classes: holidayRooms });
+  const parts = editorParts(h);
+  assert.ok(all(parts.input('schedule_kind')).some(node => node.textContent === '학사 일정'));
+  parts.input('schedule_kind').value = 'timetable';
+  parts.input('schedule_kind').onchange();
+  assert.equal(parts.group('schedule_weekday').hidden, false);
+  assert.equal(parts.group('schedule_starts_on').hidden, true);
+  pickAcademic(parts);
+  assert.equal(parts.group('schedule_starts_on').hidden, false);
+  assert.equal(parts.group('schedule_weekday').hidden, true);
+  assert.equal(parts.group('schedule_starts_at').hidden, true);
+  assert.equal(parts.allBox.hidden, false, 'new entries can go to every class');
+  const labels = all(parts.group('schedule_starts_on')).filter(node => node.tagName === 'LABEL').map(node => node.textContent);
+  assert.ok(labels.some(text => text.startsWith('세부 종류')) && labels.some(text => text.startsWith('시작 날짜')) && labels.some(text => text.startsWith('끝 날짜')));
+  assert.ok(labels.some(text => text.startsWith('내 학급 모두에 넣기')));
+  ['방학', '재량휴업일', '개교기념일', '학기 시작', '학기 끝', '기타'].forEach(label => assert.ok(all(parts.input('schedule_academic_type')).some(node => node.textContent === label), label));
+});
+
+test('CALHOLI 내 학급 모두에 넣기 saves once per class with only date fields', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, classes: holidayRooms });
+  const parts = editorParts(h);
+  pickAcademic(parts);
+  parts.input('schedule_title').value = '여름방학';
+  parts.input('schedule_academic_type').value = 'vacation';
+  parts.input('schedule_starts_on').value = '2026-07-24';
+  parts.input('schedule_ends_on').value = '2026-08-16';
+  parts.input('schedule_all_classes').checked = true;
+  await buttonByText(h, '일정 저장').onclick();
+  assert.equal(h.writes.length, 2);
+  assert.deepEqual(h.writes.map(write => write.body.class_id).sort(), ['c1', 'c2']);
+  h.writes.forEach(write => {
+    assert.equal(write.body.kind, 'academic');
+    assert.equal(write.body.academic_type, 'vacation');
+    assert.equal(write.body.starts_on, '2026-07-24');
+    assert.equal(write.body.ends_on, '2026-08-16');
+    assert.equal(write.body.starts_at, undefined);
+    assert.equal(write.body.weekday, undefined);
+  });
+  assert.ok(h.elements.notice.textContent.includes('2개 학급'));
+});
+
+test('CALHOLI without the all-classes box only the chosen class is saved, and an empty end date repeats the start', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, classes: holidayRooms });
+  const parts = editorParts(h);
+  pickAcademic(parts);
+  parts.input('schedule_title').value = '개교기념일';
+  parts.input('schedule_academic_type').value = 'anniversary';
+  parts.input('schedule_starts_on').value = '2026-10-05';
+  parts.input('schedule_class_id').value = 'c2';
+  await buttonByText(h, '일정 저장').onclick();
+  assert.equal(h.writes.length, 1);
+  assert.equal(h.writes[0].body.class_id, 'c2');
+  assert.equal(h.writes[0].body.ends_on, '2026-10-05');
+});
+
+test('CALHOLI the editor stops an end date before the start and a span over 120 days', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, classes: holidayRooms });
+  const parts = editorParts(h);
+  pickAcademic(parts);
+  parts.input('schedule_title').value = '방학';
+  parts.input('schedule_starts_on').value = '2026-08-16';
+  parts.input('schedule_ends_on').value = '2026-07-24';
+  await buttonByText(h, '일정 저장').onclick();
+  assert.ok(h.elements.notice.textContent.includes('끝 날짜는 시작 날짜와 같거나 이후'));
+  parts.input('schedule_starts_on').value = '2026-01-01';
+  parts.input('schedule_ends_on').value = '2026-05-01';
+  await buttonByText(h, '일정 저장').onclick();
+  assert.ok(h.elements.notice.textContent.includes('최대 120일'));
+  parts.input('schedule_ends_on').value = '2026-04-30';
+  await buttonByText(h, '일정 저장').onclick();
+  assert.equal(h.writes.length, 1, 'only the 120-day span was sent');
+});
+
+test('CALHOLI a failed class is named in the notice and the others stay saved', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, classes: holidayRooms, failSaveFor: 'c2' });
+  const parts = editorParts(h);
+  pickAcademic(parts);
+  parts.input('schedule_title').value = '여름방학';
+  parts.input('schedule_starts_on').value = '2026-07-24';
+  parts.input('schedule_all_classes').checked = true;
+  await buttonByText(h, '일정 저장').onclick();
+  assert.equal(h.writes.length, 2);
+  const text = h.elements.notice.textContent;
+  assert.ok(text.includes('1개 학급') && text.includes('2반'), text);
+  assert.ok(h.calls.filter(url => url.includes('/api/essay/schedules')).length >= 2, 'the list is loaded again');
+});
+
+test('CALHOLI week view hangs holiday and school-day names under the weekday heading', async () => {
+  const monday = weekStart();
+  const holidayData = { years: { [monday.getFullYear()]: { status: 'verified', days: [{ date: keyOfDate(shiftDay(monday, 1)), name: '시험 공휴일', substitute: false }] } } };
+  const h = await openCalendar({
+    role: 'teacher', calendar: true, classes: holidayRooms, holidayData,
+    schedules: [{ id: 'v1', class_id: 'c1', class_name: '1반', kind: 'academic', title: '여름방학', academic_type: 'vacation', starts_on: keyOfDate(monday), ends_on: keyOfDate(shiftDay(monday, 2)) }],
+  });
+  const tuesday = dayNode(h, keyOfDate(shiftDay(monday, 1)));
+  const tags = all(tuesday).filter(node => String(node.className).startsWith('tcal-week-tag '));
+  assert.deepEqual(tags.map(node => node.textContent), ['시험 공휴일', '여름방학']);
+  assert.equal(all(dayNode(h, keyOfDate(shiftDay(monday, 3)))).filter(node => String(node.className).startsWith('tcal-week-tag ')).length, 0);
+  assert.equal(all(tuesday).filter(node => String(node.className).startsWith('week-event ')).length, 0, 'a school day is not an event card');
+  assert.ok(nodes(h, 'week-calendar-summary')[0].textContent.includes('이번 주 저장된 일정 0개'));
+  assert.ok(withClass(h, 'week-calendar-key-holiday').length === 1 && withClass(h, 'week-calendar-key-academic').length === 1, 'the legend names both');
+});
+
+test('CALHOLI month view puts the holiday and the school day on top of the side panel, and 일정 수정 opens the editor', async () => {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const holidayData = { years: { [today.getFullYear()]: { status: 'verified', days: [{ date: keyOfDate(today), name: '시험 공휴일', substitute: false }] } } };
+  const h = await openCalendar({
+    role: 'teacher', calendar: true, storage: memoryStorage('month'), classes: holidayRooms, holidayData,
+    schedules: [{ id: 'v1', class_id: 'c1', class_name: '1반', kind: 'academic', title: '여름방학', academic_type: 'vacation', starts_on: keyOfDate(shiftDay(today, -2)), ends_on: keyOfDate(shiftDay(today, 2)) }],
+  });
+  const side = withClass(h, 'tcal-side')[0];
+  const lines = all(side).filter(node => ['tcal-side-holiday', 'tcal-side-academic'].includes(node.className));
+  assert.deepEqual(lines.map(node => node.className), ['tcal-side-holiday', 'tcal-side-academic']);
+  assert.ok(lines[0].textContent.includes('시험 공휴일'));
+  assert.ok(lines[1].textContent.includes('여름방학') && lines[1].textContent.includes('방학'));
+  assert.ok(withClass(h, 'tcal-cell').find(node => node.dataset.date === keyOfDate(today)).classList.contains('is-holiday'));
+  assert.ok(withClass(h, 'tcal-aband').length >= 1);
+  const edit = all(lines[1]).find(node => node.tagName === 'BUTTON' && node.textContent === '일정 수정');
+  await edit.onclick();
+  const parts = editorParts(h);
+  assert.equal(parts.input('schedule_kind').value, 'academic');
+  assert.equal(parts.input('schedule_title').value, '여름방학');
+  assert.equal(parts.input('schedule_starts_on').value, keyOfDate(shiftDay(today, -2)));
+  assert.equal(parts.input('schedule_ends_on').value, keyOfDate(shiftDay(today, 2)));
+  assert.equal(parts.allBox.hidden, true, 'the all-classes box is for new entries only');
+  parts.input('schedule_title').value = '여름방학(수정)';
+  await buttonByText(h, '일정 저장').onclick();
+  assert.equal(h.writes.length, 1);
+  assert.equal(h.writes[0].body.id, 'v1');
+  assert.equal(h.writes[0].body.class_id, 'c1');
+});
+
+test('CALHOLI a student never gets a card or a holiday request for school days that slip into the list', async () => {
+  const h = await openCalendar({
+    role: 'student',
+    schedules: [
+      { id: 'slot1', class_id: 'c1', class_name: '1반', kind: 'timetable', title: '과학', weekday: 1, period: 3 },
+      { id: 'v1', class_id: 'c1', class_name: '1반', kind: 'academic', title: '여름방학', academic_type: 'vacation', starts_on: keyOfDate(weekStart()), ends_on: keyOfDate(shiftDay(weekStart(), 3)) },
+    ],
+  });
+  assert.equal(all(h.elements.workspace).some(node => String(node.textContent).includes('여름방학')), false);
+  assert.equal(nodes(h, 'week-calendar-day').some(node => all(node).some(item => String(item.className).startsWith('week-event '))), false);
+  assert.equal(h.calls.some(url => url.includes('korean-holidays')), false);
+  assert.equal(withClass(h, 'week-calendar-key-academic').length, 0);
+  assert.ok(all(nodes(h, 'week-timetable')[0]).some(node => node.textContent === '과학'));
 });

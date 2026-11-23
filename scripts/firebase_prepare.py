@@ -13,6 +13,8 @@ from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shar
 from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
+# Public data files that may ship (JSON is otherwise kept out of the bundle).
+WEB_DATA_NAMES = {"korean-holidays.json"}
 PRIVATE_NAMES = {"server.js", "package.json", "package-lock.json", "manifest.json", "package.sig"}
 GAME_SITE_NOT_FOUND = (
     '<!doctype html>\n<html lang="ko">\n<head><meta charset="utf-8">'
@@ -30,7 +32,7 @@ def web_files(directory):
             continue
         if path.is_symlink():
             raise ValueError("Symlink source file refused")
-        if path.is_file() and path.suffix.lower() in WEB_EXTENSIONS and path.name not in PRIVATE_NAMES:
+        if path.is_file() and (path.suffix.lower() in WEB_EXTENSIONS or path.name in WEB_DATA_NAMES) and path.name not in PRIVATE_NAMES:
             if not path.resolve().is_relative_to(directory.resolve()):
                 raise ValueError("Source file escaped public asset directory")
             yield path, relative
