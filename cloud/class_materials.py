@@ -19,6 +19,7 @@ import threading
 
 
 from .identity import IdentityError
+from .marketplace_popular import MarketplacePopularStore
 
 logger = logging.getLogger(__name__)
 
@@ -800,6 +801,20 @@ class ClassMaterialsService:
                 'size':size,'range':(start,end,size),'is_partial':True}
 
     def download(self, actor, material_id, expected_version="", range_header="", *, bounded_range=False):
+        result = self._download(actor, material_id, expected_version, range_header,
+                                bounded_range=bounded_range)
+        # MKPOP: remember the use for the popularity ranking. It never blocks the download,
+        # and the owner's own download is not recorded.
+        try:
+            snap = self.db.collection("classMaterials").document(material_id).get()
+            owner_id = (snap.to_dict() or {}).get("owner_id") if snap.exists else None
+            MarketplacePopularStore(self.db).record_usage(
+                "class_material", material_id, actor.get("id"), "download", owner_id=owner_id)
+        except Exception:
+            logging.getLogger(__name__).warning("marketplace_usage_failed")
+        return result
+
+    def _download(self, actor, material_id, expected_version="", range_header="", *, bounded_range=False):
         teacher_id = self._teacher(actor)
         snap = self.db.collection("classMaterials").document(material_id).get()
         if not snap.exists:

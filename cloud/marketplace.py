@@ -23,6 +23,8 @@ from .assessment_data import REVIEW_KEYS
 from .identity import IdentityError
 from .marketplace_payments import (has_active_entitlement, require_marketplace_access,
                                    test_price_krw)
+from .marketplace_popular import (POPULAR_LIMIT, POPULAR_MIN_TEACHERS, WINDOW_DAYS,
+                                  MarketplacePopularStore, as_datetime, mix_popular)
 
 BUILTIN_GAME_VERSION = "1.0.0"
 
@@ -148,6 +150,8 @@ class MarketplaceService:
         self._server_games = server_game_service
         self.payment_service = payment_service
         self.class_materials = class_materials_service
+        self._clock = lambda: datetime.now(timezone.utc)  # tests may replace it
+        self._popular_store_value = None
         # GAME-S1 game content shares need no service here: search and item read the
         # gameContentShares collection directly (public fields only), and a report uses
         # cloud.game_content_shares.report_share, the same rules as the app API.
@@ -666,6 +670,26 @@ class MarketplaceService:
         return self._typed_stream(self.games.db.collection("gameShares"), cursor_pair,
                                   extra_filter=self.games._share_submission_is_current)
 
+    @staticmethod
+    def _server_share_view(service, share_id, doc):
+        """The public-share shape of a marketplace-shared server game submission."""
+        share_current = service._marketplace_share_is_current(doc)
+        share_meta = doc.get("marketplace_share") or {}
+        return {
+            "id": share_id, "status": "published", "owner_id": doc.get("owner_id"),
+            "title": doc.get("title", ""), "description": share_meta.get("description", ""),
+            "subject": share_meta.get("subject", ""), "grade_band": share_meta.get("grade_band", ""),
+            "category": doc.get("category", "서버형 게임"),
+            "tags": share_meta.get("tags") if isinstance(share_meta.get("tags"), list) else [],
+            "version": doc.get("version", ""), "package_hash": doc.get("package_hash", ""),
+            "package_bytes": doc.get("package_bytes"), "file_count": doc.get("file_count"),
+            "published_at": doc.get("marketplace_published_at"),
+            "test_price_krw": share_meta.get("test_price_krw"),
+            "search_blob": share_meta.get("search_blob", ""),
+            "source_type": "approved_server_submission", "runtime": "server",
+            "_share_current": share_current,
+        }
+
     def _server_stream(self, cursor_pair=None):
         service = self._server_game_service()
         if service is None:
@@ -702,22 +726,7 @@ class MarketplaceService:
         items = ([(snap, snap.to_dict() or {}) for snap in snapshots]
                  if hasattr(base, "start_after") else snapshots)
         for snap, doc in items:
-            share_current = service._marketplace_share_is_current(doc)
-            share_meta = doc.get("marketplace_share") or {}
-            share = {
-                "id": snap.id, "status": "published", "owner_id": doc.get("owner_id"),
-                "title": doc.get("title", ""), "description": share_meta.get("description", ""),
-                "subject": share_meta.get("subject", ""), "grade_band": share_meta.get("grade_band", ""),
-                "category": doc.get("category", "서버형 게임"),
-                "tags": share_meta.get("tags") if isinstance(share_meta.get("tags"), list) else [],
-                "version": doc.get("version", ""), "package_hash": doc.get("package_hash", ""),
-                "package_bytes": doc.get("package_bytes"), "file_count": doc.get("file_count"),
-                "published_at": doc.get("marketplace_published_at"),
-                "test_price_krw": share_meta.get("test_price_krw"),
-                "search_blob": share_meta.get("search_blob", ""),
-                "source_type": "approved_server_submission", "runtime": "server",
-                "_share_current": share_current,
-            }
+            share = self._server_share_view(service, snap.id, doc)
             pair = (_iso_text(share.get("published_at")), snap.id)
             rows.append((snap.id, share, pair))
         return rows, has_more
@@ -798,20 +807,20 @@ class MarketplaceService:
         fit_filters = {"standard": standard, "duration": duration, "device": device,
                        "material": material, "review": review}
         sort = q("sort", "newest")
-        if sort != "newest":
+        if sort not in {"newest", "popular"}:
             raise IdentityError("정렬 조건을 확인해 주세요.", 400, "INVALID_REQUEST")
         try:
             page_size = int(q("page_size", str(DEFAULT_PAGE_SIZE)))
         except ValueError:
             raise IdentityError("페이지 크기를 확인해 주세요.", 400, "INVALID_REQUEST")
         page_size = min(max(page_size, 1), PAGE_SIZES[-1])
-        if kind == "class_material":
+        if kind == "class_material" and sort != "popular":
             if self.class_materials is not None:
                 res = self.class_materials.search(actor, query)
                 items = res.get("items", [])
                 return {"items": items[:page_size], "next_cursor": None, "page_size": page_size}
             return {"items": [], "next_cursor": None, "page_size": page_size}
-        cursor = self._parse_cursor(q("cursor"))
+        cursor = self._parse_cursor(q("cursor")) if sort != "popular" else None
         want_problems = kind in {"all", "problem"}
         want_games = kind in {"all", "game"}
         want_static_games = want_games and runtime in {"", "static"}
@@ -869,6 +878,37 @@ class MarketplaceService:
             if not self._fit_matches(row["fit"], fit_filters):
                 return False
             return True
+
+        if sort == "popular":
+            material_ids = []
+
+            def popular_accepts(row_kind, row, share):
+                """Same kind and condition filters as the newest-first search above."""
+                if row_kind == "problem":
+                    return want_problems and problem_matches(row, share)
+                if row_kind == "game":
+                    if not want_games:
+                        return False
+                    if row.get("runtime") == "builtin":
+                        if qtype or bundle or any(fit_filters.values()):
+                            return False
+                    elif row.get("runtime") == "server" and not want_server_games:
+                        return False
+                    elif row.get("runtime") == "static" and not want_static_games:
+                        return False
+                    return game_matches(row, share)
+                if row_kind == "game_content":
+                    return want_game_content and game_content_matches(row, share)
+                if row_kind == "class_material":
+                    if kind not in {"all", "class_material"} or self.class_materials is None:
+                        return False
+                    if not material_ids:
+                        material_ids.append({item.get("id") for item in
+                                             self.class_materials.search(actor, query).get("items", [])})
+                    return row.get("id") in material_ids[0]
+                return False
+
+            return self._search_popular(actor, teacher_id, q("cursor"), page_size, popular_accepts)
 
         streams = {}
         if want_problems and "p" not in cursor["done"]:
@@ -993,6 +1033,257 @@ class MarketplaceService:
                 payload["done"] = sorted(done)
             next_cursor = json.dumps(payload, ensure_ascii=False)
         return {"items": page, "next_cursor": next_cursor, "page_size": page_size}
+
+    # ------------------------------------------------------------ popularity (MKPOP)
+    @property
+    def _popular_store(self):
+        if self._popular_store_value is None:
+            self._popular_store_value = MarketplacePopularStore(
+                self.learning.db, lambda: self._clock())
+        return self._popular_store_value
+
+    def _usage_owner(self, kind, share_id):
+        """Owner of a published share, read only to keep owners' own use out of the records."""
+        try:
+            if kind == "problem":
+                return (self._problem_share_doc(share_id) or {}).get("owner_id")
+            if kind == "game":
+                snap = self.games.db.collection("gameShares").document(share_id).get()
+                if snap.exists:
+                    return (snap.to_dict() or {}).get("owner_id")
+                snap = self.learning.db.collection("serverGameSubmissions").document(share_id).get()
+                return (snap.to_dict() or {}).get("owner_id") if snap.exists else None
+        except Exception:
+            return None
+        return None
+
+    def _record_usage(self, teacher_id, kind, share_id, action, owner_id=None):
+        """Remember a teacher's use. A failure never touches the request that triggered it."""
+        try:
+            if owner_id is None:
+                owner_id = self._usage_owner(kind, share_id)
+            self._popular_store.record_usage(kind, share_id, teacher_id, action, owner_id=owner_id)
+        except Exception:
+            logging.getLogger(__name__).warning("marketplace_usage_failed")
+
+    def _visible_row(self, actor, teacher_id, kind, share_id):
+        """The search row and share of a material other teachers can currently see, else None.
+
+        Uses the same published/current conditions and row builders as search and item.
+        A material whose review is rejected or revoked is not shown either.
+        """
+        share_id = str(share_id or "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", share_id):
+            return None
+        row = share = None
+        if kind == "problem":
+            share = self._problem_share_doc(share_id)
+            if share:
+                row = self._problem_row(teacher_id, share_id, share)
+                row["question_type"] = (row.get("question_type")
+                                        or self._problem_question_type(share))
+                row.update(self._payment_info(actor, "problem", share_id, share,
+                                              row.get("owner_id")))
+        elif kind == "game":
+            builtin_id = self._builtin_game_id(share_id)
+            if builtin_id:
+                if builtin_id not in self.games.retired_engines():
+                    row = self._builtin_row(builtin_id, set(self.games.builtin_library_ids(actor)))
+                    share = self._builtin_share(builtin_id)
+            else:
+                share = self._game_share_doc(actor, share_id)
+                if share:
+                    row = self._game_row(teacher_id, share_id, share)
+                else:
+                    service = self._server_game_service()
+                    if service is not None:
+                        snap = service.db.collection("serverGameSubmissions").document(share_id).get()
+                        doc = snap.to_dict() if snap.exists else None
+                        if doc and doc.get("marketplace_shared") is True:
+                            share = self._server_share_view(service, snap.id, doc)
+                            if share.get("_share_current"):
+                                row = self._server_game_row(teacher_id, share_id, share)
+                            else:
+                                share = None
+                if row is not None and share is not None and row.get("runtime") != "builtin":
+                    row.update(self._payment_info(actor, "game", share_id, share,
+                                                  row.get("owner_id")))
+        elif kind == "game_content":
+            snap = self.learning.db.collection("gameContentShares").document(share_id).get()
+            share = snap.to_dict() if snap.exists else None
+            if share and share.get("status") == "published":
+                row = self._game_content_row(teacher_id, share_id, share)
+            else:
+                share = None
+        elif kind == "class_material" and self.class_materials is not None:
+            snap = self.class_materials.db.collection("classMaterials").document(share_id).get()
+            share = snap.to_dict() if snap.exists else None
+            if (share and share.get("review_status") == "approved"
+                    and self.class_materials._security_current(share)):
+                row = self.class_materials._sanitize_summary(share)
+            else:
+                share = None
+        if row is None or share is None:
+            return None
+        review = (row.get("fit") or {}).get("review") or {}
+        if review.get("status") in {"rejected", "revoked"}:
+            return None
+        return row, share
+
+    @staticmethod
+    def _source_label(row):
+        return ("생각쑥쑥 기본 제공"
+                if row.get("runtime") == "builtin" or row.get("source_type") == "builtin"
+                else "선생님 공유")
+
+    def popular(self, actor):
+        """Ten popular materials: automatic ranking mixed with the operator's picks."""
+        teacher_id = self._teacher(actor)
+        now = self._clock()
+        computed_at, counts = self._popular_store.counts(now)
+        rows = {}
+
+        def visible(kind, share_id):
+            key = (kind, share_id)
+            if key not in rows:
+                rows[key] = self._visible_row(actor, teacher_id, kind, share_id)
+            return rows[key]
+
+        auto = []
+        for entry in counts:
+            if len(auto) >= POPULAR_LIMIT:
+                break
+            if (type(entry.get("teachers")) is not int
+                    or entry["teachers"] < POPULAR_MIN_TEACHERS):
+                continue
+            if visible(entry.get("kind"), entry.get("share_id")) is not None:
+                auto.append({"kind": entry["kind"], "share_id": entry["share_id"],
+                             "teachers": entry["teachers"]})
+        featured = [{"kind": doc["kind"], "share_id": doc["share_id"]}
+                    for doc in self._popular_store.featured_docs()
+                    if self._popular_store.featured_active(doc, now)
+                    and visible(doc["kind"], doc["share_id"]) is not None]
+        items = []
+        for entry in mix_popular(auto, featured, POPULAR_LIMIT):
+            row = dict(visible(entry["kind"], entry["share_id"])[0])
+            row["popular"] = {"rank": entry["rank"], "teachers": entry["teachers"],
+                              "featured": entry["featured"]}
+            row["source_label"] = self._source_label(row)
+            items.append(row)
+        return {"items": items, "computed_at": _iso_text(computed_at), "count": len(items)}
+
+    def _search_popular(self, actor, teacher_id, raw_cursor, page_size, accepts):
+        """sort=popular: materials used by at least one teacher in the last 30 days."""
+        offset = 0
+        if raw_cursor:
+            text = str(raw_cursor)
+            if not re.fullmatch(r"p:[0-9]{1,6}", text):
+                raise IdentityError("페이지 위치를 확인해 주세요.", 400, "INVALID_REQUEST")
+            offset = int(text[2:])
+        _, counts = self._popular_store.counts(self._clock())
+        matched, skipped, has_more = [], 0, False
+        for entry in counts:
+            if type(entry.get("teachers")) is not int or entry["teachers"] < 1:
+                continue
+            found = self._visible_row(actor, teacher_id, entry.get("kind"), entry.get("share_id"))
+            if found is None or not accepts(entry["kind"], found[0], found[1]):
+                continue
+            if skipped < offset:
+                skipped += 1
+                continue
+            if len(matched) >= page_size:
+                has_more = True
+                break
+            row = dict(found[0])
+            row["popular"] = {"teachers": entry["teachers"]}
+            matched.append(row)
+        return {"items": matched, "next_cursor": f"p:{offset + page_size}" if has_more else None,
+                "page_size": page_size, "popular_window_days": WINDOW_DAYS}
+
+    # --------------------------------------------------- operator picks (reviewers only)
+    @staticmethod
+    def _featured_input(payload):
+        if not isinstance(payload, dict):
+            raise IdentityError("추천 자료를 확인해 주세요.", 400, "INVALID_REQUEST")
+        kind, share_id = payload.get("kind"), payload.get("share_id")
+        if kind not in {"problem", "game", "class_material", "game_content"} or not (
+                isinstance(share_id, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,200}", share_id)):
+            raise IdentityError("추천 자료 종류와 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
+        return kind, share_id
+
+    def _reviewer_teacher_id(self, actor):
+        """Reviewer check first (403 for anyone else); then the teacher id for row building."""
+        self.games._reviewer_uid(actor)
+        try:
+            return self._teacher(actor)
+        except IdentityError:
+            return ""
+
+    def featured_list(self, actor):
+        teacher_id = self._reviewer_teacher_id(actor)
+        now = self._clock()
+        items = []
+        for doc in self._popular_store.featured_docs():
+            found = self._visible_row(actor, teacher_id, doc["kind"], doc["share_id"])
+            ends = as_datetime(doc.get("ends_at"))
+            items.append({
+                "kind": doc["kind"], "share_id": doc["share_id"],
+                "order": doc.get("order") if type(doc.get("order")) is int else 0,
+                "ends_at": _iso_text(ends) if ends else None,
+                "expired": not self._popular_store.featured_active(doc, now),
+                "title": (found[0].get("title", "") if found else ""),
+                "visible": found is not None,
+                "added_at": _iso_text(doc.get("added_at")),
+                "updated_at": _iso_text(doc.get("updated_at")),
+            })
+        return {"items": items, "count": len(items)}
+
+    def featured_save(self, actor, payload):
+        reviewer_uid = self.games._reviewer_uid(actor)
+        teacher_id = self._reviewer_teacher_id(actor)
+        kind, share_id = self._featured_input(payload)
+        now = self._clock()
+        store = self._popular_store
+        existing = store.featured_get(kind, share_id)
+        order = payload.get("order")
+        if order is not None and (type(order) is not int or not 0 <= order <= 9999):
+            raise IdentityError("추천 순서는 0에서 9999 사이의 정수여야 합니다.", 400, "INVALID_REQUEST")
+        ends_at = as_datetime(existing.get("ends_at")) if existing else None
+        if "ends_at" in payload:
+            raw = payload.get("ends_at")
+            if raw is None:
+                ends_at = None
+            else:
+                ends_at = as_datetime(raw)
+                if ends_at is None:
+                    raise IdentityError("끝나는 시각을 확인해 주세요.", 400, "INVALID_REQUEST")
+                if ends_at <= now:
+                    raise IdentityError("끝나는 시각은 지금보다 뒤여야 합니다.", 400,
+                                        "FEATURED_ENDS_AT_PAST")
+        if self._visible_row(actor, teacher_id, kind, share_id) is None:
+            raise IdentityError("추천할 자료를 찾을 수 없습니다.", 404, "MARKETPLACE_ITEM_NOT_FOUND")
+        if order is None:
+            order = (existing.get("order") if existing and type(existing.get("order")) is int
+                     else max([d["order"] for d in store.featured_docs()
+                               if type(d.get("order")) is int] or [-1]) + 1)
+        doc = {"kind": kind, "share_id": share_id, "order": order, "ends_at": ends_at,
+               "added_by": (existing or {}).get("added_by") or reviewer_uid,
+               "added_at": (existing or {}).get("added_at") or now, "updated_at": now}
+        store.featured_set(doc)
+        store.audit("marketplace_featured_update" if existing else "marketplace_featured_add",
+                    kind, share_id, reviewer_uid, now)
+        return {"kind": kind, "share_id": share_id, "order": order,
+                "ends_at": _iso_text(ends_at) if ends_at else None, "updated": bool(existing)}
+
+    def featured_remove(self, actor, payload):
+        reviewer_uid = self.games._reviewer_uid(actor)
+        kind, share_id = self._featured_input(payload)
+        store = self._popular_store
+        if store.featured_get(kind, share_id) is None:
+            raise IdentityError("추천 목록에 없는 자료입니다.", 404, "FEATURED_NOT_FOUND")
+        store.featured_delete(kind, share_id)
+        store.audit("marketplace_featured_remove", kind, share_id, reviewer_uid, self._clock())
+        return {"kind": kind, "share_id": share_id, "removed": True}
 
     # ------------------------------------------------------------------ detail
     def item(self, actor, kind, share_id):
@@ -1169,6 +1460,12 @@ class MarketplaceService:
         return zip_bytes, "application/zip", "zip"
 
     def download(self, actor, kind, share_id, expected_version=""):
+        result = self._download(actor, kind, share_id, expected_version)
+        if kind in {"problem", "game"}:  # class materials record inside their own service
+            self._record_usage(self._teacher(actor), kind, str(share_id or ""), "download")
+        return result
+
+    def _download(self, actor, kind, share_id, expected_version=""):
         teacher_id = self._teacher(actor)
         share_id = str(share_id or "")
         expected_version = str(expected_version or "")
@@ -1874,6 +2171,8 @@ class MarketplaceService:
 
         persist(db.transaction())
         if not outcome.get("already_added"):
+            self._record_usage(teacher_id, share_type, share_id, "collection_add",
+                               owner_id=share.get("owner_id"))
             self.learning._create_audit(teacher_id, "marketplace_collection_item_add",
                                         "teacher_collection", current["id"],
                                         {"share_type": share_type, "share_id": share_id,
@@ -2362,6 +2661,7 @@ class MarketplaceService:
             result["duplicate"] = False
             self._set_copy_job(job["job_id"], status="completed", result=result,
                                progress=None, error_code=None)
+            self._record_usage(teacher_id, share_type, share_id, "copy_assign")
             return result
         except Exception as error:
             try:
@@ -2396,13 +2696,15 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
             and parts[2] in {"delete", "items"})
         or (len(parts) == 4 and parts[0] == "collections" and parts[2] == "items"
             and parts[3] in {"remove", "reorder"})))
+    featured_post = handler.command == "POST" and action in {"featured/save", "featured/remove"}
     payment_post = handler.command == "POST" and action in {
         "price", "payments/orders", "payments/complete", "payments/refund"}
     webhook_post = handler.command == "POST" and action == "webhooks/portone"
     matched = ((is_get and action in {"search", "item", "download", "reports",
                                       "collections", "collection", "payments/config",
-                                      "payments/orders"})
-               or report_post or collection_post or payment_post or webhook_post)
+                                      "payments/orders", "popular", "featured"})
+               or report_post or collection_post or payment_post or webhook_post
+               or featured_post)
     if not matched:
         return False
     try:
@@ -2443,6 +2745,10 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
                 return True
             if action == "copy-and-assign":
                 handler.send_json(200, service.copy_and_assign(actor, payload))
+            elif action == "featured/save":
+                handler.send_json(200, service.featured_save(actor, payload))
+            elif action == "featured/remove":
+                handler.send_json(200, service.featured_remove(actor, payload))
             elif action == "price":
                 handler.send_json(200, service.payment_service.set_price(actor, payload))
             elif action == "payments/orders":
@@ -2478,6 +2784,10 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
             return True
         if action == "search":
             handler.send_json(200, service.search(actor, query))
+        elif action == "popular":
+            handler.send_json(200, service.popular(actor))
+        elif action == "featured":
+            handler.send_json(200, service.featured_list(actor))
         elif action == "reports":
             handler.send_json(200, service.list_problem_share_reports(actor))
         elif action == "collections":
