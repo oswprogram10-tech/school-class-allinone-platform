@@ -227,6 +227,11 @@ function startServer() {
     await teacher.getByText('2 / 3', {exact:true}).waitFor();
     assert.equal(await teacher.locator('.showcase-viewer-title').textContent(), '작품 2');
     await noOverflow(teacher, '1280 viewer');
+    // the cover is in the frame, so the teacher's body does not show the same picture again (the student's viewer is unchanged)
+    await teacher.locator('.showcase-view2-info .showcase-item-note').waitFor();
+    assert.equal(await teacher.locator('.showcase-view2-body img').count(), 0);
+    assert.equal(await teacher.locator('.showcase-view2-body .showcase-film').count(), 0);
+    assert.equal(await teacher.locator('.showcase-view2-layer.is-on img').count(), 1);
     // SHOWVIEW: the skeleton is built once. Moving on keeps the same nodes; only the picked row, the number and the frame change.
     await teacher.evaluate(() => { window.__shell = document.querySelector('.showcase-view2'); window.__list = document.querySelector('.showcase-view2-list'); window.__frame = document.querySelector('.showcase-view2-frame'); });
     assert.equal(await teacher.locator('.showcase-view2-list').getAttribute('role'), 'listbox');

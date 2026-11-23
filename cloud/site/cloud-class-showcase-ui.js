@@ -174,7 +174,8 @@
     .showcase-view2{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:0;row-gap:14px;align-items:start;min-width:0}
     .showcase-view2>*{min-width:0}
     .showcase-view2-list{grid-column:1;grid-row:1 / span 3;display:grid;gap:4px;align-content:start;padding:12px 0;max-height:var(--v2-frame-h,70vh);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
-    .showcase-view2-frame{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:4/3;max-height:70vh;border-radius:16px;overflow:hidden;background:var(--tg-surface-2);touch-action:pan-y}
+    .showcase-view2-frame{grid-column:2;grid-row:1;position:relative;width:100%;padding:12px;border-radius:16px;overflow:hidden;background:var(--tg-surface-2);touch-action:pan-y}
+    .showcase-view2-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:70vh;border-radius:8px;overflow:hidden}
     .showcase-view2-info{grid-column:2;grid-row:2;display:grid;gap:10px;padding-left:20px;overflow-wrap:anywhere;align-content:start}
     .showcase-view2-body{grid-column:2;grid-row:3;display:grid;gap:12px;padding-left:20px}
     .showcase-view2-body>*{min-width:0}
@@ -184,8 +185,8 @@
     .showcase-view2-layer .showcase-art-paper,.showcase-view2-layer .showcase-art-icon{height:100%;aspect-ratio:auto;align-content:center;justify-items:start;padding:clamp(16px,4vw,40px)}
     .showcase-view2-layer .showcase-art-paper strong,.showcase-view2-layer .showcase-art-icon strong{font-size:clamp(18px,3vw,28px)}
     .showcase-view2-layer .showcase-art-text{font-size:15px;-webkit-line-clamp:6}
-    .showcase-view2-row{position:relative;display:block;width:100%;padding:8px 14px 8px 10px;border:0;border-radius:10px 0 0 10px;background:transparent;color:var(--tg-text);font:inherit;text-align:left;cursor:pointer}
-    body[data-role] .showcase-view2 button.showcase-view2-row[role="option"]{min-height:0;border-radius:10px 0 0 10px;box-shadow:none}
+    .showcase-view2-row{position:relative;display:block;width:100%;padding:8px 14px 8px 10px;border:0;border-radius:12px 0 0 12px;background:transparent;color:var(--tg-text);font:inherit;text-align:left;cursor:pointer}
+    body[data-role] .showcase-view2 button.showcase-view2-row[role="option"]{min-height:0;border-radius:12px 0 0 12px;box-shadow:none}
     .showcase-view2-row:focus-visible{outline:2px solid var(--tg-focus);outline-offset:-2px}
     .showcase-view2-head{display:flex;gap:8px;align-items:baseline;min-width:0}
     .showcase-view2-num{flex:none;font-size:12px;color:var(--tg-text-muted)}
@@ -214,7 +215,8 @@
     body.theme-high-contrast .showcase-view2-row[aria-selected="true"]{outline:2px solid var(--tg-text);outline-offset:-2px}
     @media(max-width:700px){
       .showcase-view2{grid-template-columns:minmax(0,1fr)}
-      .showcase-view2-frame{grid-column:1;grid-row:1}
+      .showcase-view2-frame{grid-column:1;grid-row:1;padding:0}
+      .showcase-view2-stage{border-radius:0}
       .showcase-view2-list{grid-column:1;grid-row:2;display:flex;gap:8px;max-height:none;padding:4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
       .showcase-view2-info{grid-column:1;grid-row:3;padding-left:0}
       .showcase-view2-body{grid-column:1;grid-row:4;padding-left:0}
@@ -1657,8 +1659,10 @@
       list.setAttribute('role', 'listbox');
       list.setAttribute('aria-label', '작품 목록');
       const frame = el('div', null, {className:'showcase-view2-frame'});
+      const stage = el('div', null, {className:'showcase-view2-stage'});
       const slots = [el('div', null, {className:'showcase-view2-layer'}), el('div', null, {className:'showcase-view2-layer'})];
-      frame.append(...slots);
+      stage.append(...slots);
+      frame.append(stage);
       const info = el('div', null, {className:'showcase-view2-info'});
       const body = el('div', null, {className:'showcase-view2-body'});
       const live = el('p', null, {className:'showcase-view2-live'});
@@ -1711,7 +1715,7 @@
           node = paperNode(spec);
         }
         back.replaceChildren(node);
-        frame.style.aspectRatio = ratio;
+        stage.style.aspectRatio = ratio;
         back.classList.add('is-on');
         slots[front].classList.remove('is-on');
         front = 1 - front;
@@ -1819,7 +1823,10 @@
           }
           body.replaceChildren();
           if (detail.content_text) body.append(el('div', detail.content_text, {className:'showcase-detail-body'}));
-          if (safeList(detail.media).length) body.append(renderMediaGallery(el('div', null, {className:'showcase-film'}), {classId:cId, showcaseId:state.items[index].id}, detail.media));
+          // the frame already shows the cover picture, so the gallery gets the other attachments only
+          const coverId = state.items[index].cover && state.items[index].cover.id;
+          const rest = safeList(detail.media).filter(media => !(coverId && media.id === coverId));
+          if (rest.length) body.append(renderMediaGallery(el('div', null, {className:'showcase-film'}), {classId:cId, showcaseId:state.items[index].id}, rest));
         },
         failed(message) { loadingEl.hidden = true; body.replaceChildren(el('p', message || '작품을 불러오지 못했습니다.')); }
       };
