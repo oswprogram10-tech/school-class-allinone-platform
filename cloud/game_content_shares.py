@@ -36,6 +36,7 @@ from typing import Any, Callable, Dict, Optional, Set
 from urllib.parse import parse_qs, urlsplit
 
 from .identity import IdentityError
+from .marketplace_covers import drop_quietly
 from .marketplace_popular import MarketplacePopularStore
 
 COLLECTION = "gameContentShares"
@@ -528,6 +529,8 @@ class GameContentShareService:
 
         status = self._transaction(change)
         self._audit(teacher_id, "game_content_share_withdraw", share_id, {})
+        if status == "withdrawn":
+            drop_quietly(getattr(self, "cover_drop", None), "game_content", share_id)  # MKCOVER
         return {"id": share_id, "status": status}
 
     # ------------------------------------------------------------------ read

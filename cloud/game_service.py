@@ -31,6 +31,7 @@ from firebase_admin import storage
 
 from .identity import IdentityError, _timestamp
 from .marketplace import search_blob_from_fields, shared_game_storage_prefix as _shared_game_storage_prefix
+from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
 from .game_package import (
     inspect_package as _inspect_game_package,
@@ -3020,7 +3021,10 @@ class GameService:
             })
             return {"id": report_id, "status": payload["decision"], "share_id": report["share_id"]}
 
-        return decide(self.db.transaction())
+        result = decide(self.db.transaction())
+        if payload["decision"] == "withdrawn":
+            drop_quietly(getattr(self, "cover_drop", None), "game", result.get("share_id"))  # MKCOVER
+        return result
 
     @staticmethod
     def _share_file_index(source_bytes, entry_file):
@@ -3458,6 +3462,7 @@ class GameService:
             "details": {"source_submission_id": sub_id},
             "created_at": now_iso,
         })
+        drop_quietly(getattr(self, "cover_drop", None), "game", share_id)  # MKCOVER
         return {"id": share_id, "status": "withdrawn"}
 
     def install_game_share(self, actor, share_id, payload=None):
@@ -4599,6 +4604,7 @@ class GameService:
                     "withdrawn_reason": "submission_approval_revoked",
                     "updated_at": now_iso,
                 })
+                drop_quietly(getattr(self, "cover_drop", None), "game", share.id)  # MKCOVER
                 revoked_shares += 1
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_revoke",

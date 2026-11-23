@@ -480,6 +480,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   const rights=checkbox('shareGameRightsAck','이 게임을 공유할 권리가 있으며, 필요한 학교·기관 절차를 제가 확인했습니다.');
   const privacy=checkbox('shareGamePrivacyAck','학생 이름·답안·성적·학급 자료·교사 이메일 등 개인정보나 학생자료가 패키지에 포함되어 있지 않습니다.');
   sharePublish.append(shareSelect,node('p','공유 설명과 태그는 마켓플레이스 검색에 사용됩니다. 비워 두면 매니페스트 값이 그대로 쓰입니다.'),descInput,tagsInput,subjectInput,gradeInput,rights.label,privacy.label);
+  // MKCOVER: optional cover picture; it is sent after the share exists and never decides the share.
+  const gameCover=window.MarketCover?window.MarketCover.field(sharePublish,{getRow:()=>{
+   const picked=owned.find(game=>game.id===shareSelect.value);
+   return {type:'game',title:(picked&&picked.title)||'',subject:subjectInput.value.trim(),grade_band:gradeInput.value.trim()};}}):null;
   sharePublish.append(node('p','게시 대상: 로그인한 다른 교사. 이용 범위: 받는 교사가 자기 학급 수업에서 복사·수정·사용할 수 있는 비독점 허용이며 외부 재배포·판매는 포함하지 않습니다. 플랫폼은 권리나 학교 승인을 인증하지 않고, 게시자의 확인 기록만 남깁니다.'));
   sharePublish.append(action('선택한 게임을 자료실에 게시',async()=>{
    if(!shareSelect.value)throw Error('공유할 게임을 선택해 주세요.');
@@ -488,7 +492,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    if(tags.length>10)throw Error('태그는 10개까지 입력할 수 있습니다.');
    const result=await call('/api/games/shares/publish',{module_id:shareSelect.value,rights_confirmed:true,privacy_reviewed:true,
     description:descInput.value.trim(),tags,subject:subjectInput.value.trim(),grade_band:gradeInput.value.trim()});
-   await refreshShares();note((result.already_published?'이미 게시된 스냅샷입니다: ':'게임 자료실에 게시했습니다: ')+(result.title||''));
+   const coverOutcome=gameCover?await gameCover.upload('game',result.id):{status:'none'};
+   await refreshShares();
+   const publishedText=(result.already_published?'이미 게시된 스냅샷입니다: ':'게임 자료실에 게시했습니다: ')+(result.title||'');
+   note(window.MarketCover?window.MarketCover.sharedMessage(publishedText,coverOutcome):publishedText);
   }));
  }
  function renderShares(){

@@ -14,6 +14,7 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
   copyDialog = $('copy-dialog'), copyResult = $('copy-result'), moreFilters = $('more-filters');
 
 let actor = null;
+let isReviewer = false;
 let paymentConfig = { enabled: false };
 let handledHash = '';
 let filtersInitialized = false;
@@ -258,6 +259,7 @@ async function boot() {
   try {
     const reportAccess = await call('/api/marketplace/reports');
     $('open-reports').hidden = reportAccess.reviewer !== true;
+    isReviewer = reportAccess.reviewer === true;
   } catch { $('open-reports').hidden = true; }
   await search(true);
   if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
@@ -523,7 +525,59 @@ function card(item) {
   foot.append(when, open);
   if (item.is_owner) { const mine = document.createElement('span'); mine.className = 'mine-tag'; mine.textContent = '내 게시물'; foot.append(mine); }
   box.append(badge, title, desc, meta, foot);
+  box.classList.add('has-cover');
+  box.prepend(coverCell(item, 96, 'mk-card-cover'));
   return box;
+}
+
+/* MKCOVER: the small cover cell of a card or detail. The ratio is fixed from the row's cover
+   size (or the poster ratio) before the picture arrives, so the list does not jump. A material
+   without a cover, or whose cover cannot be loaded, shows its automatic poster. */
+function coverCell(item, width, className) {
+  const cell = document.createElement('div');
+  cell.className = className;
+  const ratio = window.MarketPoster ? window.MarketPoster.ratio(item) : { w: 3, h: 4 };
+  cell.style.aspectRatio = ratio.w + ' / ' + ratio.h;
+  const img = document.createElement('img');
+  img.alt = (item.title ? item.title + ' ' : '') + '표지';
+  img.width = width; img.height = Math.round(width * ratio.h / ratio.w);
+  img.loading = 'lazy'; img.decoding = 'async';
+  const showPoster = () => {
+    if (!window.MarketPoster) { cell.hidden = true; return; }
+    window.MarketPoster.thumbUrl(item, width * 2).then(url => { img.src = url; }, () => { cell.hidden = true; });
+  };
+  if (item.cover && item.cover.w && window.MarketCover) {
+    img.addEventListener('error', showPoster, { once: true });
+    img.src = window.MarketCover.coverUrl(item.type, item.id, item.cover);
+  } else showPoster();
+  cell.append(img);
+  return cell;
+}
+
+/* Keep the open list in step after a cover changed (no new search). */
+function syncCardCover(kind, id, cover) {
+  const found = state.items.find(item => item.type === kind && item.id === id);
+  if (!found) return;
+  found.cover = cover;
+  renderResults(false);
+}
+
+/* Detail dialog: show the cover or poster on top; reviewers get "표지만 내리기". */
+function decorateDetail(detail) {
+  if (!detail || !detail.type || !detail.id) return;
+  detailBody.prepend(coverCell(detail, 132, 'mk-detail-cover'));
+  if (isReviewer && detail.cover && window.MarketCover) {
+    const actions = document.createElement('div'); actions.className = 'dialog-actions';
+    actions.append(actionButton('표지만 내리기', false, async () => {
+      if (!await marketConfirm('이 자료의 표지 그림만 내릴까요? 자료는 그대로 두며, 올린 교사는 새 표지를 다시 올릴 수 있습니다.',
+        { okLabel: '표지 내리기', danger: true })) return;
+      await window.MarketCover.removeByReviewer(detail.type, detail.id);
+      syncCardCover(detail.type, detail.id, null);
+      popup('표지를 내렸습니다. 자료는 그대로 남아 있습니다.');
+      await openDetail(detail.id, detail.type, { writeUrl: false });
+    }));
+    detailBody.append(actions);
+  }
 }
 
 async function openDetail(id, type, { writeUrl = true } = {}) {
@@ -536,6 +590,7 @@ async function openDetail(id, type, { writeUrl = true } = {}) {
   try {
     const detail = await call('/api/marketplace/item?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id));
     renderDetail(detail);
+    decorateDetail(detail);
     state.detail = id;
     state.detailType = type;
     if (writeUrl) writeHash();
@@ -1224,10 +1279,42 @@ async function submitCopy(event) {
 $('open-share').addEventListener('click', () => shareDialog.showModal());
 $('share-close').addEventListener('click', () => shareDialog.close());
 
+/* MKCOVER: "표지 넣기·바꾸기" and "표지 지우기" (only when a cover exists) for one of my materials. */
+function mineCoverControls(item, covers) {
+  const box = document.createElement('div'); box.className = 'mine-cover-actions';
+  const key = item.kind + ':' + item.id;
+  const rowFor = () => ({ type: item.kind, id: item.id, title: item.rawTitle || item.title, subject: item.subject,
+    grade_band: item.grade_band, cover: covers.get(key) || null });
+  const render = () => {
+    box.replaceChildren();
+    box.append(actionButton('표지 넣기·바꾸기', false, async () => {
+      await window.MarketCover.open({ row: rowFor(), onSaved: result => {
+        if (result.cover) covers.set(key, result.cover); else covers.delete(key);
+        syncCardCover(item.kind, item.id, result.cover || null);
+        popup(result.cover ? '표지를 저장했습니다.' : '표지를 지웠습니다. 자동 포스터가 대신 보입니다.');
+        render();
+      } });
+    }));
+    if (covers.has(key)) {
+      box.append(actionButton('표지 지우기', false, async () => {
+        if (!await marketConfirm('이 자료의 표지를 지울까요? 자동 포스터가 대신 보입니다.', { okLabel: '표지 지우기', danger: true })) return;
+        await window.MarketCover.clear(item.kind, item.id);
+        covers.delete(key);
+        syncCardCover(item.kind, item.id, null);
+        popup('표지를 지웠습니다. 자동 포스터가 대신 보입니다.');
+        render();
+      }));
+    }
+  };
+  render();
+  return box;
+}
+
 $('open-mine').addEventListener('click', async () => {
   mineBody.replaceChildren(Object.assign(document.createElement('p'), { textContent: '내 게시 자료를 불러오는 중입니다…' }));
   mineDialog.showModal();
   mineBody.replaceChildren();
+  const covers = new Map();
   const section = (title, rows, emptyText) => {
     const box = document.createElement('section'); box.className = 'mine-section';
     box.append(Object.assign(document.createElement('h3'), { textContent: title }));
@@ -1242,6 +1329,10 @@ $('open-mine').addEventListener('click', async () => {
         pending_build: '격리 빌드 대기', built: '최종 승인 대기', approved: '운영 배포 대기',
         deployed: '배포 완료·미게시', rejected: '거절', revoked: '승인 철회', hidden: '운영자가 숨김' }[item.status || 'published'] || item.status;
       row.append(name, status);
+      if (item.kind && item.id && window.MarketCover && (item.status === 'published'
+        || (item.kind === 'class_material' && item.status === 'pending_review'))) {
+        row.append(mineCoverControls(item, covers));
+      }
       box.append(row);
     }
     return box;
@@ -1249,20 +1340,24 @@ $('open-mine').addEventListener('click', async () => {
   try {
     // The problem endpoint currently returns up to 200 of the publisher's own
     // snapshots, including withdrawn ones (server-checked ownership).
-    const [myProblems, games, serverGames, materials, gameContents] = await Promise.all([
+    const [myProblems, games, serverGames, materials, gameContents, myCovers] = await Promise.all([
       call('/api/essay/my-problem-shares'),
       call('/api/games/shares/mine').catch(() => ({ shares: [] })),
       call('/api/games/server-submissions').catch(() => ({ submissions: [] })),
       call('/api/class-materials/mine').catch(() => ({ materials: [] })),
       call('/api/essay/my-game-content-shares').catch(() => ({ items: [] })),
+      call('/api/marketplace/covers/mine').catch(() => ({ items: [] })),
     ]);
+    for (const entry of (myCovers.items || [])) covers.set(entry.kind + ':' + entry.share_id, entry.cover);
     const problemRows = (myProblems.shares || myProblems || []).map(item => ({
+      kind: 'problem', id: item.id, subject: item.subject, grade_band: item.grade_band,
       title: item.title, version: item.version,
       published_at: item.published_at, updated_at: item.updated_at,
       status: item.status === 'published' ? 'published' : 'withdrawn',
       count: item.problem_count,
     }));
     const materialRows = (materials.materials || []).map(item => ({
+      kind: 'class_material', id: item.id, subject: item.subject, grade_band: item.grade_band, rawTitle: item.title,
       title: `${item.title} (${MATERIAL_SUBTYPES[item.subtype] || item.subtype || '자료'})`,
       version: item.version,
       published_at: item.published_at || item.created_at,
@@ -1275,10 +1370,12 @@ $('open-mine').addEventListener('click', async () => {
     const withdrawNote = document.createElement('p');
     withdrawNote.textContent = '철회한 문항은 같은 내용 해시로 다시 게시할 수 있으며, 다시 게시하면 설명·태그도 새로 저장됩니다.';
     mineBody.append(withdrawNote);
-    mineBody.append(section('게임 게시·검토 상태', games.shares || [], '게시·제출한 게임이 없습니다. 게임 관제실에서 관리합니다.'));
+    mineBody.append(section('게임 게시·검토 상태', (games.shares || []).map(item => ({ ...item, kind: 'game' })),
+      '게시·제출한 게임이 없습니다. 게임 관제실에서 관리합니다.'));
     const serverRows = (serverGames.submissions || []).map(item => {
       const share = item.marketplace_share || {};
-      return { title: item.title, version: item.version,
+      return { kind: 'game', id: item.id, subject: share.subject, grade_band: share.grade_band,
+        title: item.title, version: item.version,
         published_at: share.published_at || item.updated_at || item.created_at,
         status: share.status === 'published' ? 'published'
           : share.status === 'withdrawn' ? 'withdrawn' : item.status,
@@ -1287,6 +1384,7 @@ $('open-mine').addEventListener('click', async () => {
     mineBody.append(section('서버형 게임 공유·승인 상태', serverRows,
       '내 서버형 게임 제출이나 게시 자료가 없습니다. 배포가 완료된 제출 상세에서 파일 공유를 시작할 수 있습니다.'));
     const gameContentRows = (Array.isArray(gameContents.items) ? gameContents.items : []).map(item => ({
+      kind: 'game_content', id: item.id, subject: item.subject, grade_band: item.grade_band, rawTitle: item.title,
       title: `${item.title || '(제목 없음)'} (${gameContentLabel(item) || '게임 자료'})`,
       version: item.game_version, published_at: item.published_at,
       status: item.status === 'hidden' || item.hidden ? 'hidden' : item.status === 'published' ? 'published' : 'withdrawn',
@@ -1540,6 +1638,14 @@ async function sha256Hex(arrayBuffer) {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// MKCOVER: the optional cover of a class material is sent after the upload is complete.
+const materialCover = window.MarketCover && $('mat-cover-field')
+  ? window.MarketCover.field($('mat-cover-field'), { getRow: () => ({
+    type: 'class_material', title: ($('mat-title') || $('material-title'))?.value.trim() || '',
+    subject: ($('mat-subject') || $('material-subject'))?.value || '',
+    grade_band: ($('mat-grade') || $('material-grade'))?.value || '' }) })
+  : null;
+
 if (materialUploadForm) {
   materialUploadForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -1635,12 +1741,15 @@ if (materialUploadForm) {
       }
 
       if (materialUploadStatus) materialUploadStatus.textContent = '업로드 완료 및 보안 검토 등록 중…';
-      await call('/api/class-materials/upload/complete', {
+      const completed = await call('/api/class-materials/upload/complete', {
         session_id: sessionId,
       });
+      // The share is done; a cover that fails to upload never turns it into a failure.
+      const coverOutcome = materialCover ? await materialCover.upload('class_material', completed.id) : { status: 'none' };
 
       if (materialUploadDialog) materialUploadDialog.close();
-      popup('수업 자료를 업로드하고 마켓플레이스에 등록했습니다.');
+      popup(window.MarketCover ? window.MarketCover.sharedMessage('수업 자료를 업로드하고 마켓플레이스에 등록했습니다.', coverOutcome)
+        : '수업 자료를 업로드하고 마켓플레이스에 등록했습니다.');
       await search(true);
     } catch (err) {
       if (materialUploadStatus) materialUploadStatus.textContent = '업로드 실패: ' + err.message;

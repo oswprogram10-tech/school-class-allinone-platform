@@ -144,6 +144,9 @@ def essay_bundle(root, teacher):
         modules.append({"path": "/cloud-signup-ui.js", "source": (root / "cloud/site/cloud-signup-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-guardian-teacher-ui.js", "source": (root / "cloud/site/cloud-guardian-teacher-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-attendance-teacher-ui.js", "source": (root / "cloud/site/cloud-attendance-teacher-ui.js").read_text(encoding="utf-8")})
+        # MKCOVER: the cover picker of the problem share screen lives in the teacher bundle only.
+        modules.append({"path": "/marketplace-poster.js", "source": (root / "cloud/site/marketplace-poster.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/marketplace-cover.js", "source": (root / "cloud/site/marketplace-cover.js").read_text(encoding="utf-8")})
     for module in modules:
         module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
         if module["path"].endswith("/essay-stage4.js"):
