@@ -195,7 +195,7 @@ async function unusedPort() {
     assert.equal(decodeURIComponent(new URL(page.url()).pathname),'/교사용_프로그램/essay.html','An existing teacher session resumes in the teacher app');
     await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
     await openTeacherMenu(page,'수업');
-    assert.equal(await page.locator('.nav-item[aria-label="실시간 생각 진단"]').count(),1,
+    assert.equal(await page.locator('.nav-item[aria-label="생각 모으기"]').count(),1,
       'Cloud teacher navigation must keep the supported diagnostics entry');
     await page.keyboard.press('Escape');
     await openTeacherMenu(page,'수업');
