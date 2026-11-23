@@ -5357,6 +5357,22 @@ async function weeklyCalendarView(parent) {
   let scheduleEntries = [];
   let scheduleClasses = [];
   let editingScheduleId = null;
+  // CALMONTH: the week/month/year switch exists only on the teacher page that loaded teacher-calendar.js.
+  // Everyone else keeps the plain week view below, untouched.
+  const teacherCal = role === 'teacher' && typeof window !== 'undefined' && window.TeacherCalendar ? window.TeacherCalendar : null;
+  const CAL_VIEW_KEY = 'thinkgrow-teacher-calendar-view';
+  let calView = 'week';
+  let cursor = new Date();
+  let selectedDay = null;
+  let selectedBar = '';
+  let focusKey = '';
+  let calItems = [];
+  if (teacherCal) {
+    try {
+      const savedView = localStorage.getItem(CAL_VIEW_KEY);
+      if (savedView === 'month' || savedView === 'year') calView = savedView;
+    } catch (error) { calView = 'week'; }
+  }
 
   const box = card(parent,'주간 ' + (role === 'teacher' ? '수업' : '일정') + ' 달력');
   const intro = el('p','저장된 과제 시작·마감, 일반 과제 마감, 알림장 게시 시각과 학급 주간 시간표·게임/탐구 일정을 함께 보여 줍니다. 저장되지 않은 날짜나 교시는 임의로 만들지 않습니다.',{className:'week-calendar-note'});
@@ -5364,9 +5380,18 @@ async function weeklyCalendarView(parent) {
     ? '내가 접근할 수 있는 모든 학급을 한 주에 모아 봅니다.'
     : '내가 받은 과제와 내 학급의 게시 일정·시간표만 표시합니다.',{className:'week-calendar-scope'});
   const controls = el('div',null,{className:'week-calendar-controls',role:'group',ariaLabel:'달력 주 이동'});
-  const previous = button('이전 주',()=>{weekOffset -= 1;renderWeek();},true);
-  const today = button('이번 주',()=>{weekOffset = 0;renderWeek();},true);
-  const next = button('다음 주',()=>{weekOffset += 1;renderWeek();});
+  const previous = button('이전 주',()=>{
+    if (teacherCal && calView === 'month') { moveMonth(-1); return; }
+    weekOffset -= 1;renderView();
+  },true);
+  const today = button('이번 주',()=>{
+    if (teacherCal && calView === 'month') { moveMonth(0); return; }
+    weekOffset = 0;renderView();
+  },true);
+  const next = button('다음 주',()=>{
+    if (teacherCal && calView === 'month') { moveMonth(1); return; }
+    weekOffset += 1;renderView();
+  });
   const range = el('p',null,{className:'week-calendar-range'});
   range.setAttribute('role','status');
   add(controls,previous,today,next,range);
@@ -5382,7 +5407,16 @@ async function weeklyCalendarView(parent) {
   editor.hidden = role !== 'teacher';
   const notes = el('div',null,{className:'week-calendar-notes'});
   const refreshButton = button('일정 새로 고침',()=>{load();},true);
-  add(box,intro,scope,controls,legend,timetable,summary,grid,editor,notes,refreshButton);
+  const monthView = teacherCal ? el('div',null,{className:'tcal-month-view'}) : null;
+  const monthGrid = teacherCal ? el('div',null,{className:'tcal-month-host'}) : null;
+  const side = teacherCal ? el('section',null,{className:'tcal-side'}) : null;
+  const yearNote = teacherCal ? el('p','연간 보기는 준비 중입니다',{className:'tcal-year-note'}) : null;
+  if (teacherCal) {
+    monthView.hidden = true;
+    yearNote.hidden = true;
+    add(monthView,monthGrid,side);
+    add(box,intro,scope,buildCalSwitch(),controls,legend,timetable,summary,grid,monthView,yearNote,editor,notes,refreshButton);
+  } else add(box,intro,scope,controls,legend,timetable,summary,grid,editor,notes,refreshButton);
 
   function parseSchedule(value) {
     return weeklyCalendarDate(value);
@@ -5681,7 +5715,7 @@ async function weeklyCalendarView(parent) {
     if (stopped) return;
     loading = true;
     errors = [];
-    renderWeek();
+    renderView();
     const assignmentPromise = api('assignments').then(withProblemTitles);
     const taskPromise = role === 'teacher' ? loadClassScoped('general-tasks') : api('general-tasks');
     const announcementPromise = role === 'teacher' ? loadClassScoped('announcements') : api('announcements');
@@ -5725,7 +5759,7 @@ async function weeklyCalendarView(parent) {
     events = built.rows;
     missing = built.missingCount;
     loading = false;
-    renderWeek();
+    renderView();
   }
   function eventCard(event) {
     const item = el('article',null,{className:'week-event week-event-'+event.kind});
@@ -5743,6 +5777,192 @@ async function weeklyCalendarView(parent) {
     open.className = 'week-event-open';
     add(item,head,title,meta,open);
     return item;
+  }
+  function saveCalView(value) {
+    try { localStorage.setItem(CAL_VIEW_KEY,value); } catch (error) { /* the view just is not remembered */ }
+  }
+  function buildCalSwitch() {
+    const wrap = el('div',null,{className:'tcal-switch'});
+    wrap.setAttribute('role','radiogroup');
+    wrap.setAttribute('aria-label','달력 보기');
+    const values = ['week','month','year'];
+    calItems = [['week','주'],['month','월'],['year','년']].map(([value,label]) => {
+      const item = button(label,() => setView(value),true);
+      item.className = 'tcal-switch-button';
+      item.setAttribute('role','radio');
+      item.dataset.view = value;
+      return item;
+    });
+    wrap.onkeydown = event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.preventDefault) event.preventDefault();
+      const index = values.indexOf(calView);
+      const target = (index + (event.key === 'ArrowRight' ? 1 : 2)) % 3;
+      setView(values[target]);
+      calItems[target].focus();
+    };
+    add(wrap,...calItems);
+    return wrap;
+  }
+  function weekOffsetFor(day) {
+    const base = weeklyCalendarWeekStart(new Date());
+    return Math.round((weeklyCalendarWeekStart(day).getTime() - base.getTime()) / 604800000);
+  }
+  function fadeIn() {
+    [timetable,grid,monthView,yearNote].forEach(node => {
+      if (!node || node.hidden) return;
+      node.classList.remove('tcal-fade');
+      void node.offsetWidth;
+      node.classList.add('tcal-fade');
+    });
+  }
+  function setView(next) {
+    if (!teacherCal || next === calView) return;
+    const now = new Date();
+    if (calView === 'week') {
+      // Week to month or year: the month that holds the Monday of the week being viewed.
+      const monday = weeklyCalendarWeekStart(now);
+      monday.setDate(monday.getDate() + weekOffset * 7);
+      cursor = new Date(monday.getFullYear(),monday.getMonth(),1);
+      selectedDay = null;
+      selectedBar = '';
+    } else if (next === 'week') {
+      // Back to the week of the picked day (else the 1st, or today for this month).
+      const inCursorMonth = selectedDay && selectedDay.getFullYear() === cursor.getFullYear() && selectedDay.getMonth() === cursor.getMonth();
+      const thisMonth = cursor.getFullYear() === now.getFullYear() && cursor.getMonth() === now.getMonth();
+      weekOffset = weekOffsetFor(inCursorMonth ? selectedDay : (thisMonth ? now : new Date(cursor.getFullYear(),cursor.getMonth(),1)));
+    }
+    calView = next;
+    saveCalView(next);
+    renderView();
+    fadeIn();
+  }
+  function moveMonth(step) {
+    const base = step === 0 ? new Date() : cursor;
+    cursor = new Date(base.getFullYear(),base.getMonth() + step,1);
+    selectedDay = null;
+    selectedBar = '';
+    renderView();
+  }
+  function openWeekOf(day) {
+    weekOffset = weekOffsetFor(day);
+    calView = 'week';
+    saveCalView('week');
+    renderView();
+    fadeIn();
+  }
+  function renderView() {
+    if (stopped) return;
+    if (!teacherCal) { renderWeek(); return; }
+    const isWeek = calView === 'week';
+    const isMonth = calView === 'month';
+    controls.hidden = calView === 'year';
+    summary.hidden = calView === 'year';
+    timetable.hidden = !isWeek;
+    grid.hidden = !isWeek;
+    monthView.hidden = !isMonth;
+    yearNote.hidden = calView !== 'year';
+    previous.textContent = isMonth ? '이전 달' : '이전 주';
+    today.textContent = isMonth ? '이번 달' : '이번 주';
+    next.textContent = isMonth ? '다음 달' : '다음 주';
+    calItems.forEach(item => {
+      const on = item.dataset.view === calView;
+      item.setAttribute('aria-checked',on ? 'true' : 'false');
+      item.setAttribute('tabindex',on ? '0' : '-1');
+    });
+    if (isWeek) renderWeek();
+    else if (isMonth) renderMonthView();
+    else notes.replaceChildren();
+  }
+  function renderMonthView() {
+    const year = cursor.getFullYear(), month = cursor.getMonth();
+    if (!selectedDay) {
+      const now = new Date();
+      selectedDay = now.getFullYear() === year && now.getMonth() === month ? new Date(now.getFullYear(),now.getMonth(),now.getDate()) : new Date(year,month,1);
+    }
+    range.textContent = year + '년 ' + (month + 1) + '월';
+    const from = new Date(year,month,1).getTime(), to = new Date(year,month + 1,1).getTime();
+    const monthEvents = events.filter(event => event.when.getTime() >= from && event.when.getTime() < to);
+    const countOf = kind => monthEvents.filter(event => event.kind === kind).length;
+    summary.textContent = loading
+      ? '저장된 일정을 확인하는 중입니다.'
+      : '이번 달 저장된 일정 ' + monthEvents.length + '개 · 과제 시작 ' + countOf('assignment-start') + ' · 과제 마감 ' + countOf('assignment-due')
+        + ' · 일반 과제 마감 ' + countOf('task-due') + ' · 알림장 ' + countOf('announcement')
+        + ' · 게임 일정 ' + countOf('schedule-game') + ' · 탐구 일정 ' + countOf('schedule-inquiry')
+        + ' · 활동 일정 ' + countOf('schedule-activity') + ' · 주간 시간표 ' + scheduleEntries.filter(entry => entry.kind === 'timetable').length + '칸';
+    teacherCal.renderMonth(monthGrid,{
+      year, month, events: loading ? [] : events, today: new Date(),
+      selectedKey: weeklyCalendarDayKey(selectedDay), focusKey, el,
+      onSelectDay: day => {
+        selectedDay = new Date(day.getFullYear(),day.getMonth(),day.getDate());
+        selectedBar = '';
+        cursor = new Date(selectedDay.getFullYear(),selectedDay.getMonth(),1);
+        focusKey = weeklyCalendarDayKey(selectedDay);
+        renderView();
+      },
+      onOpenBar: bar => {
+        selectedDay = new Date(bar.start.getTime());
+        selectedBar = bar.key;
+        focusKey = '';
+        renderView();
+      },
+      onMoveMonth: day => {
+        selectedDay = new Date(day.getFullYear(),day.getMonth(),day.getDate());
+        selectedBar = '';
+        cursor = new Date(selectedDay.getFullYear(),selectedDay.getMonth(),1);
+        focusKey = weeklyCalendarDayKey(selectedDay);
+        renderView();
+      },
+    });
+    focusKey = '';
+    renderSide();
+    notes.replaceChildren();
+    if (loading) return;
+    if (errors.length) {
+      const warning = el('div',null,{className:'week-calendar-warning'});
+      warning.setAttribute('role','alert');
+      warning.append(el('strong','일부 일정을 불러오지 못했습니다.'));
+      errors.forEach(message => warning.append(el('p',message)));
+      warning.append(button('다시 시도',()=>load(),true));
+      notes.append(warning);
+    }
+    const missingParts = [];
+    if (missing.assignments) missingParts.push('과제 ' + missing.assignments + '개');
+    if (missing.tasks) missingParts.push('일반 과제 ' + missing.tasks + '개');
+    if (missing.announcements) missingParts.push('알림장 ' + missing.announcements + '개');
+    if (missing.schedules) missingParts.push('활동 일정 ' + missing.schedules + '개');
+    if (missingParts.length) {
+      notes.append(el('p','시작·마감·게시 시각이 저장되지 않은 항목은 달력에 배치하지 않았습니다: ' + missingParts.join(', ') + '.',{className:'week-calendar-note'}));
+    }
+  }
+  function renderSide() {
+    side.replaceChildren();
+    if (!selectedDay) return;
+    const key = weeklyCalendarDayKey(selectedDay);
+    const dayNames = ['일','월','화','수','목','금','토'];
+    const head = el('div',null,{className:'tcal-side-head'});
+    head.append(
+      el('h3',(selectedDay.getMonth() + 1) + '월 ' + selectedDay.getDate() + '일 (' + dayNames[selectedDay.getDay()] + ')',{className:'tcal-side-title'}),
+      button('이 주 보기',() => openWeekOf(selectedDay),true));
+    side.append(head);
+    const label = date => (date.getMonth() + 1) + '월 ' + date.getDate() + '일';
+    const dayMs = selectedDay.getTime();
+    const covering = teacherCal.assignmentBars(events).bars
+      .filter(bar => bar.start.getTime() <= dayMs && dayMs <= bar.end.getTime())
+      .sort((left,right) => (right.key === selectedBar) - (left.key === selectedBar));
+    covering.forEach(bar => {
+      const line = el('div',null,{className:'tcal-side-bar' + (bar.key === selectedBar ? ' is-focus' : '')});
+      line.append(
+        el('p','과제 ' + bar.title + ' · ' + label(bar.start) + ' 시작 · ' + label(bar.end) + ' 마감',{className:'tcal-side-bar-text'}),
+        button('과제 열기',bar.startEvent.open,true));
+      side.append(line);
+    });
+    const dayEvents = loading ? [] : events.filter(event => weeklyCalendarDayKey(event.when) === key);
+    const list = el('div',null,{className:'week-calendar-day-events'});
+    if (loading) list.append(el('p','일정을 불러오는 중입니다.',{className:'week-calendar-empty'}));
+    else if (!dayEvents.length && !covering.length) list.append(el('p','저장된 일정 없음',{className:'week-calendar-empty'}));
+    else dayEvents.forEach(event => list.append(eventCard(event)));
+    side.append(list);
   }
   function renderWeek() {
     if (stopped) return;
@@ -5816,7 +6036,7 @@ async function weeklyCalendarView(parent) {
     }
     notes.append(el('p','시간표는 요일·교시가 매주 반복되는 학급 일정입니다. 게임·탐구 일정은 연결된 활동 ID가 없으면 활동 연결 미정으로 표시하며, 날짜가 저장되지 않은 항목은 임의로 배치하지 않습니다.',{className:'week-calendar-note'}));
   }
-  renderWeek();
+  renderView();
   await load();
 }
 async function studentAnswer(parent,id,options={}) {

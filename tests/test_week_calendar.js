@@ -111,6 +111,7 @@ function harness(options = {}) {
     appAlert() {},
     appPrompt: async (_message, options) => options?.value ?? '',
     crypto: { randomUUID: () => 'test-uuid' },
+    localStorage: options.storage,
     setTimeout: () => 0,
     clearTimeout() {},
     setInterval: () => 0,
@@ -148,6 +149,8 @@ function harness(options = {}) {
     },
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay.js'), 'utf8'), context);
+  // CALMONTH: only the teacher page loads teacher-calendar.js; tests opt in with calendar: true.
+  if (options.calendar) vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/teacher-calendar.js'), 'utf8'), context);
   return { context, elements, calls, writes };
 }
 
@@ -363,4 +366,210 @@ test('A03 teacher save sends only the entered values and a stable edit id', asyn
   assert.equal(h.writes[0].body.kind, 'game');
   assert.equal(h.writes[0].body.title, '분류 게임(수정)');
   assert.ok(h.writes[0].body.starts_at.endsWith('Z'));
+});
+
+// ---- CALMONTH: teacher week / month / year switch ----
+const VIEW_KEY = 'thinkgrow-teacher-calendar-view';
+function memoryStorage(initial) {
+  const store = initial ? { [VIEW_KEY]: initial } : {};
+  return { store, getItem: key => (key in store ? store[key] : null), setItem: (key, value) => { store[key] = String(value); } };
+}
+function monthAt(date, hour = 9) {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), date, hour).toISOString();
+}
+function byRole(h, role) { return all(h.elements.workspace).filter(node => node.role === role); }
+function withClass(h, name) { return all(h.elements.workspace).filter(node => String(node.className).split(' ').includes(name)); }
+function monthGrid(h) { return byRole(h, 'grid')[0]; }
+function monthLabel(offset = 0) {
+  const now = new Date();
+  const date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  return date.getFullYear() + '년 ' + (date.getMonth() + 1) + '월';
+}
+function dayButton(h, key) { return all(h.elements.workspace).find(node => node.tagName === 'BUTTON' && node['data-date'] === key); }
+function keyOf(year, month, date) { return year + '-' + String(month + 1).padStart(2, '0') + '-' + String(date).padStart(2, '0'); }
+const monthFixture = {
+  role: 'teacher',
+  calendar: true,
+  classes: [{ id: 'c1', name: '1반' }],
+  assignments: [
+    { id: 'a1', class_id: 'c1', title: '긴 과제', state: 'active', starts_at: monthAt(3), due_at: monthAt(14, 15) },
+    { id: 'a2', class_id: 'c1', title: '같은 날 과제', state: 'active', starts_at: monthAt(8, 9), due_at: monthAt(8, 17) },
+    { id: 'a3', class_id: 'c1', title: '시작만 있는 과제', state: 'active', starts_at: monthAt(21) },
+  ],
+  tasks: [1, 2, 3, 4, 5].map(index => ({ id: 't' + index, class_id: 'c1', title: '할 일 ' + index, due_at: monthAt(20, 8 + index), status: 'published' })),
+};
+
+test('CALMONTH teacher with the calendar script gets a 주·월·년 switch and starts on the week', async () => {
+  const storage = memoryStorage();
+  const h = await openCalendar({ ...monthFixture, storage });
+  const radios = byRole(h, 'radio');
+  assert.deepEqual(radios.map(node => node.textContent), ['주', '월', '년']);
+  assert.deepEqual(radios.map(node => node['aria-checked']), ['true', 'false', 'false']);
+  assert.equal(withClass(h, 'tcal-switch')[0].role, 'radiogroup');
+  assert.equal(withClass(h, 'tcal-switch')[0]['aria-label'], '달력 보기');
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, false);
+  assert.equal(nodes(h, 'week-timetable')[0].hidden, false);
+  assert.equal(monthGrid(h), undefined, 'no month grid is drawn while the week shows');
+  assert.ok(buttonByText(h, '이전 주') && buttonByText(h, '이번 주') && buttonByText(h, '다음 주'));
+});
+
+test('CALMONTH choosing 월 draws the grid, hides the week grid and renames the buttons', async () => {
+  const storage = memoryStorage();
+  const h = await openCalendar({ ...monthFixture, storage });
+  await buttonByText(h, '월').onclick();
+  const grid = monthGrid(h);
+  assert.ok(grid, 'a role=grid month grid');
+  assert.equal(grid['aria-label'], monthLabel());
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, true);
+  assert.equal(nodes(h, 'week-timetable')[0].hidden, true);
+  assert.equal(byRole(h, 'columnheader').map(node => node.textContent).join(''), '월화수목금토일');
+  assert.ok(byRole(h, 'row').length >= 6);
+  assert.ok(byRole(h, 'gridcell').length >= 28 && byRole(h, 'gridcell').length % 7 === 0);
+  assert.ok(buttonByText(h, '이전 달') && buttonByText(h, '이번 달') && buttonByText(h, '다음 달'));
+  assert.equal(buttonByText(h, '이전 주'), undefined);
+  assert.equal(nodes(h, 'week-calendar-range')[0].textContent, monthLabel());
+  assert.ok(nodes(h, 'week-calendar-summary')[0].textContent.startsWith('이번 달 저장된 일정'));
+  assert.equal(storage.store[VIEW_KEY], 'month');
+  assert.deepEqual(byRole(h, 'radio').map(node => node['aria-checked']), ['false', 'true', 'false']);
+  await buttonByText(h, '다음 달').onclick();
+  assert.equal(monthGrid(h)['aria-label'], monthLabel(1));
+  await buttonByText(h, '이번 달').onclick();
+  assert.equal(monthGrid(h)['aria-label'], monthLabel());
+});
+
+test('CALMONTH the remembered view opens first; a failing storage falls back to the week', async () => {
+  const remembered = await openCalendar({ ...monthFixture, storage: memoryStorage('month') });
+  assert.ok(monthGrid(remembered));
+  assert.equal(nodes(remembered, 'week-calendar-grid')[0].hidden, true);
+  const broken = {
+    getItem() { throw new Error('storage blocked'); },
+    setItem() { throw new Error('storage blocked'); },
+  };
+  const h = await openCalendar({ ...monthFixture, storage: broken });
+  assert.equal(monthGrid(h), undefined);
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, false);
+  await buttonByText(h, '월').onclick();
+  assert.ok(monthGrid(h), 'switching still works when nothing can be saved');
+  const nothing = await openCalendar({ ...monthFixture });
+  assert.equal(monthGrid(nothing), undefined, 'no localStorage at all means the week');
+});
+
+test('CALMONTH month grid shows bars, chips and a +n개 더 line, with reading names', async () => {
+  const h = await openCalendar({ ...monthFixture, storage: memoryStorage('month') });
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const bars = withClass(h, 'tcal-bar');
+  assert.ok(bars.length >= 2, 'the long assignment and the same-day assignment are bars');
+  assert.ok(bars.some(node => node['aria-label'] === '과제 긴 과제, ' + month + '월 3일 시작, ' + month + '월 14일 마감'));
+  assert.ok(bars.some(node => node['aria-label'] === '과제 같은 날 과제, ' + month + '월 8일 시작, ' + month + '월 8일 마감'));
+  assert.equal(withClass(h, 'is-same-day').length, 1);
+  assert.ok(bars.every(node => node.tagName === 'BUTTON'));
+  const chipTitles = withClass(h, 'tcal-chip-title').map(node => node.textContent);
+  assert.ok(chipTitles.includes('시작만 있는 과제'), 'an unpaired start stays a chip');
+  assert.ok(chipTitles.includes('할 일 1'));
+  assert.equal(chipTitles.includes('긴 과제'), false, 'a bar is not repeated as a chip');
+  const more = withClass(h, 'tcal-more');
+  assert.ok(more.some(node => node.textContent === '+2개 더'), 'five tasks on one day, three lines shown');
+  assert.equal(withClass(h, 'tcal-chip').filter(node => node.className.includes('tcal-chip-task-due')).length, 3);
+  const cell = dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 20));
+  assert.equal(cell['aria-label'], month + '월 20일, 일정 5개');
+  const longDay = dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 10));
+  assert.equal(longDay['aria-label'], month + '월 10일, 걸친 과제 1개');
+});
+
+test('CALMONTH picking a day fills the side panel and 이 주 보기 goes to that week', async () => {
+  const storage = memoryStorage('month');
+  const h = await openCalendar({ ...monthFixture, storage });
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  assert.equal(withClass(h, 'tcal-side-title')[0].textContent.startsWith(month + '월 ' + now.getDate() + '일 ('), true,
+    'today is picked when the month opens');
+  dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 20)).onclick();
+  assert.equal(withClass(h, 'tcal-side-title')[0].textContent.startsWith(month + '월 20일 ('), true);
+  const side = withClass(h, 'tcal-side')[0];
+  assert.equal(all(side).filter(node => node.className && node.className.startsWith('week-event ')).length, 5);
+  dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 10)).onclick();
+  const side2 = withClass(h, 'tcal-side')[0];
+  const barLine = all(side2).find(node => node.className === 'tcal-side-bar-text');
+  assert.equal(barLine.textContent, '과제 긴 과제 · ' + month + '월 3일 시작 · ' + month + '월 14일 마감');
+  assert.ok(all(side2).some(node => node.tagName === 'BUTTON' && node.textContent === '과제 열기'));
+  await all(side2).find(node => node.tagName === 'BUTTON' && node.textContent === '이 주 보기').onclick();
+  assert.equal(withClass(h, 'tcal-month-view')[0].hidden, true);
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, false);
+  assert.ok(buttonByText(h, '이전 주'));
+  assert.equal(storage.store[VIEW_KEY], 'week');
+  const days = nodes(h, 'week-calendar-day').map(node => node.dataset.date);
+  assert.ok(days.includes(keyOf(now.getFullYear(), now.getMonth(), 10)), 'the week that holds the picked day');
+});
+
+test('CALMONTH clicking a bar picks its start day and lists that assignment first', async () => {
+  const h = await openCalendar({ ...monthFixture, storage: memoryStorage('month') });
+  const bar = withClass(h, 'tcal-bar').find(node => node['aria-label'].startsWith('과제 긴 과제'));
+  bar.onclick();
+  const now = new Date();
+  assert.equal(withClass(h, 'tcal-side-title')[0].textContent.startsWith((now.getMonth() + 1) + '월 3일 ('), true);
+  assert.equal(withClass(h, 'tcal-side-bar')[0].className, 'tcal-side-bar is-focus');
+});
+
+test('CALMONTH keyboard: arrows rove, the month edge turns the page, Enter picks', async () => {
+  const h = await openCalendar({ ...monthFixture, storage: memoryStorage('month') });
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth();
+  const press = (key, date) => monthGrid(h).onkeydown({ key, target: { dataset: { date } }, preventDefault() {} });
+  assert.equal(dayButton(h, keyOf(y, m, now.getDate()))['tabindex'], '0', 'only the picked day is a tab stop');
+  assert.equal(dayButton(h, keyOf(y, m, now.getDate() === 1 ? 2 : 1))['tabindex'], '-1');
+  press('ArrowRight', keyOf(y, m, 10));
+  assert.equal(dayButton(h, keyOf(y, m, 11))['tabindex'], '0');
+  press('Enter', keyOf(y, m, 11));
+  assert.equal(withClass(h, 'tcal-side-title')[0].textContent.startsWith((m + 1) + '월 11일 ('), true);
+  const last = new Date(y, m + 1, 0).getDate();
+  press('ArrowRight', keyOf(y, m, last));
+  assert.equal(monthGrid(h)['aria-label'], monthLabel(1), 'moving past the last day opens the next month');
+  assert.equal(withClass(h, 'tcal-side-title')[0].textContent.endsWith('1일 (' + ['일', '월', '화', '수', '목', '금', '토'][new Date(y, m + 1, 1).getDay()] + ')'), true);
+  const next = new Date(y, m + 1, 1);
+  press('PageUp', keyOf(next.getFullYear(), next.getMonth(), 1));
+  assert.equal(monthGrid(h)['aria-label'], monthLabel(0));
+  press('PageDown', keyOf(y, m, 15));
+  assert.equal(monthGrid(h)['aria-label'], monthLabel(1));
+});
+
+test('CALMONTH 년 shows only a placeholder for now and is remembered', async () => {
+  const storage = memoryStorage();
+  const h = await openCalendar({ ...monthFixture, storage });
+  await buttonByText(h, '년').onclick();
+  assert.equal(storage.store[VIEW_KEY], 'year');
+  const note = withClass(h, 'tcal-year-note')[0];
+  assert.equal(note.hidden, false);
+  assert.equal(note.textContent, '연간 보기는 준비 중입니다');
+  assert.equal(monthGrid(h), undefined);
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, true);
+  await buttonByText(h, '주').onclick();
+  assert.equal(note.hidden, true);
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, false);
+});
+
+test('CALMONTH week to month uses the Monday of the viewed week', async () => {
+  const h = await openCalendar({ ...monthFixture, storage: memoryStorage() });
+  await buttonByText(h, '다음 주').onclick();
+  const monday = weekStart();
+  monday.setDate(monday.getDate() + 7);
+  await buttonByText(h, '월').onclick();
+  assert.equal(monthGrid(h)['aria-label'], monday.getFullYear() + '년 ' + (monday.getMonth() + 1) + '월');
+  await buttonByText(h, '주').onclick();
+  assert.equal(withClass(h, 'tcal-month-view')[0].hidden, true);
+  assert.ok(buttonByText(h, '이전 주'));
+});
+
+test('CALMONTH students and teachers without the script keep the plain week view', async () => {
+  const student = await openCalendar({ role: 'student', calendar: true, storage: memoryStorage('month'),
+    assignments: [{ id: 'a1', class_id: 'c1', title: '내 과제', state: 'active', due_at: at(1, 13) }] });
+  assert.equal(byRole(student, 'radio').length, 0);
+  assert.equal(withClass(student, 'tcal-switch').length, 0);
+  assert.equal(monthGrid(student), undefined);
+  assert.ok(buttonByText(student, '이전 주') && buttonByText(student, '다음 주'));
+  const teacher = await openCalendar({ role: 'teacher', storage: memoryStorage('month'), classes: [{ id: 'c1', name: '1반' }] });
+  assert.equal(byRole(teacher, 'radio').length, 0);
+  assert.equal(monthGrid(teacher), undefined);
+  assert.ok(buttonByText(teacher, '이전 주'));
 });
