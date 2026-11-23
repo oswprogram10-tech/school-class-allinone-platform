@@ -15,10 +15,10 @@ const DIAGNOSTIC_SUBJECTS = [
 ];
 
 classroomDiagnosisView = async function(parent) {
-  if (!classId) { empty(card(parent,'실시간 생각 진단'),'먼저 학급을 선택해 주세요.'); return; }
+  if (!classId) { empty(card(parent,'생각 모으기'),'먼저 학급을 선택해 주세요.'); return; }
   const room = classes.find(item => item.id === classId);
   const canAssign = room?.owner === true || (Array.isArray(room?.permissions) && room.permissions.includes('assign'));
-  const box = card(parent, '실시간 생각 진단');
+  const box = card(parent, '생각 모으기');
   box.append(el('p','교사가 연 진단에 학생이 답하면 같은 학급에만 저장됩니다. 자동 채점·공식 성적은 만들지 않으며, 답안 원문은 실시간 알림 이벤트에 복제하지 않습니다.',{className:'muted'}));
   const state = await api('diagnostic-state?class_id='+encodeURIComponent(classId));
   let session = state.session;

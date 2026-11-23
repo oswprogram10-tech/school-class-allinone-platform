@@ -183,10 +183,11 @@ const navHideTimers = new WeakMap();
 let navContext = {group:'대시보드', label:'대시보드'};
 // Teacher menu, ordered by what a teacher is doing: today → in class → assignments →
 // preparing → my class → looking back → settings. Breadcrumb = [group, item label].
+// The tool panel takes its group name ('수업 자료' for 함께 탐구실) from the menu, not from here.
 const teacherViewMeta = {
   dashboard:['오늘','오늘'],
-  calendar:['수업','주간 시간표·달력'],
-  diagnostics:['수업','실시간 생각 진단'],
+  calendar:['수업','시간표·달력'],
+  diagnostics:['수업','생각 모으기'],
   videos:['수업','영상 질문 활동'],
   assignments:['과제·평가','과제 내기·채점'],
   tasks:['과제·평가','알림장·일반 과제'],
@@ -211,20 +212,19 @@ function setNavContextForView(view){
 }
 // Base items. Cloud modules wrap teacherNavGroups() and push their own items into
 // 'learn' (or 'live'/'settings'); arrangeTeacherNav() then files every item, theirs
-// included, by TEACHER_NAV_LAYOUT so one table decides where things live.
+// included, by TEACHER_NAV_LAYOUT so one table decides where things live. Source order
+// follows that table: 수업(시간표→생각 모으기→영상→게임), 수업 자료(교육과정→문제→탐구→설계).
 function teacherNavGroups(){
   const groups = [
     { id:'today', label:'오늘', view:'dashboard' },
     { id:'live', label:'수업', items:[
-      {view:'calendar', label:'주간 시간표·달력', description:'시간표와 과제 마감 일정 보기'},
+      {view:'calendar', label:'시간표·달력', description:'주·월·학년도 보기, 과제 마감과 학사 일정'},
       ...(typeof classroomDiagnosisView === 'function' ? [
-        {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 학생 생각 바로 확인'}
+        {view:'diagnostics', label:'생각 모으기', description:'수업 중 학생 생각 바로 확인'}
       ] : []),
-      {utility:'inquiry', label:'함께 탐구실', description:'모둠이 함께 탐구하는 활동방'},
-      {utility:'inquiry-jigsaw', label:'직소 협동학습', description:'직소 방식 모둠 탐구 새로 만들기'},
       {view:'videos', label:'영상 질문 활동', description:'영상 장면마다 질문 넣고 답 받기'},
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
-        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'수업 게임 열기와 서버 관리'},
+        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'수업 게임 방 열기, 전체 게임, 공유·관리'},
         {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
       ] : [])
     ]},
@@ -234,15 +234,16 @@ function teacherNavGroups(){
       {href:'paper-card-scan.html', label:'종이 카드 스캔 (시험 중)', description:'QR 종이 카드로 학생 응답 모으기'}
     ]},
     { id:'prepare', label:'수업 자료', items:[
-      // Peer of the game control room: find, upload and manage games and materials.
-      ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
-        {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'게임·문항·수업 자료 찾고 올리기'}
-      ] : []),
+      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료 찾기'},
+      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 만들고 공유'},
+      {utility:'inquiry', label:'함께 탐구실', description:'모둠 탐구 활동방, 직소 협동학습 포함'},
       // Course design exists only online; the local classroom server has no screen for it.
       ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'단원·차시를 짜서 학급에 공개'}] : []),
       {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 틀과 학급 AI 사용 약속'},
-      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 만들고 공유'},
-      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료 찾기'}
+      // Peer of the game control room: find, upload and manage games and materials.
+      ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
+        {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'인기 자료와 게임·문항·수업 자료 찾고 올리기'}
+      ] : [])
     ]},
     { id:'class', label:'우리 반', items:[
       {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'},
@@ -268,10 +269,10 @@ function teacherNavGroups(){
 // Where each item lives, keyed by view, utility ('u:'), id ('#') or href, in menu
 // order. Items not listed stay in the group they were added to.
 const TEACHER_NAV_LAYOUT = {
-  live:['calendar','diagnostics','u:class-focus','u:inquiry','u:inquiry-jigsaw','videos','#cloud-game-link','#cloud-vote-link','./'],
+  live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring','paper-card-scan.html'],
-  prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials','u:external-links','/apps.html'],
-  class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','coteachers','foundation'],
+  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links','/apps.html'],
+  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','coteachers','foundation'],
   records:['statistics','stage4'],
   settings:['setup','records','/notifications.html','u:settings']
 };
@@ -2044,9 +2045,9 @@ async function render(view=currentView) {
 }
 // First screen after teacher login: copy for each menu group's section in the hero.
 const TEACHER_HERO_COPY = {
-  live:'수업 시간에 바로 꺼내 쓰는 진단·탐구·영상·게임 도구예요.',
+  live:'수업 시간에 바로 꺼내 쓰는 시간표·생각 모으기·영상·게임 도구예요.',
   learn:'과제를 내고, 제출을 확인하고, 채점과 피드백 공개까지 이어서 해요.',
-  prepare:'문항·평가 기준·수업 템플릿과 교육과정 자료를 미리 준비해요.',
+  prepare:'교육과정 자료, 문항, 탐구 활동과 수업 설계를 순서대로 준비해요.',
   class:'학생 명단, 접속 코드, 공동 교사와 학급 운영 기록을 관리해요.',
   records:'학습 결과와 성장 기록을 모아 생기부 문안까지 정리해요.',
   settings:'계정·AI 연결·백업과 학교 운영 준비 상태를 한곳에서 정해요.'

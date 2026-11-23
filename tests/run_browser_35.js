@@ -118,7 +118,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     assert.equal(await teacher.locator('#toolkit-panel-overlay').isVisible(),true);
     await teacher.locator('#toolkit-panel-overlay .toolkit-panel-head button').click();
     await teacher.locator('#toolkit-panel-overlay').waitFor({state:'hidden'});
-    assert.equal(await teacher.locator('.nav-item[aria-label="실시간 생각 진단"]').count(),0,
+    assert.equal(await teacher.locator('.nav-item[aria-label="생각 모으기"]').count(),0,
       'Local teacher navigation must not expose cloud-only diagnostics');
     // The dashboard hides its dock while scrolling down to the toolkit; return to the top as a user can.
     await teacher.keyboard.press('Home');
