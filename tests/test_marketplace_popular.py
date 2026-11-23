@@ -438,6 +438,23 @@ class UsageRecordTests(PopularBase):
         service.download(TEACHER_C, "mat0001")  # the direct class-materials route
         self.assertEqual(len(self.usage_docs()), 2)
 
+    def test_only_full_or_first_range_piece_is_recorded(self):
+        service = ClassMaterialsService(self.db, None)
+        content = b"x" * 100
+        sha = hashlib.sha256(content).hexdigest()
+        self.db.collection("classMaterials").document("matrng1").set({
+            "id": "matrng1", "owner_id": TEACHER_A["id"], "review_status": "approved",
+            "version": "v1", "sha256": sha, "filename": "a.bin", "mime_type": "video/mp4"})
+        service.blobs[service._storage_path("matrng1", "v1", sha)] = content
+        with mock.patch.object(P.MarketplacePopularStore, "record_usage") as record:
+            part = service.download(TEACHER_B, "matrng1", range_header="bytes=10-19")
+            self.assertTrue(part["is_partial"])
+            record.assert_not_called()
+            service.download(TEACHER_B, "matrng1", range_header="bytes=0-9")
+            self.assertEqual(record.call_count, 1)
+            service.download(TEACHER_B, "matrng1")
+            self.assertEqual(record.call_count, 2)
+
     def test_a_failing_record_never_blocks_the_request_and_logs_no_personal_value(self):
         share_id, _ = self.seed_problem_share(TEACHER_A, 1)
         with mock.patch.object(P, "usage_doc_id", side_effect=RuntimeError("t_cloud_2 private")):

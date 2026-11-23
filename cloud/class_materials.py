@@ -804,7 +804,11 @@ class ClassMaterialsService:
         result = self._download(actor, material_id, expected_version, range_header,
                                 bounded_range=bounded_range)
         # MKPOP: remember the use for the popularity ranking. It never blocks the download,
-        # and the owner's own download is not recorded.
+        # and the owner's own download is not recorded. A browser sends many Range requests
+        # for one big file, so only a full response or the first piece (start 0) is recorded.
+        span = result.get("range") if isinstance(result, dict) else None
+        if result.get("is_partial") and (not span or span[0] != 0):
+            return result
         try:
             snap = self.db.collection("classMaterials").document(material_id).get()
             owner_id = (snap.to_dict() or {}).get("owner_id") if snap.exists else None
