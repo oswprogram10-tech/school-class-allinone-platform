@@ -11,14 +11,16 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
   paymentOrdersDialog = $('payment-orders-dialog'), paymentOrdersBody = $('payment-orders-body'),
   collectionsDialog = $('collections-dialog'), collectionList = $('collection-list'),
   collectionDetail = $('collection-detail'), collectionItems = $('collection-items'),
-  copyDialog = $('copy-dialog'), copyResult = $('copy-result'), moreFilters = $('more-filters');
+  copyDialog = $('copy-dialog'), copyResult = $('copy-result'), filterPanel = $('filter-panel'),
+  rowView = $('row-view'), popularNote = $('popular-note'), chosenFilters = $('chosen-filters'),
+  nextWrap = $('detail-next-wrap'), nextButton = $('detail-next');
 
 let actor = null;
 let isReviewer = false;
 let paymentConfig = { enabled: false };
 let handledHash = '';
-let filtersInitialized = false;
-let state = { tab: 'all', q: '', subject: '', grade: '', bundle: '', qtype: '', category: '',
+let searchToken = 0;
+let state = { tab: 'all', sort: 'newest', view: 'rows', rows: [], q: '', subject: '', grade: '', bundle: '', qtype: '', category: '',
   runtime: '', ready: '', standard: '', duration: '', device: '', material: '', review: '',
   material_subtype: '', app_kind: '',
   cursor: null, nextCursor: null, items: [], detail: '', detailType: '',
@@ -168,7 +170,11 @@ async function finishReturnedPayment() {
 /* URL state: everything lives in the hash so refresh/back/login-return keep it. */
 function readHash() {
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+  // MKMAIN: "모두 보기" leaves ?tab=kind in the address; the hash tab (the older way) wins when both exist.
   state.tab = ['all', 'problem', 'game', 'class_material', 'game_content'].includes(params.get('tab')) ? params.get('tab') : 'all';
+  const queryTab = new URLSearchParams(location.search).get('tab');
+  if (!params.get('tab') && ['problem', 'game', 'class_material', 'game_content'].includes(queryTab)) state.tab = queryTab;
+  state.sort = params.get('sort') === 'popular' ? 'popular' : 'newest';
   state.q = params.get('q') || '';
   state.subject = params.get('subject') || '';
   state.grade = params.get('grade') || '';
@@ -204,9 +210,12 @@ function clearGameContentFilters() {
   for (const key of ['bundle', 'qtype', 'category', 'runtime', 'ready', 'standard', 'duration',
     'device', 'material', 'review', 'material_subtype', 'app_kind']) state[key] = '';
 }
-function writeHash() {
+/* The place the page has handled last: query and hash together (the query only carries ?tab=). */
+function locationKey() { return location.search + location.hash; }
+function writeHash(options = {}) {
   const params = new URLSearchParams();
   if (state.tab !== 'all') params.set('tab', state.tab);
+  if (state.sort === 'popular') params.set('sort', 'popular');
   if (state.q) params.set('q', state.q);
   if (state.subject) params.set('subject', state.subject);
   if (state.grade) params.set('grade', state.grade);
@@ -224,8 +233,14 @@ function writeHash() {
   if (state.app_kind) params.set('app_kind', state.app_kind);
   if (state.detail) { params.set('id', state.detail); params.set('type', state.detailType); }
   const next = '#' + params.toString();
-  if (location.hash !== next) history.pushState(null, '', location.pathname + location.search + next);
-  handledHash = next;
+  // ?tab= is written only by "모두 보기"; every other change drops it so the two never disagree.
+  const query = new URLSearchParams(location.search);
+  query.delete('tab');
+  if (options.queryTab && state.tab !== 'all') query.set('tab', state.tab);
+  const search = query.toString() ? '?' + query.toString() : '';
+  const sameHash = location.hash === next || (next === '#' && location.hash === '');
+  if (!sameHash || location.search !== search) history.pushState(null, '', location.pathname + search + next);
+  handledHash = locationKey();
 }
 
 /* Safe login redirect: only the same-site marketplace path is accepted as a return target. */
@@ -238,7 +253,7 @@ function gotoLogin() {
 
 async function boot() {
   readHash();
-  handledHash = location.hash;
+  handledHash = locationKey();
   syncControls();
   try {
     actor = await call('/api/essay/session');
@@ -264,7 +279,7 @@ async function boot() {
   await search(true);
   if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
   const syncFromLocation = async () => {
-    const currentHash = location.hash;
+    const currentHash = locationKey();
     if (currentHash === handledHash) return;
     handledHash = currentHash;
     readHash(); syncControls();
@@ -293,19 +308,80 @@ function syncControls() {
   $('filter-review').value = state.review;
   if ($('filter-material-subtype')) $('filter-material-subtype').value = state.material_subtype;
   if ($('filter-app-kind')) $('filter-app-kind').value = state.app_kind;
-  if (!filtersInitialized) {
-    filtersInitialized = true;
-    if (activeFilterCount(state) > 0) moreFilters.open = true;
-  }
+  syncSortControl();
   applyFilterVisibility();
   updateFilterCount();
 }
 function updateFilterCount() {
-  const badge = moreFilters.querySelector('.filter-count');
-  if (!badge) return;
+  const button = $('open-filters');
+  const badge = button.querySelector('.filter-count');
   const count = activeFilterCount(state);
-  badge.textContent = count ? '· ' + count + '개 적용' : '';
-  badge.hidden = count === 0;
+  if (badge) { badge.textContent = count ? String(count) : ''; badge.hidden = count === 0; }
+  button.setAttribute('aria-label', count ? '조건 (' + count + '개 적용)' : '조건');
+  renderChosenFilters();
+}
+function syncSortControl() {
+  for (const item of document.querySelectorAll('.mk-sort-item')) {
+    const on = item.dataset.sort === state.sort;
+    item.setAttribute('aria-checked', String(on));
+    item.tabIndex = on ? 0 : -1;
+  }
+}
+
+/* Chosen conditions as chips ("과학 ×"). A chip clears only its own condition and searches again. */
+function selectText(id, value) {
+  const select = $(id);
+  const option = select && Array.from(select.options || []).find(row => row.value === value);
+  return option ? option.textContent : value;
+}
+function chosenList(s) {
+  const list = [];
+  const add = (key, text) => { if (s[key] != null && String(s[key]).trim() !== '') list.push({ key, text }); };
+  if (s.q) list.push({ key: 'q', text: '검색어 ' + s.q });
+  add('subject', s.subject);
+  add('grade', s.grade);
+  if (s.bundle) list.push({ key: 'bundle', text: selectText('filter-bundle', s.bundle) });
+  if (s.qtype) list.push({ key: 'qtype', text: selectText('filter-qtype', s.qtype) });
+  if (s.category) list.push({ key: 'category', text: '분류 ' + s.category });
+  if (s.runtime) list.push({ key: 'runtime', text: selectText('filter-runtime', s.runtime) });
+  if (s.ready) list.push({ key: 'ready', text: selectText('filter-ready', s.ready) });
+  if (s.standard) list.push({ key: 'standard', text: '성취기준 ' + s.standard });
+  if (s.duration) list.push({ key: 'duration', text: '소요 시간 ' + selectText('filter-duration', s.duration) });
+  if (s.device) list.push({ key: 'device', text: '기기 ' + fitFilterLabel(s.device) });
+  if (s.material) list.push({ key: 'material', text: '준비물 ' + fitFilterLabel(s.material) });
+  if (s.review) list.push({ key: 'review', text: selectText('filter-review', s.review) });
+  if (s.tab === 'class_material') {
+    if (s.material_subtype) list.push({ key: 'material_subtype', text: selectText('filter-material-subtype', s.material_subtype) });
+    if (s.app_kind) list.push({ key: 'app_kind', text: selectText('filter-app-kind', s.app_kind) });
+  }
+  return list;
+}
+function clearOneCondition(key) {
+  state[key] = '';
+  if (key === 'material_subtype') state.app_kind = '';
+  state.detail = ''; state.detailType = '';
+  writeHash(); syncControls(); search(true);
+}
+function renderChosenFilters() {
+  const list = chosenList(state);
+  chosenFilters.replaceChildren();
+  chosenFilters.hidden = list.length === 0;
+  for (const entry of list) {
+    const chip = document.createElement('button');
+    chip.type = 'button'; chip.className = 'mk-chosen-chip'; chip.dataset.key = entry.key;
+    chip.setAttribute('aria-label', entry.text + ' 조건 지우기');
+    chip.append(Object.assign(document.createElement('span'), { textContent: entry.text }),
+      Object.assign(document.createElement('span'), { textContent: '×', className: 'mk-chip-x', 'aria-hidden': 'true' }));
+    chip.addEventListener('click', () => clearOneCondition(entry.key));
+    chosenFilters.append(chip);
+  }
+  if (list.length) {
+    const clear = document.createElement('button');
+    clear.type = 'button'; clear.className = 'mk-chosen-clear'; clear.id = 'clear-chips';
+    clear.textContent = '조건 지우기';
+    clear.addEventListener('click', () => $('reset-filters').click());
+    chosenFilters.append(clear);
+  }
 }
 function applyFilterVisibility() {
   $('fit-row').hidden = state.tab === 'game_content';
@@ -342,38 +418,235 @@ function searchParams(reset) {
     if (state.material_subtype) params.set('subtype', state.material_subtype);
     if (state.app_kind) params.set('app_kind', state.app_kind);
   }
-  params.set('sort', 'newest');
+  params.set('sort', state.sort === 'popular' ? 'popular' : 'newest');
   params.set('page_size', '20');
   if (!reset && state.nextCursor) params.set('cursor', state.nextCursor);
   return params;
 }
 
+/* No search text, 'all' types, no condition and newest first: the page shows one row per kind. */
+function isRowMode() {
+  return state.tab === 'all' && !state.q && state.sort === 'newest' && activeFilterCount(state) === 0;
+}
+const ROW_KINDS = [['problem', '새로 올라온 문항'], ['game', '새 게임'],
+  ['class_material', '수업 자료'], ['game_content', '게임 자료']];
+
+/* ------------------------------------------------------------------ MKMAIN: views and search */
+const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function showView(view) {
+  state.view = view;
+  rowView.hidden = view !== 'rows';
+  grid.hidden = view !== 'grid';
+}
+function clearViews() {
+  grid.replaceChildren(); grid.style.height = '';
+  if (window.MarketMasonry) window.MarketMasonry.reset(grid);
+  rowView.replaceChildren();
+}
+
 async function search(reset) {
-  if (reset) { state.items = []; state.nextCursor = null; grid.replaceChildren(); moreButton.hidden = true; }
+  if (reset && isRowMode()) return searchRows();
+  const token = ++searchToken;
+  if (reset) {
+    state.items = []; state.nextCursor = null; state.rows = [];
+    clearViews(); moreButton.hidden = true; popularNote.hidden = true;
+  }
+  showView('grid');
   statusLine.textContent = '자료를 불러오는 중입니다…';
   statusLine.classList.remove('error');
   try {
     const data = await call('/api/marketplace/search?' + searchParams(!state.items.length));
+    if (token !== searchToken) return;
+    const before = state.items.length;
     state.items = state.items.concat(data.items);
     state.nextCursor = data.next_cursor;
-    renderResults(data.items.length === 0 && reset);
+    // The server says how far back the popular ranking looks (MKPOP); show it above the results.
+    if (state.sort === 'popular' && data.popular_window_days) {
+      popularNote.textContent = '최근 ' + data.popular_window_days + '일 동안 쓰인 자료만 보입니다';
+      popularNote.hidden = false;
+    } else popularNote.hidden = true;
+    appendCards(data.items, before);
     statusLine.textContent = state.items.length
-      ? `${state.items.length}개 자료를 표시합니다.` + (data.next_cursor ? ' 다음 페이지를 이어서 볼 수 있습니다.' : '')
+      ? `${state.items.length}개 자료를 표시합니다.` + (data.next_cursor ? ' 더 보기로 이어서 볼 수 있습니다.' : '')
       : state.tab === 'game_content' && !state.q && !state.subject && !state.grade
         ? '아직 나눈 게임 자료가 없습니다.'
         : '검색 조건에 맞는 게시 자료가 없습니다. 검색어나 필터를 바꿔 보세요.';
     moreButton.hidden = !data.next_cursor;
   } catch (error) {
+    if (token !== searchToken) return;
     if (error.expired) { popup(error.message, true); return; }
-    grid.replaceChildren();
+    clearViews();
     popup(error.message || '자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
   }
 }
 
-function renderResults(empty) {
-  if (empty) { grid.replaceChildren(); return; }
+/* Grid: new cards are appended in sort order; cards that are already placed are never moved. */
+function gridCards() { return Array.from(grid.children).filter(el => el.classList.contains('mk-card')); }
+function appendCards(items, before) {
+  items.forEach((item, i) => grid.append(card(item, before + i + 1)));
+  placeGrid();
+}
+function gridMetrics() {
+  const css = getComputedStyle(grid);
+  return { textPx: parseFloat(css.getPropertyValue('--mk-text')) || 112, gap: parseFloat(css.getPropertyValue('--mk-gap')) || 16 };
+}
+function placeGrid() {
+  if (!window.MarketMasonry || state.view !== 'grid') return;
+  observeGrid();
+  const cards = gridCards();
+  if (!cards.length) { grid.style.height = ''; return; }
+  const width = grid.clientWidth || grid.parentElement.clientWidth || 1;
+  const metrics = gridMetrics();
+  window.MarketMasonry.place(grid, cards, window.MarketMasonry.columnsFor(window.innerWidth), { width, textPx: metrics.textPx, gap: metrics.gap });
+}
+let gridObserver = null, gridWidth = 0;
+function observeGrid() {
+  if (gridObserver || typeof ResizeObserver !== 'function') return;
+  gridObserver = new ResizeObserver(() => {
+    if (state.view !== 'grid' || grid.clientWidth === gridWidth) return;
+    gridWidth = grid.clientWidth;
+    placeGrid();
+  });
+  gridObserver.observe(grid);
+}
+/* A full redraw of what is shown (after a cover changed); no new request. */
+function renderResults() {
+  if (state.view === 'rows') { for (const row of state.rows) if (!row.failed) fillRow(row); return; }
   grid.replaceChildren();
-  for (const item of state.items) grid.append(card(item));
+  if (window.MarketMasonry) window.MarketMasonry.reset(grid);
+  appendCards(state.items, 0);
+}
+
+/* Rows: one request per kind, the rows that arrive first are drawn first. */
+function rowShell(kind, title) {
+  const section = document.createElement('section');
+  section.className = 'mk-row'; section.dataset.kind = kind;
+  const titleId = 'mk-row-title-' + kind;
+  section.setAttribute('aria-labelledby', titleId);
+  const head = document.createElement('div'); head.className = 'mk-row-head';
+  const heading = document.createElement('h2'); heading.id = titleId; heading.className = 'mk-row-title'; heading.textContent = title;
+  const all = document.createElement('a');
+  all.className = 'mk-row-all'; all.href = '?tab=' + kind; all.textContent = '모두 보기 →';
+  all.setAttribute('aria-label', title + ' 모두 보기');
+  all.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault();
+    showAll(kind);
+  });
+  head.append(heading, all);
+  const body = document.createElement('div'); body.className = 'mk-row-body';
+  const track = document.createElement('div'); track.className = 'mk-row-track';
+  const prev = document.createElement('button'), next = document.createElement('button');
+  for (const [button, dir, label] of [[prev, -1, '이전 카드'], [next, 1, '다음 카드']]) {
+    button.type = 'button'; button.className = 'mk-row-nav mk-row-' + (dir < 0 ? 'prev' : 'next');
+    button.setAttribute('aria-label', title + ' ' + label);
+    button.tabIndex = -1; // the arrow keys move between the cards, so a row stays one Tab stop
+    button.textContent = dir < 0 ? '‹' : '›';
+    button.addEventListener('click', () => {
+      track.scrollBy({ left: dir * Math.max(track.clientWidth * 0.8, 160), behavior: reducedMotion() ? 'auto' : 'smooth' });
+    });
+  }
+  for (let i = 0; i < 6; i += 1) {
+    const hold = document.createElement('div'); hold.className = 'mk-skeleton'; hold.setAttribute('aria-hidden', 'true');
+    track.append(hold);
+  }
+  track.setAttribute('aria-busy', 'true');
+  body.append(prev, track, next);
+  track.addEventListener('scroll', () => updateRowNav(section), { passive: true });
+  section.append(head, body);
+  return section;
+}
+function updateRowNav(section) {
+  const track = section.querySelector('.mk-row-track');
+  const prev = section.querySelector('.mk-row-prev'), next = section.querySelector('.mk-row-next');
+  if (!track || !prev || !next) return;
+  prev.disabled = track.scrollLeft <= 2;
+  next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+}
+function fillRow(row) {
+  const track = row.section.querySelector('.mk-row-track');
+  track.removeAttribute('aria-busy');
+  if (!row.items.length) { row.section.hidden = true; return; }
+  row.section.hidden = false;
+  track.replaceChildren(...row.items.map((item, index) => card(item, index + 1, true)));
+  setupRoving(track);
+  updateRowNav(row.section);
+}
+/* One Tab stop per row; the arrow keys move between its cards. */
+function setupRoving(track) {
+  const buttons = () => Array.from(track.querySelectorAll('.mk-card-btn'));
+  const list = buttons();
+  list.forEach((button, i) => { button.tabIndex = i === 0 ? 0 : -1; });
+  track.addEventListener('focusin', event => {
+    const target = event.target.closest && event.target.closest('.mk-card-btn');
+    if (!target) return;
+    for (const button of buttons()) button.tabIndex = button === target ? 0 : -1;
+  });
+  track.addEventListener('keydown', event => {
+    const target = event.target.closest && event.target.closest('.mk-card-btn');
+    if (!target) return;
+    const all = buttons();
+    const at = all.indexOf(target);
+    let to = -1;
+    if (event.key === 'ArrowRight') to = Math.min(at + 1, all.length - 1);
+    else if (event.key === 'ArrowLeft') to = Math.max(at - 1, 0);
+    else if (event.key === 'Home') to = 0;
+    else if (event.key === 'End') to = all.length - 1;
+    if (to < 0) return;
+    event.preventDefault();
+    all[to].focus();
+    all[to].scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  });
+}
+function showRowsEmpty() {
+  const box = document.createElement('div'); box.className = 'mk-empty';
+  const text = document.createElement('p'); text.textContent = '아직 공유된 자료가 없습니다.';
+  const share = document.createElement('button');
+  share.type = 'button'; share.className = 'mk-pill mk-pill-solid'; share.id = 'empty-share'; share.textContent = '자료 공유하기';
+  share.addEventListener('click', () => $('open-share').click());
+  box.append(text, share);
+  rowView.replaceChildren(box);
+}
+async function searchRows() {
+  const token = ++searchToken;
+  state.items = []; state.nextCursor = null;
+  clearViews(); showView('rows'); moreButton.hidden = true; popularNote.hidden = true;
+  statusLine.textContent = '자료를 불러오는 중입니다…';
+  statusLine.classList.remove('error');
+  const rows = ROW_KINDS.map(([kind, title]) => ({ kind, title, items: [], failed: false, section: rowShell(kind, title) }));
+  state.rows = rows;
+  rowView.replaceChildren(...rows.map(row => row.section));
+  let firstError = null;
+  await Promise.all(rows.map(async row => {
+    try {
+      const params = new URLSearchParams({ type: row.kind, sort: 'newest', page_size: '12' });
+      const data = await call('/api/marketplace/search?' + params);
+      if (token !== searchToken) return;
+      row.items = data.items || [];
+      state.items = rows.flatMap(r => r.items);
+      fillRow(row);
+    } catch (error) {
+      if (token !== searchToken) return;
+      row.failed = true; row.items = []; row.section.hidden = true;
+      firstError = firstError || error;
+    }
+  }));
+  if (token !== searchToken) return;
+  if (rows.every(row => row.failed)) {
+    rowView.replaceChildren();
+    if (firstError && firstError.expired) popup(firstError.message, true);
+    else popup((firstError && firstError.message) || '자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
+    return;
+  }
+  if (!state.items.length) { showRowsEmpty(); statusLine.textContent = '아직 공유된 자료가 없습니다.'; return; }
+  statusLine.textContent = '종류별 최근 자료를 보여 드립니다. 모두 보기로 더 볼 수 있습니다.';
+}
+/* "모두 보기": the grid of one kind, newest first, with ?tab=kind in the address. Back goes to the rows. */
+function showAll(kind) {
+  state.tab = kind; state.sort = 'newest'; state.detail = ''; state.detailType = '';
+  writeHash({ queryTab: true });
+  syncControls(); search(true);
 }
 
 function fitChips(item) {
@@ -421,112 +694,66 @@ function gameContentLabel(item) {
   return [gameContentGameName(item.game_id), gameContentKindName(item.kind)].filter(Boolean).join(' · ');
 }
 
-function card(item) {
-  const box = document.createElement('article');
-  box.className = 'market-card';
-  const isMaterial = item.type === 'class_material';
-  const isGameContent = item.type === 'game_content';
-  const badge = document.createElement('span');
-  badge.className = 'badge ' + (item.type === 'problem' ? 'badge-problem' : isMaterial ? 'badge-material'
-    : isGameContent ? 'badge-game-content' : 'badge-game');
-  badge.textContent = item.type === 'problem' ? (item.bundle ? '문항 묶음' : '문항') : isMaterial ? '수업 자료'
-    : isGameContent ? '게임 자료' : '게임';
-  const title = document.createElement('h3');
-  const link = document.createElement('a');
-  link.href = '#'; link.textContent = item.title || '(제목 없음)';
-  link.addEventListener('click', event => { event.preventDefault(); openDetail(item.id, item.type); });
-  title.append(link);
-  const desc = document.createElement('p'); desc.className = 'desc';
-  desc.textContent = item.description || '공유 설명이 없습니다.';
-  const meta = document.createElement('div'); meta.className = 'market-meta';
-  const chips = [];
-  if (isGameContent && gameContentLabel(item)) chips.push(gameContentLabel(item));
-  if (item.subject) chips.push(item.subject);
-  if (item.grade_band) chips.push(item.grade_band);
-  if (item.unit) chips.push(item.unit);
-  if (item.category) chips.push(item.category);
-  for (const tag of (item.tags || []).slice(0, 4)) chips.push('#' + tag);
-  for (const text of chips) { const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = text; meta.append(chip); }
-  if (item.type === 'class_material') {
-    const subChip = document.createElement('span');
-    subChip.className = 'chip';
-    subChip.textContent = MATERIAL_SUBTYPES[item.subtype] || item.subtype || '수업 자료';
-    meta.append(subChip);
-
-    if (item.subtype === 'app' && item.app_kind) {
-      const appChip = document.createElement('span');
-      appChip.className = 'chip';
-      appChip.textContent = APP_KINDS[item.app_kind] || item.app_kind;
-      meta.append(appChip);
-    }
-
-    const sizeChip = document.createElement('span');
-    sizeChip.className = 'chip';
-    sizeChip.textContent = fmtBytes(item.size_bytes || item.package_bytes || 0);
-    meta.append(sizeChip);
-
-    if (item.subtype === 'app') {
-      const revChip = document.createElement('span');
-      revChip.className = 'chip';
-      revChip.textContent = item.app_review_status === 'reviewed' ? '앱 검토 완료' : '앱 검토 대기';
-      meta.append(revChip);
-    }
-  }
+/* MKMAIN: a poster card. The whole card is one button that opens the detail. It shows one small status label
+   on the poster, one info line (kind color dot + "게임 · 수학 · 5학년"), the title (two lines at most) and the
+   source. It never shows a teacher's name. */
+const KIND_NAMES = { problem: '문항', game: '게임', class_material: '수업 자료', game_content: '게임 자료' };
+function cardKindLine(item) {
+  const kind = item.type === 'problem' && item.bundle ? '문항 묶음' : KIND_NAMES[item.type] || '자료';
+  const parts = [kind];
+  if (item.type === 'game_content' && gameContentLabel(item)) parts.push(gameContentLabel(item));
+  if (item.type === 'class_material' && (MATERIAL_SUBTYPES[item.subtype] || item.subtype)) parts.push(MATERIAL_SUBTYPES[item.subtype] || item.subtype);
+  if (item.subject) parts.push(item.subject);
+  if (item.grade_band) parts.push(item.grade_band);
+  return parts.join(' · ');
+}
+function cardSourceText(item) {
+  const base = typeof item.source_label === 'string' && item.source_label ? item.source_label
+    : item.source_type === 'builtin' || item.runtime === 'builtin' ? '생각쑥쑥 기본 제공' : '선생님 공유';
+  const teachers = item.popular && Number.isInteger(item.popular.teachers) ? item.popular.teachers : 0;
+  return state.sort === 'popular' && teachers > 0 ? base + ' · 담은 선생님 ' + teachers + '명' : base;
+}
+/* Only one status label per card: the most useful one first. */
+function cardFlag(item) {
   if (item.type === 'game' && item.source_type === 'builtin') {
-    // The category chip above already names the play style.
-    for (const text of [item.in_library ? '게임 관제실에 담김' : '게임 관제실에 아직 없음']) {
-      const chip = document.createElement('span');
-      chip.className = 'chip' + (item.in_library ? ' library-chip' : '');
-      chip.textContent = text;
-      meta.append(chip);
-    }
-  } else if (item.type === 'game') {
-    const pubChip = document.createElement('span');
-    pubChip.className = 'chip';
-    pubChip.textContent = '공개 게시됨';
-    meta.append(pubChip);
-
-    const dlChip = document.createElement('span');
-    dlChip.className = 'chip';
-    dlChip.textContent = item.can_download !== false ? 'ZIP 다운로드 가능' : '다운로드 불가';
-    meta.append(dlChip);
-
-    const ready = document.createElement('span');
-    ready.className = 'chip';
-    if (item.runtime === 'server') {
-      ready.textContent = item.not_ready_reason || '게임 관제실에서 학급에 설치한 뒤 실행 가능';
-    } else {
-      ready.textContent = item.ready_to_run ? '온라인 실행 준비됨' : (item.not_ready_reason || '소스 패키지만 제공');
-    }
-    meta.append(ready);
-    if (item.runtime !== 'server') {
-      const local = document.createElement('span');
-      local.className = 'chip local-compat-chip';
-      local.textContent = localCompatText(item.local_compat);
-      if (item.local_compat && item.local_compat.reasons && item.local_compat.reasons[0]) local.title = item.local_compat.reasons[0];
-      meta.append(local);
-    }
+    return { text: item.in_library ? '게임 관제실에 담김' : '게임 관제실에 아직 없음', className: item.in_library ? 'is-library' : '' };
   }
   if (item.payment_required) {
-    const chip = document.createElement('span'); chip.className = 'chip payment-chip';
-    chip.textContent = item.can_access ? '테스트 구매 완료' : `테스트 가격 ${won(item.price_krw)}`;
-    meta.append(chip);
+    return { text: item.can_access ? '테스트 구매 완료' : `테스트 가격 ${won(item.price_krw)}`, className: 'is-payment' };
   }
-  if (item.source_type !== 'builtin' && !isGameContent) for (const text of fitChips(item)) {
-    const chip = document.createElement('span'); chip.className = 'chip fit-chip'; chip.textContent = text; meta.append(chip);
+  if (item.is_owner) return { text: '내 게시물', className: 'mine-tag' };
+  if (item.type === 'class_material' && item.subtype === 'app' && item.app_review_status !== 'reviewed') {
+    return { text: '앱 검토 대기', className: '' };
   }
-  const foot = document.createElement('div'); foot.className = 'card-foot';
-  const when = document.createElement('span'); when.className = 'when';
-  when.textContent = isGameContent ? fmtDate(item.published_at)
-    : item.source_type === 'builtin' ? '생각쑥쑥 기본 제공' : `v${item.version || '?'} · ${fmtDate(item.published_at)}` + (item.type === 'problem' && item.problem_count > 1 ? ` · ${item.problem_count}문항` : '');
-  const open = document.createElement('button'); open.type = 'button'; open.className = 'pill pill-ghost';
-  open.textContent = '상세 보기';
-  open.addEventListener('click', () => openDetail(item.id, item.type));
-  foot.append(when, open);
-  if (item.is_owner) { const mine = document.createElement('span'); mine.className = 'mine-tag'; mine.textContent = '내 게시물'; foot.append(mine); }
-  box.append(badge, title, desc, meta, foot);
-  box.classList.add('has-cover');
-  box.prepend(coverCell(item, 96, 'mk-card-cover'));
+  return null;
+}
+
+function card(item, index, inRow) {
+  const box = document.createElement('article');
+  box.className = 'market-card mk-card' + (inRow ? ' in-row' : '');
+  box.dataset.type = item.type; box.dataset.id = item.id;
+  const ratio = window.MarketPoster ? window.MarketPoster.ratio(item) : { w: 3, h: 4 };
+  box.dataset.mkRatio = String(ratio.h / ratio.w);
+  box.style.setProperty('--mk-rw', String(ratio.w)); box.style.setProperty('--mk-rh', String(ratio.h));
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'mk-card-btn';
+  const posterWrap = document.createElement('span'); posterWrap.className = 'mk-poster-wrap';
+  const poster = coverCell(item, 280, 'mk-card-cover mk-poster');
+  posterWrap.append(poster);
+  const flag = cardFlag(item);
+  if (flag) posterWrap.append(Object.assign(document.createElement('span'), { className: 'mk-flag ' + flag.className, textContent: flag.text }));
+  const info = document.createElement('span'); info.className = 'mk-card-info';
+  const meta = document.createElement('span'); meta.className = 'mk-card-meta';
+  const dot = document.createElement('span'); dot.className = 'mk-dot'; dot.dataset.kind = item.type; dot.setAttribute('aria-hidden', 'true');
+  meta.append(dot, Object.assign(document.createElement('span'), { className: 'mk-card-kind', textContent: cardKindLine(item) }));
+  const title = document.createElement('span'); title.className = 'mk-card-title';
+  title.textContent = item.title || '(제목 없음)';
+  const source = document.createElement('span'); source.className = 'mk-card-source'; source.textContent = cardSourceText(item);
+  info.append(meta, title, source);
+  const order = document.createElement('span'); order.className = 'visually-hidden'; order.textContent = index + '번째 자료';
+  button.append(posterWrap, info, order);
+  button.addEventListener('click', () => openDetail(item.id, item.type, { from: poster }));
+  box.append(button);
   return box;
 }
 
@@ -562,10 +789,47 @@ function syncCardCover(kind, id, cover) {
   renderResults(false);
 }
 
-/* Detail dialog: show the cover or poster on top; reviewers get "표지만 내리기". */
+/* MKMAIN "집어 든 판": the big poster on the left, the description, spec table and buttons on the right.
+   renderDetail has already filled detailBody (its text and buttons are unchanged); this only rearranges it.
+   Reviewers also get "표지만 내리기". */
 function decorateDetail(detail) {
   if (!detail || !detail.type || !detail.id) return;
-  detailBody.prepend(coverCell(detail, 132, 'mk-detail-cover'));
+  const kicker = detailBody.firstElementChild;
+  if (kicker && kicker.tagName === 'P') {
+    kicker.classList.add('mk-pick-kicker');
+    const dot = document.createElement('span'); dot.className = 'mk-dot'; dot.dataset.kind = detail.type; dot.setAttribute('aria-hidden', 'true');
+    kicker.prepend(dot);
+    const heading = document.createElement('h3'); heading.className = 'mk-pick-title';
+    heading.textContent = detail.title || '(제목 없음)';
+    kicker.after(heading);
+  }
+  for (const list of detailBody.querySelectorAll('dl')) list.classList.add('mk-spec');
+  const table = detailBody.querySelector('dl');
+  if (table) {
+    for (const dt of Array.from(table.querySelectorAll('dt'))) {
+      const dd = dt.nextElementSibling;
+      if (dt.textContent === '제목') { dt.classList.add('mk-dup'); if (dd) dd.classList.add('mk-dup'); }
+      if (dt.textContent === '설명' && dd) {
+        dt.classList.add('mk-dup'); dd.classList.add('mk-dup');
+        const text = document.createElement('p'); text.className = 'mk-pick-desc'; text.textContent = dd.textContent;
+        table.before(text);
+      }
+    }
+    const found = state.items.find(item => item.type === detail.type && item.id === detail.id);
+    const teachers = found && found.popular && Number.isInteger(found.popular.teachers) ? found.popular.teachers : 0;
+    if (teachers > 0) {
+      const dt = document.createElement('dt'); dt.textContent = '담은 선생님';
+      const dd = document.createElement('dd'); dd.textContent = teachers + '명';
+      table.append(dt, dd);
+    }
+  }
+  const info = document.createElement('div'); info.className = 'mk-pick-info';
+  info.append(...detailBody.childNodes);
+  const figure = document.createElement('div'); figure.className = 'mk-pick-figure';
+  figure.append(coverCell(detail, 360, 'mk-pick-poster'));
+  const layout = document.createElement('div'); layout.className = 'mk-pick-grid';
+  layout.append(figure, info);
+  detailBody.replaceChildren(layout);
   if (isReviewer && detail.cover && window.MarketCover) {
     const actions = document.createElement('div'); actions.className = 'dialog-actions';
     actions.append(actionButton('표지만 내리기', false, async () => {
@@ -576,11 +840,39 @@ function decorateDetail(detail) {
       popup('표지를 내렸습니다. 자료는 그대로 남아 있습니다.');
       await openDetail(detail.id, detail.type, { writeUrl: false });
     }));
-    detailBody.append(actions);
+    info.append(actions);
   }
 }
 
-async function openDetail(id, type, { writeUrl = true } = {}) {
+/* The material after this one in what is on the screen: the grid order, or the order of its own row. */
+function neighborOf(detail) {
+  let list = state.items;
+  if (state.view === 'rows') {
+    const row = state.rows.find(entry => entry.items.some(item => item.type === detail.type && item.id === detail.id));
+    list = row ? row.items : [];
+  }
+  const at = list.findIndex(item => item.type === detail.type && item.id === detail.id);
+  return at >= 0 && at + 1 < list.length ? list[at + 1] : null;
+}
+function updateNext(detail) {
+  const next = neighborOf(detail);
+  state.nextItem = next;
+  nextWrap.hidden = !next;
+  nextButton.textContent = next ? '다음 자료: ' + (next.title || '(제목 없음)') : '';
+}
+/* The poster grows from the card it was picked from (0.25 s). Not with reduced motion. */
+function animatePick(from) {
+  if (!from || !from.isConnected || reducedMotion()) return;
+  const target = detailBody.querySelector('.mk-pick-poster');
+  if (!target || typeof target.animate !== 'function') return;
+  const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+  if (!a.width || !b.width || !a.height || !b.height) return;
+  target.animate([
+    { transformOrigin: 'top left', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` },
+    { transformOrigin: 'top left', transform: 'none' }], { duration: 250, easing: 'cubic-bezier(.2,.7,.2,1)' });
+}
+
+async function openDetail(id, type, { writeUrl = true, from = null } = {}) {
   if (!type) {
     const found = state.items.find(item => item.id === id);
     type = found ? found.type : '';
@@ -591,10 +883,14 @@ async function openDetail(id, type, { writeUrl = true } = {}) {
     const detail = await call('/api/marketplace/item?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id));
     renderDetail(detail);
     decorateDetail(detail);
+    updateNext(detail);
     state.detail = id;
     state.detailType = type;
     if (writeUrl) writeHash();
-    detailDialog.showModal();
+    const wasOpen = detailDialog.open;
+    if (!wasOpen) detailDialog.showModal();
+    detailDialog.scrollTop = 0; detailBody.scrollTop = 0;
+    if (!wasOpen) animatePick(from);
     statusLine.textContent = '';
   } catch (error) {
     popup(error.message, error.expired);
@@ -1420,6 +1716,7 @@ $('search-form').addEventListener('submit', event => {
   state.detail = '';
   state.detailType = '';
   writeHash();
+  updateFilterCount();
   search(true);
 });
 for (const tab of document.querySelectorAll('.tab')) tab.addEventListener('click', () => {
@@ -1454,17 +1751,135 @@ $('reset-filters').addEventListener('click', () => {
   writeHash(); syncControls(); updateFilterCount(); search(true);
 });
 moreButton.addEventListener('click', () => search(false));
+nextButton.addEventListener('click', () => { const next = state.nextItem; if (next) openDetail(next.id, next.type); });
 $('detail-close').addEventListener('click', () => detailDialog.close());
 detailDialog.addEventListener('close', () => {
+  nextWrap.hidden = true; state.nextItem = null;
   if (!state.detail) return;
   state.detail = ''; state.detailType = '';
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
   params.delete('id'); params.delete('type');
   const hash = params.toString();
   history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : ''));
-  handledHash = hash ? '#' + hash : '';
+  handledHash = locationKey();
 });
 $('mine-close').addEventListener('click', () => mineDialog.close());
+
+/* ------------------------------------------------------- MKMAIN: sort, condition panel, menus */
+function setSort(sort) {
+  if (state.sort === sort) return;
+  if (detailDialog.open) detailDialog.close();
+  state.sort = sort; state.detail = ''; state.detailType = '';
+  writeHash(); syncControls(); search(true);
+}
+for (const item of document.querySelectorAll('.mk-sort-item')) {
+  item.addEventListener('click', () => setSort(item.dataset.sort));
+  item.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const other = item.dataset.sort === 'newest' ? 'popular' : 'newest';
+    setSort(other);
+    const next = document.querySelector('.mk-sort-item[data-sort="' + other + '"]');
+    if (next) next.focus();
+  });
+}
+// Arrow keys also move between the type chips (every chip stays a Tab stop; Enter or Space chooses it).
+for (const tab of document.querySelectorAll('.tab')) {
+  tab.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const at = tabs.indexOf(tab);
+    const to = tabs[(at + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    event.preventDefault();
+    to.focus();
+  });
+}
+
+/* The condition panel keeps the timing the old folded section had: each field searches when it changes.
+   "결과 보기" closes the panel and, only if a field was typed but not committed yet, searches once. */
+$('open-filters').addEventListener('click', () => {
+  applyFilterVisibility();
+  if (!filterPanel.open) filterPanel.showModal();
+});
+$('filter-panel-close').addEventListener('click', () => filterPanel.close());
+filterPanel.addEventListener('click', event => { if (event.target === filterPanel) filterPanel.close(); });
+$('filter-apply').addEventListener('click', () => {
+  const read = {
+    subject: $('filter-subject').value, grade: $('filter-grade').value, bundle: $('filter-bundle').value,
+    qtype: $('filter-qtype').value, category: $('filter-category').value.trim(), runtime: $('filter-runtime').value,
+    ready: $('filter-ready').value, standard: $('filter-standard').value.trim(), duration: $('filter-duration').value,
+    device: fitFilterValue($('filter-device').value), material: fitFilterValue($('filter-material').value),
+    review: $('filter-review').value,
+    ...materialFilterState($('filter-material-subtype')?.value, $('filter-app-kind')?.value),
+  };
+  const changed = Object.keys(read).some(key => (state[key] || '') !== read[key]);
+  filterPanel.close();
+  if (!changed) return;
+  Object.assign(state, read);
+  state.detail = ''; state.detailType = '';
+  writeHash(); syncControls(); search(true);
+});
+
+/* Small menus: Esc closes and gives the focus back to the button; a press outside closes. */
+const menus = [];
+function setupMenu(button, menu) {
+  const items = () => Array.from(menu.querySelectorAll('[role="menuitem"]')).filter(el => !el.hidden);
+  const close = returnFocus => {
+    if (menu.hidden) return;
+    menu.hidden = true; button.setAttribute('aria-expanded', 'false');
+    if (returnFocus) button.focus();
+  };
+  const open = () => {
+    for (const other of menus) if (other.menu !== menu) other.close(false);
+    menu.hidden = false; button.setAttribute('aria-expanded', 'true');
+  };
+  const focusAt = which => {
+    const list = items();
+    const target = which === 'last' ? list[list.length - 1] : list[0];
+    if (target) target.focus();
+  };
+  button.addEventListener('click', () => { if (menu.hidden) { open(); focusAt('first'); } else close(false); });
+  button.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); open(); focusAt(event.key === 'ArrowUp' ? 'last' : 'first'); }
+    else if (event.key === 'Escape') close(true);
+  });
+  menu.addEventListener('keydown', event => {
+    const list = items();
+    const at = list.indexOf(document.activeElement);
+    if (event.key === 'Escape') { event.preventDefault(); close(true); }
+    else if (event.key === 'ArrowDown') { event.preventDefault(); list[(at + 1) % list.length].focus(); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); list[(at + list.length - 1) % list.length].focus(); }
+    else if (event.key === 'Home') { event.preventDefault(); list[0].focus(); }
+    else if (event.key === 'End') { event.preventDefault(); list[list.length - 1].focus(); }
+  });
+  // The focus goes back to the button before the item's own handler runs, so a dialog it opens remembers the button.
+  menu.addEventListener('click', event => { if (event.target.closest('[role="menuitem"]')) close(true); }, true);
+  menu.addEventListener('focusout', event => {
+    const to = event.relatedTarget;
+    if (to && !menu.contains(to) && to !== button) close(false);
+  });
+  menus.push({ button, menu, close });
+}
+setupMenu($('mine-menu-button'), $('mine-menu'));
+setupMenu($('more-menu-button'), $('more-menu'));
+document.addEventListener('pointerdown', event => {
+  for (const entry of menus) {
+    if (!entry.menu.hidden && !entry.menu.contains(event.target) && !entry.button.contains(event.target)) entry.close(false);
+  }
+});
+
+/* Phone: one "메뉴" button opens a sheet that holds every button of the bar. Each sheet item presses its real twin. */
+const menuSheet = $('menu-sheet');
+$('open-sheet').addEventListener('click', () => {
+  for (const item of menuSheet.querySelectorAll('[data-proxy]')) item.hidden = $(item.dataset.proxy).hidden;
+  $('sheet-session').textContent = sessionState.textContent;
+  menuSheet.showModal();
+});
+$('menu-sheet-close').addEventListener('click', () => menuSheet.close());
+menuSheet.addEventListener('click', event => { if (event.target === menuSheet) menuSheet.close(); });
+for (const item of menuSheet.querySelectorAll('[data-proxy]')) {
+  item.addEventListener('click', () => { menuSheet.close(); $(item.dataset.proxy).click(); });
+}
 $('open-collections').addEventListener('click', openCollections);
 $('open-payment-orders').addEventListener('click', async () => {
   paymentOrdersDialog.showModal();
