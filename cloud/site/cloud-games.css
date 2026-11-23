@@ -234,7 +234,7 @@ body.game-console.hall-corridor {
 .hall-info.is-swap > p:nth-child(2) { animation-delay: .03s; }
 .hall-info.is-swap > p:nth-child(n+3) { animation-delay: .06s; }
 .hall-counter { margin-bottom: 10px; font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .32em; font-variant-numeric: tabular-nums; }
-.hall-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 18px; font-size: clamp(36px, 6.4vw, 88px); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hall-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 18px; font-size: clamp(34px, 5.6vw, 80px); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; word-break: keep-all; overflow-wrap: anywhere; }
 .hall-meta { display: flex; align-items: center; gap: 10px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 500; letter-spacing: .1em; }
 .hall-swatch { flex: none; width: 12px; height: 12px; background: var(--hall-kind-together); }
 .hall-swatch[data-kind="browser"] { background: var(--hall-kind-browser); }
@@ -269,7 +269,7 @@ body.game-console .hall-empty button { min-height: 48px; padding: 0 26px; border
 .hall-panel[hidden] { display: none; }
 .hall-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hall-panel-kicker { display: flex; align-items: center; gap: 9px; margin: 0; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .12em; }
-.hall-panel h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; overflow-wrap: anywhere; }
+.hall-panel h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; word-break: keep-all; overflow-wrap: anywhere; }
 .hall-panel-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--console-muted); }
 .hall-spec { display: grid; grid-template-columns: max-content 1fr; gap: 0; margin: 0; border-top: 1px solid color-mix(in srgb, white 24%, var(--hall-black)); font-size: 13px; }
 .hall-spec dt, .hall-spec dd { margin: 0; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, white 24%, var(--hall-black)); }
@@ -306,12 +306,12 @@ body.game-console.hall-fallback:not(.theme-high-contrast) {
 .hall-fallback .console-main { max-width: 1240px; padding-top: 26px; }
 .hall-fallback .hall { display: none; }
 .hall-fallback :is(.card, .browse-callout, .empty-state, .console-dialog, #console-feedback, .game-cover) { border: 1px solid color-mix(in srgb, var(--console-ink) 42%, transparent); border-radius: 2px; box-shadow: none; }
-.hall-fallback .game-cover { background: color-mix(in srgb, var(--console-ink) 5%, var(--console-base)); }
+.hall-fallback .game-cover { word-break: keep-all; background: color-mix(in srgb, var(--console-ink) 5%, var(--console-base)); }
 .hall-fallback .game-cover::before, .hall-fallback .game-cover::after { display: none; }
-.hall-fallback :is(.section-heading h2, .card h3, .browse-callout h3) { font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
-.hall-fallback .game-title { font-family: inherit; font-size: 20px; letter-spacing: .04em; text-transform: none; }
-.hall-fallback :is(.section-description, .game-meta, .console-eyebrow) { letter-spacing: .06em; }
-.hall-fallback :is(button, .button):not(.hall-pill) { border: 1px solid var(--console-ink); border-radius: 999px; background: transparent; box-shadow: none; letter-spacing: .04em; }
+.hall-fallback :is(.section-heading h2, .browse-callout h3) { font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.hall-fallback :is(.card h3, .game-title, .game-report-card h3) { font-family: inherit; font-size: 20px; letter-spacing: normal; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }
+.hall-fallback :is(.card p, .game-meta, .section-description) { letter-spacing: normal; }
+.hall-fallback :is(button, .button):not(.hall-pill) { border: 1px solid var(--console-ink); border-radius: 999px; background: transparent; box-shadow: none; letter-spacing: normal; text-transform: none; }
 .hall-fallback :is(button, .button):not(.hall-pill):hover { background: color-mix(in srgb, var(--console-ink) 10%, transparent); }
 .hall-fallback .game-badge { border: 1px solid currentColor; box-shadow: none; letter-spacing: .08em; }
 .hall-fallback :is(input, select, textarea) { border: 1px solid color-mix(in srgb, var(--console-ink) 55%, transparent); border-radius: 2px; box-shadow: none; }
@@ -331,7 +331,7 @@ body.game-console.hall-fallback:not(.theme-high-contrast) {
   body.game-console .hall-pill-class { padding-left: 10px; }
   body.game-console .hall-pill-class select { max-width: 150px; }
   .hall-info { left: 16px; right: 16px; bottom: 92px; max-width: none; }
-  .hall-name { font-size: clamp(32px, 10.5vw, 46px); }
+  .hall-name { font-size: clamp(30px, 9.2vw, 42px); }
   .hall-index { top: auto; bottom: 6px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: row; align-items: center; max-width: calc(100% - 24px); max-height: none; overflow-x: auto; }
   body.game-console .hall-index button { min-height: 44px; min-width: 22px; padding: 0 7px; justify-content: center; }
   .hall-index-line { width: 8px; height: 8px; border-radius: 50%; }
