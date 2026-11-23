@@ -219,13 +219,74 @@ function startServer() {
     assert.equal(await teacher.getByRole('tab', {name:'보관함'}).count(), 1);
     // open work 1, go to the next with the right arrow
     await teacher.locator('.showcase-art').first().click();
-    await teacher.locator('.showcase-viewer').waitFor();
+    await teacher.locator('.showcase-view2').waitFor();
+    assert.equal(await teacher.locator('.showcase-viewer').count(), 0);   // SHOWVIEW: the teacher has the new view, the student keeps the old one
     await teacher.getByText('1 / 3', {exact:true}).waitFor();
     assert.equal(await teacher.locator('.showcase-crumbs').textContent(), '전시회›봄을 그리다›합성 학생1의 작품');
     await teacher.keyboard.press('ArrowRight');
     await teacher.getByText('2 / 3', {exact:true}).waitFor();
     assert.equal(await teacher.locator('.showcase-viewer-title').textContent(), '작품 2');
     await noOverflow(teacher, '1280 viewer');
+    // SHOWVIEW: the skeleton is built once. Moving on keeps the same nodes; only the picked row, the number and the frame change.
+    await teacher.evaluate(() => { window.__shell = document.querySelector('.showcase-view2'); window.__list = document.querySelector('.showcase-view2-list'); window.__frame = document.querySelector('.showcase-view2-frame'); });
+    assert.equal(await teacher.locator('.showcase-view2-list').getAttribute('role'), 'listbox');
+    assert.equal(await teacher.locator('.showcase-view2-list').getAttribute('aria-label'), '작품 목록');
+    assert.equal(await teacher.locator('.showcase-view2-row[role=option]').count(), 3);
+    assert.deepEqual(await teacher.locator('.showcase-view2-row').evaluateAll(rows => rows.map(row => row.getAttribute('aria-selected'))), ['false', 'true', 'false']);
+    const same = () => teacher.evaluate(() => __shell === document.querySelector('.showcase-view2') && __list === document.querySelector('.showcase-view2-list')
+      && __frame === document.querySelector('.showcase-view2-frame') && __shell.isConnected && document.querySelectorAll('.showcase-view2').length === 1);
+    // PC layout: list | frame, the list never taller than the frame (measured once the entrance animation is over)
+    await teacher.waitForFunction(() => !document.querySelector('.showcase-stage').getAnimations().some(a => a.playState === 'running'));
+    assert.equal(await teacher.evaluate(() => getComputedStyle(document.querySelector('.showcase-view2')).gridTemplateColumns.split(' ').length), 2);
+    const listBox = await teacher.locator('.showcase-view2-list').boundingBox(), frameBox = await teacher.locator('.showcase-view2-frame').boundingBox();
+    assert.ok(listBox.x + listBox.width <= frameBox.x + 1 && listBox.height <= frameBox.height + 1, "list beside the frame, not taller " + JSON.stringify([listBox, frameBox]));
+    assert.equal(await teacher.evaluate(() => getComputedStyle(document.querySelector('.showcase-view2-frame')).borderTopLeftRadius), '16px');
+    // the picked row's tab is open (author + short text); the others are shut
+    await teacher.waitForTimeout(400);
+    assert.deepEqual(await teacher.evaluate(() => [...document.querySelectorAll('.showcase-view2-tab')].map(tab => parseFloat(getComputedStyle(tab).height) > 0)), [false, true, false]);
+    await teacher.keyboard.press('ArrowRight');
+    await teacher.getByText('3 / 3', {exact:true}).waitFor();
+    assert.ok(await same(), 'skeleton kept on the next work');
+    // a work without a picture: the paper look inside the frame, and its text in the tab
+    await teacher.locator('.showcase-view2-layer.is-on .showcase-art-paper').waitFor();
+    assert.equal(await teacher.locator('.showcase-view2-layer.is-on .showcase-art-paper strong').textContent(), '작품 3');
+    assert.match(await teacher.locator('.showcase-view2-row[aria-selected=true] .showcase-view2-tab-text').textContent(), /글만 있는 작품|선생님 말씀/);
+    // the teacher's tools stay: status badge, the teacher's note, comment approval area, the step buttons
+    assert.equal(await teacher.locator('.showcase-view2-info .showcase-badge').first().textContent(), '학급 공개');
+    await teacher.locator('.showcase-view2-info .showcase-item-note').waitFor();
+    assert.match(await teacher.locator('.showcase-view2-info .showcase-item-note').textContent(), /^선생님 말씀: 잘했어요/);
+    assert.match(await teacher.locator('.showcase-viewer-comments').textContent(), /학생 댓글 및 승인 관리/);
+    assert.equal(await teacher.getByRole('button', {name:'다음 작품'}).isDisabled(), true);
+    // keyboard on the list: ArrowUp then Enter picks the previous work; ArrowDown then Enter the next; Home and End jump
+    await teacher.locator('.showcase-view2-row[aria-selected=true]').focus();
+    await teacher.keyboard.press('ArrowUp');
+    await teacher.keyboard.press('Enter');
+    await teacher.getByText('2 / 3', {exact:true}).waitFor();
+    assert.equal(await teacher.locator('.showcase-view2-row[aria-selected=true] .showcase-view2-name').textContent(), '작품 2');
+    await teacher.keyboard.press('ArrowDown');
+    await teacher.keyboard.press('Enter');
+    await teacher.getByText('3 / 3', {exact:true}).waitFor();
+    await teacher.keyboard.press('Home');
+    await teacher.keyboard.press('Enter');
+    await teacher.getByText('1 / 3', {exact:true}).waitFor();
+    await teacher.keyboard.press('End');
+    await teacher.keyboard.press('Enter');
+    await teacher.getByText('3 / 3', {exact:true}).waitFor();
+    assert.match(await teacher.locator('.showcase-view2-live').textContent(), /^3 \/ 3, 작품 3, 합성 학생3$/);
+    assert.ok(await same(), 'skeleton kept through the list keyboard');
+    await teacher.getByRole('button', {name:'이전 작품'}).click();
+    await teacher.getByText('2 / 3', {exact:true}).waitFor();
+    assert.ok(await same(), 'skeleton kept on the buttons');
+    // hovering a row previews its picture only (no detail request); leaving goes back to the picked work
+    const detailCalls = () => teacher.evaluate(() => calls.filter(c => c.action === 'showcase-item-detail').length);
+    const before = await detailCalls();
+    await teacher.locator('.showcase-view2-row').nth(2).hover();
+    await teacher.waitForFunction(() => document.querySelector('.showcase-view2-layer.is-on .showcase-art-paper'));
+    assert.equal(await detailCalls(), before, 'preview does not load details');
+    assert.equal(await teacher.locator('.showcase-view2-row[aria-selected=true] .showcase-view2-name').textContent(), '작품 2');
+    const away = await teacher.locator('.showcase-view2-info').boundingBox();
+    await teacher.mouse.move(away.x + away.width - 10, away.y + 10);
+    await teacher.waitForFunction(() => document.querySelector('.showcase-view2-layer.is-on img'));
     // Escape twice: wall, then the wheel at the position we left it
     await teacher.keyboard.press('Escape');
     await teacher.locator('.showcase-wall').waitFor();
@@ -381,9 +442,23 @@ function startServer() {
       assert.equal(await phone.evaluate(() => getComputedStyle(document.querySelector('.showcase-wall')).gridTemplateColumns.split(' ').length), 2);
       await noOverflow(phone, role + ' 390 wall');
       await phone.locator('.showcase-art').first().click();
-      await phone.locator('.showcase-viewer').waitFor();
+      const viewerClass = role === 'teacher' ? '.showcase-view2' : '.showcase-viewer';
+      await phone.locator(viewerClass).waitFor();
       await noOverflow(phone, role + ' 390 viewer');
-      assert.equal(await phone.evaluate(() => getComputedStyle(document.querySelector('.showcase-viewer')).gridTemplateColumns.split(' ').length), 1);
+      assert.equal(await phone.evaluate(selector => getComputedStyle(document.querySelector(selector)).gridTemplateColumns.split(' ').length, viewerClass), 1);
+      if (role === 'teacher') {
+        // SHOWVIEW phone: the frame, then a horizontal row of small pictures with titles; no tabs
+        await phone.waitForFunction(() => !document.querySelector('.showcase-stage').getAnimations().some(a => a.playState === 'running'));
+        const frameBox = await phone.locator('.showcase-view2-frame').boundingBox(), rowBox = await phone.locator('.showcase-view2-list').boundingBox();
+        assert.ok(rowBox.y >= frameBox.y + frameBox.height - 1, 'row below the frame');
+        assert.equal(await phone.evaluate(() => { const s = getComputedStyle(document.querySelector('.showcase-view2-list')); return s.display + ' ' + s.overflowX + ' ' + s.scrollSnapType; }), 'flex auto x mandatory');
+        assert.equal(await phone.locator('.showcase-view2-tab').first().evaluate(node => getComputedStyle(node).display), 'none');
+        const cell = await phone.locator('.showcase-view2-row').first().boundingBox();
+        assert.equal(Math.round(cell.width), 80);
+        const thumb = await phone.locator('.showcase-view2-thumb').first().boundingBox();
+        assert.deepEqual([Math.round(thumb.width), Math.round(thumb.height)], [64, 64]);
+        assert.equal(await phone.locator('.showcase-view2-row[aria-selected=true]').evaluate(node => getComputedStyle(node).borderTopWidth), '2px');
+      }
       assert.deepEqual(await phone.evaluate(() => errors), []);
       await phone.close();
     }
