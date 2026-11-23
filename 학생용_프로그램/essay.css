@@ -7250,9 +7250,8 @@ body[data-role="teacher"] .tcal-switch-button { min-width: 44px; min-height: 36p
 body[data-role="teacher"] .tcal-switch-button[aria-checked="true"] { background: var(--tg-accent); color: var(--tg-on-accent); }
 body[data-role="teacher"] .tcal-switch-button:focus-visible { outline: 2px solid var(--tg-focus); outline-offset: 2px; }
 body[data-role="teacher"] .tcal-month-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; margin: 0 0 12px; }
-body[data-role="teacher"] .tcal-month-view[hidden], body[data-role="teacher"] .tcal-year-note[hidden] { display: none; }
+body[data-role="teacher"] .tcal-month-view[hidden], body[data-role="teacher"] .tcal-year-view[hidden] { display: none; }
 body[data-role="teacher"] .tcal-month-host { min-width: 0; }
-body[data-role="teacher"] .tcal-year-note { margin: 0 0 12px; padding: 28px 12px; text-align: center; color: var(--tg-text-muted); }
 body[data-role="teacher"] .tcal-month { border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--tg-radius-sm); background: var(--tg-surface); color: var(--tg-text); overflow: hidden; }
 body[data-role="teacher"] .tcal-head, body[data-role="teacher"] .tcal-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 body[data-role="teacher"] .tcal-head { background: var(--tg-surface-2); }
@@ -7323,7 +7322,7 @@ body[data-role="teacher"] .tcal-fade { animation: tcal-fade-in .2s var(--tg-ease
 body[data-role="teacher"].theme-high-contrast .tcal-switch, body[data-role="teacher"].theme-high-contrast .tcal-month, body[data-role="teacher"].theme-high-contrast .tcal-side { border: 2px solid yellow; background: black; color: white; }
 body[data-role="teacher"].theme-high-contrast .tcal-week, body[data-role="teacher"].theme-high-contrast .tcal-cell { border-color: yellow; }
 body[data-role="teacher"].theme-high-contrast .tcal-head { background: black; }
-body[data-role="teacher"].theme-high-contrast .tcal-colhead, body[data-role="teacher"].theme-high-contrast .tcal-chip-time, body[data-role="teacher"].theme-high-contrast .tcal-more, body[data-role="teacher"].theme-high-contrast .tcal-bar-time, body[data-role="teacher"].theme-high-contrast .tcal-year-note { color: white; }
+body[data-role="teacher"].theme-high-contrast .tcal-colhead, body[data-role="teacher"].theme-high-contrast .tcal-chip-time, body[data-role="teacher"].theme-high-contrast .tcal-more, body[data-role="teacher"].theme-high-contrast .tcal-bar-time { color: white; }
 body[data-role="teacher"].theme-high-contrast .tcal-day { background: black !important; color: white !important; border: 0 !important; }
 body[data-role="teacher"].theme-high-contrast .tcal-cell.is-selected .tcal-day { outline: 2px solid white; outline-offset: -2px; }
 body[data-role="teacher"].theme-high-contrast .tcal-cell.is-today { box-shadow: inset 0 0 0 2px yellow; }
@@ -7334,6 +7333,43 @@ body[data-role="teacher"].theme-high-contrast .tcal-switch-button { background: 
 body[data-role="teacher"].theme-high-contrast .tcal-switch-button[aria-checked="true"] { background: yellow !important; color: black !important; }
 body[data-role="teacher"].theme-high-contrast .tcal-side-bar { border-color: yellow; background: black; }
 body[data-role="teacher"].theme-high-contrast .tcal-day:focus-visible, body[data-role="teacher"].theme-high-contrast .tcal-bar:focus-visible, body[data-role="teacher"].theme-high-contrast .tcal-switch-button:focus-visible { outline-color: yellow; }
+
+/* Teacher calendar year view (CALYEAR, teacher-calendar.js): twelve small month grids of one school year.
+   Teacher page only. Dot colours come from the .tcal-dot-<kind> rules above (the --tcal-* legend values). */
+body[data-role="teacher"] .tcal-year-view { margin: 0 0 12px; }
+body[data-role="teacher"] .tcal-year { padding: 12px; border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--tg-radius-sm); background: var(--tg-surface); color: var(--tg-text); }
+body[data-role="teacher"] .tcal-year-title { margin: 0 0 10px; font-size: var(--tg-text-base); }
+body[data-role="teacher"] .tcal-year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+body[data-role="teacher"] .tcal-ymonth { min-width: 0; padding: 6px 6px 8px; border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--tg-radius-sm); background: var(--tg-surface-2); }
+body[data-role="teacher"] .tcal-year .tcal-ymonth-name { display: inline-flex; justify-content: flex-start; min-height: 30px; margin: 0 0 4px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--tg-text); font: inherit; font-size: var(--tg-text-sm); font-weight: 700; cursor: pointer; }
+body[data-role="teacher"] .tcal-year .tcal-ymonth-name:hover, body[data-role="teacher"] .tcal-year .tcal-yday:hover { background: rgba(255, 255, 255, .08); }
+body[data-role="teacher"] .tcal-year .tcal-ymonth-name:focus-visible, body[data-role="teacher"] .tcal-year .tcal-yday:focus-visible { outline: 2px solid var(--tg-focus); outline-offset: -2px; }
+body[data-role="teacher"] .tcal-yhead, body[data-role="teacher"] .tcal-yrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+body[data-role="teacher"] .tcal-ycolhead { padding: 2px 0; color: var(--tg-text-muted); font-size: 10px; font-weight: 700; text-align: center; }
+body[data-role="teacher"] .tcal-ycell { min-width: 0; }
+body[data-role="teacher"] .tcal-year .tcal-yday { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; width: 100%; min-height: 0; height: 32px; box-sizing: border-box; padding: 2px 0 0; border: 0; border-radius: 6px; background: transparent; color: var(--tg-text); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-past { opacity: .5; }
+body[data-role="teacher"] .tcal-ynum { display: flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 2px; box-sizing: border-box; border-radius: 999px; line-height: 1; }
+body[data-role="teacher"] .tcal-year .tcal-yday.is-today .tcal-ynum { background: var(--tg-accent); color: var(--tg-on-accent); font-weight: 700; }
+body[data-role="teacher"] .tcal-ydots { display: flex; justify-content: center; gap: 2px; height: 4px; }
+body[data-role="teacher"] .tcal-ydot { flex: none; width: 4px; height: 4px; border-radius: 50%; }
+@media (max-width: 1023px) {
+  body[data-role="teacher"] .tcal-year-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  body[data-role="teacher"] .tcal-year { padding: 8px; }
+  body[data-role="teacher"] .tcal-year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body[data-role="teacher"] .tcal-ymonth { padding: 4px 3px 6px; }
+  body[data-role="teacher"] .tcal-year .tcal-yday { font-size: 11px; }
+  body[data-role="teacher"] .tcal-ynum { min-width: 18px; height: 18px; }
+}
+body[data-role="teacher"].theme-high-contrast .tcal-year, body[data-role="teacher"].theme-high-contrast .tcal-ymonth { border: 2px solid yellow; background: black; color: white; }
+body[data-role="teacher"].theme-high-contrast .tcal-ycolhead { color: white; }
+body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday, body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-ymonth-name { background: black !important; color: white !important; border: 0 !important; }
+body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday.is-today { box-shadow: inset 0 0 0 2px yellow; }
+body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday.is-today .tcal-ynum { background: none; color: yellow; }
+body[data-role="teacher"].theme-high-contrast .tcal-ydot { border: 1px solid white; }
+body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-yday:focus-visible, body[data-role="teacher"].theme-high-contrast .tcal-year .tcal-ymonth-name:focus-visible { outline-color: yellow; }
 
 /* Theme switch (THEMESW, theme-switch.js): the track draws the glass, so the button itself is transparent.
    Heights: 50px on the top bar and dock, 44px on the phone and on the teacher login. High contrast shows the text button again. */

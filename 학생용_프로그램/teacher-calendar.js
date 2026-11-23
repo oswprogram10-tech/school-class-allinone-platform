@@ -1,5 +1,5 @@
 'use strict';
-// CALMONTH: month grid for the teacher calendar (teacher page only).
+// CALMONTH: month grid for the teacher calendar (teacher page only). CALYEAR adds the school-year view.
 // Pure helpers (no DOM) plus renderMonth(), which builds the grid with the
 // element helper essay.js hands over. Weeks start on Monday; assignments are
 // paired by keyPrefix and drawn as bars that are cut at every week edge.
@@ -107,6 +107,38 @@
   // School year runs March to February; January and February belong to the year before.
   function schoolYearOf(date) {
     return date.getMonth() >= 2 ? date.getFullYear() : date.getFullYear() - 1;
+  }
+
+  // CALYEAR: the twelve months of a school year, March of `year` to February of `year + 1`.
+  function schoolYearMonths(year) {
+    const months = [];
+    for (let index = 0; index < 12; index += 1) {
+      const raw = 2 + index;
+      months.push(raw < 12 ? { year, month: raw } : { year: year + 1, month: raw - 12 });
+    }
+    return months;
+  }
+
+  // Same order as the legend above the calendar.
+  const KIND_ORDER = ['assignment-start', 'assignment-due', 'task-due', 'announcement', 'timetable', 'schedule-game', 'schedule-inquiry', 'schedule-activity'];
+
+  // Map<dayKey, kinds[]>: the kinds of events on each day, once each, in legend order.
+  // Assignments only mark their start day and their due day (no bar).
+  function dayKinds(events) {
+    const seen = new Map();
+    (Array.isArray(events) ? events : []).forEach(event => {
+      if (!event || !(event.when instanceof Date) || !event.kind) return;
+      const key = dayKey(event.when);
+      if (!seen.has(key)) seen.set(key, new Set());
+      seen.get(key).add(event.kind);
+    });
+    const result = new Map();
+    seen.forEach((kinds, key) => {
+      const known = KIND_ORDER.filter(kind => kinds.has(kind));
+      const other = Array.from(kinds).filter(kind => KIND_ORDER.indexOf(kind) < 0).sort();
+      result.set(key, known.concat(other));
+    });
+    return result;
   }
 
   function fallbackElement(tag, value, props) {
@@ -295,7 +327,169 @@
     return grid;
   }
 
-  const api = { monthMatrix, assignmentBars, layoutLanes, schoolYearOf, renderMonth };
+  const YEAR_DOTS = 3;
+
+  // CALYEAR: one school year as twelve small month grids.
+  // options: {schoolYear, events, today, focusKey, onOpenMonth(year, month), onOpenDay(date),
+  // onMoveYear(step, date), el}. Everything is built off-screen and added with one replaceChildren.
+  function renderYear(host, options) {
+    const opts = options || {};
+    const make = typeof opts.el === 'function' ? opts.el : fallbackElement;
+    const schoolYear = opts.schoolYear;
+    const events = Array.isArray(opts.events) ? opts.events : [];
+    const today = opts.today instanceof Date ? opts.today : new Date();
+    const todayKey = dayKey(today);
+    const kindsByDay = dayKinds(events);
+    const countByDay = new Map();
+    const countByMonth = new Map();
+    events.forEach(event => {
+      if (!event || !(event.when instanceof Date)) return;
+      const key = dayKey(event.when);
+      countByDay.set(key, (countByDay.get(key) || 0) + 1);
+      const monthKey = event.when.getFullYear() + '-' + pad(event.when.getMonth() + 1);
+      countByMonth.set(monthKey, (countByMonth.get(monthKey) || 0) + 1);
+    });
+    const months = schoolYearMonths(schoolYear);
+    const firstKey = dayKey(new Date(months[0].year, months[0].month, 1));
+    const lastKey = dayKey(new Date(months[11].year, months[11].month + 1, 0));
+    const buttons = new Map();
+    const rovingOfMonth = new Map();
+
+    const root = make('div', null, { className: 'tcal-year' });
+    root.setAttribute('role', 'group');
+    root.setAttribute('aria-label', schoolYear + '학년도');
+    root.append(make('h3', schoolYear + '학년도', { className: 'tcal-year-title' }));
+    const gridBox = make('div', null, { className: 'tcal-year-grid' });
+    const useFragment = typeof document !== 'undefined' && document && typeof document.createDocumentFragment === 'function';
+    const fragment = useFragment ? document.createDocumentFragment() : null;
+
+    function dateOfKey(key) {
+      const match = /^(\d+)-(\d+)-(\d+)$/.exec(String(key));
+      return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+    }
+    function monthIndexOf(key) { return String(key).slice(0, 7); }
+    function setRoving(key, focus) {
+      const month = monthIndexOf(key);
+      const old = rovingOfMonth.get(month);
+      if (old && old !== key && buttons.get(old)) buttons.get(old).setAttribute('tabindex', '-1');
+      rovingOfMonth.set(month, key);
+      const target = buttons.get(key);
+      if (!target) return;
+      target.setAttribute('tabindex', '0');
+      if (focus) target.focus();
+    }
+    function go(date) {
+      const key = dayKey(date);
+      if (key < firstKey || key > lastKey) {
+        if (typeof opts.onMoveYear === 'function') opts.onMoveYear(key < firstKey ? -1 : 1, date);
+        return;
+      }
+      setRoving(key, true);
+    }
+    function shiftYear(date, step) {
+      const last = new Date(date.getFullYear() + step, date.getMonth() + 1, 0).getDate();
+      return new Date(date.getFullYear() + step, date.getMonth(), Math.min(date.getDate(), last));
+    }
+    gridBox.onkeydown = event => {
+      const holder = event.target && event.target.closest ? event.target.closest('[data-date]') : event.target;
+      const key = holder && holder.dataset ? holder.dataset.date : null;
+      const date = key ? dateOfKey(key) : null;
+      if (!date) return;
+      const weekday = (date.getDay() + 6) % 7;
+      const monthFirst = new Date(date.getFullYear(), date.getMonth(), 1);
+      const monthLast = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+      let target = null;
+      switch (event.key) {
+        case 'ArrowLeft': target = addDays(date, -1); break;
+        case 'ArrowRight': target = addDays(date, 1); break;
+        case 'ArrowUp': target = addDays(date, -7); break;
+        case 'ArrowDown': target = addDays(date, 7); break;
+        case 'Home': target = addDays(date, -weekday); if (target < monthFirst) target = monthFirst; break;
+        case 'End': target = addDays(date, 6 - weekday); if (target > monthLast) target = monthLast; break;
+        case 'PageUp':
+        case 'PageDown':
+          if (event.preventDefault) event.preventDefault();
+          if (typeof opts.onMoveYear === 'function') opts.onMoveYear(event.key === 'PageUp' ? -1 : 1, shiftYear(date, event.key === 'PageUp' ? -1 : 1));
+          return;
+        case 'Enter':
+        case ' ':
+        case 'Spacebar':
+          if (event.preventDefault) event.preventDefault();
+          if (typeof opts.onOpenDay === 'function') opts.onOpenDay(date);
+          return;
+        default: return;
+      }
+      if (event.preventDefault) event.preventDefault();
+      go(target);
+    };
+
+    months.forEach(item => {
+      const monthKey = item.year + '-' + pad(item.month + 1);
+      const wantsYear = item.year !== schoolYear;
+      const section = make('section', null, { className: 'tcal-ymonth' });
+      const nameText = (wantsYear ? item.year + '년 ' : '') + (item.month + 1) + '월';
+      const nameButton = make('button', nameText, { type: 'button', className: 'tcal-ymonth-name' });
+      nameButton.setAttribute('aria-label', nameText + ', 일정 ' + (countByMonth.get(monthKey) || 0) + '개');
+      nameButton.onclick = () => { if (typeof opts.onOpenMonth === 'function') opts.onOpenMonth(item.year, item.month); };
+      section.append(nameButton);
+
+      const grid = make('div', null, { className: 'tcal-ymonth-grid' });
+      grid.setAttribute('role', 'grid');
+      grid.setAttribute('aria-label', item.year + '년 ' + (item.month + 1) + '월');
+      const head = make('div', null, { className: 'tcal-yhead' });
+      head.setAttribute('role', 'row');
+      WEEKDAYS.forEach(name => {
+        const cell = make('div', name, { className: 'tcal-ycolhead' });
+        cell.setAttribute('role', 'columnheader');
+        head.append(cell);
+      });
+      grid.append(head);
+      const wanted = todayKey.slice(0, 7) === monthKey ? todayKey : monthKey + '-01';
+      rovingOfMonth.set(monthKey, wanted);
+      monthMatrix(item.year, item.month).forEach(week => {
+        const row = make('div', null, { className: 'tcal-yrow' });
+        row.setAttribute('role', 'row');
+        week.days.forEach(day => {
+          const cell = make('div', null, { className: 'tcal-ycell' });
+          cell.setAttribute('role', 'gridcell');
+          if (day.getMonth() !== item.month) {
+            cell.classList.add('is-blank');
+            row.append(cell);
+            return;
+          }
+          const key = dayKey(day);
+          const count = countByDay.get(key) || 0;
+          const dayButton = make('button', null, { type: 'button', className: 'tcal-yday' });
+          dayButton.setAttribute('aria-label', dayLabel(day) + (count ? ', 일정 ' + count + '개' : ''));
+          dayButton.setAttribute('tabindex', key === wanted ? '0' : '-1');
+          dayButton.dataset.date = key;
+          dayButton.setAttribute('data-date', key);
+          if (key === todayKey) dayButton.classList.add('is-today');
+          else if (key < todayKey) dayButton.classList.add('is-past');
+          dayButton.append(make('span', String(day.getDate()), { className: 'tcal-ynum' }));
+          const dots = make('span', null, { className: 'tcal-ydots' });
+          (kindsByDay.get(key) || []).slice(0, YEAR_DOTS).forEach(kind => {
+            dots.append(make('span', null, { className: 'tcal-ydot tcal-dot-' + kind }));
+          });
+          dayButton.append(dots);
+          dayButton.onclick = () => { if (typeof opts.onOpenDay === 'function') opts.onOpenDay(day); };
+          buttons.set(key, dayButton);
+          cell.append(dayButton);
+          row.append(cell);
+        });
+        grid.append(row);
+      });
+      section.append(grid);
+      (fragment || gridBox).append(section);
+    });
+    if (fragment) gridBox.append(fragment);
+    root.append(gridBox);
+    host.replaceChildren(root);
+    if (opts.focusKey && buttons.get(opts.focusKey)) setRoving(opts.focusKey, true);
+    return root;
+  }
+
+  const api = { monthMatrix, assignmentBars, layoutLanes, schoolYearOf, renderMonth, schoolYearMonths, dayKinds, renderYear };
   if (root && typeof root === 'object') root.TeacherCalendar = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : null);

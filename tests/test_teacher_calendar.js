@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { monthMatrix, assignmentBars, layoutLanes, schoolYearOf } = require(path.join(__dirname, '../학생용_프로그램/teacher-calendar.js'));
+const { monthMatrix, assignmentBars, layoutLanes, schoolYearOf, schoolYearMonths, dayKinds } = require(path.join(__dirname, '../학생용_프로그램/teacher-calendar.js'));
 
 const day = (month, date, hour = 9) => new Date(2026, month - 1, date, hour, 0);
 function pair(id, startAt, dueAt, title) {
@@ -141,4 +141,36 @@ test('schoolYearOf runs from March to February', () => {
   assert.equal(schoolYearOf(new Date(2026, 2, 1)), 2026);
   assert.equal(schoolYearOf(new Date(2026, 1, 28)), 2025);
   assert.equal(schoolYearOf(new Date(2026, 10, 22)), 2026);
+});
+
+test('schoolYearMonths(2026) is March 2026 to February 2027, twelve months', () => {
+  const months = schoolYearMonths(2026);
+  assert.equal(months.length, 12);
+  assert.deepEqual(months[0], { year: 2026, month: 2 });
+  assert.deepEqual(months[10], { year: 2027, month: 0 });
+  assert.deepEqual(months[11], { year: 2027, month: 1 });
+  assert.deepEqual(months.slice(0, 10).map(item => item.year), Array(10).fill(2026));
+});
+
+test('dayKinds gives each day its kinds once, in legend order', () => {
+  const when = day(11, 3, 9);
+  const kinds = dayKinds([
+    { kind: 'schedule-game', when, title: 'g' },
+    { kind: 'task-due', when: day(11, 3, 10), title: 't1' },
+    { kind: 'task-due', when: day(11, 3, 11), title: 't2' },
+    { kind: 'assignment-due', when, title: 'd' },
+    { kind: 'assignment-start', when, title: 's' },
+    { kind: 'announcement', when: day(11, 4, 8), title: 'n' },
+  ]);
+  assert.deepEqual(kinds.get('2026-11-03'), ['assignment-start', 'assignment-due', 'task-due', 'schedule-game']);
+  assert.deepEqual(kinds.get('2026-11-04'), ['announcement']);
+  assert.equal(kinds.get('2026-11-05'), undefined);
+});
+
+test('dayKinds marks an assignment on its start day and its due day only', () => {
+  const kinds = dayKinds(pair('a1', day(11, 3), day(11, 14, 15)));
+  assert.deepEqual(kinds.get('2026-11-03'), ['assignment-start']);
+  assert.deepEqual(kinds.get('2026-11-14'), ['assignment-due']);
+  assert.equal(kinds.size, 2, 'the days in between get no dot');
+  assert.equal(dayKinds(null).size, 0);
 });
