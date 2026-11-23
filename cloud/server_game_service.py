@@ -33,6 +33,7 @@ import uuid
 from urllib.parse import urlsplit
 
 from .identity import IdentityError, grant_is_active
+from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
 from .server_game_package import (asset_pack_reasons, inspect_server_package, is_asset_pack_id, is_asset_pack_version,
                                   load_asset_pack_config, normalize_asset_packs, normalize_content_sharing,
@@ -730,6 +731,7 @@ class ServerGameService:
                                "marketplace_shared": False, "withdrawn_at": now, "updated_at": now})
         self._record_audit(teacher_id, "server_game_marketplace_withdraw", snap.id, {
             "version": doc.get("version"), "package_hash": doc.get("package_hash")})
+        drop_quietly(getattr(self, "cover_drop", None), "game", snap.id)  # MKCOVER
         return {"id": snap.id, "status": "withdrawn"}
 
     def marketplace_share_record(self, actor, submission_id):
@@ -1246,6 +1248,8 @@ class ServerGameService:
             updates["marketplace_shared"] = False
             updates["withdrawn_at"] = now
         snap.reference.update(updates)
+        if "marketplace_share" in updates:
+            drop_quietly(getattr(self, "cover_drop", None), "game", snap.id)  # MKCOVER
         self._record_audit(actor["id"], "server_game_revoke", snap.id, revocation_record)
         try:
             self._queue_revoked_services(snap.id, doc)

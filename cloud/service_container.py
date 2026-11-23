@@ -60,6 +60,14 @@ class CloudServices:
                     setattr(self, attribute, value)
         return value
 
+    def cover_drop(self, kind, share_id):
+        """Erase a marketplace cover when its material is withdrawn (MKCOVER).
+
+        The services that withdraw materials call this hook; they ignore any failure.
+        """
+        from .marketplace_covers import MarketplaceCovers
+        MarketplaceCovers(self.identity().db, self.class_materials()).drop(kind, share_id)
+
     def identity(self):
         def create():
             from .identity import IdentityService
@@ -101,13 +109,15 @@ class CloudServices:
     def learning(self):
         def create():
             from .learning_extensions import LearningExtensionsService
-            return LearningExtensionsService(
+            service = LearningExtensionsService(
                 self.identity(), self.assessment_data(), self.evaluation_materials(),
                 self.curriculum_data(), self.classroom_data(), self.backups(),
                 game_service_provider=lambda: self.game(),
                 server_game_service_provider=lambda: self.server_game(),
                 inquiry_service_provider=lambda: self.inquiry(),
             )
+            service.cover_drop = self.cover_drop
+            return service
         return self._get("_learning", create)
 
     def backups(self):
@@ -164,7 +174,9 @@ class CloudServices:
     def game(self):
         def create():
             from .game_service import GameService
-            return GameService(self.identity())
+            service = GameService(self.identity())
+            service.cover_drop = self.cover_drop
+            return service
         return self._get("_game", create)
 
     def game_content(self):
@@ -228,9 +240,11 @@ class CloudServices:
             if (source_bucket and build_bucket_name
                     and build_bucket_name != getattr(source_bucket, "name", "")):
                 build_bucket = source_bucket.client.bucket(build_bucket_name)
-            return ServerGameService(self.identity().db, source_bucket, identity=self.identity(),
-                                     build_bucket=build_bucket,
-                                     cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
+            service = ServerGameService(self.identity().db, source_bucket, identity=self.identity(),
+                                        build_bucket=build_bucket,
+                                        cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
+            service.cover_drop = self.cover_drop
+            return service
         return self._get("_server_game", create)
 
     def server_game_state(self):
@@ -255,7 +269,9 @@ class CloudServices:
                 bucket = self.evaluation_materials().bucket
             except Exception:
                 bucket = getattr(self.game(), "bucket", None)
-            return GameContentShareService(self.identity().db, bucket, identity=self.identity())
+            service = GameContentShareService(self.identity().db, bucket, identity=self.identity())
+            service.cover_drop = self.cover_drop
+            return service
         return self._get("_game_content_shares", create)
 
     def guardian_portal(self):
@@ -320,5 +336,7 @@ class CloudServices:
         def create():
             from .class_materials import ClassMaterialsService
             source_bucket = getattr(self.game(), "bucket", None)
-            return ClassMaterialsService(self.identity().db, bucket=source_bucket, identity=self.identity())
+            service = ClassMaterialsService(self.identity().db, bucket=source_bucket, identity=self.identity())
+            service.cover_drop = self.cover_drop
+            return service
         return self._get("_class_materials", create)

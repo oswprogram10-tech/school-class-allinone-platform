@@ -737,6 +737,11 @@ const CloudLearningUI = (() => {
     const splitItems=value=>value.split(',').map(item=>item.trim()).filter(Boolean);
     const rightsAck=field(shareBox,'내가 이 교사 수업용 복사·수정·사용을 허용할 권리가 있음을 확인합니다.','shareRightsAck','','checkbox');
     const privacyAck=field(shareBox,'문제·예시 답안에 학생 이름, 답안, 개인정보가 없음을 확인합니다.','sharePrivacyAck','','checkbox');
+    // MKCOVER: optional cover picture. It is sent after the share exists and never decides the share.
+    const problemCover=window.MarketCover?window.MarketCover.field(shareBox,{getRow:()=>{
+      const firstId=Array.from(shareSelect.selectedOptions||[]).map(item=>item.value).find(Boolean);
+      const first=problems.find(problem=>problem.id===firstId)||{};
+      return {type:'problem',title:first.title||'',subject:first.subject||'',grade_band:first.grade_band||''};}}):null;
     shareBox.append(button('선택한 문제를 교사 자료실에 게시',async()=>{
       const problemIds=shareSelect.selectedOptions?Array.from(shareSelect.selectedOptions).map(item=>item.value).filter(Boolean):[shareSelect.value].filter(Boolean);
       if(!problemIds.length) throw new Error('공유할 문제를 선택해 주세요.');
@@ -758,9 +763,11 @@ const CloudLearningUI = (() => {
       else if(shareDevices.value.trim()) metadata.required_devices=splitItems(shareDevices.value);
       if(shareMaterialsNone.checked) metadata.required_materials=[];
       else if(shareMaterials.value.trim()) metadata.required_materials=splitItems(shareMaterials.value);
-      await api('problem-share-publish',{...publishPayload,...metadata,rights_confirmed:true,privacy_reviewed:true,
+      const published=await api('problem-share-publish',{...publishPayload,...metadata,rights_confirmed:true,privacy_reviewed:true,
         description:shareDesc.value,tags});
-      notice(problemIds.length===1?'문제를 교사 자료실에 게시했습니다.':'문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.');
+      const coverOutcome=problemCover?await problemCover.upload('problem',published&&published.id):{status:'none'};
+      const publishedText=problemIds.length===1?'문제를 교사 자료실에 게시했습니다.':'문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.';
+      notice(window.MarketCover?window.MarketCover.sharedMessage(publishedText,coverOutcome):publishedText);
       await render('problems');
     }));
     const catalog=card(shareBox,'공유 중인 교사 문제');

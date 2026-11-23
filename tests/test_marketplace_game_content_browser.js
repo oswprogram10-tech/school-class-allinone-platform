@@ -134,7 +134,8 @@ async function newPage(browser, target) {
     assert.match(await cards.nth(2).textContent(), /EduWorld 3D · 수업/);
     // unknown ids are shown as they are, as text
     assert.match(await cards.nth(1).textContent(), /tg-future<b>x<\/b> · new_kind/);
-    assert.equal(await cards.nth(1).locator('img, script, b').count(), 0, 'no element was made from the text');
+    // MKCOVER: every card now has its own cover cell image (alt ends with 표지); only elements made from the text count.
+    assert.equal(await cards.nth(1).locator('img:not([alt$="표지"]), script, b').count(), 0, 'no element was made from the text');
     assert.equal(await cards.nth(1).locator('.mine-tag').count(), 1);
     assert.equal(await page.evaluate(() => window.__xss), undefined);
 
@@ -168,7 +169,7 @@ async function newPage(browser, target) {
     // 4) detail of mine with hostile text: withdraw, no report; the text stays text
     await cards.nth(1).locator('a').click();
     await detail.getByText('올린 사람').waitFor();
-    assert.equal(await detail.locator('img, script').count(), 0);
+    assert.equal(await detail.locator('img:not([alt$="표지"]), script').count(), 0);  // MKCOVER: the detail shows its cover cell
     assert.match(await detail.textContent(), /<img src=x onerror=/);
     assert.equal(await detail.getByRole('button', { name: '게임 자료 신고' }).count(), 0);
     await detail.getByRole('button', { name: '나눔 철회' }).click();

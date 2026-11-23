@@ -109,7 +109,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
     game_service = services.game
 
     def marketplace_service():
-        service = MarketplaceService(learning(), game_service(), services.server_game)
+        # Class materials join the marketplace lists, and their bucket also holds the covers (MKCOVER).
+        service = MarketplaceService(learning(), game_service(), services.server_game,
+                                     class_materials_service=services.class_materials())
         service.payment_service = MarketplacePaymentService(settings, service)
         return service
     game_content_service = services.game_content

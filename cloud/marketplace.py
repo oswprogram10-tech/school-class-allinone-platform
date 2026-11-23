@@ -21,6 +21,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from .assessment_data import REVIEW_KEYS
 from .identity import IdentityError
+from .marketplace_covers import MarketplaceCovers, MemoryBlobStore, drop_quietly
 from .marketplace_payments import (has_active_entitlement, require_marketplace_access,
                                    test_price_krw)
 from .marketplace_popular import (POPULAR_LIMIT, POPULAR_MIN_TEACHERS, WINDOW_DAYS,
@@ -144,7 +145,7 @@ class MarketplaceService:
     """Read-only unified view over existing published shares."""
 
     def __init__(self, learning_service, game_service, server_game_service=None,
-                 payment_service=None, class_materials_service=None):
+                 payment_service=None, class_materials_service=None, cover_storage=None):
         self.learning = learning_service
         self.games = game_service
         self._server_games = server_game_service
@@ -152,6 +153,8 @@ class MarketplaceService:
         self.class_materials = class_materials_service
         self._clock = lambda: datetime.now(timezone.utc)  # tests may replace it
         self._popular_store_value = None
+        self._cover_storage = cover_storage
+        self._covers_value = None
         # GAME-S1 game content shares need no service here: search and item read the
         # gameContentShares collection directly (public fields only), and a report uses
         # cloud.game_content_shares.report_share, the same rules as the app API.
@@ -165,6 +168,79 @@ class MarketplaceService:
     def _teacher(self, actor):
         teacher_id = self.learning._teacher(actor)  # same guard as both share services
         return teacher_id
+
+    # ------------------------------------------------------------ covers (MKCOVER)
+    @property
+    def covers(self):
+        """Cover documents and bytes. Bytes live in the marketplace materials' bucket when present."""
+        if self._covers_value is None:
+            storage = self._cover_storage or self.class_materials or MemoryBlobStore()
+            self._cover_storage = storage
+            self._covers_value = MarketplaceCovers(self.learning.db, storage, self,
+                                                   lambda: self._clock())
+        return self._covers_value
+
+    def _cover_owner(self, kind, share_id):
+        """Owner id of a material that is currently shared (or, for class materials, not withdrawn).
+
+        None when the material does not exist or is not in a shared state. Only used to decide
+        who may change a cover; it never reaches a response.
+        """
+        try:
+            share_id = str(share_id or "")
+            if kind == "problem":
+                return (self._problem_share_doc(share_id) or {}).get("owner_id")
+            if kind == "game":
+                share = self._game_share_doc(None, share_id)
+                if share:
+                    return share.get("owner_id")
+                service = self._server_game_service()
+                if service is not None:
+                    snap = service.db.collection("serverGameSubmissions").document(share_id).get()
+                    doc = snap.to_dict() if snap.exists else None
+                    if doc and doc.get("marketplace_shared") is True:
+                        return doc.get("owner_id")
+                return None
+            if kind == "game_content":
+                if not re.fullmatch(r"[0-9a-f]{64}", share_id):
+                    return None
+                snap = self.learning.db.collection("gameContentShares").document(share_id).get()
+                share = snap.to_dict() if snap.exists else None
+                return share.get("owner_id") if share and share.get("status") == "published" else None
+            if kind == "class_material" and self.class_materials is not None:
+                snap = self.class_materials.db.collection("classMaterials").document(share_id).get()
+                share = snap.to_dict() if snap.exists else None
+                if share and share.get("review_status") != "withdrawn":
+                    return share.get("owner_id")
+        except IdentityError:
+            raise
+        except Exception:
+            return None
+        return None
+
+    def _with_covers(self, rows):
+        if getattr(self.learning, "db", None) is None:
+            for row in rows:
+                if isinstance(row, dict):
+                    row["cover"] = None
+            return rows
+        try:
+            self.covers.attach(rows)
+        except Exception:
+            logging.getLogger(__name__).warning("marketplace_cover_lookup_failed")
+        return rows
+
+    def cover_save(self, actor, payload):
+        return self.covers.save(actor, payload)
+
+    def cover_read(self, actor, kind, share_id):
+        return self.covers.read(actor, kind, share_id)
+
+    def cover_remove(self, actor, payload):
+        return self.covers.remove_by_reviewer(actor, payload)
+
+    def covers_mine(self, actor):
+        return self.covers.mine(actor)
 
     def _payment_info(self, actor, kind, share_id, share, owner_id=None):
         teacher_id = self._teacher(actor)
@@ -770,6 +846,13 @@ class MarketplaceService:
         return value if isinstance(value, str) and value else "essay"
 
     def search(self, actor, query):
+        """Cursor-paginated unified search; every row carries ``cover`` (one batched read per page)."""
+        result = self._search(actor, query)
+        if isinstance(result, dict) and isinstance(result.get("items"), list):
+            self._with_covers(result["items"])
+        return result
+
+    def _search(self, actor, query):
         """Cursor-paginated unified search.
 
         The cursor records the (published_at, id) watermark of the last consumed
@@ -1137,6 +1220,12 @@ class MarketplaceService:
                 else "선생님 공유")
 
     def popular(self, actor):
+        """Ten popular materials; every row carries ``cover`` (one batched read)."""
+        result = self._popular(actor)
+        self._with_covers(result["items"])
+        return result
+
+    def _popular(self, actor):
         """Ten popular materials: automatic ranking mixed with the operator's picks."""
         teacher_id = self._teacher(actor)
         now = self._clock()
@@ -1287,6 +1376,13 @@ class MarketplaceService:
 
     # ------------------------------------------------------------------ detail
     def item(self, actor, kind, share_id):
+        detail = self._item(actor, kind, share_id)
+        if isinstance(detail, dict):
+            detail.setdefault("type", kind)
+            self._with_covers([detail])
+        return detail
+
+    def _item(self, actor, kind, share_id):
         teacher_id = self._teacher(actor)
         if kind == "class_material":
             if self.class_materials is not None:
@@ -1716,6 +1812,7 @@ class MarketplaceService:
         audit_ref = db.collection("auditLogs").document(hashlib.sha256(
             f"problem-report-review:{report_id}:{reviewer_uid}".encode("utf-8")).hexdigest()[:32])
         now = datetime.now(timezone.utc)
+        decided = {}
 
         @self.learning.identity._transactional
         def decide(transaction):
@@ -1753,6 +1850,7 @@ class MarketplaceService:
             if not share_collection:
                 raise IdentityError("신고 자료 유형을 확인할 수 없습니다.", 409,
                                     "MARKETPLACE_REPORT_TARGET_CHANGED")
+            decided["kind"] = {"server_game": "game"}.get(share_type, share_type)
             share_ref = db.collection(share_collection).document(report.get("share_id", ""))
             share_snap = share_ref.get(transaction=transaction)
             share = share_snap.to_dict() if share_snap.exists else None
@@ -1791,7 +1889,12 @@ class MarketplaceService:
             return {"id": report_id, "status": payload["decision"],
                     "share_id": report["share_id"]}
 
-        return decide(db.transaction())
+        result = decide(db.transaction())
+        if payload["decision"] == "withdrawn" and decided.get("kind"):
+            # The material left the lists, so its cover goes too. A failure never blocks the decision.
+            drop_quietly(lambda kind, share_id: self.covers.drop(kind, share_id), decided["kind"],
+                         result.get("share_id"))
+        return result
 
     # ------------------------------------------------ A14 private collections
     @staticmethod
@@ -2697,14 +2800,16 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
         or (len(parts) == 4 and parts[0] == "collections" and parts[2] == "items"
             and parts[3] in {"remove", "reorder"})))
     featured_post = handler.command == "POST" and action in {"featured/save", "featured/remove"}
+    cover_post = handler.command == "POST" and action in {"cover/save", "cover/remove"}
     payment_post = handler.command == "POST" and action in {
         "price", "payments/orders", "payments/complete", "payments/refund"}
     webhook_post = handler.command == "POST" and action == "webhooks/portone"
     matched = ((is_get and action in {"search", "item", "download", "reports",
                                       "collections", "collection", "payments/config",
-                                      "payments/orders", "popular", "featured"})
+                                      "payments/orders", "popular", "featured",
+                                      "cover", "covers/mine"})
                or report_post or collection_post or payment_post or webhook_post
-               or featured_post)
+               or featured_post or cover_post)
     if not matched:
         return False
     try:
@@ -2740,7 +2845,8 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
         service = marketplace_provider()
         query = parse_qs(urlsplit(handler.path).query)
         if handler.command == "POST":
-            payload = handler.read_json(max_bytes=64 * 1024)
+            # A cover travels as base64 (300KB of webp), the other bodies stay small.
+            payload = handler.read_json(max_bytes=512 * 1024 if action == "cover/save" else 64 * 1024)
             if payload is None:
                 return True
             if action == "copy-and-assign":
@@ -2749,6 +2855,10 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
                 handler.send_json(200, service.featured_save(actor, payload))
             elif action == "featured/remove":
                 handler.send_json(200, service.featured_remove(actor, payload))
+            elif action == "cover/save":
+                handler.send_json(200, service.cover_save(actor, payload))
+            elif action == "cover/remove":
+                handler.send_json(200, service.cover_remove(actor, payload))
             elif action == "price":
                 handler.send_json(200, service.payment_service.set_price(actor, payload))
             elif action == "payments/orders":
@@ -2788,6 +2898,14 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
             handler.send_json(200, service.popular(actor))
         elif action == "featured":
             handler.send_json(200, service.featured_list(actor))
+        elif action == "covers/mine":
+            handler.send_json(200, service.covers_mine(actor))
+        elif action == "cover":
+            result = service.cover_read(actor, query.get("kind", [""])[0], query.get("id", [""])[0])
+            handler.reply(200, result["data"], result["content_type"], headers=(
+                ("Cache-Control", "private, max-age=86400"),
+                ("Content-Disposition", 'inline; filename="' + result["filename"] + '"'),
+            ))
         elif action == "reports":
             handler.send_json(200, service.list_problem_share_reports(actor))
         elif action == "collections":

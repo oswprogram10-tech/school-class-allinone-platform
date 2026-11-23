@@ -1,4 +1,21 @@
 /* 교사 자료 마켓플레이스 — public-home.css와 tokens.css의 --tg-* 토큰 사용. */
+/* MKCOVER: 종류 색 4개와 종이 바탕 2개. 자동 포스터(marketplace-poster.js)가 읽는 유일한 새 색이다. */
+:root {
+  --mk-kind-problem: #2f7a5c;
+  --mk-kind-game: #b8532f;
+  --mk-kind-material: #3566a8;
+  --mk-kind-content: #7a52a8;
+  --mk-paper: #f6efe0;
+  --mk-paper-grain: #c9bba0;
+}
+:root[data-theme="dark"] {
+  --mk-kind-problem: #5cc49b;
+  --mk-kind-game: #e58a63;
+  --mk-kind-material: #7fa8e6;
+  --mk-kind-content: #b898e6;
+  --mk-paper: #2b2823;
+  --mk-paper-grain: #4d463a;
+}
 .market-main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -54,6 +71,15 @@
 .market-meta .fit-chip:first-of-type { background: var(--tg-surface-2); color: var(--tg-text-muted); }
 .market-meta .payment-chip { background: var(--tg-warning-soft); color: var(--tg-warning); font-weight: 700; }
 .market-meta .library-chip { background: var(--tg-accent-soft); color: var(--tg-accent-text); font-weight: 700; }
+/* MKCOVER: 검색 카드 왼쪽의 작은 표지 칸(표지 또는 자동 포스터). 비율은 인라인 aspect-ratio로 미리 잡는다. */
+.market-card.has-cover { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; row-gap: 8px; align-content: start; }
+.market-card.has-cover > * { grid-column: 2; }
+.market-card.has-cover > .mk-card-cover { grid-column: 1; grid-row: 1 / span 5; align-self: start; }
+.mk-card-cover { width: 96px; border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); overflow: hidden; background: var(--mk-paper); }
+.mk-card-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mk-detail-cover { width: 132px; margin: 0 0 12px; border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); overflow: hidden; background: var(--mk-paper); }
+.mk-detail-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mine-row .mine-cover-actions { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
 .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .card-foot .when { font-size: .78rem; color: var(--tg-text-muted); }
 .mine-tag { font-size: .75rem; color: var(--tg-accent-text); font-weight: 700; }

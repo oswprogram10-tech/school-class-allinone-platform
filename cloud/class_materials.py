@@ -19,6 +19,7 @@ import threading
 
 
 from .identity import IdentityError
+from .marketplace_covers import drop_quietly
 from .marketplace_popular import MarketplacePopularStore
 
 logger = logging.getLogger(__name__)
@@ -713,6 +714,7 @@ class ClassMaterialsService:
             "withdrawn_at": now_iso,
             "updated_at": now_iso,
         })
+        drop_quietly(getattr(self, "cover_drop", None), "class_material", material_id)  # MKCOVER
         return {"id": material_id, "review_status": "withdrawn"}
 
     @staticmethod

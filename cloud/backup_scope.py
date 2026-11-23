@@ -423,6 +423,11 @@ EXCLUDED_RULES = (
                    note="daily computed popular ranking cache; recomputed from usage, never restored"),
     CollectionRule("marketplaceFeatured", (),
                    note="operator-curated marketplace picks; reviewer-managed, recreated by reviewers, never restored from a teacher backup"),
+    CollectionRule("marketplaceCovers", (),
+                   note="optional cover picture metadata of a shared material (MKCOVER); the cover bytes live under "
+                        "marketplace-covers/<uuid>.webp, which the per-teacher storage copy does not cover, so the "
+                        "document is excluded too. The shared material itself stays in the owner's backup and the "
+                        "teacher can add the cover again; no student data, never restored"),
     CollectionRule("gameUsageDaily", (),
                    note="operational per-teacher daily download counters and storage-commit guards; never replayed on restore"),
     CollectionRule("standards", (),
@@ -556,7 +561,7 @@ KNOWN_COLLECTIONS = (
     "teacherCollections", "teacherCollectionItems", "marketplaceCopyJobs",
     "marketplacePaymentOrders", "marketplaceEntitlements", "marketplacePaymentActiveOrders",
     "marketplacePaymentWebhooks",
-    "marketplaceUsage", "marketplacePopular", "marketplaceFeatured",
+    "marketplaceUsage", "marketplacePopular", "marketplaceFeatured", "marketplaceCovers",
     "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups", "teacherGameLibrary",
     "teacherVoiceFeedbacks", "uidMappings", "inquiryActivities", "inquiryExitTickets",
     "inquiryFiles", "inquiryGroupHistory", "inquiryGroupMembers", "inquiryGroupReflections",

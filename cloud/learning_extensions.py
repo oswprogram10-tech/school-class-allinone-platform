@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 
 from .identity import IdentityError, _digest, _email_key, _timestamp, grant_is_active
 from .marketplace import search_blob_from_fields
+from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
 from .assessment_data import REVIEW_KEYS, _compute_state, _date
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
@@ -3078,6 +3079,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         now = datetime.now(timezone.utc)
         ref.update({"status": "withdrawn", "withdrawn_at": now, "updated_at": now})
         self._create_audit(teacher_id, "problem_share_withdraw", "problem_share", share_id)
+        drop_quietly(getattr(self, "cover_drop", None), "problem", share_id)  # MKCOVER: cover goes with the share
         return {"id": share_id, "status": "withdrawn"}
 
     def _owned_problem(self, actor, problem_id):

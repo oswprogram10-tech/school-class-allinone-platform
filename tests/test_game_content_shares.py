@@ -492,7 +492,8 @@ class MarketplaceGameContentTests(GameContentTestBase):
         rows = [row for row in result["items"] if row["type"] == "game_content"]
         self.assertEqual(len(rows), 1)
         self.assertEqual(set(rows[0]), {"type", "id", "title", "description", "subject", "grade_band", "tags",
-                                        "game_id", "kind", "bytes", "published_at", "is_owner"})
+                                        "game_id", "kind", "bytes", "published_at", "is_owner", "cover"})
+        self.assertIsNone(rows[0]["cover"])  # MKCOVER: the row always carries the cover key, empty without one
         self.assertEqual((rows[0]["id"], rows[0]["game_id"], rows[0]["is_owner"]), (share_id, RUNNER, False))
         self.assertIn(problem_id, [row["id"] for row in result["items"]])
         only = self.market.search(TEACHER_A, {"type": ["game_content"], "q": ["덧셈"]})["items"]

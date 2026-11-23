@@ -1,0 +1,49 @@
+/* MKCOVER: 표지 고르기 대화 상자와 공유 화면의 '표지 그림(선택)' 칸.
+   색은 모두 공유 --tg-* 토큰을 쓴다(교사 화면·게임 관제실·마켓플레이스 어디서나 같은 값). 새 색 없음. */
+.mkc-dialog { border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius); padding: 0; max-width: 860px; width: min(860px, calc(100vw - 24px)); max-height: min(90vh, 960px); background: var(--tg-surface); color: var(--tg-text); font-family: var(--tg-font, inherit); }
+.mkc-dialog::backdrop { background: color-mix(in srgb, var(--tg-text) 45%, transparent); }
+.mkc-dialog * { box-sizing: border-box; }
+.mkc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--tg-line); position: sticky; top: 0; background: var(--tg-surface); z-index: 1; }
+.mkc-head h2 { margin: 0; font-size: 1.15rem; }
+.mkc-body { padding: 16px 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.mkc-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.mkc-cols > * { min-width: 0; }
+.mkc-btn { min-height: 44px; padding: 8px 16px; border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius-pill); background: transparent; color: var(--tg-text); font: inherit; font-weight: 600; cursor: pointer; }
+.mkc-btn:hover { background: var(--tg-surface-2); }
+.mkc-btn:focus-visible, .mkc-frame:focus-visible, .mkc-choice input:focus-visible, .mkc-file input:focus-visible { outline: 3px solid var(--tg-focus); outline-offset: 2px; }
+.mkc-btn.primary { background: var(--tg-accent); border-color: var(--tg-accent); color: var(--tg-on-accent); }
+.mkc-btn.danger { border-color: var(--tg-danger); color: var(--tg-danger); }
+.mkc-btn[disabled] { opacity: .55; cursor: not-allowed; }
+.mkc-file { display: grid; gap: 6px; font-weight: 600; }
+.mkc-file input { width: 100%; max-width: 100%; }
+.mkc-modes { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0; padding: 0; border: 0; }
+.mkc-modes legend { padding: 0; margin-bottom: 4px; color: var(--tg-text-muted); font-size: .88rem; font-weight: 700; }
+.mkc-choice { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.mkc-choice input { width: 20px; height: 20px; margin: 0; }
+.mkc-stage-wrap { display: grid; justify-items: center; gap: 8px; padding: 10px; border: 1px dashed var(--tg-line-strong); border-radius: var(--tg-radius-sm); background: var(--tg-surface-2); min-height: 160px; align-content: center; }
+.mkc-stage { position: relative; line-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mkc-stage canvas { display: block; }
+.mkc-frame { position: absolute; border: 2px solid var(--tg-accent); border-radius: 4px; box-shadow: 0 0 0 9999px color-mix(in srgb, var(--tg-text) 45%, transparent); cursor: grab; touch-action: none; }
+.mkc-frame:active { cursor: grabbing; }
+.mkc-hint { margin: 0; color: var(--tg-text-muted); font-size: .86rem; line-height: 1.5; }
+.mkc-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mkc-preview { display: grid; gap: 6px; justify-items: center; align-content: start; margin: 0; font-size: .86rem; color: var(--tg-text-muted); text-align: center; }
+.mkc-preview canvas, .mkc-preview .mkc-empty { width: 100%; max-width: 150px; border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); background: var(--tg-surface-2); }
+.mkc-preview .mkc-empty { display: grid; place-items: center; padding: 10px; font-size: .8rem; line-height: 1.4; }
+.mkc-rights { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); }
+.mkc-rights label { display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.mkc-rights input { width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 auto; }
+.mkc-status { min-height: 1.4em; margin: 0; font-weight: 600; color: var(--tg-text-muted); }
+.mkc-status.error { color: var(--tg-danger); }
+.mkc-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.mkc-field { display: grid; gap: 8px; margin: 10px 0; padding: 12px; border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); }
+.mkc-field-title { font-weight: 700; }
+.mkc-field-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mkc-field img { display: block; width: 72px; border: 1px solid var(--tg-line); border-radius: 8px; }
+@media (max-width: 640px) {
+  .mkc-dialog { width: calc(100vw - 16px); max-height: 96vh; }
+  .mkc-cols { grid-template-columns: minmax(0, 1fr); }
+  .mkc-body { padding: 12px 12px 16px; }
+  .mkc-actions .mkc-btn { flex: 1 1 140px; }
+}
+@media (prefers-reduced-motion: reduce) { .mkc-frame { transition: none; } }
