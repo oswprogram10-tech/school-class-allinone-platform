@@ -5381,14 +5381,17 @@ async function weeklyCalendarView(parent) {
     : '내가 받은 과제와 내 학급의 게시 일정·시간표만 표시합니다.',{className:'week-calendar-scope'});
   const controls = el('div',null,{className:'week-calendar-controls',role:'group',ariaLabel:'달력 주 이동'});
   const previous = button('이전 주',()=>{
+    if (teacherCal && calView === 'year') { moveYear(-1); return; }
     if (teacherCal && calView === 'month') { moveMonth(-1); return; }
     weekOffset -= 1;renderView();
   },true);
   const today = button('이번 주',()=>{
+    if (teacherCal && calView === 'year') { moveYear(0); return; }
     if (teacherCal && calView === 'month') { moveMonth(0); return; }
     weekOffset = 0;renderView();
   },true);
   const next = button('다음 주',()=>{
+    if (teacherCal && calView === 'year') { moveYear(1); return; }
     if (teacherCal && calView === 'month') { moveMonth(1); return; }
     weekOffset += 1;renderView();
   });
@@ -5410,12 +5413,12 @@ async function weeklyCalendarView(parent) {
   const monthView = teacherCal ? el('div',null,{className:'tcal-month-view'}) : null;
   const monthGrid = teacherCal ? el('div',null,{className:'tcal-month-host'}) : null;
   const side = teacherCal ? el('section',null,{className:'tcal-side'}) : null;
-  const yearNote = teacherCal ? el('p','연간 보기는 준비 중입니다',{className:'tcal-year-note'}) : null;
+  const yearView = teacherCal ? el('div',null,{className:'tcal-year-view'}) : null;
   if (teacherCal) {
     monthView.hidden = true;
-    yearNote.hidden = true;
+    yearView.hidden = true;
     add(monthView,monthGrid,side);
-    add(box,intro,scope,buildCalSwitch(),controls,legend,timetable,summary,grid,monthView,yearNote,editor,notes,refreshButton);
+    add(box,intro,scope,buildCalSwitch(),controls,legend,timetable,summary,grid,monthView,yearView,editor,notes,refreshButton);
   } else add(box,intro,scope,controls,legend,timetable,summary,grid,editor,notes,refreshButton);
 
   function parseSchedule(value) {
@@ -5809,7 +5812,7 @@ async function weeklyCalendarView(parent) {
     return Math.round((weeklyCalendarWeekStart(day).getTime() - base.getTime()) / 604800000);
   }
   function fadeIn() {
-    [timetable,grid,monthView,yearNote].forEach(node => {
+    [timetable,grid,monthView,yearView].forEach(node => {
       if (!node || node.hidden) return;
       node.classList.remove('tcal-fade');
       void node.offsetWidth;
@@ -5820,10 +5823,19 @@ async function weeklyCalendarView(parent) {
     if (!teacherCal || next === calView) return;
     const now = new Date();
     if (calView === 'week') {
-      // Week to month or year: the month that holds the Monday of the week being viewed.
+      // Week to month or year: the month that holds the Monday of the week being viewed
+      // (for the year, that month sits in the school year being shown).
       const monday = weeklyCalendarWeekStart(now);
       monday.setDate(monday.getDate() + weekOffset * 7);
       cursor = new Date(monday.getFullYear(),monday.getMonth(),1);
+      selectedDay = null;
+      selectedBar = '';
+    } else if (next === 'year') {
+      // Month to year: the school year that holds the month being viewed (cursor already is that month).
+      selectedDay = null;
+      selectedBar = '';
+    } else if (calView === 'year' && next === 'month') {
+      // Year to month through the switch: the month of the cursor.
       selectedDay = null;
       selectedBar = '';
     } else if (next === 'week') {
@@ -5844,6 +5856,24 @@ async function weeklyCalendarView(parent) {
     selectedBar = '';
     renderView();
   }
+  function moveYear(step) {
+    // The cursor always stays a month of the school year on screen, so one year is exactly 12 months.
+    const now = new Date();
+    cursor = step === 0 ? new Date(now.getFullYear(),now.getMonth(),1) : new Date(cursor.getFullYear() + step,cursor.getMonth(),1);
+    selectedDay = null;
+    selectedBar = '';
+    renderView();
+  }
+  function openMonthOf(year,month,day) {
+    cursor = new Date(year,month,1);
+    selectedDay = day ? new Date(day.getFullYear(),day.getMonth(),day.getDate()) : null;
+    selectedBar = '';
+    focusKey = day ? weeklyCalendarDayKey(day) : '';
+    calView = 'month';
+    saveCalView('month');
+    renderView();
+    fadeIn();
+  }
   function openWeekOf(day) {
     weekOffset = weekOffsetFor(day);
     calView = 'week';
@@ -5856,15 +5886,17 @@ async function weeklyCalendarView(parent) {
     if (!teacherCal) { renderWeek(); return; }
     const isWeek = calView === 'week';
     const isMonth = calView === 'month';
-    controls.hidden = calView === 'year';
-    summary.hidden = calView === 'year';
+    const isYear = calView === 'year';
+    controls.hidden = false;
+    summary.hidden = false;
     timetable.hidden = !isWeek;
     grid.hidden = !isWeek;
     monthView.hidden = !isMonth;
-    yearNote.hidden = calView !== 'year';
-    previous.textContent = isMonth ? '이전 달' : '이전 주';
-    today.textContent = isMonth ? '이번 달' : '이번 주';
-    next.textContent = isMonth ? '다음 달' : '다음 주';
+    yearView.hidden = !isYear;
+    if (!isYear) yearView.replaceChildren();
+    previous.textContent = isYear ? '이전 학년도' : isMonth ? '이전 달' : '이전 주';
+    today.textContent = isYear ? '이번 학년도' : isMonth ? '이번 달' : '이번 주';
+    next.textContent = isYear ? '다음 학년도' : isMonth ? '다음 달' : '다음 주';
     calItems.forEach(item => {
       const on = item.dataset.view === calView;
       item.setAttribute('aria-checked',on ? 'true' : 'false');
@@ -5872,7 +5904,7 @@ async function weeklyCalendarView(parent) {
     });
     if (isWeek) renderWeek();
     else if (isMonth) renderMonthView();
-    else notes.replaceChildren();
+    else renderYearView();
   }
   function renderMonthView() {
     const year = cursor.getFullYear(), month = cursor.getMonth();
@@ -5916,6 +5948,37 @@ async function weeklyCalendarView(parent) {
     });
     focusKey = '';
     renderSide();
+    renderMonthNotes();
+  }
+  function renderYearView() {
+    const schoolYear = teacherCal.schoolYearOf(cursor);
+    range.textContent = schoolYear + '학년도 (' + schoolYear + '년 3월 – ' + (schoolYear + 1) + '년 2월)';
+    const from = new Date(schoolYear,2,1).getTime(), to = new Date(schoolYear + 1,2,1).getTime();
+    const yearEvents = events.filter(event => event.when.getTime() >= from && event.when.getTime() < to);
+    const countOf = kind => yearEvents.filter(event => event.kind === kind).length;
+    summary.textContent = loading
+      ? '저장된 일정을 확인하는 중입니다.'
+      : '이번 학년도 저장된 일정 ' + yearEvents.length + '개 · 과제 시작 ' + countOf('assignment-start') + ' · 과제 마감 ' + countOf('assignment-due')
+        + ' · 일반 과제 마감 ' + countOf('task-due') + ' · 알림장 ' + countOf('announcement')
+        + ' · 게임 일정 ' + countOf('schedule-game') + ' · 탐구 일정 ' + countOf('schedule-inquiry')
+        + ' · 활동 일정 ' + countOf('schedule-activity') + ' · 주간 시간표 ' + scheduleEntries.filter(entry => entry.kind === 'timetable').length + '칸';
+    teacherCal.renderYear(yearView,{
+      schoolYear, events: loading ? [] : events, today: new Date(), focusKey, el,
+      onOpenMonth: (year,month) => openMonthOf(year,month,null),
+      onOpenDay: day => openMonthOf(day.getFullYear(),day.getMonth(),day),
+      onMoveYear: (step,day) => {
+        // Keyboard past the first or last day, or Page Up/Down: the neighbouring school year, same day in focus.
+        cursor = new Date(cursor.getFullYear() + step,cursor.getMonth(),1);
+        selectedDay = null;
+        selectedBar = '';
+        focusKey = weeklyCalendarDayKey(day);
+        renderView();
+      },
+    });
+    focusKey = '';
+    renderMonthNotes();
+  }
+  function renderMonthNotes() {
     notes.replaceChildren();
     if (loading) return;
     if (errors.length) {

@@ -534,19 +534,176 @@ test('CALMONTH keyboard: arrows rove, the month edge turns the page, Enter picks
   assert.equal(monthGrid(h)['aria-label'], monthLabel(1));
 });
 
-test('CALMONTH 년 shows only a placeholder for now and is remembered', async () => {
+// ---- CALYEAR: teacher school-year view ----
+function schoolYearNow(offset = 0) {
+  const now = new Date();
+  return (now.getMonth() >= 2 ? now.getFullYear() : now.getFullYear() - 1) + offset;
+}
+function yearGrids(h) { return byRole(h, 'grid'); }
+function yearTitle(h) { return withClass(h, 'tcal-year-title')[0].textContent; }
+const yearFixture = {
+  ...monthFixture,
+  schedules: [
+    { id: 'g1', class_id: 'c1', class_name: '1반', kind: 'game', title: '분류 게임', starts_at: monthAt(12, 10) },
+    { id: 'i1', class_id: 'c1', class_name: '1반', kind: 'inquiry', title: '물의 여행', starts_at: monthAt(12, 13) },
+  ],
+};
+
+test('CALYEAR 년 draws the twelve months of the school year and is remembered', async () => {
   const storage = memoryStorage();
-  const h = await openCalendar({ ...monthFixture, storage });
+  const h = await openCalendar({ ...yearFixture, storage });
   await buttonByText(h, '년').onclick();
+  const year = schoolYearNow();
   assert.equal(storage.store[VIEW_KEY], 'year');
-  const note = withClass(h, 'tcal-year-note')[0];
-  assert.equal(note.hidden, false);
-  assert.equal(note.textContent, '연간 보기는 준비 중입니다');
-  assert.equal(monthGrid(h), undefined);
+  assert.equal(yearGrids(h).length, 12, 'one role=grid per small month');
+  assert.equal(yearGrids(h)[0]['aria-label'], year + '년 3월');
+  assert.equal(yearGrids(h)[11]['aria-label'], (year + 1) + '년 2월');
+  assert.equal(yearTitle(h), year + '학년도');
+  assert.equal(nodes(h, 'week-calendar-range')[0].textContent, year + '학년도 (' + year + '년 3월 – ' + (year + 1) + '년 2월)');
+  assert.ok(buttonByText(h, '이전 학년도') && buttonByText(h, '이번 학년도') && buttonByText(h, '다음 학년도'));
+  assert.equal(buttonByText(h, '이전 주'), undefined);
+  assert.ok(nodes(h, 'week-calendar-summary')[0].textContent.startsWith('이번 학년도 저장된 일정 '));
   assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, true);
+  assert.equal(withClass(h, 'tcal-year-view')[0].hidden, false);
+  assert.equal(withClass(h, 'tcal-year-note').length, 0, 'the placeholder is gone');
+  assert.deepEqual(byRole(h, 'radio').map(node => node['aria-checked']), ['false', 'false', 'true']);
+  const names = withClass(h, 'tcal-ymonth-name').map(node => node.textContent);
+  assert.equal(names.length, 12);
+  assert.equal(names[0], '3월');
+  assert.equal(names[10], (year + 1) + '년 1월');
+  assert.equal(names[11], (year + 1) + '년 2월');
   await buttonByText(h, '주').onclick();
-  assert.equal(note.hidden, true);
+  assert.equal(withClass(h, 'tcal-year-view')[0].hidden, true);
   assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, false);
+});
+
+test('CALYEAR the remembered 년 opens the year first', async () => {
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('year') });
+  assert.equal(yearGrids(h).length, 12);
+  assert.equal(yearTitle(h), schoolYearNow() + '학년도');
+  assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, true);
+});
+
+test('CALYEAR the school-year buttons move by one year and 이번 학년도 comes back', async () => {
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('year') });
+  await buttonByText(h, '다음 학년도').onclick();
+  assert.equal(yearTitle(h), schoolYearNow(1) + '학년도');
+  await buttonByText(h, '다음 학년도').onclick();
+  assert.equal(yearTitle(h), schoolYearNow(2) + '학년도');
+  await buttonByText(h, '이전 학년도').onclick();
+  assert.equal(yearTitle(h), schoolYearNow(1) + '학년도');
+  await buttonByText(h, '이번 학년도').onclick();
+  assert.equal(yearTitle(h), schoolYearNow() + '학년도');
+});
+
+test('CALYEAR a month name opens that month; the day buttons have reading names', async () => {
+  const storage = memoryStorage('year');
+  const h = await openCalendar({ ...yearFixture, storage });
+  const year = schoolYearNow();
+  const nameButton = withClass(h, 'tcal-ymonth-name')[0];
+  assert.ok(/^3월, 일정 \d+개$/.test(nameButton['aria-label']));
+  const now = new Date();
+  const thisMonthName = withClass(h, 'tcal-ymonth-name').find(node => node['aria-label'].replace(/^\d+년 /, '').startsWith((now.getMonth() + 1) + '월, '));
+  assert.ok(thisMonthName['aria-label'].endsWith('개'));
+  const twelfth = dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 12));
+  assert.equal(twelfth['aria-label'], (now.getMonth() + 1) + '월 12일, 일정 2개');
+  assert.equal(dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 11))['aria-label'], (now.getMonth() + 1) + '월 11일', 'an empty day is still a button');
+  await nameButton.onclick();
+  assert.equal(storage.store[VIEW_KEY], 'month');
+  assert.equal(yearGrids(h).length, 1);
+  assert.equal(monthGrid(h)['aria-label'], year + '년 3월');
+  assert.equal(withClass(h, 'tcal-year-view')[0].hidden, true);
+  assert.equal(withClass(h, 'tcal-month-view')[0].hidden, false);
+  assert.ok(buttonByText(h, '이전 달'));
+});
+
+test('CALYEAR a January name opens that January of the next calendar year', async () => {
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('year') });
+  const year = schoolYearNow();
+  await buttonByText(h, (year + 1) + '년 1월').onclick();
+  assert.equal(monthGrid(h)['aria-label'], (year + 1) + '년 1월');
+});
+
+test('CALYEAR a day opens its month with that day picked', async () => {
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('year') });
+  const now = new Date();
+  await dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 12)).onclick();
+  assert.equal(monthGrid(h)['aria-label'], monthLabel());
+  assert.equal(withClass(h, 'tcal-side-title')[0].textContent.startsWith((now.getMonth() + 1) + '월 12일 ('), true);
+  assert.equal(dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 12))['tabindex'], '0');
+});
+
+test('CALYEAR dots follow the legend order, at most three, and the legend colour classes', async () => {
+  const h = await openCalendar({ ...yearFixture, assignments: [
+    ...monthFixture.assignments,
+    { id: 'a9', class_id: 'c1', title: '같은 날 둘', state: 'active', starts_at: monthAt(12, 8), due_at: monthAt(12, 17) },
+  ], storage: memoryStorage('year') });
+  const now = new Date();
+  const button = dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 12));
+  const dots = all(button).filter(node => String(node.className).startsWith('tcal-ydot '));
+  assert.deepEqual(dots.map(node => node.className), ['tcal-ydot tcal-dot-assignment-start', 'tcal-ydot tcal-dot-assignment-due', 'tcal-ydot tcal-dot-schedule-game'],
+    '4 kinds (start, due, game, inquiry) show only the first three');
+  const eighth = dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 20));
+  assert.equal(all(eighth).filter(node => String(node.className).startsWith('tcal-ydot ')).length, 1, 'five tasks of one kind are one dot');
+});
+
+test('CALYEAR today is marked and other-month cells are empty', async () => {
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('year') });
+  const now = new Date();
+  const today = dayButton(h, keyOf(now.getFullYear(), now.getMonth(), now.getDate()));
+  assert.equal(today.classList.contains('is-today'), true);
+  const blanks = withClass(h, 'tcal-ycell').filter(node => node.classList.contains('is-blank'));
+  assert.ok(blanks.length > 0);
+  assert.ok(blanks.every(node => node.children.length === 0 && node.textContent === ''));
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (yesterday.getMonth() === now.getMonth() || schoolYearNow() === (yesterday.getMonth() >= 2 ? yesterday.getFullYear() : yesterday.getFullYear() - 1)) {
+    const past = dayButton(h, keyOf(yesterday.getFullYear(), yesterday.getMonth(), yesterday.getDate()));
+    assert.equal(past.classList.contains('is-past'), true);
+  }
+});
+
+test('CALYEAR keyboard: arrows rove, the month end hands over, Page Up/Down change the year, Enter opens', async () => {
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('year') });
+  const year = schoolYearNow();
+  const grid = withClass(h, 'tcal-year-grid')[0];
+  const press = (key, date) => grid.onkeydown({ key, target: { dataset: { date } }, preventDefault() {} });
+  assert.equal(dayButton(h, keyOf(year, 2, 1))['tabindex'], '0', 'each month grid has one tab stop');
+  press('ArrowRight', keyOf(year, 2, 1));
+  assert.equal(dayButton(h, keyOf(year, 2, 2))['tabindex'], '0');
+  assert.equal(dayButton(h, keyOf(year, 2, 1))['tabindex'], '-1');
+  press('ArrowRight', keyOf(year, 2, 31));
+  assert.equal(dayButton(h, keyOf(year, 3, 1))['tabindex'], '0', 'past the last day goes on to the next month grid');
+  press('ArrowLeft', keyOf(year, 3, 1));
+  assert.equal(dayButton(h, keyOf(year, 2, 31))['tabindex'], '0');
+  press('ArrowDown', keyOf(year, 2, 10));
+  assert.equal(dayButton(h, keyOf(year, 2, 17))['tabindex'], '0');
+  press('PageDown', keyOf(year, 5, 15));
+  assert.equal(yearTitle(h), (year + 1) + '학년도');
+  press('PageUp', keyOf(year + 1, 5, 15));
+  assert.equal(yearTitle(h), year + '학년도');
+  press('ArrowRight', keyOf(year + 1, 1, new Date(year + 1, 2, 0).getDate()));
+  assert.equal(yearTitle(h), (year + 1) + '학년도', 'past the last day of February opens the next school year');
+  press('Enter', keyOf(year + 1, 2, 1));
+  assert.equal(monthGrid(h)['aria-label'], (year + 1) + '년 3월');
+});
+
+test('CALYEAR month to year keeps the school year of the month; week to year uses the Monday', async () => {
+  const now = new Date();
+  const h = await openCalendar({ ...yearFixture, storage: memoryStorage('month') });
+  const toJanuary = (12 - now.getMonth()) % 12 || 12;
+  for (let step = 0; step < toJanuary; step += 1) await buttonByText(h, '다음 달').onclick();
+  const january = new Date(now.getFullYear(), now.getMonth() + toJanuary, 1);
+  assert.equal(january.getMonth(), 0);
+  await buttonByText(h, '년').onclick();
+  assert.equal(yearTitle(h), (january.getFullYear() - 1) + '학년도', 'January belongs to the school year before');
+  await buttonByText(h, '월').onclick();
+  assert.equal(monthGrid(h)['aria-label'], monthLabel(toJanuary), 'the month switch goes back to the month of the cursor');
+  const w = await openCalendar({ ...yearFixture, storage: memoryStorage() });
+  for (let step = 0; step < 60; step += 1) await buttonByText(w, '다음 주').onclick();
+  const monday = weekStart();
+  monday.setDate(monday.getDate() + 60 * 7);
+  await buttonByText(w, '년').onclick();
+  assert.equal(yearTitle(w), (monday.getMonth() >= 2 ? monday.getFullYear() : monday.getFullYear() - 1) + '학년도');
 });
 
 test('CALMONTH week to month uses the Monday of the viewed week', async () => {
