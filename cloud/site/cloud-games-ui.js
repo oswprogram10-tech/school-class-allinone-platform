@@ -9,8 +9,11 @@
     library: ['내 게임', '설치 상태와 버전을 확인하고 게임을 관리해요.'],
     manage: ['공유·관리', '게임 자료를 공유하거나 제작한 게임을 제출해요.']
   };
+  let currentTab = 'operation';
   function activate(name, updateHash = false) {
     if (!Object.hasOwn(titles, name)) name = 'operation';
+    const previous = currentTab;
+    currentTab = name;
     for (const tab of tabs) {
       const active = tab.dataset.consoleTab === name;
       tab.setAttribute('aria-selected', String(active));
@@ -20,6 +23,8 @@
     document.getElementById('console-title').textContent = titles[name][0];
     document.getElementById('console-subtitle').textContent = titles[name][1];
     if (updateHash) history.replaceState(null, '', location.pathname + location.search + '#' + name);
+    // GMHALL: the corridor (games-hall.js) listens to this to know when the operation tab is entered or left.
+    try { document.dispatchEvent(new CustomEvent('gameconsole:tab', { detail: { name, previous } })); } catch { /* no CustomEvent: the tab is already switched */ }
   }
   function fromHash() {
     let id = '';
@@ -60,6 +65,7 @@
   fromHash();
   window.GameConsoleUI = {
     activate, closeRoom,
+    current: () => currentTab,
     openRoom(title) {
       document.getElementById('game-room-title').textContent = title + ' · 학생 참여 정보';
       if (roomDialog.open) return;

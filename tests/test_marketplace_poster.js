@@ -110,6 +110,20 @@ test('colors: four kind colors and two paper colors per theme; no other hex is a
   for (const name of names) assert.ok(source.includes(name), name + ' is read by the poster');
 });
 
+test('GMHALL corridor variant: the three game kinds, their labels, and no color of its own', () => {
+  assert.deepEqual(Object.keys(poster.HALL_LABEL), ['together', 'browser', 'content']);
+  assert.equal(poster.HALL_LABEL.together, '함께 하는 게임');
+  assert.equal(poster.hallKindOf({ hall_kind: 'content' }), 'content');
+  assert.equal(poster.hallKindOf({ hall_kind: 'nope' }), 'browser', 'an unknown kind falls back to the browser game');
+  assert.equal(poster.hallKindOf(null), 'browser');
+  const source = fs.readFileSync(path.join(site, 'marketplace-poster.js'), 'utf8');
+  assert.match(source, /opts\.theme === 'corridor'/, 'the corridor theme is a branch at the start of draw');
+  for (const name of ['--hall-kind-together', '--hall-kind-browser', '--hall-kind-content', '--hall-black']) assert.ok(source.includes(name), name + ' is read from the stylesheet');
+  // The other variants keep their way: ratio and marketplace kinds are untouched by the new variant.
+  assert.deepEqual(poster.ratio({ type: 'game', title: '짧은 제목' }), { w: 4, h: 5 });
+  assert.equal(poster.KIND_LABEL.game, '게임');
+});
+
 test('the public home styles are untouched by this card', () => {
   const home = fs.readFileSync(path.join(site, 'public-home.css'), 'utf8');
   assert.doesNotMatch(home, /--mk-/);

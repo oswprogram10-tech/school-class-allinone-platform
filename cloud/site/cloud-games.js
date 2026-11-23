@@ -1,5 +1,15 @@
 'use strict';
 const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);
+// GMHALL: the corridor screen (games-hall.js) calls this console's own room functions through this small export.
+// It only hands over the same start / stop / QR / refresh functions the buttons below use; nothing here changes what a button does.
+const hallListeners=new Set(),hallWaiters=[];let hallDone=false;
+const hallOps=window.CloudGamesOps={
+ attached:false,
+ subscribe(fn){hallListeners.add(fn);return()=>hallListeners.delete(fn);},
+ whenReady(){return hallDone?Promise.resolve(hallOps.attached):new Promise(resolve=>hallWaiters.push(resolve));},
+};
+function hallSettle(ok){hallOps.attached=ok;hallDone=true;for(const resolve of hallWaiters.splice(0))resolve(ok);}
+function hallEmit(){for(const fn of [...hallListeners]){try{fn();}catch(e){console.warn(e);}}}
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 const note=text=>{document.getElementById('console-feedback').hidden=!text;document.getElementById('notice').textContent=text;};
 async function call(path,body){const r=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await r.json();}catch{d={};}if(!r.ok)throw Error(d.error||'요청을 완료하지 못했습니다.');return d;}
@@ -159,7 +169,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  const sharePublish=document.getElementById('share-publish'),sharedGrid=document.getElementById('shared-games'),shareDetailBox=document.getElementById('share-detail'),mySharesGrid=document.getElementById('my-shares'),searchBox=document.getElementById('share-search');
  const submissionForm=document.getElementById('submission-form'),mySubmissionsGrid=document.getElementById('my-submissions'),submissionDetailBox=document.getElementById('submission-detail'),reviewSection=document.getElementById('submission-review-section'),reviewGrid=document.getElementById('review-submissions');
  const reportSection=document.getElementById('share-report-review-section'),reportGrid=document.getElementById('share-report-review');
- if(user?.role!=='teacher'){document.getElementById('login-required').hidden=false;note('온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.');return;}
+ if(user?.role!=='teacher'){document.getElementById('login-required').hidden=false;note('온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.');hallSettle(false);return;}
  dashboard.hidden=false;grid.hidden=false;
  let classes=[],catalog=[],status={games:[]},classId='',shares=[],myShares=[],activeDetail=null,searchInput=null;
  let submissions=[],reviewSubmissions=[],shareReports=[],isReviewer=false,activeSubmission=null,submissionPreview=null,submissionFile=null;
@@ -286,7 +296,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  async function refreshShares(){
   try{shares=(await call('/api/games/shares')).shares||[];}catch(e){note(e.message);shares=[];}
   try{myShares=(await call('/api/games/shares/mine')).shares||[];}catch(e){myShares=[];}
-  updateMetadataFilters();renderDiscovery();renderShareLists();
+  updateMetadataFilters();renderDiscovery();renderShareLists();hallEmit();
  }
  async function refreshSubmissions(){
   try{
@@ -335,15 +345,21 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const form=document.createElement('form');form.action=target.href;form.method='POST';const input=document.createElement('input');input.type='hidden';input.name='token';input.value=ticket.token;form.append(input);document.body.append(form);form.submit();
   }
  }
- function renderGames(){
-  grid.replaceChildren();const activeGrid=document.getElementById('active-games');activeGrid.replaceChildren();
-  const available=(status.games||[]).filter(game=>game.is_builtin||game.module_status==='installed');
-  const roomClassId=classId;
-  const environmentIssue=game=>game.runtime_type==='bundled-engine'&&game.engine_configured!==true
+ const environmentIssue=game=>game.runtime_type==='bundled-engine'&&game.engine_configured!==true
    ?'이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.'
    :game.runtime_type==='server'&&game.server_games_enabled!==true
     ?'이 서버에서 서버형 게임 실행(THINKGROW_SERVER_GAMES_ENABLED)이 켜져 있지 않습니다.'
     :'';
+ // Room start and stop, shared by the buttons below and by the corridor (same calls, same refresh, same QR dialog).
+ async function startRoom(game,roomClassId){
+  await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
+  if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}
+ }
+ async function stopRoom(game,roomClassId){await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:roomClassId});await refreshStatus();note('게임 방을 닫았습니다.');}
+ function renderGames(){
+  grid.replaceChildren();const activeGrid=document.getElementById('active-games');activeGrid.replaceChildren();
+  const available=(status.games||[]).filter(game=>game.is_builtin||game.module_status==='installed');
+  const roomClassId=classId;
   for(const game of available){
    const title=game.title||game.id,active=Boolean(roomClassId&&game.running),issue=environmentIssue(game);
    const box=node('section');box.className='card game-tile console-game';box.id='console-game-'+game.id;box.append(gameCover(title));
@@ -364,8 +380,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      if(game.engine_retired)buttons.append(node('p','이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.'));
      else if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
     }else buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
-     await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
-     if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}
+     await startRoom(game,roomClassId);
      note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');
     },'primary'));
    }else buttons.append(node('p','게임 방을 만들려면 학급을 선택해 주세요.'));
@@ -379,10 +394,9 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    if(roomClassId){
     if(active&&!game.content_mode&&!game.engine_retired)more.append(action('학급 방 다시 열기 · QR 새로 만들기',async()=>{
      if(!await appConfirm('참여 QR과 코드를 다시 발급할까요? 이전 참여 정보는 더 이상 사용할 수 없습니다.',{okLabel:'다시 발급',danger:true}))return;
-     await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
-     if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}
+     await startRoom(game,roomClassId);
     }));
-    if(active)more.append(action('방 닫기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:roomClassId});await refreshStatus();note('게임 방을 닫았습니다.');},'danger-action'));
+    if(active)more.append(action('방 닫기',()=>stopRoom(game,roomClassId),'danger-action'));
     more.append(action('학급 연결 해제',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/release',{class_id:roomClassId});await refreshStatus();note('학급 연결을 해제했습니다. 다음 시작에서 다른 학급을 선택할 수 있습니다.');},'danger-action'));
     if(Number.isInteger(game.sdk_major)){
      const sdkResults=node('div');sdkResults.setAttribute('aria-live','polite');sdkResults.className='sdk-results';
@@ -1052,11 +1066,46 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    else {activeDetail=null;shareDetailBox.replaceChildren(node('p','이 공유 게임은 철회되었거나 더 이상 제공되지 않습니다.'));}
   }
  }
- function render(){renderGames();renderDiscovery();renderShareLists();renderSubmissions();renderReviewSubmissions();}
+ function render(){renderGames();renderDiscovery();renderShareLists();renderSubmissions();renderReviewSubmissions();hallEmit();}
+ // GMHALL: what the corridor needs to know about the games of the selected class, and the room actions it may call.
+ function hallGames(){
+  const roomClassId=classId;
+  return (status.games||[]).filter(game=>game.is_builtin||game.module_status==='installed').map(game=>{
+   const active=Boolean(roomClassId&&game.running),issue=environmentIssue(game);
+   const share=game.shared_share_id?shares.find(item=>item.id===game.shared_share_id):null;
+   const entry=catalog.find(item=>item.id===(game.catalog_id||game.source_module_id));
+   const pick=key=>String(game[key]||share?.[key]||entry?.[key]||'');
+   return {
+    id:game.id,title:game.title||game.id,mode:gameMode(game),running:active,roomCode:active?String(game.room_code||''):'',
+    participants:active&&Number.isFinite(game.participant_count)?game.participant_count:null,
+    isBuiltin:Boolean(game.is_builtin),runtimeType:game.runtime_type||'',contentMode:Boolean(game.content_mode),issue,
+    preparing:!active&&!issue&&Boolean(game.is_builtin)&&!game.content_mode&&!['bundled-engine','server'].includes(game.runtime_type)&&!game.studentPath,
+    retired:Boolean(game.engine_retired),canTeacherLaunch:!game.engine_retired&&(game.runtime_type==='server'||engines.has(game.id)),
+    version:game.version?String(game.version):'',description:pick('description'),subject:pick('subject'),grade:pick('grade_band'),
+    lastOpenedAt:String(game.last_started_at||game.last_opened_at||''),
+    cover:share&&share.cover&&Number(share.cover.w)>0?{shareId:share.id,...share.cover}:null,
+   };
+  });
+ }
+ function hallTotal(){
+  const builtins=status.builtin_catalog||(status.games||[]).filter(item=>item.is_builtin);
+  return new Set([...builtins.map(item=>'b:'+item.id),...catalog.map(item=>'c:'+item.id),...shares.map(item=>'s:'+item.id)]).size;
+ }
+ const hallFind=id=>(status.games||[]).find(item=>item.id===id);
+ Object.assign(hallOps,{
+  snapshot(){return {classId,classes:classes.map(item=>({id:item.id,name:item.name})),games:hallGames(),total:hallTotal()};},
+  async start(id){const game=hallFind(id);if(!game||!classId)throw Error('게임 방을 만들려면 학급을 선택해 주세요.');await startRoom(game,classId);note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');},
+  async stop(id){const game=hallFind(id);if(game&&classId)await stopRoom(game,classId);},
+  showRoom(id){const game=hallFind(id);if(game)openRoomInfo(game);},
+  async launch(id){const game=hallFind(id);if(game&&classId)await launchTeacher(game,classId);},
+  refresh:()=>refreshStatus(),refreshReport:()=>refreshGameReport(),say:note,
+  async guard(fn){try{await fn();}catch(e){note(e.message);}},
+ });
  try{catalog=(await call('/api/games/catalog')).catalog||[];}catch(e){note(e.message);}
  mountSubmissionForm();
  await refreshStatus();
  await refreshShares();
+ hallSettle(true);
  await refreshSubmissions();
  if(['#share','#server-submissions'].includes(location.hash))setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}),0);
 })().catch(e=>note(e.message));

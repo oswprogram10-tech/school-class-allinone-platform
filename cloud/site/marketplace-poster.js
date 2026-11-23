@@ -100,8 +100,15 @@
     };
   }
 
+  /* GMHALL: the 'corridor' variant is the game hall's automatic poster: a dark ground with bright line patterns, colored by the game
+     kind (together / browser / content) instead of the marketplace kinds. The kind colors are the --hall-kind-* custom properties of
+     cloud-games.css; where they are missing (the marketplace page) the shared accent token is used. No color is invented here. */
+  const HALL_LABEL = { together: '함께 하는 게임', browser: '브라우저 게임', content: '문항 활동' };
+  const HALL_VAR = { together: '--hall-kind-together', browser: '--hall-kind-browser', content: '--hall-kind-content' };
+  function hallKindOf(row) { return row && HALL_LABEL[row.hall_kind] ? row.hall_kind : 'browser'; }
+
   const exported = { ratio, heightFor, layoutTitle, unitWidth, sourceLabel, metaLine, kindOf,
-    KIND_LABEL, LONG_TITLE_CHARS, hashString, seeded };
+    KIND_LABEL, LONG_TITLE_CHARS, hashString, seeded, HALL_LABEL, hallKindOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = exported;
   if (typeof document === 'undefined') return;
 
@@ -170,10 +177,80 @@
     },
   };
 
+  const HALL_PATTERNS = {
+    together(ctx, W, H, color) {           // rings spreading from the lower right: people gathering in one room
+      ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, W * 0.006); ctx.globalAlpha = 0.55;
+      for (let k = 1; k <= 6; k += 1) { ctx.beginPath(); ctx.arc(W * 0.86, H * 0.9, W * 0.12 * k, 0, Math.PI * 2); ctx.stroke(); }
+    },
+    browser(ctx, W, H, color) {            // a grid of small squares: one screen, one player
+      ctx.fillStyle = color; ctx.globalAlpha = 0.5;
+      const step = W / 16, size = Math.max(2, W * 0.008);
+      for (let y = step; y < H; y += step) for (let x = step; x < W; x += step) ctx.fillRect(x - size / 2, y - size / 2, size, size);
+    },
+    content(ctx, W, H, color) {            // ruled lines with one margin: questions to answer
+      ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, W * 0.006); ctx.globalAlpha = 0.5;
+      for (let y = H * 0.14; y < H; y += H * 0.085) { ctx.beginPath(); ctx.moveTo(W * 0.1, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.moveTo(W * 0.1, 0); ctx.lineTo(W * 0.1, H); ctx.stroke();
+    },
+  };
+  function drawCorridor(canvas, row, opts) {
+    const kind = hallKindOf(row);
+    const r = opts.ratio || { w: 4, h: 3 };
+    const W = Math.max(Math.round(opts.width || 360), 60);
+    const H = Math.round(W * r.h / r.w);
+    const dpr = opts.dpr || Math.min(root.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const style = getComputedStyle(document.body);
+    const read = name => style.getPropertyValue(name).trim();
+    const color = read(HALL_VAR[kind]) || read('--tg-accent') || 'CanvasText';
+    const ground = read('--hall-black') || 'black';
+    const font = style.fontFamily || 'sans-serif';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1; ctx.fillStyle = ground; ctx.fillRect(0, 0, W, H);
+    // The white line grid of the corridor itself (16 x 12 cells).
+    ctx.strokeStyle = 'white'; ctx.lineWidth = 1; ctx.globalAlpha = 0.14;
+    for (let i = 1; i < 16; i += 1) { ctx.beginPath(); ctx.moveTo(W * i / 16, 0); ctx.lineTo(W * i / 16, H); ctx.stroke(); }
+    for (let j = 1; j < 12; j += 1) { ctx.beginPath(); ctx.moveTo(0, H * j / 12); ctx.lineTo(W, H * j / 12); ctx.stroke(); }
+    HALL_PATTERNS[kind](ctx, W, H, color);
+    ctx.globalAlpha = 1;
+    const m = W * 0.06;
+    // Kind tag: a small square of the kind color and the kind name.
+    const tagSize = W * 0.04;
+    ctx.fillStyle = color; ctx.fillRect(m, m, tagSize, tagSize);
+    ctx.font = '700 ' + tagSize * 1.05 + 'px ' + font; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillStyle = 'white'; ctx.fillText(HALL_LABEL[kind], m + tagSize * 1.6, m + tagSize / 2);
+    // Title, big, bottom left, over a dark band so it reads on the pattern.
+    const meta = [row && row.subject, row && row.grade_band].filter(Boolean).join(' · ');
+    const innerW = W - m * 2;
+    let size = W * 0.1, lines = [];
+    for (; size >= W * 0.06; size -= W * 0.004) {
+      lines = layoutTitle(row && row.title, innerW / size, 3);
+      if (!/…$/.test(lines[lines.length - 1])) break;
+    }
+    const blockH = lines.length * size * 1.25;
+    const bandTop = H - m - blockH - (meta ? W * 0.07 : 0) - m * 0.6;
+    ctx.globalAlpha = 0.86; ctx.fillStyle = ground; ctx.fillRect(0, bandTop, W, H - bandTop);
+    ctx.globalAlpha = 1; ctx.fillStyle = color; ctx.fillRect(0, bandTop, W, Math.max(2, W * 0.006));
+    ctx.font = '800 ' + size + 'px ' + font; ctx.fillStyle = 'white'; ctx.textBaseline = 'top';
+    let y = bandTop + m * 0.6;
+    for (const line of lines) { ctx.fillText(line, m, y); y += size * 1.25; }
+    if (meta) {
+      ctx.font = '500 ' + W * 0.042 + 'px ' + font; ctx.globalAlpha = 0.75; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(Array.from(meta).length > 26 ? Array.from(meta).slice(0, 25).join('') + '…' : meta, m, H - m * 0.8);
+      ctx.globalAlpha = 1;
+    }
+    // Frame in the kind color.
+    ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, W * 0.01); ctx.globalAlpha = 1;
+    ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, W - ctx.lineWidth, H - ctx.lineWidth);
+    return canvas;
+  }
+
   /* Draw the poster for a row. opts: width (css px of the picture, default 360), theme, ratio
      ({w,h}, default the kind's poster ratio; a cover on the row is ignored), dpr. */
   function draw(canvas, row, opts) {
     opts = opts || {};
+    if (opts.theme === 'corridor') return drawCorridor(canvas, row, opts);
     const kind = kindOf(row);
     const r = opts.ratio || ratio(Object.assign({}, row, { cover: null }));
     const W = Math.max(Math.round(opts.width || 360), 60);
