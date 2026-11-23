@@ -199,6 +199,9 @@ test('static checks: three new hex colors, no theme store, no tabs row, scripts 
   assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\b/, 'the script invents no color');
   assert.doesNotMatch(source, /thinkgrow-theme|localStorage|sessionStorage/, 'the collage never reads or writes the theme store');
   assert.doesNotMatch(source, /\bimport\s*\(|https?:\/\/(?!www\.w3\.org\/2000\/svg)/, 'no library and no outside address (only the SVG namespace name)');
+  assert.doesNotMatch(source, /theme:\s*'corridor'/, 'the collage and lightbox never use the dark corridor poster');
+  assert.match(source, /theme:\s*'light'/, 'they use the light poster');
+  assert.match(html, /class="gm-brand"[^>]*aria-label="[^"]+"[^>]*title="[^"]+"[^>]*>[^]*?생각쑥쑥/, 'the brand link says where it goes');
   assert.match(html, /<script defer src="\/games-collage\.js"><\/script>/);
   assert.doesNotMatch(html, /data-console-tab|console-tabs|id="tab-/, 'the row of four tabs is gone');
   assert.doesNotMatch(ui, /data-console-tab|\[role="tab"\]/);

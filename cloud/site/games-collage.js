@@ -566,7 +566,7 @@
     const inCollage = () => (ui.current() === 'explore' || ui.current() === 'library') && !ui.listMode();
     const startMode = () => (modeChoice || (reducedNow() || root.__GM_CORRIDOR_OFF__ ? 'linear' : 'scatter'));
 
-    /* ---- 게임 그림: 기본 제공 그림 → 공유 표지 → 자동 포스터(서로 다른 곳에서 한 번만 그린다) */
+    /* ---- 게임 그림: 기본 제공 그림 → 공유 표지 → 자동 포스터(밝은 변형 — 'corridor' 변형은 복도에서만 쓴다) */
     const posters = new Map();
     async function poster(item, px) {
       const id = item.key + '|' + px;
@@ -575,7 +575,7 @@
         if (!root.MarketPoster) return null;
         await root.MarketPoster.fontsReady(getComputedStyle(body).fontFamily || 'sans-serif');
         const canvas = document.createElement('canvas');
-        root.MarketPoster.draw(canvas, { type: 'game', title: item.title, subject: item.subject, grade_band: item.grade, hall_kind: modeKey(item) === 'other' ? 'browser' : modeKey(item) }, { theme: 'corridor', ratio: { w: 4, h: 3 }, width: Math.round(px / 2), dpr: 2 });
+        root.MarketPoster.draw(canvas, { type: 'game', title: item.title, subject: item.subject, grade_band: item.grade, hall_kind: modeKey(item) === 'other' ? 'browser' : modeKey(item) }, { theme: 'light', ratio: { w: 4, h: 3 }, width: Math.round(px / 2), dpr: 2 });
         return canvas.toDataURL('image/png');
       })();
       posters.set(id, job);
