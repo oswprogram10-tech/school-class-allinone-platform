@@ -47,6 +47,12 @@ export async function mountCorridor(host, games, opts) {
   };
 }`;
 
+/* GMDOOR: the same fake plus the door-transition calls (beginDoor / setDoor / endDoor / current). Every call is recorded in window.__corridor.door. */
+const FAKE_CORRIDOR_DOOR = FAKE_CORRIDOR
+  .replace('window.__corridor = {', 'window.__corridor = { door: { begin: [], sets: [], ends: [], endRenders: [] }, ')
+  .replace('  return {\n    setProgress(p, o) { log.progress.push(p); },', '  let cur = 0;\n  return {\n    setProgress(p, o) { log.progress.push(p); cur = p; },')
+  .replace('    projectGame()', '    beginDoor(o) { log.door.begin.push(o && o.progress); cur = o && o.progress; return { count: games.length }; }, setDoor(st) { log.door.sets.push(st.t); },\n    endDoor(o) { log.door.ends.push(1); log.door.endRenders.push(!o || o.render !== false); }, current() { return cur; },\n    projectGame()');
+
 function fileFor(pathname) {
   for (const base of ['cloud/site', '']) {
     const full = path.join(root, base, decodeURIComponent(pathname));
@@ -56,7 +62,7 @@ function fileFor(pathname) {
 }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 
-/* options: games (rows), classes, corridor 'fake' | 'real' | 'fail', viewport, reducedMotion, init (script run before the page),
+/* options: games (rows), classes, corridor 'fake' | 'fake-door' | 'real' | 'fail', viewport, reducedMotion, init (script run before the page),
    flags (window flags set before the page), url (default /cloud-games.html), launch (playwright launch options override),
    contextOptions (extra browser context options), beforeGoto(page, context) (runs just before the page is opened: the recordings install a virtual clock there) */
 async function withPage(playwright, options, run) {
@@ -78,6 +84,7 @@ async function withPage(playwright, options, run) {
           state.corridorRequests += 1;
           if (state.corridor === 'fail') return route.fulfill({ status: 500, body: 'boom' });
           if (state.corridor === 'fake') return route.fulfill({ contentType: 'text/javascript; charset=utf-8', body: FAKE_CORRIDOR });
+          if (state.corridor === 'fake-door') return route.fulfill({ contentType: 'text/javascript; charset=utf-8', body: FAKE_CORRIDOR_DOOR });
         }
         if (p.startsWith('/game-art/')) state.artRequests.push(p);
         const file = fileFor(p);
@@ -144,4 +151,4 @@ async function withPage(playwright, options, run) {
   } finally { await browser.close(); }
 }
 
-module.exports = { root, origin, makeGames, withPage, FAKE_CORRIDOR, fileFor };
+module.exports = { root, origin, makeGames, withPage, FAKE_CORRIDOR, FAKE_CORRIDOR_DOOR, fileFor };

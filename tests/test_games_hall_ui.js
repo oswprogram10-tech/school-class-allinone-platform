@@ -639,3 +639,210 @@ browserTest('real scene: WebGL that cannot start falls back to the list screen',
     assert.equal(await page.locator('#hall-host canvas').count(), 0);
   });
 });
+
+// ===================================================================== GMDOOR: corridor -> collage "through the door into the light"
+// The scene is the door-capable fake (beginDoor / setDoor / endDoor are recorded in window.__corridor.door); the real scene is checked at the end.
+const doorWorld = (extra = {}) => ({ corridor: 'fake-door', games: makeGames(5, [2]), ...extra });
+const doorLog = page => page.evaluate(() => ({ begin: window.__corridor.door.begin.slice(), sets: window.__corridor.door.sets.length, ends: window.__corridor.door.ends.length, endRenders: window.__corridor.door.endRenders.slice(), paused: window.__corridor.paused, resumed: window.__corridor.resumed }));
+const doorIdle = page => page.waitForFunction(() => !window.GamesDoor.running, null, { timeout: 8000 });
+const tailGeometry = page => page.evaluate(() => {
+  const stage = document.getElementById('hall-stage'), section = document.getElementById('hall');
+  return { top: section.getBoundingClientRect().top + scrollY, step: stage.clientHeight * 0.7, tail: stage.clientHeight * 0.6, n: window.GameHall.games.length };
+});
+
+browserTest('door: "전체 게임" plays the 1.3 second door transition, ends on #explore, stops the scene and puts the focus on the first category name', async () => {
+  await withPage(playwright, doorWorld(), async (page, state) => {
+    await corridorReady(page);
+    await settle(page);
+    await page.evaluate(() => { window.__liveTexts = []; new MutationObserver(() => window.__liveTexts.push(document.getElementById('gm-door-live').textContent)).observe(document.getElementById('gm-door-live'), { childList: true, characterData: true, subtree: true }); });
+    const t0 = Date.now();
+    await page.locator('#hall-explore').click();
+    assert.equal(await page.evaluate(() => window.GamesDoor.running), true, 'the transition runs');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gm-door')), true);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('hall-leaving')), false, 'not the 0.2 second fade');
+    await doorIdle(page);
+    const took = Date.now() - t0;
+    assert.ok(took >= 1200 && took < 3500, 'about 1.3 seconds (plus the 0.4 second approach), took ' + took);
+    assert.equal(await page.evaluate(() => location.hash), '#explore');
+    assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'explore');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gm-door')), false, 'all temporary layers are gone');
+    assert.equal(await page.locator('.gm-door-veil, .gm-door-clone').count(), 0);
+    const log = await doorLog(page);
+    assert.deepEqual(log.begin, [5], 'the scene is told to stand at the door (5 games)');
+    assert.ok(log.sets > 3, 'drawn frame by frame: ' + log.sets);
+    assert.equal(log.ends, 1);
+    assert.equal(log.endRenders[0], false, 'no extra frame at the end');
+    assert.ok(log.paused >= 1, 'the scene is stopped');
+    assert.equal(await page.evaluate(() => window.__corridor.replays), 0, 'no entrance replay');
+    // the focus is on the first category name; the count is read once
+    const focus = await page.evaluate(() => ({ cls: document.activeElement.className, text: document.activeElement.textContent }));
+    assert.match(focus.cls, /gm-label/);
+    assert.match(focus.text, /함께 하는 게임/);
+    await page.waitForFunction(() => window.__liveTexts.some(text => /^전체 게임 \d+개$/.test(text)));
+    assert.equal(await page.evaluate(() => window.__liveTexts.filter(text => text).length), 1, 'read once');
+    assert.equal(await page.locator('#gm-bar').isVisible(), true);
+    assert.equal(await page.locator('#hall').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.getElementById('game-class-select').parentElement.id), 'controls');
+    // every picture of the corridor games is in the collage, and what flew in sits exactly where the collage put it
+    const placed = await page.evaluate(() => window.GamesDoor.lastRun.items.map(entry => ({ last: entry.last, now: (() => { const r = entry.el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; })(), opacity: getComputedStyle(entry.el).opacity })));
+    assert.equal(placed.length, 5);
+    for (const row of placed) {
+      assert.ok(row.last, 'every picture flew');
+      for (const key of ['x', 'y', 'w', 'h']) assert.ok(Math.abs(row.last[key] - row.now[key]) < 0.5, key + ' ' + row.last[key] + ' vs ' + row.now[key]);
+      assert.equal(row.opacity, '1');
+    }
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: the same direction is ignored, and a wheel or another request while it plays jumps to the end state first and then continues', async () => {
+  await withPage(playwright, doorWorld(), async (page, state) => {
+    await corridorReady(page);
+    await settle(page);
+    await page.locator('#hall-explore').click();
+    const twice = await page.evaluate(() => [window.GamesDoor.forward('button'), window.GamesDoor.forward('button')]);
+    assert.deepEqual(twice, [true, true], 'handled, but nothing new starts');
+    await doorIdle(page);
+    assert.deepEqual((await doorLog(page)).begin, [5], 'one run only');
+    assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'explore');
+    // a wheel while it plays jumps to the collage at once
+    await page.locator('#gm-to-hall').click();
+    await page.waitForFunction(() => window.GameConsoleUI.current() === 'operation' && !window.GamesDoor.running, null, { timeout: 8000 });
+    await page.locator('#hall-counter').waitFor();
+    await page.locator('#hall-explore').click();
+    await page.waitForFunction(() => window.GamesDoor.running);
+    await page.mouse.wheel(0, 20);
+    await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore', null, { timeout: 1000 });
+    assert.equal(await page.evaluate(() => window.GamesDoor.running), false, 'skipped to the end state');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gm-door')), false);
+    // the other direction right after: the first one is finished at once (end state, its address), the new request is then answered normally
+    await page.evaluate(() => window.GamesDoor.back({ origin: 'button' }));
+    await page.waitForFunction(() => window.GamesDoor.running);
+    const asked = await page.evaluate(() => ({ answer: window.GamesDoor.forward('button'), hash: location.hash, tab: window.GameConsoleUI.current(), running: window.GamesDoor.running }));
+    assert.equal(asked.tab, 'operation', 'the back run was finished, not undone');
+    assert.equal(asked.hash, '#operation');
+    assert.equal(asked.answer, false, 'the corridor is not ready for another run this very moment: the caller changes the view directly');
+    assert.equal(asked.running, false);
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: reduced motion, the 3D-off flag, high contrast and a direct #explore address never play it (0.2 second fade or nothing)', async () => {
+  for (const [name, options] of [['reduced motion', { reducedMotion: 'reduce' }], ['3D off', { flags: { __GM_CORRIDOR_OFF__: true } }], ['forced colors', { forcedColors: 'active' }]]) {
+    await withPage(playwright, doorWorld(options), async (page, state) => {
+      await ready(page);
+      await settle(page);
+      assert.equal(await page.evaluate(() => document.body.dataset.hallView), 'fallback', name);
+      await page.locator('#hall-explore').click();
+      await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore');
+      assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0, name + ': the transition function was never called');
+      assert.equal(await page.evaluate(() => window.GamesDoor.running), false);
+      assert.equal(await page.evaluate(() => window.__corridor === undefined), true, name + ': no scene, so no door calls');
+      assert.deepEqual(state.errors, []);
+    });
+  }
+  await withPage(playwright, doorWorld({ url: '/cloud-games.html#explore' }), async (page, state) => {
+    await ready(page);
+    await settle(page);
+    assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'explore');
+    assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0, 'a direct address plays nothing');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gm-door')), false);
+    assert.equal(state.corridorRequests, 0);
+  });
+  // high contrast switched on while the corridor is open
+  await withPage(playwright, doorWorld(), async (page) => {
+    await corridorReady(page);
+    await page.evaluate(() => document.body.classList.add('theme-high-contrast'));
+    await page.waitForFunction(() => document.body.dataset.hallView === 'fallback');
+    await page.locator('#hall-explore').click();
+    await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore');
+    assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0, 'high contrast');
+  });
+});
+
+browserTest('door: scrolling past the door is the progress; stopping at 0.4 goes back, stopping at 0.6 goes through', async () => {
+  await withPage(playwright, doorWorld(), async (page, state) => {
+    await corridorReady(page);
+    await settle(page);
+    const g = await tailGeometry(page);
+    assert.ok(g.tail > 100);
+    assert.equal(await page.evaluate(() => document.getElementById('hall').style.getPropertyValue('--hall-tail')), '60svh', 'the scroll room after the door exists when the scene can play it');
+    // 0.4 and let go: back to the door, nothing changes
+    const mid = await page.evaluate(y => { window.scrollTo(0, y); return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.GamesDoor.state)))); }, g.top + g.n * g.step + 0.4 * g.tail);
+    assert.ok(mid, 'the scroll started the transition');
+    assert.equal(mid.mode, 'scrub');
+    assert.ok(Math.abs(mid.t - 0.4) < 0.03, 't ' + mid.t);
+    await doorIdle(page);
+    assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'operation');
+    assert.equal(await page.evaluate(() => location.hash), '');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gm-door')), false);
+    let log = await doorLog(page);
+    assert.equal(log.ends, 1);
+    assert.equal(log.endRenders[0], true, 'the corridor is drawn again at the door');
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - (g.top + g.n * g.step)) < 2, 'put back in front of the door');
+    assert.equal(await page.locator('#hall-counter').textContent(), 'END');
+    // scrolling in and then back out before letting go rewinds without going through
+    await page.evaluate(y => window.scrollTo(0, y), g.top + g.n * g.step + 0.2 * g.tail);
+    await page.waitForFunction(() => window.GamesDoor.running);
+    await page.evaluate(y => window.scrollTo(0, y), g.top + g.n * g.step - 5);
+    await page.waitForFunction(() => !window.GamesDoor.running, null, { timeout: 3000 });
+    assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'operation');
+    // 0.6 and let go: through
+    await page.evaluate(y => window.scrollTo(0, y), g.top + g.n * g.step + 0.6 * g.tail);
+    await page.waitForFunction(() => window.GamesDoor.running);
+    await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore', null, { timeout: 5000 });
+    assert.equal(await page.evaluate(() => location.hash), '#explore');
+    assert.equal(await page.evaluate(() => window.GamesDoor.running), false);
+    log = await doorLog(page);
+    assert.equal(log.ends, 3, 'each run ended exactly once');
+    assert.ok(log.paused >= 1);
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: a scene without the door calls keeps the 0.2 second fade and no extra scroll room; the door code adds no color', async () => {
+  await withPage(playwright, { games: makeGames(5, [2]) }, async (page) => {            // the plain fake (no beginDoor)
+    await corridorReady(page);
+    await settle(page);
+    assert.equal(await page.evaluate(() => document.getElementById('hall').style.getPropertyValue('--hall-tail')), '', 'no scroll room without door support');
+    await page.locator('#hall-explore').click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('hall-leaving')), true, 'the old fade');
+    await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore');
+    assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0);
+  });
+  const door = fs.readFileSync(path.join(site, 'games-door.js'), 'utf8');
+  assert.doesNotMatch(door, /#[0-9a-fA-F]{3,8}\b/);
+  assert.match(hallSource, /GMDOOR/);
+});
+
+browserTest('door: no horizontal scroll at 390 during or after the transition', async () => {
+  await withPage(playwright, doorWorld({ viewport: { width: 390, height: 780 } }), async (page, state) => {
+    await corridorReady(page);
+    await settle(page);
+    await page.locator('#hall-explore').click();
+    for (let i = 0; i < 8; i += 1) {
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.body.scrollWidth <= window.innerWidth + 1), 'frame ' + i);
+      await page.waitForTimeout(180);
+    }
+    await doorIdle(page);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+    assert.equal(await page.evaluate(() => window.GameConsoleUI.current()), 'explore');
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+// the real scene (software GL): the door transition draws without errors and the corridor comes back in front of the same games
+realScene('door: forward and back with the real scene (software GL), no errors, the corridor is drawn again at the entrance', { games: makeGames(5, [1]) }, async (page, state) => {
+  await page.waitForSelector('#hall-host[data-state="ready"]', { timeout: 20000 });
+  await page.waitForTimeout(1200);
+  await page.locator('#hall-explore').click();
+  await page.waitForFunction(() => window.GameConsoleUI.current() === 'explore' && !window.GamesDoor.running, null, { timeout: 20000 });
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isPaused()), true);
+  await page.locator('#gm-to-hall').click();
+  await page.waitForFunction(() => window.GameConsoleUI.current() === 'operation' && !window.GamesDoor.running, null, { timeout: 20000 });
+  await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isPaused()), false);
+  assert.equal(await page.evaluate(() => window.GameHall.scene.isIntroPlaying()), false, 'the 0.6 second entrance is only for the first time');
+  assert.equal(await page.locator('#hall-counter').textContent(), '01 / 05');
+  assert.deepEqual(state.errors, []);
+});

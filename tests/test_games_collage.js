@@ -685,3 +685,156 @@ browserTest('the corridor scene file is untouched apart from what GMHALL made; t
     assert.equal(state.corridorRequests, 0, 'the corridor module is not asked for while the collage is open');
   });
 });
+
+// ===================================================================== GMDOOR: collage -> corridor (backwards) and what the collage does when the pictures land
+const doorOn = (extra = {}) => world({ corridor: 'fake-door', ...extra });
+const doorLogC = page => page.evaluate(() => ({ begin: window.__corridor.door.begin.slice(), ends: window.__corridor.door.ends.length, endRenders: window.__corridor.door.endRenders.slice(), replays: window.__corridor.replays, paused: window.__corridor.paused, resumed: window.__corridor.resumed }));
+const doorDone = (page, tab) => page.waitForFunction(t => !window.GamesDoor.running && window.GameConsoleUI.current() === t, tab, { timeout: 10000 });
+const toCollage = async page => {
+  await page.waitForFunction(() => window.__corridor && document.body.dataset.hallView === 'corridor', null, { timeout: 15000 });
+  await page.waitForTimeout(300);
+  await page.locator('#hall-explore').click();
+  await doorDone(page, 'explore');
+  await page.waitForTimeout(300);
+};
+
+browserTest('door: "수업 운영" plays it backwards, ends at the corridor entrance with no entrance replay, the focus on the current game and one reading line', async () => {
+  await withPage(playwright, doorOn(), async (page, state) => {
+    await ready(page);
+    await toCollage(page);
+    const before = await doorLogC(page);
+    await page.evaluate(() => { window.__liveTexts = []; new MutationObserver(() => window.__liveTexts.push(document.getElementById('gm-door-live').textContent)).observe(document.getElementById('gm-door-live'), { childList: true, characterData: true, subtree: true }); });
+    await page.locator('#gm-to-hall').click();
+    assert.equal(await page.evaluate(() => window.GamesDoor.running), true, 'it plays');
+    assert.equal(await page.evaluate(() => window.GamesDoor.state.type), 'back');
+    assert.equal(await page.evaluate(() => window.GamesDoor.state.dir), -1);
+    await doorDone(page, 'operation');
+    const log = await doorLogC(page);
+    assert.equal(log.begin.at(-1), 0, 'the camera is put at the corridor entrance');
+    assert.equal(log.replays, before.replays, 'the 0.6 second entrance is for the first time only');
+    assert.equal(log.ends, before.ends + 1);
+    assert.equal(log.endRenders.at(-1), false);
+    assert.ok(log.resumed > before.resumed, 'the scene was woken up before the first frame');
+    assert.equal(await page.evaluate(() => location.hash), '#operation');
+    assert.equal(await page.locator('#hall').isVisible(), true);
+    assert.equal(await page.locator('#hall-counter').textContent(), '01 / 09');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gm-door')), false);
+    assert.equal(await page.evaluate(() => document.getElementById('hall-class-slot').contains(document.getElementById('game-class-select'))), true);
+    const focus = await page.evaluate(() => ({ aria: document.activeElement.getAttribute('aria-current'), inIndex: !!document.activeElement.closest('#hall-index') }));
+    assert.deepEqual(focus, { aria: 'true', inIndex: true }, 'the focus is on the current game in the list');
+    await page.waitForFunction(() => window.__liveTexts.some(text => /^수업 운영, 1번째, /.test(text)));
+    assert.equal(await page.evaluate(() => window.__liveTexts.filter(text => text).length), 1, 'read once');
+    assert.equal(await page.evaluate(() => window.__mounts), 1, 'the same scene came back');
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: the lightbox "복도에서 보기" plays it backwards and ends in front of that game; the browser back button plays it too', async () => {
+  await withPage(playwright, doorOn(), async (page, state) => {
+    await ready(page);
+    await toCollage(page);
+    await page.evaluate(() => window.GamesCollageUI.openLightbox('b:game-4', null));
+    await page.locator('#gm-lb').waitFor({ state: 'visible' });
+    const replays = (await doorLogC(page)).replays;
+    await page.getByRole('button', { name: '복도에서 보기', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.GamesDoor.state && window.GamesDoor.state.type), 'back');
+    await doorDone(page, 'operation');
+    const log = await doorLogC(page);
+    assert.equal(log.begin.at(-1), 4, 'game-4 is the fifth game of the corridor (the open room game-1 comes first)');
+    assert.equal(log.replays, replays);
+    assert.equal(await page.locator('#hall-counter').textContent(), '05 / 09');
+    assert.equal(await page.locator('#hall-name').textContent(), '합성 게임 5');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-current')), 'true');
+    assert.equal(await page.locator('#gm-lb').isVisible(), false, 'the lightbox is closed');
+    // forward again and then the browser back button
+    await page.locator('#hall-explore').click();
+    await doorDone(page, 'explore');
+    assert.equal(await page.evaluate(() => location.hash), '#explore');
+    await page.goBack();
+    await page.waitForFunction(() => window.GamesDoor.running);
+    assert.equal(await page.evaluate(() => window.GamesDoor.state.type), 'back');
+    await doorDone(page, 'operation');
+    assert.equal(await page.locator('#hall').isVisible(), true);
+    assert.equal((await doorLogC(page)).replays, replays, 'still no entrance replay');
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: two requests while it plays run it once; reduced motion, 3D off, a direct address and a corridor scene that is gone use the plain 0.2 second change', async () => {
+  await withPage(playwright, doorOn(), async (page, state) => {
+    await ready(page);
+    await toCollage(page);
+    const before = (await doorLogC(page)).begin.length;
+    await page.locator('#gm-to-hall').click();
+    const answers = await page.evaluate(() => [window.GamesDoor.back({ origin: 'button' }), window.GamesDoor.back({ origin: 'button' })]);
+    assert.deepEqual(answers, [true, true]);
+    await doorDone(page, 'operation');
+    assert.equal((await doorLogC(page)).begin.length, before + 1, 'one run');
+    assert.deepEqual(state.errors, []);
+  });
+  for (const [name, options] of [['reduced motion', { reducedMotion: 'reduce' }], ['3D off', { flags: { __GM_CORRIDOR_OFF__: true } }]]) {
+    await withPage(playwright, doorOn({ url: '/cloud-games.html#explore', ...options }), async (page, state) => {
+      await ready(page);
+      await settle(page);
+      await page.locator('#gm-to-hall').click();
+      await page.waitForFunction(() => window.GameConsoleUI.current() === 'operation');
+      assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0, name);
+      assert.equal(await page.evaluate(() => document.body.dataset.hallView), 'fallback', name);
+      assert.deepEqual(state.errors, []);
+    });
+  }
+  // opened straight on #explore with the 3D on: there is no corridor scene yet, so going to the corridor is the plain change (and the corridor shows its own entrance)
+  await withPage(playwright, doorOn({ url: '/cloud-games.html#explore' }), async (page, state) => {
+    await ready(page);
+    await settle(page);
+    assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0, 'a direct address plays nothing');
+    await page.locator('#gm-to-hall').click();
+    await page.waitForFunction(() => window.GameConsoleUI.current() === 'operation' && document.body.dataset.hallView === 'corridor');
+    assert.equal(await page.evaluate(() => window.GamesDoor.calls), 0, 'no scene to come back to, so no door');
+    assert.equal(await page.locator('#hall-counter').textContent(), '01 / 09');
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: the pictures land exactly on the collage places after a window size change, a faded (filtered) game lands faded, and the collage is not laid out again at the end', async () => {
+  await withPage(playwright, doorOn({ viewport: { width: 1280, height: 800 } }), async (page, state) => {
+    await ready(page);
+    await page.waitForFunction(() => window.__corridor && document.body.dataset.hallView === 'corridor');
+    await page.setViewportSize({ width: 1090, height: 700 });                 // the size changed before the transition starts
+    await page.waitForTimeout(400);
+    await page.evaluate(() => { const select = document.getElementById('game-subject-filter'); select.value = '과학'; select.dispatchEvent(new Event('change', { bubbles: true })); });
+    await page.waitForTimeout(300);
+    await page.locator('#hall-explore').click();
+    await doorDone(page, 'explore');
+    const rows = await page.evaluate(() => window.GamesDoor.lastRun.items.map(entry => {
+      const r = entry.el.getBoundingClientRect();
+      return { last: entry.last, now: { x: r.left, y: r.top, w: r.width, h: r.height }, dim: entry.el.classList.contains('is-dim'), opacity: getComputedStyle(entry.el).opacity };
+    }));
+    assert.equal(rows.length, 9);
+    for (const row of rows) {
+      for (const key of ['x', 'y', 'w', 'h']) assert.ok(Math.abs(row.last[key] - row.now[key]) < 0.5, key + ' ' + row.last[key] + ' vs ' + row.now[key]);
+    }
+    assert.ok(rows.every(row => row.dim && row.opacity === '0.12'), 'the games the condition left out are faded after landing');
+    // the view was not reset when the collage took over
+    const view = await page.evaluate(() => window.__gmCollage.state().view);
+    await page.waitForTimeout(700);
+    assert.deepEqual(await page.evaluate(() => window.__gmCollage.state().view), view);
+    assert.deepEqual(state.errors, []);
+  });
+});
+
+browserTest('door: on a phone (390) it plays both ways without sideways scrolling', async () => {
+  await withPage(playwright, doorOn({ viewport: { width: 390, height: 780 } }), async (page, state) => {
+    await ready(page);
+    await toCollage(page);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+    await page.locator('#gm-to-hall').click();
+    for (let i = 0; i < 6; i += 1) {
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.body.scrollWidth <= window.innerWidth + 1), 'frame ' + i);
+      await page.waitForTimeout(200);
+    }
+    await doorDone(page, 'operation');
+    assert.equal(await page.locator('#hall-counter').textContent(), '01 / 09');
+    assert.deepEqual(state.errors, []);
+  });
+});

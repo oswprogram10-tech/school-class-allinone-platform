@@ -59,6 +59,8 @@
     if (seenHash === location.hash) return;                    // going back fires popstate and hashchange: the first one is enough
     seenHash = location.hash;
     const name = viewFromHash();
+    // GMDOOR: back / forward / a link between the corridor and the collage play the door transition (it switches the view itself at the end).
+    if (window.GamesDoor && window.GamesDoor.interceptTab && window.GamesDoor.interceptTab(name, currentTab)) return;
     activate(name);
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch {}

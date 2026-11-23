@@ -143,6 +143,8 @@
     let pendingIndex = null, pendingTimer = 0, liveTimer = 0, scrollRaf = 0, leaveTimer = 0;
     let moduleCache = null, reason = null, sceneKey = '';
     let focusWanted = null;                       // GMCOLLAGE: '복도에서 보기' — 다음에 복도에 들어오면 이 게임 앞에 선다
+    let tailOn = false;                           // GMDOOR: 문 앞 뒤 스크롤 칸
+    let returnP = 0, placeFn = null;              // GMDOOR: 거꾸로 돌아올 때 서는 자리, 장면 모듈의 놓는 차례 함수
 
     const selectNode = () => $('game-class-select');
     const hasClass = () => Boolean(snapshot && snapshot.classId);
@@ -186,12 +188,25 @@
       buildSnaps();
     }
     function buildSnaps() {
+      syncTail();
       for (const old of section.querySelectorAll('.hall-snap')) old.remove();
       for (let i = 0; i <= games.length; i += 1) {
         const snap = el('span', 'hall-snap'); snap.setAttribute('aria-hidden', 'true');
         snap.style.top = 'calc(' + i + ' * ' + (STEP_VH * 100) + 'svh)';
         section.append(snap);
       }
+      if (tailOn && games.length) {      // GMDOOR: 스크롤 칸 끝에도 멈춤 자리(휴대폰에서 끝까지 넘기거나 되돌아가거나)
+        const end = el('span', 'hall-snap'); end.setAttribute('aria-hidden', 'true');
+        end.style.top = 'calc(' + games.length + ' * ' + (STEP_VH * 100) + 'svh + ' + (root.GamesDoor.TAIL_VH * 100) + 'svh)';
+        section.append(end);
+      }
+    }
+    /* GMDOOR: 장면이 문 연출을 할 수 있고 게임이 있을 때만 문 앞 뒤에 스크롤 칸을 둔다. */
+    function syncTail() {
+      const want = Boolean(scene && typeof scene.beginDoor === 'function' && root.GamesDoor && games.length);
+      if (want === tailOn) return;
+      tailOn = want;
+      if (want) section.style.setProperty('--hall-tail', (root.GamesDoor.TAIL_VH * 100) + 'svh'); else section.style.removeProperty('--hall-tail');
     }
     function renderInfo(animate) {
       const empty = !games.length;
@@ -235,9 +250,12 @@
     function readProgress() {
       scrollRaf = 0;
       if (!active || view !== 'corridor' || panelIndex >= 0) return;
+      const G = root.GamesDoor;
+      if (G && G.busyAuto) return;                  // GMDOOR: 연출이 스스로 돌아가는 동안은 스크롤을 읽지 않는다
       const top = section.getBoundingClientRect().top;
       progress = Math.min(Math.max(-top / stepPx(), 0), games.length);
       if (scene) scene.setProgress(progress);
+      if (tailOn && G) G.scrub(-top - games.length * stepPx(), G.TAIL_VH * Math.max(stage.clientHeight || root.innerHeight, 1));   // GMDOOR: 문 앞을 지난 스크롤 양이 t
       if (pendingIndex !== null) {
         if (Math.abs(progress - pendingIndex) < 0.02) { pendingIndex = null; clearTimeout(pendingTimer); }
         else return void hint.classList.toggle('is-gone', -top > 24);
@@ -366,7 +384,7 @@
     }
 
     /* ---- 장면 불러오기·끄기 */
-    const loadModule = () => (moduleCache || (moduleCache = env.loadScene()));
+    const loadModule = () => (moduleCache || (moduleCache = env.loadScene().then(module => { placeFn = module && module.placeOrder ? module.placeOrder : null; return module; })));
     function visibleNow() {
       return new Promise(resolve => {
         const ready = () => !document.hidden && section.offsetParent !== null;
@@ -377,8 +395,10 @@
       });
     }
     function destroyScene() {
+      if (root.GamesDoor && root.GamesDoor.running) root.GamesDoor.abort();          // GMDOOR: 연출 중이면 걷어 낸 뒤 정리한다
       mountToken += 1;
       if (scene) { try { scene.destroy(); } catch { /* 이미 정리됨 */ } scene = null; }
+      buildSnaps();                                 // GMDOOR: 장면이 없으면 문 앞 뒤 스크롤 칸도 없다
       host.replaceChildren(); host.removeAttribute('data-state');
       mounting = null;
     }
@@ -392,7 +412,7 @@
         if (token !== mountToken) return;
         const mountedGames = games;
         const made = await module.mountCorridor(host, mountedGames, {
-          phone: phoneNow(), reducedMotion: false, colors: colors(), total, loadArt: artSource,
+          phone: phoneNow(), reducedMotion: false, colors: colors(), total, loadArt: artSource, lineColor: getComputedStyle(body).getPropertyValue('--gm-line').trim(),
           onPick: i => { if (i === current && !atDoor && Math.abs(progress - i) < 0.3) openPanel(i); else walkTo(i); },
           onSlow: () => degrade('slow'),
         });
@@ -400,6 +420,7 @@
         scene = made;
         sceneKey = mountedGames.map(game => game.id).join('');
         host.dataset.state = 'ready';
+        buildSnaps();                                                    // GMDOOR: 문 앞 뒤 스크롤 칸(장면이 문 연출을 할 수 있을 때)
         scene.setProgress(progress, { jump: true });
         if (!active) scene.pause();
       })().catch(error => {
@@ -452,6 +473,8 @@
     /* 복도(수업 운영 탭)에 들어온다: 늘 입구에서 시작. */
     async function enter() {
       clearTimeout(leaveTimer);
+      const doorReturn = Boolean(root.GamesDoor && root.GamesDoor.arriving && root.GamesDoor.arriving.dir < 0);   // GMDOOR: 문 너머에서 거꾸로 돌아왔다(등장 연출은 처음 들어올 때만)
+      if (!doorReturn && root.GamesDoor && root.GamesDoor.running) root.GamesDoor.abort();
       active = true;
       body.classList.remove('hall-leaving');
       snapshot = ops.snapshot();
@@ -474,8 +497,14 @@
         scene.setRooms(roomSet());
         scene.setTotal(total);
         scene.setProgress(progress, { jump: true });
-        if (!focused) scene.replayIntro();
+        if (!focused && !doorReturn) scene.replayIntro();
         scene.resume();
+        if (doorReturn) {
+          const here = indexList.querySelector('button[aria-current="true"]');
+          if (here) here.focus({ preventScroll: true });
+          root.GamesDoor.say('수업 운영, ' + liveText(current, games[current]));
+          root.GamesDoor.arriving = null;
+        }
       } else {
         showCorridor();
         applyFocus();
@@ -491,7 +520,7 @@
       view = 'none';
       document.documentElement.classList.remove('hall-snap-on');
       seatSelect(false);
-      if (scene) { scene.pause(); leaveTimer = setTimeout(() => { if (!active) destroyScene(); }, LEAVE_MS); }
+      if (scene) { scene.pause(); leaveTimer = setTimeout(() => { if (!active) destroyScene(); }, tailOn && root.GamesDoor ? root.GamesDoor.KEEP_MS : LEAVE_MS); }   // GMDOOR: 콜라주에서 거꾸로 돌아올 수 있게 더 오래 들고 있는다
     }
     /* GMCOLLAGE: 콜라주 라이트박스 '복도에서 보기' — 그 게임 앞(걸어가지 않고 바로)에 선다. */
     function applyFocus() {
@@ -541,6 +570,7 @@
     let leaving = false;
     function goExplore() {
       if (leaving) return;
+      if (view === 'corridor' && games.length && root.GamesDoor && root.GamesDoor.forward('button')) return;     // GMDOOR: 문 너머 빛으로
       leaving = true;
       const go = () => {
         leaving = false;
@@ -602,7 +632,48 @@
     for (const query of ['(prefers-reduced-motion: reduce)', '(forced-colors: active)']) { const m = mq(query); if (m.addEventListener) m.addEventListener('change', recheck); }
     if (typeof MutationObserver === 'function') new MutationObserver(recheck).observe(body, { attributes: true, attributeFilter: ['class'] });
 
+    /* GMDOOR: 넘어가기 연출(games-door.js)이 쓰는 고리. 복도의 모양과 동작은 바꾸지 않는다. */
+    const door = {
+      ready: () => active && view === 'corridor' && Boolean(scene) && typeof scene.beginDoor === 'function' && !sceneFailed && games.length > 0,
+      count: () => games.length, games: () => games, scene: () => scene,
+      begin() {
+        if (!door.ready()) return false;
+        if (panelIndex >= 0) closePanel({ restore: false });
+        pendingIndex = null; clearTimeout(pendingTimer);
+        return true;
+      },
+      /* restore: 문 앞에서 못 넘기고 되돌아왔다 — 스크롤과 장면을 문 앞에 맞춘다 */
+      finish({ restore = false } = {}) {
+        if (!restore || !active || !scene) return;
+        progress = games.length;
+        root.scrollTo({ top: sectionTop() + games.length * stepPx(), behavior: 'instant' });
+        scene.setProgress(progress, { jump: true });
+        scene.resume();
+      },
+      /* 거꾸로: 콜라주 밑에 복도 칸을 미리 펴고 서는 자리(그 게임 앞 또는 입구)에 글자 층을 맞춘다. 돌아갈 장면이 없으면 false. */
+      prepareReturn(focusId) {
+        const ui = root.GameConsoleUI;
+        if (!scene || mounting || sceneFailed || typeof scene.beginDoor !== 'function' || !ui || ui.listMode()) return false;
+        const snap = ops.snapshot();
+        const sorted = placeFn ? placeFn(snap.games).map(i => snap.games[i]) : orderGames(snap.games);
+        if (!sorted.length || sceneKey !== sorted.map(game => game.id).join('')) return false;
+        snapshot = snap; games = sorted; total = snap.total;
+        const at = focusId ? games.findIndex(game => game.id === focusId) : -1;
+        returnP = at >= 0 ? at : 0;
+        scene.setRooms(roomSet()); scene.setTotal(total);
+        buildIndex();
+        progress = returnP; current = returnP; atDoor = false;
+        renderInfo(false);
+        live.textContent = ''; hint.classList.remove('is-gone');
+        seatSelect(true);
+        return true;
+      },
+      returnProgress: () => returnP,
+      show() { section.hidden = false; bar.hidden = false; },
+      hide() { section.hidden = true; bar.hidden = true; seatSelect(false); },
+    };
     return {
+      door,
       enter, leave, setReport, onOps,
       get view() { return view; }, get reason() { return reason; }, get scene() { return scene; }, get games() { return games; },
       get current() { return current; }, get active() { return active; },

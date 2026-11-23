@@ -9,7 +9,8 @@
    - 순수 계산(Node 에서 시험): pathAt, cameraAt, placeOrder, surfaceOf, artPose, breathe, revealState, isLowEnd, shouldDegrade …
      모두 진행값 p·시간 t 에서 바로 정해진다(되감으면 같은 값). 난수 상태가 없다.
    - mountCorridor(host, games, opts) → { setProgress, setRooms, focusGame, detach, reattach, pause, resume, replayIntro, skipIntro,
-       projectGame, projectDoor, stats, destroy }
+       projectGame, projectDoor, beginDoor, setDoor, endDoor, current, stats, destroy }
+   - GMDOOR(복도 ↔ 콜라주 넘어가기): beginDoor({progress}) → setDoor(상태) → endDoor(). 상태는 games-door.js 의 doorState 가 준다. setDoor 는 바로 한 장을 그린다.
    three 는 mountCorridor 안에서 동적으로 불러온다(그래서 이 파일은 Node 에서도 가져올 수 있다). */
 
 export const THREE_URL = '/학생용_프로그램/vendor/three/three.module.min.js';
@@ -29,6 +30,8 @@ export const SLOW_FRAME_MS = 24;     // 처음 120프레임 평균이 이 값을
 export const MEASURE_FRAMES = 120;
 export const WARMUP_FRAMES = 30;
 export const FOG = 0.075;            // 어둠 속으로 사라지는 정도(FogExp2 밀도)
+export const DIVE_AHEAD = 0.8;       // GMDOOR: 문 앞에서 카메라가 멈추는 거리(m). 문 쪽으로 DOOR_AHEAD - 이 값 만큼 빨려 들어간다
+export const DIVE_FOV = 16;          // GMDOOR: 들어가는 동안 넓어지는 화각(도)
 
 export const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -294,7 +297,10 @@ export async function mountCorridor(host, games, opts = {}) {
     }));
     return m;
   };
-  const gridMat = lineMaterial('white', 0.55);          // 흰 선 rgba(255,255,255,.55)
+  const GRID_ALPHA = 0.55;
+  const gridMat = lineMaterial('white', GRID_ALPHA);    // 흰 선 rgba(255,255,255,.55)
+  const whiteColor = new THREE.Color('white'), lineColor = new THREE.Color(opts.lineColor || 'white');
+  let doorTouched = false;
   const grid = new THREE.LineSegments(lineGeo, gridMat);
   grid.frustumCulled = false;
   scene.add(grid);
@@ -410,6 +416,7 @@ export async function mountCorridor(host, games, opts = {}) {
   /* ---- 진행값·그리기 */
   let target = 0, cur = 0;
   let held = null;                 // {k, t, dir, resolve}
+  let doorFx = null;               // GMDOOR: 넘어가는 동안 {st}. null 이면 평소 복도
   let paused = false, hiddenTab = document.hidden, onScreen = true, rafId = 0, last = 0, lastRenderAt = 0;
   let framesDrawn = 0, measureFrames = [], measuring = opts.measure !== false && !window.__GM_CORRIDOR_FORCE__;
   let lastWidth = 0, lastHeight = 0, fovNow = 0;
@@ -468,10 +475,12 @@ export async function mountCorridor(host, games, opts = {}) {
         if (resolve) resolve();
       } else moving = true;
     }
-    // 카메라
-    const c = cameraAt(cur, { phone, count: n });
+    // 카메라(문으로 넘어가는 동안은 지금 자리에서 문 앞 DIVE_AHEAD 까지 빨려 들어간다)
+    const cp = doorFx && doorFx.st ? lerp(cur, n + ((n === 0 ? EMPTY_DOOR_AHEAD : DOOR_AHEAD) - DIVE_AHEAD) / SPACING, doorFx.st.cameraIn) : cur;
+    const c = cameraAt(cp, { phone, count: n });
+    if (doorFx && doorFx.st) c.fov += DIVE_FOV * doorFx.st.cameraIn;
     const back = rv.dolly;
-    const df = frameAt(cur).f;
+    const df = frameAt(cp).f;
     camera.position.set(c.position[0] - df[0] * back, c.position[1], c.position[2] - df[2] * back);
     if (fovNow !== c.fov) { camera.fov = c.fov; fovNow = c.fov; camera.updateProjectionMatrix(); }
     camera.lookAt(c.target[0] - df[0] * back, c.target[1], c.target[2] - df[2] * back);
@@ -481,7 +490,7 @@ export async function mountCorridor(host, games, opts = {}) {
     let breathing = false;
     for (const art of arts) {
       const isHeld = held && held.k === art.k;
-      const near = artVisible(cur, art.k) || isHeld;
+      const near = artVisible(cp, art.k) || isHeld;
       art.mesh.visible = art.haloLines.visible = art.frameLines.visible = near;
       if (!near) continue;
       art.material.opacity = rv.art;
@@ -503,6 +512,20 @@ export async function mountCorridor(host, games, opts = {}) {
     }
     // 문
     for (const m of doorMats) m.opacity = (m === glowMat ? 0.9 : 1) * rv.door;
+    // GMDOOR: 문틀 둘레 격자가 미색으로 물들고, 빛이 번지고, 격자가 가늘고 옅어지며 콜라주 선 색으로 옮겨 간다
+    if (doorFx && doorFx.st) {
+      const st = doorFx.st;
+      gridMat.uniforms.uColor.value.copy(whiteColor).lerp(doorColor, st.tint).lerp(lineColor, st.lineMix);
+      gridMat.uniforms.uAlpha.value = GRID_ALPHA * st.gridAlpha * (0.45 + 0.55 * st.gridWidth);
+      glowMesh.scale.setScalar(1 + 1.6 * st.glow);
+      glowMat.opacity = Math.min(1, 0.9 + 0.1 * st.glow);
+      moving = false;
+    } else if (doorTouched) {
+      gridMat.uniforms.uColor.value.copy(whiteColor);
+      gridMat.uniforms.uAlpha.value = GRID_ALPHA;
+      glowMesh.scale.setScalar(1);
+      doorTouched = false;
+    }
     return { moving, breathing };
   }
 
@@ -672,6 +695,29 @@ export async function mountCorridor(host, games, opts = {}) {
       art.mesh.updateMatrixWorld(true);
       const hw = art.pose.w / 2, hh = art.pose.h / 2;
       return rectOf([[-hw, -hh, 0], [hw, -hh, 0], [hw, hh, 0], [-hw, hh, 0]], art.mesh.matrixWorld);
+    },
+    /** GMDOOR: 문으로 넘어가기 시작. 진행값을 바로 progress 로 두고(되돌리기 대기 없이) 떼어 낸 그림·입구 등장을 끝낸다. 연출 프레임은 느려도 장면을 끄지 않는다. */
+    beginDoor({ progress } = {}) {
+      if (held) { const art = arts[held.k]; if (art) { art.uniforms.uPeel.value = 0; art.mesh.scale.set(1, 1, 1); art.mesh.position.copy(art.basePos); art.mesh.quaternion.copy(art.baseQ); } const resolve = held.resolve; held = null; if (resolve) resolve(); }
+      introSkip = true;
+      target = cur = clamp(Number.isFinite(progress) ? progress : cur, 0, n);
+      measuring = false;
+      doorFx = { st: null };
+      doorTouched = true;
+      return { count: n };
+    },
+    /** GMDOOR: 진행값 t 의 상태(doorState)를 받아 바로 한 장을 그린다(같은 t 는 같은 그림). */
+    setDoor(st) {
+      if (!doorFx || destroyed) return;
+      doorFx.st = st;
+      update(0, performance.now());
+      render();
+    },
+    /** GMDOOR: 평소 복도로 돌아온다. render: false 면 그리지 않는다(곧 멈추거나 정리될 때). */
+    endDoor({ render: draw = true } = {}) {
+      if (!doorFx) return;
+      doorFx = null;
+      if (!destroyed && draw) { update(0, performance.now()); render(); schedule(); }
     },
     /** 문의 화면 사각형(host 기준 CSS px). */
     projectDoor() {
