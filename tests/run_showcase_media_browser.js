@@ -344,7 +344,7 @@ function startServer() {
         await phone.getByRole('button', {name:'취소'}).click();
       }
       await phone.locator('.showcase-art').first().click();
-      await phone.locator('.showcase-viewer .showcase-media-item').first().waitFor();
+      await phone.locator(role === 'teacher' ? '.showcase-view2 .showcase-media-item' : '.showcase-viewer .showcase-media-item').first().waitFor();
       await phone.locator('.showcase-media-item', {hasText:'문서.pdf'}).getByRole('button', {name:'보기'}).click();
       await phone.locator('iframe.showcase-doc-frame').waitFor();
       const detailSizes = await overflow(phone);

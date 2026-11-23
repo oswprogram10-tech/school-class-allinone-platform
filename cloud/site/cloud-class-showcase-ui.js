@@ -169,6 +169,67 @@
     .showcase-enter-zoom{position:fixed;z-index:1900;margin:0;display:grid;place-items:center;overflow:hidden;border-radius:16px;transform-origin:0 0;pointer-events:none;background:var(--tgx-bg,var(--tg-surface-2));color:var(--tgx-ink,var(--tg-text))}
     .showcase-enter-zoom img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:0;object-fit:cover}
     .showcase-enter-initial{font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(28px,6vw,56px);font-weight:700}
+    /* SHOWVIEW: teacher's one-work view. List tabs on the left, one big frame on the right; a phone gets the frame, then a row. */
+    .showcase-view2,.showcase-view2-list,.showcase-view2-row,.showcase-view2-frame,.showcase-view2-info,.showcase-view2-body{box-sizing:border-box}
+    .showcase-view2{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:0;row-gap:14px;align-items:start;min-width:0}
+    .showcase-view2>*{min-width:0}
+    .showcase-view2-list{grid-column:1;grid-row:1 / span 3;display:grid;gap:4px;align-content:start;padding:12px 0;max-height:var(--v2-frame-h,70vh);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+    .showcase-view2-frame{grid-column:2;grid-row:1;position:relative;width:100%;padding:12px;border-radius:16px;overflow:hidden;background:var(--tg-surface-2);touch-action:pan-y}
+    .showcase-view2-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:70vh;border-radius:8px;overflow:hidden}
+    .showcase-view2-info{grid-column:2;grid-row:2;display:grid;gap:10px;padding-left:20px;overflow-wrap:anywhere;align-content:start}
+    .showcase-view2-body{grid-column:2;grid-row:3;display:grid;gap:12px;padding-left:20px}
+    .showcase-view2-body>*{min-width:0}
+    .showcase-view2-layer{position:absolute;inset:0;display:grid;opacity:0;transition:opacity 320ms ease}
+    .showcase-view2-layer.is-on{opacity:1}
+    .showcase-view2-layer img{display:block;width:100%;height:100%;object-fit:contain}
+    .showcase-view2-layer .showcase-art-paper,.showcase-view2-layer .showcase-art-icon{height:100%;aspect-ratio:auto;align-content:center;justify-items:start;padding:clamp(16px,4vw,40px)}
+    .showcase-view2-layer .showcase-art-paper strong,.showcase-view2-layer .showcase-art-icon strong{font-size:clamp(18px,3vw,28px)}
+    .showcase-view2-layer .showcase-art-text{font-size:15px;-webkit-line-clamp:6}
+    .showcase-view2-row{position:relative;display:block;width:100%;padding:8px 14px 8px 10px;border:0;border-radius:12px 0 0 12px;background:transparent;color:var(--tg-text);font:inherit;text-align:left;cursor:pointer}
+    body[data-role] .showcase-view2 button.showcase-view2-row[role="option"]{min-height:0;border-radius:12px 0 0 12px;box-shadow:none}
+    .showcase-view2-row:focus-visible{outline:2px solid var(--tg-focus);outline-offset:-2px}
+    .showcase-view2-head{display:flex;gap:8px;align-items:baseline;min-width:0}
+    .showcase-view2-num{flex:none;font-size:12px;color:var(--tg-text-muted)}
+    .showcase-view2-thumb{display:none}
+    .showcase-view2-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+    .showcase-view2-tab{display:grid;grid-template-rows:0fr;transition:grid-template-rows 220ms ease}
+    .showcase-view2-tab-in{display:grid;gap:2px;min-height:0;overflow:hidden;font-size:13px;line-height:1.5;color:var(--tg-text-muted)}
+    .showcase-view2-tab-in strong{color:var(--tg-text);font-weight:600}
+    .showcase-view2-tab-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+    .showcase-view2-row[aria-selected="true"]{background:var(--tg-surface-2)}
+    .showcase-view2-row[aria-selected="true"] .showcase-view2-tab{grid-template-rows:1fr}
+    .showcase-view2-row[aria-selected="true"]::before,.showcase-view2-row[aria-selected="true"]::after{content:"";position:absolute;right:0;width:12px;height:12px;pointer-events:none}
+    .showcase-view2-row[aria-selected="true"]::before{top:-12px;background:radial-gradient(circle at 0 0,transparent 12px,var(--tg-surface-2) 12.5px)}
+    .showcase-view2-row[aria-selected="true"]::after{bottom:-12px;background:radial-gradient(circle at 0 100%,transparent 12px,var(--tg-surface-2) 12.5px)}
+    @media(hover:hover) and (min-width:701px){
+      .showcase-view2-row:hover{background:var(--tg-surface-2)}
+      .showcase-view2-row:hover .showcase-view2-tab{grid-template-rows:1fr}
+      .showcase-view2-row:hover::before,.showcase-view2-row:hover::after{content:"";position:absolute;right:0;width:12px;height:12px;pointer-events:none}
+      .showcase-view2-row:hover::before{top:-12px;background:radial-gradient(circle at 0 0,transparent 12px,var(--tg-surface-2) 12.5px)}
+      .showcase-view2-row:hover::after{bottom:-12px;background:radial-gradient(circle at 0 100%,transparent 12px,var(--tg-surface-2) 12.5px)}
+    }
+    .showcase-view2-live{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .showcase-stage[data-reduced="true"] .showcase-view2-layer,.showcase-stage[data-reduced="true"] .showcase-view2-tab{transition:none}
+    @media(prefers-reduced-motion:reduce){.showcase-view2-layer,.showcase-view2-tab{transition:none}}
+    body.theme-high-contrast .showcase-view2-row::before,body.theme-high-contrast .showcase-view2-row::after{display:none}
+    body.theme-high-contrast .showcase-view2-row[aria-selected="true"]{outline:2px solid var(--tg-text);outline-offset:-2px}
+    @media(max-width:700px){
+      .showcase-view2{grid-template-columns:minmax(0,1fr)}
+      .showcase-view2-frame{grid-column:1;grid-row:1;padding:0}
+      .showcase-view2-stage{border-radius:0}
+      .showcase-view2-list{grid-column:1;grid-row:2;display:flex;gap:8px;max-height:none;padding:4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+      .showcase-view2-info{grid-column:1;grid-row:3;padding-left:0}
+      .showcase-view2-body{grid-column:1;grid-row:4;padding-left:0}
+      .showcase-view2-row{flex:0 0 80px;width:80px;padding:0;border:2px solid transparent;border-radius:10px;background:transparent;scroll-snap-align:center}
+      body[data-role] .showcase-view2 button.showcase-view2-row[role="option"]{border-radius:10px}
+      .showcase-view2-row[aria-selected="true"]{background:transparent;border-color:var(--tg-accent-text)}
+      .showcase-view2-row[aria-selected="true"]::before,.showcase-view2-row[aria-selected="true"]::after{display:none}
+      .showcase-view2-head{display:grid;justify-items:center;gap:4px;width:76px}
+      .showcase-view2-num,.showcase-view2-tab{display:none}
+      .showcase-view2-thumb{display:block;width:64px;height:64px;border-radius:8px;overflow:hidden;background:var(--tg-surface-2)}
+      .showcase-view2-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+      .showcase-view2-name{width:76px;font-size:12px;text-align:center}
+    }
   `;
   document.head?.append(exhibitStyle);
 
@@ -1557,6 +1618,7 @@
     // -- stage 3 --------------------------------------------------------------------
     async function toViewer() {
       enterStage('view');
+      view2 = null;
       await showItem(state.index);
     }
 
@@ -1567,7 +1629,234 @@
       showItem(next).catch(showError);
     }
 
-    async function showItem(index) {
+    // SHOWVIEW: the teacher's one-work view. Reference (feel only, nothing copied; the part is paid): Scrolltide "Hover Tabs".
+    // The skeleton (list, frame, info, body, comments) is built once; moving to another work only swaps the picked row, the
+    // frame picture (a two-layer cross-fade), the info, the body and the comments. Hovering a row previews its picture only.
+    let view2 = null;
+    const authorOf = item => item.author_label || item.student_name || '학생';
+    const wide = () => { try { return !!(window.matchMedia && window.matchMedia('(min-width:701px)').matches); } catch (_) { return true; } };
+    function frameSpec(item) {
+      const kinds = safeList(item.media_kinds);
+      const title = item.title || '작품';
+      if (item.cover && item.cover.id) return {key:'img:' + item.id + ':' + item.cover.id, src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id), title};
+      if (kinds.includes('video') || kinds.includes('audio') || kinds.includes('document')) {
+        return {key:'icon:' + item.id, title, glyph:kinds.includes('video') ? (item.video_seconds ? '▶ ' + formatDuration(item.video_seconds) : '▶') : (kinds.includes('audio') ? '소리' : '문서')};
+      }
+      return {key:'paper:' + item.id, title, text:item.content_preview || ''};
+    }
+    function paperNode(spec) {
+      const node = el('div', null, {className:spec.glyph ? 'showcase-art-icon' : 'showcase-art-paper'});
+      if (spec.glyph) node.append(el('span', spec.glyph, {className:'showcase-art-glyph'}));
+      node.append(el('strong', spec.title || '작품'));
+      if (spec.text) node.append(el('span', spec.text, {className:'showcase-art-text'}));
+      return node;
+    }
+
+    function buildView2() {
+      stageHost.replaceChildren();
+      const shell = el('div', null, {className:'showcase-view2'});
+      const list = el('div', null, {className:'showcase-view2-list'});
+      list.setAttribute('role', 'listbox');
+      list.setAttribute('aria-label', '작품 목록');
+      const frame = el('div', null, {className:'showcase-view2-frame'});
+      const stage = el('div', null, {className:'showcase-view2-stage'});
+      const slots = [el('div', null, {className:'showcase-view2-layer'}), el('div', null, {className:'showcase-view2-layer'})];
+      stage.append(...slots);
+      frame.append(stage);
+      const info = el('div', null, {className:'showcase-view2-info'});
+      const body = el('div', null, {className:'showcase-view2-body'});
+      const live = el('p', null, {className:'showcase-view2-live'});
+      live.setAttribute('aria-live', 'polite');
+      live.setAttribute('aria-atomic', 'true');
+      const comments = el('section', null, {className:'showcase-viewer-comments'});
+
+      // info (kept; only its text changes)
+      const titleEl = el('h2', null, {className:'showcase-viewer-title'});
+      const byEl = el('p', null, {className:'utility-help showcase-item-by'});
+      const badgeHold = el('div');
+      const descEl = el('p', null, {className:'utility-help'});
+      const noteEl = el('div', null, {className:'showcase-item-note'});
+      const loadingEl = el('p', '작품을 불러오는 중입니다.', {className:'utility-help'});
+      const nav = el('div', null, {className:'showcase-viewer-nav'});
+      const prev = button('이전 작품', () => step(-1), true);
+      const nextButton = button('다음 작품', () => step(1), true);
+      const count = el('span', null, {className:'showcase-viewer-count'});
+      nav.append(prev, count, nextButton);
+      info.append(titleEl, byEl, badgeHold, descEl, noteEl, loadingEl, nav);
+      shell.append(list, frame, info, body, live);
+
+      // cross-fade: the new picture goes into the hidden layer and fades in once decoded; the last request wins
+      let front = 0, shownKey = '', wantedKey = '', fadeToken = 0;
+      async function setFrame(spec) {
+        if (spec.key === wantedKey) return;
+        wantedKey = spec.key;
+        const mine = ++fadeToken;
+        if (spec.key === shownKey) {
+          slots[front].classList.add('is-on');
+          slots[1 - front].classList.remove('is-on');
+          return;
+        }
+        const back = slots[1 - front];
+        let ratio = '4 / 3';
+        let node;
+        if (spec.src) {
+          const image = el('img', null, {alt:spec.title, decoding:'async'});
+          image.src = spec.src;
+          try {
+            if (image.decode) await image.decode();
+            else await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+            if (image.naturalWidth && image.naturalHeight) ratio = image.naturalWidth + ' / ' + image.naturalHeight;
+            node = image;
+          } catch (_) {
+            node = paperNode({title:spec.title});
+          }
+          if (mine !== fadeToken || destroyed) return;
+        } else {
+          node = paperNode(spec);
+        }
+        back.replaceChildren(node);
+        stage.style.aspectRatio = ratio;
+        back.classList.add('is-on');
+        slots[front].classList.remove('is-on');
+        front = 1 - front;
+        shownKey = spec.key;
+      }
+
+      const rows = state.items.map((item, i) => {
+        const row = el('button', null, {type:'button', className:'showcase-view2-row', id:'showcase-view2-opt-' + i});
+        row.setAttribute('role', 'option');
+        row.setAttribute('aria-selected', 'false');
+        row.tabIndex = -1;
+        row.setAttribute('aria-label', (item.title || '작품') + ', ' + authorOf(item));
+        const head = el('span', null, {className:'showcase-view2-head'});
+        const thumb = el('span', null, {className:'showcase-view2-thumb'});
+        if (item.cover && item.cover.id) {
+          thumb.append(el('img', null, {alt:'', loading:'lazy', decoding:'async', src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id)}));
+        }
+        head.append(el('span', String(i + 1), {className:'showcase-view2-num'}), thumb, el('span', item.title || '작품', {className:'showcase-view2-name'}));
+        const tab = el('span', null, {className:'showcase-view2-tab'});
+        const tabIn = el('span', null, {className:'showcase-view2-tab-in'});
+        const tabText = el('span', item.content_preview || '', {className:'showcase-view2-tab-text'});
+        tabIn.append(el('strong', authorOf(item)), tabText);
+        tab.append(tabIn);
+        row.append(head, tab);
+        row.onclick = () => { if (i !== state.index) { state.index = i; showItem(i).catch(showError); } };
+        row.onmouseenter = () => { if (wide()) setFrame(frameSpec(item)); };
+        list.append(row);
+        return {row, item, tabText};
+      });
+      list.addEventListener('mouseleave', () => { if (wide() && state.items[state.index]) setFrame(frameSpec(state.items[state.index])); });
+      list.addEventListener('keydown', event => {
+        const at = rows.findIndex(entry => entry.row === document.activeElement);
+        if (at < 0) return;
+        const horizontal = !wide();
+        let to = -1;
+        if (event.key === 'ArrowDown' || (horizontal && event.key === 'ArrowRight')) to = Math.min(rows.length - 1, at + 1);
+        else if (event.key === 'ArrowUp' || (horizontal && event.key === 'ArrowLeft')) to = Math.max(0, at - 1);
+        else if (event.key === 'Home') to = 0;
+        else if (event.key === 'End') to = rows.length - 1;
+        else return;
+        event.preventDefault();
+        event.stopPropagation();
+        rows.forEach(entry => { entry.row.tabIndex = -1; });
+        rows[to].row.tabIndex = 0;
+        rows[to].row.focus();
+      });
+
+      // swipe on the frame and the body: horizontal travel of 40px or more, and more horizontal than vertical
+      let start = null;
+      [frame, body].forEach(target => {
+        target.addEventListener('pointerdown', event => { start = {x:event.clientX, y:event.clientY}; });
+        target.addEventListener('pointerup', event => {
+          if (!start) return;
+          const dx = event.clientX - start.x, dy = event.clientY - start.y;
+          start = null;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+        });
+        target.addEventListener('pointercancel', () => { start = null; });
+      });
+      if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(() => { const h = frame.getBoundingClientRect().height; if (h > 0) shell.style.setProperty('--v2-frame-h', Math.round(h) + 'px'); });
+        observer.observe(frame);
+        observers.push(observer);
+      }
+      stageHost.append(shell, comments);
+
+      let picked = -1;
+      return {
+        shell, comments,
+        select(index, first) {
+          const item = state.items[index];
+          if (picked >= 0 && rows[picked]) rows[picked].tabText.textContent = rows[picked].item.content_preview || '';
+          picked = index;
+          rows.forEach((entry, i) => {
+            entry.row.setAttribute('aria-selected', i === index ? 'true' : 'false');
+            entry.row.tabIndex = i === index ? 0 : -1;
+          });
+          setFrame(frameSpec(item));
+          const behavior = first || reducedMotion() ? 'auto' : 'smooth';
+          try { rows[index].row.scrollIntoView(wide() ? {block:'nearest', behavior} : {block:'nearest', inline:'center', behavior}); } catch (_) { /* none */ }
+          titleEl.textContent = item.title || '작품';
+          byEl.textContent = '작성: ' + authorOf(item);
+          badgeHold.replaceChildren(itemStatusBadge(item.status || 'draft'));
+          descEl.textContent = state.exhibition && state.exhibition.description ? state.exhibition.description : '';
+          descEl.hidden = !descEl.textContent;
+          noteEl.textContent = '';
+          noteEl.hidden = true;
+          loadingEl.hidden = false;
+          count.textContent = (index + 1) + ' / ' + state.items.length;
+          prev.disabled = index === 0;
+          nextButton.disabled = index === state.items.length - 1;
+          body.replaceChildren();
+          comments.replaceChildren();
+          live.textContent = (index + 1) + ' / ' + state.items.length + ', ' + (item.title || '작품') + ', ' + authorOf(item);
+        },
+        fill(detail, index) {
+          loadingEl.hidden = true;
+          titleEl.textContent = detail.title || titleEl.textContent;
+          byEl.textContent = '작성: ' + (detail.author_label || detail.student_name || '학생');
+          badgeHold.replaceChildren(itemStatusBadge(detail.status || 'draft'));
+          if (detail.teacher_note) {
+            noteEl.textContent = `선생님 말씀: ${detail.teacher_note}`;
+            noteEl.hidden = false;
+            if (rows[index]) rows[index].tabText.textContent = noteEl.textContent;
+          }
+          body.replaceChildren();
+          if (detail.content_text) body.append(el('div', detail.content_text, {className:'showcase-detail-body'}));
+          // the frame already shows the cover picture, so the gallery gets the other attachments only
+          const coverId = state.items[index].cover && state.items[index].cover.id;
+          const rest = safeList(detail.media).filter(media => !(coverId && media.id === coverId));
+          if (rest.length) body.append(renderMediaGallery(el('div', null, {className:'showcase-film'}), {classId:cId, showcaseId:state.items[index].id}, rest));
+        },
+        failed(message) { loadingEl.hidden = true; body.replaceChildren(el('p', message || '작품을 불러오지 못했습니다.')); }
+      };
+    }
+
+    async function showItemTeacher(index) {
+      const mine = ++detailToken;
+      const item = state.items[index];
+      const first = !view2 || !view2.shell.isConnected;
+      if (first) view2 = buildView2();
+      const v = view2;
+      v.select(index, first);
+      renderCrumbs();
+      let detail;
+      try {
+        detail = await api('showcase-item-detail?class_id=' + enc(cId) + '&showcase_id=' + enc(item.id));
+      } catch (error) {
+        if (mine === detailToken && !destroyed) v.failed(error.message);
+        return;
+      }
+      if (mine !== detailToken || destroyed || state.stage !== 'view' || v !== view2) return;
+      v.fill(detail, index);
+      renderTeacherComments(v.comments, detail, cId, item.id);
+    }
+
+    function showItem(index) {
+      return teacher ? showItemTeacher(index) : showItemStudent(index);
+    }
+
+    async function showItemStudent(index) {
       const mine = ++detailToken;
       const item = state.items[index];
       stageHost.replaceChildren(el('p', '작품을 불러오는 중입니다.', {className:'utility-help'}));
