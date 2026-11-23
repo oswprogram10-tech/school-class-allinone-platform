@@ -163,3 +163,188 @@ body.game-console.theme-high-contrast { --console-base: #000; --console-ink: #ff
 .server-install-progress.failed { color: #b3261e; }
 @keyframes server-install-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .server-install-progress.busy::before { animation: none; } }
+
+/* GMHALL: 게임 관제실 첫 화면 '복도'. 복도는 늘 어둡고 테마 스위치가 없으며 thinkgrow-theme 저장 값을 쓰지 않는다.
+   이 블록이 새로 정하는 16진수 색은 다섯 개뿐이다: 복도 검정, 미색 문, 게임 종류 색 셋. 나머지는 흰색 이름·투명도·color-mix 로 만든다. */
+body.game-console {
+  --hall-black: #0b0b0e;
+  --hall-door: #f2ead8;
+  --hall-kind-together: #f0714a;
+  --hall-kind-browser: #43a0ee;
+  --hall-kind-content: #3fba73;
+  --hall-line: rgba(255, 255, 255, .55);
+  --hall-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+.game-console .hall-bar { display: none; }
+.game-console .hall-only { display: none; }
+.game-console .hall-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.game-console.hall-pending { background: var(--hall-black); }
+body.game-console.hall-pending :is(.console-header, #dashboard) { visibility: hidden; }
+body.game-console.hall-on :is(.console-header, .console-context) { display: none; }
+body.game-console.hall-on .hall-bar { display: flex; }
+body.game-console.hall-on .hall-bar[hidden] { display: none; }
+
+/* 위쪽 막대: 왼쪽 이름, 오른쪽 알약 */
+.game-console .hall-bar { align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px max(20px, calc((100vw - 1360px) / 2)); box-sizing: border-box; }
+.game-console .hall-title { margin: 0; font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .28em; white-space: nowrap; }
+.game-console .hall-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+body.game-console .hall-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 999px; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-decoration: none; white-space: nowrap; cursor: pointer; }
+body.game-console .hall-pill-class { padding: 0 4px 0 14px; cursor: default; }
+body.game-console .hall-pill-class::before { content: '학급'; margin-right: 8px; font-size: 12px; letter-spacing: .12em; opacity: .8; }
+body.game-console .hall-pill-class select { max-width: 190px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: 13px; }
+body.game-console .hall-pill-class select option { color: var(--hall-black); background: var(--hall-door); }
+body.game-console .hall-pill:is(button, a):hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+body.game-console .hall-pill[aria-expanded="true"] { background: color-mix(in srgb, currentColor 22%, transparent); }
+
+/* ---------- 복도: 늘 어둡다 */
+body.game-console.hall-corridor {
+  --console-base: var(--hall-black); --console-light: var(--hall-black); --console-shadow: var(--hall-black);
+  --console-ink: white; --console-muted: color-mix(in srgb, white 74%, var(--hall-black)); --console-accent: white;
+  --console-raised: none; --console-inset: none;
+  --tg-bg: var(--hall-black); --tg-surface: var(--hall-black); --tg-surface-2: var(--hall-black); --tg-line: color-mix(in srgb, white 30%, var(--hall-black));
+  --tg-text: white; --tg-text-muted: color-mix(in srgb, white 74%, var(--hall-black)); --tg-accent-text: white; --tg-focus: white;
+  --tg-warning: white; --tg-warning-soft: var(--hall-black); --tg-accent-soft: var(--hall-black); --tg-danger: color-mix(in srgb, var(--hall-kind-together) 72%, white);
+  background: var(--hall-black); color: white;
+}
+.hall-corridor .hall-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: linear-gradient(to bottom, var(--hall-black), transparent); color: white; }
+.hall-corridor .console-main { max-width: none; padding: 0; }
+.hall-corridor #panel-operation { display: block; }
+.hall-corridor #panel-operation > :not(#game-report-section) { display: none; }
+.hall-corridor #game-report-section { display: none; }
+.hall-corridor.hall-report-open #game-report-section { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; display: block; max-height: 68dvh; margin: 0; overflow: auto; border-radius: 0; border: 1px solid color-mix(in srgb, white 30%, var(--hall-black)); border-bottom: 0; background: var(--hall-black); color: white; box-shadow: none; }
+.hall-corridor .hall-only { display: inline-flex; }
+.hall-corridor :is(.card, .console-dialog, #console-feedback) { border: 1px solid color-mix(in srgb, white 30%, var(--hall-black)); }
+.hall-corridor button { box-shadow: none; border: 1px solid color-mix(in srgb, white 40%, var(--hall-black)); background: transparent; }
+.hall-corridor .game-join-qr { background: var(--hall-door); }
+.hall-corridor .game-report-table th, .hall-corridor .game-report-table td { border-bottom-color: color-mix(in srgb, white 24%, var(--hall-black)); }
+
+.hall { position: relative; height: calc(100vh + var(--hall-steps, 0) * 70vh); height: calc(100svh + var(--hall-steps, 0) * 70svh); color: white; }
+.hall[hidden] { display: none; }
+.hall-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--hall-black); }
+.hall-host { position: absolute; inset: 0; background: var(--hall-black); }
+.gm-corridor-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.hall-ui { position: absolute; inset: 0; pointer-events: none; }
+.hall-ui :is(button, a) { pointer-events: auto; }
+.hall-snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* 왼쪽 아래: 03 / 08, 큰 이름, 색 네모 + 정보 한 줄 */
+.hall-info { position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(44px, 8vh, 80px); max-width: min(640px, 46vw); }
+.hall-info > p { margin: 0; }
+.hall-info.is-swap > p { animation: hall-rise .3s cubic-bezier(.2, .7, .2, 1) both; }
+.hall-info.is-swap > p:nth-child(2) { animation-delay: .03s; }
+.hall-info.is-swap > p:nth-child(n+3) { animation-delay: .06s; }
+.hall-counter { margin-bottom: 10px; font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .32em; font-variant-numeric: tabular-nums; }
+.hall-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 18px; font-size: clamp(34px, 5.6vw, 80px); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; word-break: keep-all; overflow-wrap: anywhere; }
+.hall-meta { display: flex; align-items: center; gap: 10px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 500; letter-spacing: .1em; }
+.hall-swatch { flex: none; width: 12px; height: 12px; background: var(--hall-kind-together); }
+.hall-swatch[data-kind="browser"] { background: var(--hall-kind-browser); }
+.hall-swatch[data-kind="content"] { background: var(--hall-kind-content); }
+.hall-room { margin-top: 8px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; }
+.hall-room[hidden] { display: none; }
+.hall-room::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; animation: hall-pulse 2.4s ease-in-out infinite; }
+
+/* 오른쪽 목차 줄 */
+.hall-index { position: absolute; right: clamp(10px, 2vw, 28px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; max-width: 26vw; max-height: 74svh; margin: 0; padding: 0; list-style: none; overflow: hidden; }
+body.game-console .hall-index button { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; min-height: 28px; padding: 0 2px 0 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: white; font-family: var(--hall-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; cursor: pointer; }
+body.game-console .hall-index button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.hall-index-line { flex: none; width: 16px; height: 2px; background: currentColor; opacity: .5; transition: width .2s ease, opacity .2s ease; }
+.hall-index button[aria-current="true"] .hall-index-line, .hall-index button:hover .hall-index-line { width: 42px; opacity: 1; }
+.hall-index-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--hall-kind-together); }
+.hall-index-dot[data-kind="browser"] { background: var(--hall-kind-browser); }
+.hall-index-dot[data-kind="content"] { background: var(--hall-kind-content); }
+.hall-index-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hall-index button[aria-current="true"] .hall-index-text { position: static; width: auto; height: auto; max-width: 20ch; overflow: hidden; clip: auto; text-overflow: ellipsis; }
+.hall-index-door .hall-index-line { width: 8px; height: 8px; border-radius: 0; background: var(--hall-door); opacity: 1; }
+.hall-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 32px); text-align: center; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--console-muted); transition: opacity .3s ease; }
+.hall-hint.is-gone { opacity: 0; }
+body.game-console .hall-door-btn { position: absolute; left: 50%; bottom: clamp(60px, 12vh, 120px); transform: translateX(-50%); min-height: 48px; padding: 0 26px; border: 1px solid var(--hall-door); border-radius: 999px; background: var(--hall-door); color: var(--hall-black); font-size: 15px; font-weight: 700; letter-spacing: .04em; cursor: pointer; box-shadow: none; }
+.hall-door-btn[hidden] { display: none; }
+.hall-empty { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 18px; width: min(520px, calc(100% - 32px)); text-align: center; }
+.hall-empty[hidden] { display: none; }
+.hall-empty p { margin: 0; font-size: clamp(22px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+body.game-console .hall-empty button { min-height: 48px; padding: 0 26px; border: 1px solid white; border-radius: 999px; background: transparent; color: white; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+/* 설명 판(오른쪽, 휴대폰은 아래 판) */
+.hall-panel { position: absolute; top: 76px; right: clamp(12px, 2vw, 28px); bottom: 84px; z-index: 5; display: flex; flex-direction: column; gap: 14px; width: min(400px, calc(100% - 24px)); box-sizing: border-box; padding: 22px; overflow: auto; border: 1px solid color-mix(in srgb, white 34%, var(--hall-black)); background: color-mix(in srgb, var(--hall-black) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: white; animation: hall-panel-in .32s cubic-bezier(.2, .7, .2, 1) .12s both; }
+.hall-panel[hidden] { display: none; }
+.hall-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hall-panel-kicker { display: flex; align-items: center; gap: 9px; margin: 0; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .12em; }
+.hall-panel h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; word-break: keep-all; overflow-wrap: anywhere; }
+.hall-panel-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--console-muted); }
+.hall-spec { display: grid; grid-template-columns: max-content 1fr; gap: 0; margin: 0; border-top: 1px solid color-mix(in srgb, white 24%, var(--hall-black)); font-size: 13px; }
+.hall-spec dt, .hall-spec dd { margin: 0; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, white 24%, var(--hall-black)); }
+.hall-spec dt { padding-right: 18px; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--console-muted); }
+.hall-spec dd { overflow-wrap: anywhere; }
+.hall-panel-actions { display: grid; gap: 10px; margin-top: auto; }
+.hall-panel-actions p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--console-muted); }
+body.game-console .hall-panel button, body.game-console .hall-panel a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; border: 1px solid color-mix(in srgb, white 55%, var(--hall-black)); border-radius: 999px; background: transparent; box-shadow: none; color: white; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }
+body.game-console .hall-panel .hall-big { min-height: 54px; border-color: var(--hall-door); background: var(--hall-door); color: var(--hall-black); font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+body.game-console .hall-panel button:disabled { opacity: .55; cursor: not-allowed; }
+body.game-console .hall-panel :is(button, a):focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.hall-stage.is-panel .hall-index, .hall-stage.is-panel .hall-hint, .hall-stage.is-panel .hall-door-btn { opacity: 0; pointer-events: none; }
+
+/* 입구에서 '전체 게임'으로: 0.2초 서서히 */
+body.game-console.hall-leaving :is(.hall, .hall-bar) { opacity: 0; transition: opacity .2s ease; }
+body.game-console.hall-arrive .console-main { animation: hall-fade-in .2s ease both; }
+@keyframes hall-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hall-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hall-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes hall-panel-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 대체 목록(3D 끔·움직임 줄이기·고대비): 지금 수업 운영 칸 그대로, 미색 바탕·가는 선·넓은 자간 */
+body.game-console.hall-fallback:not(.theme-high-contrast) {
+  --console-base: var(--hall-door); --console-light: var(--hall-door); --console-shadow: color-mix(in srgb, var(--hall-black) 38%, var(--hall-door));
+  --console-ink: var(--hall-black); --console-muted: color-mix(in srgb, var(--hall-black) 72%, var(--hall-door)); --console-accent: var(--hall-black);
+  --console-raised: none; --console-inset: none;
+  --tg-bg: var(--hall-door); --tg-surface: var(--hall-door); --tg-surface-2: var(--hall-door); --tg-line: color-mix(in srgb, var(--hall-black) 38%, var(--hall-door));
+  --tg-text: var(--hall-black); --tg-text-muted: color-mix(in srgb, var(--hall-black) 72%, var(--hall-door)); --tg-accent-text: var(--hall-black); --tg-focus: var(--hall-black);
+  --tg-warning: color-mix(in srgb, var(--hall-kind-together) 55%, var(--hall-black)); --tg-danger: color-mix(in srgb, var(--hall-kind-together) 55%, var(--hall-black));
+  --tg-warning-soft: color-mix(in srgb, var(--hall-black) 7%, var(--hall-door)); --tg-accent-soft: color-mix(in srgb, var(--hall-black) 7%, var(--hall-door));
+  background: var(--hall-door); color: var(--hall-black);
+}
+.hall-fallback .hall-bar { position: static; border-bottom: 1px solid currentColor; background: var(--console-base); color: var(--console-ink); }
+.hall-fallback .console-main { max-width: 1240px; padding-top: 26px; }
+.hall-fallback .hall { display: none; }
+.hall-fallback :is(.card, .browse-callout, .empty-state, .console-dialog, #console-feedback, .game-cover) { border: 1px solid color-mix(in srgb, var(--console-ink) 42%, transparent); border-radius: 2px; box-shadow: none; }
+.hall-fallback .game-cover { word-break: keep-all; background: color-mix(in srgb, var(--console-ink) 5%, var(--console-base)); }
+.hall-fallback .game-cover::before, .hall-fallback .game-cover::after { display: none; }
+.hall-fallback :is(.section-heading h2, .browse-callout h3) { font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.hall-fallback :is(.card h3, .game-title, .game-report-card h3) { font-family: inherit; font-size: 20px; letter-spacing: normal; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }
+.hall-fallback :is(.card p, .game-meta, .section-description) { letter-spacing: normal; }
+.hall-fallback :is(button, .button):not(.hall-pill) { border: 1px solid var(--console-ink); border-radius: 999px; background: transparent; box-shadow: none; letter-spacing: normal; text-transform: none; }
+.hall-fallback :is(button, .button):not(.hall-pill):hover { background: color-mix(in srgb, var(--console-ink) 10%, transparent); }
+.hall-fallback .game-badge { border: 1px solid currentColor; box-shadow: none; letter-spacing: .08em; }
+.hall-fallback :is(input, select, textarea) { border: 1px solid color-mix(in srgb, var(--console-ink) 55%, transparent); border-radius: 2px; box-shadow: none; }
+.hall-fallback .hall-pill-class select { border: 0; }
+.hall-fallback .game-tile > .game-cover { border-left: 4px solid var(--hall-kind-together); }
+.hall-fallback .game-report-table th, .hall-fallback .game-report-table td { border-bottom: 1px solid color-mix(in srgb, var(--console-ink) 28%, transparent); }
+
+@media (max-width: 1100px) {
+  .game-console .hall-bar { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  html.hall-snap-on { scroll-snap-type: y mandatory; }
+  .hall-snap { scroll-snap-align: start; }
+  .game-console .hall-bar { padding: 10px 14px; gap: 6px 10px; }
+  .game-console .hall-pills { justify-content: flex-start; gap: 6px; }
+  body.game-console .hall-pill { min-height: 44px; padding: 0 12px; font-size: 12px; }
+  body.game-console .hall-pill-class { padding-left: 10px; }
+  body.game-console .hall-pill-class select { max-width: 150px; }
+  .hall-info { left: 16px; right: 16px; bottom: 92px; max-width: none; }
+  .hall-name { font-size: clamp(30px, 9.2vw, 42px); }
+  .hall-index { top: auto; bottom: 6px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: row; align-items: center; max-width: calc(100% - 24px); max-height: none; overflow-x: auto; }
+  body.game-console .hall-index button { min-height: 44px; min-width: 22px; padding: 0 7px; justify-content: center; }
+  .hall-index-line { width: 8px; height: 8px; border-radius: 50%; }
+  .hall-index button[aria-current="true"] .hall-index-line { width: 18px; border-radius: 4px; }
+  .hall-index button[aria-current="true"] .hall-index-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hall-index-dot { position: absolute; margin: -16px 0 0 0; }
+  .hall-hint { bottom: 58px; }
+  .hall-panel { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-height: 62svh; padding: 18px 16px 72px; border-width: 1px 0 0; }
+  body.game-console .hall-door-btn { bottom: 110px; }
+  .hall-corridor.hall-report-open #game-report-section { max-height: 74dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hall-info.is-swap > p, .hall-panel, .hall-room::before { animation: none; }
+  body.game-console.hall-leaving :is(.hall, .hall-bar) { transition: none; }
+  body.game-console.hall-arrive .console-main { animation: none; }
+}
