@@ -16,6 +16,7 @@
 </head>
 <body class="market-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<a class="skip-link" id="skip-all" href="#all-materials" hidden>모든 자료 찾기로 건너뛰기</a>
 <header class="site-header mk-topbar">
   <div class="mk-bar">
     <div class="mk-bar-name">
@@ -71,6 +72,38 @@
 </dialog>
 
 <main id="main" class="market-main">
+  <section id="popular-scene" class="mk-scene" aria-labelledby="popular-title" hidden>
+    <h2 id="popular-title" class="visually-hidden">인기 자료</h2>
+    <div class="mk-scene-stage" id="scene-stage">
+      <div class="mk-floor-host" id="scene-host"></div>
+      <div class="mk-scene-ui">
+        <div class="mk-scene-actions">
+          <button class="mk-pill mk-scene-pill" type="button" id="open-popular-index" aria-haspopup="dialog">목록 <span class="mk-count" id="popular-index-count"></span></button>
+          <button class="mk-pill mk-pill-solid" type="button" id="open-all">모든 자료 찾기</button>
+        </div>
+        <div class="mk-scene-info" id="scene-info" aria-hidden="true">
+          <p class="mk-scene-rank" id="scene-rank"></p>
+          <p class="mk-scene-title" id="scene-title"></p>
+          <p class="mk-scene-meta"><span class="mk-dot" id="scene-dot" data-kind="problem"></span><span id="scene-meta-text"></span></p>
+          <p class="mk-scene-note" id="scene-note" hidden></p>
+          <p class="mk-scene-source" id="scene-source"></p>
+        </div>
+        <ol class="mk-scene-index" id="scene-index" aria-label="인기 자료 목차"></ol>
+        <p class="mk-scene-hint" id="scene-hint">스크롤해 걸어가기 · 포스터를 눌러 집어 들기</p>
+        <p class="visually-hidden" id="scene-live" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="popular-fallback" class="mk-fallback" aria-labelledby="popular-fallback-title" hidden>
+    <div class="mk-fallback-head">
+      <h2 id="popular-fallback-title">인기 자료</h2>
+      <button class="mk-pill mk-pill-solid" type="button" id="open-all-fallback">모든 자료 찾기</button>
+    </div>
+    <ol class="mk-fallback-list" id="popular-fallback-list"></ol>
+  </section>
+
+  <section id="all-materials" class="mk-all" tabindex="-1" aria-label="모든 자료">
   <section class="mk-head" aria-label="자료 찾기">
     <div class="mk-head-top">
       <div class="mk-head-title">
@@ -175,6 +208,7 @@
   <div class="page-row">
     <button class="mk-pill" type="button" id="more-button" hidden>더 보기</button>
   </div>
+  </section>
 
   <dialog id="detail-dialog" class="market-dialog mk-pick" aria-labelledby="detail-title">
     <div class="dialog-head">
@@ -185,6 +219,30 @@
     <div class="mk-next" id="detail-next-wrap" hidden>
       <button class="mk-pill" type="button" id="detail-next"></button>
     </div>
+  </dialog>
+
+  <dialog id="pick-panel" class="market-dialog mk-pick mk-scenepick" aria-labelledby="pick-heading">
+    <div class="dialog-head">
+      <h2 id="pick-heading">인기 자료</h2>
+      <button class="pill pill-ghost mk-pick-x" type="button" id="pick-close" aria-label="닫기">×</button>
+    </div>
+    <div id="pick-body" class="dialog-body"></div>
+    <div class="mk-next" id="pick-next-wrap" hidden>
+      <button class="mk-pill" type="button" id="pick-next"></button>
+    </div>
+  </dialog>
+
+  <dialog id="popular-list" class="mk-scenelist" aria-labelledby="popular-list-title">
+    <div class="mk-scenelist-head">
+      <h2 id="popular-list-title">인기 자료 목록</h2>
+      <button type="button" class="mk-pill mk-scene-pill" id="popular-list-close">닫기</button>
+    </div>
+    <ol class="mk-scenelist-items" id="popular-list-items"></ol>
+    <section class="mk-rec" id="recommend-manage" aria-labelledby="recommend-title" hidden>
+      <h3 id="recommend-title">추천 관리</h3>
+      <p class="mk-rec-note" id="recommend-empty">추천한 자료가 아직 없습니다.</p>
+      <ol class="mk-rec-list" id="recommend-list"></ol>
+    </section>
   </dialog>
 
   <dialog id="share-dialog" class="market-dialog" aria-labelledby="share-title">
@@ -377,6 +435,7 @@
 <script src="/marketplace-poster.js"></script>
 <script src="/marketplace-cover.js"></script>
 <script src="/marketplace-masonry.js"></script>
+<script src="/marketplace-popular.js"></script>
 <script src="/marketplace.js"></script>
 <script src="/app-converter.js"></script>
 </body>
