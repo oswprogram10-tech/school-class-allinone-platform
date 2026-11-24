@@ -32,6 +32,7 @@ const SYNTHETIC = {
   'guardian/links': () => [],
   'guardian/reports': () => [],
   'interactive-materials': () => [],
+  'interactive-material-runs': () => [],
   'ai-tutoring-activities': () => [],
 };
 
@@ -70,8 +71,8 @@ const SCREENS = {
   tutoring: async page => { await page.evaluate(() => openUtilityPanel('ai-tutoring', '수업하기', 'AI 튜터링')); await page.locator('.tutor-page label select').first().waitFor(); },
   quest: async page => {
     await page.evaluate(() => openUtilityPanel('interactive-materials', '수업하기', '인터랙티브 퀘스트'));
-    await page.getByRole('button', { name: '새 퀘스트 자료 만들기' }).click();
-    await page.getByText('새 인터랙티브 퀘스트 제작').waitFor();
+    await page.getByRole('button', { name: '새 퀘스트 만들기' }).click();
+    await page.getByText('새 퀘스트 제작').waitFor();
   },
 };
 

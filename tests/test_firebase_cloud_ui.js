@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Controlled DOM/VM smoke only. No Firebase, network, emulator, browser, real
 // accounts, storage, AI calls, physical devices, deployment or backend validation.
 const assert=require('node:assert/strict');
@@ -1454,13 +1454,13 @@ async function test(name,fn){await fn();checkNames.push(name);}
     const h=harness();
     // Modules not loaded by this harness add their items like this (into 'learn' / 'settings').
     h.run(`{const base=teacherNavGroups;teacherNavGroups=function(){const g=base();
-      g.find(x=>x.id==='learn').items.push({utility:'adaptive-diagnostics',label:'a'},{utility:'ai-tutoring',label:'t'},{utility:'attendance',label:'오늘 출결 참고'},{utility:'interactive-materials',label:'i'});
+      g.find(x=>x.id==='learn').items.push({utility:'adaptive-diagnostics',label:'a'},{utility:'ai-tutoring',label:'t'},{utility:'attendance',label:'오늘 출결 참고'});
       g.find(x=>x.id==='settings').items.push({utility:'guardian-sharing',label:'g'});return g;};}`);
     const groups=JSON.parse(h.run('JSON.stringify(arrangeTeacherNav(teacherNavGroups()).map(g=>({id:g.id,label:g.label,items:(g.items||[]).map(i=>i.view||i.utility||i.href)})))'));
     const where=key=>groups.find(g=>g.items.includes(key))?.id;
     assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
     for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
-      ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
+      ['courses','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
       ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['statistics','records'],['stage4','records'],
       ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
     assert.equal(groups.find(g=>g.id==='class').items[0],'classes');

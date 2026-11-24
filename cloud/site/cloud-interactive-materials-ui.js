@@ -44,32 +44,28 @@
     .quest-feedback-box{padding:14px 18px;border-radius:var(--tg-radius-sm);margin-top:16px;font-size:14px;line-height:1.6}
     .quest-feedback-correct{background:var(--tg-accent-soft);border:1px solid var(--tg-accent);color:var(--tg-accent-text)}
     .quest-feedback-incorrect{background:var(--tg-warning-soft);border:1px solid var(--tg-warning);color:var(--tg-warning)}
+    .quest-run-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .quest-closed-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--tg-surface-2);color:var(--tg-text-muted);border:1px solid var(--tg-line)}
+    .quest-progress{margin-top:10px;overflow-x:auto}
+    .quest-progress table{width:100%;border-collapse:collapse;font-size:13px}
+    .quest-progress th,.quest-progress td{padding:6px 8px;border-bottom:1px solid var(--tg-line);text-align:left}
+    .quest-student-card{display:grid;gap:6px}
+    .quest-back{margin-bottom:12px}
     @media(max-width:760px){.quest-player-card{padding:18px}}
   `;
   document.head?.append(style);
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
+  const parsedDate = value => { const d = value ? new Date(value) : null; return d && Number.isFinite(d.getTime()) ? d : null; };
+  const dateText = value => { const d = parsedDate(value); return d ? d.toLocaleDateString('ko-KR') : ''; };
+  const dateTimeText = value => { const d = parsedDate(value); return d ? d.toLocaleString('ko-KR') : '—'; };
 
   function note(parent, message) {
     const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
   }
-
-  const baseTeacherNav = teacherNavGroups;
-  teacherNavGroups = function interactiveTeacherNavGroups() {
-    const groups = baseTeacherNav();
-    const learn = groups.find(group => group.id === 'learn');
-    if (learn && !learn.items.some(item => item.utility === 'interactive-materials')) {
-      learn.items.push({
-        utility: 'interactive-materials',
-        label: '인터랙티브 퀘스트 제작기',
-        description: '탐구·방탈출 퀘스트 만들고 배정'
-      });
-    }
-    return groups;
-  };
 
   const baseStudentNav = studentNavGroups;
   studentNavGroups = function interactiveStudentNavGroups() {
@@ -104,21 +100,27 @@
       }
     } catch (error) {
       showError(error);
-      empty(content, error.message || '인터랙티브 제작기 화면을 불러오지 못했습니다.');
+      empty(content, error.message || '퀘스트 화면을 불러오지 못했습니다.');
     }
     renderPrimaryNav();
   };
 
   // ------------------------------------------------------------------ Teacher
+  // Also the body of the '퀘스트' tab on the teacher '과제' screen (essay.js calls it by name).
   async function renderTeacher(root) {
-    note(root, '자료 제작 원칙: 분기형 탐구 카드를 생성하고 연결하여 학급에 배정합니다. 공유된 자료는 교사 자료실에서 복사본 만들기로 가져와 수정할 수 있습니다.');
+    root.replaceChildren();
+    note(root, '퀘스트는 카드와 선택지를 따라가며 푸는 활동입니다. 만든 뒤 학급에 내면 학생의 과제 목록에 나타납니다.');
 
-    const myCard = section(root, '내 인터랙티브 퀘스트 목록');
+    const runsCard = section(root, '이 학급에 낸 퀘스트');
+    const runsDiv = el('div', null, {className:'quest-list'});
+    runsCard.append(runsDiv);
+
+    const myCard = section(root, '내 퀘스트');
     const myListDiv = el('div', null, {className:'quest-list'});
     myCard.append(myListDiv);
 
     const actBox = el('div', null, {className:'quest-actions'});
-    actBox.append(button('새 퀘스트 자료 만들기', () => showAuthorModal(null), true));
+    actBox.append(button('새 퀘스트 만들기', () => showAuthorModal(null), true));
     myCard.append(actBox);
 
     const sharedCard = section(root, '교사 자료실 (무료 사본 복제)');
@@ -131,6 +133,95 @@
     const sharedListDiv = el('div', null, {style:'display:grid;gap:12px;'});
     sharedCard.append(sharedListDiv);
 
+    async function loadRuns() {
+      runsDiv.replaceChildren();
+      if (!classId) {
+        runsDiv.append(el('p', '위쪽에서 학급을 골라 주세요.', {className:'utility-help'}));
+        return;
+      }
+      let runs = [];
+      try {
+        runs = safeList(await api('interactive-material-runs?class_id=' + encodeURIComponent(classId)));
+      } catch (err) {
+        runsDiv.append(el('p', err.message || '낸 퀘스트를 불러오지 못했습니다.', {className:'quest-error'}));
+        return;
+      }
+      if (!runs.length) {
+        runsDiv.append(el('p', '아직 이 학급에 낸 퀘스트가 없습니다.', {className:'utility-help'}));
+        return;
+      }
+      runs.forEach(r => {
+        const closed = r.status === 'closed';
+        const item = el('div', null, {className:'quest-node-box'});
+        const head = el('div', null, {className:'quest-run-head'});
+        const info = el('div', null);
+        const titleLine = el('strong', r.title || '퀘스트', {style:'font-size:15px;'});
+        if (closed) titleLine.append(el('span', '닫음', {className:'quest-closed-badge'}));
+        const day = dateText(r.assigned_at);
+        info.append(titleLine,
+                    el('p', `${day ? '낸 날 ' + day + ' · ' : ''}카드 ${r.nodes_count || 0}장`,
+                       {className:'utility-help', style:'margin:4px 0 0;'}),
+                    el('p', `시작 ${r.started || 0}명 · 완료 ${r.completed || 0}명`,
+                       {className:'utility-help', style:'margin:2px 0 0;'}));
+        const progress = el('div', null, {className:'quest-progress'});
+        progress.hidden = true;
+        const actions = el('div', null, {className:'quest-actions', style:'margin:0;'});
+        actions.append(button('학생 진행 보기', async () => {
+          if (!progress.hidden) { progress.hidden = true; return; }
+          try {
+            await showProgress(progress, r);
+            progress.hidden = false;
+          } catch (e) { showError(e); }
+        }));
+        if (closed) {
+          actions.append(button('다시 내기', async () => {
+            try {
+              await api('interactive-material-assign', {class_id: r.class_id, material_id: r.material_id});
+              notice('학급에 퀘스트를 다시 냈습니다.');
+              await loadRuns();
+            } catch (e) { showError(e); }
+          }));
+        } else {
+          actions.append(button('배정 취소', async () => {
+            if (!await appConfirm(`'${r.title}' 퀘스트를 이 학급에서 닫을까요? 학생 진행 기록은 남습니다.`, {okLabel:'배정 취소', danger:true})) return;
+            try {
+              await api('interactive-material-unassign', {class_id: r.class_id, material_id: r.material_id});
+              notice('배정을 취소했습니다.');
+              await loadRuns();
+            } catch (e) { showError(e); }
+          }));
+        }
+        head.append(info, actions);
+        item.append(head, progress);
+        runsDiv.append(item);
+      });
+    }
+
+    async function showProgress(target, run) {
+      const state = await api('interactive-material-play?class_id=' + encodeURIComponent(run.class_id)
+        + '&material_id=' + encodeURIComponent(run.material_id));
+      const students = safeList(state && state.students);
+      target.replaceChildren();
+      if (!students.length) {
+        target.append(el('p', '아직 시작한 학생이 없습니다.', {className:'utility-help'}));
+        return;
+      }
+      const table = el('table');
+      const headRow = el('tr');
+      ['이름', '상태', '시도 횟수', '마친 때'].forEach(text => headRow.append(el('th', text)));
+      table.append(el('thead', null, {}), el('tbody'));
+      table.firstChild.append(headRow);
+      students.forEach(s => {
+        const row = el('tr');
+        row.append(el('td', s.student_name || '학생'),
+                   el('td', s.status === 'completed' ? '다 했어요' : '하는 중'),
+                   el('td', String(s.attempts_count || 0)),
+                   el('td', s.completed_at ? dateTimeText(s.completed_at) : '—'));
+        table.lastChild.append(row);
+      });
+      target.append(table);
+    }
+
     async function loadMyMaterials() {
       myListDiv.replaceChildren();
       let materials = [];
@@ -141,7 +232,7 @@
         return;
       }
       if (!materials.length) {
-        myListDiv.append(el('p', '작성된 인터랙티브 자료가 없습니다. 새 퀘스트를 만들어 보세요.', {className:'utility-help'}));
+        myListDiv.append(el('p', '만든 퀘스트가 없습니다. 새 퀘스트를 만들어 보세요.', {className:'utility-help'}));
         return;
       }
 
@@ -154,7 +245,7 @@
 
         const actions = el('div', null, {className:'quest-actions', style:'margin:0;'});
         actions.append(button('편집', () => showAuthorModal(m.id)));
-        actions.append(button('학급 배정', () => showAssignModal(m.id, m.title)));
+        actions.append(button('학급에 내기', () => showAssignModal(m.id, m.title)));
         actions.append(button(m.is_shared ? '공유 취소' : '자료실 공유', async () => {
           try {
             await api('interactive-material-share', {material_id: m.id, is_shared: !m.is_shared});
@@ -211,7 +302,7 @@
       const box = el('div', null, {className:'quest-modal-box wide'});
       modal.append(box);
 
-      box.append(el('h2', materialId ? '인터랙티브 퀘스트 편집' : '새 인터랙티브 퀘스트 제작'));
+      box.append(el('h2', materialId ? '퀘스트 편집' : '새 퀘스트 제작'));
 
       let data = {
         title: '', subject: '과학', grade_band: '3~4학년군', description: '',
@@ -315,7 +406,7 @@
         };
         try {
           await api('interactive-material-save', payload);
-          notice('인터랙티브 퀘스트를 성공적으로 저장했습니다!');
+          notice('퀘스트를 성공적으로 저장했습니다!');
           modal.remove();
           await loadMyMaterials();
         } catch (err) { showError(err); }
@@ -341,7 +432,23 @@
 
       const sel = el('select', null);
       rooms.forEach(r => sel.append(el('option', r.name || r.id, {value: r.id})));
+      if (rooms.some(r => r.id === classId)) sel.value = classId;
       box.append(labelled('배정할 학급 선택', sel));
+      const already = el('p', '', {className:'utility-help'});
+      box.append(already);
+      let hintSerial = 0;
+      async function updateAlready() {
+        const serial = ++hintSerial;
+        already.textContent = '';
+        try {
+          const runs = safeList(await api('interactive-material-runs?class_id=' + encodeURIComponent(sel.value)));
+          if (serial === hintSerial && runs.some(r => r.material_id === materialId)) {
+            already.textContent = '이미 낸 퀘스트입니다. 다시 내면 지금 내용으로 바뀝니다. 학생 진행 기록은 남습니다.';
+          }
+        } catch (e) { /* the hint is optional */ }
+      }
+      sel.addEventListener('change', updateAlready);
+      updateAlready();
 
       const footer = el('div', null, {className:'quest-actions quest-actions-end'});
       footer.append(button('취소', () => modal.remove()));
@@ -350,6 +457,7 @@
           await api('interactive-material-assign', {class_id: sel.value, material_id: materialId});
           notice('학급에 퀘스트를 배정했습니다!');
           modal.remove();
+          await loadRuns();
         } catch (e) { showError(e); }
       }, true));
       box.append(footer);
@@ -357,48 +465,87 @@
       document.body.append(modal);
     }
 
+    await loadRuns();
     await loadMyMaterials();
     await loadShared();
   }
+  globalThis.questTeacherView = renderTeacher;
 
   // ------------------------------------------------------------------ Student
+  // One-shot request {classId, materialId}: set by openStudentQuest, read once by renderStudent.
+  let pendingStudentQuest = null;
+  globalThis.openStudentQuest = function openStudentQuest(questClassId, materialId) {
+    pendingStudentQuest = {classId: questClassId, materialId};
+    let groupName = '내 기록·설정', itemName = '인터랙티브 퀘스트 탐구';
+    try {
+      studentNavGroups().forEach(group => (group.items || []).forEach(item => {
+        if (item.utility === 'interactive-materials') { groupName = group.label; itemName = item.label; }
+      }));
+    } catch (e) { /* fall back to the default names */ }
+    return openUtilityPanel('interactive-materials', groupName, itemName);
+  };
+
+  const QUEST_STATUS = {
+    not_started: {text: '아직 하지 않았어요', button: '퀘스트 열기'},
+    in_progress: {text: '하는 중이에요', button: '이어서 하기'},
+    completed: {text: '다 했어요', button: '다시 보기'}
+  };
+
   async function renderStudent(root) {
+    const request = pendingStudentQuest;
+    pendingStudentQuest = null;
     const pickerBox = section(root, '인터랙티브 탐구 퀘스트', '선생님이 배정한 탐구 퀘스트를 카드와 선택지를 따라 해결해 보세요.');
-    const controls = el('div', null, {className:'quest-controls'});
-
-    const classRooms = activeClasses();
-    const startClass = classRooms.some(r => r.id === classId) ? classId : (classRooms[0] ? classRooms[0].id : '');
-    const roomSelect = el('select', null);
-    classRooms.forEach(room => roomSelect.append(el('option', room.name || room.id, {value: room.id})));
-    if (startClass) roomSelect.value = startClass;
-
-    controls.append(labelled('내 학급', roomSelect));
-
-    const matInput = el('input', null, {placeholder:'퀘스트 자료 ID (선생님 제공)', className:'quest-code-input'});
-    controls.append(labelled('퀘스트 코드/ID', matInput));
-
-    const startBtn = button('퀘스트 입장', () => loadQuestPlay());
-    controls.append(startBtn);
-
-    pickerBox.append(controls);
+    const listArea = el('div', null, {className:'quest-list'});
+    pickerBox.append(listArea);
 
     const playerArea = el('div', null, {className:'quest-player-area'});
     root.append(playerArea);
 
-    async function loadQuestPlay() {
+    let viewSerial = 0;
+    async function showList() {
+      viewSerial += 1;
       playerArea.replaceChildren();
-      const cId = roomSelect.value;
-      const mId = matInput.value.trim();
-      if (!cId || !mId) {
-        playerArea.append(el('p', '학급과 퀘스트 ID를 입력해 주세요.', {className:'utility-help'}));
+      pickerBox.hidden = false;
+      listArea.replaceChildren();
+      let runs = [];
+      try {
+        runs = safeList(await api('interactive-material-runs'));
+      } catch (err) {
+        listArea.append(el('p', err.message || '퀘스트 목록을 불러오지 못했습니다.', {className:'quest-error'}));
         return;
       }
+      if (!runs.length) {
+        listArea.append(el('p', '선생님이 낸 퀘스트가 없습니다.', {className:'utility-help'}));
+        return;
+      }
+      runs.forEach(run => {
+        const status = QUEST_STATUS[run.status] || QUEST_STATUS.not_started;
+        const item = el('div', null, {className:'quest-node-box quest-student-card'});
+        item.append(el('strong', run.title || '퀘스트', {style:'font-size:15px;'}));
+        if (run.description) item.append(el('p', run.description, {className:'utility-help', style:'margin:0;'}));
+        item.append(el('p', status.text, {className:'utility-help', style:'margin:0;font-weight:600;'}));
+        const actions = el('div', null, {className:'quest-actions', style:'margin:0;'});
+        actions.append(button(status.button, () => loadQuestPlay(run.class_id, run.material_id), true));
+        item.append(actions);
+        listArea.append(item);
+      });
+    }
 
+    function backButton() {
+      const back = button('퀘스트 목록으로', () => showList());
+      back.classList.add('quest-back');
+      return back;
+    }
+
+    async function loadQuestPlay(cId, mId) {
+      viewSerial += 1;
+      playerArea.replaceChildren();
+      pickerBox.hidden = true;
       let playState = null;
       try {
         playState = await api(`interactive-material-play?class_id=${encodeURIComponent(cId)}&material_id=${encodeURIComponent(mId)}`);
       } catch (err) {
-        playerArea.append(el('p', err.message || '퀘스트를 불러올 수 없습니다.', {className:'quest-error'}));
+        playerArea.append(backButton(), el('p', err.message || '퀘스트를 불러올 수 없습니다.', {className:'quest-error'}));
         return;
       }
 
@@ -406,7 +553,9 @@
     }
 
     function renderPlayer(state, cId, mId) {
+      const serial = viewSerial;
       playerArea.replaceChildren();
+      playerArea.append(backButton());
       const node = state.current_node;
       if (!node) {
         playerArea.append(el('p', '진행할 카드가 없습니다.'));
@@ -452,6 +601,7 @@
               }));
 
               setTimeout(() => {
+                if (serial !== viewSerial) return;
                 state.current_node = res.next_node;
                 state.attempts_count += 1;
                 renderPlayer(state, cId, mId);
@@ -468,5 +618,8 @@
 
       playerArea.append(playerCard);
     }
+
+    if (request) await loadQuestPlay(request.classId, request.materialId);
+    else await showList();
   }
 })();

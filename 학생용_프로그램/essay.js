@@ -237,7 +237,7 @@ function teacherNavGroups(){
       ] : [])
     ]},
     { id:'learn', label:'과제·평가', items:[
-      {view:'assignments', label:'과제', description:'평가 과제와 일반 과제 내고 확인·채점'},
+      {view:'assignments', label:'과제', description:'평가·일반 과제와 퀘스트 내고 확인·채점'},
       ...(typeof announcementsView === 'function' ? [
         {view:'notices', label:'알림장', description:'학급 알림장 올리고 읽음 확인'}
       ] : [])
@@ -278,7 +278,7 @@ function teacherNavGroups(){
 const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','notices','u:adaptive-diagnostics','u:ai-tutoring'],
-  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links'],
+  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:external-links'],
   class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase'],
   records:['statistics','stage4'],
   settings:['setup','records','u:settings']
@@ -312,7 +312,7 @@ const TEACHER_NAV_WHY = {
 };
 const TEACHER_NAV_STATE_TEXT = { done:'완료', todo:'할 차례', later:'나중에', locked:'잠김' };
 const TEACHER_NAV_RENAME = {
-  'u:attendance':'출결 참고', 'u:interactive-materials':'퀘스트 제작기'
+  'u:attendance':'출결 참고'
 };
 function teacherNavKeys(item){
   return [item.view, item.utility && 'u:'+item.utility, item.id && '#'+item.id, item.href].filter(Boolean);
@@ -2240,6 +2240,8 @@ async function studentPicturePasswordView(parent){
 async function render(view=currentView) {
   // MENU-M5: online, the template list lives in the '수업 설계' screen (tab '템플릿에서 시작').
   if(role==='teacher'&&view==='templates'&&typeof coursesView==='function'&&typeof requestCourseTab==='function'){requestCourseTab('templates');view='courses';}
+  // MENU-M11: remember whether this redraws the same screen (before currentView changes), so the '과제' screen keeps its tab.
+  assignmentRedraw = view==='assignments' && currentView==='assignments';
   await leaveCurrentView(); currentView=view;
   if(role==='teacher'){
     setNavContextForView(view);
@@ -4738,6 +4740,8 @@ function teacherTabs(parent, {label = '', tabs = [], selected, onSelect, aside} 
 // MENU-M4: '과제' screen = tabs 평가 과제 / 일반 과제. assignmentTabRequest is read once.
 let assignmentTabRequest = null;
 let assignmentHubTabs = null;
+let assignmentRedraw = false;
+let assignmentLastTab = 'eval';
 function openAssignmentTab(tab){ assignmentTabRequest = tab; return render('assignments'); }
 function assignmentGeneralTabView(parent){ assignmentTabRequest = 'general'; return assignmentHubView(parent); }
 async function assignmentHubView(parent) {
@@ -4745,7 +4749,12 @@ async function assignmentHubView(parent) {
   assignmentTabRequest = null;
   assignmentHubTabs = null;
   if (typeof generalTasksView !== 'function') return assignmentView(parent);
-  const tab = requested === 'general' && !assignPreset ? 'general' : 'eval';
+  const questTab = typeof questTeacherView === 'function';
+  const redraw = assignmentRedraw;
+  assignmentRedraw = false;
+  const wanted = requested || (redraw ? assignmentLastTab : 'eval');
+  const tab = !assignPreset && (wanted === 'general' || (wanted === 'quest' && questTab)) ? wanted : 'eval';
+  assignmentLastTab = tab;
   let aside = null;
   if (tab === 'eval') {
     aside = button('종이 카드로 모으기 (시험 중)', () => navigateTo('paper-card-scan.html'), true);
@@ -4754,7 +4763,7 @@ async function assignmentHubView(parent) {
   }
   const tabs = teacherTabs(parent, {
     label:'과제 종류',
-    tabs:[{id:'eval', label:'평가 과제'}, {id:'general', label:'일반 과제'}],
+    tabs:[{id:'eval', label:'평가 과제'}, {id:'general', label:'일반 과제'}].concat(questTab ? [{id:'quest', label:'퀘스트'}] : []),
     selected:tab,
     aside,
     onSelect: async id => {
@@ -4766,6 +4775,7 @@ async function assignmentHubView(parent) {
   assignmentHubTabs = tabs;
   // Called by name: cloud and stage2 modules rewrap the global assignmentView.
   if (tab === 'general') await generalTasksView(tabs.panel);
+  else if (tab === 'quest') await questTeacherView(tabs.panel);
   else await assignmentView(tabs.panel);
 }
 async function assignmentView(parent) {
@@ -5164,7 +5174,7 @@ function studentHome(parent) {
   cleanup=()=>{stopped=true;studentHomeCleanup.forEach(remove=>{try{remove();}catch{}});};
   const ownerKey=user&&user.id?String(user.id)+':':'';
   const activities=[],seen=new Set();
-  const sourceErrors={tasks:'',games:'',inquiry:''};
+  const sourceErrors={tasks:'',games:'',inquiry:'',quests:''};
   let loading=true;
 
   function addActivity(activity){
@@ -5303,6 +5313,30 @@ function studentHome(parent) {
     });
   }
 
+  // MENU-M11: online only. The classroom-PC build has no quests, so it never reads them.
+  const questsEnabled=()=>isCloudMode()&&typeof openStudentQuest==='function';
+  function questActivity(q){
+    if(!q||!q.material_id)return;
+    const complete=q.status==='completed';
+    const inProgress=q.status==='in_progress';
+    addActivity({
+      key:ownerKey+'quest:'+q.class_id+':'+q.material_id,
+      kind:'quest',
+      kindLabel:'퀘스트',
+      title:q.title||'퀘스트',
+      status:complete?'다 했어요':inProgress?'하는 중이에요':'아직 하지 않았어요',
+      dueAt:null,
+      next:complete?'다 마친 퀘스트예요.':inProgress?'하던 곳에서 이어서 해 보세요.':'카드를 읽고 선택지를 골라 보세요.',
+      complete,
+      past:false,
+      scheduled:false,
+      state:complete?'submitted':inProgress?'draft':'pending',
+      questId:q.material_id,
+      buttonLabel:complete?'다시 보기':inProgress?'이어서 하기':'퀘스트 열기',
+      open:()=>openStudentQuest(q.class_id,q.material_id)
+    });
+  }
+
   function dueAtValue(value){
     if(!value)return null;
     const time=Date.parse(value);
@@ -5320,7 +5354,7 @@ function studentHome(parent) {
     item.dataset.activityId=activity.key;
     item.dataset.activityState=activity.state||'pending';
     if(activity.assignmentId)item.dataset.assignmentId=activity.assignmentId;
-    const isTask=activity.kind==='assignment'||activity.kind==='general';
+    const isTask=activity.kind==='assignment'||activity.kind==='general'||activity.kind==='quest';
     if(isTask&&!activity.complete&&!activity.past&&!activity.scheduled)item.dataset.activityEmphasis='primary';
     const kind=el('span',activity.kindLabel,{className:'student-activity-kind'});
     const title=el('h3',activity.title,{className:'student-activity-title'});
@@ -5344,13 +5378,13 @@ function studentHome(parent) {
       summary.textContent='활동 정보를 확인하는 중이에요.';
     }else if(sourceErrors.tasks&&sourceErrors.games&&sourceErrors.inquiry){
       summary.textContent='활동 정보를 모두 확인하지 못했어요. 확인된 활동만 보여 드려요.';
-    }else if(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry){
+    }else if(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry||sourceErrors.quests){
       summary.textContent='일부 활동을 확인하지 못했어요. 확인된 활동만 보여 드려요.';
     }else{
       summary.textContent=value==='done'?'완료한 활동을 모았어요.':value==='all'?'모든 활동을 모았어요.':'지금 해야 할 활동을 모았어요.';
     }
     if(!visible.length){
-      const partial=Boolean(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry);
+      const partial=Boolean(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry||sourceErrors.quests);
       const message=loading?'활동을 불러오는 중이에요.'
         :partial&&value==='done'?'확인된 완료 활동이 없어요.'
         :partial&&value==='all'?'확인된 활동이 없어요.'
@@ -5360,7 +5394,7 @@ function studentHome(parent) {
         :'지금 할 일이 없어요.';
       items.append(el('p',message,{className:'student-activity-empty'}));
     }else{
-      [['tasks','해야 할 과제',activity=>activity.kind==='assignment'||activity.kind==='general'],
+      [['tasks','해야 할 과제',activity=>activity.kind==='assignment'||activity.kind==='general'||activity.kind==='quest'],
         ['together','함께 하는 활동',activity=>activity.kind==='game'||activity.kind==='inquiry']].forEach(([key,title,matches])=>{
         const grouped=visible.filter(matches);
         if(!grouped.length)return;
@@ -5371,8 +5405,8 @@ function studentHome(parent) {
         items.append(groupBox);
       });
     }
-    if(!loading&&(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry)){
-      const errorText=[sourceErrors.tasks,sourceErrors.games,sourceErrors.inquiry].filter(Boolean).join(' ');
+    if(!loading&&(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry||sourceErrors.quests)){
+      const errorText=[sourceErrors.tasks,sourceErrors.games,sourceErrors.inquiry,sourceErrors.quests].filter(Boolean).join(' ');
       const warning=el('p',errorText,{className:'student-activity-warning'});
       warning.setAttribute('role','status');alerts.append(warning);
       alerts.append(button('다시 확인',()=>retryActivities(),true));
@@ -5380,13 +5414,13 @@ function studentHome(parent) {
   }
   async function retryActivities(){
     if(stopped)return;
-    sourceErrors.tasks='';sourceErrors.games='';sourceErrors.inquiry='';
+    sourceErrors.tasks='';sourceErrors.games='';sourceErrors.inquiry='';sourceErrors.quests='';
     loading=true;
     drawActivities();
     await loadExtraActivities().catch(()=>{if(!stopped){loading=false;sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';drawActivities();}});
   }
   async function loadExtraActivities(){
-    const [taskResult,gameResult,inquiryResult]=await Promise.allSettled([
+    const [taskResult,gameResult,inquiryResult,questResult]=await Promise.allSettled([
       api('general-tasks'),
       (async()=>{
         const response=await fetch('/api/games/participation',{cache:'no-store'});
@@ -5401,7 +5435,8 @@ function studentHome(parent) {
         if(response.status===401){resumeSession=true;showLoginView({animate:false});}
         if(!response.ok)throw new Error(data.error||'탐구 활동 정보를 불러오지 못했습니다.');
         return Array.isArray(data.activities)?data.activities:[];
-      })()
+      })(),
+      questsEnabled()?api('interactive-material-runs'):Promise.resolve(null)
     ]);
     if(stopped)return;
     if(taskResult.status==='fulfilled'&&Array.isArray(taskResult.value))taskResult.value.forEach(generalTaskActivity);
@@ -5410,6 +5445,10 @@ function studentHome(parent) {
     else sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';
     if(inquiryResult.status==='fulfilled'&&Array.isArray(inquiryResult.value))inquiryResult.value.forEach(inquiryActivity);
     else sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';
+    if(questsEnabled()){
+      if(questResult.status==='fulfilled'&&Array.isArray(questResult.value))questResult.value.forEach(questActivity);
+      else sourceErrors.quests='퀘스트를 불러오지 못했어요.';
+    }
     loading=false;drawActivities();
   }
   group.onchange=drawActivities;

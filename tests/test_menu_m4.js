@@ -120,6 +120,7 @@ test('hub: render(assignments) shows two tabs with 평가 과제 selected and th
   await h.t.render('assignments');
   const content = h.t.content();
   const tabs = tabsOf(content);
+  // Without questTeacherView (cloud-interactive-materials-ui.js not loaded) there are two tabs; tests/test_menu_m11.js covers three.
   assert.deepEqual(tabs.map(t => t.textContent), ['평가 과제', '일반 과제']);
   assert.deepEqual(tabs.map(t => t.attrs['aria-selected']), ['true', 'false']);
   assert.deepEqual(tabs.map(t => t.tabIndex), [0, -1]);

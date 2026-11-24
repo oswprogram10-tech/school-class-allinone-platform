@@ -140,7 +140,7 @@ test('MENU-M8: no class selected at the start still draws the apps card', async 
 test('TEACHER_NAV_LAYOUT places the new entries', () => {
   const nav = layout();
   assert.ok(nav.prepare.includes('u:external-links'));
-  assert.equal(nav.prepare.indexOf('u:external-links'), nav.prepare.indexOf('u:interactive-materials') + 1);
+  assert.equal(nav.prepare.indexOf('u:external-links'), nav.prepare.indexOf('#marketplace-link') + 1);
   assert.equal(nav.prepare[nav.prepare.length - 1], 'u:external-links');
   assert.ok(!nav.prepare.includes('/apps.html'));
   assert.ok(!Object.values(nav).some(keys => keys.includes('u:inquiry-jigsaw')), 'jigsaw layout key removed');
