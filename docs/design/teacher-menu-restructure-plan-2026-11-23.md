@@ -133,6 +133,7 @@
   - M1: `teacher-menu-m1-card-2026-11-24.md`. 2026-11-24 main에 병합(`daa8db01`).
   - M2: `teacher-menu-m2-card-2026-11-24.md`. 2026-11-24 검수 통과. 작업 브랜치 `task/MENU-M2-M12-sonnet`의 `c14ddf84`, `83dabcf7`, `6f3b3a06`. 실제 화면 확인함(새 선생님·자료 있는 선생님, PC 1280·휴대폰 390). 사진은 `tmp/ui-shots/MENU-M2-check`.
   - M3: `teacher-menu-m3-card-2026-11-24.md`.
+  - M4: `teacher-menu-m4-card-2026-11-24.md`. 화면 이름은 `assignments`(탭 두 개), `notices`(알림장), `tasks`(옛 이름, 일반 과제 탭으로 연다).
 - **M2에서 계획과 다르게 잡은 것:** '나중에 하기'는 서버가 아니라 그 기기의 localStorage에 둔다. 운영 준비 저장이 문서를 통째로 다시 써서 새 칸이 지워지고, 문항이 하나라도 있으면 이 값은 판정에 쓰이지 않기 때문이다.
 
 | 카드 | 내용 | 크기 |
