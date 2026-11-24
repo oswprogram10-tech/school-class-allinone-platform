@@ -333,7 +333,6 @@
     let failed = false;
     let leaving = false;
     let cardState = 'form'; // form → big → full | shrinking
-    let scrim = null; // 큰 카드 뒤를 어둡게 덮는 가림막 (뒤 페이지 글자가 여백으로 비치지 않게)
     let holder = null; // 카드가 빠진 자리를 지키는 요소
     const slowTimer = setTimeout(() => { if (phase === 'enter' || phase === 'hover') slow.hidden = false; }, SLOW_MS);
 
@@ -395,9 +394,6 @@
       });
       host.classList.add('is-big');
       document.body.classList.add('leaf-login-big'); // 카드 위에 떠 보일 수 있는 스위치 등을 감춘다 (login-leaf.css)
-      scrim = el('div', 'leaf-login-scrim');
-      scrim.setAttribute('aria-hidden', 'true');
-      document.body.append(scrim);
       void host.offsetWidth;
       const b = bigRect(innerWidth, innerHeight);
       host.style.transition = cardTransition(BIG_MS, false);
@@ -529,7 +525,7 @@
       cardState = 'shrinking';
       const r = holder.getBoundingClientRect();
       view.classList.add('is-leaving');
-      scrim?.classList.add('is-leaving');
+      host.classList.add('is-shrinking'); // 카드 둘레의 어두운 그림자도 함께 걷힌다
       host.style.transition = cardTransition(SHRINK_MS, false);
       Object.assign(host.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' });
       setTimeout(() => {
@@ -557,12 +553,10 @@
       sceneAnims = [];
       view.remove();
       leaf.remove();
-      host.classList.remove('leaf-login-host', 'is-leaving-form', 'is-busy', 'is-expanding', 'is-plain', 'is-big', 'has-scene');
+      host.classList.remove('leaf-login-host', 'is-leaving-form', 'is-busy', 'is-expanding', 'is-plain', 'is-big', 'is-shrinking', 'has-scene');
       for (const k of HOST_STYLE_KEYS) host.style[k] = savedStyle[k];
       holder?.remove();
       holder = null;
-      scrim?.remove();
-      scrim = null;
       document.body.classList.remove('leaf-login-big');
     }
 

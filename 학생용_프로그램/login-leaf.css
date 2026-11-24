@@ -64,10 +64,20 @@
 .leaf-login-actions button { width: 100%; }
 
 /* 큰 카드가 떠 있는 동안: 뒤를 어둡게 덮고(카드 바로 아래), 카드 위에 떠 보일 수 있는 스위치·막대는 감춘다 */
-.leaf-login-scrim { position: fixed; inset: 0; z-index: 1090; background: rgba(12, 20, 46, 0.55); animation: leaf-login-scrim-in 0.36s ease both; }
-.leaf-login-scrim.is-leaving { animation: leaf-login-scrim-out 0.22s ease both; }
-@keyframes leaf-login-scrim-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes leaf-login-scrim-out { from { opacity: 1; } to { opacity: 0; } }
+/* 큰 카드 둘레: 카드 자체의 바깥 그림자로 뒤 페이지를 어둡게 한다 (따로 붙인 가림막은 카드와 쌓임 자리가 달라 카드를 덮었다) */
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner.leaf-login-host.is-big {
+  box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 100vmax rgba(12, 20, 46, 0.55);
+  animation: leaf-login-dim-in 0.36s ease both;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner.leaf-login-host.is-big.is-shrinking { animation: leaf-login-dim-out 0.22s ease both; }
+@keyframes leaf-login-dim-in {
+  from { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 0 rgba(12, 20, 46, 0); }
+  to { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 100vmax rgba(12, 20, 46, 0.55); }
+}
+@keyframes leaf-login-dim-out {
+  from { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 100vmax rgba(12, 20, 46, 0.55); }
+  to { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 0 rgba(12, 20, 46, 0); }
+}
 body[data-role="teacher"].leaf-login-big :is(#theme-toggle, #logout, #student-qr, header.app-header) { visibility: hidden; }
 
 /* 큰 카드 (움직임 줄이기·고대비에서는 만들지 않는다): 로그인 버튼을 누르면 카드가 화면 가까이 커지고, 카드 전체가 잎의 무대가 된다 */

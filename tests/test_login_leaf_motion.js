@@ -318,13 +318,16 @@ test('big card hides floating switches through a body class and a scrim, both re
   const src = read('학생용_프로그램/login-leaf.js');
   const css = read('학생용_프로그램/login-leaf.css');
   const expand = src.slice(src.indexOf('function expandBig()'), src.indexOf('function place('));
-  assert.ok(expand.includes("classList.add('leaf-login-big')") && expand.includes("el('div', 'leaf-login-scrim')"));
+  assert.ok(expand.includes("classList.add('leaf-login-big')") && !/scrim/.test(src));
   assert.equal(src.split('expandBig();').length, 2, 'only called in the non-still branch');
   const close = src.slice(src.indexOf('function close()'), src.indexOf('return {\n      host,'));
-  assert.ok(close.includes("classList.remove('leaf-login-big')") && close.includes('scrim?.remove()'));
-  assert.ok(src.includes("scrim?.classList.add('is-leaving')"));
+  assert.ok(close.includes("classList.remove('leaf-login-big')") );
+  assert.ok(src.includes("host.classList.add('is-shrinking')"));
   assert.ok(/body\[data-role="teacher"\]\.leaf-login-big :is\(#theme-toggle[^)]*\) \{ visibility: hidden; \}/.test(css));
-  assert.ok(/\.leaf-login-scrim \{[^}]*position: fixed; inset: 0; z-index: 1090/.test(css));
+  assert.ok(!css.includes('leaf-login-scrim'), 'no separate scrim element');
+  assert.ok(/\.login-panel-inner\.leaf-login-host\.is-big \{[^}]*0 0 0 100vmax rgba\(12, 20, 46, 0\.55\)/.test(css));
+  assert.ok(css.includes('.is-big.is-shrinking { animation: leaf-login-dim-out 0.22s'));
+  assert.ok(/not\(\.theme-high-contrast\) \.login-panel-inner\.leaf-login-host\.is-big/.test(css));
 });
 
 // ---- LEAF-5: 2D 잎에서 3D 잎으로 잇기 ----
