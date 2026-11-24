@@ -31,6 +31,7 @@
     .tutor-danger{color:var(--tg-danger)}
     .tutor-hidden{display:none}
     .tutor-step{display:grid;gap:12px}
+    .tutor-step textarea[name="tutorPromiseRules"]{min-height:11em;margin-top:6px}
     .tutor-step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .tutor-step-head h2{margin:0;flex:1 1 auto;min-width:0}
     .tutor-step-num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:28px;height:28px;border-radius:999px;border:1px solid var(--tg-line);font-size:14px;font-weight:700;background:var(--tg-accent-soft);color:var(--tg-accent-text)}
@@ -267,7 +268,7 @@
       }
       const activities = actResult.list;
       if (!activities.length) {
-        actListDiv.append(el('p', '아직 개설된 AI 튜터링 활동이 없습니다. 위 버튼을 눌러 새 활동을 만들어 보세요.'));
+        actListDiv.append(el('p', '아직 개설된 AI 튜터링 활동이 없습니다. 아래 버튼을 눌러 새 활동을 만들어 보세요.'));
         return;
       }
       activities.forEach(act => {
