@@ -122,7 +122,7 @@ h2{font-size:clamp(38px,5vw,78px)}
     생각쑥쑥
   </a>
   <nav>
-    <div class="menu login" id="login-menu"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="login-roles">로그인</button><div class="menu-list" id="login-roles" role="menu" aria-label="누구로 로그인할까요?" hidden><a role="menuitem" href="/교사용_프로그램/essay.html">교사<span>수업과 학급 운영</span></a><a role="menuitem" href="/학생용_프로그램/essay.html">학생<span>선생님이 알려준 ID와 코드</span></a><a role="menuitem" href="/guardian.html">보호자<span>자녀 학습 기록 보기</span></a><a role="menuitem" href="/school-admin.html">학교 관리자<span>교사 승인과 학교 현황</span></a></div></div><a href="#" data-go="2">과제·채점</a><a href="#" data-go="3">오프라인 제출</a><a href="#" data-go="4">학교·보호자</a><a href="/guide.html" data-guide="" hidden>기능 안내</a>
+    <div class="menu login" id="login-menu"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="login-roles">로그인</button><div class="menu-list" id="login-roles" role="menu" aria-label="누구로 로그인할까요?" hidden><a role="menuitem" href="/교사용_프로그램/essay.html">교사<span>수업과 학급 운영</span></a><a role="menuitem" href="/학생용_프로그램/essay.html">학생<span>선생님이 알려준 ID와 코드</span></a><a role="menuitem" href="/guardian.html">보호자<span>자녀 학습 기록 보기</span></a><a role="menuitem" href="/school-admin.html">학교 관리자<span>교사 승인과 학교 현황</span></a></div></div><a href="#" data-go="2">과제·채점</a><a href="#" data-go="3">수업 활동</a><a href="#" data-go="4">오프라인 제출</a><a href="#" data-go="5">학교·보호자</a><a href="/guide.html" data-guide="" hidden>기능 안내</a>
     <div class="menu start" id="start-menu"><button type="button" class="pill menu-toggle" aria-expanded="false" aria-controls="start-roles">시작하기</button><div class="menu-list" id="start-roles" role="menu" aria-label="어떻게 시작할까요?" hidden><a role="menuitem" href="/school-apply.html">학교 등록 신청<span>우리 학교가 처음이라면</span></a><a role="menuitem" href="/교사용_프로그램/essay.html#signup">교사 가입<span>학교 코드를 받았다면</span></a></div></div>
   </nav>
 </div></header>
@@ -143,13 +143,19 @@ h2{font-size:clamp(38px,5vw,78px)}
   <p class="lede">문제은행에서 문항을 골라 과제를 내면 학생 답안이 한 화면에 모입니다. 기준표로 채점해 바로 돌려주고, 쌓인 결과는 학생마다 성장 기록이 됩니다.</p>
   <a class="ghost guide-link" data-guide="assignments" href="/guide.html#assignments" hidden>자세히 보기 →</a>
 </div></div></section>
-<section class="page" data-side="left" aria-label="오프라인 제출"><div class="inner"><div class="copy">
+<section class="page" data-side="left" aria-label="수업 활동"><div class="inner"><div class="copy">
+  <h2>함께 생각하고,<br>함께 놉니다.</h2>
+  <p class="label">수업 활동·게임</p>
+  <p class="lede">생각 모으기로 반 전체의 생각을 바로 확인하고, 수업 게임 방을 열어 배운 문항을 함께 풉니다. 마켓플레이스에서 다른 선생님의 자료와 게임도 가져옵니다.</p>
+  <a class="ghost guide-link" data-guide="activities" href="/guide.html#activities" hidden>자세히 보기 →</a>
+</div></div></section>
+<section class="page" data-side="right" aria-label="오프라인 제출"><div class="inner"><div class="copy">
   <h2>인터넷이 끊겨도<br>수업은 계속됩니다.</h2>
   <p class="label">설치판 오프라인 제출</p>
   <p class="lede">학생 기기에 설치판을 등록하면 인터넷 없이 글을 쓰고 제출합니다. 연결되면 기기에서 제출한 시각 그대로 선생님께 도착합니다.</p>
   <a class="ghost guide-link" data-guide="offline" href="/guide.html#offline" hidden>자세히 보기 →</a>
 </div></div></section>
-<section class="page" data-side="right" aria-label="학교와 보호자"><div class="inner"><div class="copy">
+<section class="page" data-side="left" aria-label="학교와 보호자"><div class="inner"><div class="copy">
   <h2>학교가 함께 쓰는<br>하나의 공간.</h2>
   <p class="label">학교·보호자</p>
   <p class="lede">학교 관리자가 교사 가입을 승인하고 학급과 기기를 관리합니다. 보호자는 자녀의 주간 기록과 가정통신문을 받아 봅니다.</p>
@@ -447,6 +453,32 @@ function schoolModel() {
   return parts;
 }
 
+// game pad (screen 3): rounded body with drooping grips, d-pad, two buttons, a speech bubble floating above
+function gamepadModel() {
+  const body = new THREE.Shape();
+  body.moveTo(-1.0, 0.75); body.lineTo(1.0, 0.75);
+  body.quadraticCurveTo(1.7, 0.75, 1.7, 0.05); body.quadraticCurveTo(1.75, -0.85, 1.25, -0.85);
+  body.quadraticCurveTo(0.9, -0.85, 0.65, -0.35); body.lineTo(-0.65, -0.35);
+  body.quadraticCurveTo(-0.9, -0.85, -1.25, -0.85); body.quadraticCurveTo(-1.75, -0.85, -1.7, 0.05);
+  body.quadraticCurveTo(-1.7, 0.75, -1.0, 0.75);
+  const bubble = new THREE.Shape(), w = 0.65, h = 0.4, r = 0.25;
+  bubble.moveTo(-w + r, -h); bubble.lineTo(w - r, -h); bubble.quadraticCurveTo(w, -h, w, -h + r);
+  bubble.lineTo(w, h - r); bubble.quadraticCurveTo(w, h, w - r, h); bubble.lineTo(-w + r, h);
+  bubble.quadraticCurveTo(-w, h, -w, h - r); bubble.lineTo(-w, -h + r);
+  bubble.quadraticCurveTo(-w, -h, -w + r, -h);
+  const tail = new THREE.Shape(); tail.moveTo(-0.5, -0.38); tail.lineTo(-0.15, -0.38); tail.lineTo(-0.6, -0.72); tail.closePath();
+  const ext = (sh, o) => new THREE.ExtrudeGeometry(sh, o);
+  const bo = {depth:0.12, bevelEnabled:true, bevelThickness:0.04, bevelSize:0.04, bevelSegments:2};
+  const parts = [{geo:ext(body, {depth:0.45, bevelEnabled:true, bevelThickness:0.12, bevelSize:0.1, bevelSegments:3, curveSegments:16}).translate(0, -0.55, -0.225)}];
+  parts.push({geo:new THREE.BoxGeometry(0.6, 0.2, 0.12).translate(-0.95, -0.5, 0.36), pal:'spark', boost:2});
+  parts.push({geo:new THREE.BoxGeometry(0.2, 0.6, 0.12).translate(-0.95, -0.5, 0.36), pal:'spark', boost:2});
+  parts.push({geo:new THREE.CylinderGeometry(0.16, 0.16, 0.12, 20).rotateX(Math.PI / 2).translate(0.8, -0.38, 0.36), pal:'green', boost:2});
+  parts.push({geo:new THREE.CylinderGeometry(0.16, 0.16, 0.12, 20).rotateX(Math.PI / 2).translate(1.15, -0.65, 0.36), pal:'deep', boost:2});
+  parts.push({geo:ext(bubble, bo).translate(0.9, 1.3, -0.06), pal:'white', sway:1, boost:1});
+  parts.push({geo:ext(tail, bo).translate(0.9, 1.3, -0.06), pal:'white', sway:1, boost:1});
+  return parts;
+}
+
 // tree (screen 6): a small book (0.75x) with a tree growing out of it
 function treeModel() {
   const parts = bookParts(0.75, -0.5).map(p => ({...p, boost:(p.boost || 1) * 1.4}));
@@ -458,9 +490,9 @@ function treeModel() {
     keep:(px, py, pz) => !balls.some(([bx, by, bz, br], j) => j !== i && Math.hypot(px - bx, py - by, pz - bz) < br * 0.97)}));
   return parts;
 }
-const MODELS = [heroModel, paperModel, laptopModel, schoolModel, treeModel];     // 3D shapes, one per screen (before the scattered one is slotted in)
+const MODELS = [heroModel, paperModel, gamepadModel, laptopModel, schoolModel, treeModel];     // 3D shapes, one per screen (before the scattered one is slotted in)
 // resting attitude per model: tilt down, turn, and an optional size (the clipboard is tall, so it is drawn a little smaller)
-const MODEL_POSE = [[0.30, -0.45], [0.22, 0.6, 0.86], [0.32, -0.5], [0.12, 0.45], [0.2, -0.3]];
+const MODEL_POSE = [[0.30, -0.45], [0.22, 0.6, 0.86], [0.35, -0.4], [0.32, 0.5, 0.88], [0.12, -0.45, 0.92], [0.2, -0.3]];
 function buildModel(k) {
   const [rx, ry, size = 1] = MODEL_POSE[k];
   const pts = pose(sampleModel(MODELS[k](), NS_3D), rx, ry);
@@ -596,6 +628,7 @@ const STAGE = [
   {x:-0.56, s:1.22, dim:1},
   {x: 0.50, s:1.05, dim:1},
   {x:-0.52, s:1.05, dim:1},
+  {x: 0.50, s:1.05, dim:1},
   {x: 0.00, s:1.30, dim:0.3},
 ];
 let shape = 0, morph = 0;
