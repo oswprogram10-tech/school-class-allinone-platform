@@ -267,7 +267,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await teacher.locator('input[name=attachment]').setInputFiles({name:'참고.txt',mimeType:'text/plain',buffer:Buffer.from('가상 참고자료','utf8')});
     await teacher.getByRole('button',{name:'선택한 자료 첨부',exact:true}).click();await teacher.getByRole('link',{name:'참고.txt',exact:true}).waitFor();
     report.stages.push('P1 question creation, rubric template and protected attachment through teacher UI');
-    await openTeacherMenuItem(teacher,'과제·평가','과제 내기·채점');
+    await openTeacherMenuItem(teacher,'과제·평가','과제');
     await openFoldCard(teacher,'새 과제 배포');
     const problemValue=await teacher.locator('select[name=problem] option',{hasText:'경험 설명하기'}).first().getAttribute('value');await teacher.locator('select[name=problem]').selectOption(problemValue);await teacher.locator('select[name=target]').selectOption(fixture.students[0].id);
     await teacher.getByRole('button',{name:'배포 확정',exact:true}).click();await teacher.locator('#app-dialog').getByRole('button',{name:'배포하기',exact:true}).click();await teacher.getByText('문제를 배포했습니다.',{exact:true}).waitFor();
@@ -282,7 +282,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
       await trigger.waitFor({state:'visible'});await trigger.focus();assert(await trigger.evaluate(el=>document.activeElement===el));
       await trigger.press('ArrowDown');await teacher.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
       const menu=teacher.locator('#'+await trigger.getAttribute('aria-controls'));
-      const target=menu.getByRole('button',{name:'과제 내기·채점',exact:true});await target.waitFor({state:'visible'});
+      const target=menu.getByRole('button',{name:'과제',exact:true});await target.waitFor({state:'visible'});
       const count=await menu.getByRole('button').count();
       for(let i=0;i<count&&!await target.evaluate(el=>document.activeElement===el);i++)await teacher.keyboard.press('ArrowDown');
       assert(await target.evaluate(el=>document.activeElement===el),'menu item receives keyboard focus');await teacher.keyboard.press('Enter');

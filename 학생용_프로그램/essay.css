@@ -7521,3 +7521,21 @@ body.theme-high-contrast .nav-item.is-locked .nav-item-description { opacity: 1;
 body.theme-high-contrast .teacher-hero-dock-item.is-locked .teacher-hero-dock-icon,
 body.theme-high-contrast .teacher-hero-dock-item.is-locked .teacher-hero-dock-label { opacity: 1; }
 body.theme-high-contrast .teacher-hero-dock-item.is-locked .teacher-hero-badge { background: black !important; color: yellow !important; border-color: yellow !important; }
+
+/* MENU-M4: tab row for the teacher 과제 screen (tokens only; high contrast uses color names) */
+.teacher-tabs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 12px; }
+.teacher-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.teacher-tabs .teacher-tab {
+  box-sizing: border-box; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 9999px;
+  background: transparent; color: var(--tg-text-muted); font: inherit; font-weight: 600; cursor: pointer;
+}
+.teacher-tabs .teacher-tab:hover { background: var(--tg-surface-2); }
+.teacher-tabs .teacher-tab.is-selected, .teacher-tabs .teacher-tab[aria-selected="true"] { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
+.teacher-tabs .teacher-tab:focus-visible { outline: 2px solid var(--tg-focus); outline-offset: 2px; }
+.teacher-tabs-row .teacher-tabs-aside { min-height: 44px; margin-left: auto; }
+@media (max-width: 480px) {
+  .teacher-tabs-row .teacher-tabs-aside { margin-left: 0; width: 100%; }
+}
+body.theme-high-contrast .teacher-tabs .teacher-tab { background: black !important; color: yellow !important; border: 2px solid yellow !important; }
+body.theme-high-contrast .teacher-tabs .teacher-tab[aria-selected="true"] { background: yellow !important; color: black !important; border-color: white !important; }
+body.theme-high-contrast .teacher-tabs .teacher-tab:focus-visible { outline: 3px solid white !important; }

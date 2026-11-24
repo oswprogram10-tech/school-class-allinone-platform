@@ -165,7 +165,8 @@ async function shoot(page, name, width) {
   const menu = page.getByRole('button', { name: /과제·평가/ }).first();
   await menu.waitFor({ timeout: 15000 });
   await menu.click();
-  await page.locator('text=종이 카드 스캔 (시험 중)').first().waitFor({ timeout: 10000 });
+  await page.evaluate(() => render('assignments'));
+  await page.locator('text=종이 카드로 모으기 (시험 중)').first().waitFor({ timeout: 10000 });
   return false;
 }
 

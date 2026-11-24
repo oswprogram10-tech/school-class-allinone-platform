@@ -104,11 +104,10 @@ test('TEACHER_NAV_LAYOUT places the new entries', () => {
   assert.ok(nav.prepare.includes('u:external-links'));
   assert.equal(nav.prepare.indexOf('u:external-links'), nav.prepare.indexOf('u:interactive-materials') + 1);
   assert.ok(!Object.values(nav).some(keys => keys.includes('u:inquiry-jigsaw')), 'jigsaw layout key removed');
-  assert.ok(nav.learn.includes('paper-card-scan.html'));
-  assert.equal(nav.learn.at(-1), 'paper-card-scan.html');
+  assert.ok(!nav.learn.includes('paper-card-scan.html'), 'the paper card link moved into the assignments tab');
   assert.ok(!nav.settings.includes('paper-card-scan.html'));
   assert.doesNotMatch(essay, /\{utility:'inquiry-jigsaw', label:'직소 협동학습'/);
-  assert.match(essay, /label:'종이 카드 스캔 \(시험 중\)'/);
+  assert.match(essay, /'종이 카드로 모으기 \(시험 중\)'/);
 });
 
 test('roster CSV input stays inside its label', () => {

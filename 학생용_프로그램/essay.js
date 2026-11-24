@@ -189,8 +189,9 @@ const teacherViewMeta = {
   calendar:['수업','시간표·달력'],
   diagnostics:['수업','생각 모으기'],
   videos:['수업','영상 질문 활동'],
-  assignments:['과제·평가','과제 내기·채점'],
-  tasks:['과제·평가','알림장·일반 과제'],
+  assignments:['과제·평가','과제'],
+  tasks:['과제·평가','과제'],
+  notices:['과제·평가','알림장'],
   courses:['수업 자료','수업 설계·학급 공개'],
   templates:['수업 자료','수업 템플릿'],
   problems:['수업 자료','문제은행·출제'],
@@ -229,9 +230,10 @@ function teacherNavGroups(){
       ] : [])
     ]},
     { id:'learn', label:'과제·평가', items:[
-      {view:'assignments', label:'과제 내기·채점', description:'과제 내고 제출 확인·채점하기'},
-      {view:'tasks', label:'알림장·일반 과제', description:'학급 알림장과 일반 과제 올리기'},
-      {href:'paper-card-scan.html', label:'종이 카드 스캔 (시험 중)', description:'QR 종이 카드로 학생 응답 모으기'}
+      {view:'assignments', label:'과제', description:'평가 과제와 일반 과제 내고 확인·채점'},
+      ...(typeof announcementsView === 'function' ? [
+        {view:'notices', label:'알림장', description:'학급 알림장 올리고 읽음 확인'}
+      ] : [])
     ]},
     { id:'prepare', label:'수업 자료', items:[
       {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료 찾기'},
@@ -270,7 +272,7 @@ function teacherNavGroups(){
 // order. Items not listed stay in the group they were added to.
 const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
-  learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring','paper-card-scan.html'],
+  learn:['assignments','notices','u:adaptive-diagnostics','u:ai-tutoring'],
   prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links','/apps.html'],
   class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','coteachers','foundation'],
   records:['statistics','stage4'],
@@ -2228,10 +2230,10 @@ async function render(view=currentView) {
   root.append(buildWorkspaceToolbar());
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
-  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup','coteachers'].includes(view));
+  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','tasks','records','setup','coteachers'].includes(view));
   // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
   document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:coteacherView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentHubView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:coteacherView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:assignmentGeneralTabView,notices:typeof announcementsView==='function'?announcementsView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 // First screen after teacher login: copy for each menu group's section in the hero.
 const TEACHER_HERO_COPY = {
@@ -3047,7 +3049,7 @@ async function dashboard(parent) {
     setClassId(item.classId);
     if(item.category==='general'){
       if(typeof openTaskRecordsModal==='function')return openTaskRecordsModal(parent,item.taskId);
-      return render('tasks');
+      return openAssignmentTab('general');
     }
     if(item.assignmentId){
       const preset=item.category==='grading'?'pending':item.category==='missing'?'missing':'';
@@ -4579,6 +4581,84 @@ function problemOptionLabel(p){
   const gradeName=grade?(GRADE_OPTIONS.find(([k])=>k===grade)||[grade,grade])[1]:'';
   return p.title+(p.subject?' · '+p.subject:'')+(gradeName?' · '+gradeName:'');
 }
+// MENU-M4: reusable tab row. Calls onSelect(id) on click, arrow keys, Home and End; the
+// caller redraws. Returns {bar, panel, focusSelected}.
+let teacherTabsSerial = 0;
+function teacherTabs(parent, {label = '', tabs = [], selected, onSelect, aside} = {}) {
+  teacherTabsSerial += 1;
+  const serial = teacherTabsSerial;
+  const row = el('div', null, {className:'teacher-tabs-row'});
+  const bar = el('div', null, {className:'teacher-tabs'});
+  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('aria-label', label);
+  const panel = el('div', null, {className:'teacher-tabpanel'});
+  panel.id = 'teacher-tabpanel-' + serial;
+  panel.setAttribute('role', 'tabpanel');
+  const selectedId = tabs.some(tab => tab.id === selected) ? selected : tabs[0]?.id;
+  const buttons = tabs.map(tab => {
+    const active = tab.id === selectedId;
+    const b = el('button', tab.label, {type:'button', className:'teacher-tab' + (active ? ' is-selected' : '')});
+    b.id = 'teacher-tab-' + serial + '-' + tab.id;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+    b.setAttribute('aria-controls', panel.id);
+    b.tabIndex = active ? 0 : -1;
+    if (active) panel.setAttribute('aria-labelledby', b.id);
+    return {id:tab.id, btn:b};
+  });
+  const choose = id => { if (id !== selectedId && typeof onSelect === 'function') return onSelect(id); };
+  buttons.forEach(({id, btn}, index) => {
+    btn.onclick = () => Promise.resolve().then(() => choose(id)).catch(showError);
+    btn.onkeydown = event => {
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      Promise.resolve().then(() => choose(buttons[next].id)).catch(showError);
+    };
+    bar.append(btn);
+  });
+  row.append(bar);
+  if (aside) row.append(aside);
+  parent.append(row, panel);
+  return {bar, panel, focusSelected: () => buttons.find(item => item.id === selectedId)?.btn.focus?.()};
+}
+// MENU-M4: '과제' screen = tabs 평가 과제 / 일반 과제. assignmentTabRequest is read once.
+let assignmentTabRequest = null;
+let assignmentHubTabs = null;
+function openAssignmentTab(tab){ assignmentTabRequest = tab; return render('assignments'); }
+function assignmentGeneralTabView(parent){ assignmentTabRequest = 'general'; return assignmentHubView(parent); }
+async function assignmentHubView(parent) {
+  const requested = assignmentTabRequest;
+  assignmentTabRequest = null;
+  assignmentHubTabs = null;
+  if (typeof generalTasksView !== 'function') return assignmentView(parent);
+  const tab = requested === 'general' && !assignPreset ? 'general' : 'eval';
+  let aside = null;
+  if (tab === 'eval') {
+    aside = button('종이 카드로 모으기 (시험 중)', () => navigateTo('paper-card-scan.html'), true);
+    aside.title = 'QR 종이 카드로 학생 응답 모으기';
+    aside.classList.add('teacher-tabs-aside');
+  }
+  const tabs = teacherTabs(parent, {
+    label:'과제 종류',
+    tabs:[{id:'eval', label:'평가 과제'}, {id:'general', label:'일반 과제'}],
+    selected:tab,
+    aside,
+    onSelect: async id => {
+      assignmentTabRequest = id;
+      await render('assignments');
+      assignmentHubTabs?.focusSelected();
+    }
+  });
+  assignmentHubTabs = tabs;
+  // Called by name: cloud and stage2 modules rewrap the global assignmentView.
+  if (tab === 'general') await generalTasksView(tabs.panel);
+  else await assignmentView(tabs.panel);
+}
 async function assignmentView(parent) {
   const preset=assignPreset;assignPreset=null;
   if(!classId){const only=foldCard(parent,'새 과제 배포',true);empty(only,'학급을 먼저 선택해 주세요.');return;}
@@ -5924,7 +6004,7 @@ async function weeklyCalendarView(parent) {
         kind:'task-due',sourceLabel:'일반 과제 마감',when:task.due_at,
         title:task.title || '일반 과제',classId:task.class_id || '',
         className:classNameFor(task.class_id),status:generalTaskStatusLabel(task),taskId:task.id,
-        open:role === 'teacher' ? () => render('tasks')
+        open:role === 'teacher' ? () => openAssignmentTab('general')
           : () => openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),
         actionLabel:'과제 목록 열기',
       })) missingCount.tasks += 1;
@@ -5938,7 +6018,7 @@ async function weeklyCalendarView(parent) {
         title:announcement.title || '학급 알림',classId:announcement.class_id || '',
         className:classNameFor(announcement.class_id),status:announcementStatusLabel(announcement),
         announcementId:announcement.id,
-        open:role === 'teacher' ? () => render('tasks')
+        open:role === 'teacher' ? () => render('notices')
           : () => openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),
         actionLabel:'알림장 열기',
       });
