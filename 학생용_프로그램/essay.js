@@ -5580,7 +5580,7 @@ async function studentCoursesView(parent) {
 
   function itemCard(item,offering,course){
     const row=el('div',null,{className:'student-course-item'});
-    const kindLabel={assignment:'과제',inquiry:'탐구 활동',game:'게임 활동',material:'교육과정 자료'}[item.kind]||'자료';
+    const kindLabel={assignment:'과제',inquiry:'탐구 활동',game:'게임 활동',quest:'퀘스트',material:'교육과정 자료'}[item.kind]||'자료';
     const title=item.label||item.title||item.code||(item.kind==='assignment'?'연결된 과제':kindLabel);
     row.append(el('h4',kindLabel+' · '+title));
     if(item.kind==='assignment'){
@@ -5598,6 +5598,12 @@ async function studentCoursesView(parent) {
       row.append(el('p',course?'오프라인에서는 게임 활동을 열 수 없습니다. 연결 후 참여해 주세요.':'수업에 연결된 게임 활동입니다. 참여 기록은 학습 완료를 뜻하지 않습니다.',{className:'student-course-state'}));
       if(item.game_id&&!course)row.append(button('게임 입장 화면 열기',()=>navigateTo('game-entry.html?game_id='+encodeURIComponent(item.game_id)+'&class_id='+encodeURIComponent(offering.class_id||''))));
       if(item.assignment_id)row.append(button('게임 성찰 과제 열기',()=>studentAnswer(parent,item.assignment_id,course?{offline:true,offeringId:offering.id,attachments:item.attachments||[]}:{})));
+    }else if(item.kind==='quest'){
+      const questText={not_started:'아직 하지 않았어요',in_progress:'하는 중이에요',completed:'다 했어요'};
+      const questButton={not_started:'퀘스트 열기',in_progress:'이어서 하기',completed:'다시 보기'};
+      const state=questText[item.quest_status]?item.quest_status:'not_started';
+      row.append(el('p',course?'오프라인에서는 퀘스트를 열 수 없습니다. 연결 후 참여해 주세요.':questText[state],{className:'student-course-state'}));
+      if(item.material_id&&!course&&typeof openStudentQuest==='function')row.append(button(questButton[state],()=>openStudentQuest(offering.class_id||'',item.material_id),true));
     }else{
       if(item.code)row.append(el('p','기준 '+item.code+(item.subject?' · '+item.subject:''),{className:'student-course-state'}));
       if(item.body)row.append(el('p',item.body,{className:'muted'}));

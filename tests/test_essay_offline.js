@@ -458,6 +458,7 @@ function syntheticCourse(id = 'offer_1') {
           { kind: 'material', standard_id: 'std_1', code: 'S1', body: '물의 상태 변화를 설명한다.', artifact_status: 'ready' },
           { kind: 'inquiry', activity_id: 'act_1', label: '모둠 탐구' },
           { kind: 'game', game_id: 'game_1', label: '게임 활동' },
+          { kind: 'quest', material_id: 'quest_1', title: '탐험 퀘스트', quest_status: 'not_started', artifact_status: 'ready' },
         ],
       }],
     }],
@@ -629,6 +630,7 @@ test('course preparation stores text and attachment bytes as ciphertext and reco
   assert.equal(course.units[0].sessions[0].items[0].snapshot_id, 'snapshot:student_1:assign_1');
   assert.equal(course.units[0].sessions[0].items[0].attachments[0].stored, true);
   assert.equal(course.units[0].sessions[0].items[2].offline, 'online_only');
+  assert.equal(course.units[0].sessions[0].items[4].offline, 'online_only');
   assert.equal(course.assignments.assign_1.problem.title, '오프라인 문제');
   assert.equal(course.assignments.assign_1.problem.attachments, undefined);
 

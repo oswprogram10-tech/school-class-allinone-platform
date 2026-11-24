@@ -1667,6 +1667,88 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         self.assertIsNone(third["offering"]["starts_at"])
         self.assertIsNone(third["offering"]["due_at"])
 
+    def _m14_seed_quests(self):
+        quest_row = {"title": "탐험 퀘스트", "subject": "과학", "owner_id": "t_alice", "archived": False,
+                     "nodes": [{"id": "n1", "choices": [{"label": "정답", "is_correct": True}]},
+                               {"id": "n2"}]}
+        self.db.collection("interactiveMaterials").document("q_mine").set(dict(quest_row))
+        self.db.collection("interactiveMaterials").document("q_old").set(dict(quest_row, archived=True))
+        self.db.collection("interactiveMaterials").document("q_bob").set(dict(quest_row, owner_id="t_bob"))
+
+    def _m14_course(self, service, items_by_session):
+        plan = service.write(self.t_alice, "course-plan-create", {"title": "퀘스트 수업"})["template"]
+        units = [{"id": "u1", "title": "1단원", "sessions": [
+            {"id": sid, "title": sid, "items": items} for sid, items in items_by_session.items()]}]
+        return service.write(self.t_alice, "lesson-template-save", {
+            "id": plan["id"], "expected_revision": plan["revision"], "title": plan["title"], "units": units})["template"]
+
+    def test_menu_m14_quest_in_course_items(self):
+        self._m14_seed_quests()
+        service = self.service
+        # 1. save and reject
+        saved = self._m14_course(service, {"s1": [{"kind": "quest", "material_id": "q_mine"}]})
+        item = saved["units"][0]["sessions"][0]["items"][0]
+        self.assertEqual((item["kind"], item["material_id"], item["title"]), ("quest", "q_mine", "탐험 퀘스트"))
+        for bad in ({"kind": "quest"}, {"kind": "quest", "material_id": "nope"},
+                    {"kind": "quest", "material_id": "q_old"}, {"kind": "quest", "material_id": "q_bob"},
+                    {"kind": "quest", "material_id": "bad id!"}):
+            with self.assertRaises(IdentityError, msg=str(bad)):
+                self._m14_course(service, {"s1": [bad]})
+        # 2. duplicates collide only with the same quest; a material with the same id text does not
+        with self.assertRaises(IdentityError):
+            self._m14_course(service, {"s1": [{"kind": "quest", "material_id": "q_mine"},
+                                              {"kind": "quest", "material_id": "q_mine"}]})
+        self.assertEqual(service._course_item_signature({"kind": "quest", "material_id": "x"}), "quest|x")
+        self.assertNotEqual(service._course_item_signature({"kind": "quest", "material_id": "x"}),
+                            service._course_item_signature({"kind": "material", "standard_id": "x"}))
+        # 3. publish: run doc is active, no game reflection assignment is made
+        assignments = lambda: list(self.db.collection("assignments").where("class_id", "==", "class_1").stream())
+        before = len(assignments())
+        pub = service.write(self.t_alice, "course-publish", {
+            "id": saved["id"], "class_id": "class_1", "run_key": "m14-run-1"})
+        self.assertEqual(pub["status"], "published", pub)
+        self.assertEqual(len(assignments()), before)
+        run_ref = self.db.collection("interactiveMaterialRuns").document("class_1__q_mine")
+        self.assertEqual(run_ref.get().to_dict()["status"], "active")
+        # 4. republish reuses; closed run is made active again
+        run_ref.update({"marker": "keep"})
+        service.write(self.t_alice, "course-publish", {"id": saved["id"], "class_id": "class_1", "run_key": "m14-run-2"})
+        self.assertEqual(run_ref.get().to_dict().get("marker"), "keep")
+        run_ref.update({"status": "closed"})
+        service.write(self.t_alice, "course-publish", {"id": saved["id"], "class_id": "class_1", "run_key": "m14-run-3"})
+        self.assertEqual(run_ref.get().to_dict()["status"], "active")
+        # 5. student view
+        def student_items():
+            offers = service.read(self.s_charlie_actor(), "course-offerings", {})["offerings"]
+            return offers[0]["units"][0]["sessions"][0]["items"], offers[0]
+        items, offer = student_items()
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["quest_status"], "not_started")
+        self.assertEqual(set(items[0]) - {"label"}, {"kind", "title", "material_id", "artifact_status", "quest_status"})
+        self.assertNotIn("run_id", items[0])
+        blob = repr(offer)
+        for word in ("nodes", "is_correct", "choices"):
+            self.assertNotIn(word, blob)
+        self.assertEqual(offer["progress"]["assignment_total"], 0)
+        self.db.collection("interactiveStudentProgress").document("class_1__q_mine__s_charlie").set(
+            {"status": "completed"})
+        self.assertEqual(student_items()[0][0]["quest_status"], "completed")
+        run_ref.update({"status": "closed"})
+        self.assertEqual(student_items()[0], [])
+        # 6. editor materials
+        template_id = saved["id"]
+        mats = service.read(self.t_alice, "lesson-template-materials", {"id": [template_id]})
+        self.assertEqual([q["id"] for q in mats["quests"]], ["q_mine"])
+        self.assertEqual(mats["quests"][0]["nodes_count"], 2)
+        # 7. flows never take quests
+        flow_template = service.write(self.t_alice, "lesson-template-clone", {"id": BUILTIN_W32_TEMPLATE["id"]})["id"]
+        with self.assertRaises(IdentityError):
+            service.write(self.t_alice, "lesson-flow-save", {
+                "id": flow_template, "flow": {"version": 1, "steps": [{"kind": "quest", "material_id": "q_mine"}]}})
+
+    def s_charlie_actor(self):
+        return {"id": "s_charlie", "role": "student", "name": "이학생"}
+
     def test_a04_lesson_flow_resume_launch_and_concurrency_guards(self):
         now = datetime.now(timezone.utc)
         second = {
