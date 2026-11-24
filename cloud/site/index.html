@@ -65,9 +65,11 @@ h2{font-size:clamp(38px,5vw,78px)}
 .hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:var(--ash);font-size:12px;letter-spacing:.06em;
   transition:opacity .6s var(--ease)}
 .hint.gone{opacity:0}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:44px}
-.links a{color:var(--ash);font-size:13px;text-decoration:none;transition:color .3s var(--ease)}
-.links a:hover{color:var(--white)}
+.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:0 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
+.foot-title{margin:0 0 8px;color:var(--ash);font-size:12px;letter-spacing:.06em}
+.foot a{display:block;padding:4px 0;color:var(--mist);font-size:13px;font-weight:400;letter-spacing:0;text-decoration:none;transition:color .3s var(--ease)}
+.foot a:hover{color:var(--white)}
+.foot a[hidden]{display:none}
 .menu{position:relative}
 .menu-toggle{border:0;cursor:pointer;font-family:inherit}
 .menu-toggle::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
@@ -89,12 +91,18 @@ h2{font-size:clamp(38px,5vw,78px)}
   .bar{padding:15px 17px} nav > a:not(.pill):not(.keep){display:none}
   nav{gap:16px} .menu{position:static} .menu-list{position:fixed;top:64px;left:16px;right:16px;min-width:0}
   .steps{grid-template-columns:1fr;gap:14px;font-size:14px}
+  .foot{grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:28px;padding-top:20px} .foot a{padding:6px 0}
   .page{align-items:flex-end} .page .inner{padding:0 20px 9vh}
   .page[data-side="right"] .inner{justify-content:flex-start}
   .page[data-layout="center"]{align-items:center} .page[data-layout="center"] .inner{padding-bottom:0}
   h1{font-size:clamp(40px,11vw,58px)} h2{font-size:clamp(32px,9vw,46px)}
   .lede{font-size:16px} .dots{right:12px} .hint{display:none}
 }
+@media (max-height:720px){
+  .page:last-of-type .steps{display:none} .page:last-of-type h2{font-size:clamp(26px,3vw,36px)}
+  .foot{margin-top:20px;padding-top:16px}
+}
+@media (max-width:820px) and (max-height:760px){ .page:last-of-type .steps{display:none} }
 @media (prefers-reduced-motion:reduce){ .copy{transition:opacity .3s;transform:none!important;filter:none!important} }
 </style>
 <noscript><style>html,body{overflow:auto;height:auto}.page{position:static;min-height:80vh}.copy{opacity:1;transform:none;filter:none;pointer-events:auto}.dots,.hint{display:none}.fallback{display:block}</style></noscript>
@@ -151,7 +159,12 @@ h2{font-size:clamp(38px,5vw,78px)}
   <h2>우리 학교에서 함께 키워 가요.</h2>
   <ol class="steps"><li><b>학교 등록</b>학교를 대표해 신청하면 운영자가 확인한 뒤 학교를 등록하고, 신청한 분이 학교 관리자가 됩니다.</li><li><b>교사 가입</b>학교 코드로 가입을 신청하면 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</li></ol>
   <div class="actions"><a class="pill" href="/school-apply.html">학교 등록 신청</a><a class="ghost" href="/교사용_프로그램/essay.html#signup">교사 가입 →</a></div>
-  <div class="links" role="navigation" aria-label="바로가기"><a href="/학생용_프로그램/essay.html">학생 로그인</a><a href="/교사용_프로그램/essay.html">교사 로그인</a><a href="/school-admin.html">학교 관리자</a><a href="/school-apply.html">학교 이용 신청</a><a href="/guardian.html">보호자</a><a href="/marketplace.html">마켓플레이스</a><a href="/notifications.html">알림 설정</a><a href="/online-scope.html">이용·개인정보 안내</a><a href="https://thinkgrow-admin-schoolclassscorecheck.web.app/" rel="noopener">운영자 로그인</a></div>
+  <nav class="foot" aria-label="바로가기">
+    <div class="foot-col"><p class="foot-title">시작하기</p><a href="/school-apply.html">학교 등록 신청</a><a href="/교사용_프로그램/essay.html#signup">교사 가입</a><a href="/downloads.html">설치판 다운로드</a></div>
+    <div class="foot-col"><p class="foot-title">로그인</p><a href="/교사용_프로그램/essay.html">교사</a><a href="/학생용_프로그램/essay.html">학생</a><a href="/guardian.html">보호자</a><a href="/school-admin.html">학교 관리자</a></div>
+    <div class="foot-col"><p class="foot-title">둘러보기</p><a href="/marketplace.html">마켓플레이스</a><a href="/guide.html" data-guide="" hidden>기능 안내</a></div>
+    <div class="foot-col"><p class="foot-title">안내</p><a href="/online-scope.html">이용·개인정보 안내</a><a href="/notifications.html">알림 설정</a></div>
+  </nav>
 </div></div></section>
 <div class="dots" aria-label="화면 이동"></div>
 <p class="hint">스크롤하면 다음 화면으로 넘어갑니다</p>
