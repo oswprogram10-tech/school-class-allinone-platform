@@ -64,7 +64,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             or (share_path and len(parts) in {3, 4})
             or (submission_path and len(parts) in {3, 4})
             or (len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content")
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "versions", "play-session", "sdk-results"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "versions", "play-session", "sdk-results", "sdk-content"})
         )
     elif is_post:
         matched = (
@@ -77,7 +77,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "version", "uninstall", "engine-ticket", "content-grant", "library-add", "library-remove", "sdk-progress", "sdk-result"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "version", "uninstall", "engine-ticket", "content-grant", "library-add", "library-remove", "sdk-progress", "sdk-result", "sdk-check"})
         )
     else:
         matched = False
@@ -177,6 +177,11 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 elif action == "play-session":
                     class_id = query.get("class_id", [""])[0]
                     handler.send_json(200, svc.get_play_session(actor, game_id, class_id))
+                    return True
+                elif action == "sdk-content":
+                    class_id = query.get("class_id", [""])[0]
+                    run_id = query.get("run_id", [""])[0]
+                    handler.send_json(200, svc.get_sdk_content(actor, game_id, class_id, run_id))
                     return True
                 elif action == "sdk-results":
                     class_id = query.get("class_id", [""])[0]
@@ -344,6 +349,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     result = svc.save_sdk_progress(actor, game_id, payload)
                 elif action == "sdk-result":
                     result = svc.save_sdk_result(actor, game_id, payload)
+                elif action == "sdk-check":
+                    result = svc.check_sdk_pair(actor, game_id, payload)
                 elif action == "library-add":
                     result = svc.set_builtin_in_library(actor, game_id, True)
                 elif action == "library-remove":

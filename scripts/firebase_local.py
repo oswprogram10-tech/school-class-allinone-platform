@@ -119,7 +119,7 @@ def main():
         return 0
     require_ports_available()
     require_local_loopback()
-    print(json.dumps(prepare(ROOT, ROOT / "dist/firebase"), ensure_ascii=False), flush=True)
+    print(json.dumps(prepare(ROOT, ROOT / "dist/firebase", origin_kind="local"), ensure_ascii=False), flush=True)
     common = ["--config", str(ROOT / "cloud/firebase.json"), "--project", "demo-think-grow", "--only", "auth,firestore,storage,hosting"]
     if args.command in {"test", "stage2", "stage2-browser"}:
         # The Firebase CLI shell executes this fixed path; Python is explicitly chosen.

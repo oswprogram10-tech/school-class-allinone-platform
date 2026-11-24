@@ -1,5 +1,5 @@
 // Student game shell: runs a game in one full-page iframe, relays the SDK messages the game sends
-// (progress, result) to the app API, and takes the game away as soon as the teacher closes the room.
+// (progress, result, content, check) to the app API, and takes the game away as soon as the teacher closes the room.
 // Only an explicit "closed" answer from the server ends the game; network errors, 5xx, 401 and 429 never do.
 // Differs from the card: a 200 without a string status (e.g. a captive-portal page) keeps the game running.
 //
@@ -133,6 +133,11 @@ async function postJson(action,body){
  let data={};try{data=await response.json();}catch{}
  return {ok:response.ok,status:response.status,data:data&&typeof data==='object'?data:{}};
 }
+async function getJson(action,params){
+ const response=await fetch(apiUrl(action)+'?'+new URLSearchParams(params).toString(),{cache:'no-store',credentials:'same-origin'});
+ let data={};try{data=await response.json();}catch{}
+ return {ok:response.ok,status:response.status,data:data&&typeof data==='object'?data:{}};
+}
 function loadSession(){
  const controller=new AbortController();
  const abort=setTimeout(()=>controller.abort(),SESSION_TIMEOUT_MS);
@@ -165,6 +170,25 @@ async function relay(result){
   if(!saved)core.resetProgress();
   return saved?core.replyOk(request,{}):core.replyFail(request,'SAVE_FAILED','진행도를 저장하지 못했습니다.');
  }
+ if(result.type==='content'){
+  try{
+   const answer=await getJson('sdk-content',{class_id:target.class_id,run_id:session.run_id});
+   if(answer.ok)return core.replyOk(request,{set:answer.data.set||null});
+   return core.replyFail(request,errorCode(answer.data)||'CONTENT_FAILED',errorText(answer.data,'문항을 불러오지 못했습니다.'));
+  }catch{
+   return core.replyFail(request,'CONTENT_FAILED','문항을 불러오지 못했습니다. 네트워크를 확인해 주세요.');
+  }
+ }
+ if(result.type==='check'){
+  const q=result.payload;
+  try{
+   const answer=await postJson('sdk-check',{class_id:target.class_id,run_id:session.run_id,item_id:q.itemId,left_id:q.leftId,right_id:q.rightId});
+   if(answer.ok)return core.replyOk(request,{correct:!!answer.data.correct});
+   return core.replyFail(request,errorCode(answer.data)||'CHECK_FAILED',errorText(answer.data,'정답을 확인하지 못했습니다.'));
+  }catch{
+   return core.replyFail(request,'CHECK_FAILED','정답을 확인하지 못했습니다. 네트워크를 확인해 주세요.');
+  }
+ }
  // result
  const p=result.payload;
  const body={class_id:target.class_id,run_id:session.run_id,score:p.score,max_score:p.maxScore,duration_ms:p.durationMs};
@@ -192,7 +216,7 @@ async function handleMessage(data){
  const result=core.receive(data);
  if(result.ignored)return;
  let reply=result.reply;
- if(result.accepted&&(result.type==='progress'||result.type==='result')){
+ if(result.accepted&&(result.type==='progress'||result.type==='result'||result.type==='content'||result.type==='check')){
   reply=await relay(result);
   if(ended)return;
  }

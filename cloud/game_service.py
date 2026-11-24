@@ -334,6 +334,7 @@ def _version_state(db, version_id, tx=None):
         state = {key: row.get(key) for key in ("status", "artifact_prefix", "product_id", "version")}
         state["sdk_major"] = _sdk_major_value(row.get("sdk_major"))
         state["sdk_permissions"] = _sdk_permission_list(row.get("sdk_permissions"))
+        state["sdk_content_scoring"] = _sdk_content_scoring(row.get("sdk_content_scoring"), state["sdk_permissions"])
         return state
     return _pointer_cached(db, "version", version_id, load, tx)
 
@@ -512,12 +513,14 @@ def _share_permissions(manifest):
     }
 
 
-SDK_PERMISSION_NAMES = ("result", "progress", "save")
+SDK_PERMISSION_NAMES = ("result", "progress", "save", "content")
 SDK_PROGRESS_MIN_GAP_SECONDS = 0.9
 SDK_PROGRESS_STAGE_MAX = 64
 SDK_SCORE_LIMIT = 1_000_000
 SDK_DURATION_LIMIT_MS = 86_400_000
 SDK_COUNT_LIMIT = 10_000
+SDK_CHECK_LIMIT = 600
+SDK_CONTENT_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 
 
 def _sdk_major_value(raw):
@@ -533,8 +536,20 @@ def _sdk_major_value(raw):
     return value if 1 <= value <= 999 else None
 
 
+def _sdk_content_scoring(raw, permissions):
+    """``{"points_per_pair", "points_per_miss"}`` from a manifest ``contentScoring`` object (or a stored copy
+    with the snake_case keys), or None. Only a game with the "content" permission may declare one."""
+    if "content" not in (permissions or []) or not isinstance(raw, dict):
+        return None
+    pair = raw.get("pointsPerPair", raw.get("points_per_pair"))
+    miss = raw.get("pointsPerMiss", raw.get("points_per_miss"))
+    if type(pair) is not int or type(miss) is not int or not 1 <= pair <= 1000 or not 0 <= miss <= 1000:
+        return None
+    return {"points_per_pair": pair, "points_per_miss": miss}
+
+
 def _sdk_permission_list(raw):
-    """result/progress/save entries of a manifest permission list, without duplicates."""
+    """result/progress/save/content entries of a manifest permission list, without duplicates."""
     if not isinstance(raw, list):
         return []
     found = []
@@ -1481,6 +1496,7 @@ class GameService:
 
             title = spec["title"] if spec else (installed.get("name") if installed else key)
             sdk_major = None
+            sdk_permissions = []
             installed_shared = installed.get("shared_from") if installed and isinstance(
                 installed.get("shared_from"), dict) else {}
             source_module_id = spec["id"] if spec else (
@@ -1511,10 +1527,12 @@ class GameService:
                         installed = {**installed, "entry_file": pointed.get("entry_file"),
                                      "version": pointed.get("version")}
                         sdk_major = _sdk_major_value(pointed.get("sdk_major"))
+                        sdk_permissions = _sdk_permission_list(pointed.get("sdk_permissions"))
                     except IdentityError:
                         pass  # revoked: module_status below says so
                 else:
                     sdk_major = _sdk_major_value(installed.get("sdk_major"))
+                    sdk_permissions = _sdk_permission_list(installed.get("sdk_permissions"))
                 student_path = _module_content_url(key, endpoints.get("student") or installed.get("entry_file"))
                 teacher_endpoint = endpoints.get("teacher")
                 teacher_path = _module_content_url(key, teacher_endpoint) if teacher_endpoint else None
@@ -1581,6 +1599,9 @@ class GameService:
                 "catalog_id": installed.get("catalog_id") if installed else None,
                 "content_mode": bool(spec and spec.get("content_mode")),
                 "sdk_major": sdk_major,
+                "sdk_permissions": sdk_permissions,
+                "content_set": ({"id": room_data["content_set_id"], "title": room_data.get("content_set_title") or ""}
+                                if is_running and room_data.get("content_set_id") else None),
                 # The share id is a non-owner-derived snapshot id; it lets the UI
                 # mark an installed copy without exposing the publisher's id.
                 "shared": bool(shared_share_id),
@@ -1719,6 +1740,12 @@ class GameService:
             entry = games.get(game_id)
             if entry is None:
                 title, subject = _game_report_label(game_id)
+                if title == game_id and game_id not in BUILTIN_GAMES:
+                    # An installed game: its own name, not the install id.
+                    module = self.db.collection("gameModules").document(game_id).get()
+                    name = (module.to_dict() or {}).get("name") if module.exists else None
+                    if isinstance(name, str) and name.strip():
+                        title = name.strip()[:100]
                 entry = {
                     "game_id": game_id,
                     "title": title,
@@ -1726,6 +1753,7 @@ class GameService:
                     "participation": None,
                     "content_results": None,
                     "server_checked_answers": None,
+                    "sdk_results": None,
                     "activity": None,
                     "notes": [],
                 }
@@ -1762,6 +1790,31 @@ class GameService:
                 "joined_count": len(rows),
                 "students": rows,
             }
+            # Results an SDK game stored for the room's last run (sdk-result). With a teacher content set
+            # the server checked every pair and computed them; otherwise they are the device's report.
+            sdk_rows = []
+            for student_id, player in participants.items():
+                result = (player or {}).get("sdk_result") if isinstance(player, dict) else None
+                if student_id not in roster or not isinstance(result, dict) or result.get("run_id") != data.get("run_id"):
+                    continue
+                check = result.get("content_check") if isinstance(result.get("content_check"), dict) else {}
+                sdk_rows.append({
+                    "student_id": student_id, "name": roster[student_id],
+                    "score": result.get("score"), "max_score": result.get("max_score"),
+                    "correct": result.get("correct"), "total": result.get("total"),
+                    "mistakes": check.get("mistakes") if check else None,
+                    "at": _report_iso(result.get("at")),
+                })
+            if sdk_rows:
+                sdk_rows.sort(key=lambda row: (row["name"], row["student_id"]))
+                game_entry(game_id)["sdk_results"] = {
+                    "source": "gameRooms.sdk_result",
+                    "server_checked": bool(data.get("content_set_id")),
+                    "content_set_title": str(data.get("content_set_title") or "")[:100],
+                    "room_status": data.get("status"),
+                    "student_count": len(sdk_rows),
+                    "students": sdk_rows,
+                }
 
         # 2. Server-validated answers for the built-in static question mini-games.
         # Older/device-reported score events remain in the self-report section below.
@@ -1947,6 +2000,8 @@ class GameService:
                 sources.append("content_results")
             if entry["server_checked_answers"]:
                 sources.append("server_checked_answers")
+            if entry["sdk_results"]:
+                sources.append("sdk_results")
             if entry["activity"]:
                 sources.append("activity_log")
             if entry["participation"] and entry["participation"]["joined_count"] > 0:
@@ -1955,11 +2010,13 @@ class GameService:
 
             if entry["content_results"]:
                 entry["record_kind"] = "verified_results"
+            elif entry["sdk_results"] and entry["sdk_results"]["server_checked"]:
+                entry["record_kind"] = "sdk_server_checked"
             elif entry["server_checked_answers"]:
                 entry["record_kind"] = "server_checked_answers"
             else:
                 entry["record_kind"] = "activity_log" if entry["activity"] else (
-                    "participation" if sources else "no_records")
+                    "sdk_device_report" if entry["sdk_results"] else ("participation" if sources else "no_records"))
             if entry["content_results"]:
                 entry["notes"].append(
                     "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 "
@@ -1975,7 +2032,15 @@ class GameService:
             if entry["activity"]:
                 entry["notes"].append(
                     "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.")
-            if entry["participation"] and not entry["content_results"] and not entry["activity"]:
+            if entry["sdk_results"]:
+                sdk = entry["sdk_results"]
+                entry["notes"].append(
+                    (f"선생님 문항 세트 「{sdk['content_set_title']}」로 연 방의 결과입니다. " if sdk["content_set_title"] else
+                     "선생님 문항 세트로 연 방의 결과입니다. ")
+                    + "짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+                    if sdk["server_checked"] else
+                    "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다.")
+            if entry["participation"] and not entry["content_results"] and not entry["activity"] and not entry["sdk_results"]:
                 entry["notes"].append("게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다.")
 
         return {
@@ -1986,7 +2051,7 @@ class GameService:
                 "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 "
                 "반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 "
                 "별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 "
-                "학습 성과가 아닙니다. 게임 간 점수 "
+                "학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 "
                 "합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. "
                 "게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
             ),
@@ -1995,6 +2060,61 @@ class GameService:
     # --------------------------------------------------------------------------
     # Game Room Lifecycle (Teacher)
     # --------------------------------------------------------------------------
+    def _start_content_set(self, actor, game_id, class_id, payload):
+        """Validated ``{id, version, title}`` of the optional ``content_set_id`` of a start, or None.
+        Only an installed SDK game with the "content" permission may carry a set, and the set must be the
+        teacher's own, of this class, with at least one matching item. Sets are immutable snapshots."""
+        set_id = payload.get("content_set_id")
+        if set_id is None or set_id == "":
+            return None
+        if not isinstance(set_id, str) or not SDK_CONTENT_ID.fullmatch(set_id):
+            raise IdentityError("문항 세트 ID를 확인해 주세요.", 400, "INVALID_PAYLOAD")
+        if game_id in BUILTIN_GAMES or "content" not in self._sdk_info(game_id)["sdk_permissions"]:
+            raise IdentityError("이 게임은 문항 세트를 사용할 수 없습니다.", 400, "CONTENT_NOT_SUPPORTED")
+        snap = self.db.collection("gameContentSets").document(set_id).get()
+        row = snap.to_dict() if snap.exists else None
+        if not row or row.get("owner_id") != actor["id"] or row.get("class_id") != class_id:
+            raise IdentityError("문항 세트를 찾을 수 없습니다.", 404, "CONTENT_SET_NOT_FOUND")
+        if not self._matching_items(row):
+            raise IdentityError("이 문항 세트에는 연결형 문항이 없어 이 게임에서 쓸 수 없습니다.", 409, "CONTENT_SET_NO_MATCHING")
+        return {"id": set_id, "version": row.get("version", 1), "title": str(row.get("title") or "")[:100]}
+
+    @staticmethod
+    def _matching_items(content_set):
+        """The items an SDK content run uses, as ``[(item, pairs)]``: matching items only, the first 30,
+        one per source problem, with 2..8 non-empty cards a side, and ``pairs`` the set of
+        ``(left_id, right_id)`` of the item that point at existing cards (1..8 of them).
+        sdk-content shows exactly these, sdk-check accepts exactly these and the result counts exactly
+        these, so the verified total is always reachable."""
+        items = content_set.get("items") if isinstance(content_set, dict) else None
+        out, seen = [], set()
+        for item in (items if isinstance(items, list) else []):
+            if len(out) >= 30:
+                break
+            if (not isinstance(item, dict) or item.get("question_type") != "matching"
+                    or not isinstance(item.get("question_config"), dict)
+                    or not isinstance(item.get("source_problem_id"), str)
+                    or not SDK_CONTENT_ID.fullmatch(item["source_problem_id"])
+                    or item["source_problem_id"] in seen):
+                continue
+            config = item["question_config"]
+            sides = []
+            for side in ("left_items", "right_items"):
+                cards = config.get(side)
+                ok = (isinstance(cards, list) and 2 <= len(cards) <= 8
+                      and all(isinstance(c, dict) and str(c.get("text") or "").strip() and c.get("id") is not None
+                              for c in cards))
+                sides.append({str(c.get("id")) for c in cards} if ok else None)
+            if sides[0] is None or sides[1] is None:
+                continue
+            pairs = {(str(p.get("left_id")), str(p.get("right_id"))) for p in (config.get("pairs") or [])
+                     if isinstance(p, dict) and str(p.get("left_id")) in sides[0] and str(p.get("right_id")) in sides[1]}
+            if not 1 <= len(pairs) <= 8:
+                continue
+            seen.add(item["source_problem_id"])
+            out.append((item, pairs))
+        return out
+
     def start_game(self, actor, game_id, payload):
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
         self._verify_class_access(actor, class_id, required_role="teacher", action="game")
@@ -2018,6 +2138,8 @@ class GameService:
         now_iso = datetime.now(timezone.utc).isoformat()
         room_code = self._generate_room_code()
         run_id = secrets.token_urlsafe(18)
+
+        content_set = self._start_content_set(actor, game_id, class_id, payload)
 
         started = {}
 
@@ -2088,6 +2210,8 @@ class GameService:
                 "participants": participants,
                 "runtime_snapshot": runtime_snapshot,
                 **({"content_version": content_version} if content_version else {}),
+                **({"content_set_id": content_set["id"], "content_set_version": content_set["version"],
+                    "content_set_title": content_set["title"]} if content_set else {}),
                 "created_at": now_iso,
                 "updated_at": now_iso,
             })
@@ -2361,15 +2485,16 @@ class GameService:
         """``{sdk_major, sdk_permissions, version}`` of the installed copy (pointer installs
         use the version they currently point at). Built-in games have no SDK, except one
         running from its platform product: that is the version its room was opened with."""
-        none = {"sdk_major": None, "sdk_permissions": [], "version": None}
+        none = {"sdk_major": None, "sdk_permissions": [], "version": None, "content_scoring": None}
         if game_id in BUILTIN_GAMES:
             version_id = self._builtin_product_version(game_id, room_data or {})
             state = _version_state(self.db, version_id) if version_id else None
             if not state:
                 return none
-            return {"sdk_major": _sdk_major_value(state.get("sdk_major")),
-                    "sdk_permissions": _sdk_permission_list(state.get("sdk_permissions")),
-                    "version": state.get("version") if isinstance(state.get("version"), str) else None}
+            permissions = _sdk_permission_list(state.get("sdk_permissions"))
+            return {"sdk_major": _sdk_major_value(state.get("sdk_major")), "sdk_permissions": permissions,
+                    "version": state.get("version") if isinstance(state.get("version"), str) else None,
+                    "content_scoring": _sdk_content_scoring(state.get("sdk_content_scoring"), permissions)}
         snap = self.db.collection("gameModules").document(game_id).get()
         module = snap.to_dict() if snap.exists else None
         if not module:
@@ -2378,9 +2503,10 @@ class GameService:
             source = _resolve_pointer(self.db, module, full=False)
         else:
             source = module
-        return {"sdk_major": _sdk_major_value(source.get("sdk_major")),
-                "sdk_permissions": _sdk_permission_list(source.get("sdk_permissions")),
-                "version": source.get("version") if isinstance(source.get("version"), str) else None}
+        permissions = _sdk_permission_list(source.get("sdk_permissions"))
+        return {"sdk_major": _sdk_major_value(source.get("sdk_major")), "sdk_permissions": permissions,
+                "version": source.get("version") if isinstance(source.get("version"), str) else None,
+                "content_scoring": _sdk_content_scoring(source.get("sdk_content_scoring"), permissions)}
 
     def _sdk_student_context(self, actor, game_id, class_id, *, run_id=None, check_run=False, permission=None):
         """Common checks of the student SDK calls. Returns (room_ref, room_data, sdk_info)."""
@@ -2416,6 +2542,112 @@ class GameService:
         return {"run_id": data.get("run_id"), "alias": _sdk_alias(data.get("run_id"), actor["id"]),
                 "game_version": info["version"], "sdk_major": info["sdk_major"],
                 "permissions": info["sdk_permissions"]}
+
+    def _matching_secret(self):
+        """Same key the assessment service uses for matching card ids."""
+        if self.settings is None:
+            raise IdentityError("연결형 문항 보안 키를 사용할 수 없습니다.", 503, "SECRET_KEY_NOT_CONFIGURED")
+        from .secret_keys import master_key
+        try:
+            return master_key(self.settings)
+        except RuntimeError as error:
+            raise IdentityError("연결형 문항 보안 키가 구성되지 않았습니다.", 503, "SECRET_KEY_NOT_CONFIGURED") from error
+
+    def _room_content_set(self, room_data):
+        set_id = room_data.get("content_set_id")
+        if not isinstance(set_id, str) or not set_id:
+            return None, None
+        snap = self.db.collection("gameContentSets").document(set_id).get()
+        return set_id, (snap.to_dict() if snap.exists else None)
+
+    def get_sdk_content(self, actor, game_id, class_id, run_id):
+        """The matching items of the room's content set as cards with per-student opaque ids; no answers."""
+        from .question_types import QuestionValidationError, sanitize_question_for_student
+        room_ref, data, info = self._sdk_student_context(
+            actor, game_id, class_id, run_id=run_id, check_run=True, permission="content")
+        set_id, content_set = self._room_content_set(data)
+        items = self._matching_items(content_set) if content_set else []
+        if not items:
+            return {"set": None}
+        secret = self._matching_secret()
+        out = []
+        for item, pairs in items:
+            try:
+                safe = sanitize_question_for_student(
+                    {**item, "id": item["source_problem_id"]}, actor["id"], data.get("run_id"), secret)
+            except QuestionValidationError:
+                continue
+            config = safe.get("question_config") or {}
+            sides = {}
+            for side in ("left_items", "right_items"):
+                cards = [{"id": str(card.get("id")), "text": str(card.get("text") or "")[:500]}
+                         for card in config.get(side, []) if isinstance(card, dict)]
+                if not 2 <= len(cards) <= 8 or any(not c["text"] or not SDK_CONTENT_ID.fullmatch(c["id"]) for c in cards):
+                    cards = None
+                sides[side] = cards
+            if not sides["left_items"] or not sides["right_items"]:
+                continue
+            out.append({"id": item["source_problem_id"], "type": "matching", "title": str(item.get("title") or "")[:200],
+                        "pairCount": len(pairs), "left": sides["left_items"], "right": sides["right_items"]})
+        if not out:
+            return {"set": None}
+        return {"set": {"id": set_id, "title": str(content_set.get("title") or "")[:100], "items": out}}
+
+    def check_sdk_pair(self, actor, game_id, payload):
+        """Is (left card, right card) a pair of the item? Records the student's found pairs and mistakes."""
+        from .question_types import QuestionValidationError, get_matching_student_id_maps
+        payload = payload if isinstance(payload, dict) else {}
+        class_id = _safe_id(payload.get("class_id"), "학급 ID")
+        room_ref, data, info = self._sdk_student_context(
+            actor, game_id, class_id, run_id=payload.get("run_id"), check_run=True, permission="content")
+        game_id = _safe_id(game_id, "게임 ID")
+        ids = [payload.get(key) for key in ("item_id", "left_id", "right_id")]
+        if any(not isinstance(value, str) or not SDK_CONTENT_ID.fullmatch(value) for value in ids):
+            raise IdentityError("카드 정보가 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
+        item_id, left_id, right_id = ids
+        _, content_set = self._room_content_set(data)
+        item, pairs = next(((row, pairs) for row, pairs in self._matching_items(content_set)
+                            if row["source_problem_id"] == item_id), (None, None)) if content_set else (None, None)
+        if item is None:
+            raise IdentityError("이 게임에 포함되지 않은 문항입니다.", 403, "QUESTION_NOT_IN_SESSION")
+        config = item["question_config"]
+        try:
+            _, _, sl_to_orig, sr_to_orig = get_matching_student_id_maps(
+                config, student_id=actor["id"], assignment_id=data.get("run_id"), problem_id=item_id,
+                id_secret=self._matching_secret())
+        except QuestionValidationError as error:
+            raise IdentityError(str(error), 400, "INVALID_PAYLOAD") from None
+        orig_left, orig_right = sl_to_orig.get(left_id), sr_to_orig.get(right_id)
+        if orig_left is None or orig_right is None:
+            raise IdentityError("카드 정보가 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
+        correct = (str(orig_left), str(orig_right)) in pairs
+        sid, run_id = actor["id"], data.get("run_id")
+        key = f"{item_id}:{orig_left}:{orig_right}"
+        ref = self.db.collection("gameSdkContentProgress").document(f"{game_id}__{class_id}__{run_id}__{sid}")
+        now_iso = _sdk_utcnow().isoformat()
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _record(transaction):
+            # The room may have been stopped or restarted since the check above: decide inside the transaction.
+            current = room_ref.get(transaction=transaction).to_dict() or {}
+            if current.get("status") != "running":
+                raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
+            if current.get("run_id") != run_id:
+                raise IdentityError("게임이 다시 시작되었습니다. 화면을 새로 열어 주세요.", 409, "RUN_CHANGED")
+            snap = ref.get(transaction=transaction)
+            row = snap.to_dict() if snap.exists else {}
+            checks = int(row.get("checks") or 0)
+            if checks >= SDK_CHECK_LIMIT:
+                raise IdentityError("확인 횟수가 너무 많습니다.", 429, "RATE_LIMITED")
+            found = sorted(set(row.get("found") or []) | ({key} if correct else set()))
+            transaction.set(ref, {
+                "game_id": game_id, "class_id": class_id, "run_id": run_id, "student_id": sid,
+                "found": found, "mistakes": int(row.get("mistakes") or 0) + (0 if correct else 1),
+                "checks": checks + 1, "updated_at": now_iso})
+
+        _record(self.db.transaction())
+        return {"correct": correct}
 
     def save_sdk_progress(self, actor, game_id, payload):
         payload = payload if isinstance(payload, dict) else {}
@@ -2458,8 +2690,41 @@ class GameService:
         sid = actor["id"]
         run_id = data.get("run_id")
         now_iso = _sdk_utcnow().isoformat()
+        content_check = None
+        set_id, content_set = self._room_content_set(data)
+        if set_id:
+            # The server-verified pair count replaces what the browser claims.
+            class_id = data.get("class_id")
+            items = self._matching_items(content_set) if content_set else []
+            valid = {f"{item['source_problem_id']}:{left}:{right}" for item, pairs in items for left, right in pairs}
+            total = len(valid)
+            progress = self.db.collection("gameSdkContentProgress").document(
+                f"{game_id}__{class_id}__{run_id}__{sid}").get()
+            row = (progress.to_dict() or {}) if progress.exists else {}
+            # Only pairs of the items this run shows count (duplicates and stray keys cannot add up).
+            correct = len(valid & set(row.get("found") or []))
+            mistakes = int(row.get("mistakes") or 0)
+            scoring = info.get("content_scoring")
+            if scoring and total:
+                # The game declared its formula (manifest contentScoring): the server computes the score from
+                # what it saw, so neither a forged score nor trying every pair helps.
+                client_score = score
+                max_score = scoring["points_per_pair"] * total
+                score = max(0, scoring["points_per_pair"] * correct - scoring["points_per_miss"] * mistakes)
+                capped = score != client_score
+            else:
+                # No declared formula: score <= max_score * correct / total, compared without division so a
+                # full score is never cut by rounding.
+                capped = score * total > max_score * correct if total else score > 0
+                if capped:
+                    score = max_score * correct / total if total else 0
+            content_check = {"correct": correct, "total": total, "mistakes": mistakes, "capped": capped,
+                             "scoring": "manifest" if scoring and total else "cap"}
+            if content_set is None:
+                content_check["set_missing"] = True  # the set is gone: nothing can be verified, so the score is 0
         result_doc = {"score": score, "max_score": max_score, "correct": correct, "total": total,
-                      "duration_ms": duration, "run_id": run_id, "game_version": info["version"], "at": now_iso}
+                      "duration_ms": duration, "run_id": run_id, "game_version": info["version"], "at": now_iso,
+                      **({"content_check": content_check} if content_check else {})}
         from google.cloud.firestore import transactional
 
         @transactional
@@ -2500,7 +2765,9 @@ class GameService:
             result = entry.get("sdk_result") if isinstance(entry.get("sdk_result"), dict) else {}
             has_progress = progress.get("run_id") == run_id
             has_result = result.get("run_id") == run_id
+            check = result.get("content_check") if has_result and isinstance(result.get("content_check"), dict) else {}
             rows.append({
+                "mistakes": check.get("mistakes") if check else None,
                 "name": str(entry.get("name") or "학생")[:80],
                 "progress": progress.get("value") if has_progress else None,
                 "stage": progress.get("stage") if has_progress else None,
@@ -2511,8 +2778,13 @@ class GameService:
                 "status": "finished" if has_result else "playing",
             })
         rows.sort(key=lambda row: row["name"])
+        checked = bool(data.get("content_set_id"))
         return {"success": True, "game_id": game_id, "class_id": class_id, "results": rows,
-                "score_source": "student_device_report", "official_grade": False}
+                # With a teacher content set the server checked every pair and computed the score.
+                "score_source": "server_checked_content" if checked else "student_device_report",
+                "content_set": ({"id": data["content_set_id"], "title": str(data.get("content_set_title") or "")[:100]}
+                                if checked else None),
+                "official_grade": False}
 
     def get_room_state(self, actor, game_id, class_id):
         class_id = _safe_id(class_id, "학급 ID")
@@ -2738,7 +3010,9 @@ class GameService:
                 "transports": _share_transports(manifest),
                 "permissions": _share_permissions(manifest),
                 "sdk_major": _sdk_major_value(manifest.get("sdk")),
-                "sdk_permissions": _sdk_permission_list(manifest.get("permissions"))}
+                "sdk_permissions": _sdk_permission_list(manifest.get("permissions")),
+                "sdk_content_scoring": _sdk_content_scoring(
+                    manifest.get("contentScoring"), _sdk_permission_list(manifest.get("permissions")))}
 
     @staticmethod
     def _new_product_doc(owner_id, source_module_id, product_id, title, category, now_iso):
@@ -4972,6 +5246,8 @@ class GameService:
             "permissions": manifest.get("permissions", {}),
             "sdk_major": _sdk_major_value(manifest.get("sdk")),
             "sdk_permissions": _sdk_permission_list(manifest.get("permissions")),
+            "sdk_content_scoring": _sdk_content_scoring(
+                manifest.get("contentScoring"), _sdk_permission_list(manifest.get("permissions"))),
             "is_builtin": False,
             "status": "installed",
             "package_hash": package_hash,

@@ -39,12 +39,13 @@
     "permissions": {
       "type": "array",
       "uniqueItems": true,
-      "maxItems": 3,
+      "maxItems": 4,
       "items": {
         "enum": [
           "result",
           "progress",
-          "save"
+          "save",
+          "content"
         ]
       }
     },

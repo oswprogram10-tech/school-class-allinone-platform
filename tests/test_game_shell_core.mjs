@@ -210,3 +210,28 @@ test('bridgeOffReply answers only a well-formed ready', async () => {
  assert.equal(bridgeOffReply({sdk: 'x', v: 1, id: 'r1', type: 'ready'}), null);
  assert.equal(bridgeOffReply(null), null);
 });
+
+test('content and check are relayed to the server and need the content permission', () => {
+ const {core} = make(['result', 'progress', 'save', 'content']);
+ ready(core);
+ const c = core.receive(msg('content', {}, 'c1'));
+ assert.equal(c.accepted, true);
+ assert.equal(c.type, 'content');
+ assert.equal(c.reply, null);
+ assert.equal(c.request.id, 'c1');
+ const k = core.receive(msg('check', {itemId: 'p1', leftId: 'sl_a', rightId: 'sr_b'}, 'k1'));
+ assert.equal(k.accepted, true);
+ assert.equal(k.type, 'check');
+ assert.equal(k.reply, null);
+ assert.deepEqual(k.payload, {itemId: 'p1', leftId: 'sl_a', rightId: 'sr_b'});
+ assert.equal(core.replyOk(k.request, {correct: true}).payload.data.correct, true);
+ assert.deepEqual(core.startInfo.permissions, ['result', 'progress', 'save', 'content']);
+ core.markEnded();
+ const late = core.receive(msg('check', {itemId: 'p1', leftId: 'sl_a', rightId: 'sr_b'}, 'k2'));
+ assert.equal(late.accepted, false);
+ assert.equal(late.code, 'RUN_ENDED');
+ const denied = make(['result']).core;
+ ready(denied);
+ assert.equal(denied.receive(msg('content', {}, 'c2')).code, 'PERMISSION_DENIED');
+ assert.equal(denied.receive(msg('check', {itemId: 'p1', leftId: 'a', rightId: 'b'}, 'k3')).code, 'PERMISSION_DENIED');
+});

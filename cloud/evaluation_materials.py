@@ -44,7 +44,8 @@ def _is_before_retention_cutoff(value, cutoff_iso):
 
 def _expired_game_content_records(db, class_id, cutoff_iso):
     """Collect only closed game sessions and their student result documents."""
-    result = {"gameContentSessions": [], "gameContentAttempts": [], "gameContentProgress": [], "gameRooms": []}
+    result = {"gameContentSessions": [], "gameContentAttempts": [], "gameContentProgress": [], "gameRooms": [],
+              "gameSdkContentProgress": []}
     for snap in db.collection("gameContentSessions").where("class_id", "==", class_id).stream():
         session = snap.to_dict() or {}
         if session.get("status") not in {"stopped", "completed", "ended"}:
@@ -57,6 +58,17 @@ def _expired_game_content_records(db, class_id, cutoff_iso):
                 row = child.to_dict() or {}
                 if row.get("class_id") == class_id:
                     result[collection].append({"id": child.id, **row})
+    # Pairs found by students of SDK games that used a content set: expired by their last check, never
+    # while their run is still the running one of its room.
+    running = {(data.get("game_id"), data.get("run_id")) for data in
+               (room.to_dict() or {} for room in db.collection("gameRooms").where("class_id", "==", class_id).stream())
+               if data.get("status") == "running"}
+    for child in db.collection("gameSdkContentProgress").where("class_id", "==", class_id).stream():
+        row = child.to_dict() or {}
+        if (row.get("game_id"), row.get("run_id")) in running:
+            continue
+        if _is_before_retention_cutoff(row.get("updated_at"), cutoff_iso):
+            result["gameSdkContentProgress"].append({"id": child.id, **row})
     expired_session_ids = {row["id"] for row in result["gameContentSessions"]}
     if expired_session_ids:
         # The existing game room stores student display names for reconnection.
@@ -920,6 +932,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "expired_game_content_attempts_count": len(expired_game_content["gameContentAttempts"]),
             "expired_game_content_progress_count": len(expired_game_content["gameContentProgress"]),
             "expired_game_content_rooms_count": len(expired_game_content["gameRooms"]),
+            "expired_game_sdk_content_progress_count": len(expired_game_content["gameSdkContentProgress"]),
             "expired_classroom_diagnostic_sessions_count": len(expired_diagnostics["classroomDiagnosticSessions"]),
             "expired_classroom_diagnostic_submissions_count": len(expired_diagnostics["classroomDiagnosticSubmissions"]),
             "expired_classroom_diagnostic_events_count": len(expired_diagnostics["classroomDiagnosticEvents"]),

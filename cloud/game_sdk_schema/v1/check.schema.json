@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "game -> shell: is this a right pair of a matching item? The shell (server) decides (permission: content)",
+  "type": "object",
+  "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "x-maxJsonBytes": 65536,
+  "properties": {
+    "sdk": {
+      "const": "thinkgrow"
+    },
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "type": {
+      "const": "check"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "itemId",
+        "leftId",
+        "rightId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        "leftId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        "rightId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        }
+      }
+    }
+  }
+}

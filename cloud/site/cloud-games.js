@@ -220,7 +220,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   await refreshGameReport();
  }
  document.getElementById('game-status-refresh').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{await refreshStatus();}finally{button.disabled=false;}};
- const reportKindLabel={verified_results:'서버 확인 학습 기록',server_checked_answers:'서버 확인 답안 연습 기록',activity_log:'활동 기록(자기 보고)',participation:'참여 기록만',no_records:'결과 자료 없음'};
+ const reportKindLabel={verified_results:'서버 확인 학습 기록',sdk_server_checked:'서버 확인 게임 결과(선생님 문항)',sdk_device_report:'게임 점수(학생 기기 보고)',server_checked_answers:'서버 확인 답안 연습 기록',activity_log:'활동 기록(자기 보고)',participation:'참여 기록만',no_records:'결과 자료 없음'};
  const reportTime=value=>value?fmtDate(value):'—';
  const reportCorrect=value=>value===true?'정답':value===false?'오답':'—';
  function reportTable(columns,rows){
@@ -271,6 +271,17 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      {label:'최근 기록',text:row=>reportTime(row.latest_result_at)},
     ],res.students));
     else card.append(node('p','완료된 세션에 저장된 학생 결과가 없습니다.'));
+   }
+   if(game.sdk_results){
+    const sdk=game.sdk_results,unit=sdk.server_checked?'짝':'문항';
+    card.append(node('p',(sdk.server_checked?'서버 확인 게임 결과'+(sdk.content_set_title?' · 문항 세트 「'+sdk.content_set_title+'」':''):'학생 기기 보고 게임 점수')+' · 결과 있는 학생 '+sdk.student_count+'명 · 최근 판 기준'));
+    card.append(reportTable([
+     {label:'학생',text:row=>row.name},
+     {label:'점수',text:row=>Number.isFinite(row.score)&&Number.isFinite(row.max_score)?row.score+' / '+row.max_score:'—'},
+     {label:'맞춘 '+unit,text:row=>Number.isFinite(row.correct)&&Number.isFinite(row.total)?row.correct+' / '+row.total:'—'},
+     ...(sdk.server_checked?[{label:'틀린 횟수',text:row=>Number.isFinite(row.mistakes)?row.mistakes+'번':'—'}]:[]),
+     {label:'기록 시각',text:row=>reportTime(row.at)},
+    ],sdk.students));
    }
    if(game.activity){
     const act=game.activity;
@@ -349,14 +360,26 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const form=document.createElement('form');form.action=target.href;form.method='POST';const input=document.createElement('input');input.type='hidden';input.name='token';input.value=ticket.token;form.append(input);document.body.append(form);form.submit();
   }
  }
+ // Optional "문항 세트" select of a game that lists the "content" permission; options load from the existing content-sets endpoint.
+ function contentSetSelect(game,roomClassId){
+  if(!Array.isArray(game.sdk_permissions)||!game.sdk_permissions.includes('content'))return null;
+  const label=node('label','문항 세트 (선택) ');label.className='content-set-pick';
+  const select=document.createElement('select');select.setAttribute('aria-label','문항 세트 (선택)');
+  const none=document.createElement('option');none.value='';none.textContent='문항 세트 없이 (게임 기본 문제)';select.append(none);
+  label.append(select);
+  call('/api/games/content-sets?class_id='+encodeURIComponent(roomClassId)).then(data=>{
+   for(const item of data&&data.sets||[]){const option=document.createElement('option');option.value=item.id;option.textContent=(item.title||item.id)+(Number.isInteger(item.question_count)?' ('+item.question_count+'문항)':'');select.append(option);}
+  }).catch(()=>{});
+  return {label,select};
+ }
  const environmentIssue=game=>game.runtime_type==='bundled-engine'&&game.engine_configured!==true
    ?'이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.'
    :game.runtime_type==='server'&&game.server_games_enabled!==true
     ?'이 서버에서 서버형 게임 실행(THINKGROW_SERVER_GAMES_ENABLED)이 켜져 있지 않습니다.'
     :'';
  // Room start and stop, shared by the buttons below and by the corridor (same calls, same refresh, same QR dialog).
- async function startRoom(game,roomClassId){
-  await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
+ async function startRoom(game,roomClassId,contentSetId){
+  await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId,...(contentSetId?{content_set_id:contentSetId}:{})});await refreshStatus();
   if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}
  }
  async function stopRoom(game,roomClassId){await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:roomClassId});await refreshStatus();note('게임 방을 닫았습니다.');}
@@ -371,6 +394,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const state=node('span',active?'진행 중':issue?'실행 환경 미설정':preparing?'준비 중':'실행 준비');state.className='game-badge room-state'+(active?' is-live':issue||preparing?' is-blocked':'');box.append(state);
    const heading=node('h3',title);heading.className='game-title';box.append(heading);
    const meta=node('p',[game.is_builtin?'기본 제공':'내 설치 게임',game.content_mode?'문항 활동':(['bundled-engine','server'].includes(game.runtime_type)?'함께 하는 게임':'브라우저 게임'),game.version?'버전 '+game.version:null,active&&Number.isFinite(game.participant_count)?'참여 기록 '+game.participant_count+'명':null].filter(Boolean).join(' · '));meta.className='game-meta';box.append(meta);
+   if(active&&game.content_set){const used=node('p','문항 세트: '+(game.content_set.title||'이름 없는 세트')+' · 짝 판정과 점수는 서버가 확인합니다');used.className='game-meta content-set-used';box.append(used);}
    const buttons=node('div');buttons.className='game-actions';box.append(buttons);
    const more=node('details');more.className='game-more';more.append(node('summary','안내 · 추가 관리'));box.append(more);
    if(game.content_mode){
@@ -383,10 +407,13 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     }else if(active){
      if(game.engine_retired)buttons.append(node('p','이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.'));
      else if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
-    }else buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
-     await startRoom(game,roomClassId);
+    }else{
+     // A game with the "content" permission may play a teacher's content set; the choice is optional.
+     const setSelect=contentSetSelect(game,roomClassId);if(setSelect)buttons.append(setSelect.label);
+     buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
+     await startRoom(game,roomClassId,setSelect&&setSelect.select.value);
      note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');
-    },'primary'));
+    },'primary'));}
    }else buttons.append(node('p','게임 방을 만들려면 학급을 선택해 주세요.'));
    if(active&&game.room_code)buttons.append(action('QR · 참여 정보',async()=>{openRoomInfo(game);}));
    // A built-in product game previews like an uploaded game: the teacher's admission ticket opens its content (T5: no Hosting copy).
@@ -406,13 +433,18 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      const sdkResults=node('div');sdkResults.setAttribute('aria-live','polite');sdkResults.className='sdk-results';
      more.append(action('게임 결과 새로 보기',async()=>{
       const data=await call('/api/games/'+encodeURIComponent(game.id)+'/sdk-results?class_id='+encodeURIComponent(roomClassId));
-      sdkResults.replaceChildren(node('p','학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.'));
+      // With a teacher content set the server checked every pair and computed the score; otherwise the device reported it.
+      const checked=data.score_source==='server_checked_content',unit=checked?'짝':'문항';
+      sdkResults.replaceChildren(node('p',checked
+       ?'문항 세트 「'+(data.content_set?.title||'')+'」 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 평가 성적이 아닙니다.'
+       :'학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.'));
       for(const item of data.results||[]){
        const done=item.status==='finished';
        const points=done&&Number.isFinite(item.score)&&Number.isFinite(item.max_score)?item.score+'/'+item.max_score+'점':'점수 없음';
-       const counts=done&&Number.isFinite(item.correct)&&Number.isFinite(item.total)?item.correct+'/'+item.total+'문항':'문항 기록 없음';
+       const counts=done&&Number.isFinite(item.correct)&&Number.isFinite(item.total)?unit+' '+item.correct+'/'+item.total:unit+' 기록 없음';
+       const misses=checked&&done&&Number.isFinite(item.mistakes)?' · 틀림 '+item.mistakes+'번':'';
        const percent=Number.isFinite(item.progress)?' '+Math.round(item.progress*100)+'%':'';
-       sdkResults.append(node('p',item.name+' · '+points+' · '+counts+' · '+(done?'완료':'진행 중'+percent)));
+       sdkResults.append(node('p',item.name+' · '+points+' · '+counts+misses+' · '+(done?'완료':'진행 중'+percent)));
       }
       if(!data.results?.length)sdkResults.append(node('p','현재 방에 저장된 결과가 없습니다.'));
      }),sdkResults);

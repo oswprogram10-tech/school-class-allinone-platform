@@ -1,7 +1,7 @@
 {
   "protocol": "thinkgrow",
   "major": 1,
-  "sdkVersion": "1.0.0",
+  "sdkVersion": "1.1.0",
   "envelope": "envelope.schema.json",
   "limits": {
     "maxStateBytes": 32768,
@@ -45,6 +45,20 @@
       "permission": "save",
       "schema": "load.schema.json",
       "replyData": "load-data.schema.json"
+    },
+    "content": {
+      "from": "game",
+      "reply": true,
+      "permission": "content",
+      "schema": "content.schema.json",
+      "replyData": "content-data.schema.json"
+    },
+    "check": {
+      "from": "game",
+      "reply": true,
+      "permission": "content",
+      "schema": "check.schema.json",
+      "replyData": "check-data.schema.json"
     },
     "error": {
       "from": "game",

@@ -24,7 +24,7 @@ class GameSdkSchemaSyncTests(unittest.TestCase):
         source = json.loads(sync_game_sdk.SOURCE_FILE.read_text(encoding="utf-8"))
         self.assertEqual(source["repo"], "oswprogram10-tech/thinkgrow-games")
         self.assertRegex(source["commit"], r"^[0-9a-f]{40}$")
-        self.assertEqual(source["sdk_version"], "1.0.0")
+        self.assertEqual(source["sdk_version"], "1.1.0")
         self.assertIn("validate.mjs", source["files"])
         self.assertIn("v1/index.json", source["files"])
         for name, digest in source["files"].items():

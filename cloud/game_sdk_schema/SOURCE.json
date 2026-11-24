@@ -1,12 +1,16 @@
 {
-  "commit": "1fa08d58bb9db39bc71b5554006a5b24f67d4172",
+  "commit": "efc0094d48433bf112e4d52522979bf76de581be",
   "files": {
     "v1/ack-data.schema.json": "9f5db9da474c47945c6f3a7a30373e5db67e62406575e14b1c35bec77e7ecfcf",
+    "v1/check-data.schema.json": "8c737084bde59e3d559fb7c5fc2c339db24a3e1f86c2e54955fa32ae7217fff7",
+    "v1/check.schema.json": "ff2258d828d6a63bc4b0154d74a1451bac752a163f03c5c8f5426cd6ca9bc9d5",
+    "v1/content-data.schema.json": "fec47abc51b5c6176e0a2be863bef092ee4cbc46073d93ebdd9f1e67360cfa22",
+    "v1/content.schema.json": "43623ebcf82ac7909a6a0b7b2c3ddbbe97a30e83e12e14aee45941b8922bcb37",
     "v1/end.schema.json": "03e748661c8b860376c7a4a8faa13eaf0384a30392d5a5cd2bfc811673d84ac4",
     "v1/envelope.schema.json": "b6feac4e7ab47c52fcba93251384e88ed95c8559acb5b156c2120e90d1d8a54a",
     "v1/error.schema.json": "0f5a4fc2fae4aedc8cdf4a1bf406e2eba2ec6dc334268d302e4a9e53be2810f0",
     "v1/exit.schema.json": "4af904354e5936d34cc38137c589bd476b761fc08b05ebc2a96867d2f94b065f",
-    "v1/index.json": "2af115a93b9b27c8ad47cfb51d81b8cafacc4622ded729aa8a13b0f56dde7bf6",
+    "v1/index.json": "b36482442ca5286b17f102baa0a34c03ce230ed8b9fb75b6202040d4b142ffc3",
     "v1/load-data.schema.json": "fb38a823cc6d529722121bc35fcff7d67e9baba38846b0a7a7c8248bd2db04a6",
     "v1/load.schema.json": "d93083999e11e6c5aed2420ef753045571e0735f6e2ac797a8ec77b4634830a7",
     "v1/pause.schema.json": "e04bab8e78442980260f2088800856bc860548d396aab0943fa1c204aebf48b5",
@@ -16,9 +20,9 @@
     "v1/result.schema.json": "2b424253c4a5ba792c06684dc0ef94f760f40d49c932abc4022bacda412a3f64",
     "v1/resume.schema.json": "8638d3c6d950e88f166cdc6a660dbf0695355aaab809d1a48ad1550cb1df0367",
     "v1/save.schema.json": "3cc650219359a06a233a6aa6f7ac0a09e6853d415972c86c70852199fa003b37",
-    "v1/start-info.schema.json": "1bf0ca969e40c8a693c7021f58085ce9afb35165555640d8c2e0313a80715659",
+    "v1/start-info.schema.json": "49398a4fe21ae620b21c6d26c6152315cb814200131836c6d45ae0409ceeafab",
     "validate.mjs": "a5b93c6648f9c87355e838088609f468b2a781fc2b49909ba8a5496de75270a8"
   },
   "repo": "oswprogram10-tech/thinkgrow-games",
-  "sdk_version": "1.0.0"
+  "sdk_version": "1.1.0"
 }
