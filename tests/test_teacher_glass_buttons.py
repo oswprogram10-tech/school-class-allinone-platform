@@ -74,13 +74,14 @@ class TeacherGlassButtonTests(unittest.TestCase):
             if not m or m.group(1).strip() == "none":
                 continue
             for part in split_selectors(selector):
-                self.assertTrue(".toolkit-launcher" in part or ".logout-button" in part, part)
-                seen.add(".toolkit-launcher" if ".toolkit-launcher" in part else ".logout-button")
-        self.assertEqual(seen, {".toolkit-launcher", ".logout-button"})
+                name = next((n for n in (".toolkit-launcher", ".logout-button", ".student-qr-button") if n in part), None)
+                self.assertIsNotNone(name, part)
+                seen.add(name)
+        self.assertEqual(seen, {".toolkit-launcher", ".logout-button", ".student-qr-button"})
 
     def test_card_buttons_never_blur(self):
         for _, selector, body in self.rules:
-            if "toolkit-launcher" in selector or "logout-button" in selector or "tcal-switch" in selector:
+            if "toolkit-launcher" in selector or "logout-button" in selector or "student-qr-button" in selector or "tcal-switch" in selector:
                 continue
             self.assertNotRegex(body, r"backdrop-filter:\s*(?!none)", selector)
 
@@ -137,6 +138,24 @@ class TeacherListButtonsAreSecondaryTests(unittest.TestCase):
     def test_removable_badge_button_has_a_class_so_it_is_not_styled_as_a_primary_button(self):
         js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
         self.assertIn("el('button', '✕', {type: 'button', className: 'chip-remove'", js)
+
+
+class TgLass3Tests(unittest.TestCase):
+    """TGLASS-3: first action-queue row, week event button, cover picker and QR pill follow the glass scope."""
+
+    @classmethod
+    def setUpClass(cls):
+        css = (ROOT / "학생용_프로그램/essay.css").read_text(encoding="utf-8")
+        cls.block = css[css.index("/* Teacher glass buttons (TGLASS)"):css.index("/* End of TGLASS */")]
+
+    def test_new_targets_are_in_the_glass_section(self):
+        for target in (".teacher-action-list > .teacher-action-row:first-child .teacher-action-cta", ".week-event-open",
+                       ".mkc-btn.primary", ".mkc-btn.danger", ".header-inner .student-qr-button"):
+            self.assertIn(target, self.block, target)
+
+    def test_next_week_button_is_secondary_like_the_other_two(self):
+        js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
+        self.assertRegex(js, r"weekOffset \+= 1;renderView\(\);\s+\},true\);\s+const range")
 
 
 if __name__ == "__main__":

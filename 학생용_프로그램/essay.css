@@ -6018,7 +6018,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]),
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]) {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]),
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary {
   --tgl-tint: 255 255 255;
   --tgl-a: .07;
   border: 0;
@@ -6032,13 +6036,17 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary:not(:disabled):hover,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .button.secondary:not(:disabled):hover,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary:not(:disabled):hover,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button.secondary:not(:disabled):hover { --tgl-a: .13; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button.secondary:not(:disabled):hover,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open:not(:disabled):hover,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn:not(:disabled):hover { --tgl-a: .13; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .button-primary,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) a.button:not(.secondary),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]),
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]) {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]),
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary {
   --tgl-tint: var(--tgl-green);
   --tgl-a: var(--tgl-primary-a);
   font-weight: 600;
@@ -6049,16 +6057,20 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary:not(:disabled):hover,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary):not(:disabled):hover,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]):not(:disabled):hover,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):hover { --tgl-a: calc(var(--tgl-primary-a) + .1); }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):hover,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta:not(:disabled):hover,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary:not(:disabled):hover { --tgl-a: calc(var(--tgl-primary-a) + .1); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary.danger-action,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary.danger-action {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary.danger-action,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.danger {
   --tgl-tint: var(--tgl-red);
   --tgl-a: .14;
   color: #ffd9d3;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(var(--tgl-red) / .42), inset 0 -1px 0 rgb(0 0 0 / .28);
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary.danger-action:not(:disabled):hover,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary.danger-action:not(:disabled):hover { --tgl-a: .22; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary.danger-action:not(:disabled):hover,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.danger:not(:disabled):hover { --tgl-a: .22; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary:not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .button.secondary:not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary:not(:disabled):active,
@@ -6068,7 +6080,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary:not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary):not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]):not(:disabled):active,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):active {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary:not(:disabled):active {
   transform: scale(.98);
   box-shadow: inset 0 2px 6px rgb(0 0 0 / .4), inset 0 0 0 1px rgb(255 255 255 / .1);
 }
@@ -6077,7 +6093,9 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary:not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary):not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]):not(:disabled):active,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):active {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary:not(:disabled):active {
   box-shadow: inset 0 2px 6px rgb(0 0 0 / .4), inset 0 0 0 1px rgb(var(--tgl-green-edge) / .4);
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary:disabled,
@@ -6089,7 +6107,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary:disabled,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary):disabled,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]):disabled,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):disabled { opacity: .45; cursor: not-allowed; transform: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):disabled,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open:disabled,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn:disabled,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta:disabled,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 /* Floating glass: the toolkit launcher (green-tinted) and the menu bar logout button (clear). */
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher {
   border: 0;
@@ -6106,7 +6128,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher:hover { --tgl-fa: calc(var(--tgl-primary-a) + .22); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher:active { transform: scale(.98); box-shadow: inset 0 2px 6px rgb(0 0 0 / .4), inset 0 0 0 1px rgb(var(--tgl-green-edge) / .4); }
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .logout-button {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .logout-button,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .student-qr-button {
   border: 0;
   --tgl-fa: .07;
   background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 58%), linear-gradient(rgb(255 255 255 / var(--tgl-fa)), rgb(255 255 255 / var(--tgl-fa))), rgb(12 16 22 / .34);
@@ -6115,7 +6138,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .2), inset 0 -1px 0 rgb(0 0 0 / .25), 0 8px 22px rgb(0 0 0 / .32);
   text-shadow: 0 1px 1px rgb(0 0 0 / .3);
 }
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .logout-button:hover { --tgl-fa: .14; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .logout-button:hover,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .student-qr-button:hover { --tgl-fa: .14; }
 /* Calendar view switch: the picked cell is a bright clear-glass cell (same idea as the menu lens), not a green fill. */
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tcal-switch-button[aria-checked="true"] {
   background: rgba(255, 255, 255, .14);
@@ -6133,7 +6157,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]),
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]) {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]),
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary {
     background: #23262d;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4);
     text-shadow: none;
@@ -6143,12 +6171,15 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace .button-primary,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]),
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]) {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]),
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary {
     background: #1d6a4d;
     box-shadow: inset 0 0 0 1px rgb(var(--tgl-green-edge) / .9);
   }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary.danger-action,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary.danger-action {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary.danger-action,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.danger {
     background: #4a2420;
     box-shadow: inset 0 0 0 1px rgb(var(--tgl-red) / .9);
   }
@@ -6159,7 +6190,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
     backdrop-filter: none;
     text-shadow: none;
   }
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .logout-button {
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .logout-button,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .student-qr-button {
     background: #23262d;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4);
     -webkit-backdrop-filter: none;
@@ -6182,7 +6214,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]),
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]),
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher { transition: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary { transition: none; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary:not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .button.secondary:not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button.secondary:not(:disabled):active,
@@ -6193,7 +6229,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace a.button:not(.secondary):not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) #workspace button:not([class]):not(:disabled):active,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) dialog button:not([class]):not(:disabled):active,
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher:active { transform: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher:active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .week-event-open:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .teacher-action-list > .teacher-action-row:first-child .teacher-action-cta:not(:disabled):active,
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary:not(:disabled):active { transform: none; }
 }
 /* End of TGLASS */
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace input:not([type=checkbox]):not([type=radio]):not([type=range]),

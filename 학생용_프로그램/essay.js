@@ -5853,7 +5853,7 @@ async function weeklyCalendarView(parent) {
     if (teacherCal && calView === 'year') { moveYear(1); return; }
     if (teacherCal && calView === 'month') { moveMonth(1); return; }
     weekOffset += 1;renderView();
-  });
+  },true);
   const range = el('p',null,{className:'week-calendar-range'});
   range.setAttribute('role','status');
   add(controls,previous,today,next,range);
