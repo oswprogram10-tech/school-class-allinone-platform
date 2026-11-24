@@ -8,6 +8,7 @@ ROUTES = {
     "/api/essay/notifications/preferences": "preferences",
     "/api/essay/notifications/email-request": "email-request",
     "/api/essay/notifications/email-verify": "email-verify",
+    "/api/essay/notifications/email-use-account": "email-use-account",
 }
 
 
@@ -46,6 +47,8 @@ def dispatch_notifications_route(handler, path, *, settings, identity_provider,
             result = service.save_preferences(actor, payload)
         elif action == "email-request":
             result = service.request_email_verification(actor, payload)
+        elif action == "email-use-account":
+            result = service.use_account_email(actor, payload)
         else:
             result = service.verify_email(actor, payload)
         handler.send_json(200, result)

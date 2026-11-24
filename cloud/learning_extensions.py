@@ -327,7 +327,7 @@ PROBLEM_SHARE_REUSE_TERMS_VERSION = "teacher-classroom-reuse-v1"
 COURSE_MAX_UNITS = 20
 COURSE_MAX_SESSIONS_PER_UNIT = 20
 COURSE_MAX_ITEMS_PER_SESSION = 30
-COURSE_ITEM_KINDS = frozenset({"assignment", "inquiry", "game", "material"})
+COURSE_ITEM_KINDS = frozenset({"assignment", "inquiry", "game", "material", "quest"})
 COURSE_PUBLISH_STALE_SECONDS = 600
 COURSE_PROGRESS_NOTICE = (
     "과제 제출 기록만 진도로 계산합니다. 탐구 활동·게임 화면을 열어 본 것은 "
@@ -4102,12 +4102,27 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     "owner_material": author == owner_id,
                 })
         activities.sort(key=lambda item: (item.get("title", ""), item["id"]))
+        quests = []
+        for author in authors:
+            for snap in (self.db.collection("interactiveMaterials")
+                         .where("owner_id", "==", author).stream()):
+                item = snap.to_dict() or {}
+                if item.get("archived") is True:
+                    continue
+                quests.append({
+                    "id": snap.id,
+                    "title": item.get("title", ""),
+                    "subject": item.get("subject", ""),
+                    "nodes_count": len(item.get("nodes") or []),
+                })
+        quests.sort(key=lambda item: (item.get("title", ""), item["id"]))
         return {
             "template_id": template_id,
             "role": role,
             "owner_id": owner_id if role == "editor" else None,
             "problems": problems,
             "activities": activities,
+            "quests": quests,
             "notice": ("공동 편집자는 자신의 자료와 이 수업자료 소유자가 만든 자료만 사용할 수 있습니다. "
                        "다른 교사의 자료는 목록에 나오지 않습니다."),
         }
@@ -4510,6 +4525,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
     def _run_lesson_flow_step(self, actor, class_id, step, draft, starts_at, due_at):
         kind = step["kind"]
+        if kind == "quest":
+            created = self.interactive.assign_to_class(actor, {
+                "class_id": class_id, "material_id": step["material_id"]})
+            return {"kind": kind, "material_id": step["material_id"],
+                    "run_id": created["run_id"]}
         if kind == "assignment":
             created = self.assessment.create_assignment(actor, {
                 "problem_id": step["problem_id"],
@@ -4701,6 +4721,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         if kind == "game":
             return "game|" + str(item.get("game_id") or "") + "|" + str(
                 item.get("reflection_problem_id") or "")
+        if kind == "quest":
+            return "quest|" + str(item.get("material_id") or "")
         return "material|" + str(item.get("standard_id") or "")
 
     def _course_artifact_key(self, signature, unit_id, session_id):
@@ -4740,6 +4762,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             if item.get("reflection_problem_id"):
                 step["reflection_problem_id"] = item["reflection_problem_id"]
             return step
+        if item.get("kind") == "quest":
+            return {"kind": "quest", "material_id": item["material_id"]}
         raise IdentityError("공개할 수 없는 자료 종류입니다.", 400, "INVALID_COURSE_ITEM")
 
     def _course_problem(self, problem_id, allowed_authors, position):
@@ -4792,6 +4816,20 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 self._course_problem(reflection_problem_id, allowed_authors, position)
                 item["reflection_problem_id"] = reflection_problem_id
             item["game_id"] = game_id
+            return item, self._course_item_signature(item)
+
+        if kind == "quest":
+            material_id = _safe_id(raw.get("material_id"), "퀘스트 ID")
+            snap = self.db.collection("interactiveMaterials").document(material_id).get()
+            material = snap.to_dict() if snap.exists else None
+            if not material or material.get("archived") is True:
+                raise IdentityError("퀘스트를 찾을 수 없습니다.", 400, "INVALID_COURSE_ITEM")
+            if material.get("owner_id") not in allowed_authors:
+                raise IdentityError(
+                    "내 퀘스트만 연결할 수 있습니다. 자료실의 퀘스트는 먼저 복제해 주세요.",
+                    403, "COURSE_SOURCE_DENIED")
+            item["material_id"] = material_id
+            item["title"] = str(material.get("title") or "")[:200]
             return item, self._course_item_signature(item)
 
         standard_id = _text(raw.get("standard_id"), "교육과정 기준 ID", 128)
@@ -4942,6 +4980,14 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             if (not assignment or assignment.get("class_id") != class_id
                     or assignment.get("status") == "archived"):
                 return False
+        if kind == "quest":
+            run_id = artifact.get("run_id")
+            if not isinstance(run_id, str) or not run_id:
+                return False
+            snap = self.db.collection("interactiveMaterialRuns").document(run_id).get()
+            run = snap.to_dict() if snap.exists else None
+            return bool(run and run.get("class_id") == class_id
+                        and run.get("status") == "active")
         if kind == "inquiry":
             snap = self.db.collection("inquiryActivities").document(
                 artifact.get("activity_id") or "").get()
@@ -5200,6 +5246,23 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                         resolved["title"] = activity.get("title", item.get("label", ""))
                     elif kind == "game":
                         resolved["game_status"] = "linked"
+                    elif kind == "quest":
+                        material_id = item.get("material_id") or ""
+                        run_snap = self.db.collection("interactiveMaterialRuns").document(
+                            item.get("run_id") or "").get()
+                        run = run_snap.to_dict() if run_snap.exists else None
+                        if (not run or run.get("status") != "active"
+                                or run.get("class_id") != offering.get("class_id")
+                                or run.get("material_id") != material_id):
+                            continue
+                        prog_snap = self.db.collection("interactiveStudentProgress").document(
+                            f"{offering.get('class_id')}__{material_id}__{student_id}").get()
+                        prog = prog_snap.to_dict() if prog_snap.exists else None
+                        resolved = {key: resolved[key] for key in
+                                    ("kind", "label", "title", "material_id", "artifact_status")
+                                    if key in resolved}
+                        resolved["quest_status"] = (
+                            (prog or {}).get("status") or "in_progress") if prog else "not_started"
                     out_session["items"].append(resolved)
                 out_unit["sessions"].append(out_session)
             units.append(out_unit)

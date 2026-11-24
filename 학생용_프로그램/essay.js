@@ -5118,7 +5118,8 @@ async function recordsView(parent) {
     const lines=el('div',null,{className:'settings-notify-lines'});
     lines.append(el('p','알림 상태를 불러오는 중입니다.',{className:'muted'}));
     notify.append(el('h3','알림'),lines,button('알림 설정 열기',()=>navigateTo('/notifications.html'),true),
-      el('p',"위의 '내 이메일 인증'은 로그인 주소를 확인하고, 이메일 요약은 알림 받을 주소를 따로 확인합니다. 같은 주소여도 한 번씩 필요합니다.",{className:'utility-help'}));
+      el('p',"로그인 주소를 인증했다면 알림 설정에서 '로그인 주소로 받기'를 눌러 인증번호 없이 요약 이메일을 켤 수 있습니다.",{className:'utility-help'}),
+      el('p','다른 주소로 받으려면 그 주소를 인증번호로 확인합니다.',{className:'utility-help'}));
     account.append(notify);
     const viewAtStart=currentView;
     api('notifications/settings').then(info=>{
@@ -5579,7 +5580,7 @@ async function studentCoursesView(parent) {
 
   function itemCard(item,offering,course){
     const row=el('div',null,{className:'student-course-item'});
-    const kindLabel={assignment:'과제',inquiry:'탐구 활동',game:'게임 활동',material:'교육과정 자료'}[item.kind]||'자료';
+    const kindLabel={assignment:'과제',inquiry:'탐구 활동',game:'게임 활동',quest:'퀘스트',material:'교육과정 자료'}[item.kind]||'자료';
     const title=item.label||item.title||item.code||(item.kind==='assignment'?'연결된 과제':kindLabel);
     row.append(el('h4',kindLabel+' · '+title));
     if(item.kind==='assignment'){
@@ -5597,6 +5598,12 @@ async function studentCoursesView(parent) {
       row.append(el('p',course?'오프라인에서는 게임 활동을 열 수 없습니다. 연결 후 참여해 주세요.':'수업에 연결된 게임 활동입니다. 참여 기록은 학습 완료를 뜻하지 않습니다.',{className:'student-course-state'}));
       if(item.game_id&&!course)row.append(button('게임 입장 화면 열기',()=>navigateTo('game-entry.html?game_id='+encodeURIComponent(item.game_id)+'&class_id='+encodeURIComponent(offering.class_id||''))));
       if(item.assignment_id)row.append(button('게임 성찰 과제 열기',()=>studentAnswer(parent,item.assignment_id,course?{offline:true,offeringId:offering.id,attachments:item.attachments||[]}:{})));
+    }else if(item.kind==='quest'){
+      const questText={not_started:'아직 하지 않았어요',in_progress:'하는 중이에요',completed:'다 했어요'};
+      const questButton={not_started:'퀘스트 열기',in_progress:'이어서 하기',completed:'다시 보기'};
+      const state=questText[item.quest_status]?item.quest_status:'not_started';
+      row.append(el('p',course?'오프라인에서는 퀘스트를 열 수 없습니다. 연결 후 참여해 주세요.':questText[state],{className:'student-course-state'}));
+      if(item.material_id&&!course&&typeof openStudentQuest==='function')row.append(button(questButton[state],()=>openStudentQuest(offering.class_id||'',item.material_id),true));
     }else{
       if(item.code)row.append(el('p','기준 '+item.code+(item.subject?' · '+item.subject:''),{className:'student-course-state'}));
       if(item.body)row.append(el('p',item.body,{className:'muted'}));

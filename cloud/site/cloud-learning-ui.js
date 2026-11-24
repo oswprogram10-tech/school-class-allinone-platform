@@ -975,8 +975,8 @@ const CloudLearningUI = (() => {
             const items=list(session.items);
             if(!items.length) empty(sessionCard,'연결된 자료가 없습니다.');
             items.forEach(item=>{
-              const kind={assignment:'과제',inquiry:'탐구 활동',game:'게임',material:'교육과정 자료'}[item.kind]||'자료';
-              sessionCard.append(el('p',kind+' · '+(item.label||item.title||item.code||item.problem_id||item.activity_id||item.game_id||'자료')+' · '+(item.artifact_status==='ready'?'준비됨':'준비 실패')));
+              const kind={assignment:'과제',inquiry:'탐구 활동',game:'게임',quest:'퀘스트',material:'교육과정 자료'}[item.kind]||'자료';
+              sessionCard.append(el('p',kind+' · '+(item.label||item.title||item.code||item.problem_id||item.activity_id||item.game_id||item.material_id||'자료')+' · '+(item.artifact_status==='ready'?'준비됨':'준비 실패')));
             });
           });
         });
@@ -1000,7 +1000,7 @@ const CloudLearningUI = (() => {
       list(classes).forEach(candidate=>option(room,candidate.id,candidate.name));
       const startInput=field(panel,'시작일 (비워 두면 바로 시작)','course_publish_starts_'+plan.id,'','datetime-local');
       const dueInput=field(panel,'마감일 (선택)','course_publish_due_'+plan.id,'','datetime-local');
-      panel.append(el('p','날짜는 이번에 새로 만들어지는 과제에 들어갑니다. 전에 공개해서 이미 만든 과제의 날짜는 바뀌지 않습니다. 탐구 활동에는 날짜가 없습니다.',{className:'muted'}));
+      panel.append(el('p','날짜는 이번에 새로 만들어지는 과제에 들어갑니다. 전에 공개해서 이미 만든 과제의 날짜는 바뀌지 않습니다. 탐구 활동과 퀘스트에는 날짜가 없습니다.',{className:'muted'}));
       let runKey=null;
       const resultBox=el('div'); panel.append(resultBox);
       panel.append(button('이 수업을 학급에 공개',async()=>{
@@ -1025,7 +1025,7 @@ const CloudLearningUI = (() => {
       let detail=await api(query('lesson-template-detail',{id:plan.id}));
       const materials=await api(query('lesson-template-materials',{id:plan.id}));
       const curriculum=await api('curriculum').catch(()=>({standards:[]}));
-      const problems=list(materials.problems),activities=list(materials.activities),standards=list(curriculum.standards);
+      const problems=list(materials.problems),activities=list(materials.activities),standards=list(curriculum.standards),quests=list(materials.quests);
       let units=JSON.parse(JSON.stringify(list(detail.units)));
       let dirty=false;
 
@@ -1059,6 +1059,7 @@ const CloudLearningUI = (() => {
         if(item.kind==='assignment')return (item.label?item.label+' · ':'과제 · ')+((problems.find(problem=>problem.id===item.problem_id)||{}).title||item.problem_id);
         if(item.kind==='inquiry')return (item.label?item.label+' · ':'탐구 활동 · ')+((activities.find(activity=>activity.id===item.activity_id)||{}).title||item.activity_id);
         if(item.kind==='game')return (item.label?item.label+' · ':'게임 · ')+item.game_id+(item.reflection_problem_id?' · 성찰 문제 '+item.reflection_problem_id:'');
+        if(item.kind==='quest')return (item.label?item.label+' · ':'퀘스트 · ')+(item.title||(quests.find(quest=>quest.id===item.material_id)||{}).title||item.material_id);
         return (item.label?item.label+' · ':'교육과정 자료 · ')+((standards.find(standard=>standard.id===item.standard_id)||{}).code||item.standard_id);
       }
       function addItemBuilder(sessionCard,session) {
@@ -1067,11 +1068,14 @@ const CloudLearningUI = (() => {
         option(kind,'assignment','과제 (문제를 학급에 배포)');
         option(kind,'inquiry','탐구 활동 (학급에 복제)');
         option(kind,'game','게임 (선택한 성찰 문제 포함)');
+        option(kind,'quest','퀘스트 (학급에 내기)');
         option(kind,'material','교육과정 자료 (기준 연결)');
         const refBox=el('div'); builder.append(refBox);
         let readRef=()=>null;
+        let connect=null;
         const drawRef=()=>{
           refBox.replaceChildren(); readRef=()=>null;
+          if(connect)connect.disabled=false;
           if(kind.value==='assignment'){
             if(!problems.length){empty(refBox,'사용할 수 있는 문제가 없습니다. 문제은행에서 먼저 문제를 만들어 주세요.');return;}
             const select=field(refBox,'배포할 문제','course_problem','','select'); problemOptions(select,'',false);
@@ -1095,6 +1099,16 @@ const CloudLearningUI = (() => {
               if(reflection.value)item.reflection_problem_id=reflection.value;
               return item;
             };
+          }else if(kind.value==='quest'){
+            const select=field(refBox,'연결할 퀘스트','course_quest','','select');
+            if(!quests.length){
+              option(select,'','먼저 과제 화면의 퀘스트 탭에서 퀘스트를 만들어 주세요');
+              if(connect)connect.disabled=true;
+              return;
+            }
+            option(select,'','퀘스트 선택');
+            quests.forEach(quest=>option(select,quest.id,quest.title+' · '+(quest.subject||'교과 없음')+' · 카드 '+quest.nodes_count+'장'));
+            readRef=()=>select.value?{kind:'quest',material_id:select.value}:null;
           }else{
             if(!standards.length){empty(refBox,'가져온 교육과정 기준이 없습니다. 교육과정 자료에서 먼저 기준을 가져와 주세요.');return;}
             const select=field(refBox,'교육과정 기준','course_standard','','select'); standardOptions(select,'');
@@ -1102,17 +1116,19 @@ const CloudLearningUI = (() => {
           }
         };
         kind.onchange=drawRef; drawRef();
-        builder.append(button('이 자료 연결',()=>{
+        connect=button('이 자료 연결',()=>{
           const item=readRef();
           if(!item) throw new Error('연결할 자료를 선택해 주세요.');
-          const signature=item.kind+'|'+(item.problem_id||item.activity_id||item.game_id||item.standard_id||'');
+          const signature=item.kind+'|'+(item.problem_id||item.activity_id||item.game_id||item.material_id||item.standard_id||'');
           const duplicate=session.items.some(existing=>{
-            const existingSignature=existing.kind+'|'+(existing.problem_id||existing.activity_id||existing.game_id||existing.standard_id||'');
+            const existingSignature=existing.kind+'|'+(existing.problem_id||existing.activity_id||existing.game_id||existing.material_id||existing.standard_id||'');
             return existingSignature===signature;
           });
           if(duplicate) throw new Error('같은 자료를 이 차시에 이미 연결했습니다.');
           session.items.push(item); dirty=true; renderUnits();
-        },true));
+        },true);
+        builder.append(connect);
+        connect.disabled=kind.value==='quest'&&!quests.length;
       }
 
       function renderUnits() {

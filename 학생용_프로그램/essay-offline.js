@@ -510,7 +510,7 @@ const EssayOffline = (() => {
               const stored=storedFiles.find(row=>row.attachment_id===file.attachment_id);
               return stored||omittedFiles.find(row=>row.attachment_id===file.attachment_id)||{...file,stored:false,reason:'첨부를 내려받지 못했습니다.'};
             });
-          }else if(item.kind==='inquiry'||item.kind==='game'){
+          }else if(item.kind==='inquiry'||item.kind==='game'||item.kind==='quest'){
             item.offline='online_only';
           }
         }

@@ -44,7 +44,9 @@
         <div class="email-row">
           <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="254">
           <button class="secondary-button" id="request-code" type="button" disabled>인증번호 받기</button>
+          <button class="secondary-button" id="use-account-email" type="button" hidden disabled>로그인 주소로 받기</button>
         </div>
+        <p class="small-note" id="account-email-help" hidden>로그인 주소를 이미 인증했다면 인증번호 없이 그 주소로 받을 수 있습니다.</p>
         <button class="text-button change-email" id="change-email" type="button" hidden>인증 이메일 주소 변경</button>
         <div class="code-row" id="code-row" hidden>
           <label class="visually-hidden" for="code">인증번호 6자리</label>

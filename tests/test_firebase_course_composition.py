@@ -662,6 +662,36 @@ class FirebaseCourseCompositionTests(unittest.TestCase):
         self.assertIsNone(third["offering"]["starts_at"])
         self.assertIsNone(third["offering"]["due_at"])
 
+    def test_quest_item_is_saved_published_and_hidden_from_student_content(self):
+        # MENU-M14: a quest in a session is assigned to the class, not made into a game reflection.
+        teacher = self.register_teacher("course-quest")
+        room = self.create_class(teacher)
+        student = self.create_student(teacher, room["id"])
+        nodes = [
+            {"id": "a", "title": "시작", "body": "본문", "choices": [
+                {"id": "c1", "text": "답", "is_correct": True, "next_node_id": "b", "feedback": "좋아요"}],
+             "hint_node_id": None, "is_terminal": False},
+            {"id": "b", "title": "끝", "body": "끝", "choices": [], "hint_node_id": None, "is_terminal": True},
+        ]
+        status, quest, _ = self.call("/api/essay/interactive-material-save", "POST", {
+            "title": "합성 퀘스트", "subject": "과학", "start_node_id": "a", "nodes": nodes},
+            cookie=teacher["cookie"])
+        self.assertEqual(status, 200, quest)
+        plan = self.create_plan(teacher, "합성 퀘스트 수업")
+        status, saved, _ = self.save_units(teacher, plan, [{"id": "u1", "title": "1단원", "sessions": [
+            {"id": "s1", "title": "1차시", "items": [{"kind": "quest", "material_id": quest["id"]}]}]}])
+        self.assertEqual(status, 200, saved)
+        status, published, _ = self.publish(teacher, saved["template"], room["id"])
+        self.assertEqual(status, 200, published)
+        status, rows, _ = self.call("/api/essay/assignments", cookie=teacher["cookie"])
+        self.assertEqual([row for row in rows if row["class_id"] == room["id"]], [])
+        status, offers, _ = self.call("/api/essay/course-offerings", cookie=student["cookie"])
+        self.assertEqual(status, 200, offers)
+        item = offers["offerings"][0]["units"][0]["sessions"][0]["items"][0]
+        self.assertEqual(item["quest_status"], "not_started")
+        for word in ("nodes", "is_correct", "choices"):
+            self.assertNotIn(word, json.dumps(offers))
+
     # ----------------------------------------------------------------- cleanup
     def _cleanup(self):
         """Delete only records created by this test's synthetic teachers."""
@@ -692,6 +722,8 @@ class FirebaseCourseCompositionTests(unittest.TestCase):
                 ("courseOfferings", "teacher_id"),
                 ("lessonFlowRuns", "teacher_id"),
                 ("assignmentBundles", "author_id"),
+                ("interactiveMaterials", "owner_id"),
+                ("interactiveMaterialRuns", "owner_id"),
             ):
                 for row in admin.db.collection(collection).where(field, "==", tid).stream():
                     track(row.reference)

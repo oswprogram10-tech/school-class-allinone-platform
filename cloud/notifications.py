@@ -202,6 +202,49 @@ class NotificationService:
                                 503, "EMAIL_SEND_FAILED") from None
         return {"status": "sent", "message": "인증 메일을 보냈습니다. 5분 안에 입력해 주세요."}
 
+    def use_account_email(self, actor, payload):
+        """Teachers only: turn on the digest with the already verified login address."""
+        if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
+            raise IdentityError("교사 계정에서만 쓸 수 있습니다.", 403, "ACCESS_DENIED")
+        if not isinstance(payload, dict) or payload.get("email_consent") is not True:
+            raise IdentityError("이메일 수신에 동의한 뒤 이메일 주소를 인증해 주세요.", 400, "EMAIL_CONSENT_REQUIRED")
+        if payload.get("email_digest_enabled") is not True:
+            raise IdentityError("하루 1회 요약 이메일 수신을 선택해 주세요.", 400, "EMAIL_DIGEST_CONSENT_REQUIRED")
+        if not self._mail_ready():
+            raise IdentityError("이메일 인증 서비스가 아직 준비되지 않았습니다. 설정 후 이용할 수 있습니다.",
+                                503, "EMAIL_NOT_CONFIGURED")
+        lookup_error = IdentityError("계정 정보를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+                                     503, "ACCOUNT_LOOKUP_FAILED")
+        try:
+            snap = self.db.collection("teachers").document(actor["id"]).get()
+            profile = snap.to_dict() if snap.exists else None
+            uid = profile.get("uid") if profile else None
+            if not isinstance(uid, str) or not uid:
+                raise lookup_error
+            user = self.identity.auth.get_user(uid, app=self.identity.app)
+            verified = getattr(user, "email_verified", False) is True
+            address = getattr(user, "email", None)
+        except IdentityError:
+            raise
+        except Exception:
+            raise lookup_error from None
+        not_verified = IdentityError("로그인 주소 인증을 먼저 마쳐 주세요.", 409, "ACCOUNT_EMAIL_NOT_VERIFIED")
+        if not verified:
+            raise not_verified
+        try:
+            address = _email(address)
+        except IdentityError:
+            raise not_verified from None
+        now = _now()
+        self._settings_ref(actor).set({
+            "role": "teacher", "verified_email": address, "email_verified": True,
+            "email_verified_at": now, "email_verified_by": "account",
+            "email_consent": True, "email_consent_at": now,
+            "email_digest_enabled": True, "updated_at": now,
+        }, merge=True)
+        self.db.collection("notificationEmailChallenges").document(_owner_key(actor)).delete()
+        return self.settings(actor)
+
     def verify_email(self, actor, payload):
         code = payload.get("code") if isinstance(payload, dict) else None
         if not isinstance(code, str) or not re.fullmatch(r"[0-9]{6}", code):

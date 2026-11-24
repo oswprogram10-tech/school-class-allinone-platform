@@ -822,6 +822,48 @@ async function test(name,fn){await fn();checkNames.push(name);}
       found.forEach(b=>assert.equal(b.className,'button-primary',label));
     });
   });
+  await test('MENU-M14 course design: quest kind, summary, saved value, duplicate block, and empty-state',async()=>{
+    const setup=quests=>{
+      const h=harness();
+      h.set('lesson-templates',[{id:'plan1',title:'물의 상태',subject:'과학',grade_band:'3~4',overview:'',unit_count:1,session_count:1,has_course:true,revision:2}]);
+      h.set('course-offerings',{offerings:[]});
+      h.set('lesson-template-detail',{id:'plan1',title:'물의 상태',overview:'',revision:3,units:[
+        {id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'',items:[]}]}]});
+      h.set('lesson-template-materials',{problems:[],activities:[],quests,notice:''});
+      h.set('curriculum',{standards:[]});
+      return h;
+    };
+    let h=setup([{id:'q1',title:'탐험 퀘스트',subject:'과학',nodes_count:4}]);
+    await h.run('coursesView(mount)');
+    await h.click('수업 설계 열기');
+    const kind=h.field('course_kind');
+    assert.deepEqual(kind.children.map(o=>o.value),['assignment','inquiry','game','quest','material']);
+    kind.value='quest';kind.onchange();
+    const quest=h.field('course_quest');
+    assert.deepEqual(quest.children.map(o=>o.value),['','q1']);
+    assert.match(quest.children[1].textContent,/탐험 퀘스트 · 과학 · 카드 4장/);
+    quest.value='q1';
+    await h.click('이 자료 연결');
+    assert.match(h.mount.textContent,/퀘스트 · 탐험 퀘스트/);
+    let saved=null;
+    h.set('lesson-template-save',({data})=>{saved=data;return {status:'saved',template:{id:'plan1',title:data.title,overview:'',revision:4,units:data.units}};});
+    await h.click('수업 설계 저장');
+    assert.deepEqual(saved.units[0].sessions[0].items,[{kind:'quest',material_id:'q1'}]);
+    // the same quest twice in one session is blocked on screen
+    const kind2=h.field('course_kind');kind2.value='quest';kind2.onchange();
+    h.field('course_quest').value='q1';
+    await h.click('이 자료 연결');
+    assert.ok(h.failures.some(message=>/같은 자료를 이 차시에 이미 연결했습니다/.test(message)),String(h.failures));
+    // no quests: guidance option and the connect button cannot be pressed
+    h=setup([]);
+    await h.run('coursesView(mount)');
+    await h.click('수업 설계 열기');
+    const kind3=h.field('course_kind');kind3.value='quest';kind3.onchange();
+    assert.match(h.field('course_quest').children[0].textContent,/먼저 과제 화면의 퀘스트 탭에서 퀘스트를 만들어 주세요/);
+    assert.equal(h.mount.querySelectorAll('button').find(b=>b.textContent==='이 자료 연결').disabled,true);
+    kind3.value='assignment';kind3.onchange();
+    assert.notEqual(h.mount.querySelectorAll('button').find(b=>b.textContent==='이 자료 연결').disabled,true);
+  });
   await test('B08 course design: teacher orders units/sessions and publishes to a class; student sees only provable assignment progress',async()=>{
     const h=harness();
     let saved=null, published=null;
