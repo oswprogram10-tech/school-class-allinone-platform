@@ -5118,7 +5118,8 @@ async function recordsView(parent) {
     const lines=el('div',null,{className:'settings-notify-lines'});
     lines.append(el('p','알림 상태를 불러오는 중입니다.',{className:'muted'}));
     notify.append(el('h3','알림'),lines,button('알림 설정 열기',()=>navigateTo('/notifications.html'),true),
-      el('p',"위의 '내 이메일 인증'은 로그인 주소를 확인하고, 이메일 요약은 알림 받을 주소를 따로 확인합니다. 같은 주소여도 한 번씩 필요합니다.",{className:'utility-help'}));
+      el('p',"로그인 주소를 인증했다면 알림 설정에서 '로그인 주소로 받기'를 눌러 인증번호 없이 요약 이메일을 켤 수 있습니다.",{className:'utility-help'}),
+      el('p','다른 주소로 받으려면 그 주소를 인증번호로 확인합니다.',{className:'utility-help'}));
     account.append(notify);
     const viewAtStart=currentView;
     api('notifications/settings').then(info=>{

@@ -8,6 +8,8 @@
   const consent = $('email-consent');
   let current = null;
   let localPushSubscription = null;
+  const accountButton = $('use-account-email');
+  const accountHelp = $('account-email-help');
   let changingEmail = false;
 
   async function api(path, payload) {
@@ -30,6 +32,14 @@
 
   function pushSupported() {
     return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  }
+
+  function syncAccountEmail() {
+    const show = !!current && current.role === 'teacher' && !!current.email_available
+      && (!current.email_verified || changingEmail);
+    accountButton.hidden = !show;
+    accountHelp.hidden = !show;
+    accountButton.disabled = !show || !consent.checked;
   }
 
   function render(data, localSubscription = localPushSubscription) {
@@ -63,6 +73,7 @@
         : data.email_verified ? '이메일 수신이 꺼져 있습니다.' : '수신에 동의한 뒤 이메일 주소를 인증해 주세요.';
     $('email-disable').hidden = !(data.email_consent || data.email_verified);
     $('code-row').hidden = true;
+    syncAccountEmail();
   }
 
   async function reload() {
@@ -120,6 +131,7 @@
     if (!current) return;
     requestButton.disabled = !current.email_available || !consent.checked
       || (current.email_verified && !changingEmail) || !$('email').value.trim();
+    syncAccountEmail();
     if (current.email_verified) {
       try {
         render(await api('/api/essay/notifications/preferences', {
@@ -152,6 +164,20 @@
     }
   });
 
+  accountButton.addEventListener('click', async () => {
+    accountButton.disabled = true;
+    try {
+      render(await api('/api/essay/notifications/email-use-account', {
+        email_consent: true,
+        email_digest_enabled: true,
+      }));
+      showNotice('로그인 주소로 요약 이메일을 받습니다.');
+    } catch (error) {
+      showNotice(error.message, true);
+      syncAccountEmail();
+    }
+  });
+
   $('change-email').addEventListener('click', () => {
     changingEmail = true;
     $('email').value = '';
@@ -160,6 +186,7 @@
     $('email').focus();
     $('change-email').hidden = true;
     requestButton.disabled = !current?.email_available || !consent.checked || !$('email').value.trim();
+    syncAccountEmail();
     emailState.textContent = '새 이메일 주소를 입력하고 인증번호를 받아 주세요. 인증 완료 전까지 기존 주소가 유지됩니다.';
   });
 

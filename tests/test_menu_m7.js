@@ -192,7 +192,7 @@ test('5. online: push and email summary lines follow the response, only the mask
     assert.ok(notify.textContent.includes(push), notify.textContent);
     assert.ok(notify.textContent.includes(mail), notify.textContent);
     assert.ok(!notify.textContent.includes('불러오는 중'));
-    assert.ok(notify.textContent.includes("위의 '내 이메일 인증'은 로그인 주소를 확인하고"));
+    assert.ok(notify.textContent.includes("'로그인 주소로 받기'를 눌러 인증번호 없이"));
     assert.equal(notify.id, '');
     notify.button('알림 설정 열기').action();
     assert.deepEqual(h.navigations, ['/notifications.html']);
