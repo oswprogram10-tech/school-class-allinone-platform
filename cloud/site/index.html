@@ -65,9 +65,9 @@ h2{font-size:clamp(38px,5vw,78px)}
 .hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:var(--ash);font-size:12px;letter-spacing:.06em;
   transition:opacity .6s var(--ease)}
 .hint.gone{opacity:0}
-.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:0 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
-.foot-title{margin:0 0 8px;color:var(--ash);font-size:12px;letter-spacing:.06em}
-.foot a{display:block;padding:4px 0;color:var(--mist);font-size:13px;font-weight:400;letter-spacing:0;text-decoration:none;transition:color .3s var(--ease)}
+.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-items:start;gap:0 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
+.foot-title{margin:0 0 8px;color:var(--mist);font-size:12px;font-weight:600;letter-spacing:.06em}
+.foot a{display:block;padding:4px 0;color:rgba(255,255,255,.88);font-size:13px;font-weight:400;letter-spacing:0;text-decoration:none;transition:color .3s var(--ease)}
 .foot a:hover{color:var(--white)}
 .foot a[hidden]{display:none}
 .menu{position:relative}
@@ -596,7 +596,7 @@ const STAGE = [
   {x:-0.56, s:1.22, dim:1},
   {x: 0.50, s:1.05, dim:1},
   {x:-0.52, s:1.05, dim:1},
-  {x: 0.00, s:1.30, dim:0.42},
+  {x: 0.00, s:1.30, dim:0.3},
 ];
 let shape = 0, morph = 0;
 const MORPH_SECONDS = reduce ? 0.01 : 2.1;
