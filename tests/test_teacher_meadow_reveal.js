@@ -35,9 +35,10 @@ async function load({ onLanding = () => {}, asyncScene = false, scene, store = {
   const RealDate = Date;
   const FakeDate = function () { return new RealDate(clock.now); };
   const world = {
-    skipped: 0, landing: null, disposed: 0, paused: [],
+    skipped: 0, landing: null, disposed: 0, paused: [], debug: [],
     setWeather() {}, setView() {}, setFpsCap() {}, setPaused(p) { this.paused.push(p); }, setTier() {}, dispose() { this.disposed++; }, info: () => ({ fps: 60, tier: 'high' }),
     playLanding(handlers) { this.landing = handlers; onLanding(handlers); },
+    debugLanding(seconds) { this.debug.push(seconds); },
     skip() { if (!this.landing) return; const h = this.landing; this.landing = null; this.skipped++; h.onReveal?.(); h.onDone?.(); },
   };
   const body = element('body');
@@ -80,8 +81,9 @@ for (const asyncScene of [false, true]) test(`dashboard appears within the wall-
   await settle();
   assert.ok(world.landing, 'landing transition started');
   assert.equal(reveal.settled, false, 'still waiting for the scene');
-  const limit = timers.find(t => !t.done && t.ms > 1000 && t.ms <= 5000);
+  const limit = timers.find(t => !t.done && t.ms > 1000 && t.ms <= 10000);
   assert.ok(limit, 'a wall-clock limit is armed while the landing plays');
+  assert.equal(limit.ms, 8500, 'the landing now lasts 6.5s (dashboard at 5.9s), so the limit leaves room for it');
   run(limit.ms);
   await settle();
   assert.equal(world.skipped, 1, 'the existing skip path is used');
@@ -256,4 +258,48 @@ test('essay.js writes thinkgrow-login-at on a new teacher login and clears it on
   assert.match(essay, /succeeded=true;if\(!resumeSession&&authenticated\?\.role==='teacher'\)\{try\{sessionStorage\.setItem\('thinkgrow-login-at',String\(Date\.now\(\)\)\);\}catch\(_\)\{\}\}/);
   assert.match(essay, /await api\('logout',\{\}\);try\{sessionStorage\.removeItem\('thinkgrow-login-at'\);\}catch\(_\)\{\}/);
   assert.equal((essay.match(/thinkgrow-login-at/g) || []).length, 2);
+});
+
+// ---- 확인용 훅: 주소에 ?meadow-debug=1 이 있을 때만 TeacherMeadow.debugLanding 이 열린다 ----
+test('debugLanding exists only with ?meadow-debug=1', async () => {
+  assert.equal((await load()).meadow.debugLanding, undefined);
+  assert.equal((await load({ search: '?meadow-debug=0' })).meadow.debugLanding, undefined);
+  assert.equal(typeof (await load({ search: '?meadow-debug=1' })).meadow.debugLanding, 'function');
+  assert.equal(typeof (await load({ search: '?x=1&meadow-debug=1' })).meadow.debugLanding, 'function');
+});
+
+test('debugLanding: makes the scene if needed, lifts the canvas above the page and draws that moment without playing the landing', async () => {
+  const { meadow, world, body, calls } = await load({ rich: true, asyncScene: true, search: '?meadow-debug=1' });
+  assert.equal(await meadow.debugLanding(2.5), true);
+  const canvas = body.children.find(c => c.tagName === 'canvas');
+  assert.equal(calls.scenes, 1);
+  assert.deepEqual(world.debug, [2.5]);
+  assert.ok(canvas.classList.contains('is-intro') && canvas.classList.contains('is-visible'));
+  assert.equal(canvas.classList.contains('is-preparing'), false);
+  assert.equal(canvas.style.transition, 'none', 'no fade: the frame is visible at once');
+  assert.equal(world.landing, null, 'the landing itself is not played, so onReveal/onDone are never called');
+  await meadow.debugLanding(0.3);
+  assert.equal(calls.scenes, 1, 'the same scene is reused');
+  assert.deepEqual(world.debug, [2.5, 0.3]);
+});
+
+test('debugLanding while the dashboard is up: shows over it, and null puts the background back', async () => {
+  const { meadow, world, body } = await load({ rich: true, asyncScene: true, search: '?meadow-debug=1' });
+  const handle = meadow.play();
+  await settle();
+  handle.toBackground();
+  const canvas = body.children.find(c => c.tagName === 'canvas');
+  assert.ok(canvas.classList.contains('is-background'));
+  await meadow.debugLanding(4);
+  assert.ok(canvas.classList.contains('is-intro') && !canvas.classList.contains('is-background'));
+  await meadow.debugLanding(null);
+  assert.deepEqual(world.debug, [4, null]);
+  assert.ok(canvas.classList.contains('is-background'));
+  assert.equal(canvas.classList.contains('is-intro') || canvas.classList.contains('is-visible'), false);
+  assert.equal(canvas.style.transition, '');
+});
+
+test('debugLanding returns false when the 3D scene cannot be used', async () => {
+  const { meadow } = await load({ search: '?meadow-debug=1', store: { 'thinkgrow-meadow': 'off' } });
+  assert.equal(await meadow.debugLanding(1), false);
 });
