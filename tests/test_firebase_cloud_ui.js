@@ -158,39 +158,41 @@ function fakeExternalWindow(){
 async function test(name,fn){await fn();checkNames.push(name);}
 
 (async()=> {
-  await test('foundation: cloud disk, ISO/epoch dates, grant editing, persistent login QR, separate lesson record',async()=> {
+  await test('lesson section: cloud disk, ISO/epoch dates, persistent login QR, separate lesson record, redraws only itself',async()=> {
     const h=harness();h.set('lesson-close',{closed:true,backup:'not_created'});
     h.set('lesson-open',({data})=>{assert.deepEqual(data,{class_id:'c1',minutes:30,issue_cards:false});return {id:'newlesson',expires:1792200000,expires_at:iso};});
-    await h.run('foundationView(mount)');
+    await h.run('lessonRunSection(mount)');
     assert.doesNotMatch(h.mount.textContent,/디스크 공간|남은 저장 공간/);
     assert.doesNotMatch(h.mount.textContent,/0\.0GB|Invalid Date|NaN/);
     assert.match(h.mount.textContent,/2026/);
-    // MENU-M6: grants and processing records moved to 우리 반 → 학생 명단·로그인; this screen only points there and never reads or writes them.
-    assert.equal(h.nodes('button').some(b=>b.textContent==='이 권한을 편집'||b.textContent==='공동 교사 권한 저장'||b.textContent==='학생 처리 기록 저장'),false);
+    // MENU-M9: the section is drawn straight into the given box (no card of its own) and the old screen name is gone.
+    assert.equal(h.run('typeof foundationView'),'undefined');
+    assert.doesNotMatch(h.mount.textContent,/공동 교사·처리 기록/);
     assert.equal(h.calls.some(c=>/^(class-grant|processing-)/.test(String(c.action))),false);
-    assert.doesNotMatch(h.mount.textContent,/학생별 처리 근거와 허용 기록/);
-    assert.match(h.mount.textContent,/공동 교사와 학생별 처리 기록은 우리 반 → 학생 명단·로그인으로 옮겼습니다/);
-    await h.click('공동 교사·처리 기록 열기'); assert.equal(h.renders.at(-1),'classes'); assert.equal(h.run('classManageRequest'),'coteachers');
     // Sign-in tools moved to 우리 반 → 학생 명단·로그인; this screen only points there.
     assert.equal(h.nodes('a').some(a=>a.textContent==='학생 로그인 화면 열기'),false);
     assert.match(h.mount.textContent,/우리 반 → 학생 명단·로그인에 모았습니다/);
     assert.ok(h.nodes('button').some(b=>b.textContent==='학생 명단·로그인 열기'));
+    const preflights=()=>h.calls.filter(c=>c.action==='lesson-preflight').length;
+    let reads=preflights();assert.equal(reads,1);
     await h.click('수업 운영 기록 시작');
     assert.match(h.run("$('notice').textContent"),/학생 로그인 QR은 계속 사용할 수 있습니다/);
+    assert.equal(preflights(),reads+1,'only this section is read again');assert.deepEqual(h.renders,[]);reads=preflights();
     await h.click('수업 종료');
+    assert.equal(preflights(),reads+1);assert.equal(h.renders.includes('foundation'),false);
     assert.match(h.run("$('notice').textContent"),/수업 종료 · 백업 생성되지 않음/); assert.doesNotMatch(h.run("$('notice').textContent"),/저장 완료/);
     assert.deepEqual(h.failures,[]);assert.equal(h.run('onboardingView===originalOnboarding'),true);
     assert.equal(h.run('CloudLearningUI.when("bad")'),'—');
     assert.equal(h.run('CloudLearningUI.when(1792200000)'),h.run('CloudLearningUI.when(new Date(1792200000000).toISOString())'));
   });
-  await test('foundation: shared teacher, no class, failed/foreign status, empty students',async()=> {
+  await test('lesson section: shared teacher, no class, failed/foreign status, empty students',async()=> {
     const shared=harness();shared.run('classes=[{id:"c1",owner:false,permissions:["read"],subjects:["과학"]}]');
-    await shared.run('foundationView(mount)');assert.equal(shared.calls.length,0);assert.match(shared.mount.textContent,/과학/);
-    shared.run('classId=""');await shared.run('foundationView(mount)');assert.equal(shared.calls.length,0);
+    await shared.run('lessonRunSection(mount)');assert.equal(shared.calls.length,0);assert.equal(shared.mount.textContent,'수업 열기와 마무리는 대표 교사가 합니다.');
+    shared.run('classId=""');await shared.run('lessonRunSection(mount)');assert.equal(shared.calls.length,0);assert.equal(shared.mount.textContent,'위쪽에서 학급을 고르면 수업을 열 수 있어요.');
     for(const status of [{student_direct_url:'javascript:alert(1)'},{student_direct_url:'https://foreign.test/학생용_프로그램/'},{}]) {
-      const h=harness();h.set('status',status);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
+      const h=harness();h.set('status',status);await h.run('lessonRunSection(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
     }
-    const h=harness();h.set('status-error',403);h.set('students',[]);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
+    const h=harness();h.set('status-error',403);h.set('students',[]);await h.run('lessonRunSection(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
   });
   await test('processing records: drawn into the given box, saved as before, then 학급 관리 asks to show the card; no students blocks saving',async()=> {
     const h=harness();h.set('processing-save',({data})=>{assert.deepEqual(data,{class_id:'c1',student_id:'s1',purpose:'external_ai',state:'unknown',evidence:'',policy_hash:'real-shape-hash',revision:0});return {ok:true};});
@@ -1459,7 +1461,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
     for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
       ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
-      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['foundation','class'],['statistics','records'],['stage4','records'],
+      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['statistics','records'],['stage4','records'],
       ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
     assert.equal(groups.find(g=>g.id==='class').items[0],'classes');
     assert.equal(where('coteachers'),undefined);

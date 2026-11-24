@@ -1,6 +1,6 @@
 'use strict';
 // Z6 co-teacher parts: bundle -> actions, pre-selected bundle, status chips, the menu (MENU-M6: no 공동 교사
-// item any more), the slimmed-down 수업 운영 기록 screen, and the received-invite / owner body / shared-class
+// item any more), the 수업 구역 (no grant form any more), and the received-invite / owner body / shared-class
 // pieces that classView now draws. Controlled VM
 // test with a tiny fake DOM and synthetic data; nothing real is reachable.
 const test = require('node:test');
@@ -135,21 +135,19 @@ test('menu: no 공동 교사 item; the screen name coteachers opens 학생 명�
   vm.runInContext(src + '\nthis.groups=teacherNavGroups();this.layout=TEACHER_NAV_LAYOUT;', context);
   const classGroup = context.groups.find(g => g.id === 'class');
   assert.ok(!classGroup.items.some(i => i.view === 'coteachers' || i.label === '공동 교사'));
-  const foundation = classGroup.items.find(i => i.view === 'foundation');
-  assert.equal(foundation.label, '수업 운영 기록');
-  assert.equal(foundation.description, '수업 전 점검과 수업 마무리 기록');
+  assert.ok(!classGroup.items.some(i => i.view === 'foundation' || i.label === '수업 운영 기록'));
   assert.ok(!context.layout.class.includes('coteachers'));
-  assert.equal(context.layout.class.at(-1), 'foundation');
+  assert.ok(!context.layout.class.includes('foundation'));
   assert.match(essay, /coteachers:\['우리 반','학생 명단·로그인'\]/);
-  assert.match(essay, /foundation:\['우리 반','수업 운영 기록'\]/);
+  assert.ok(!/foundation:\['우리 반'/.test(essay));
   assert.match(essay, /coteachers:parent=>\{classManageRequest='coteachers';return classView\(parent\);\}/);
   assert.ok(!essay.includes('coteacherView'));
   assert.ok(!essay.includes('공동 교사·수업 기록'));
 });
 
-test('foundation (LAN and online) no longer carries the grant form; it points to 학생 명단·로그인', async () => {
+test('lesson section (LAN and online) no longer carries the grant form', async () => {
   for (const [name, source] of [['LAN', lanFoundation], ['online', cloudLearning]]) {
-    assert.ok(source.includes('공동 교사·처리 기록 열기'), name + ' points to the new place');
+    assert.ok(!source.includes('공동 교사·처리 기록 열기'), name + ' has no moved-notice card any more');
     assert.ok(!source.includes('공동 교사 화면 열기'), name + ' old button is gone');
     assert.ok(!source.includes("render('coteachers')"), name + ' does not open the old screen');
     assert.ok(!source.includes('class-grant-save'), name + ' no longer saves grants');
@@ -172,13 +170,9 @@ test('foundation (LAN and online) no longer carries the grant form; it points to
     statusText: v => v,
   });
   vm.runInContext(lanFoundation, context);
-  await context.foundationView(parent).catch(() => {});
+  await context.lessonRunSection(parent).catch(() => {});
   assert.ok(!calls.some(c => String(c).startsWith('class-grants') || String(c).startsWith('processing-permissions')), 'no grant or processing request from foundation');
-  assert.match(parent.text(), /학생 명단·로그인으로 옮겼습니다/);
   assert.ok(!parent.text().includes('학생별 처리 근거와 허용 기록'));
-  const open = parent.button('공동 교사·처리 기록 열기');
-  assert.ok(open); await open.action();
-  assert.ok(calls.includes('open:coteachers'));
 });
 
 test('invite form: subject bundle without subjects never calls the api', async () => {

@@ -64,7 +64,7 @@ test('class order with fake items from other modules', () => {
     get('settings').push({ utility: 'guardian-sharing', label: 'g' });
     get('live').push({ utility: 'class-focus', label: 'f' });
   });
-  assert.deepEqual(keys(groups, 'class'), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase', 'foundation']);
+  assert.deepEqual(keys(groups, 'class'), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase']);
   const live = keys(groups, 'live');
   assert.equal(live.indexOf('u:class-focus'), live.indexOf('diagnostics') + 1);
 });

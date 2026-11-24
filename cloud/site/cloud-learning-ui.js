@@ -463,56 +463,50 @@ const CloudLearningUI = (() => {
     }); save.disabled=!students.length; box.append(save);
   };
 
-  foundationView = async function(parent) {
-    if (!classId) { empty(parent, '학급을 먼저 선택하세요.'); return; }
+  // 수업 구역. '오늘' 화면의 카드 '수업 열고 마치기' 안(host)에 그린다. 학급 주인에게만 서버에 묻는다. 열고 닫은 뒤에는 이 구역만 다시 그린다.
+  lessonRunSection = async function(host) {
+    host.replaceChildren();
+    if (!classId) { empty(host, '위쪽에서 학급을 고르면 수업을 열 수 있어요.'); return; }
     const room = classes.find(c => c.id === classId);
-    const labels = {read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한)',vote:'익명 투표·룰렛'};
-    if (room?.owner !== true) {
-      const box = card(parent, '공동 학급 권한');
-      add(box, el('p', '허용 작업: ' + list(room?.permissions).map(a => labels[a] || a).join(', ')), el('p', '교과 범위: ' + (list(room?.subjects).join(', ') || '전체')),
-        el('p', '수업 카드·공동 교사·처리 기록 관리는 대표 교사 화면에서 확인하세요.')); return;
-    }
-    await section(parent, '공동 교사·처리 기록', async box => {
-      empty(box, '공동 교사와 학생별 처리 기록은 우리 반 → 학생 명단·로그인으로 옮겼습니다.');
-      box.append(button('공동 교사·처리 기록 열기', () => openClassManage('coteachers'), true));
+    if (room?.owner !== true) { empty(host, '수업 열기와 마무리는 대표 교사가 합니다.'); return; }
+    const box = host;
+    let check;
+    try { check = await api(query('lesson-preflight',{class_id:classId})) || {}; }
+    catch(error) { host.replaceChildren(el('p', error && error.message ? error.message : '수업 상태를 불러오지 못했습니다.', {className:'error'})); return; }
+    add(box,el('p','활성 학생 계정 '+Number(check.active_student_accounts||0)+'명 · 기기 수나 현재 접속 수가 아닙니다.'),
+      ...(typeof check.free_bytes==='number' ? [el('p','남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB')] : []),
+      el('p','최근 완료 백업: '+when(check.latest_backup_at)),el('p','학생 기기와 학교망의 실제 접속·인쇄는 별도로 확인해 주세요. 수업 종료 백업은 내 백업 정책에서 별도로 선택할 수 있습니다.'));
+    let studentLoginUrl=null;
+    try { studentLoginUrl=await studentLoginPageUrl(); } catch(error) { box.append(el('p',error.message,{className:'error'})); }
+    box.append(el('p','학생 로그인 QR, 반 로그인 링크, 접속 코드 카드는 우리 반 → 학생 명단·로그인에 모았습니다.'),
+      button('학생 명단·로그인 열기',() => render('classes'),true));
+    const minutes=field(box,'수업 운영 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
+    const activeLesson=list(check.lessons).find(lesson=>{
+      const expiry=date(lesson.expires_at||lesson.expires)?.getTime()||0;
+      return !lesson.closed_at&&expiry>Date.now();
     });
-    await section(parent,'수업 전 점검과 학생 로그인',async box => {
-      const check=await api(query('lesson-preflight',{class_id:classId}));
-      add(box,el('p','활성 학생 계정 '+check.active_student_accounts+'명 · 기기 수나 현재 접속 수가 아닙니다.'),
-        ...(check.free_bytes===null || check.free_bytes===undefined ? [] : [el('p','남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB')]),
-        el('p','최근 완료 백업: '+when(check.latest_backup_at)),el('p','학생 기기와 학교망의 실제 접속·인쇄는 별도로 확인해 주세요. 수업 종료 백업은 내 백업 정책에서 별도로 선택할 수 있습니다.'));
-      let studentLoginUrl=null;
-      try { studentLoginUrl=await studentLoginPageUrl(); } catch(error) { box.append(el('p',error.message,{className:'error'})); }
-      box.append(el('p','학생 로그인 QR, 반 로그인 링크, 접속 코드 카드는 우리 반 → 학생 명단·로그인에 모았습니다.'),
-        button('학생 명단·로그인 열기',() => render('classes'),true));
-      const minutes=field(box,'수업 운영 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
-      const activeLesson=list(check.lessons).find(lesson=>{
-        const expiry=date(lesson.expires_at||lesson.expires)?.getTime()||0;
-        return !lesson.closed_at&&expiry>Date.now();
-      });
-      if(activeLesson) box.append(el('p','현재 수업이 진행 중입니다. 학생 로그인 QR은 계속 사용할 수 있습니다.'));
-      const open=button('수업 운영 기록 시작',async () => {
-        const duration=Number(minutes.value);
-        if (!Number.isInteger(duration)||duration<5||duration>120) throw new Error('수업 운영 시간은 5~120분의 정수로 입력해 주세요.');
-        await api('lesson-open',{class_id:classId,minutes:duration,issue_cards:false});
-        await render('foundation'); notice('수업 운영 기록을 시작했습니다. 학생 로그인 QR은 계속 사용할 수 있습니다.');
-      }); open.disabled=!studentLoginUrl||Boolean(activeLesson); box.append(open);
-      for(const lesson of list(check.lessons)) {
-        const row=card(box,'수업 '+when(lesson.created_at));
-        add(row,el('p',(lesson.closed_at?'종료됨':'운영 종료 예정 '+when(lesson.expires))+' · 백업 '+backupLabel(lesson.backup_state)),el('p',lesson.backup_error||''));
-        if(lesson.backup_pending) {
-          row.append(el('p','서버가 백업을 이어서 처리합니다.'+(lesson.backup_retry_after?' 재시도 예정: '+when(lesson.backup_retry_after):'')));
-          row.append(button('종료 백업 다시 확인·진행',async()=>{
-            const result=await api('lesson-close',{id:lesson.id});await render('foundation');
-            notice('종료 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
-          },true));
-        }
-        if(!lesson.closed_at) row.append(button('수업 종료',async () => {
-          if(!await appConfirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.',{okLabel:'종료하기',danger:true})) return;
-          const result=await api('lesson-close',{id:lesson.id}); await render('foundation'); notice('수업 종료 · 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
+    if(activeLesson) box.append(el('p','현재 수업이 진행 중입니다. 학생 로그인 QR은 계속 사용할 수 있습니다.'));
+    const open=button('수업 운영 기록 시작',async () => {
+      const duration=Number(minutes.value);
+      if (!Number.isInteger(duration)||duration<5||duration>120) throw new Error('수업 운영 시간은 5~120분의 정수로 입력해 주세요.');
+      await api('lesson-open',{class_id:classId,minutes:duration,issue_cards:false});
+      await lessonRunSection(host); notice('수업 운영 기록을 시작했습니다. 학생 로그인 QR은 계속 사용할 수 있습니다.');
+    }); open.disabled=!studentLoginUrl||Boolean(activeLesson); box.append(open);
+    for(const lesson of list(check.lessons)) {
+      const row=card(box,'수업 '+when(lesson.created_at));
+      add(row,el('p',(lesson.closed_at?'종료됨':'운영 종료 예정 '+when(lesson.expires))+' · 백업 '+backupLabel(lesson.backup_state)),el('p',lesson.backup_error||''));
+      if(lesson.backup_pending) {
+        row.append(el('p','서버가 백업을 이어서 처리합니다.'+(lesson.backup_retry_after?' 재시도 예정: '+when(lesson.backup_retry_after):'')));
+        row.append(button('종료 백업 다시 확인·진행',async()=>{
+          const result=await api('lesson-close',{id:lesson.id});await lessonRunSection(host);
+          notice('종료 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
         },true));
       }
-    });
+      if(!lesson.closed_at) row.append(button('수업 종료',async () => {
+        if(!await appConfirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.',{okLabel:'종료하기',danger:true})) return;
+        const result=await api('lesson-close',{id:lesson.id}); await lessonRunSection(host); notice('수업 종료 · 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
+      },true));
+    }
   };
 
   const lessonFlowEditor = async function(parent, template) {

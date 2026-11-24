@@ -198,7 +198,6 @@ const teacherViewMeta = {
   curriculum:['수업 자료','교육과정 자료'],
   classes:['우리 반','학생 명단·로그인'],
   coteachers:['우리 반','학생 명단·로그인'],
-  foundation:['우리 반','수업 운영 기록'],
   statistics:['기록·분석','학습 분석'],
   stage4:['기록·분석','성장 기록·생기부'],
   setup:['설정','처음 설정'],
@@ -257,8 +256,7 @@ function teacherNavGroups(){
       ] : [])
     ]},
     { id:'class', label:'우리 반', items:[
-      {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'},
-      {view:'foundation', label:'수업 운영 기록', description:'수업 전 점검과 수업 마무리 기록'}
+      {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'}
     ]},
     { id:'records', label:'기록·분석', items:[
       {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취 근거'},
@@ -281,7 +279,7 @@ const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','notices','u:adaptive-diagnostics','u:ai-tutoring'],
   prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links'],
-  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','foundation'],
+  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase'],
   records:['statistics','stage4'],
   settings:['setup','records','u:settings']
 };
@@ -1117,7 +1115,7 @@ async function navigateTo(href){
 }
 // 옛 주소(inquiry.html 등)가 보내 주는 ?view=<화면>[&activity_id=<id>]. 아는 화면만 열고, 모르는 값은 무시한다.
 const TEACHER_URL_VIEWS = {
-  inquiry: {utility:'inquiry', group:'수업', label:'함께 탐구실', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowInquiryTeacher)},
+  inquiry: {utility:'inquiry', group:'수업 자료', label:'함께 탐구실', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowInquiryTeacher)},
   // 온라인에서 cloud-vote-ui.js가 실려 있을 때만 열린다. 교실 서버(LAN)에서는 무시한다.
   vote: {utility:'vote', group:'수업', label:'익명 투표·룰렛', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowVoteUi)}
 };
@@ -2253,7 +2251,7 @@ async function render(view=currentView) {
   document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','tasks','records','setup','coteachers'].includes(view));
   // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
   document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentHubView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:parent=>{classManageRequest='coteachers';return classView(parent);},curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:assignmentGeneralTabView,notices:typeof announcementsView==='function'?announcementsView:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentHubView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,coteachers:parent=>{classManageRequest='coteachers';return classView(parent);},curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:assignmentGeneralTabView,notices:typeof announcementsView==='function'?announcementsView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 // First screen after teacher login: copy for each menu group's section in the hero.
 const TEACHER_HERO_COPY = {
@@ -2470,6 +2468,43 @@ function teacherSiteHero(parent){
     }
   };
 }
+// m9: '오늘' 화면 위쪽의 띠. 진행 중인 탐구 활동으로 바로 간다. 교사에게만, 읽기에 실패하면 아무것도 그리지 않는다.
+async function openInquiryActivityFromToday(activityId){
+  const found = findTeacherNavTarget('u:inquiry');
+  if(!found) return;
+  inquiryStartActivityId = typeof activityId === 'string' && /^[A-Za-z0-9_-]+$/.test(activityId) ? activityId : '';
+  try { await openUtilityPanel('inquiry', found.group.label, found.item.label); }
+  finally { inquiryStartActivityId = ''; }
+}
+function showInquiryLiveBanners(anchor, isStopped){
+  if(role !== 'teacher' || !anchor || typeof fetch !== 'function') return;
+  if(teacherReadiness.loaded && teacherReadiness.inquiry === false) return;
+  Promise.resolve().then(() => fetch('/api/inquiry/activities', {cache:'no-store'})).then(response => response && response.ok ? response.json() : null).then(items => {
+    if((isStopped && isStopped()) || !Array.isArray(items) || !anchor.parentNode) return;
+    const live = items.filter(item => item && item.status === 'in_progress');
+    if(!live.length || !findTeacherNavTarget('u:inquiry')) return;
+    const mine = live.filter(item => item.class_id === classId), others = live.filter(item => item.class_id !== classId);
+    const ordered = mine.concat(others);
+    const roomName = item => {
+      if(item.class_name) return String(item.class_name);
+      const room = (Array.isArray(classes) ? classes : []).find(entry => entry && entry.id === item.class_id);
+      return room && room.name ? String(room.name) : '';
+    };
+    for(const item of ordered.slice(0, 3)){
+      const banner = el('div', null, {className:'coteacher-banner inquiry-live-banner', role:'status'});
+      const title = String(item.title || '').trim().slice(0, 60) || '이름 없는 활동';
+      const room = roomName(item);
+      add(banner, el('p', '진행 중인 탐구 활동: ' + title + (room ? ' · ' + room : '')),
+        button('탐구실 열기', () => openInquiryActivityFromToday(item.id).catch(showError), true));
+      anchor.parentNode.insertBefore(banner, anchor);
+    }
+    if(ordered.length > 3){
+      const more = el('div', null, {className:'coteacher-banner inquiry-live-banner', role:'status'});
+      more.append(el('p', '그 밖에 ' + (ordered.length - 3) + '개가 더 진행 중이에요.'));
+      anchor.parentNode.insertBefore(more, anchor);
+    }
+  }).catch(() => {});
+}
 async function dashboard(parent) {
   let stopped=false;
   document.body?.classList?.add('dashboard-view');
@@ -2557,6 +2592,13 @@ async function dashboard(parent) {
   const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
   // In the teacher hero the to-do card leads, so it is inside the first screen (the intro and summary follow it).
   if(hero)parent.prepend(actionCard);
+  // m9: 수업 열고 마치기. 처리 대기열 바로 다음에 둔다. 교사에게만 보이고, 기다리지 않는다.
+  if(role==='teacher'&&typeof lessonRunSection==='function'){
+    const lessonCard=card(parent,'수업 열고 마치기','오늘 · 수업');
+    const lessonBody=el('div');lessonCard.append(lessonBody);
+    if(hero){parent.prepend(lessonCard);parent.prepend(actionCard);}
+    try{Promise.resolve(lessonRunSection(lessonBody)).catch(()=>{});}catch(error){}
+  }
   // z6: 받은 공동 교사 초대가 있을 때만 처리 대기열 위에 한 줄 띠를 둔다. 실패하면 조용히 숨긴다.
   if(role==='teacher'&&isCloudMode()){
     api('my-class-invites').then(invites=>{
@@ -2566,6 +2608,7 @@ async function dashboard(parent) {
       actionCard.parentNode.insertBefore(banner,actionCard);
     }).catch(()=>{});
   }
+  showInquiryLiveBanners(actionCard,()=>stopped);
   // z7-start: 보호자 결석·지각·조퇴 알림이 확인을 기다릴 때만, 위쪽에서 고른 학급 하나만 불러 한 줄 띠를 둔다. 실패하면 조용히 숨긴다.
   if(role==='teacher'&&isCloudMode()&&classId){
     const noticeClassId=classId;

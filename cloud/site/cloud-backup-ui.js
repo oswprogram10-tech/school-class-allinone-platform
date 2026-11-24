@@ -39,7 +39,7 @@ async function cloudBackupPanel(parent){
  closeBackup.checked=policy.backup_on_lesson_close===true;
  const syncCloseBackup=()=>{closeBackup.disabled=enabled.checked!==true;};
  enabled.addEventListener('change',syncCloseBackup);syncCloseBackup();
- helpNote(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다.','백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업별 상태는 우리 반 → 수업 운영 기록에서 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
+ helpNote(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다.','백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업별 상태는 오늘 화면의 \'수업 열고 마치기\'에서 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
  const schedule=policy.schedule||{};
  empty(box,'아래 자동 백업 주기·시각은 내 계정에만 적용됩니다. 정한 한국 시각이 지난 뒤 첫 점검 때 그 기간에 한 번만 실행합니다.');
  const cadence=field(box,'자동 백업 주기','cloudBackupCadence','','select');

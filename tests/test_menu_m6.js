@@ -45,7 +45,7 @@ function between(source, startMarker, endMarker) {
 }
 const z6Source = between(essay, '// z6-start', '// z6-end');
 const classViewSource = between(essay, 'async function classView(parent) {', 'async function problemView(parent) {');
-const processingSource = between(foundationLan, 'async function processingPermissionsSection(host) {', 'async function foundationView(parent) {');
+const processingSource = between(foundationLan, 'async function processingPermissionsSection(host) {', 'async function lessonRunSection(host) {');
 
 // ------------------------------------------------------------------ 1. menu
 function navContext() {
@@ -67,11 +67,10 @@ test('1. 우리 반 order, no 공동 교사, descriptions short', () => {
   };
   const groups = vm.runInContext('(() => { const g = teacherNavGroups(); fake(g); return arrangeTeacherNav(g); })()', context);
   const items = Array.from(groups.find(group => group.id === 'class').items);
-  assert.deepEqual(items.map(keyOf), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase', 'foundation']);
+  assert.deepEqual(items.map(keyOf), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase']);
   assert.ok(!items.some(item => item.label === '공동 교사' || item.view === 'coteachers'));
   for (const item of items.filter(entry => entry.description)) assert.ok(item.description.length <= 30, item.label + ': ' + item.description);
-  assert.equal(items.find(item => item.view === 'foundation').description, '수업 전 점검과 수업 마무리 기록');
-  assert.equal(items.find(item => item.view === 'foundation').label, '수업 운영 기록');
+  assert.ok(!items.some(item => item.view === 'foundation' || item.label === '수업 운영 기록'));
 });
 
 // ------------------------------------------------------------------ 2. render table

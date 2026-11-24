@@ -129,13 +129,13 @@ async function main(){
   await tpage.getByRole('button',{name:'학생 처리 기록 저장',exact:true}).click();await tpage.getByText('현재 정책에 연결된 허용 기록',{exact:true}).waitFor();
   assert.equal((await api(teacher,'processing-permissions?class_id='+fixture.class_id)).records[0].effective,true);
   report.checks.push('teacher records a purpose-specific policy-linked permission');
-  await tpage.getByRole('button',{name:'수업 열기·일회용 QR 카드 발급',exact:true}).click();await tpage.locator('.entry-card').first().waitFor();assert.equal(await tpage.locator('.entry-card').count(),35);
+  await tpage.evaluate(()=>render('dashboard'));await tpage.getByText('수업 열고 마치기',{exact:true}).first().waitFor();await tpage.getByRole('button',{name:'수업 열기·일회용 QR 카드 발급',exact:true}).click();await tpage.locator('.entry-card').first().waitFor();assert.equal(await tpage.locator('.entry-card').count(),35);
   const url=await tpage.locator('.entry-card a').first().getAttribute('href');
   entry=await chromium.launchPersistentContext(path.join(directory,'entry-profile'),options);const epage=await entry.newPage();watch(epage);await epage.goto(url);assert(!epage.url().includes('token='));await epage.getByRole('button',{name:'수업 입장',exact:true}).click();await goStudentHome(epage);
   const entryOrigin=new URL(epage.url()).origin;
   const entryUser=await (await entry.request.get(entryOrigin+'/api/essay/session')).json();assert.equal(entryUser.id,fixture.students[0].id);
   const repeated=await entry.request.post(entryOrigin+'/api/essay/lesson-login',{data:{token:new URL(url).hash.slice(7)}});assert.equal(repeated.status(),401);
-  await openTeacherMenuItem(tpage,'우리 반','수업 운영 기록');await tpage.getByRole('button',{name:'수업 종료·일관된 백업 저장',exact:true}).click();
+  await tpage.evaluate(()=>render('dashboard'));await tpage.getByText('수업 열고 마치기',{exact:true}).first().waitFor();await tpage.getByRole('button',{name:'수업 종료·일관된 백업 저장',exact:true}).click();
   const endDialog=tpage.locator('#app-dialog');await endDialog.getByText('QR로 입장한 학생 세션을 종료하고 백업할까요?',{exact:false}).waitFor();await endDialog.getByRole('button',{name:'종료하기',exact:true}).click();
   await tpage.getByText('수업 종료 · 백업 저장 완료',{exact:true}).waitFor();
   assert.equal((await entry.request.get(entryOrigin+'/api/essay/session')).status(),401);
