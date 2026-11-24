@@ -1655,7 +1655,7 @@ async function coteacherReceivedInvites(parent){
     buttons.append(button('수락',async()=>{
       await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
       await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
-    }),button('거절',async()=>{
+    }, true),button('거절',async()=>{
       if(!await appConfirm('이 초대를 거절할까요? 거절하면 대표 선생님이 다시 초대해야 합니다.',{okLabel:'거절하기',danger:true}))return;
       await api('class-invite-respond',{class_id:invite.class_id,accept:false,revision:invite.revision});
       await render('classes');notice('초대를 거절했습니다.');
@@ -4384,7 +4384,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     }
     selectedStandards.forEach((std, sid) => {
       const badge = el('span', `${std.code} (${std.subject}) `, {style: 'background:#e0e7ff; color:#3730a3; padding:3px 8px; border-radius:12px; font-size:12px; display:inline-flex; align-items:center; gap:4px;'});
-      const removeBtn = el('button', '✕', {type: 'button', style: 'border:none; background:none; cursor:pointer; font-weight:bold; color:#4338ca;'});
+      const removeBtn = el('button', '✕', {type: 'button', className: 'chip-remove', style: 'border:none; background:none; cursor:pointer; font-weight:bold; color:#4338ca;'});
       removeBtn.onclick = () => { selectedStandards.delete(sid); updateSelectedBadges(); };
       badge.append(removeBtn);
       selectedStdBadgeBox.append(badge);
@@ -4793,7 +4793,7 @@ async function assignmentView(parent) {
     meta.append(el('span',!due||due==='—'?'마감 없음':'마감 '+due));
     main.append(meta);
     const actions=el('div',null,{className:'assignment-actions'});
-    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter)),button('익명 비교 화면',()=>openReport(parent,a.id,reportFilter,{focus:'anonymous'}),true));
+    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter), true),button('익명 비교 화면',()=>openReport(parent,a.id,reportFilter,{focus:'anonymous'}),true));
     const more=el('details',null,{className:'assignment-more'});
     more.append(el('summary','상태 변경'),button(a.state==='draft'?'배포 시작':'다시 진행',()=>change(a.id,'published'),true),button('마감',()=>change(a.id,'closed'),true));
     const end=button('종료',()=>change(a.id,'ended'),true);end.className+=' danger-action';more.append(end);
@@ -5853,7 +5853,7 @@ async function weeklyCalendarView(parent) {
     if (teacherCal && calView === 'year') { moveYear(1); return; }
     if (teacherCal && calView === 'month') { moveMonth(1); return; }
     weekOffset += 1;renderView();
-  });
+  },true);
   const range = el('p',null,{className:'week-calendar-range'});
   range.setAttribute('role','status');
   add(controls,previous,today,next,range);
@@ -7224,8 +7224,12 @@ function startTeacherLoginLeaf(form){
   const host=form.closest('.login-panel-inner');
   if(!host)return null;
   if(typeof TeacherMeadow!=='undefined')TeacherMeadow.preload();
+  // 3D 연출을 할 때만(오늘 첫 로그인, 움직임 줄이기·고대비 아님, WebGL 가능) 잎이 나가며 1.5배까지 커져
+  // 3D 클로즈업 잎과 크기를 맞춘다. 아니면 1(지금과 같다).
+  const exitScale=typeof TeacherMeadow!=='undefined'&&TeacherMeadow.introDue?.()===true?1.5:1;
   return LoginLeaf.start({
     host,
+    exitScale,
     onRetry:()=>{const field=form.querySelector('input[name="password"]');field?.select?.();field?.focus?.();},
     onForgot:()=>{const details=$('recovery-form')?.closest?.('details');if(details){details.open=true;details.querySelector('summary')?.focus?.();}},
     onResubmit:()=>form.requestSubmit?.(),
@@ -7234,10 +7238,13 @@ function startTeacherLoginLeaf(form){
 // 같은 날 두 번째 로그인부터는 연출 없이 대시보드 자료가 준비되는 대로 화면을 넘기고, 들판은 대시보드 뒤에서 서서히 나타난다(teacher-meadow.js introDue).
 function teacherIntroSkipped(){return typeof TeacherMeadow==='undefined'||TeacherMeadow.introDue?.()===false;}
 async function playTeacherLoginSuccess(leaf,state){
-  await leaf.success();
+  // 2D 잎이 거의 다 나간 때 3D 장면을 먼저 띄운다: 3D 잎이 들어오는 데 0.45초쯤 걸려,
+  // 2D 잎이 나간 직후 바로 들어온다(잎 없는 시간 0.1초 안팎).
+  let early=null;
+  await leaf.success({onExitNear:()=>{if(!state?.cancelled&&typeof TeacherMeadow!=='undefined')early=TeacherMeadow.play();}});
   // 카드가 커지는 사이 로그인 뒤 단계에서 오류가 나 취소됐으면 3D 장면을 띄우지 않는다
   if(state?.cancelled)return {reveal:Promise.resolve(),leaf};
-  const intro=typeof TeacherMeadow!=='undefined'?TeacherMeadow.play():{reveal:Promise.resolve()};
+  const intro=early||(typeof TeacherMeadow!=='undefined'?TeacherMeadow.play():{reveal:Promise.resolve()});
   return {...intro,leaf};
 }
 // 학생 로그인: 정사각형이 결과 창(초록 ✓ / 빨강 ✕)으로 바뀌고, 성공하면 시작 타일이 모여든다(student-launch.js).

@@ -7,6 +7,8 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { Sky } from './vendor/three/addons/objects/Sky.js';
 import { ImprovedNoise } from './vendor/three/addons/math/ImprovedNoise.js';
 import { mergeGeometries, mergeVertices } from './vendor/three/addons/utils/BufferGeometryUtils.js';
+// 착륙의 길(순수 계산, 시험은 tests/test_meadow_landing_path.js)
+import { landingTimeline, landingWobble, makeLandingPath, projectPoint } from './meadow-landing-path.js';
 
 const { MathUtils: M } = THREE;
 const C = (hex) => new THREE.Color(hex);
@@ -2080,35 +2082,78 @@ export async function createMeadowScene(canvas, opts = {}) {
     };
   }
 
-  // ---- 전환: 줄기 확대 → 잎 앉기 → 물러나기 --------------------------------------
-  const T = { fly0: 0.5, fly1: 1.6, out0: 1.6, out1: 2.4, reveal: 2.1, end: 2.6 };
+  // ---- 전환: 잎 클로즈업 → 나무를 돌며 착지 → 물러나기 ----------------------------
+  // 길·카메라·시간표는 meadow-landing-path.js(순수 계산). 아래는 그 값을 장면의 카메라와 잎에 옮기는 일만 한다.
+  // 시간표(초): 클로즈업 in0~in1(2.2), 나무를 돌며 착지 fly0~fly1(2.6), 지금의 CLOSE → WIDE 로 물러나기 out0~out1,
+  // 대시보드 reveal(5.9), 끝 end(6.5)
+  const T = landingTimeline();
   function setCam(from, to, k) {
     cam.pos.copy(from.pos).lerp(to.pos, k);
     cam.look.copy(from.look).lerp(to.look, k);
     cam.fov = M.lerp(from.fov, to.fov, k);
   }
 
-  function heroFlight(k) {
-    // 화면 왼쪽 밖에서 들어와 가지에 앉는다
-    const right = new THREE.Vector3().subVectors(CLOSE.look, CLOSE.pos).cross(new THREE.Vector3(0, 1, 0)).normalize();
-    const fwd = new THREE.Vector3().subVectors(CLOSE.look, CLOSE.pos).normalize();
-    const p0 = CLOSE.pos.clone().addScaledVector(fwd, 1.3).addScaledVector(right, -1.9).add(new THREE.Vector3(0, 0.8, 0));
-    const p1 = p0.clone().addScaledVector(right, 0.9).add(new THREE.Vector3(0, 0.55, 0));
-    const p2 = heroRest.position.clone().addScaledVector(right, -0.35).add(new THREE.Vector3(0, 0.45, 0));
-    const p3 = heroRest.position;
-    const e = easeOut(k), u = 1 - e;
-    const p = new THREE.Vector3()
-      .addScaledVector(p0, u * u * u).addScaledVector(p1, 3 * u * u * e).addScaledVector(p2, 3 * u * e * e).addScaledVector(p3, e * e * e);
-    heroLeaf.position.copy(p);
-    const tumble = (1 - e) * (1 - e);
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(k * 11) * 1.1 * tumble, k * 9 * tumble, Math.cos(k * 8) * 0.9 * tumble));
-    heroLeaf.quaternion.copy(heroRest.quaternion).multiply(q);
-    // 날아오는 동안 바람을 받아 잎끝이 앞뒤로 휘청이고 양옆이 오므라졌다 펴진다.
-    // 앉는 순간에는 잎끝이 한 번 아래로 눌렸다 돌아온다.
-    const air = 1 - e;
-    const settle = k > 0.86 ? Math.sin((k - 0.86) / 0.14 * Math.PI) : 0;
-    heroShape(heroGeo, Math.sin(k * 17) * 0.2 * air - settle * 0.14, (0.5 + 0.5 * Math.sin(k * 13 + 1)) * 0.16 * air + settle * 0.05);
+  // 길은 화면 가로세로 비율에 맞춰 만든다(잎이 화면 밖으로 나가지 않게 카메라를 잡는다). 장면을 다 만들 때 한 번 만들어 두고, 비율이 달라졌을 때만 다시 만든다.
+  const crownY = tree.tips.reduce((a, t) => a + toWorld(t.pos).y, 0) / Math.max(1, tree.tips.length);
+  const restAxes = {
+    tip: new THREE.Vector3(0, 1, 0).applyQuaternion(heroRest.quaternion).toArray(),
+    face: new THREE.Vector3(0, 0, 1).applyQuaternion(heroRest.quaternion).toArray(),
+  };
+  let landingPath = null, landingAspect = 0, holdLanding = false;
+  function landingFor() {
+    const aspect = camera.aspect || 16 / 9;
+    if (landingPath && Math.abs(aspect - landingAspect) <= 0.02) return landingPath;
+    try {
+      landingPath = makeLandingPath({
+        tree: { x: TREE.x, z: TREE.z, crownY },
+        rest: heroRest.position.toArray(),
+        close: { pos: CLOSE.pos.toArray(), look: CLOSE.look.toArray(), fov: CLOSE.fov },
+        restAxes, aspect,
+      });
+      landingAspect = aspect;
+    } catch (error) {
+      console.warn('착륙 길을 만들지 못했습니다. 연출 없이 들판으로 갑니다.', error);
+      landingPath = null;
+    }
+    return landingPath;
+  }
+
+  // 앉은 모습(착륙이 끝났을 때·건너뛰었을 때·움직임 줄이기): 잎자루를 가지에 붙이고 잎몸은 가지 끝 쪽으로 늘어뜨린다
+  function heroRestPose() {
+    heroLeaf.position.copy(heroRest.position);
+    heroLeaf.quaternion.copy(heroRest.quaternion);
+    heroShape(heroGeo, 0, 0);
     heroLeaf.scale.setScalar(0.6);
+  }
+
+  const _camOut = { pos: [0, 0, 0], look: [0, 0, 0], fov: 0 }, _leafPos = [0, 0, 0], _leafAxes = { tip: [0, 0, 0], face: [0, 0, 0] };
+  const _lx = new THREE.Vector3(), _ly = new THREE.Vector3(), _lz = new THREE.Vector3(), _lm = new THREE.Matrix4();
+
+  // 착륙 t초의 한 장면: 카메라와 잎을 그 시각의 자리에 놓는다(프레임마다 새 객체를 만들지 않는다)
+  function landingFrame(t) {
+    const p = landingPath;
+    if (t < T.fly1) {
+      p.camAt(t, _camOut);
+      cam.pos.set(_camOut.pos[0], _camOut.pos[1], _camOut.pos[2]);
+      cam.look.set(_camOut.look[0], _camOut.look[1], _camOut.look[2]);
+      cam.fov = _camOut.fov;
+    } else if (t < T.out0) setCam(CLOSE, CLOSE, 0);
+    else setCam(CLOSE, WIDE, easeInOut(M.clamp((t - T.out0) / (T.out1 - T.out0), 0, 1)));
+    p.leafAt(t, _leafPos);
+    p.leafAxes(t, _leafAxes);
+    heroLeaf.visible = true;
+    heroLeaf.position.set(_leafPos[0], _leafPos[1], _leafPos[2]);
+    _ly.set(_leafAxes.tip[0], _leafAxes.tip[1], _leafAxes.tip[2]);
+    _lz.set(_leafAxes.face[0], _leafAxes.face[1], _leafAxes.face[2]);
+    _lx.crossVectors(_ly, _lz).normalize();
+    heroLeaf.quaternion.setFromRotationMatrix(_lm.makeBasis(_lx, _ly, _lz));
+    heroLeaf.scale.setScalar(0.6 * p.leafScaleAt(t));
+    // 나는 동안 바람을 받아 잎끝이 앞뒤로 휘청이고 양옆이 오므라졌다 펴진다(약하게). 앉는 순간 잎끝이 한 번 아래로 눌렸다 돌아오고, 앉은 뒤에는 흔들리다 멎는다.
+    const k = M.clamp((t - T.fly0) / (T.fly1 - T.fly0), 0, 1);
+    const air = 1 - M.smoothstep(k, 0.6, 1);
+    const settle = k > 0.86 ? Math.sin((k - 0.86) / 0.14 * Math.PI) : 0;
+    const flap = t > T.fly1 ? landingWobble(t - T.fly1) : 0;
+    heroShape(heroGeo, Math.sin(t * 6.3) * 0.1 * air - settle * 0.14 + flap * 0.1, (0.5 + 0.5 * Math.sin(t * 5 + 1)) * 0.08 * air + settle * 0.05);
   }
 
   function runAnim(dt) {
@@ -2116,12 +2161,17 @@ export async function createMeadowScene(canvas, opts = {}) {
     anim.t += dt;
     const t = anim.t;
     if (anim.kind === 'landing') {
-      if (t < T.out0) setCam(CLOSE, CLOSE, 0);
-      else setCam(CLOSE, WIDE, easeInOut(M.clamp((t - T.out0) / (T.out1 - T.out0), 0, 1)));
-      heroLeaf.visible = t >= T.fly0;
-      if (t >= T.fly0) heroFlight(M.clamp((t - T.fly0) / (T.fly1 - T.fly0), 0, 1));
+      landingFrame(t);
+      // 2D 잎이 나간 뒤 3D 잎이 처음 화면에 보이는 때를 재 둔다(performance 표시 tg-leaf-3d-in, 잇기 시간 확인용)
+      if (!anim.leafIn && t < T.fly1) {
+        const q = projectPoint(_camOut, _leafPos, camera.aspect || 16 / 9);
+        if (q.z > 0 && q.x > -1.15 && Math.abs(q.y) < 1.15) {
+          anim.leafIn = true;
+          try { performance.mark('tg-leaf-3d-in'); } catch (e) { /* 표시를 못 남겨도 연출은 그대로 */ }
+        }
+      }
       if (!anim.revealed && t >= T.reveal) { anim.revealed = true; anim.onReveal?.(); }
-      if (t >= T.end) { const done = anim.onDone; anim = null; done?.(); }
+      if (t >= T.end) { const done = anim.onDone; anim = null; heroRestPose(); done?.(); }
     }
   }
 
@@ -2141,7 +2191,7 @@ export async function createMeadowScene(canvas, opts = {}) {
 
     parallax.lerp(parallaxT, 1 - Math.exp(-dt * 2));
     camera.position.copy(cam.pos);
-    if (!anim && !reduced) camera.position.add(new THREE.Vector3(parallax.x * 0.5, parallax.y * 0.2, 0));
+    if (!anim && !reduced && !holdLanding) camera.position.add(new THREE.Vector3(parallax.x * 0.5, parallax.y * 0.2, 0));
     camera.lookAt(cam.look);
     if (camera.fov !== cam.fov) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
     drawFrame(dt);
@@ -2186,6 +2236,7 @@ export async function createMeadowScene(canvas, opts = {}) {
   if (isCancelled()) { abortBuild(); return null; }
   hidden = document.hidden; // 만드는 사이 탭이 숨었거나 돌아왔을 수 있다
   loopState();
+  landingFor(); // 착륙 길을 미리 만들어 둔다(playLanding 에서 만들면 첫 프레임이 늦는다)
 
   return {
     landing: perch,
@@ -2208,22 +2259,33 @@ export async function createMeadowScene(canvas, opts = {}) {
       try { if (glass.on) buildGlass(); else releaseGlass(); } catch (e) { console.warn('창유리 효과를 켜지 못했습니다.', e); glass.on = false; releaseGlass(); }
       if (paused) frame();
     },
-    setView(v) { anim = null; const s = v === 'close' ? CLOSE : WIDE; setCam(s, s, 0); heroLeaf.visible = v === 'close' ? false : heroLeaf.visible; if (paused) frame(); },
+    setView(v) { anim = null; holdLanding = false; const s = v === 'close' ? CLOSE : WIDE; setCam(s, s, 0); heroLeaf.visible = v === 'close' ? false : heroLeaf.visible; if (paused) frame(); },
     /** 전환 건너뛰기: 바로 전체 장면, 잎은 가지에 앉은 상태 */
     skip() {
       if (!anim) return;
-      const a = anim; anim = null;
-      setCam(WIDE, WIDE, 0); heroFlight(1); heroLeaf.visible = true;
+      const a = anim; anim = null; holdLanding = false;
+      setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true;
       if (!a.revealed) a.onReveal?.();
       a.onDone?.();
       if (paused) frame();
     },
     playLanding({ onReveal, onDone } = {}) {
-      if (reduced) { setCam(WIDE, WIDE, 0); heroFlight(1); heroLeaf.visible = true; onReveal?.(); onDone?.(); return; }
+      if (reduced || !landingFor()) { setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true; onReveal?.(); onDone?.(); return; }
+      holdLanding = false;
       heroLeaf.visible = false;
       clock.getDelta(); // 전환 시간은 지금부터 잰다
       anim = { kind: 'landing', t: 0, onReveal, onDone };
       if (paused) { paused = false; loopState(); }
+    },
+    /** 확인용(주소에 ?meadow-debug=1 일 때 teacher-meadow.js 가 TeacherMeadow.debugLanding 으로 연다): 착륙을 그 시각(초)의 한 장면으로 멈춰 그린다.
+     *  onReveal·onDone 은 부르지 않는다. null 이면 들판 전체 장면(착륙이 끝난 모습)으로 돌아온다. */
+    debugLanding(seconds) {
+      anim = null;
+      if (seconds == null) { holdLanding = false; setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true; if (paused) frame(); return; }
+      if (!landingFor()) return;
+      holdLanding = true;
+      landingFrame(M.clamp(Number(seconds) || 0, 0, T.end));
+      if (paused) frame();
     },
     info,
     dispose() {

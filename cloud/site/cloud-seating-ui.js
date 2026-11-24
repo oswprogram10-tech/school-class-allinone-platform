@@ -541,7 +541,7 @@
         row.append(button('모둠 삭제', () => {
           draft.groups = draft.groups.filter(item => item.id !== group.id);
           renderAll();
-        }));
+        }, true));
         list.append(row);
       }
       if (!draft.groups.length) empty(list, '아직 만든 모둠이 없습니다.');
@@ -637,7 +637,7 @@
             notice('이전 배치로 복원했습니다.');
             await refresh();
           } catch (error) { showError(error); }
-        }));
+        }, true));
         box.append(row);
       }
     }

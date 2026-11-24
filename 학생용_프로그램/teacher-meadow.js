@@ -42,8 +42,8 @@
   const WEATHER_URL = '/api/essay/weather';
   const WEATHER_REFRESH_MS = 30 * 60 * 1000;
   const WEATHER_WAIT_MS = 700;
-  // 전환(2.6초) 중 대시보드를 보여 주기까지 기다리는 최대 시간
-  const REVEAL_LIMIT_MS = 4000;
+  // 전환(대시보드는 착륙 시작 5.9초 뒤, 전체 6.5초) 중 대시보드를 보여 주기까지 기다리는 최대 시간(5.9초 + 여유)
+  const REVEAL_LIMIT_MS = 8500;
   const LOCATION_KEY = 'thinkgrow-meadow-location';
   const INTRO_DAY_KEY = 'thinkgrow-meadow-intro-day';
   // 시·도청 자리의 5km 격자 (cloud/weather.py latlon_to_grid 로 계산)
@@ -610,4 +610,33 @@
     /** 지금 날씨를 다시 묻고 반영한다 */
     async refreshWeather() { applyWeather(await fetchWeather(), false); },
   };
+
+  // 확인용: 주소에 ?meadow-debug=1 이 있을 때만 연다. 착륙 연출을 그 시각(초)의 한 장면으로 멈춰 보여 준다.
+  //   await TeacherMeadow.debugLanding(2.5)   // 장면을 만들고(없으면) 캔버스를 대시보드 위로 올려 2.5초 장면을 그린다 (로그인한 뒤여도 된다)
+  //   await TeacherMeadow.debugLanding(null)  // 원래 화면(대시보드 뒤 배경 또는 보이지 않는 준비 상태)으로 돌아온다
+  function debugEnabled() {
+    try { return new URLSearchParams(location.search).get('meadow-debug') === '1'; } catch (e) { return false; }
+  }
+  if (debugEnabled()) {
+    window.TeacherMeadow.debugLanding = async function debugLanding(seconds) {
+      if (seconds === null || seconds === undefined) {
+        world?.debugLanding?.(null);
+        if (canvas) {
+          canvas.style.transition = '';
+          canvas.classList.remove('is-intro', 'is-visible');
+          canvas.classList.add(dashboardReady ? 'is-background' : 'is-preparing');
+        }
+        return true;
+      }
+      const mod = await (preload() || Promise.resolve(null));
+      const w = mod ? await ensureWorld(mod) : null;
+      if (!w || !canvas || typeof w.debugLanding !== 'function') return false;
+      canvas.style.transition = 'none'; // 서서히 나타나지 않고 바로 그 장면이 보이게
+      canvas.classList.remove('is-preparing', 'is-background', 'is-fading-in');
+      canvas.classList.add('is-intro', 'is-visible');
+      w.debugLanding(Number(seconds));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return true;
+    };
+  }
 })();

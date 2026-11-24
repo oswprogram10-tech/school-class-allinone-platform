@@ -1,5 +1,22 @@
 /* 로그인 카드가 그 자리에서 "로그인 중" 화면으로 바뀐다 (login-leaf.js). 색은 essay.css 토큰과 카드 글자색을 따른다. */
 
+/* 선 그림 배경 색 (login-leaf-scene.js). 한 곳에 모은다: 낮은 한지색 바탕에 먹선, 밤은 남색 바탕에 밝은 선과 불 켜진 창.
+ * --lls-panel*: 큰 카드 위 '로그인 중' 글자 바탕, --lls-result*: 실패 안내 바탕(버튼이 어두운 유리 카드 기준이라 낮에도 어둡게). */
+.lls-scene, .leaf-login-view[data-time="day"] {
+  --lls-bg: #f3eee2; --lls-ink: #2f2c28; --lls-roof: #e2ddd0; --lls-paper: #fcf9f1; --lls-pine: #cfe0c8; --lls-gam: #e8833a;
+  --lls-jar: #c9a488; --lls-red: #c8463c; --lls-blue: #3a6f8f; --lls-thatch: #ead9a8; --lls-water: #e3e9e6; --lls-far: #ebe6da;
+  --lls-glow: rgba(255, 196, 120, 0.55); --lls-wash: rgba(176, 176, 170, 0.62);
+  --lls-panel: rgba(252, 249, 241, 0.94); --lls-panel-ink: #2f2c28; --lls-panel-line: rgba(47, 44, 40, 0.18);
+  --lls-result: rgba(18, 20, 24, 0.9); --lls-result-ink: #f4f4f4;
+}
+.lls-scene[data-time="night"], .leaf-login-view[data-time="night"] {
+  --lls-bg: #111b38; --lls-ink: #c9d3ea; --lls-roof: #1c2a52; --lls-paper: #ffd98a; --lls-pine: #1f3f3c; --lls-gam: #f09a4a;
+  --lls-jar: #3a3550; --lls-red: #e0605a; --lls-blue: #6aa0d0; --lls-thatch: #2a3050; --lls-water: #16244a; --lls-far: #16224a;
+  --lls-glow: rgba(220, 230, 255, 0.35); --lls-wash: rgba(8, 12, 28, 0.55);
+  --lls-panel: rgba(17, 27, 56, 0.9); --lls-panel-ink: #e6ecfa; --lls-panel-line: rgba(201, 211, 234, 0.28);
+  --lls-result: rgba(10, 14, 30, 0.92); --lls-result-ink: #f4f4f4;
+}
+
 /* 1) 입력 내용이 흐려지며 빠진다 */
 .leaf-login-host.is-leaving-form > * { opacity: 0; transform: translateY(-6px); transition: opacity 0.17s ease, transform 0.17s ease; }
 
@@ -46,6 +63,84 @@
 .leaf-login-actions { display: grid; gap: var(--tg-space-1, 6px); }
 .leaf-login-actions button { width: 100%; }
 
+/* 큰 카드가 떠 있는 동안: 뒤를 어둡게 덮고(카드 바로 아래), 카드 위에 떠 보일 수 있는 스위치·막대는 감춘다 */
+/* 큰 카드 둘레: 카드 자체의 바깥 그림자로 뒤 페이지를 어둡게 한다 (따로 붙인 가림막은 카드와 쌓임 자리가 달라 카드를 덮었다) */
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner.leaf-login-host.is-big {
+  box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 100vmax rgba(12, 20, 46, 0.55);
+  animation: leaf-login-dim-in 0.36s ease both;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner.leaf-login-host.is-big.is-shrinking { animation: leaf-login-dim-out 0.22s ease both; }
+@keyframes leaf-login-dim-in {
+  from { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 0 rgba(12, 20, 46, 0); }
+  to { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 100vmax rgba(12, 20, 46, 0.55); }
+}
+@keyframes leaf-login-dim-out {
+  from { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 100vmax rgba(12, 20, 46, 0.55); }
+  to { box-shadow: 0 0 0 1px var(--login-card-line), 0 30px 70px rgba(10, 10, 20, 0.35), 0 0 0 0 rgba(12, 20, 46, 0); }
+}
+body[data-role="teacher"].leaf-login-big :is(#theme-toggle, #logout, #student-qr, header.app-header) { visibility: hidden; }
+
+/* 큰 카드 (움직임 줄이기·고대비에서는 만들지 않는다): 로그인 버튼을 누르면 카드가 화면 가까이 커지고, 카드 전체가 잎의 무대가 된다 */
+.leaf-login-host.is-big { overflow: hidden; }
+.leaf-login-host.is-big .leaf-login-view { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.leaf-login-host.is-big .leaf-login-stage { position: absolute; inset: 0; height: auto; margin: 0; border-radius: inherit; overflow: hidden; }
+.leaf-login-host.is-big .leaf-login-label { position: absolute; left: 0; right: 0; bottom: max(20px, 6vh); margin: 0; }
+.leaf-login-host.is-big .leaf-login-slow { position: absolute; left: 0; right: 0; bottom: calc(max(20px, 6vh) + 38px); margin: 0; }
+.leaf-login-host.is-big .leaf-login-result { position: relative; width: min(420px, calc(100% - 32px)); z-index: 3; }
+/* 실패 뒤 카드가 줄어드는 동안 안내는 먼저 걷힌다 */
+.leaf-login-view.is-leaving { animation: leaf-login-out 0.12s ease both; }
+@keyframes leaf-login-out { to { opacity: 0; } }
+
+/* 선 그림 배경: 큰 카드 안, 잎과 글자 아래 층. 층마다 가로로 이어 붙은 조각을 transform으로만 옮긴다 (filter·backdrop-filter 없음). */
+.leaf-login-host.has-scene { overflow: hidden; }
+body[data-role="teacher"] .login-panel-inner.leaf-login-host.has-scene { -webkit-backdrop-filter: none; backdrop-filter: none; } /* 배경이 카드를 덮으므로 흐림이 필요 없다 */
+.lls-scene { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--lls-bg); pointer-events: none; animation: lls-in 0.36s ease both; }
+@keyframes lls-in { from { opacity: 0; } to { opacity: 1; } }
+.lls-sky { position: absolute; inset: 0; }
+.lls-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lls-water { position: absolute; left: 0; right: 0; top: 79%; bottom: 0; background: var(--lls-water); }
+.lls-lyr { position: absolute; left: 0; top: 0; height: 100%; display: flex; width: max-content; animation: lls-scroll var(--lls-dur) linear infinite; will-change: transform; }
+.lls-lyr svg { height: 100%; width: auto; flex: none; display: block; }
+@keyframes lls-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.lls-wash { position: absolute; inset: 0; background: var(--lls-wash); opacity: 0; transition: opacity 0.4s ease; }
+.lls-scene.is-wilted .lls-wash { opacity: 1; }
+.lls-scene.is-paused svg *, .lls-scene.is-paused .lls-lyr { animation-play-state: paused; }
+.lls-scene svg :is(path, circle) { fill: none; stroke: var(--lls-ink); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.lls-scene svg .thin { stroke-width: 0.6px; opacity: 0.7; }
+.lls-scene svg .wind { stroke-width: 0.8px; opacity: 0.45; }
+.lls-scene svg .solid { fill: var(--lls-bg); } .lls-scene svg .far { fill: var(--lls-far); } .lls-scene svg .roof { fill: var(--lls-roof); }
+.lls-scene svg .paper { fill: var(--lls-paper); } .lls-scene svg .pine { fill: var(--lls-pine); } .lls-scene svg .gam { fill: var(--lls-gam); }
+.lls-scene svg .jar { fill: var(--lls-jar); } .lls-scene svg .red { fill: var(--lls-red); } .lls-scene svg .blue { fill: var(--lls-blue); }
+.lls-scene svg .thatch { fill: var(--lls-thatch); }
+.lls-scene svg .glow { fill: url(#lls-glow-g); stroke: none; }
+.lls-scene svg text { font-size: 9px; font-weight: 700; fill: var(--lls-ink); stroke: none; }
+/* 작은 움직임: 초롱·연 흔들림, 새 날갯짓, 배 까딱임, 굴뚝 연기, 갈대 눕기 (transform만) */
+.lls-scene svg :is(.sway, .kite, .bob, .flap, .smoke, .reed) { transform-box: fill-box; }
+.lls-scene svg .sway { transform-origin: 50% 0; animation: lls-sway 2.4s ease-in-out infinite alternate; }
+.lls-scene svg .kite { transform-origin: 50% 50%; animation: lls-kite 3.2s ease-in-out infinite alternate; }
+.lls-scene svg .bob { transform-origin: 50% 100%; animation: lls-bob 2.6s ease-in-out infinite alternate; }
+.lls-scene svg .flap { transform-origin: 50% 50%; animation: lls-flap 0.45s ease-in-out infinite alternate; }
+.lls-scene svg .smoke { transform-origin: 50% 100%; animation: lls-smoke 4s ease-in-out infinite alternate; }
+.lls-scene svg .reed { transform-origin: 50% 100%; animation: lls-reed 1.8s ease-in-out infinite alternate; }
+@keyframes lls-sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes lls-kite { from { transform: rotate(-8deg) translateY(-3px); } to { transform: rotate(6deg) translateY(3px); } }
+@keyframes lls-bob { from { transform: rotate(-1.5deg); } to { transform: translateY(2px) rotate(1.5deg); } }
+@keyframes lls-flap { from { transform: scaleY(1); } to { transform: scaleY(0.3); } }
+@keyframes lls-smoke { from { transform: skewX(-8deg); } to { transform: skewX(12deg); } }
+@keyframes lls-reed { from { transform: rotate(-2deg); } to { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .lls-scene, .lls-lyr, .lls-scene svg * { animation: none !important; } }
+
+/* 배경 위의 글자: '로그인 중'은 카드 아래쪽 가운데 알약, 실패 안내는 카드 가운데 어두운 판 */
+.leaf-login-host.is-big .leaf-login-view[data-time] .leaf-login-label,
+.leaf-login-host.is-big .leaf-login-view[data-time] .leaf-login-slow {
+  width: fit-content; margin-inline: auto; padding: 8px 20px; border-radius: 9999px;
+  background: var(--lls-panel); color: var(--lls-panel-ink); box-shadow: 0 0 0 1px var(--lls-panel-line); opacity: 1;
+}
+.leaf-login-host.is-big .leaf-login-view[data-time] .leaf-login-result {
+  padding: 24px 22px; border-radius: 26px; background: var(--lls-result); color: var(--lls-result-ink);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
 /* 잎 */
 .leaf-login-leaf {
   position: fixed;
@@ -89,6 +184,7 @@
   animation: leaf-login-bloom 0.52s ease-out both;
 }
 @keyframes leaf-login-bloom { from { opacity: 0; } to { opacity: 1; } }
+.leaf-login-host.is-big.is-expanding .leaf-login-view { animation-duration: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   .leaf-login-host.is-leaving-form > *, .leaf-login-host.is-expanding .leaf-login-view > * { transition: none; }

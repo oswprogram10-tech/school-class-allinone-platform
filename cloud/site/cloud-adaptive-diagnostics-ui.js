@@ -614,7 +614,7 @@
               notice('배정을 제외했습니다.');
               await loadState();
             } catch (err) { showError(err); }
-          }));
+          }, true));
         } else if (decStatus === 'approved' || decStatus === 'modified') {
           actBox.append(el('span', '배정 완료', {className:'adaptive-info'}));
         } else {

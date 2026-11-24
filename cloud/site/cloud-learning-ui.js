@@ -980,7 +980,7 @@ const CloudLearningUI = (() => {
             });
           });
         });
-        panel.append(button('닫기',()=>panel.remove()));
+        panel.append(button('닫기',()=>panel.remove(), true));
       },true));
       row.append(button(offering.status==='archived'?'다시 공개':'공개 취소',async()=>{
         if(!await appConfirm(offering.status==='archived'?'이 수업을 다시 학생에게 공개할까요?':'학생 화면에서 이 수업을 숨길까요? 기존 과제·활동 기록은 삭제되지 않습니다.',{okLabel:offering.status==='archived'?'공개하기':'숨기기',danger:offering.status!=='archived'})) return;
@@ -1331,7 +1331,7 @@ const CloudLearningUI = (() => {
           const row=card(rows,review.reviewer_name+' → '+review.reviewee_name);
           add(row,el('p',stateLabels[review.status]||statusText(review.status)),el('p',review.praise_text||''),el('p',review.feedback_text),el('p',review.report_reason||''));
           const moderate=async (action,extra={}) => { await api('peer-review-moderate',{review_id:review.id,action,...extra}); await draw(); };
-          add(row,button('승인 (학생에게 공개)',()=>moderate('approve')),button('반려 (수정 요구)',async()=>{ const comment=await appPrompt('지도 메모 (500자 이내)',{okLabel:'반려하기',danger:true}); if(comment!==null) return moderate('reject',{teacher_comment:comment}); },true),
+          add(row,button('승인 (학생에게 공개)',()=>moderate('approve'), true),button('반려 (수정 요구)',async()=>{ const comment=await appPrompt('지도 메모 (500자 이내)',{okLabel:'반려하기',danger:true}); if(comment!==null) return moderate('reject',{teacher_comment:comment}); },true),
             button(review.is_exemplary?'모범 해제':'모범 지정',()=>moderate(review.is_exemplary?'unmark_exemplary':'mark_exemplary'),true));
         }
       } catch(error) { empty(rows,error.message); }

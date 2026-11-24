@@ -747,7 +747,7 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
             await api('peer-review-moderate', { review_id: r.id, action: 'approve' });
             notice('피드백을 승인하여 학생에게 공개했습니다.');
             draw();
-          }));
+          }, true));
         }
         if (r.status !== 'rejected') {
           actions.append(button('반려 (수정 요구)', async () => {
