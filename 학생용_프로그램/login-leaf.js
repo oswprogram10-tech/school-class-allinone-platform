@@ -10,6 +10,8 @@
  *   또는 await run.fail(error);  // 카드 안에서 잎이 시들어 떨어지고 안내 + 버튼 두 개.
  *                                // "다시 입력하기"를 누르면 카드가 로그인 입력 화면으로 돌아온다.
  *   옵션: exitScale(성공으로 나가며 잎이 이 배율까지 커진다. 기본 1)
+ *         hour(배경의 낮·밤을 정하는 시각. 기본은 기기 시각, 6시 이상 18시 미만이 낮)
+ *   배경(선 그림)은 login-leaf-scene.js 의 LoginLeafScene 이 있을 때만 깐다. 없어도 로그인은 된다.
  *
  * 응답이 아무리 빨라도 대기 화면은 MIN_WAIT_MS 동안 보여 준다.
  */
@@ -305,6 +307,16 @@
     const stopA = leaf.querySelector('.leaf-login-stop-a');
     const stopB = leaf.querySelector('.leaf-login-stop-b');
 
+    // ---- 선 그림 배경: 큰 카드가 있을 때만(움직임 줄이기·고대비는 없다), LoginLeafScene 이 있을 때만 ----
+    let scene = null;
+    if (big && typeof LoginLeafScene !== 'undefined') {
+      try { scene = LoginLeafScene.build(LoginLeafScene.dayOrNight(opts.hour)); } catch (_) { scene = null; }
+    }
+    if (scene) { stage.append(scene); view.dataset.time = scene.dataset.time; }
+    let sceneAnims = [];
+    let sceneFlow = -1;
+    let sceneStill = false; // 배경 흐름을 멈췄는가 (실패 뒤, 성공해 카드가 덮인 뒤)
+
     // ---- 상태 ----
     let flight = null; // 비행 중인 잎(still이면 없다)
     let phase = 'swap'; // swap → enter → hover → exit | fall → done  (still은 swap → hover)
@@ -325,6 +337,20 @@
       stopB.setAttribute('stop-color', rgb(c[1]));
     }
     setColor(0);
+
+    // 배경이 흐르는 빠르기: 층마다 한 바퀴 도는 CSS 애니메이션의 재생 빠르기로 옮긴다 (0이면 멈춘다)
+    function setFlow(f) {
+      if (!scene) return;
+      const rate = document.hidden || sceneStill ? 0 : Math.max(0, f);
+      if (Math.abs(rate - sceneFlow) < 0.002) return;
+      if (!sceneAnims.length) sceneAnims = [...scene.querySelectorAll('.lls-lyr')].flatMap((l) => (l.getAnimations ? l.getAnimations() : []));
+      if (!sceneAnims.length) return; // 아직 애니메이션이 붙지 않았다 (다음 걸음에 다시)
+      sceneFlow = rate;
+      for (const a of sceneAnims) a.playbackRate = rate;
+      scene.classList.toggle('is-paused', rate === 0 && (document.hidden || sceneStill));
+    }
+    const onVisibility = () => { sceneFlow = -1; setFlow(flight ? flight.scroll : 0); };
+    if (scene) document.addEventListener('visibilitychange', onVisibility);
 
     function stageBox() {
       if (big) {
@@ -381,7 +407,12 @@
       flight.H = innerHeight;
       place(stepFlight(flight, dt, stageBox()));
       phase = flight.phase;
-      if (phase === 'fall') setColor(flight.wither);
+      setFlow(flight.scroll);
+      if (phase === 'fall') {
+        setColor(flight.wither);
+        if (scene && !scene.classList.contains('is-wilted')) scene.classList.add('is-wilted');
+        if (flight.scroll === 0) sceneStill = true; // 풍경이 멈추면 작은 움직임(초롱·새·갈대)도 함께 멈춘다
+      }
       if (phase === 'exit' && flight.exitDone) { phase = 'done'; finishPhase?.(); return; }
       if (phase === 'fall' && flight.fallDone) {
         phase = 'done';
@@ -428,8 +459,10 @@
         leaf.classList.add('is-still');
       } else {
         sizeLeaf();
+        if (scene) host.classList.add('has-scene'); // 배경이 카드를 덮으므로 카드 뒤 흐림은 필요 없다
         expandBig();
         flight = createFlight(innerWidth, innerHeight, stageBox(), { exitScale: opts.exitScale });
+        setFlow(0);
         phase = 'enter';
         place(flight.out);
         lastNow = performance.now();
@@ -495,9 +528,13 @@
       cancelAnimationFrame(raf);
       removeEventListener('resize', onResize);
       document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('visibilitychange', onVisibility);
+      scene?.remove();
+      scene = null;
+      sceneAnims = [];
       view.remove();
       leaf.remove();
-      host.classList.remove('leaf-login-host', 'is-leaving-form', 'is-busy', 'is-expanding', 'is-plain', 'is-big');
+      host.classList.remove('leaf-login-host', 'is-leaving-form', 'is-busy', 'is-expanding', 'is-plain', 'is-big', 'has-scene');
       for (const k of HOST_STYLE_KEYS) host.style[k] = savedStyle[k];
       holder?.remove();
       holder = null;
@@ -523,6 +560,8 @@
         Object.assign(host.style, { top: '0px', left: '0px', width: '100vw', height: '100vh', borderRadius: '0' });
         host.classList.add('is-expanding');
         await Promise.all([exit, wait(FILL_MS)]);
+        sceneStill = true; // 카드가 화면을 덮었으니 배경은 더 흐르지 않는다 (치우는 것은 run.close)
+        setFlow(0);
         leaf.remove();
       },
       /** 실패: 카드 안에서 시들어 떨어진 뒤 안내와 버튼 두 개를 보여 준다. */

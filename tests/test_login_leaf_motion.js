@@ -216,3 +216,88 @@ test('login-leaf.css lays out the big card without touching the still layout', (
   assert.ok(/\.leaf-login-host\.is-big \.leaf-login-result \{[^}]*min\(420px/.test(css));
   assert.ok(/\.leaf-login-host\.is-big \.leaf-login-label \{[^}]*bottom/.test(css));
 });
+
+// ---- LEAF-3: 선 그림 배경 ----
+const Scene = load('학생용_프로그램/login-leaf-scene.js').LoginLeafScene;
+
+test('dayOrNight: 6 <= hour < 18 is day (same boundary as the 3D meadow sun)', () => {
+  assert.equal(Scene.dayOrNight(5.9), 'night');
+  assert.equal(Scene.dayOrNight(6), 'day');
+  assert.equal(Scene.dayOrNight(12), 'day');
+  assert.equal(Scene.dayOrNight(17.9), 'day');
+  assert.equal(Scene.dayOrNight(18), 'night');
+  assert.equal(Scene.dayOrNight(0), 'night');
+  assert.equal(Scene.dayOrNight(23.99), 'night');
+  assert.equal(Scene.dayOrNight(30), 'day'); // 30h wraps to 6h of the next day
+  assert.ok(['day', 'night'].includes(Scene.dayOrNight()));
+  assert.ok(['day', 'night'].includes(Scene.dayOrNight('x')));
+});
+
+test('dayOrNight agrees with the meadow sun elevation formula away from the exact boundaries', () => {
+  for (let h = 0; h < 24; h += 0.25) {
+    if (h === 6 || h === 18) continue;
+    const elev = 60 * Math.sin(Math.PI * (h - 6) / 12);
+    assert.equal(Scene.dayOrNight(h), elev >= 0 ? 'day' : 'night', 'hour ' + h);
+  }
+});
+
+test('scene drawing is deterministic and has six flowing layers', () => {
+  const a = Scene._test.stats();
+  const b = Scene._test.stats();
+  assert.equal(JSON.stringify(a), JSON.stringify(b));
+  assert.equal(a.layers, 6);
+  assert.ok(a.uniqueShapes > 150 && a.domShapes < 1000, JSON.stringify(a));
+  assert.equal(Scene._test.layers().lyrs.map((l) => l.name).join(','), 'cloud,ridge,village,river,fore,wind');
+  assert.equal(Scene._test.layers().lyrs.map((l) => l.inner).join(''), Scene._test.layers().lyrs.map((l) => l.inner).join(''));
+});
+
+test('the new file defines no el() helper and the line-art classes match the css', () => {
+  const src = read('학생용_프로그램/login-leaf-scene.js');
+  assert.ok(!/function el\b|\bel\s*=\s*\(/.test(src));
+  assert.ok(!/\bel\(/.test(src));
+  const css = read('학생용_프로그램/login-leaf.css');
+  const used = new Set();
+  for (const l of Scene._test.layers().lyrs) for (const m of l.inner.matchAll(/class="([^"]+)"/g)) used.add(m[1]);
+  for (const cls of used) assert.ok(css.includes('.lls-scene svg .' + cls), 'css rule for .' + cls);
+});
+
+test('css: colors live in --lls-* variables at the top; the scene uses no filter and animates only transform/opacity', () => {
+  const css = read('학생용_프로그램/login-leaf.css');
+  const firstRule = css.slice(css.indexOf('.lls-scene, .leaf-login-view[data-time="day"]'), css.indexOf('.lls-scene[data-time="night"]'));
+  assert.ok(css.indexOf('--lls-bg') < css.indexOf('.leaf-login-host.is-leaving-form'), 'variables come before the other rules');
+  assert.ok(firstRule.includes('--lls-ink') && firstRule.includes('--lls-paper'));
+  const sceneCss = css.slice(css.indexOf('.leaf-login-host.has-scene'), css.indexOf('/* 배경 위의 글자'));
+  assert.ok(!/(^|[^-])filter\s*:/m.test(sceneCss) && !sceneCss.includes('backdrop-filter: blur'));
+  const keyframes = [...sceneCss.matchAll(/@keyframes lls-[\w-]+ \{([\s\S]*?\})\s*\}/g)].map((m) => m[1]);
+  assert.ok(keyframes.length >= 7);
+  for (const k of keyframes) assert.ok(!/(left|top|width|height|margin)\s*:/.test(k), k);
+  assert.ok(sceneCss.includes('translate3d(-50%, 0, 0)'));
+});
+
+test('essay.html (teacher) loads the scene before login-leaf.js; no other page loads either', () => {
+  const teacher = read('교사용_프로그램/essay.html');
+  const a = teacher.indexOf('login-leaf-scene.js');
+  const b = teacher.indexOf('login-leaf.js');
+  assert.ok(a > 0 && b > a, 'scene file comes first');
+  assert.ok(teacher.includes('<script defer src="/학생용_프로그램/login-leaf-scene.js"></script>'));
+  const pages = [];
+  for (const dir of ['학생용_프로그램', '교사용_프로그램', 'cloud/site']) {
+    for (const name of fs.readdirSync(path.join(root, dir))) if (name.endsWith('.html')) pages.push(dir + '/' + name);
+  }
+  assert.ok(pages.length > 3);
+  for (const page of pages) {
+    if (page === '교사용_프로그램/essay.html') continue;
+    const html = read(page);
+    assert.ok(!html.includes('login-leaf'), page + ' must not load the teacher login leaf');
+  }
+});
+
+test('login-leaf.js builds the scene only for the big card and works without LoginLeafScene', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  assert.ok(src.includes("big && typeof LoginLeafScene !== 'undefined'"));
+  assert.ok(src.includes('LoginLeafScene.dayOrNight(opts.hour)'));
+  assert.ok(/try \{ scene = LoginLeafScene\.build/.test(src));
+  assert.ok(src.includes("document.removeEventListener('visibilitychange', onVisibility)"));
+  assert.ok(src.includes('scene?.remove()'));
+  assert.ok(src.includes('document.hidden'));
+});
