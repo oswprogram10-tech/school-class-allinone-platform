@@ -266,6 +266,16 @@ function gradientColor(v, out) {
   const i = Math.floor(v); return out.copy(GRADIENT[i]).lerp(GRADIENT[i + 1], v - i);
 }
 
+// colour: height gradient (grad(q) = 0 at the bottom .. 1 at the top), a few stray sparks, `pal` details
+function colorize(out, grad) {
+  for (const q of out) {
+    const r = Math.random();
+    if (q.pal) tmp.set(pickPal(PAL[q.pal]));
+    else if (r < 0.12) tmp.set(ACCENTS[(Math.random() * ACCENTS.length) | 0]);
+    else gradientColor(grad(q) + (Math.random() - .5) * 0.18, tmp);
+    q.c = [tmp.r, tmp.g, tmp.b];
+  }
+}
 const SIZE = 512, CX = 256, CY = 262, SCALE = 4.4 / 312, STEP = 4.2 / Math.SQRT2;
 const tmp = new THREE.Color();
 function sample(parts) {
@@ -292,17 +302,116 @@ function sample(parts) {
       out.push({x:(jx - CX) * SCALE, y:-(jy - CY) * SCALE, z, py:jy, pal:p.pal, sway:p.sway ? 1 : 0});
     }
   }
-  for (const q of out) {                                  // colour: height gradient, a few stray sparks
-    const r = Math.random();
-    if (q.pal) tmp.set(pickPal(PAL[q.pal]));
-    else if (r < 0.12) tmp.set(ACCENTS[(Math.random() * ACCENTS.length) | 0]);
-    else gradientColor((bottom - q.py) / (bottom - top) + (Math.random() - .5) * 0.18, tmp);
-    q.c = [tmp.r, tmp.g, tmp.b];
-  }
+  colorize(out, q => (bottom - q.py) / (bottom - top));
   return out;
 }
-const sets = SHAPES.map(sample);
-const NS = Math.max(...sets.map(s => s.length));
+
+// ---- 3b. Real 3D shapes: parts (three.js geometry) -> points on their surface --------------
+// surface(fn, nu, nv): fn(u, v) -> [x, y, z] over u, v in [0,1], as a triangle soup (bent pages, leaves, flags)
+function surface(fn, nu, nv) {
+  const P = []; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(fn(i / nu, j / nv));
+  const at = (i, j) => P[i * (nv + 1) + j], arr = [];
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    arr.push(...at(i, j), ...at(i + 1, j), ...at(i, j + 1), ...at(i + 1, j), ...at(i + 1, j + 1), ...at(i, j + 1));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr), 3));
+  return g;
+}
+// sampleModel(parts, count): `count` points on the parts' surfaces. A part gets a share proportional to
+// area * boost; inside a part a triangle is chosen by cumulative area (binary search), then a uniform point
+// in it (same idea as three.js' MeshSurfaceSampler, r128 has no examples bundle).
+function sampleModel(parts, count) {
+  const tris = parts.map(p => {
+    const g = p.geo.index ? p.geo.toNonIndexed() : p.geo, a = g.attributes.position.array, n = a.length / 9;
+    const cum = new Float32Array(n); let sum = 0;
+    for (let i = 0; i < n; i++) {
+      const o = i * 9, ux = a[o + 3] - a[o], uy = a[o + 4] - a[o + 1], uz = a[o + 5] - a[o + 2],
+            vx = a[o + 6] - a[o], vy = a[o + 7] - a[o + 1], vz = a[o + 8] - a[o + 2];
+      sum += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); cum[i] = sum;
+    }
+    if (g !== p.geo) g.dispose(); p.geo.dispose();
+    return {a, cum, sum, n};
+  });
+  const weight = parts.map((p, k) => tris[k].sum * (p.boost || 1)), total = weight.reduce((x, y) => x + y, 0);
+  const out = []; let given = 0, acc = 0;
+  parts.forEach((p, k) => {
+    acc += weight[k]; const upto = k === parts.length - 1 ? count : Math.round(count * acc / total);
+    const {a, cum, sum, n} = tris[k];
+    for (; given < upto; given++) {
+      const r = Math.random() * sum; let lo = 0, hi = n - 1;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < r) lo = m + 1; else hi = m; }
+      const o = lo * 9, s1 = Math.sqrt(Math.random()), r2 = Math.random(), w0 = 1 - s1, w1 = s1 * (1 - r2), w2 = s1 * r2;
+      const y = w0 * a[o + 1] + w1 * a[o + 4] + w2 * a[o + 7];
+      out.push({x:w0 * a[o] + w1 * a[o + 3] + w2 * a[o + 6], y, z:w0 * a[o + 2] + w1 * a[o + 5] + w2 * a[o + 8],
+                py:y, pal:p.pal, sway:p.sway ? 1 : 0});
+    }
+  });
+  return out;
+}
+// pose(points, rx, ry): bake the model's resting attitude (turn about y, then tilt about x)
+function pose(pts, rx, ry) {
+  const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+  for (const q of pts) {
+    const x = q.x * cy + q.z * sy, z = -q.x * sy + q.z * cy;
+    const y = q.y * cx - z * sx; q.z = q.y * sx + z * cx; q.x = x; q.y = q.py = y;
+  }
+  return pts;
+}
+const NS_3D = 16000;                                       // 3D shapes get exactly this many points (2D max was ~15960)
+
+// hero (screen 1): an open book with a sprout. Units = the old mark's, y up, z towards the viewer.
+function heroModel() {
+  const Y0 = -1.15, T = 40 * Math.PI / 180, sT = Math.sin(T), cT = Math.cos(T);
+  const W = 1.8, D = 0.65;                                          // half page width, half page depth
+  const h = s => 0.62 * Math.sqrt(s) * (1.15 - 0.4 * s);            // pages rise steeply from the spine: a V valley
+  const thick = s => 0.08 + 0.14 * Math.min(1, s);                  // page block: thin at the spine, 0.22 at the edge
+  const pt = (x, d, dy) => [x, Y0 + h(Math.abs(x) / W) + d * sT + (dy || 0), -d * cT];
+  const parts = [];
+  for (const side of [-1, 1]) {
+    const x = u => side * W * u;                                    // u: 0 at the spine .. 1 at the outer edge
+    parts.push({geo:surface((u, v) => pt(x(u), -D + 2 * D * v), 24, 10)});                    // page top
+    for (let k = 0; k < 5; k++) {                                   // paper edges as 5 thin bands with gaps (stacked pages)
+      const dy = (t, v) => -(k + 0.4 * v) * t / 5;
+      parts.push({geo:surface((u, v) => pt(x(1), -D + 2 * D * u, dy(thick(1), v)), 10, 1), boost:0.4});   // outer
+      parts.push({geo:surface((u, v) => pt(x(u), -D, dy(thick(u), v)), 24, 1), boost:0.4});             // front
+    }
+    for (const d of [-0.2, 0.2])                                                              // lines of text
+      parts.push({geo:surface((u, v) => pt(x(0.22 + 0.58 * u), d - 0.035 + 0.07 * v, 0.02), 12, 1), pal:'spark', boost:2.5});
+    parts.push({geo:surface((u, v) => pt(side * 1.92, -0.77 + 1.54 * u, -(thick(1) + 0.03 + 0.04 * v)), 10, 1), boost:0.6});   // cover edge
+  }
+  // cover: a separate sheet 0.03 under the page block, sticking out 0.12 past it
+  parts.push({geo:surface((u, v) => { const x = -1.92 + 3.84 * u; return pt(x, -0.77 + 1.54 * v, -(thick(Math.abs(x) / W) + 0.03)); }, 40, 10), boost:0.6});
+  parts.push({geo:new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, -1.15, 0),
+    new THREE.Vector3(0.06, -0.55, 0.03), new THREE.Vector3(-0.05, 0.25, 0), new THREE.Vector3(0, 0.75, 0)]), 24, 0.07, 8),
+    sway:1, boost:1.5});
+  for (const side of [-1, 1]) {                                     // leaves: rolled to face the viewer, folded along the vein, drooping, twisted
+    const A = 35 * Math.PI / 180, L = 1.35;
+    const dir = new THREE.Vector3(side * Math.cos(A), Math.sin(A), -side * 0.25).normalize();
+    const lat = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
+    const nrm = new THREE.Vector3().crossVectors(lat, dir).normalize();
+    if (nrm.y < 0) nrm.negate();
+    parts.push({geo:surface((u, v) => {
+      const l = 2 * v - 1, w = 0.42 * Math.pow(Math.sin(Math.PI * u), 0.8), th = side * 1.0 + 0.5 * u, c = Math.cos(th), sn = Math.sin(th);
+      const la = lat.clone().multiplyScalar(c).addScaledVector(nrm, sn), no = nrm.clone().multiplyScalar(c).addScaledVector(lat, -sn);
+      return new THREE.Vector3(0, 0.75, 0).addScaledVector(dir, L * u).addScaledVector(la, l * w)
+        .addScaledVector(no, 0.18 * Math.abs(l) * w).add(new THREE.Vector3(0, -0.25 * u * u, 0)).toArray();
+    }, 20, 8), sway:1, boost:1.3});
+  }
+  return parts;
+}
+const MODELS = [heroModel];                                // 3D shapes, one per screen that uses one
+const MODEL_FOR_SHAPE = {0: 0};                            // 2D SHAPES index -> MODELS index
+const MODEL_POSE = [[0.30, -0.45]];                        // resting attitude per model: tilt down, turn
+function buildModel(k) {
+  const pts = pose(sampleModel(MODELS[k](), NS_3D), ...MODEL_POSE[k]);
+  let lo = 1e9, hi = -1e9; for (const q of pts) { lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
+  colorize(pts, q => (q.y - lo) / (hi - lo));
+  return pts;
+}
+const sets = SHAPES.map((s, k) => k in MODEL_FOR_SHAPE ? null : sample(s));
+const NS = Math.max(NS_3D, ...sets.filter(Boolean).map(s => s.length));
+sets.forEach((s, k) => { if (!s) sets[k] = buildModel(MODEL_FOR_SHAPE[k]); });
 sets.forEach(s => {
   const base = s.length;
   while (s.length < NS) { const q = s[(Math.random() * base) | 0];
@@ -349,7 +458,9 @@ for (let i = 0; i < N; i++) {
   angle[i] = Math.random() * Math.PI * 2;
   spin[i] = (Math.random() - .5) * 0.3;
   fill[i] = Math.random() < (dust ? 0.05 : 0.12) ? 1 : 0;
-  alpha[i] = dust ? 0.45 : 0.92;
+  // dust keeps its old brightness: the depth fade got steeper (for the shapes), so lift far dust to match
+  const dz = 9 - target[0].pos[i * 3 + 2], fadeOld = Math.min(1, Math.max(0.3, 1.2 - (dz - 7) * 0.14)), fadeNew = Math.min(1, Math.max(0.3, 1.25 - (dz - 8) * 0.35));
+  alpha[i] = dust ? Math.min(1, 0.45 * fadeOld / fadeNew) : 0.92;
   delay[i] = dust ? 0 : 0.28 * (i / NS) + Math.random() * 0.14;   // a soft left-to-right wave
   const a = Math.random() * Math.PI * 2, b = (Math.random() - .5) * Math.PI, m = 0.3 + Math.random() * 1.1;
   arc.set([Math.cos(a) * Math.cos(b) * m, Math.sin(b) * m, Math.sin(a) * Math.cos(b) * m], i * 3);
@@ -378,7 +489,7 @@ const mat = new THREE.ShaderMaterial({
       gl_Position = projectionMatrix * mv;
       gl_PointSize = clamp(uScale * size / -mv.z, 1.0, 64.0);
       vColor = color; vAngle = angle; vFill = fill;
-      vAlpha = alpha * uDim * clamp(1.2 - (-mv.z - 7.0) * 0.14, 0.3, 1.0);
+      vAlpha = alpha * uDim * clamp(1.25 - (-mv.z - 8.0) * 0.35, 0.3, 1.0);
     }`,
   fragmentShader:`
     varying vec3 vColor; varying float vAngle, vFill, vAlpha;
@@ -503,7 +614,7 @@ function frame(now) {
   const wantDim = STAGE[shape].dim * (mobile && STAGE[shape].dim < 1 ? 0.5 : 1);   // text sits on top on phones
   dim += (wantDim - dim) * glide; mat.uniforms.uDim.value = dim;
   if (!reduce) {
-    group.rotation.y = Math.sin(t * 0.17) * 0.38;
+    group.rotation.y = Math.sin(t * 0.17) * 0.5;
     group.rotation.x = Math.sin(t * 0.13) * 0.05;
   }
   const morphing = morph < 1;
