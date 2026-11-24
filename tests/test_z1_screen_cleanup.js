@@ -25,14 +25,31 @@ class Node {
   constructor(tag) { this.tag = tag; this.children = []; this.className = ''; this.textContent = ''; this.classList = { add: () => {} }; }
   append(...items) { this.children.push(...items); }
   replaceChildren(...items) { this.children = items; }
+  setAttribute(key, value) { (this.attrs ||= {})[key] = String(value); }
+  getAttribute(key) { return this.attrs && key in this.attrs ? this.attrs[key] : null; }
+  addEventListener() {}
 }
 
-function externalHarness() {
+
+// The real catalog and apps.js in their own context (no #apps-list, so init() never runs).
+function realApps(catalog) {
+  const appsContext = vm.createContext({ console, URL, document: { getElementById: () => null, createElement: tag => new Node(tag) } });
+  appsContext.window = appsContext;
+  if (catalog) appsContext.THINK_GROW_APP_CATALOG = catalog;
+  else vm.runInContext(read('cloud/site/apps-catalog.js'), appsContext);
+  vm.runInContext(read('cloud/site/apps.js'), appsContext);
+  return appsContext.ThinkGrowApps;
+}
+const walk = (node, out = []) => { out.push(node); (node.children || []).forEach(child => walk(child, out)); return out; };
+const textOf = node => walk(node).map(item => item.textContent || '').join(' ');
+const appsCard = state => state.shellNodes[0].children.find(child => child.title === '학교에서 함께 쓰는 앱');
+
+function externalHarness(options = {}) {
   const calls = [];
   const state = { panelCalls: [], watchers: [], classId: 'c7', cleanups: 0, shells: [], shellNodes: [], navigations: [] };
   const context = vm.createContext({
     document: { createElement: tag => new Node(tag), head: { append() {} } },
-    window: {},
+    window: options.window || {},
     console,
     URLSearchParams,
     teacherNavGroups: () => [{ id: 'prepare', items: [{ view: 'curriculum' }] }, { id: 'class', items: [] }],
@@ -135,6 +152,85 @@ test('MENU-M8: no class selected at the start still draws the apps card', async 
   context.classId = '';
   await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
   assert.deepEqual(cardTitles(state.shellNodes[0]), ['학급 외부 수업 링크', '학교에서 함께 쓰는 앱']);
+});
+
+test('MENU-M15: with ThinkGrowApps the apps card draws teacher app cards and no list button', async () => {
+  const { context, state } = externalHarness({ window: { ThinkGrowApps: realApps() } });
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  const apps = appsCard(state);
+  const nodes = walk(apps);
+  assert.ok(apps.children.some(child => child.textContent === '학교에서 함께 쓰는 다른 앱입니다. 앱은 새 탭에서 열리고, 이용 권한은 각 앱에서 다시 확인합니다.'));
+  assert.ok(!nodes.some(node => node.tag === 'button' && node.label === '앱 목록 열기'));
+  const cards = nodes.filter(node => node.tag === 'article');
+  assert.equal(cards.length, 1, 'only the teacher app, not the school-admin one');
+  assert.ok(textOf(cards[0]).length > 0);
+  assert.ok(!textOf(apps).includes('b21-school-operations'));
+  assert.ok(nodes.some(node => node.className === 'app-grid'));
+  assert.ok(nodes.every(node => node.id !== 'apps-list'));
+});
+
+test('MENU-M15: the open link is a new-tab HTTPS link taken from the catalog', async () => {
+  const api = realApps();
+  const { context, state } = externalHarness({ window: { ThinkGrowApps: api } });
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  const links = walk(appsCard(state)).filter(node => node.tag === 'a');
+  assert.equal(links.length, 1);
+  const teacherApp = api.catalog().apps.find(app => app.eligibleRoles.includes('teacher'));
+  assert.equal(links[0].getAttribute('href'), api.validateEntryUrl(teacherApp.entryUrl));
+  assert.match(links[0].getAttribute('href'), /^https:\/\//);
+  assert.equal(links[0].getAttribute('target'), '_blank');
+  assert.match(links[0].getAttribute('rel'), /noopener/);
+});
+
+test('MENU-M15: no teacher app shows the empty message', async () => {
+  const catalog = { version: 1, apps: [{ id: 'x', code: 'X', name: '관리 앱', audience: '관리자', eligibleRoles: ['school_admin'], status: 'available', entryUrl: 'https://x.example.org/' }] };
+  const { context, state } = externalHarness({ window: { ThinkGrowApps: realApps(catalog) } });
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  const apps = appsCard(state);
+  assert.ok(textOf(apps).includes('이 계정으로 지금 이용할 수 있는 앱이 없습니다.'));
+  assert.equal(walk(apps).filter(node => node.tag === 'article').length, 0);
+});
+
+test('MENU-M15: without ThinkGrowApps (or with a broken one) the old note and button stay', async () => {
+  const broken = { renderApps() { throw new Error('boom'); }, catalog: () => ({ version: 1, apps: [] }) };
+  for (const win of [{}, { ThinkGrowApps: broken }, { ThinkGrowApps: { renderApps() {}, catalog: () => ({ version: 0, apps: [] }) } }]) {
+    const { context, state } = externalHarness({ window: win });
+    await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+    assert.deepEqual(cardTitles(state.shellNodes[0]), ['학급 외부 수업 링크', '학교에서 함께 쓰는 앱']);
+    const apps = appsCard(state);
+    const open = apps.children.find(child => child.tag === 'button' && child.label === '앱 목록 열기');
+    assert.ok(open);
+    open.action();
+    assert.deepEqual(state.navigations, ['/apps.html']);
+    assert.ok(!walk(apps).some(node => node.className === 'app-grid'));
+  }
+});
+
+test('MENU-M15: app cards survive no class and a redraw of the links card', async () => {
+  const { context, state } = externalHarness({ window: { ThinkGrowApps: realApps() } });
+  context.classId = '';
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  const apps = appsCard(state);
+  assert.equal(walk(apps).filter(node => node.tag === 'article').length, 1);
+  await state.watchers[0]('c9');
+  await state.watchers[0]('');
+  assert.equal(appsCard(state), apps);
+  assert.equal(walk(apps).filter(node => node.tag === 'article').length, 1);
+});
+
+test('MENU-M15: the module style scopes every app-card selector under .external-links-apps', () => {
+  const styleText = externalSource.slice(externalSource.indexOf('style.textContent = `') + 21, externalSource.indexOf('`;', externalSource.indexOf('style.textContent = `')));
+  const rules = styleText.split('}').map(rule => rule.split('{')[0].trim()).filter(Boolean);
+  const appRules = rules.filter(selector => /\.(app-|empty-state)/.test(selector));
+  assert.ok(appRules.length >= 15);
+  for (const selector of appRules) {
+    for (const part of selector.split(',')) assert.ok(part.trim().startsWith('.external-links-apps '), part);
+  }
+  assert.ok(!/(^|[\s,}])(:root|body|\*|a|\.panel|\.status|\.pill)\s*[{,]/.test(styleText));
+  assert.ok(!/#[0-9a-fA-F]{3,8}|rgba?\(/.test(styleText));
+  assert.match(styleText, /\.external-links-apps \.app-open\{[^}]*min-height:44px/);
+  assert.match(styleText, /minmax\(min\(280px,100%\),1fr\)/);
+  assert.doesNotMatch(externalSource, /['"]apps-list['"]/);
 });
 
 test('TEACHER_NAV_LAYOUT places the new entries', () => {

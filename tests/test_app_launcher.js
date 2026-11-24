@@ -492,6 +492,23 @@ function response(status, body) {
     assert.doesNotMatch(html, /학생 화면<\/a>/);
   });
 
+  await test('MENU-M15: only the teacher bundle carries the app scripts, before the external links module', () => {
+    const prepare = fs.readFileSync(path.join(root, 'scripts/firebase_prepare.py'), 'utf8').replace(/\r\n/g, '\n');
+    const start = prepare.indexOf('def essay_bundle');
+    const bundle = prepare.slice(start, prepare.indexOf('\ndef ', start + 1));
+    const block = '    if teacher:\n        modules.append({"path": "/apps-catalog.js"';
+    assert.ok(bundle.includes(block), 'catalog is added inside an if teacher: block');
+    const catalogAt = bundle.indexOf('"/apps-catalog.js"');
+    const appsAt = bundle.indexOf('"/apps.js"');
+    const externalAt = bundle.indexOf('"/cloud-external-links-ui.js"');
+    assert.ok(catalogAt > 0 && catalogAt < appsAt && appsAt < externalAt);
+    assert.equal(bundle.split('"/apps.js"').length, 2);
+    assert.equal(bundle.split('"/apps-catalog.js"').length, 2);
+    const between = bundle.slice(appsAt, externalAt).split('\n');
+    assert.equal(between.length, 2, 'the next line after apps.js is the external links module');
+    assert.ok(between[1].startsWith('    modules.append('), 'external links module is outside if teacher:');
+  });
+
   await test('hosting prepare keeps the app files and bundles the cloud launcher', () => {
     const prepare = fs.readFileSync(path.join(root, 'scripts/firebase_prepare.py'), 'utf8');
     assert.match(prepare, /\/cloud-app-launcher-ui\.js/);

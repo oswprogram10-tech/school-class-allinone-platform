@@ -26,6 +26,28 @@
     .external-links .x-chips{display:flex;gap:6px;flex-wrap:wrap}
     .external-links .x-empty{color:var(--tg-text-muted);font-size:13px}
     .external-links button.x-danger{color:var(--tg-danger)}
+
+    .external-links-apps .app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+    .external-links-apps .app-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);box-shadow:none;color:var(--tg-text)}
+    .external-links-apps .app-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .external-links-apps .app-card h3{margin:0;font-size:19px;letter-spacing:-0.01em;color:var(--tg-text)}
+    .external-links-apps .app-summary{margin:0;color:var(--tg-text);font-size:15px}
+    .external-links-apps .app-detail{margin:0;color:var(--tg-text-muted);font-size:14px}
+    .external-links-apps .app-status{flex:none;padding:4px 10px;border-radius:var(--tg-radius-pill);font-size:12px;font-weight:700;white-space:nowrap}
+    .external-links-apps .app-status-planned{color:var(--tg-warning);background:var(--tg-warning-soft)}
+    .external-links-apps .app-status-available{color:var(--tg-accent-text);background:var(--tg-accent-soft)}
+    .external-links-apps .app-status-paused{color:var(--tg-danger);background:var(--tg-danger-soft)}
+    .external-links-apps .app-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:2px 0 0;font-size:14px}
+    .external-links-apps .app-meta dt{color:var(--tg-text-muted)}
+    .external-links-apps .app-meta dd{margin:0;color:var(--tg-text)}
+    .external-links-apps .app-note{margin:0;padding:10px 12px;border-radius:var(--tg-radius-sm);background:var(--tg-surface);border:1px solid var(--tg-line);color:var(--tg-text-muted);font-size:13px}
+    .external-links-apps .app-boundary{margin:0;color:var(--tg-text-muted);font-size:13px}
+    .external-links-apps .app-action{display:grid;gap:6px;margin-top:auto;padding-top:6px}
+    .external-links-apps .app-open{display:inline-flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;padding:10px 18px;border:1px solid var(--tg-accent);border-radius:var(--tg-radius-pill);background:var(--tg-accent);color:var(--tg-on-accent);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+    .external-links-apps .app-open:hover{filter:brightness(1.06)}
+    .external-links-apps .app-open-disabled{background:var(--tg-surface-2);border-color:var(--tg-line);color:var(--tg-text-muted);cursor:not-allowed}
+    .external-links-apps .app-action-note{margin:0;color:var(--tg-text-muted);font-size:13px}
+    .external-links-apps .empty-state{display:grid;gap:12px;margin:0;padding:20px;border:1px dashed var(--tg-line-strong);border-radius:var(--tg-radius);background:var(--tg-surface);color:var(--tg-text-muted)}
   `;
   document.head?.append(style);
 
@@ -131,8 +153,23 @@
     // Its own card: drawTeacher() redraws only the body above, so this one is never wiped.
     const apps = card(content, '학교에서 함께 쓰는 앱');
     apps.classList.add('external-links-apps');
-    help(apps, "학교에서 함께 쓰는 다른 앱은 앱 목록에서 엽니다. 앱 목록 맨 위의 '교사 화면으로 돌아가기'로 돌아올 수 있습니다.");
-    apps.append(button('앱 목록 열기', () => navigateTo('/apps.html'), true));
+    const appsFallback = () => {
+      help(apps, "학교에서 함께 쓰는 다른 앱은 앱 목록에서 엽니다. 앱 목록 맨 위의 '교사 화면으로 돌아가기'로 돌아올 수 있습니다.");
+      apps.append(button('앱 목록 열기', () => navigateTo('/apps.html'), true));
+    };
+    try {
+      const appsApi = window.ThinkGrowApps;
+      if (!appsApi || typeof appsApi.renderApps !== 'function' || typeof appsApi.catalog !== 'function') throw new Error('apps');
+      const catalog = appsApi.catalog();
+      if (!catalog || !catalog.version || !Array.isArray(catalog.apps)) throw new Error('apps');
+      // No id on purpose: apps.js starts its own page when an #apps-list exists.
+      const grid = el('div', null, {className: 'app-grid'});
+      appsApi.renderApps(document, grid, {role: 'teacher'}, catalog.apps);
+      help(apps, '학교에서 함께 쓰는 다른 앱입니다. 앱은 새 탭에서 열리고, 이용 권한은 각 앱에서 다시 확인합니다.');
+      apps.append(grid);
+    } catch (error) {
+      appsFallback();
+    }
     const draw = async id => {
       body.replaceChildren();
       if (!id) { empty(body, '위쪽에서 학급을 골라 주세요.'); return; }

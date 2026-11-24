@@ -153,6 +153,9 @@ def essay_bundle(root, teacher):
             module["source"] = module["source"].replace("window.classId", "classId").replace("window.assignments", "assignments")
     modules.append({"path": "/cloud-learning-ui.js", "source": (root / "cloud/site/cloud-learning-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-class-points-ui.js", "source": (root / "cloud/site/cloud-class-points-ui.js").read_text(encoding="utf-8")})
+    if teacher:
+        modules.append({"path": "/apps-catalog.js", "source": (root / "cloud/site/apps-catalog.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/apps.js", "source": (root / "cloud/site/apps.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-external-links-ui.js", "source": (root / "cloud/site/cloud-external-links-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-app-launcher-ui.js", "source": (root / "cloud/site/cloud-app-launcher-ui.js").read_text(encoding="utf-8")})
     if teacher:
