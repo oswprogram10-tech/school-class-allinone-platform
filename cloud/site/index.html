@@ -366,8 +366,10 @@ function paperModel() {
   const zAt = (u, v) => bend(u) + 0.9 * Math.pow(curl(u, v), 2);   // paper surface height
   const yAt = (u, v) => Y(v) + 0.25 * Math.pow(curl(u, v), 2);
   const parts = [{geo:surface((u, v) => [X(u), yAt(u, v), zAt(u, v)], 26, 34)}];
-  for (const [dx, dy, dz] of [[0.08, -0.06, -0.09], [0.16, -0.12, -0.18]])                  // two sheets stacked behind
-    parts.push({geo:surface((u, v) => [X(u) + dx, Y(v) + dy, bend(u) + dz], 26, 34), boost:0.45});
+  const CB = new THREE.BoxGeometry(3.0, 3.8, 0.14).translate(0, 0.12, -0.19);                 // clipboard behind the sheet
+  parts.push({geo:CB, pal:'deep', boost:0.9});
+  parts.push({geo:new THREE.BoxGeometry(1.1, 0.32, 0.3).scale(0.65, 0.65, 0.65).translate(0, 1.95, 0.0), pal:'white', boost:1.6});   // clip base
+  parts.push({geo:new THREE.TorusGeometry(0.22, 0.05, 8, 24).scale(0.65, 0.65, 0.65).translate(0, 2.11, 0.0), pal:'white', boost:1.6});  // clip ring
   const flat = (x, y) => [x, y, bend((x + 1.3) / 2.6) + 0.06];            // folded corner: lies on the flat part
   parts.push({geo:new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(
     new Float32Array([...flat(0.85, 1.7), ...flat(1.3, 1.25), ...flat(0.85, 1.25)]), 3)), pal:'white', boost:1.5});
