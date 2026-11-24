@@ -236,6 +236,7 @@ test('teacherTabs: keys and clicks only call onSelect with the target id; the ca
   assert.equal(parent.children[1], out.panel);
   assert.ok(hasClass(out.panel, 'teacher-tabpanel'));
   assert.equal(out.panel.attrs.role, 'tabpanel');
+  assert.ok(hasClass(out.panel, 'workspace-content'), 'panel also gets the direct-child card rules');
   assert.deepEqual(row.children, [out.bar, aside]);
   assert.equal(out.bar.attrs.role, 'tablist');
   assert.equal(out.bar.attrs['aria-label'], '세 갈래');
@@ -381,4 +382,14 @@ test('css: tab styles use tokens only and stay at least 44px tall', () => {
   assert.match(block, /var\(--tg-text-muted\)/);
   assert.match(block, /var\(--tg-focus\)/);
   assert.match(block, /theme-high-contrast \.teacher-tabs/);
+});
+
+test('css: nothing styles .workspace-content on its own except min-width', () => {
+  const rules = [...css.matchAll(/(^|\})\s*([^{}@]*\.workspace-content)\s*\{([^}]*)\}/g)];
+  const alone = rules.filter(m => m[2].split(',').some(sel => /^\s*(body[^ ]*\s+)?(#workspace\s+)?\.workspace-content\s*$/.test(sel)));
+  assert.ok(alone.length >= 1);
+  alone.forEach(m => {
+    const props = m[3].split(';').map(x => x.split(':')[0].trim()).filter(Boolean);
+    assert.deepEqual(plain(props), ['min-width'], m[2]);
+  });
 });

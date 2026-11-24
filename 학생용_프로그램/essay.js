@@ -4591,7 +4591,8 @@ function teacherTabs(parent, {label = '', tabs = [], selected, onSelect, aside} 
   const bar = el('div', null, {className:'teacher-tabs'});
   bar.setAttribute('role', 'tablist');
   bar.setAttribute('aria-label', label);
-  const panel = el('div', null, {className:'teacher-tabpanel'});
+  // Also .workspace-content: essay.css styles cards as direct children of it (see '.workspace-content > section.card').
+  const panel = el('div', null, {className:'teacher-tabpanel workspace-content'});
   panel.id = 'teacher-tabpanel-' + serial;
   panel.setAttribute('role', 'tabpanel');
   const selectedId = tabs.some(tab => tab.id === selected) ? selected : tabs[0]?.id;
