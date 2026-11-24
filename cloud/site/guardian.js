@@ -105,6 +105,9 @@
   const unreadOf = link => (link.messages || []).filter(message => message.sender_role === 'teacher' && !message.guardian_read_at);
   const noticeKey = (link, notice) => link.id + ':' + notice.id;
 
+  // 펼침면 안의 두 면: [왼쪽 면, 오른쪽 면]. 휴대폰에서는 둘이 위아래로 이어지는 블록이다.
+  const pages = panel => [panel.querySelector('.gp-pl'), panel.querySelector('.gp-pr')];
+
   function head(index, titleParts, lede) {
     const box = node('div', null, 'gp-head');
     const idx = node('p', null, 'gp-idx');
@@ -128,7 +131,14 @@
   }
 
   /* ---------- 한 번에 한 메뉴: 메뉴 안 내용을 끝까지 본 뒤 한 번 더 굴리면 다음 메뉴 ---------- */
-  const scroller = () => secs[state.i].firstElementChild;
+  // 960px 이상(PC)에서는 펼친 책: 장마다 왼쪽 면·오른쪽 면이 각자 스크롤 칸이다. 그 아래는 장 하나가 스크롤 칸.
+  const book = window.matchMedia('(min-width: 960px)');
+  const scroller = target => {
+    const sec = secs[state.i];
+    if (!book.matches) return sec.firstElementChild;
+    const near = target instanceof Element ? target.closest('.gp-pl, .gp-pr') : null;
+    return near && sec.contains(near) ? near : sec.querySelector('.gp-pr');
+  };
   const atTop = sc => sc.scrollTop <= 1;
   const atBottom = sc => sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
   let lockUntil = 0, lastWheel = 0, lastInner = 0;
@@ -138,17 +148,26 @@
     const moved = n !== state.i;
     state.i = n;
     document.documentElement.style.setProperty('--gp-i', n);
-    secs.forEach((sec, k) => { sec.inert = k !== n; });
-    if (moved) lockUntil = performance.now() + 750;
+    secs.forEach((sec, k) => { sec.inert = k !== n; sec.classList.toggle('is-open', k === n); });
+    if (moved) {
+      lockUntil = performance.now() + 750;
+      secs[n].querySelectorAll('.gp-pl, .gp-pr').forEach(side => { side.scrollTop = 0; });
+    }
     renderNav();
     history.replaceState(null, '', location.pathname + location.search + '#' + TABS[n]);
     if (focus) setTimeout(() => secs[n].querySelector('h3')?.focus({preventScroll: true}), 60);
   }
 
-  deck.addEventListener('wheel', event => {
+  document.querySelectorAll('[data-turn]').forEach(arrow => {
+    arrow.addEventListener('click', () => goTo(state.i + Number(arrow.dataset.turn), {focus: true}));
+  });
+
+  // 책에서는 책상(책 밖)에서 굴려도 오른쪽 면 기준으로 넘어간다. 휴대폰에서는 지금처럼 덱 위에서만.
+  portal.addEventListener('wheel', event => {
+    if (!book.matches && !deck.contains(event.target)) return;
     if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 2) return;
     const now = performance.now(), gap = now - lastWheel; lastWheel = now;
-    const sc = scroller(), down = event.deltaY > 0;
+    const sc = scroller(event.target), down = event.deltaY > 0;
     if (down ? !atBottom(sc) : !atTop(sc)) { lastInner = now; return; }
     event.preventDefault();
     // 한 동작에 한 메뉴만: 이어지는 관성 휠은 무시
@@ -158,12 +177,18 @@
 
   let touch = null;
   deck.addEventListener('touchstart', event => {
-    const sc = scroller();
+    const sc = scroller(event.target);
     touch = {y: event.touches[0].clientY, x: event.touches[0].clientX, top: atTop(sc), bottom: atBottom(sc)};
   }, {passive: true});
   deck.addEventListener('touchend', event => {
     if (!touch) return;
     const dy = touch.y - event.changedTouches[0].clientY, dx = touch.x - event.changedTouches[0].clientX;
+    if (book.matches) {
+      // 책: 가로로 60px 넘게, 세로보다 1.5배 넘게 밀면 장을 넘긴다(왼쪽으로 밀면 다음 장)
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() > lockUntil) goTo(state.i + (dx > 0 ? 1 : -1));
+      touch = null;
+      return;
+    }
     if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.5 && performance.now() > lockUntil) {
       if (dy > 0 && touch.bottom) goTo(state.i + 1);
       if (dy < 0 && touch.top) goTo(state.i - 1);
@@ -173,7 +198,12 @@
   document.addEventListener('keydown', event => {
     if (portal.hidden || document.querySelector('dialog[open]')) return;
     if (event.target.closest('input, textarea, select, button')) return;
-    const sc = scroller();
+    if (book.matches && !event.altKey && !event.ctrlKey && !event.metaKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      event.preventDefault();
+      goTo(state.i + (event.key === 'ArrowRight' ? 1 : -1), {focus: true});
+      return;
+    }
+    const sc = scroller(document.activeElement);
     if ((event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) && atBottom(sc)) { event.preventDefault(); goTo(state.i + 1, {focus: true}); }
     if ((event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) && atTop(sc)) { event.preventDefault(); goTo(state.i - 1, {focus: true}); }
   });
@@ -194,7 +224,13 @@
         tab.append(count);
       }
     });
-    $('gp-progress-now').textContent = String(state.i + 1).padStart(2, '0');
+    const prev = document.querySelector('.gp-turn.prev'), next = document.querySelector('.gp-turn.next');
+    prev.disabled = state.i === 0;
+    next.disabled = state.i === TABS.length - 1;
+    prev.setAttribute('aria-label', state.i === 0 ? '이전 장' : '이전 장: ' + TAB_NAMES[state.i - 1]);
+    next.setAttribute('aria-label', state.i === TABS.length - 1 ? '다음 장' : '다음 장: ' + TAB_NAMES[state.i + 1]);
+    const now = document.querySelector('.gp-dots-now');
+    now.replaceChildren(node('b', String(state.i + 1).padStart(2, '0')), ' ' + TAB_NAMES[state.i]);
   }
 
   function pickKid(id) {
@@ -263,7 +299,9 @@
   }
 
   function renderHomePanel() {
-    homePanel.replaceChildren();
+    const [pl, pr] = pages(homePanel);
+    pl.replaceChildren();
+    pr.replaceChildren();
     const links = inboxLinks();
     const waiting = [], unread = [];
     for (const link of links) {
@@ -273,7 +311,7 @@
     const reports = homeLinks().flatMap(link => (link.reports || []).map(report => [link, report]));
     const fresh = reports.filter(([, report]) => recent(report.created_at));
     const total = waiting.length + unread.length;
-    homePanel.append(head(0, total
+    pl.append(head(0, total
       ? ['확인할 것이 ', mark(total + '개', 'y'), ' 있어요']
       : ['새로 확인할 것은 ', mark('없어요', 'g')],
       total ? '회신이 필요한 가정통신문과 읽지 않은 메시지를 모았어요.' : '선생님이 새 소식을 보내면 이곳에 모아 보여 드려요.'));
@@ -285,7 +323,7 @@
       stat.addEventListener('click', () => goTo(target, {focus: true}));
       stats.append(stat);
     }
-    homePanel.append(stats);
+    pl.append(stats);
 
     const grid = node('div', null, 'gp-home-grid');
     const todo = node('section', null, 'card');
@@ -303,7 +341,7 @@
     if (pending.length) todo.append(group('연결 확인 중', pending.map(link =>
       todoItem(link.student_name || '학생', '담당 교사가 연결을 확인하고 있습니다.', null, () => goTo(4, {focus: true})))));
 
-    const latest = node('section', null, 'card');
+    const latest = node('section', null, 'card gp-latest');
     latest.append(node('h4', '최근 메시지', 'card-title'));
     const withMessages = links.filter(link => link.messages?.length);
     if (!withMessages.length) latest.append(node('p', '아직 주고받은 메시지가 없습니다.', 'empty-state'));
@@ -317,8 +355,9 @@
       preview.append(open);
       latest.append(preview);
     }
-    grid.append(todo, latest);
-    homePanel.append(grid, nextButton(0));
+    grid.append(todo);
+    pl.append(latest);
+    pr.append(grid, nextButton(0));
   }
 
   /* ---------- 02 주간 기록 ---------- */
@@ -656,14 +695,16 @@
 
   /* ---------- 03 메시지 ---------- */
   function renderMessages() {
-    messagesPanel.replaceChildren(head(2, ['담임선생님과 1:1 ', mark('메시지', 'b')],
+    const [pl, pr] = pages(messagesPanel);
+    pl.replaceChildren(head(2, ['담임선생님과 1:1 ', mark('메시지', 'b')],
       '선생님과 주고받은 이야기를 자녀별로 모았어요.'));
+    pr.replaceChildren();
     const links = inboxLinks();
     if (!links.length) {
-      messagesPanel.append(node('p', '교사가 승인한 자녀 연결이 있어야 메시지를 주고받을 수 있습니다.', 'empty-state'), nextButton(2));
+      pr.append(node('p', '교사가 승인한 자녀 연결이 있어야 메시지를 주고받을 수 있습니다.', 'empty-state'), nextButton(2));
       return;
     }
-    messagesPanel.append(node('p', '보낸 메시지는 담당 교사만 볼 수 있어요. 급한 일은 학교로 전화해 주세요.', 'gp-guide'));
+    pl.append(node('p', '보낸 메시지는 담당 교사만 볼 수 있어요. 급한 일은 학교로 전화해 주세요.', 'gp-guide'));
     const list = node('div', null, 'gp-list');
     for (const link of links) {
       const unread = unreadOf(link).length;
@@ -679,16 +720,18 @@
       row.addEventListener('click', () => openThread(link.id));
       list.append(row);
     }
-    messagesPanel.append(list, nextButton(2));
+    pr.append(list, nextButton(2));
   }
 
   /* ---------- 04 가정통신문 ---------- */
   function renderNotices() {
-    noticesPanel.replaceChildren(head(3, ['회신이 필요한 ', mark('가정통신문', 'y')],
+    const [pl, pr] = pages(noticesPanel);
+    pl.replaceChildren(head(3, ['회신이 필요한 ', mark('가정통신문', 'y')],
       '읽음과 회신은 따로 기록돼요. 동의 요청은 직접 골라 회신해 주세요.'));
+    pr.replaceChildren();
     const links = inboxLinks();
     if (!links.length) {
-      noticesPanel.append(node('p', '교사가 승인한 자녀 연결이 있어야 가정통신문을 볼 수 있습니다.', 'empty-state'), nextButton(3));
+      pr.append(node('p', '교사가 승인한 자녀 연결이 있어야 가정통신문을 볼 수 있습니다.', 'empty-state'), nextButton(3));
       return;
     }
     const all = links.flatMap(link => (link.notices || []).map(notice => [link, notice]))
@@ -703,9 +746,9 @@
       chip.addEventListener('click', () => { state.filter = value; renderNotices(); });
       filters.append(chip);
     }
-    noticesPanel.append(filters);
+    pl.append(filters);
     const shown = all.filter(([, notice]) => state.filter === 'all' || (state.filter === 'done' ? notice.reply : !notice.reply));
-    if (!shown.length) noticesPanel.append(node('p', all.length ? '이 조건에 맞는 가정통신문이 없습니다.' : '아직 받은 가정통신문이 없습니다.', 'empty-state'));
+    if (!shown.length) pr.append(node('p', all.length ? '이 조건에 맞는 가정통신문이 없습니다.' : '아직 받은 가정통신문이 없습니다.', 'empty-state'));
     const list = node('div', null, 'gp-list');
     for (const [link, notice] of shown) {
       const row = button(null, 'gp-row' + (notice.read_at ? '' : ' unread'));
@@ -721,7 +764,7 @@
       row.addEventListener('click', () => openNotice(link.id, notice.id));
       list.append(row);
     }
-    noticesPanel.append(list, nextButton(3));
+    pr.append(list, nextButton(3));
   }
 
   /* ---------- 05 내 정보 ---------- */

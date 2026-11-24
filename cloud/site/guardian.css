@@ -1,6 +1,7 @@
 /* 보호자 포털 — "교정지 위의 형광펜" 화면(참고: Refero Styles의 Ditto).
    바탕·글자·선은 tokens.css의 --tg-* 토큰만 쓴다. 단어 위에 칠하는 형광펜 색만 이 페이지 전용 변수로 둔다.
-   색은 단어 위 표시로만 쓰고, 주 버튼은 글자색으로 채운 알약 하나, 그림자·그라디언트는 쓰지 않는다. */
+   색은 단어 위 표시로만 쓰고, 주 버튼은 글자색으로 채운 알약 하나, 그림자·그라디언트는 쓰지 않는다.
+   예외: PC(960px 이상)의 '펼친 책' 테두리(책 그림자·제본선·장 넘김 그림자)에 한해 그림자와 그라디언트를 쓴다. */
 :root {
   --gp-mark-green: var(--tg-accent);
   --gp-mark-yellow: #ffdd33;
@@ -13,7 +14,6 @@
   --gp-on-ink: var(--tg-bg);       /* 글자색으로 채운 알약 위 글자 */
   --gp-radius-input: 28px;
   --gp-top-h: 64px;
-  --gp-rail: 280px;
   --gp-dock-h: 76px;
   font-family: var(--tg-font);
   color: var(--tg-text);
@@ -120,13 +120,14 @@ button.secondary:hover { background: var(--tg-surface-2); }
 .gp-av.all { background: var(--tg-text); color: var(--gp-on-ink); }
 .gp-switch { display: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 5px; border: 1.5px solid var(--tg-text); border-radius: var(--tg-radius-pill); background: transparent; font-weight: 800; font-size: var(--tg-text-sm); }
 .gp-switch .sub { font-weight: 600; font-size: 12px; color: var(--tg-text-muted); }
-.gp-rail { display: none; }
+.gp-book-nav, .gp-fold, .gp-gutter { display: none; }
 
 .gp-deck { position: fixed; left: 0; right: 0; top: var(--gp-top-h); bottom: 0; overflow: hidden; }
 .gp-track { position: absolute; inset: 0; translate: 0 calc(var(--gp-i, 0) * -100%); transition: translate .7s var(--tg-ease); }
 .gp-sec { height: 100%; }
 .gp-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 28px 16px calc(var(--gp-dock-h) + 40px + env(safe-area-inset-bottom)); }
 .gp-in { max-width: 1040px; margin: 0 auto; }
+.gp-latest { margin-top: 24px; }
 
 .gp-head { margin-bottom: 24px; }
 .gp-idx { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); }
@@ -258,26 +259,66 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-mini { grid-template-columns: 1fr 1fr; }
 }
 
-/* ---------- 데스크톱 ---------- */
+/* ---------- 데스크톱: 펼친 책 ---------- */
 @media (min-width: 960px) {
-  :root { --gp-top-h: 72px; }
-  body.gp-one-kid { --gp-top-h: 0px; }
-  body.gp-one-kid .gp-top { display: none; }
-  .gp-top { left: var(--gp-rail); padding: 0 40px; justify-content: flex-end; }
-  .gp-top .brand { display: none; }
-  .gp-rail { display: flex; flex-direction: column; position: fixed; z-index: 31; left: 0; top: 0; bottom: 0; width: var(--gp-rail); padding: 28px 24px; border-right: 1.5px solid var(--tg-text); background: var(--tg-bg); }
-  .gp-rail-foot { margin-top: auto; display: grid; gap: 14px; }
-  .gp-hint { margin: 0; display: flex; gap: 8px; font-size: 13px; color: var(--tg-text-muted); }
-  .gp-progress { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); }
-  .gp-progress b { color: var(--tg-text); font-variant-numeric: tabular-nums; }
-  .gp-progress i { flex: 1; height: 2px; background: var(--tg-line); position: relative; }
-  .gp-progress i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc((var(--gp-i, 0) + 1) * 20%); background: var(--tg-text); transition: width .5s var(--tg-ease); }
-  .gp-deck { left: var(--gp-rail); }
-  .gp-scroll { padding: 40px 56px 64px; }
+  :root { --gp-top-h: 56px; --gp-gut: 88px; --gp-book-w: min(1200px, calc(100vw - 2 * var(--gp-gut))); --gp-side: 48px; --gp-bind: 56px; }
+  /* 위 띠: 가운데 로고, 오른쪽 끝 자녀 고르기 */
+  .gp-top { height: var(--gp-top-h); padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; border-bottom: 0; background: transparent; }
+  .gp-top .brand { grid-column: 2; }
+  .gp-top .gp-kids { grid-column: 3; justify-self: end; }
+  /* 책 */
+  .gp-deck { left: 50%; right: auto; width: var(--gp-book-w); translate: -50% 0; top: calc(var(--gp-top-h) + 8px); bottom: 72px; border-radius: 6px; background: var(--tg-surface);
+    box-shadow: 0 24px 48px -28px rgba(0,0,0,.45), 0 2px 0 var(--tg-line), 0 4px 0 var(--tg-surface-2), 0 5px 0 var(--tg-line); }
+  .gp-track { translate: none; transition: none; }
+  .gp-sec { position: absolute; inset: 0; height: auto; visibility: hidden; }
+  .gp-sec.is-open { visibility: visible; }
+  .gp-scroll { overflow: visible; height: 100%; padding: 0; }
+  .gp-in { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); height: 100%; max-width: none; margin: 0; padding: 44px 0 40px; }
+  .gp-pl, .gp-pr { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 8px var(--gp-side) 24px; }
+  .gp-pl { padding-right: var(--gp-bind); }
+  .gp-pr { padding-left: var(--gp-bind); }
+  .gp-pr > :first-child { margin-top: 0; }
+  /* 가운데 제본선(장식) */
+  .gp-gutter { display: block; position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; width: 48px; translate: -50% 0; pointer-events: none;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,.10) 48%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.10) 52%, transparent); }
+  /* 면 위 머리글·쪽 번호: 스크롤 칸 바깥 띠에 있어 글을 가리지 않는다 */
+  .gp-fold { display: block; position: absolute; inset: 0; pointer-events: none; font-size: 12px; line-height: 1; color: var(--tg-text-muted); }
+  .gp-fold span { position: absolute; }
+  .gp-fold .fl-h { top: 18px; left: var(--gp-side); }
+  .gp-fold .fr-h { top: 18px; right: var(--gp-side); }
+  .gp-fold .fl-n { bottom: 16px; left: var(--gp-side); }
+  .gp-fold .fr-n { bottom: 16px; right: var(--gp-side); }
+  .gp-head h3 { font-size: clamp(30px, 3.4vw, 52px); }
+  .gp-stats, .gp-mini { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .gp-home-grid { grid-template-columns: 1fr; margin-top: 0; }
+  .gp-next { display: none; }
   .gp-dock { display: none; }
-  .gp-home-grid { grid-template-columns: 1.15fr .85fr; align-items: start; }
   .gp-sheet { margin: auto; border-radius: 20px; }
-  .gp-toast { bottom: 28px; }
+  .gp-toast { bottom: 84px; }
+
+  /* 양옆 화살표·아래 점 줄 */
+  .gp-book-nav { display: block; position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+  .gp-book-nav > * { pointer-events: auto; }
+  .gp-turn { position: absolute; top: calc(var(--gp-top-h) + 8px + (100dvh - var(--gp-top-h) - 80px) / 2); translate: 0 -50%; width: 48px; height: 48px; display: grid; place-items: center; color: var(--tg-text); border-radius: 50%; }
+  .gp-turn.prev { left: calc((100vw - var(--gp-book-w)) / 2 - (var(--gp-gut) + 48px) / 2); }
+  .gp-turn.next { right: calc((100vw - var(--gp-book-w)) / 2 - (var(--gp-gut) + 48px) / 2); }
+  .gp-turn:hover:not(:disabled) svg { translate: 0 0; scale: 1.12; }
+  .gp-turn:disabled { opacity: .25; cursor: default; }
+  .gp-turn svg { transition: scale .2s var(--tg-ease); }
+  .gp-dots { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: flex; }
+  .gp-dots button { position: relative; width: 32px; height: 32px; margin: 0 -5px; display: grid; place-items: center; border-radius: 50%; }
+  .gp-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); transition: width .2s var(--tg-ease), height .2s var(--tg-ease); }
+  .gp-dots button[aria-current="true"]::before { width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--tg-bg), 0 0 0 4px var(--tg-text); }
+  .gp-dots button::after { content: attr(data-name); position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; padding: 4px 10px; border-radius: var(--tg-radius-pill); background: var(--tg-text); color: var(--gp-on-ink); font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .gp-dots button:hover::after, .gp-dots button:focus-visible::after { opacity: 1; }
+  .gp-dots .gp-count { position: absolute; top: -2px; left: calc(50% + 4px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; border-radius: 8px; }
+  .gp-dots-now { position: absolute; left: calc(50% + 78px); bottom: 33px; margin: 0; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); white-space: nowrap; }
+  .gp-dots-now b { color: var(--tg-text); font-variant-numeric: tabular-nums; }
+  .gp-book-hint { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; margin: 0; font-size: 12px; line-height: 1; color: var(--tg-text-muted); white-space: nowrap; }
+}
+/* 좁은 PC(960~1100px): 화살표 자리와 면 안쪽 여백을 줄여 한 면의 글 폭이 360px 아래로 내려가지 않게 */
+@media (min-width: 960px) and (max-width: 1100px) {
+  :root { --gp-gut: 56px; --gp-side: 28px; --gp-bind: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

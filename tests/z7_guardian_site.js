@@ -52,7 +52,15 @@ function answer(state, name, method, query, body) {
     }];
   }
   if (name === 'inbox') {
-    return [200, { links: [{ id: 'L1', student_name: '김하나', class_name: '3학년 1반', status: 'active', messages: [], notices: [] }], notice: '' }];
+    // one unread teacher message and eight notices waiting for a reply, so the nav badges and the scrolling pages have something to show
+    const messages = [
+      { id: 'm1', sender_role: 'teacher', body: '오늘 수업 시간에 발표를 아주 잘했어요. 집에서도 칭찬해 주세요.', created_at: new Date(Date.now() - 3600000).toISOString(), guardian_read_at: null },
+    ];
+    const notices = Array.from({ length: 8 }, (_, index) => ({
+      id: 'c' + (index + 1), title: `${index + 1}번째 가정통신문: 현장체험학습 안내`, kind: index % 2 ? 'consent' : 'notice', version: 1,
+      published_at: new Date(Date.now() - index * 86400000).toISOString(), read_at: index > 3 ? new Date().toISOString() : null, reply: null,
+    }));
+    return [200, { links: [{ id: 'L1', student_name: '김하나', class_name: '3학년 1반', status: 'active', messages, notices }], notice: '' }];
   }
   if (name === 'attendance') {
     const month = query.get('month') || kst(0).slice(0, 7);
