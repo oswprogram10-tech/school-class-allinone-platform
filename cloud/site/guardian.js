@@ -165,6 +165,7 @@
   // 책에서는 책상(책 밖)에서 굴려도 오른쪽 면 기준으로 넘어간다. 휴대폰에서는 지금처럼 덱 위에서만.
   portal.addEventListener('wheel', event => {
     if (!book.matches && !deck.contains(event.target)) return;
+    if (event.target instanceof Element && event.target.closest('.gp-top')) return;   // 자녀 칩 줄 위에서는 넘기지 않는다
     if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 2) return;
     const now = performance.now(), gap = now - lastWheel; lastWheel = now;
     const sc = scroller(event.target), down = event.deltaY > 0;

@@ -280,7 +280,12 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-pr > :first-child { margin-top: 0; }
   /* 가운데 제본선(장식) */
   .gp-gutter { display: block; position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; width: 48px; translate: -50% 0; pointer-events: none;
-    background: linear-gradient(to right, transparent, rgba(0,0,0,.10) 48%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.10) 52%, transparent); }
+    background: linear-gradient(var(--tg-line), var(--tg-line)) center / 1px 100% no-repeat,
+      linear-gradient(to right, transparent, rgba(0,0,0,.10) 48%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.10) 52%, transparent); }
+  /* 어두운 화면: 검은 그림자가 바탕에 묻히므로 책 둘레 선과 더 진한 제본선으로 구분한다 */
+  :root[data-theme="dark"] .gp-deck { box-shadow: 0 0 0 1px var(--tg-line), 0 24px 48px -28px rgba(0,0,0,.8), 0 3px 0 var(--tg-line), 0 5px 0 var(--tg-surface-2), 0 6px 0 var(--tg-line); }
+  :root[data-theme="dark"] .gp-gutter { background: linear-gradient(var(--tg-line), var(--tg-line)) center / 1px 100% no-repeat,
+      linear-gradient(to right, transparent, rgba(0,0,0,.35) 46%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.35) 54%, transparent); }
   /* 면 위 머리글·쪽 번호: 스크롤 칸 바깥 띠에 있어 글을 가리지 않는다 */
   .gp-fold { display: block; position: absolute; inset: 0; pointer-events: none; font-size: 12px; line-height: 1; color: var(--tg-text-muted); }
   .gp-fold span { position: absolute; }
@@ -306,13 +311,13 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-turn:disabled { opacity: .25; cursor: default; }
   .gp-turn svg { transition: scale .2s var(--tg-ease); }
   .gp-dots { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: flex; }
-  .gp-dots button { position: relative; width: 32px; height: 32px; margin: 0 -5px; display: grid; place-items: center; border-radius: 50%; }
-  .gp-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); transition: width .2s var(--tg-ease), height .2s var(--tg-ease); }
+  .gp-dots button { position: relative; width: 32px; height: 32px; margin: 0; display: grid; place-items: center; border-radius: 50%; }
+  .gp-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); transition: width .2s var(--tg-ease), height .2s var(--tg-ease); }
   .gp-dots button[aria-current="true"]::before { width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--tg-bg), 0 0 0 4px var(--tg-text); }
   .gp-dots button::after { content: attr(data-name); position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; padding: 4px 10px; border-radius: var(--tg-radius-pill); background: var(--tg-text); color: var(--gp-on-ink); font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
   .gp-dots button:hover::after, .gp-dots button:focus-visible::after { opacity: 1; }
-  .gp-dots .gp-count { position: absolute; top: -2px; left: calc(50% + 4px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; border-radius: 8px; }
-  .gp-dots-now { position: absolute; left: calc(50% + 78px); bottom: 33px; margin: 0; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); white-space: nowrap; }
+  .gp-dots .gp-count { position: absolute; top: -4px; left: calc(50% + 2px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; border-radius: 8px; }
+  .gp-dots-now { position: absolute; left: calc(50% + 100px); bottom: 33px; margin: 0; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); white-space: nowrap; }
   .gp-dots-now b { color: var(--tg-text); font-variant-numeric: tabular-nums; }
   .gp-book-hint { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; margin: 0; font-size: 12px; line-height: 1; color: var(--tg-text-muted); white-space: nowrap; }
 }
