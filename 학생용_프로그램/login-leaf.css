@@ -63,6 +63,13 @@
 .leaf-login-actions { display: grid; gap: var(--tg-space-1, 6px); }
 .leaf-login-actions button { width: 100%; }
 
+/* 큰 카드가 떠 있는 동안: 뒤를 어둡게 덮고(카드 바로 아래), 카드 위에 떠 보일 수 있는 스위치·막대는 감춘다 */
+.leaf-login-scrim { position: fixed; inset: 0; z-index: 1090; background: rgba(12, 20, 46, 0.55); animation: leaf-login-scrim-in 0.36s ease both; }
+.leaf-login-scrim.is-leaving { animation: leaf-login-scrim-out 0.22s ease both; }
+@keyframes leaf-login-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes leaf-login-scrim-out { from { opacity: 1; } to { opacity: 0; } }
+body[data-role="teacher"].leaf-login-big :is(#theme-toggle, #logout, #student-qr, header.app-header) { visibility: hidden; }
+
 /* 큰 카드 (움직임 줄이기·고대비에서는 만들지 않는다): 로그인 버튼을 누르면 카드가 화면 가까이 커지고, 카드 전체가 잎의 무대가 된다 */
 .leaf-login-host.is-big { overflow: hidden; }
 .leaf-login-host.is-big .leaf-login-view { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -79,7 +86,7 @@
 body[data-role="teacher"] .login-panel-inner.leaf-login-host.has-scene { -webkit-backdrop-filter: none; backdrop-filter: none; } /* 배경이 카드를 덮으므로 흐림이 필요 없다 */
 .lls-scene { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--lls-bg); pointer-events: none; animation: lls-in 0.36s ease both; }
 @keyframes lls-in { from { opacity: 0; } to { opacity: 1; } }
-.lls-sky { position: absolute; inset: 0; background: radial-gradient(18% 30% at 80% 17%, var(--lls-glow), transparent 70%); }
+.lls-sky { position: absolute; inset: 0; }
 .lls-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lls-water { position: absolute; left: 0; right: 0; top: 79%; bottom: 0; background: var(--lls-water); }
 .lls-lyr { position: absolute; left: 0; top: 0; height: 100%; display: flex; width: max-content; animation: lls-scroll var(--lls-dur) linear infinite; will-change: transform; }
@@ -95,6 +102,7 @@ body[data-role="teacher"] .login-panel-inner.leaf-login-host.has-scene { -webkit
 .lls-scene svg .paper { fill: var(--lls-paper); } .lls-scene svg .pine { fill: var(--lls-pine); } .lls-scene svg .gam { fill: var(--lls-gam); }
 .lls-scene svg .jar { fill: var(--lls-jar); } .lls-scene svg .red { fill: var(--lls-red); } .lls-scene svg .blue { fill: var(--lls-blue); }
 .lls-scene svg .thatch { fill: var(--lls-thatch); }
+.lls-scene svg .glow { fill: url(#lls-glow-g); stroke: none; }
 .lls-scene svg text { font-size: 9px; font-weight: 700; fill: var(--lls-ink); stroke: none; }
 /* 작은 움직임: 초롱·연 흔들림, 새 날갯짓, 배 까딱임, 굴뚝 연기, 갈대 눕기 (transform만) */
 .lls-scene svg :is(.sway, .kite, .bob, .flap, .smoke, .reed) { transform-box: fill-box; }

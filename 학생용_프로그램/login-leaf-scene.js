@@ -207,7 +207,10 @@
       + hanok(110, G, 190, { plaque: '서당', lantern: true }) + choga(480, G, 120) + hanok(730, G, 230, { roofH: 40, wallH: 50, lantern: true })
       + jeongja(1190, G, 100) + hanok(1410, G, 160, { smoke: true }) + choga(1770, G, 130)
       + doldam(315, G, 100) + doldam(1585, G, 100) + jangdok(628, G, 1) + sotdae(1002, G, 96) + dari(1030, G, 130) + tap(1726, G) + kiteKid(1328, G);
-    const sky = '<circle cx="640" cy="68" r="17" class="solid"/>';
+    // 해·달과 빛 번짐은 같은 svg 안에 둔다: 어떤 화면비에서도 겹치고, 빛 번짐은 늘 원이다. 오른쪽 위에 맞춘다(xMaxYMin)
+    const sky = '<defs><radialGradient id="lls-glow-g"><stop offset="0" style="stop-color:var(--lls-glow)"/>'
+      + '<stop offset="1" style="stop-color:var(--lls-glow);stop-opacity:0"/></radialGradient></defs>'
+      + '<circle cx="730" cy="68" r="80" class="glow"/><circle cx="730" cy="68" r="17" class="solid"/>';
     // 시안과 같은 순서로 만들어야 같은 그림이 나온다 (난수가 이어진다)
     const lyrs = [
       { name: 'cloud', tw: 1400, dur: 150, inner: cloud(120, 60, 90) + cloud(520, 96, 70) + cloud(900, 50, 110) + cloud(1180, 112, 60) + bird(690, 132) + bird(716, 124) + bird(744, 138) + bird(1290, 70) },

@@ -301,3 +301,28 @@ test('login-leaf.js builds the scene only for the big card and works without Log
   assert.ok(src.includes('scene?.remove()'));
   assert.ok(src.includes('document.hidden'));
 });
+
+// ---- LEAF-3b: 해와 빛 번짐, 스위치 감추기, 가림막 ----
+test('sun/moon and glow share one svg; the glow is a circle drawn in that svg', () => {
+  const sky = Scene._test.layers().sky;
+  assert.ok(sky.includes('class="glow"') && sky.includes('class="solid"'));
+  assert.ok(sky.includes('radialGradient'));
+  const src = read('학생용_프로그램/login-leaf-scene.js');
+  assert.ok(src.includes('xMaxYMin slice'));
+  const css = read('학생용_프로그램/login-leaf.css');
+  assert.ok(!/\.lls-sky \{[^}]*radial-gradient/.test(css), 'no separate css glow');
+  assert.ok(css.includes('.lls-scene svg .glow'));
+});
+
+test('big card hides floating switches through a body class and a scrim, both removed by close() and never made for still', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  const css = read('학생용_프로그램/login-leaf.css');
+  const expand = src.slice(src.indexOf('function expandBig()'), src.indexOf('function place('));
+  assert.ok(expand.includes("classList.add('leaf-login-big')") && expand.includes("el('div', 'leaf-login-scrim')"));
+  assert.equal(src.split('expandBig();').length, 2, 'only called in the non-still branch');
+  const close = src.slice(src.indexOf('function close()'), src.indexOf('return {\n      host,'));
+  assert.ok(close.includes("classList.remove('leaf-login-big')") && close.includes('scrim?.remove()'));
+  assert.ok(src.includes("scrim?.classList.add('is-leaving')"));
+  assert.ok(/body\[data-role="teacher"\]\.leaf-login-big :is\(#theme-toggle[^)]*\) \{ visibility: hidden; \}/.test(css));
+  assert.ok(/\.leaf-login-scrim \{[^}]*position: fixed; inset: 0; z-index: 1090/.test(css));
+});
