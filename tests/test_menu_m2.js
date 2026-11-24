@@ -101,7 +101,7 @@ test('gate: new teacher', () => {
   assert.equal(all.curriculum.state, 'todo');
   for (const key of TABLE_KEYS.slice(1)) assert.equal(all[key].state, 'locked', key);
   assert.equal(all.problems.needKey, 'curriculum');
-  assert.equal(all.problems.reason, "교육과정 자료를 넣거나 '나중에 하기'를 누르면 열려요");
+  assert.equal(all.problems.reason, "교육과정 자료를 넣거나 건너뛰면 열려요");
   assert.equal(all['u:inquiry'].needKey, 'problems');
   assert.equal(all['u:inquiry'].reason, '문항을 1개 이상 만들면 열려요');
   assert.equal(all.courses.needKey, 'problems');
@@ -179,7 +179,7 @@ test('menu: locked items use aria-disabled and is-locked, keep their name, and s
   const description = find(bank, 'nav-item-description');
   assert.equal(description.length, 1);
   assert.ok(description[0].textContent.startsWith('잠김 · '));
-  assert.equal(description[0].textContent, "잠김 · 교육과정 자료를 넣거나 '나중에 하기'를 누르면 열려요");
+  assert.equal(description[0].textContent, "잠김 · 교육과정 자료를 넣거나 건너뛰면 열려요");
   assert.equal(bank.attrs['aria-describedby'], description[0].id);
   assert.equal(bank.attrs.title, description[0].textContent);
   assert.deepEqual(plain(find(bank, 'nav-item-state').map(textOf)), ['잠김']);
@@ -221,7 +221,7 @@ test('menu: a new teacher pressing the assignment item gets one guide that leads
   assert.equal(h.dialogs.length, 1, 'only one guide');
   assert.deepEqual(plain(h.calls), ['close', 'render:curriculum']);
   assert.equal(h.dialogs[0].options.title, '먼저 할 일이 있어요');
-  assert.equal(h.dialogs[0].text, "'과제 내기·채점'은 아직 잠겨 있어요. 문항을 1개 이상 만들면 열려요.");
+  assert.equal(h.dialogs[0].text, "'과제 내기·채점'은 아직 잠겨 있어요. 문항을 1개 이상 만들면 열려요. 먼저 '교육과정 자료'부터 시작해요.");
   assert.equal(h.dialogs[0].options.okLabel, '교육과정 자료 열기');
   assert.ok(!h.calls.includes('render:assignments'));
   assert.deepEqual(plain(h.errors), []);
@@ -436,4 +436,17 @@ test('guide: a loop in the "open first" chain ends without a dialog target', asy
   assert.equal(h.dialogs.length, 1);
   assert.equal(h.dialogs[0].options.okLabel, '확인');
   assert.deepEqual(plain(h.calls), ['close']);
+});
+
+test('guide: the "start with" sentence appears only when the target differs from the first one named', async () => {
+  const h = harness();
+  h.t.setReadiness({ loaded: true, curriculum: false, graded: false });
+  const { nodes } = groupItems(h, 'prepare');
+  await nodes.find(n => n.item.label === '문제은행·출제').node.click();
+  assert.equal(h.dialogs[0].text, "'문제은행·출제'는 아직 잠겨 있어요. 교육과정 자료를 넣거나 건너뛰면 열려요.");
+  const h2 = harness();
+  h2.t.setReadiness({ loaded: true, curriculum: false, graded: false });
+  h2.t.saveCurriculumLater();
+  await groupItems(h2, 'learn').nodes.find(n => n.item.label === '과제 내기·채점').node.click();
+  assert.equal(h2.dialogs[0].text, "'과제 내기·채점'은 아직 잠겨 있어요. 문항을 1개 이상 만들면 열려요.");
 });

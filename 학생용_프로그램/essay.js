@@ -298,7 +298,7 @@ const TEACHER_NAV_OPEN_IF = {
 };
 // Why an unmet need keeps an item shut, and which menu item to open first.
 const TEACHER_NAV_WHY = {
-  curriculumOrLater:{reason:"교육과정 자료를 넣거나 '나중에 하기'를 누르면 열려요", open:'curriculum'},
+  curriculumOrLater:{reason:"교육과정 자료를 넣거나 건너뛰면 열려요", open:'curriculum'},
   problems:{reason:'문항을 1개 이상 만들면 열려요', open:'problems'},
   curriculum:{reason:'교육과정 자료를 넣으면 열려요', open:'curriculum'},
   graded:{reason:'채점을 1건 이상 확정하면 열려요', open:'assignments'}
@@ -455,7 +455,9 @@ function firstOpenableTarget(key){
 }
 async function showTeacherLockGuide(label, gate){
   const found = firstOpenableTarget(gate.needKey);
-  const ok = await appConfirm(`'${label}'${topicParticle(label)} 아직 잠겨 있어요. ${gate.reason}.`,
+  const first = findTeacherNavTarget(gate.needKey);
+  const detour = found && first && found.item.label !== first.item.label ? ` 먼저 '${found.item.label}'부터 시작해요.` : '';
+  const ok = await appConfirm(`'${label}'${topicParticle(label)} 아직 잠겨 있어요. ${gate.reason}.${detour}`,
     {title:'먼저 할 일이 있어요', okLabel:found ? found.item.label + ' 열기' : '확인'});
   if(ok && found) await teacherHeroOpen(found.item, found.group);
 }

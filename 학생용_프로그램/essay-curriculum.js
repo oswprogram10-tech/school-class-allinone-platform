@@ -52,7 +52,7 @@ function curriculumLaterCard(parent){
     add(box,el('p','교육과정 자료를 건너뛴 상태입니다. 여기서 자료를 넣으면 적응형 진단과 성취기준별 분석이 열립니다.'));
     return;
   }
-  add(box,el('p','교육과정 자료는 나중에 넣어도 됩니다. 건너뛰면 적응형 진단과 성취기준별 분석만 잠기고, 문항을 만들면 나머지는 열립니다.'),
+  add(box,el('p','건너뛰면 적응형 진단과 성취기준별 분석만 잠기고, 문항을 만들면 나머지는 열립니다.'),
     button('나중에 하기',async()=>{saveCurriculumLater();requestNavRepaint();await render('problems');}));
 }
 
