@@ -239,3 +239,30 @@ test('meadow-scene.js 는 새 길을 쓰고, 건너뛰기·움직임 줄이기�
   assert.match(scene, /debugLanding\(seconds\)/);
   assert.doesNotMatch(scene, /heroFlight/, 'the old landing function is gone');
 });
+
+test('LEAF-6: 먼 나무 줄은 그대로이고, 둘레 나무는 착륙 연출 동안에만 켠다', () => {
+  const scene = fs.readFileSync(path.join(root, '학생용_프로그램/meadow-scene.js'), 'utf8');
+  // farTrees 블록은 그대로
+  assert.match(scene, /const farMax = 340;/);
+  assert.match(scene, /const r = mulberry32\(73\), dummy/);
+  assert.match(scene, /const a = \(r\(\) - 0\.5\) \* 2\.3, d = 230 \+ r\(\) \* 170;/);
+  assert.match(scene, /farTrees\.count = n;\s*farTrees\.userData\.n = n;/);
+  // farRing: 같은 모양·재질, 처음엔 꺼짐, 씨앗은 따로
+  assert.match(scene, /new THREE\.InstancedMesh\(farTrees\.geometry, farTrees\.material, ringMax\)/);
+  assert.match(scene, /const r = mulberry32\(74\), dummy/);
+  assert.match(scene, /farRing\.visible = false;\s*scene\.add\(farRing\);/);
+  assert.match(scene, /const setFarRing = \(on\) => \{ farRing\.visible = !!on; \};/);
+  assert.match(scene, /farRing\.count = Math\.floor\(farRing\.userData\.n \* t\.leaf\);/);
+  // 켜기: playLanding(reduced 이후), debugLanding(seconds)
+  const play = scene.slice(scene.indexOf('playLanding({'), scene.indexOf('debugLanding(seconds)'));
+  assert.match(play, /return; \}\s*holdLanding = false;\s*setFarRing\(true\);/, 'on only after the reduced-motion early return');
+  const dbg = scene.slice(scene.indexOf('debugLanding(seconds) {'), scene.indexOf('    info,'));
+  assert.match(dbg, /setFarRing\(true\);\s*landingFrame/);
+  assert.match(dbg, /seconds == null\) \{ holdLanding = false; setFarRing\(false\);/);
+  // 끄기: 연출 끝(onDone 전), skip, setView
+  assert.match(scene, /anim = null; setFarRing\(false\); heroRestPose\(\); done\?\.\(\);/);
+  assert.match(scene, /skip\(\) \{\s*if \(!anim\) return;\s*const a = anim; anim = null; holdLanding = false; setFarRing\(false\);/);
+  assert.match(scene, /setView\(v\) \{ anim = null; holdLanding = false; setFarRing\(false\);/);
+  assert.equal((scene.match(/setFarRing\(true\)/g) || []).length, 2);
+  assert.equal((scene.match(/setFarRing\(false\)/g) || []).length, 4);
+});
