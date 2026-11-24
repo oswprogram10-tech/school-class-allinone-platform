@@ -13,12 +13,16 @@ const browserOptions = require('./browser_launch_options');
 
 const root = path.resolve(__dirname, '..');
 
-async function withPortal(fn, { width = 1280 } = {}) {
+// motion: false (default) emulates reduced motion so the page turn and the cover stay off; cover: true lets the cover show
+async function withPortal(fn, { width = 1280, motion = false, cover = false } = {}) {
   const server = await site.start();
   const browser = await chromium.launch(browserOptions);
   try {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
-    await context.addInitScript(() => { try { localStorage.setItem('thinkgrow-theme', 'light'); } catch (error) { /* optional */ } });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: motion ? 'no-preference' : 'reduce' });
+    await context.addInitScript(skip => {
+      try { localStorage.setItem('thinkgrow-theme', 'light'); } catch (error) { /* optional */ }
+      try { if (skip && !sessionStorage.getItem('gp-cover-seen')) { sessionStorage.setItem('gp-cover-seen', '1'); } } catch (error) { /* optional */ }
+    }, !cover);
     const page = await context.newPage();
     const external = [], errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -27,7 +31,7 @@ async function withPortal(fn, { width = 1280 } = {}) {
       if (!url.startsWith(server.base) && !url.startsWith('data:')) external.push(url);
     });
     await page.goto(server.base + '/guardian.html#records');
-    await page.locator('[data-sl-block]').first().waitFor({ timeout: 15000 });
+    await page.locator('[data-sl-block]').first().waitFor({ state: cover ? 'attached' : 'visible', timeout: 15000 });
     await fn({ page, server });
     assert.deepEqual(external, [], 'nothing left the local synthetic server');
     assert.deepEqual(errors, [], 'no page errors');
@@ -343,24 +347,172 @@ async function overrideHome(page, patch) {
   await page.locator('[data-sl-block], #guardian-name').first().waitFor({ state: 'attached', timeout: 15000 });
 }
 
-test('PC: the empty top band is removed with one child only; two children keep it', async () => {
+test('PC: the top band always shows the logo; the kid picker is empty with one child and filled with two', async () => {
   await withPortal(async ({ page }) => {
-    assert.equal(await page.evaluate(() => document.body.classList.contains('gp-one-kid')), false, 'two children: no class');
     assert.equal(await page.locator('.gp-top').isVisible(), true);
+    assert.equal(await page.locator('.gp-top .brand').isVisible(), true);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gp-one-kid')), false, 'two children: no class');
+    assert.equal(await page.locator('#gp-kids .gp-kid').count() > 0, true, 'two children: picker chips');
+    const band = await page.evaluate(() => {
+      const top = document.querySelector('.gp-top').getBoundingClientRect(), brand = document.querySelector('.gp-top .brand').getBoundingClientRect();
+      return { height: top.height, brandCenter: brand.left + brand.width / 2, width: innerWidth, border: getComputedStyle(document.querySelector('.gp-top')).borderBottomWidth };
+    });
+    assert.equal(band.height, 56);
+    assert.equal(band.border, '0px');
+    assert.ok(Math.abs(band.brandCenter - band.width / 2) < 2, 'logo is centred');
     await overrideHome(page, body => ({ ...body, links: body.links.slice(0, 1) }));
     await page.waitForFunction(() => document.body.classList.contains('gp-one-kid'));
-    assert.equal(await page.locator('.gp-top').isVisible(), false, 'band hidden on PC');
-    assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('gp-deck')).top), '0px');
+    assert.equal(await page.locator('.gp-top').isVisible(), true, 'band stays with one child');
+    assert.equal(await page.locator('.gp-top .brand').isVisible(), true);
+    assert.equal(await page.locator('#gp-kids').evaluate(node => node.childElementCount), 0, 'picker is empty');
   });
 });
 
-test('PC: the band stays on a phone-width screen even with one child', async () => {
+test('phone-width screen keeps the logo band with one child too', async () => {
   await withPortal(async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await overrideHome(page, body => ({ ...body, links: body.links.slice(0, 1) }));
     await page.waitForFunction(() => document.body.classList.contains('gp-one-kid'));
     assert.equal(await page.locator('.gp-top').isVisible(), true, 'phone keeps the logo band');
   });
+});
+
+const hashOf = page => page.evaluate(() => location.hash);
+const visibleSecs = page => page.evaluate(() => [...document.querySelectorAll('.gp-sec')].filter(sec => getComputedStyle(sec).visibility === 'visible').map(sec => sec.querySelector('.gp-in').id));
+const inboxReady = page => page.waitForFunction(() => document.querySelector('.gp-dots [data-guardian-tab="messages"] .gp-count'));
+// after a click on a dot or arrow the heading of the new spread takes focus (a moment later); arrow keys only turn pages while no button has focus
+const headingFocused = page => page.waitForFunction(() => document.activeElement && document.activeElement.tagName === 'H3');
+
+test('book: PC shows the book nav and no left rail; a phone shows the dock and no book nav', async () => {
+  await withPortal(async ({ page }) => {
+    assert.equal(await page.locator('.gp-rail').count(), 0);
+    assert.equal(await page.locator('.gp-book-nav').isVisible(), true);
+    assert.equal(await page.locator('.gp-dock').isVisible(), false);
+    assert.equal(await page.locator('.gp-book-hint').isVisible(), true);
+  });
+  await withPortal(async ({ page }) => {
+    assert.equal(await page.locator('.gp-dock').isVisible(), true);
+    assert.equal(await page.locator('.gp-book-nav').isVisible(), false);
+    assert.equal(await page.locator('.gp-gutter').isVisible(), false);
+    assert.equal(await page.locator('.gp-fold').first().isVisible(), false);
+  }, { width: 390 });
+});
+
+test('book: every spread has a left and a right page side by side, one spread visible at a time', async () => {
+  await withPortal(async ({ page }) => {
+    for (const tab of ['home', 'records', 'messages', 'notices', 'me']) {
+      await page.locator(`.gp-dots [data-guardian-tab="${tab}"]`).click();
+      await page.waitForFunction(name => location.hash === '#' + name, tab);
+      const rect = await page.evaluate(() => {
+        const sec = document.querySelector('.gp-sec.is-open');
+        const l = sec.querySelector('.gp-pl').getBoundingClientRect(), r = sec.querySelector('.gp-pr').getBoundingClientRect();
+        return { lt: l.top, rt: r.top, lr: l.right, rl: r.left, lw: l.width, rw: r.width, count: document.querySelectorAll('.gp-sec.is-open').length };
+      });
+      assert.equal(rect.lt, rect.rt, tab + ': same top');
+      assert.ok(rect.lr <= rect.rl + 1, tab + ': left page ends where right page begins');
+      assert.ok(rect.lw > 360 && rect.rw > 360, tab + ': pages are wide enough');
+      assert.equal(rect.count, 1);
+      assert.equal((await visibleSecs(page)).length, 1, tab + ': only one spread visible');
+    }
+  });
+});
+
+test('book: arrow key, arrows and dots turn the pages; the ends disable the arrows; labels name the destination', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    const prev = page.locator('.gp-turn.prev'), next = page.locator('.gp-turn.next');
+    assert.equal(await prev.isDisabled(), true, 'first page: no previous');
+    assert.equal(await prev.getAttribute('aria-label'), '이전 장');
+    assert.equal(await next.getAttribute('aria-label'), '다음 장: 주간 기록');
+    await headingFocused(page);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await hashOf(page), '#records');
+    assert.deepEqual(await visibleSecs(page), ['records-panel']);
+    assert.equal(await prev.getAttribute('aria-label'), '이전 장: 홈');
+    await next.click();
+    assert.equal(await hashOf(page), '#messages');
+    assert.equal(await next.getAttribute('aria-label'), '다음 장: 가정통신문');
+    await page.locator('.gp-dots [data-guardian-tab="notices"]').click();
+    assert.equal(await hashOf(page), '#notices');
+    assert.equal(await page.locator('.gp-dots [data-guardian-tab="notices"]').getAttribute('aria-current'), 'true');
+    assert.equal((await page.locator('.gp-dots-now').innerText()).replace(/\s+/g, ' ').trim(), '04 가정통신문');
+    await next.click();
+    assert.equal(await hashOf(page), '#me');
+    assert.equal(await next.isDisabled(), true, 'last page: no next');
+    assert.equal(await next.getAttribute('aria-label'), '다음 장');
+    await headingFocused(page);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await hashOf(page), '#me', 'the arrow key stops at the last page');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await hashOf(page), '#notices');
+    // a focused text field keeps its own arrow keys
+    await page.locator('.gp-dots [data-guardian-tab="me"]').click();
+    await headingFocused(page);
+    await page.locator('#accept-invite-form input').focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await hashOf(page), '#me');
+  });
+});
+
+test('book: the messages and notices dots carry the number of things to check', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    assert.equal((await page.locator('.gp-dots [data-guardian-tab="messages"] .gp-count').innerText()).trim(), '1');
+    assert.equal((await page.locator('.gp-dots [data-guardian-tab="notices"] .gp-count').innerText()).trim(), '8');
+    assert.equal(await page.locator('.gp-dots [data-guardian-tab="home"] .gp-count').count(), 0);
+  });
+});
+
+test('book: scroll the right page to its end, then one more wheel turns the page; before the end it does not', async () => {
+  await withPortal(async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 640 });
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="notices"]').click();
+    await page.waitForTimeout(900);
+    const right = page.locator('#notices-panel .gp-pr');
+    const box = await right.boundingBox();
+    assert.ok(await right.evaluate(node => node.scrollHeight > node.clientHeight + 40), 'the right page overflows at this height');
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(300);
+    assert.equal(await hashOf(page), '#notices', 'not at the end yet');
+    assert.ok(await right.evaluate(node => node.scrollTop > 0), 'the page scrolled instead');
+    await right.evaluate(node => { node.scrollTop = node.scrollHeight; });
+    await page.waitForTimeout(500);
+    await page.mouse.wheel(0, 120);
+    await page.waitForFunction(() => location.hash === '#me');
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#me-panel .gp-pl, #me-panel .gp-pr')].map(node => node.scrollTop)), [0, 0], 'a new spread starts at the top');
+  });
+});
+
+test('book: wheel over the desk outside the book follows the right page', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await page.waitForTimeout(900);
+    await page.locator('#home-panel .gp-pr').evaluate(node => { node.scrollTop = node.scrollHeight; });
+    await page.waitForTimeout(400);
+    await page.mouse.move(20, 400);
+    await page.mouse.wheel(0, 120);
+    await page.waitForFunction(() => location.hash === '#records');
+  });
+});
+
+test('phone: the home page orders the head, stats, latest message, then the to-do card; messages keep head, guide, list', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForFunction(() => document.querySelector('.gp-dock [data-guardian-tab="messages"] .gp-count'));
+    await page.locator('.gp-dock [data-guardian-tab="home"]').click();
+    await page.waitForFunction(() => location.hash === '#home');
+    const tops = (page, selectors) => page.evaluate(list => list.map(selector => document.querySelector(selector).getBoundingClientRect().top), selectors);
+    const order = await tops(page, ['#home-panel .gp-head', '#home-panel .gp-stats', '#home-panel .gp-latest', '#home-panel .gp-home-grid']);
+    assert.deepEqual([...order].sort((a, b) => a - b), order, 'head, stats, latest message, to-do');
+    await page.locator('.gp-dock [data-guardian-tab="messages"]').click();
+    await page.waitForFunction(() => location.hash === '#messages');
+    const msg = await tops(page, ['#messages-panel .gp-head', '#messages-panel .gp-guide', '#messages-panel .gp-list']);
+    assert.deepEqual([...msg].sort((a, b) => a - b), msg);
+    assert.equal(await page.locator('.gp-leaf, #gp-cover').count(), 0);
+  }, { width: 390 });
 });
 
 test('me: guardian name is big, email small; empty name falls back; markup is shown as text', async () => {
@@ -398,4 +550,118 @@ test('colour rule: the teacher module and the guardian styles add no hex or rgb 
   const z7 = extra.slice(extra.indexOf('(Z7)'));
   assert.equal(/#[0-9a-fA-F]{3,8}\b/.test(z7), false);
   assert.equal(/\brgba?\(/.test(z7), false);
+});
+
+// ---------------------------------------------------------------- GBOOK-2: page turn and cover
+
+const leafGone = page => page.waitForFunction(() => !document.querySelector('.gp-leaf'), null, { timeout: 1500 });
+
+test('turn: the next arrow makes a .gp-leaf without ids that is gone within a second, leaving one visible spread', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('.gp-leaf');
+    const mid = await page.evaluate(() => ({
+      ids: document.querySelectorAll('.gp-leaf [id]').length,
+      inert: document.querySelector('.gp-leaf').inert,
+      hidden: document.querySelector('.gp-leaf').getAttribute('aria-hidden'),
+      dupIds: [...document.querySelectorAll('[id]')].map(node => node.id).filter((id, index, all) => all.indexOf(id) !== index),
+    }));
+    assert.equal(mid.ids, 0, 'no id inside the leaf');
+    assert.equal(mid.inert, true);
+    assert.equal(mid.hidden, 'true');
+    assert.deepEqual(mid.dupIds, [], 'no id twice');
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#records');
+    assert.deepEqual(await visibleSecs(page), ['records-panel']);
+    assert.equal(await page.evaluate(() => document.querySelector('.gp-sec.is-open').style.clipPath), '', 'clip removed');
+  }, { motion: true });
+});
+
+test('turn: pressing next again during a turn finishes it and starts the next; at most one leaf; ends two pages later', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('.gp-leaf');
+    await page.locator('.gp-turn.next').click();
+    assert.ok(await page.locator('.gp-leaf').count() <= 1);
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#messages');
+    assert.deepEqual(await visibleSecs(page), ['messages-panel']);
+  }, { motion: true });
+});
+
+test('turn: a dot two pages away turns one leaf; going back mirrors it', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    await page.locator('.gp-dots [data-guardian-tab="notices"]').click();
+    await page.waitForSelector('.gp-leaf.dir-fwd');
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#notices');
+    await page.locator('.gp-turn.prev').click();
+    await page.waitForSelector('.gp-leaf.dir-back');
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#messages');
+  }, { motion: true });
+});
+
+test('reduced motion: no leaf and no cover; pages change at once', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    assert.equal(await page.locator('#gp-cover').count(), 0);
+    await page.locator('.gp-turn.next').click();
+    assert.equal(await page.locator('.gp-leaf').count(), 0);
+    assert.equal(await hashOf(page), '#messages', 'the page starts on 주간 기록 (#records), so next is 메시지');
+    assert.deepEqual(await visibleSecs(page), ['messages-panel']);
+  }, { cover: true });
+});
+
+test('cover: shows on first open, goes away by itself, does not come back after a reload in the same tab', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForSelector('#gp-cover');
+    assert.equal(await page.locator('#gp-cover').getAttribute('aria-hidden'), 'true');
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), true, 'portal is inert while the cover is up');
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 1500 });
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), false);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('gp-cover-seen')), '1');
+    await page.reload();
+    await page.locator('[data-sl-block]').first().waitFor({ state: 'visible', timeout: 15000 });
+    assert.equal(await page.locator('#gp-cover').count(), 0);
+  }, { motion: true, cover: true });
+});
+
+test('cover: a click skips it at once; the guardian name is shown as plain text', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 1500 });
+    await page.evaluate(() => sessionStorage.clear());
+    await overrideHome(page, body => ({ ...body, guardian: { ...body.guardian, name: '<b>박민수</b>' } }));
+    await page.waitForSelector('#gp-cover');
+    assert.equal(await page.locator('#gp-cover b').count(), 0, 'no real tag');
+    assert.ok((await page.locator('#gp-cover').innerText()).includes('<b>박민수</b>님의 배움 책'));
+    await page.mouse.click(300, 400);
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 500 });
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), false);
+    // logging out forgets that the cover was seen
+    await page.locator('.gp-dots [data-guardian-tab="me"]').click();
+    await page.locator('#logout').click();
+    await page.waitForFunction(() => document.getElementById('portal-content').hidden);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('gp-cover-seen')), null);
+  }, { motion: true, cover: true });
+});
+
+test('phone: changing pages makes no leaf and no cover appears', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForFunction(() => document.querySelector('.gp-dock [data-guardian-tab="messages"] .gp-count'));
+    assert.equal(await page.locator('#gp-cover').count(), 0);
+    await page.locator('.gp-dock [data-guardian-tab="messages"]').click();
+    await page.waitForTimeout(150);
+    assert.equal(await page.locator('.gp-leaf').count(), 0);
+    assert.equal(await hashOf(page), '#messages');
+  }, { width: 390, motion: true, cover: true });
 });
