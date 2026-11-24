@@ -204,7 +204,7 @@ const CloudLearningUI = (() => {
     const tools = card(dataHost, '학습·피드백 도구');
     empty(tools, '공통 피드백·동료 피드백 검토는 과제 제출 현황에서, 학생별 지원·음성 피드백 대체 글은 채점 화면에서 사용합니다. 글쓰기 도움은 교사가 승인한 비계를 학생 과제 화면에 표시합니다.');
     tools.append(button('마켓플레이스(문항·게임 검색·공유)', () => { location.href = '/marketplace.html'; }, true));
-    tools.append(button('수업 설계', () => render('courses'), true));
+    tools.append(button('수업 설계', () => typeof openTeacherView==='function' ? openTeacherView('수업 설계','courses') : render('courses'), true));
     if (can('read')) tools.append(button('과제·제출·채점', () => render('assignments'), true));
     if (can('analyze')) tools.append(button('학생·학급 학습 분석', () => render('statistics'), true));
     await section(aiHost, '개인정보 요청 처리', box => privacyRequests(box, true));
@@ -901,7 +901,7 @@ const CloudLearningUI = (() => {
     const intro=card(parent,'수업 설계 — 수업 → 단원 → 차시');
     helpNote(intro,'수업 계획은 한 번 만들고 여러 학급에 공개할 수 있습니다.','공개하면 기존 문제·탐구 활동·게임으로 학급별 과제·활동이 만들어지며, 답안·성적은 복제하지 않습니다. 학생에게는 공개한 수업만 보이고, 과제 제출 기록만 진도로 계산합니다.');
 
-    courseHubTabs=teacherTabs(intro,{
+    courseHubTabs=teacherTabs(parent,{
       label:'수업 설계 구역',
       tabs:[{id:'mine',label:'내 수업'},{id:'templates',label:'템플릿에서 시작'},{id:'offerings',label:'학급 공개 현황'}],
       selected:currentTab,

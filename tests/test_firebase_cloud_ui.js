@@ -901,6 +901,11 @@ async function test(name,fn){await fn();checkNames.push(name);}
     // 1. three tabs, first is selected
     await h.run('coursesView(mount)');
     assert.deepEqual(tabState(),{'내 수업':'true','템플릿에서 시작':'false','학급 공개 현황':'false'});
+    // The tab row and its content area sit directly under the screen, not inside the title card.
+    const rowNode=h.nodes('div').find(n=>String(n.className||'').split(' ').includes('teacher-tabs-row'));
+    const panelNode=h.nodes('div').find(n=>String(n.className||'').split(' ').includes('teacher-tabpanel'));
+    assert.ok(rowNode&&panelNode);assert.equal(rowNode.parentElement,h.mount);assert.equal(panelNode.parentElement,h.mount);
+    assert.ok(String(panelNode.className).split(' ').includes('workspace-content'));
     assert.ok(h.nodes('button').some(b=>b.textContent==='수업 만들기'));
     assert.equal(h.nodes('button').some(b=>b.textContent==='템플릿 복제하여 사용'),false);
     // 2. openCourseTab opens a tab once, the next draw is back on '내 수업'
