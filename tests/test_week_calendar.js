@@ -101,6 +101,7 @@ function harness(options = {}) {
       querySelector: () => null,
     },
     window: {
+      THINK_GROW_CLOUD: options.cloud === true,
       addEventListener() {},
       removeEventListener() {},
       location: { assign() {}, reload() {} },
@@ -897,4 +898,43 @@ test('CALHOLI a student never gets a card or a holiday request for school days t
   assert.equal(h.calls.some(url => url.includes('korean-holidays')), false);
   assert.equal(withClass(h, 'week-calendar-key-academic').length, 0);
   assert.ok(all(nodes(h, 'week-timetable')[0]).some(node => node.textContent === '과학'));
+});
+
+// ---- MENU-M12: the academic-schedule fields point to the student list for the class term ----
+function termLinkOf(h) {
+  return all(nodes(h, 'schedule-editor')[0]).find(node => node.className === 'schedule-term-link');
+}
+
+test('MENU-M12 online: the term note and button show with 학사 일정 and hide for other kinds; the button opens classes', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, cloud: true, classes: holidayRooms });
+  const rendered = [];
+  h.context.render = view => { rendered.push(view); };
+  const parts = editorParts(h);
+  const link = termLinkOf(h);
+  assert.ok(link, 'the note exists online');
+  const academic = all(parts.editor).find(node => node.className === 'schedule-fields' && all(node).includes(link));
+  assert.ok(academic, 'the note sits inside the academic fields');
+  assert.equal(academic.hidden, true, 'hidden with the other kinds');
+  pickAcademic(parts);
+  assert.equal(academic.hidden, false);
+  const text = all(link).map(node => node.textContent).join(' | ');
+  assert.ok(text.includes('학급의 학년도·학기(1학기/2학기)는 우리 반 → 학생 명단·로그인에서 따로 정합니다.'), text);
+  assert.ok(text.includes('여기에 학기 날짜를 넣어도 저절로 바뀌지 않습니다.'), text);
+  const open = all(link).find(node => node.tagName === 'BUTTON');
+  assert.equal(open.textContent, '학생 명단·로그인 열기');
+  await open.onclick();
+  assert.deepEqual(rendered, ['classes']);
+  parts.input('schedule_kind').value = 'timetable';
+  parts.input('schedule_kind').onchange();
+  assert.equal(academic.hidden, true);
+  // The note adds no input, no h3 and none of the guarded class names.
+  assert.equal(all(link).filter(node => ['INPUT', 'SELECT', 'TEXTAREA', 'H3'].includes(node.tagName)).length, 0);
+  assert.ok(all(link).every(node => node.className !== 'schedule-fields' && node.className !== 'schedule-all-classes'));
+});
+
+test('MENU-M12 classroom PC: no term note and no button', async () => {
+  const h = await openCalendar({ role: 'teacher', calendar: true, classes: holidayRooms });
+  assert.equal(termLinkOf(h), undefined);
+  assert.equal(all(nodes(h, 'schedule-editor')[0]).some(node => node.tagName === 'BUTTON' && node.textContent === '학생 명단·로그인 열기'), false);
+  assert.equal(all(nodes(h, 'schedule-editor')[0]).some(node => String(node.textContent).includes('학기 날짜를 넣어도')), false);
 });

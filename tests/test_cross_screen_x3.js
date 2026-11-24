@@ -30,16 +30,16 @@ function navContext(cloud) {
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
-test('teacher menu has six groups besides 오늘, no apps group, and 앱 목록 ends 수업 자료', () => {
+test('teacher menu has six groups besides 오늘, no apps group, no 앱 목록 item (MENU-M8), 외부 링크·앱 ends 수업 자료', () => {
   const groups = vm.runInContext('arrangeTeacherNav(teacherNavGroups())', navContext(true));
   const withItems = groups.filter(group => Array.isArray(group.items));
   assert.equal(withItems.length, 6);
   assert.equal(groups.some(group => group.id === 'apps'), false);
-  const prepare = groups.find(group => group.id === 'prepare');
-  const last = prepare.items[prepare.items.length - 1];
-  assert.equal(last.href, '/apps.html');
-  assert.equal(last.label, '앱 목록');
-  assert.equal(groups.flatMap(group => group.items || []).filter(item => item.href === '/apps.html').length, 1);
+  assert.equal(groups.flatMap(group => group.items || []).filter(item => item.href === '/apps.html' || item.label === '앱 목록').length, 0);
+  // The last key of 수업 자료 is the combined screen; the app list is reached from inside it.
+  const layout = essay.slice(essay.indexOf('const TEACHER_NAV_LAYOUT'), essay.indexOf('function teacherNavKeys'));
+  assert.match(layout, /prepare:\[[^\]]*'u:external-links'\]/);
+  assert.ok(!layout.includes('/apps.html'));
 });
 
 test('teacher menu descriptions carry no development codes', () => {

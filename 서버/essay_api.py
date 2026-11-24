@@ -172,6 +172,7 @@ def dispatch(handler):
                 'memberships':lambda:service.memberships(actor),
                 'archived-classes':lambda:service.archived_classes(actor),
                 'teacher-setup':lambda:service.teacher_setup(actor),
+                'teacher-readiness':lambda:service.teacher_readiness(actor),
                 'class-grants':lambda:service.grants(actor,q('class_id')),
                 'processing-permissions':lambda:service.processing_permissions(actor,q('class_id')),
                 'lesson-preflight':lambda:service.lesson_preflight(actor,q('class_id')),

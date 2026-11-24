@@ -70,6 +70,24 @@ class EssayCurriculumMixin:
         if len(canonical(result).encode('utf-8'))>180000:raise self.Error('교육과정 파일은 180KB 이내로 나누어 주세요.',413)
         return result
 
+    def teacher_readiness(self, actor):
+        """Two booleans for the teacher menu's step locks. Reads only; never returns documents."""
+        with self.read_connection() as db:
+            self.role(db,actor,'teacher')
+            curriculum=False
+            for row in db.execute('SELECT document FROM curriculum_releases WHERE owner_id=? AND archived=0',(actor,)):
+                try:document=json.loads(row['document'])
+                except (TypeError,ValueError):document={}
+                if not isinstance(document,dict) or document.get('review_status')!='unverified':
+                    curriculum=True;break
+            inquiry=bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_activities'").fetchone()) and                 db.execute('SELECT 1 FROM inquiry_activities WHERE teacher_id=? LIMIT 1',(actor,)).fetchone() is not None
+            graded=db.execute(
+                'SELECT 1 FROM grading_results g JOIN answer_versions v ON v.id=g.answer_version_id '
+                'JOIN answers an ON an.id=v.answer_id JOIN assignments a ON a.id=an.assignment_id '
+                'JOIN classes c ON c.id=a.class_id WHERE g.confirmed=1 AND c.teacher_id=? LIMIT 1',(actor,)).fetchone() is not None
+        # The course-design and adaptive-path screens exist only online, so they are never present here.
+        return {'curriculum':curriculum,'graded':graded,'inquiry':inquiry,'courses':False,'adaptive':False}
+
     def curriculum_preview(self, actor, payload):
         with self.read_connection() as db:self.role(db,actor,'teacher')
         package=self.curriculum_package(payload.get('package'))

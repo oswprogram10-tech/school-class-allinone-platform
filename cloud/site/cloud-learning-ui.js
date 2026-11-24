@@ -204,7 +204,7 @@ const CloudLearningUI = (() => {
     const tools = card(dataHost, '학습·피드백 도구');
     empty(tools, '공통 피드백·동료 피드백 검토는 과제 제출 현황에서, 학생별 지원·음성 피드백 대체 글은 채점 화면에서 사용합니다. 글쓰기 도움은 교사가 승인한 비계를 학생 과제 화면에 표시합니다.');
     tools.append(button('마켓플레이스(문항·게임 검색·공유)', () => { location.href = '/marketplace.html'; }, true));
-    tools.append(button('수업 템플릿·학급 약속', () => render('templates'), true));
+    tools.append(button('수업 설계', () => typeof openTeacherView==='function' ? openTeacherView('수업 설계','courses') : render('courses'), true));
     if (can('read')) tools.append(button('과제·제출·채점', () => render('assignments'), true));
     if (can('analyze')) tools.append(button('학생·학급 학습 분석', () => render('statistics'), true));
     await section(aiHost, '개인정보 요청 처리', box => privacyRequests(box, true));
@@ -217,7 +217,7 @@ const CloudLearningUI = (() => {
       audit.append(el('p', error.message || '불러오지 못했습니다.', {className:'error'}));
     }
     await section(recordsHost, '학급 보관·복원', async box => {
-      empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
+      empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 설정 → 계정·데이터·백업에서 확인하세요.');
       box.append(el('p', '학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다.', {className:'utility-help'}));
       box.append(button('학급 관리 열기', () => render('classes'), true));
     });
@@ -443,74 +443,70 @@ const CloudLearningUI = (() => {
     return result;
   };
 
-  foundationView = async function(parent) {
-    if (!classId) { empty(parent, '학급을 먼저 선택하세요.'); return; }
+  // 학생별 처리 근거와 허용 기록. 학생 명단·로그인 화면의 접는 카드(box)에 내용만 그린다. 학급 주인에게만 부른다.
+  processingPermissionsSection = async function(box) {
+    const [permissions,students] = await Promise.all([api(query('processing-permissions',{class_id:classId})),api(query('students',{class_id:classId}))]);
+    empty(box,'학교의 실제 처리 근거를 기록하세요. 학교 정책과 학생별 허용 기록이 모두 유효해야 해당 처리를 이용할 수 있습니다.');
+    const student=field(box,'학생','processingStudent','','select'); students.forEach(s => option(student,s.id,s.number+' · '+s.name));
+    const purpose=field(box,'처리 목적','processingPurpose','','select');
+    [['external_ai','외부 AI'],['photo','사진 답안'],['audio','음성 답안'],['peer_review','동료 공유']].forEach(([v,label]) => option(purpose,v,label));
+    const state=field(box,'확인 상태','processingState','','select');
+    [['unknown','미확인'],['allowed','허용 근거 확인'],['denied','허용하지 않음'],['withdrawn','철회']].forEach(([v,label]) => option(state,v,label));
+    const evidence=field(box,'학교 근거·동의 확인 기록 (불필요한 개인정보 제외)','processingEvidence','','textarea'); evidence.maxLength=2000;
+    const effective=el('p'); box.append(effective);
+    const chosen=() => list(permissions.records).find(r => r.student_id===student.value && r.purpose===purpose.value);
+    const draw=() => { const r=chosen(); state.value=r?.state||'unknown'; evidence.value=r?.evidence||''; effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미허용·미확인 또는 정책 변경으로 재확인 필요'; };
+    student.onchange=purpose.onchange=draw; draw();
+    const save=button('학생 처리 기록 저장',async () => {
+      await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});
+      await openClassManage('processing'); notice('학생 처리 기록을 저장했습니다.');
+    }); save.disabled=!students.length; box.append(save);
+  };
+
+  // 수업 구역. '오늘' 화면의 카드 '수업 열고 마치기' 안(host)에 그린다. 학급 주인에게만 서버에 묻는다. 열고 닫은 뒤에는 이 구역만 다시 그린다.
+  lessonRunSection = async function(host) {
+    host.replaceChildren();
+    if (!classId) { empty(host, '위쪽에서 학급을 고르면 수업을 열 수 있어요.'); return; }
     const room = classes.find(c => c.id === classId);
-    const labels = {read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한)',vote:'익명 투표·룰렛'};
-    if (room?.owner !== true) {
-      const box = card(parent, '공동 학급 권한');
-      add(box, el('p', '허용 작업: ' + list(room?.permissions).map(a => labels[a] || a).join(', ')), el('p', '교과 범위: ' + (list(room?.subjects).join(', ') || '전체')),
-        el('p', '수업 카드·공동 교사·처리 기록 관리는 대표 교사 화면에서 확인하세요.')); return;
-    }
-    await section(parent, '공동 교사', async box => {
-      empty(box, '공동 교사 초대·권한은 우리 반 → 공동 교사 화면에서 관리합니다.');
-      box.append(button('공동 교사 화면 열기', () => render('coteachers'), true));
+    if (room?.owner !== true) { empty(host, '수업 열기와 마무리는 대표 교사가 합니다.'); return; }
+    const box = host;
+    let check;
+    try { check = await api(query('lesson-preflight',{class_id:classId})) || {}; }
+    catch(error) { host.replaceChildren(el('p', error && error.message ? error.message : '수업 상태를 불러오지 못했습니다.', {className:'error'})); return; }
+    add(box,el('p','활성 학생 계정 '+Number(check.active_student_accounts||0)+'명 · 기기 수나 현재 접속 수가 아닙니다.'),
+      ...(typeof check.free_bytes==='number' ? [el('p','남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB')] : []),
+      el('p','최근 완료 백업: '+when(check.latest_backup_at)),el('p','학생 기기와 학교망의 실제 접속·인쇄는 별도로 확인해 주세요. 수업 종료 백업은 내 백업 정책에서 별도로 선택할 수 있습니다.'));
+    let studentLoginUrl=null;
+    try { studentLoginUrl=await studentLoginPageUrl(); } catch(error) { box.append(el('p',error.message,{className:'error'})); }
+    box.append(el('p','학생 로그인 QR, 반 로그인 링크, 접속 코드 카드는 우리 반 → 학생 명단·로그인에 모았습니다.'),
+      button('학생 명단·로그인 열기',() => render('classes'),true));
+    const minutes=field(box,'수업 운영 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
+    const activeLesson=list(check.lessons).find(lesson=>{
+      const expiry=date(lesson.expires_at||lesson.expires)?.getTime()||0;
+      return !lesson.closed_at&&expiry>Date.now();
     });
-    await section(parent,'학생별 처리 근거와 허용 기록',async box => {
-      const [permissions,students] = await Promise.all([api(query('processing-permissions',{class_id:classId})),api(query('students',{class_id:classId}))]);
-      empty(box,'학교의 실제 처리 근거를 기록하세요. 학교 정책과 학생별 허용 기록이 모두 유효해야 해당 처리를 이용할 수 있습니다.');
-      const student=field(box,'학생','processingStudent','','select'); students.forEach(s => option(student,s.id,s.number+' · '+s.name));
-      const purpose=field(box,'처리 목적','processingPurpose','','select');
-      [['external_ai','외부 AI'],['photo','사진 답안'],['audio','음성 답안'],['peer_review','동료 공유']].forEach(([v,label]) => option(purpose,v,label));
-      const state=field(box,'확인 상태','processingState','','select');
-      [['unknown','미확인'],['allowed','허용 근거 확인'],['denied','허용하지 않음'],['withdrawn','철회']].forEach(([v,label]) => option(state,v,label));
-      const evidence=field(box,'학교 근거·동의 확인 기록 (불필요한 개인정보 제외)','processingEvidence','','textarea'); evidence.maxLength=2000;
-      const effective=el('p'); box.append(effective);
-      const chosen=() => list(permissions.records).find(r => r.student_id===student.value && r.purpose===purpose.value);
-      const draw=() => { const r=chosen(); state.value=r?.state||'unknown'; evidence.value=r?.evidence||''; effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미허용·미확인 또는 정책 변경으로 재확인 필요'; };
-      student.onchange=purpose.onchange=draw; draw();
-      const save=button('학생 처리 기록 저장',async () => {
-        await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});
-        await render('foundation'); notice('학생 처리 기록을 저장했습니다.');
-      }); save.disabled=!students.length; box.append(save);
-    });
-    await section(parent,'수업 전 점검과 학생 로그인',async box => {
-      const check=await api(query('lesson-preflight',{class_id:classId}));
-      add(box,el('p','활성 학생 계정 '+check.active_student_accounts+'명 · 기기 수나 현재 접속 수가 아닙니다.'),
-        ...(check.free_bytes===null || check.free_bytes===undefined ? [] : [el('p','남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB')]),
-        el('p','최근 완료 백업: '+when(check.latest_backup_at)),el('p','학생 기기와 학교망의 실제 접속·인쇄는 별도로 확인해 주세요. 수업 종료 백업은 내 백업 정책에서 별도로 선택할 수 있습니다.'));
-      let studentLoginUrl=null;
-      try { studentLoginUrl=await studentLoginPageUrl(); } catch(error) { box.append(el('p',error.message,{className:'error'})); }
-      box.append(el('p','학생 로그인 QR, 반 로그인 링크, 접속 코드 카드는 우리 반 → 학생 명단·로그인에 모았습니다.'),
-        button('학생 명단·로그인 열기',() => render('classes'),true));
-      const minutes=field(box,'수업 운영 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
-      const activeLesson=list(check.lessons).find(lesson=>{
-        const expiry=date(lesson.expires_at||lesson.expires)?.getTime()||0;
-        return !lesson.closed_at&&expiry>Date.now();
-      });
-      if(activeLesson) box.append(el('p','현재 수업이 진행 중입니다. 학생 로그인 QR은 계속 사용할 수 있습니다.'));
-      const open=button('수업 운영 기록 시작',async () => {
-        const duration=Number(minutes.value);
-        if (!Number.isInteger(duration)||duration<5||duration>120) throw new Error('수업 운영 시간은 5~120분의 정수로 입력해 주세요.');
-        await api('lesson-open',{class_id:classId,minutes:duration,issue_cards:false});
-        await render('foundation'); notice('수업 운영 기록을 시작했습니다. 학생 로그인 QR은 계속 사용할 수 있습니다.');
-      }); open.disabled=!studentLoginUrl||Boolean(activeLesson); box.append(open);
-      for(const lesson of list(check.lessons)) {
-        const row=card(box,'수업 '+when(lesson.created_at));
-        add(row,el('p',(lesson.closed_at?'종료됨':'운영 종료 예정 '+when(lesson.expires))+' · 백업 '+backupLabel(lesson.backup_state)),el('p',lesson.backup_error||''));
-        if(lesson.backup_pending) {
-          row.append(el('p','서버가 백업을 이어서 처리합니다.'+(lesson.backup_retry_after?' 재시도 예정: '+when(lesson.backup_retry_after):'')));
-          row.append(button('종료 백업 다시 확인·진행',async()=>{
-            const result=await api('lesson-close',{id:lesson.id});await render('foundation');
-            notice('종료 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
-          },true));
-        }
-        if(!lesson.closed_at) row.append(button('수업 종료',async () => {
-          if(!await appConfirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.',{okLabel:'종료하기',danger:true})) return;
-          const result=await api('lesson-close',{id:lesson.id}); await render('foundation'); notice('수업 종료 · 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
+    if(activeLesson) box.append(el('p','현재 수업이 진행 중입니다. 학생 로그인 QR은 계속 사용할 수 있습니다.'));
+    const open=button('수업 운영 기록 시작',async () => {
+      const duration=Number(minutes.value);
+      if (!Number.isInteger(duration)||duration<5||duration>120) throw new Error('수업 운영 시간은 5~120분의 정수로 입력해 주세요.');
+      await api('lesson-open',{class_id:classId,minutes:duration,issue_cards:false});
+      await lessonRunSection(host); notice('수업 운영 기록을 시작했습니다. 학생 로그인 QR은 계속 사용할 수 있습니다.');
+    }); open.disabled=!studentLoginUrl||Boolean(activeLesson); box.append(open);
+    for(const lesson of list(check.lessons)) {
+      const row=card(box,'수업 '+when(lesson.created_at));
+      add(row,el('p',(lesson.closed_at?'종료됨':'운영 종료 예정 '+when(lesson.expires))+' · 백업 '+backupLabel(lesson.backup_state)),el('p',lesson.backup_error||''));
+      if(lesson.backup_pending) {
+        row.append(el('p','서버가 백업을 이어서 처리합니다.'+(lesson.backup_retry_after?' 재시도 예정: '+when(lesson.backup_retry_after):'')));
+        row.append(button('종료 백업 다시 확인·진행',async()=>{
+          const result=await api('lesson-close',{id:lesson.id});await lessonRunSection(host);
+          notice('종료 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
         },true));
       }
-    });
+      if(!lesson.closed_at) row.append(button('수업 종료',async () => {
+        if(!await appConfirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.',{okLabel:'종료하기',danger:true})) return;
+        const result=await api('lesson-close',{id:lesson.id}); await lessonRunSection(host); notice('수업 종료 · 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
+      },true));
+    }
   };
 
   const lessonFlowEditor = async function(parent, template) {
@@ -631,7 +627,7 @@ const CloudLearningUI = (() => {
       if(!pendingRunKey) pendingRunKey = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'flow-' + Date.now() + '-' + Math.random().toString(36).slice(2);
       const result = await api('lesson-flow-run',{
         id:template.id,class_id:target.value,run_key:pendingRunKey,draft:draft.checked,
-        starts_at:startsAt.value || null,due_at:dueAt.value || null
+        starts_at:localDate(startsAt.value),due_at:localDate(dueAt.value)
       });
       pendingRunKey = null;
       renderRunResult(result);
@@ -641,7 +637,8 @@ const CloudLearningUI = (() => {
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   };
   lessonTemplatesView=async function(parent) {
-    const box=card(parent,'수업 템플릿·학급 AI 약속'),templates=await api('lesson-templates');
+    const box=card(parent,'템플릿에서 시작'),templates=await api('lesson-templates');
+    box.append(el('p','기본 템플릿이나 내 수업을 복제해 새 수업을 시작합니다. 복제하면 차시 계획이 단원·차시로 옮겨집니다.',{className:'muted'}));
     templates.forEach(template => {
       const row=card(box,template.title);
       add(row,el('p',template.subject+' · '+template.grade_band),el('p',template.overview||''),button('상세 보기 (차시별 계획·AI 약속)',async () => {
@@ -656,17 +653,24 @@ const CloudLearningUI = (() => {
         panel.append(button('상세 닫기',() => panel.remove(),true));
       },true),button('템플릿 복제하여 사용',async () => {
         if(!await appConfirm('수업 계획을 내 목록으로 복제할까요? 과제는 별도로 배포합니다.',{okLabel:'복제하기'})) return;
-        await api('lesson-template-clone',{id:template.id}); await render('templates'); notice('수업 계획을 복제했습니다. 과제는 별도로 배포해 주세요.');
+        await api('lesson-template-clone',{id:template.id}); await openCourseTab('mine');
+        notice("복제했습니다. '내 수업'에서 단원·차시를 이어서 구성해 주세요.");
       },true));
-      if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행',() => lessonFlowEditor(box,template),true));
-      else row.append(el('p','기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.',{className:'muted'}));
     });
-    if(classId) await section(parent,'학급 AI 사용 약속',async target => {
-      const promise=await api(query('ai-promise',{class_id:classId})),rules=field(target,'규칙 (한 줄에 하나, 각 300자 이내)','cloudPromiseRules',list(promise.rules).join('\n'),'textarea');
-      if(can('assign')) target.append(button('학급 약속 저장',async () => {
-        await api('ai-promise-save',{class_id:classId,rules:rules.value.split('\n').map(r => r.trim()).filter(Boolean)}); notice('학급 약속을 저장했습니다.');
-      })); else rules.readOnly=true;
-    });
+    // The class AI promise is set on the stepped tutor screen; this is only a pointer to it.
+    const tutorEntry=(() => {
+      if(typeof arrangeTeacherNav!=='function'||typeof teacherNavGroups!=='function'||typeof openUtilityPanel!=='function') return null;
+      for(const group of (arrangeTeacherNav(teacherNavGroups())||[])) {
+        const item=(group.items||[]).find(entry => entry.utility==='ai-tutoring');
+        if(item) return {group,item};
+      }
+      return null;
+    })();
+    if(tutorEntry) {
+      const pointer=card(parent,'학급 AI 사용 약속');
+      add(pointer,el('p',"학급 AI 사용 약속은 'AI 약속·학생 AI 튜터'에서 정합니다."),
+        button('AI 약속·학생 AI 튜터 열기',() => openUtilityPanel('ai-tutoring',tutorEntry.group.label,tutorEntry.item.label),true));
+    }
   };
   // Defined as a global (not declared elsewhere) so essay.js can detect it with typeof; absent in the LAN bundle.
   globalThis.problemShareSections=async function(parent) {
@@ -874,15 +878,42 @@ const CloudLearningUI = (() => {
   // The plan remains a teacher-owned lessonTemplates document; publishing only
   // creates class-scoped assignments/activities through the existing services.
   const courseStatusLabels = {published:'공개됨',partial:'일부 자료 준비 실패',archived:'공개 취소',publishing:'공개 중',failed:'공개 실패'};
+  // MENU-M5: the '수업 설계' screen has tabs. A tab request is read once, then cleared.
+  let courseTabRequest=null,courseHubTabs=null;
+  const COURSE_TABS=['mine','templates','offerings'];
+  const requestCourseTab=tab=>{courseTabRequest=tab;};
+  const openCourseTab=tab=>{courseTabRequest=tab;return render('courses');};
+  globalThis.requestCourseTab=requestCourseTab;
+  globalThis.openCourseTab=openCourseTab;
   coursesView=async function(parent) {
     await beforeNavigate(); beforeNavigate=async()=>{};
     cleanup(); cleanup=()=>{};
     parent.replaceChildren();
+    const requestedTab=courseTabRequest;
+    courseTabRequest=null;
+    courseHubTabs=null;
+    const currentTab=COURSE_TABS.includes(requestedTab)?requestedTab:'mine';
 
-    const intro=card(parent,'수업 설계·공개 — 수업 → 단원 → 차시');
+    const intro=card(parent,'수업 설계 — 수업 → 단원 → 차시');
     helpNote(intro,'수업 계획은 한 번 만들고 여러 학급에 공개할 수 있습니다.','공개하면 기존 문제·탐구 활동·게임으로 학급별 과제·활동이 만들어지며, 답안·성적은 복제하지 않습니다. 학생에게는 공개한 수업만 보이고, 과제 제출 기록만 진도로 계산합니다.');
 
-    const createBox=card(intro,'새 수업 만들기');
+    courseHubTabs=teacherTabs(parent,{
+      label:'수업 설계 구역',
+      tabs:[{id:'mine',label:'내 수업'},{id:'templates',label:'템플릿에서 시작'},{id:'offerings',label:'학급 공개 현황'}],
+      selected:currentTab,
+      onSelect:async id=>{
+        courseTabRequest=id;
+        await render('courses');
+        courseHubTabs?.focusSelected();
+      }
+    });
+    const tabPanel=courseHubTabs.panel;
+    if(currentTab==='templates') await lessonTemplatesView(tabPanel);
+    else if(currentTab==='offerings') await drawCourseOfferings(tabPanel);
+    else await drawMyCourses(tabPanel);
+
+    async function drawMyCourses(panel) {
+    const createBox=card(panel,'새 수업 만들기');
     const newTitle=field(createBox,'수업 이름','course_new_title','');
     const newSubject=field(createBox,'교과 (선택)','course_new_subject','');
     const newGrade=field(createBox,'학년군 (선택)','course_new_grade','');
@@ -908,8 +939,8 @@ const CloudLearningUI = (() => {
 
     const plans=await api('lesson-templates');
     const mine=list(plans).filter(plan=>!plan.is_builtin);
-    const listBox=card(intro,'내 수업');
-    if(!mine.length) empty(listBox,'아직 만든 수업이 없습니다. 위에서 새 수업을 만들어 주세요.');
+    const listBox=card(panel,'내 수업');
+    if(!mine.length) empty(listBox,'아직 만든 수업이 없습니다. 위에서 새 수업을 만들거나, 템플릿에서 시작 탭에서 복제해 주세요.');
     mine.forEach(plan=>{
       const row=card(listBox,plan.title||'이름 없는 수업');
       const meta=[plan.subject,plan.grade_band].filter(Boolean).join(' · ');
@@ -917,9 +948,12 @@ const CloudLearningUI = (() => {
       if(plan.overview) row.append(el('p',plan.overview));
       row.append(button('수업 설계 열기',()=>courseEditor(row,plan),true));
       row.append(button('학급에 공개',()=>coursePublishPanel(row,plan),true));
+      if(plan.has_flow) row.append(button('수업 흐름 저장·재실행 (이전 방식)',()=>lessonFlowEditor(row,plan),true));
     });
+    }
 
-    const offeringsBox=card(intro,'학급 공개 현황');
+    async function drawCourseOfferings(panel) {
+    const offeringsBox=card(panel,'학급 공개 현황');
     const offerings=await api('course-offerings');
     const rows=list(offerings.offerings);
     if(!rows.length) empty(offeringsBox,'아직 학급에 공개한 수업이 없습니다.');
@@ -928,6 +962,8 @@ const CloudLearningUI = (() => {
       const row=card(offeringsBox,offering.title||'이름 없는 수업');
       row.append(el('p',(room?.name||offering.class_id||'학급')+' · '+(courseStatusLabels[offering.status]||statusText(offering.status))+' · 공개 '+when(offering.published_at),{className:'muted'}));
       row.append(el('p','단원 '+(list(offering.units).length)+' · 공개 버전 '+(offering.template_revision||'-')));
+      const span=[offering.starts_at?'시작 '+when(offering.starts_at):'',offering.due_at?'마감 '+when(offering.due_at):''].filter(Boolean);
+      if(span.length) row.append(el('p',span.join(' · '),{className:'muted'}));
       list(offering.errors).forEach(error=>row.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
       row.append(button('구조·자료 확인',()=>{
         const panel=card(row,'공개된 수업 구조');
@@ -950,9 +986,10 @@ const CloudLearningUI = (() => {
         if(!await appConfirm(offering.status==='archived'?'이 수업을 다시 학생에게 공개할까요?':'학생 화면에서 이 수업을 숨길까요? 기존 과제·활동 기록은 삭제되지 않습니다.',{okLabel:offering.status==='archived'?'공개하기':'숨기기',danger:offering.status!=='archived'})) return;
         await api('course-offering-update',{id:offering.id,action:offering.status==='archived'?'restore':'archive'});
         notice(offering.status==='archived'?'수업을 다시 공개했습니다.':'수업 공개를 취소했습니다.');
-        await render('courses');
+        await openCourseTab('offerings');
       },true));
     });
+    }
 
     function coursePublishPanel(parent,plan) {
       const panel=card(parent,'학급에 공개 — '+(plan.title||'수업'));
@@ -961,18 +998,25 @@ const CloudLearningUI = (() => {
       if(!list(classes).length) option(room,'','먼저 학급을 만들어 주세요');
       else option(room,'','학급 선택');
       list(classes).forEach(candidate=>option(room,candidate.id,candidate.name));
+      const startInput=field(panel,'시작일 (비워 두면 바로 시작)','course_publish_starts_'+plan.id,'','datetime-local');
+      const dueInput=field(panel,'마감일 (선택)','course_publish_due_'+plan.id,'','datetime-local');
+      panel.append(el('p','날짜는 이번에 새로 만들어지는 과제에 들어갑니다. 전에 공개해서 이미 만든 과제의 날짜는 바뀌지 않습니다. 탐구 활동에는 날짜가 없습니다.',{className:'muted'}));
       let runKey=null;
       const resultBox=el('div'); panel.append(resultBox);
       panel.append(button('이 수업을 학급에 공개',async()=>{
         if(!room.value) throw new Error('공개할 학급을 선택해 주세요.');
+        if(startInput.value&&dueInput.value&&new Date(startInput.value).getTime()>=new Date(dueInput.value).getTime()) throw new Error('마감일은 시작일보다 뒤여야 합니다.');
         if(!runKey) runKey=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():('course-'+Date.now()+'-'+Math.random().toString(36).slice(2));
-        const result=await api('course-publish',{id:plan.id,class_id:room.value,run_key:runKey});
+        const publishBody={id:plan.id,class_id:room.value,run_key:runKey};
+        if(startInput.value) publishBody.starts_at=localDate(startInput.value);
+        if(dueInput.value) publishBody.due_at=localDate(dueInput.value);
+        const result=await api('course-publish',publishBody);
         runKey=null;
         resultBox.replaceChildren();
         const offering=result.offering||{};
         resultBox.append(el('p','공개 상태: '+(courseStatusLabels[offering.status||result.status]||statusText(offering.status||result.status))));
         list(offering.errors).forEach(error=>resultBox.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
-        resultBox.append(button('공개 현황 새로고침',()=>render('courses'),true));
+        resultBox.append(button('학급 공개 현황 보기',()=>openCourseTab('offerings'),true));
         notice((offering.status||result.status)==='published'?'수업을 학급에 공개했습니다.':'일부 자료를 준비하지 못했습니다. 오류를 확인해 주세요.',(offering.status||result.status)!=='published');
       },true));
     }

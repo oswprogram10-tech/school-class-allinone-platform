@@ -225,9 +225,9 @@ class InteractiveMaterialsService:
             teacher_id = self._teacher_id(actor)
             if doc.get("owner_id") != teacher_id and not doc.get("is_shared"):
                 raise IdentityError("공유되지 않은 자료입니다.", 403, "MATERIAL_ACCESS_DENIED")
-        elif role == "student":
-            # Students access through active runs
-            pass
+        else:
+            # Students never read the authoring copy (it carries the answer key).
+            raise IdentityError("퀘스트는 배정된 과제에서 열 수 있습니다.", 403, "MATERIAL_ACCESS_DENIED")
 
         return {
             "id": snap.id,
@@ -400,6 +400,96 @@ class InteractiveMaterialsService:
         self._audit(teacher_id, "interactive_run_assign", "run", run_id, {"class_id": class_id, "material_id": material_id})
         return {"run_id": run_id, "status": "assigned"}
 
+    def unassign_from_class(self, actor: Dict[str, Any], payload: Dict[str, Any]) -> Dict[str, Any]:
+        teacher_id = self._teacher_id(actor)
+        class_id = self._require_teacher_class(actor, payload.get("class_id"), action="assign")
+        material_id = _safe_id(payload.get("material_id"), "자료 ID")
+        run_id = f"{class_id}__{material_id}"
+        run_ref = self.db.collection(RUNS).document(run_id)
+        if not run_ref.get().exists:
+            raise IdentityError("배정된 퀘스트를 찾을 수 없습니다.", 404, "RUN_NOT_FOUND")
+        run_ref.update({"status": "closed", "updated_at": _now()})
+        self._audit(teacher_id, "interactive_run_unassign", "run", run_id, {"class_id": class_id, "material_id": material_id})
+        return {"run_id": run_id, "status": "closed"}
+
+    def _student_class_ids(self, actor: Dict[str, Any], class_id: Optional[str]) -> List[str]:
+        if class_id:
+            return [self._require_student_class(actor, class_id)]
+        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
+            raise IdentityError("학생 권한이 필요합니다.", 403, "STUDENT_REQUIRED")
+        student_id = str(actor["id"])
+        result = []
+        for m_snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+            m_doc = m_snap.to_dict() or {}
+            cid = m_doc.get("class_id")
+            if m_doc.get("active") is not True or not cid:
+                continue
+            c_snap = self.db.collection("classes").document(cid).get()
+            c_doc = (c_snap.to_dict() or {}) if c_snap.exists else {}
+            if c_doc.get("active") is True and c_doc.get("status") == "active":
+                result.append(cid)
+        return result
+
+    def list_runs(self, actor: Dict[str, Any], class_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Quests handed out to a class. Never includes card contents or answer keys."""
+        role = actor.get("role") if isinstance(actor, dict) else None
+        if role == "teacher":
+            if not class_id:
+                raise IdentityError("학급을 골라 주세요.", 400, "INVALID_REQUEST")
+            class_id = self._require_teacher_class(actor, class_id, action="read")
+            counts: Dict[str, Dict[str, int]] = {}
+            for p_snap in self.db.collection(PROGRESS).where("class_id", "==", class_id).stream():
+                p_doc = p_snap.to_dict() or {}
+                c = counts.setdefault(p_doc.get("material_id"), {"started": 0, "completed": 0})
+                c["started"] += 1
+                if p_doc.get("status") == "completed":
+                    c["completed"] += 1
+            runs = []
+            for r_snap in self.db.collection(RUNS).where("class_id", "==", class_id).stream():
+                r_doc = r_snap.to_dict() or {}
+                snapshot = r_doc.get("snapshot") or {}
+                mid = r_doc.get("material_id")
+                c = counts.get(mid, {"started": 0, "completed": 0})
+                runs.append({
+                    "class_id": class_id,
+                    "material_id": mid,
+                    "title": snapshot.get("title", ""),
+                    "nodes_count": len(snapshot.get("nodes") or []),
+                    "status": r_doc.get("status", "active"),
+                    "assigned_at": _iso(r_doc.get("updated_at")),
+                    "started": c["started"],
+                    "completed": c["completed"],
+                })
+            runs.sort(key=lambda r: str(r.get("assigned_at") or ""), reverse=True)
+            return runs
+        if role != "student":
+            raise IdentityError("권한이 없습니다.", 403, "ACCESS_DENIED")
+        student_id = str(actor["id"])
+        runs = []
+        for cid in self._student_class_ids(actor, class_id):
+            prog = {}
+            for p_snap in self.db.collection(PROGRESS).where("class_id", "==", cid).where("student_id", "==", student_id).stream():
+                p_doc = p_snap.to_dict() or {}
+                prog[p_doc.get("material_id")] = p_doc
+            for r_snap in self.db.collection(RUNS).where("class_id", "==", cid).stream():
+                r_doc = r_snap.to_dict() or {}
+                if r_doc.get("status") != "active":
+                    continue
+                snapshot = r_doc.get("snapshot") or {}
+                mid = r_doc.get("material_id")
+                p_doc = prog.get(mid)
+                runs.append({
+                    "class_id": cid,
+                    "material_id": mid,
+                    "title": snapshot.get("title", ""),
+                    "description": snapshot.get("description", ""),
+                    "status": (p_doc.get("status") or "in_progress") if p_doc else "not_started",
+                    "completed_at": _iso(p_doc.get("completed_at")) if p_doc else None,
+                    "assigned_at": _iso(r_doc.get("updated_at")),
+                })
+        runs.sort(key=lambda r: str(r.get("assigned_at") or ""), reverse=True)
+        return runs
+
     def get_play_state(self, actor: Dict[str, Any], class_id: str, material_id: str) -> Dict[str, Any]:
         class_id = _safe_id(class_id, "학급 ID")
         material_id = _safe_id(material_id, "자료 ID")
@@ -414,6 +504,11 @@ class InteractiveMaterialsService:
         start_nid = snapshot.get("start_node_id")
 
         role = actor.get("role")
+        if role == "student":
+            self._require_student_class(actor, class_id)
+            if run_doc.get("status") != "active":
+                raise IdentityError("선생님이 닫은 퀘스트입니다.", 403, "RUN_CLOSED")
+
         if role == "teacher":
             self._require_teacher_class(actor, class_id, action="analyze")
             # Collect students' progress
@@ -513,7 +608,7 @@ class InteractiveMaterialsService:
             raise IdentityError("진행 중인 퀘스트가 없습니다.", 404, "RUN_NOT_FOUND")
         run_doc = run_snap.to_dict() or {}
         if run_doc.get("status") != "active":
-            raise IdentityError("종료된 퀘스트입니다.", 400, "RUN_CLOSED")
+            raise IdentityError("선생님이 닫은 퀘스트입니다.", 403, "RUN_CLOSED")
 
         snapshot = run_doc.get("snapshot") or {}
         nodes_map = {n["id"]: n for n in (snapshot.get("nodes") or [])}

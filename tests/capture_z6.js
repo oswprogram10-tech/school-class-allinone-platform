@@ -203,7 +203,7 @@ async function shoot(page, name, width, tag) {
   }
   // coteachers-lan: real LAN routes, no online override
   await page.evaluate(() => render('coteachers'));
-  await page.locator('h2:has-text("내 학급의 공동 교사")').waitFor({ timeout: 20000 });
+  await page.locator('h3:has-text("공동 교사")').waitFor({ timeout: 20000 });
   await page.locator('.coteacher-class').first().waitFor({ timeout: 20000 });
   const text = await page.locator('#workspace').innerText();
   assert.ok(!text.includes('받은 초대'), 'LAN has no received-invite card');

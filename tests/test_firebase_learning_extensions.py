@@ -1613,6 +1613,60 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         self.assertEqual(ctx.exception.status, 403)
         self.assertEqual(ctx.exception.code, "CLASS_ACCESS_DENIED")
 
+    def test_menu_m5_publish_course_dates(self):
+        # MENU-M5: publish dates go to newly made assignments and the offering; reuse keeps old dates.
+        self.db.collection("classes").document("class_3").set({
+            "id": "class_3", "name": "4학년 4반", "owner_id": "t_alice",
+            "status": "active", "active": True, "created_at": datetime.now(timezone.utc),
+        })
+        service = LearningExtensionsService(self.identity, self.assessment, self.materials, None, None)
+        plan = service.write(self.t_alice, "course-plan-create", {"title": "날짜 수업"})["template"]
+        units = [{"id": "u1", "title": "1단원", "sessions": [
+            {"id": "s1", "title": "1차시", "items": [{"kind": "assignment", "problem_id": "prob_sc"}]},
+            {"id": "s2", "title": "2차시", "items": []}]}]
+        saved = service.write(self.t_alice, "lesson-template-save", {
+            "id": plan["id"], "expected_revision": plan["revision"], "title": plan["title"], "units": units})["template"]
+        stream = lambda: [a.to_dict() for a in
+                          self.db.collection("assignments").where("class_id", "==", "class_3").stream()]
+
+        def publish(key, **dates):
+            return service.write(self.t_alice, "course-publish", dict(
+                {"id": saved["id"], "class_id": "class_3", "run_key": key}, **dates))
+
+        for bad in ({"starts_at": "2099-05-05T10:00:00Z", "due_at": "2099-05-05T10:00:00Z"},
+                    {"starts_at": "2099-05-05T10:00:00Z", "due_at": "2099-05-05T09:00:00+00:00"},
+                    {"starts_at": "2099-05-05T10:00:00Z", "due_at": "2099-05-05T18:00:00+09:00"},
+                    {"starts_at": "not-a-date"}):
+            with self.assertRaises(IdentityError) as ctx:
+                publish("m5-bad-" + str(len(bad)) + bad.get("starts_at", "")[:4], **bad)
+            self.assertEqual(ctx.exception.status, 400, bad)
+        self.assertEqual(stream(), [], "a rejected request must not create assignments")
+
+        first = publish("m5-run-1", starts_at="2099-05-04T01:00:00Z", due_at="2099-05-06T07:00:00Z")
+        self.assertEqual(first["status"], "published", first)
+        created = stream()
+        self.assertEqual(len(created), 1)
+        self.assertEqual(str(created[0]["starts_at"])[:10], "2099-05-04")
+        self.assertEqual(str(created[0]["due_at"])[:10], "2099-05-06")
+        offering = first["offering"]
+        self.assertEqual(offering["starts_at"], "2099-05-04T01:00:00+00:00")
+        self.assertEqual(offering["due_at"], "2099-05-06T07:00:00+00:00")
+        # Same run key: stored result comes back, nothing new is made.
+        replay = publish("m5-run-1", starts_at="2099-06-01T01:00:00Z")
+        self.assertTrue(replay["replayed"])
+        self.assertEqual(replay["offering"]["starts_at"], "2099-05-04T01:00:00+00:00")
+        # Publish again with other dates: the assignment is reused and keeps its dates; the offering shows the new ones.
+        second = publish("m5-run-2", starts_at="2099-07-01T01:00:00Z", due_at="2099-07-02T01:00:00Z")
+        again = stream()
+        self.assertEqual(len(again), 1)
+        self.assertEqual(str(again[0]["starts_at"])[:10], "2099-05-04")
+        self.assertEqual(str(again[0]["due_at"])[:10], "2099-05-06")
+        self.assertEqual(second["offering"]["starts_at"], "2099-07-01T01:00:00+00:00")
+        # No dates: the offering's date fields are empty.
+        third = publish("m5-run-3")
+        self.assertIsNone(third["offering"]["starts_at"])
+        self.assertIsNone(third["offering"]["due_at"])
+
     def test_a04_lesson_flow_resume_launch_and_concurrency_guards(self):
         now = datetime.now(timezone.utc)
         second = {
@@ -1820,6 +1874,52 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
             "assignment_id": "assign_1", "scaffold_step": "낱말 비계 (수증기, 공기 중)"
         })
         self.assertEqual(sc_res["status"], "recorded")
+
+    def test_clone_moves_session_plan_into_units_and_stays_savable(self):
+        # MENU-M5: a template that only has a written session plan becomes one unit of sessions.
+        sessions = BUILTIN_W32_TEMPLATE["sessions"]
+        self.assertTrue(sessions and not BUILTIN_W32_TEMPLATE.get("units"))
+        clone = self.service.write(self.t_alice, "lesson-template-clone", {"id": BUILTIN_W32_TEMPLATE["id"]})
+        detail = self.service.read(self.t_alice, "lesson-template-detail", {"id": [clone["id"]]})
+        self.assertEqual(len(detail["units"]), 1)
+        unit = detail["units"][0]
+        self.assertTrue(unit["id"].startswith("u_"))
+        self.assertEqual(unit["title"], BUILTIN_W32_TEMPLATE["title"][:200])
+        self.assertEqual(len(unit["sessions"]), len(sessions))
+        for source, moved in zip(sessions, unit["sessions"]):
+            self.assertTrue(moved["id"].startswith("s_"))
+            self.assertEqual(moved["title"], source["title"])
+            self.assertEqual(moved.get("goal", ""), (source.get("goal") or "").strip()[:2000])
+            self.assertEqual(moved["items"], [])
+        # The written plan is still copied, and the builtin itself is unchanged.
+        self.assertEqual(len(detail["sessions"]), len(sessions))
+        self.assertFalse(BUILTIN_W32_TEMPLATE.get("units"))
+        # The made shape passes the same check as a saved course.
+        saved = self.service.write(self.t_alice, "lesson-template-save", {
+            "id": clone["id"], "expected_revision": detail["revision"],
+            "title": detail["title"], "units": detail["units"]})
+        self.assertEqual(saved["status"], "saved")
+        self.assertEqual(len(saved["template"]["units"][0]["sessions"]), len(sessions))
+
+    def test_clone_copies_existing_units_as_they_are_and_limits_session_count(self):
+        plan = self.service.write(self.t_alice, "course-plan-create", {"title": "단원 있는 수업"})["template"]
+        units = [{"id": "unit-a", "title": "1단원", "sessions": [
+            {"id": "ses-a", "title": "1차시", "goal": "목표", "items": []}]}]
+        saved = self.service.write(self.t_alice, "lesson-template-save", {
+            "id": plan["id"], "expected_revision": plan["revision"], "title": plan["title"], "units": units})
+        clone = self.service.write(self.t_alice, "lesson-template-clone", {"id": plan["id"]})
+        detail = self.service.read(self.t_alice, "lesson-template-detail", {"id": [clone["id"]]})
+        self.assertEqual(detail["units"], saved["template"]["units"])
+        self.assertEqual(detail["units"][0]["id"], "unit-a")
+        # A long written plan is cut to the per-unit limit; missing titles become 'N차시'.
+        many = [{"title": "", "goal": "g" * 3000} for _ in range(25)]
+        doc = {"title": "긴 계획", "sessions": many}
+        units = type(self.service)._units_from_sessions(doc)
+        self.assertEqual(len(units), 1)
+        self.assertEqual(len(units[0]["sessions"]), 20)
+        self.assertEqual(units[0]["sessions"][0]["title"], "1차시")
+        self.assertEqual(len(units[0]["sessions"][0]["goal"]), 2000)
+        self.assertEqual(type(self.service)._units_from_sessions({"title": "빈 계획", "sessions": []}), [])
 
     def test_reflections_summary_and_learning_analysis(self):
         # Seed self reflections for Charlie and David

@@ -775,10 +775,10 @@ async function studentPrivacyView(parent) {
 async function generalTasksView(parent) {
   await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();
   if(!classId){
-    const b=card(parent,'일반 과제·알림장');empty(b,'먼저 상단에서 학급을 선택해 주세요.');return;
+    const b=card(parent,'일반 과제');empty(b,'먼저 상단에서 학급을 선택해 주세요.');return;
   }
-  const mainBox=card(parent,'일반 과제 및 알림장 관리');
-  add(mainBox,el('p','서술형 평가 점수와 분리된 공책·준비물·실기 과제 및 학급 공지사항을 운영합니다.'));
+  const mainBox=card(parent,'일반 과제');
+  add(mainBox,el('p','서술형 평가 점수와 분리된 공책·준비물·실기 과제를 운영합니다.'));
 
   // 1. 새 일반 과제 등록
   const taskForm=card(parent,'새 일반 과제 만들기');
@@ -843,8 +843,18 @@ async function generalTasksView(parent) {
       },true)
     );
   });
+}
 
-  // 3. 새 알림장 작성
+// Notice-board half of the old combined screen. It never reads the student roster.
+async function announcementsView(parent) {
+  await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();
+  if(!classId){
+    const b=card(parent,'알림장');empty(b,'먼저 상단에서 학급을 선택해 주세요.');return;
+  }
+  const mainBox=card(parent,'알림장');
+  add(mainBox,el('p','학급 공지사항을 올리고 학생이 읽었는지 확인합니다.'));
+
+  // 1. 새 알림장 작성
   const annForm=card(parent,'새 알림장 작성');
   const annTitle=field(annForm,'알림장 제목','annTitle');
   const annContent=field(annForm,'알림장 내용','annContent','','textarea');
@@ -859,11 +869,11 @@ async function generalTasksView(parent) {
     };
     await api('announcement-save',payload);
     notice(status==='published'?'알림장을 게시했습니다.':'알림장 초안을 저장했습니다.');
-    await generalTasksView(parent);
+    await announcementsView(parent);
   }
   add(annForm,button('알림장 초안 저장',()=>submitAnn('draft'),true),button('알림장 게시',()=>submitAnn('published')));
 
-  // 4. 게시된 알림장 목록
+  // 2. 게시된 알림장 목록
   const annListBox=card(parent,'게시된 알림장 목록');
   const annItems=await api('announcements?class_id='+encodeURIComponent(classId));
   if(!annItems.length)empty(annListBox,'등록된 알림장이 없습니다.');
@@ -878,11 +888,11 @@ async function generalTasksView(parent) {
       button('확인한 학생 명단 보기',()=>openAnnouncementReadsModal(a.id),true),
       button(a.status==='published'?'초안으로 전환':'게시하기',async()=>{
         await api('announcement-status',{id:a.id,status:a.status==='published'?'draft':'published'});
-        await generalTasksView(parent);
+        await announcementsView(parent);
       },true),
       button('보관',async()=>{
         await api('announcement-status',{id:a.id,status:'archived'});
-        await generalTasksView(parent);
+        await announcementsView(parent);
       },true)
     );
   });

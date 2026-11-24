@@ -26,5 +26,9 @@
         await refresh(); await render('classes'); notice('학급의 학년 정보를 저장했습니다.');
       } catch (error) { notice(error.message); }
     }));
+    // MENU-M12: term start/end dates live in the calendar's 학사 일정; nothing is copied between them.
+    box.append(el('p', "학기 시작·끝 날짜는 수업 → 시간표·달력의 '학사 일정'에서 넣습니다."));
+    box.append(el('p', '여기서 학기를 바꿔도 달력의 날짜는 저절로 바뀌지 않습니다.'));
+    box.append(button('시간표·달력 열기', () => render('calendar'), true));
   };
 })();

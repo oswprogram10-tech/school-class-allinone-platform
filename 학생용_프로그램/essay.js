@@ -189,18 +189,18 @@ const teacherViewMeta = {
   calendar:['수업','시간표·달력'],
   diagnostics:['수업','생각 모으기'],
   videos:['수업','영상 질문 활동'],
-  assignments:['과제·평가','과제 내기·채점'],
-  tasks:['과제·평가','알림장·일반 과제'],
-  courses:['수업 자료','수업 설계·학급 공개'],
-  templates:['수업 자료','수업 템플릿·AI 약속'],
+  assignments:['과제·평가','과제'],
+  tasks:['과제·평가','과제'],
+  notices:['과제·평가','알림장'],
+  courses:['수업 자료','수업 설계'],
+  templates:['수업 자료','수업 템플릿'],
   problems:['수업 자료','문제은행·출제'],
   curriculum:['수업 자료','교육과정 자료'],
   classes:['우리 반','학생 명단·로그인'],
-  coteachers:['우리 반','공동 교사'],
-  foundation:['우리 반','수업 운영 기록'],
+  coteachers:['우리 반','학생 명단·로그인'],
   statistics:['기록·분석','학습 분석'],
   stage4:['기록·분석','성장 기록·생기부'],
-  setup:['설정','운영 준비·학교 확인'],
+  setup:['설정','처음 설정'],
   records:['설정','계정·데이터·백업'],
   'view-settings':['설정','화면 맞춤·접근성']
 };
@@ -208,7 +208,15 @@ function isCloudMode(){ return window.THINK_GROW_CLOUD === true; }
 function setNavContext(group,label){ navContext = {group,label}; }
 function setNavContextForView(view){
   const meta = teacherViewMeta[view] || teacherViewMeta.dashboard;
-  setNavContext(meta[0], meta[1]);
+  // MENU-M7: once setup is finished the same screen is called '내 운영 설정'.
+  setNavContext(meta[0], view === 'setup' && typeof teacherSetupDone === 'function' && teacherSetupDone() ? '내 운영 설정' : meta[1]);
+}
+// MENU-M7: has the teacher finished the first setup? Unknown counts as not finished, so the
+// menu keeps showing '처음 설정'. Online, the school checks must also be done.
+function teacherSetupDone(){
+  const setup = typeof teacherSetup === 'undefined' ? null : teacherSetup;
+  if(!setup || setup.completed !== true) return false;
+  return !(setup.cloud && setup.cloud.data_access_allowed === false);
 }
 // Base items. Cloud modules wrap teacherNavGroups() and push their own items into
 // 'learn' (or 'live'/'settings'); arrangeTeacherNav() then files every item, theirs
@@ -229,35 +237,34 @@ function teacherNavGroups(){
       ] : [])
     ]},
     { id:'learn', label:'과제·평가', items:[
-      {view:'assignments', label:'과제 내기·채점', description:'과제 내고 제출 확인·채점하기'},
-      {view:'tasks', label:'알림장·일반 과제', description:'학급 알림장과 일반 과제 올리기'},
-      {href:'paper-card-scan.html', label:'종이 카드 스캔 (시험 중)', description:'QR 종이 카드로 학생 응답 모으기'}
+      {view:'assignments', label:'과제', description:'평가·일반 과제와 퀘스트 내고 확인·채점'},
+      ...(typeof announcementsView === 'function' ? [
+        {view:'notices', label:'알림장', description:'학급 알림장 올리고 읽음 확인'}
+      ] : [])
     ]},
     { id:'prepare', label:'수업 자료', items:[
       {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료 찾기'},
       {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 만들고 공유'},
       {utility:'inquiry', label:'함께 탐구실', description:'모둠 탐구 활동방, 직소 협동학습 포함'},
       // Course design exists only online; the local classroom server has no screen for it.
-      ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'단원·차시를 짜서 학급에 공개'}] : []),
-      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 틀과 학급 AI 사용 약속'},
+      ...(typeof coursesView==='function'
+        ? [{view:'courses', label:'수업 설계', description:'단원·차시 짜기, 템플릿으로 시작, 학급 공개'}]
+        : [{view:'templates', label:'수업 템플릿', description:'수업 흐름 틀 고르고 다시 쓰기'}]),
       // Peer of the game control room: find, upload and manage games and materials.
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
         {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'인기 자료와 게임·문항·수업 자료 찾고 올리기'}
       ] : [])
     ]},
     { id:'class', label:'우리 반', items:[
-      {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'},
-      {view:'coteachers', label:'공동 교사', description:'함께 맡는 선생님 초대와 권한'},
-      {view:'foundation', label:'수업 운영 기록', description:'학생 처리와 수업 운영 기록 보기'}
+      {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'}
     ]},
     { id:'records', label:'기록·분석', items:[
       {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취 근거'},
       {view:'stage4', label:'성장 기록·생기부', description:'성장 기록 모아 생기부 문안 쓰기'}
     ]},
     { id:'settings', label:'설정', items:[
-      {view:'setup', label:'운영 준비·학교 확인', description:'처음 한 번: 기기·학교망·AI 계정 점검'},
-      {view:'records', label:'계정·데이터·백업', description:'계정 인증, AI 연결, 백업과 변경 이력'},
-      ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
+      ...(typeof teacherSetupDone === 'function' && teacherSetupDone() ? [] : [{view:'setup', label:'처음 설정', description:'학교·개인정보·AI 설정을 한 번 마치기'}]),
+      {view:'records', label:'계정·데이터·백업', description:'계정 인증, 알림, AI 연결, 백업'},
       {utility:'settings', label:'화면 맞춤·접근성', description:'글자 크기·고대비·줄 간격 바꾸기'}
     ]}
   ];
@@ -270,14 +277,42 @@ function teacherNavGroups(){
 // order. Items not listed stay in the group they were added to.
 const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
-  learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring','paper-card-scan.html'],
-  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links','/apps.html'],
-  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','coteachers','foundation'],
+  learn:['assignments','notices','u:adaptive-diagnostics','u:ai-tutoring'],
+  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:external-links'],
+  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase'],
   records:['statistics','stage4'],
-  settings:['setup','records','/notifications.html','u:settings']
+  settings:['setup','records','u:settings']
 };
+// Step numbers for the '수업 자료' group, in preparation order.
+const TEACHER_NAV_STEPS = { curriculum:1, problems:2, 'u:inquiry':3 };
+// What must exist before an item opens. Keys follow TEACHER_NAV_LAYOUT. The menu and the
+// '오늘' screen read this one table; the server still decides what is allowed.
+const TEACHER_NAV_NEEDS = {
+  problems:['curriculumOrLater'],
+  'u:inquiry':['problems'],
+  courses:['problems'],
+  assignments:['problems'],
+  'u:adaptive-diagnostics':['curriculum','problems'],
+  statistics:['graded']
+};
+// An item whose own screen already has material never locks, whatever else is missing.
+// Value: the fact that says so (facts.assignments is a count, the rest are booleans).
+const TEACHER_NAV_OPEN_IF = {
+  assignments:'assignments',
+  'u:inquiry':'inquiry',
+  courses:'courses',
+  'u:adaptive-diagnostics':'adaptive'
+};
+// Why an unmet need keeps an item shut, and which menu item to open first.
+const TEACHER_NAV_WHY = {
+  curriculumOrLater:{reason:"교육과정 자료를 넣거나 건너뛰면 열려요", open:'curriculum'},
+  problems:{reason:'문항을 1개 이상 만들면 열려요', open:'problems'},
+  curriculum:{reason:'교육과정 자료를 넣으면 열려요', open:'curriculum'},
+  graded:{reason:'채점을 1건 이상 확정하면 열려요', open:'assignments'}
+};
+const TEACHER_NAV_STATE_TEXT = { done:'완료', todo:'할 차례', later:'나중에', locked:'잠김' };
 const TEACHER_NAV_RENAME = {
-  'u:attendance':'출결 참고', 'u:interactive-materials':'퀘스트 제작기'
+  'u:attendance':'출결 참고'
 };
 function teacherNavKeys(item){
   return [item.view, item.utility && 'u:'+item.utility, item.id && '#'+item.id, item.href].filter(Boolean);
@@ -310,6 +345,139 @@ function arrangeTeacherNav(groups){
       .map(row => row[2]);
   });
   return groups;
+}
+// Pure decision for one menu item. facts = {loaded, problems, curriculum, graded, later}.
+// Until the facts are loaded (or when reading them failed) nothing is locked: a wrong
+// guess must leave the teacher able to work, not shut out.
+function teacherNavGate(keys, facts){
+  const list = Array.isArray(keys) ? keys : [];
+  const f = facts || {};
+  const stepKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_STEPS, key));
+  const result = {step: stepKey === undefined ? null : TEACHER_NAV_STEPS[stepKey], state:null, reason:'', needKey:null};
+  if(f.loaded !== true) return result;
+  const has = {
+    problems: Number(f.problems) >= 1,
+    curriculum: f.curriculum === true,
+    graded: f.graded === true,
+    later: f.later === true
+  };
+  const present = key => {
+    const fact = TEACHER_NAV_OPEN_IF[key] && f[TEACHER_NAV_OPEN_IF[key]];
+    return typeof fact === 'number' ? fact >= 1 : fact === true;
+  };
+  const met = need => need === 'curriculumOrLater' ? has.curriculum || has.later || has.problems : has[need];
+  const needKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_NEEDS, key));
+  // A co-teacher works on the owner's material, so nothing is locked for them.
+  const openKey = list.find(key => Object.prototype.hasOwnProperty.call(TEACHER_NAV_OPEN_IF, key));
+  if(needKey !== undefined && f.shared !== true && !(openKey !== undefined && present(openKey))){
+    const missing = TEACHER_NAV_NEEDS[needKey].find(need => !met(need));
+    if(missing){
+      result.state = 'locked';
+      result.reason = TEACHER_NAV_WHY[missing].reason;
+      result.needKey = TEACHER_NAV_WHY[missing].open;
+      return result;
+    }
+  }
+  if(stepKey === 'curriculum') result.state = has.curriculum ? 'done' : has.later ? 'later' : 'todo';
+  else if(stepKey === 'problems') result.state = has.problems ? 'done' : 'todo';
+  return result;
+}
+// Teacher readiness (server: teacher-readiness). 'later' lives only in this browser.
+let teacherReadiness = {loaded:false, curriculum:false, graded:false, inquiry:false, courses:false, adaptive:false};
+let teacherReadinessAt = 0, navRepaintPending = false;
+const curriculumLaterMemory = new Set();
+function curriculumLaterKey(){ return 'thinkgrow-curriculum-later:' + (user && user.id); }
+function readCurriculumLater(){
+  if(!user || !user.id) return false;
+  if(curriculumLaterMemory.has(user.id)) return true;
+  try { return localStorage.getItem(curriculumLaterKey()) === '1'; } catch { return false; }
+}
+function saveCurriculumLater(){
+  if(!user || !user.id) return;
+  curriculumLaterMemory.add(user.id);
+  try { localStorage.setItem(curriculumLaterKey(), '1'); } catch { /* kept for this session only */ }
+}
+function teacherNavFacts(){
+  return {loaded:teacherReadiness.loaded, problems:Array.isArray(problems) ? problems.length : 0,
+    curriculum:teacherReadiness.curriculum, graded:teacherReadiness.graded, later:readCurriculumLater(),
+    assignments:Array.isArray(assignments) ? assignments.length : 0,
+    shared:Array.isArray(classes) && classes.some(room => room && room.owner === false),
+    inquiry:teacherReadiness.inquiry, courses:teacherReadiness.courses, adaptive:teacherReadiness.adaptive};
+}
+function teacherItemGate(item){ return teacherNavGate(teacherNavKeys(item), teacherNavFacts()); }
+// A repaint that arrives while a menu panel is open waits for it to close: the panel is
+// measured once when it opens.
+function requestNavRepaint(){
+  if(role !== 'teacher') return;
+  if(primaryNavOpen){ navRepaintPending = true; return; }
+  renderPrimaryNav();
+}
+function flushNavRepaint(){
+  if(!navRepaintPending) return;
+  setTimeout(() => {
+    if(!navRepaintPending || primaryNavOpen) return;
+    navRepaintPending = false;
+    renderPrimaryNav();
+  }, 240);
+}
+async function loadTeacherReadiness({repaint = true} = {}){
+  if(role !== 'teacher') return;
+  teacherReadinessAt = Date.now();
+  const before = JSON.stringify(teacherReadiness);
+  try {
+    const result = await api('teacher-readiness');
+    teacherReadiness = {loaded:true, curriculum:result?.curriculum === true, graded:result?.graded === true,
+      inquiry:result?.inquiry === true, courses:result?.courses === true, adaptive:result?.adaptive === true};
+  } catch {
+    teacherReadiness = {loaded:false, curriculum:false, graded:false, inquiry:false, courses:false, adaptive:false};
+  }
+  if(repaint && JSON.stringify(teacherReadiness) !== before) requestNavRepaint();
+}
+function topicParticle(text){
+  const word = String(text || '').trim();
+  const code = word.charCodeAt(word.length - 1) - 0xAC00;
+  return code >= 0 && code < 11172 ? (code % 28 ? '은' : '는') : '은(는)';
+}
+function findTeacherNavTarget(key){
+  for(const group of (arrangeTeacherNav(teacherNavGroups()) || [])){
+    for(const item of (group.items || [])){
+      if(teacherNavKeys(item).includes(key)) return {item, group};
+    }
+  }
+  return null;
+}
+// Follows "open this first" through items that are locked themselves, to the first one
+// that can open. A loop (never expected) ends the search.
+function firstOpenableTarget(key){
+  const seen = new Set();
+  while(key && !seen.has(key)){
+    seen.add(key);
+    const found = findTeacherNavTarget(key);
+    if(!found) return null;
+    const gate = teacherItemGate(found.item);
+    if(gate.state !== 'locked') return found;
+    key = gate.needKey;
+  }
+  return null;
+}
+async function showTeacherLockGuide(label, gate){
+  const found = firstOpenableTarget(gate.needKey);
+  const first = findTeacherNavTarget(gate.needKey);
+  const detour = found && first && found.item.label !== first.item.label ? ` 먼저 '${found.item.label}'부터 시작해요.` : '';
+  const ok = await appConfirm(`'${label}'${topicParticle(label)} 아직 잠겨 있어요. ${gate.reason}.${detour}`,
+    {title:'먼저 할 일이 있어요', okLabel:found ? found.item.label + ' 열기' : '확인'});
+  if(ok && found) await teacherHeroOpen(found.item, found.group);
+}
+// Opens an item unless it is locked; a locked one shows the guide instead.
+async function openTeacherItem(item, group){
+  const gate = teacherItemGate(item);
+  if(gate.state === 'locked') return showTeacherLockGuide(item.label, gate);
+  return teacherHeroOpen(item, group);
+}
+async function openTeacherView(label, view){
+  const gate = teacherNavGate([view], teacherNavFacts());
+  if(gate.state === 'locked') return showTeacherLockGuide(label, gate);
+  return render(view);
 }
 function studentNavGroups(){
   const groups = [
@@ -637,14 +805,28 @@ function studentMetroDecorate(){
 }
 function primaryNavItem(item, group, index){
   const active = item.label === navContext.label;
+  const gate = role === 'teacher' ? teacherItemGate(item) : null;
+  const locked = !!gate && gate.state === 'locked';
   const appendContent = element => {
-    element.append(el('span', item.label, {className:'nav-item-label'}));
-    if(item.description) {
-      const description = el('span', item.description, {className:'nav-item-description'});
+    const label = el('span', item.label, {className:'nav-item-label'});
+    if(gate && (gate.step || gate.state)){
+      const head = el('span', null, {className:'nav-item-head'});
+      if(gate.step) head.append(el('span', String(gate.step), {className:'nav-item-step is-' + (gate.state || 'open')}));
+      head.append(label);
+      if(gate.state) head.append(el('span', TEACHER_NAV_STATE_TEXT[gate.state], {className:'nav-item-state is-' + gate.state}));
+      element.append(head);
+    } else element.append(label);
+    if(locked){
+      element.classList.add('is-locked');
+      element.setAttribute('aria-disabled', 'true');
+    }
+    const note = locked ? '잠김 · ' + gate.reason : item.description;
+    if(note) {
+      const description = el('span', note, {className:'nav-item-description'});
       description.id = `nav-description-${role}-${group.id}-${index}`;
       element.append(description);
       element.setAttribute('aria-describedby', description.id);
-      element.setAttribute('title', item.description);
+      element.setAttribute('title', note);
     }
     element.setAttribute('aria-label', item.label);
     if(active) element.setAttribute('aria-current','page');
@@ -669,6 +851,10 @@ function primaryNavItem(item, group, index){
   action.addEventListener('click', async () => {
     closePrimaryNav();
     try {
+      if(role === 'teacher'){
+        const now = teacherItemGate(item);
+        if(now.state === 'locked'){ await showTeacherLockGuide(item.label, now); return; }
+      }
       if(item.view) await render(item.view);
       else if(item.utility) await openUtilityPanel(item.utility, group.label, item.label);
     } catch(error) {
@@ -687,6 +873,7 @@ function renderPrimaryNav(){
     hidePrimaryNav();
     return;
   }
+  navRepaintPending = false;
   closePrimaryNav({immediate:true});
   nav.replaceChildren();
   const groups = role === 'student' ? studentNavGroups() : arrangeTeacherNav(teacherNavGroups());
@@ -910,6 +1097,7 @@ function closePrimaryNav({focus = false, immediate = false, switching = false} =
     }, 190);
     navHideTimers.set(previous.menu, timer);
   }
+  if(typeof flushNavRepaint === 'function') flushNavRepaint();
 }
 function hidePrimaryNav(){
   closePrimaryNav({immediate:true});
@@ -927,19 +1115,28 @@ async function navigateTo(href){
 }
 // 옛 주소(inquiry.html 등)가 보내 주는 ?view=<화면>[&activity_id=<id>]. 아는 화면만 열고, 모르는 값은 무시한다.
 const TEACHER_URL_VIEWS = {
-  inquiry: {utility:'inquiry', group:'수업', label:'함께 탐구실', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowInquiryTeacher)},
+  inquiry: {utility:'inquiry', group:'수업 자료', label:'함께 탐구실', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowInquiryTeacher)},
   // 온라인에서 cloud-vote-ui.js가 실려 있을 때만 열린다. 교실 서버(LAN)에서는 무시한다.
-  vote: {utility:'vote', group:'수업', label:'익명 투표·룰렛', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowVoteUi)}
+  vote: {utility:'vote', group:'수업', label:'익명 투표·룰렛', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowVoteUi)},
+  // 문제은행은 유틸리티가 아니라 화면이다. 게임 문항 세트 화면이 '문제은행에서 만들기'로 보내 준다.
+  problems: {screen:'problems', label:'문제은행·출제', ready:() => true}
 };
+// 게임 문항 세트 화면에서 왔을 때만 값이 있다. 문제은행 맨 위에 돌아가기 띠를 둔다. 페이지를 새로 열면 없어진다.
+let gameContentReturn = null;
 function parseTeacherViewParam(search){
   let params;
   try { params = new URLSearchParams(search || ''); } catch { return null; }
   const view = params.get('view') || '';
   if(!Object.prototype.hasOwnProperty.call(TEACHER_URL_VIEWS, view)) return null;
   const id = params.get('activity_id') || '';
+  const from = view === 'problems' && params.get('from') === 'game-content' ? 'game-content' : '';
+  const room = params.get('class_id') || '';
   params.delete('view'); params.delete('activity_id');
+  if(view === 'problems'){ params.delete('from'); params.delete('class_id'); }
   const rest = params.toString();
-  return {view, activityId: /^[A-Za-z0-9_-]+$/.test(id) ? id : '', rest: rest ? '?' + rest : ''};
+  const found = {view, activityId: /^[A-Za-z0-9_-]+$/.test(id) ? id : '', rest: rest ? '?' + rest : ''};
+  if(view === 'problems'){ found.from = from; found.classId = /^[A-Za-z0-9_-]{1,128}$/.test(room) ? room : ''; }
+  return found;
 }
 // 교사 로그인 뒤 첫 화면을 고를 때 한 번 읽고, 처리하면 주소에서 지운다.
 function consumeTeacherViewParam(){
@@ -954,6 +1151,11 @@ let inquiryStartActivityId = '';
 async function openRequestedTeacherView(request){
   const target = request && TEACHER_URL_VIEWS[request.view];
   if(!target || !target.ready()) return;
+  if(target.screen){
+    if(request.from === 'game-content') gameContentReturn = {classId: request.classId || ''};
+    if(request.classId && Array.isArray(classes) && classes.some(room => room && room.id === request.classId)) setClassId(request.classId);
+    return openTeacherView(target.label, target.screen);
+  }
   inquiryStartActivityId = request.view === 'inquiry' ? request.activityId : '';
   try { await openUtilityPanel(target.utility, target.group, target.label); }
   finally { inquiryStartActivityId = ''; }
@@ -1340,6 +1542,28 @@ function studentStatusRows(students, assignments, reports, helpItems, sortMode =
 }
 // tg-svg-end
 // z6-start: 공동 교사 화면 (LAN과 온라인 공용). 권한 묶음, 상태 칩, 초대 폼, 받은 초대, 공유받은 학급.
+// MENU-M6: 공동 교사 구역과 학생별 처리 기록은 학생 명단·로그인 화면(classView)에 있다. 한 번 쓰고 지우는 요청 값('coteachers'|'processing').
+let classManageRequest=null;
+function openClassManage(what){classManageRequest=what;return render('classes');}
+// 접는 카드의 내용을 처음 펼칠 때 한 번 읽는다. 이미 펼쳐져 있으면 바로 읽는다. 실패하면 카드 안에 오류 글만 둔다.
+function lazyFold(details,load){
+  const run=async()=>{
+    try{await load();}
+    catch(error){details.append(el('p',(error&&error.message)||'불러오지 못했습니다.',{className:'error'}));}
+  };
+  if(details.open)return run();
+  let started=false;
+  details.addEventListener('toggle',()=>{
+    if(details.open&&!started){started=true;run();}
+  });
+  return Promise.resolve();
+}
+// 승인된 보호자 연결이 없을 때: 안내 한 줄과 보호자 연결 화면을 여는 버튼.
+function guardianLinkPointer(host,message){
+  host.append(el('p',message,{className:'utility-help'}));
+  const found=findTeacherNavTarget('u:guardian-sharing');
+  if(found)host.append(button('보호자 연결 열기',()=>openTeacherItem(found.item,found.group),true));
+}
 const COTEACHER_ACTION_LABELS={read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한만 가능)',vote:'익명 투표·룰렛'};
 const COTEACHER_FOREIGN_SCHOOL_NOTE='다른 학교 선생님입니다. 학생 정보 공유가 학교 방침에 맞는지 확인해 주세요.';
 // 묶음마다 줄 권한. 온라인만 투표(vote)가 있다. 교과 전담은 교과를 하나 이상 골라야 한다.
@@ -1430,18 +1654,18 @@ async function coteacherReceivedInvites(parent){
     const buttons=el('div',null,{className:'coteacher-buttons'});
     buttons.append(button('수락',async()=>{
       await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
-      await refresh();await render('coteachers');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
+      await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
     }),button('거절',async()=>{
       if(!await appConfirm('이 초대를 거절할까요? 거절하면 대표 선생님이 다시 초대해야 합니다.',{okLabel:'거절하기',danger:true}))return;
       await api('class-invite-respond',{class_id:invite.class_id,accept:false,revision:invite.revision});
-      await render('coteachers');notice('초대를 거절했습니다.');
+      await render('classes');notice('초대를 거절했습니다.');
     },true));
     add(row,info,buttons);box.append(row);
   });
 }
-async function coteacherClassCard(parent,room,open){
-  const cloud=isCloudMode(),title=(room.name||'학급')+(room.grade?' · '+room.grade+'학년':''),details=foldCard(parent,title,open),box=el('div',null,{className:'coteacher-class'});
-  details.append(box);
+async function coteacherClassBody(host,room){
+  const cloud=isCloudMode(),box=el('div',null,{className:'coteacher-class'});
+  host.append(box);
   let grants;
   try{grants=await api('class-grants?class_id='+encodeURIComponent(room.id));}
   catch(error){box.append(el('p',error.message||'공동 교사 목록을 불러오지 못했습니다.',{className:'error'}));return;}
@@ -1463,7 +1687,7 @@ async function coteacherClassCard(parent,room,open){
     const revoke=(label,message,okLabel)=>button(label,async()=>{
       if(!await appConfirm(message,{okLabel,danger:true}))return;
       await api('class-grant-save',{class_id:room.id,login:grant.login,subjects:grant.subjects||[],actions:grant.actions||['read'],revision:grant.revision,revoked:true});
-      await refresh();await render('coteachers');notice(label==='초대 취소'?'초대를 취소했습니다.':'권한을 철회했습니다.');
+      await refresh();await openClassManage('coteachers');notice(label==='초대 취소'?'초대를 취소했습니다.':'권한을 철회했습니다.');
     },true);
     if(state.key==='declined'||state.key==='revoked'){
       buttons.append(button('다시 초대',()=>showForm({...grant,_reinvite:true})));
@@ -1525,15 +1749,16 @@ function drawCoteacherForm(host,room,grants,grant){
       subjects:SUBJECT_OPTIONS.filter(name=>subjectChecks[name].checked),expires:expires.value,revision:existing?existing.revision:0,cloud
     });
     if(!result)return;
-    await refresh();await render('coteachers');
+    await refresh();await openClassManage('coteachers');
     notice(editing?'권한을 바꿨습니다.':cloud?'초대를 보냈습니다. 상대 선생님이 수락하면 권한이 생깁니다.':'권한을 주었습니다.');
   }),button('닫기',()=>host.replaceChildren(),true));
   host.append(form);
   (login.focus||function(){}).call(login);
 }
 function coteacherSharedClasses(parent){
-  const shared=(Array.isArray(classes)?classes:[]).filter(c=>c.owner===false),box=card(parent,'나와 공유된 학급');
-  if(!shared.length){empty(box,'공유받은 학급이 없습니다.');return;}
+  const shared=(Array.isArray(classes)?classes:[]).filter(c=>c.owner===false);
+  if(!shared.length)return;
+  const box=card(parent,'나와 공유된 학급');
   const cloud=isCloudMode();
   shared.forEach(room=>{
     const row=el('div',null,{className:'coteacher-row'}),info=el('div',null,{className:'coteacher-info'});
@@ -1544,18 +1769,6 @@ function coteacherSharedClasses(parent){
     buttons.append(button('이 학급 열기',async()=>{setClassId(room.id);await render('dashboard');}));
     add(row,info,buttons);box.append(row);
   });
-}
-async function coteacherView(parent){
-  const intro=card(parent,'공동 교사');
-  empty(intro,isCloudMode()
-    ?'내 학급에 다른 선생님을 초대합니다. 받은 선생님이 수락해야 권한이 생기며, 다른 학교 선생님도 초대할 수 있습니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.'
-    :'이 교사용 PC의 다른 교사 계정에 학급 권한을 줍니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.');
-  await coteacherReceivedInvites(parent);
-  const owned=(Array.isArray(classes)?classes:[]).filter(c=>c.owner!==false&&c.active!==false);
-  parent.append(el('h2','내 학급의 공동 교사',{className:'coteacher-heading'}));
-  if(!owned.length)empty(card(parent),'대표 교사로 맡은 학급이 없습니다.');
-  for(const room of owned)await coteacherClassCard(parent,room,room.id===classId);
-  coteacherSharedClasses(parent);
 }
 // z6-end
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
@@ -1679,6 +1892,12 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   }
   offlineSession=false;
   if(role==='student'&&offlineReady()){syncOfflineDrafts().catch(()=>{});refreshOfflineCourses().catch(()=>{});}
+  if(role==='teacher'){
+    // The menu needs these before its first paint; do not wait more than 2 seconds for them.
+    let waitTimer;
+    await Promise.race([loadTeacherReadiness({repaint:false}), new Promise(resolve=>{waitTimer=setTimeout(resolve,2000);})]);
+    clearTimeout(waitTimer);
+  }
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='student'&&currentView==='dashboard')currentView='student-start';
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof problemShareSections==='function'))currentView='problems';
@@ -2019,8 +2238,15 @@ async function studentPicturePasswordView(parent){
   await screen.ready;
 }
 async function render(view=currentView) {
+  // MENU-M5: online, the template list lives in the '수업 설계' screen (tab '템플릿에서 시작').
+  if(role==='teacher'&&view==='templates'&&typeof coursesView==='function'&&typeof requestCourseTab==='function'){requestCourseTab('templates');view='courses';}
+  // MENU-M11: remember whether this redraws the same screen (before currentView changes), so the '과제' screen keeps its tab.
+  assignmentRedraw = view==='assignments' && currentView==='assignments';
   await leaveCurrentView(); currentView=view;
-  if(role==='teacher') setNavContextForView(view);
+  if(role==='teacher'){
+    setNavContextForView(view);
+    if(Date.now() - teacherReadinessAt > 15000) loadTeacherReadiness();
+  }
   else if(role==='student') setNavContext('내 수업',view==='calendar'?'주간 일정':view==='student-courses'?'수업·차시':'과제 목록');
   renderPrimaryNav();
   const root=$('workspace'); root.replaceChildren();
@@ -2038,19 +2264,19 @@ async function render(view=currentView) {
   root.append(buildWorkspaceToolbar());
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
-  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup','coteachers'].includes(view));
+  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','tasks','records','setup','coteachers'].includes(view));
   // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
   document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:coteacherView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentHubView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,coteachers:parent=>{classManageRequest='coteachers';return classView(parent);},curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:assignmentGeneralTabView,notices:typeof announcementsView==='function'?announcementsView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 // First screen after teacher login: copy for each menu group's section in the hero.
 const TEACHER_HERO_COPY = {
   live:'수업 시간에 바로 꺼내 쓰는 시간표·생각 모으기·영상·게임 도구예요.',
   learn:'과제를 내고, 제출을 확인하고, 채점과 피드백 공개까지 이어서 해요.',
   prepare:'교육과정 자료, 문항, 탐구 활동과 수업 설계를 순서대로 준비해요.',
-  class:'학생 명단, 접속 코드, 공동 교사와 학급 운영 기록을 관리해요.',
+  class:'학생 명단과 접속 코드, 보호자 연결, 출결과 마음 체크인을 관리해요.',
   records:'학습 결과와 성장 기록을 모아 생기부 문안까지 정리해요.',
-  settings:'계정·AI 연결·백업과 학교 운영 준비 상태를 한곳에서 정해요.'
+  settings:'계정과 알림, AI 연결, 백업을 한곳에서 정해요.'
 };
 function teacherHeroOpen(item, group){
   if(item.href) return navigateTo(item.href);
@@ -2077,7 +2303,7 @@ function teacherSiteHero(parent){
     .forEach(text => bullets.append(el('li', text)));
   const pills = el('div', null, {className:'teacher-hero-pills'});
   const pill = (label, view, solid) => {
-    const b = button(label, () => render(view), !solid);
+    const b = button(label, () => openTeacherView(label, view), !solid);
     b.className = 'teacher-hero-pill' + (solid ? ' is-solid' : '');
     return b;
   };
@@ -2095,7 +2321,7 @@ function teacherSiteHero(parent){
   const clock = el('span', '', {className:'teacher-hero-clock'});
   const status = el('button', '', {type:'button', className:'teacher-hero-status'});
   status.setAttribute('aria-live', 'polite');
-  status.onclick = () => Promise.resolve().then(() => render('assignments')).catch(showError);
+  status.onclick = () => Promise.resolve().then(() => openTeacherView('과제 내기·채점', 'assignments')).catch(showError);
   top.append(clock, status);
   const picker = document.querySelector?.('#workspace .workspace-toolbar .class-picker');
   if(picker) top.append(picker);
@@ -2121,7 +2347,7 @@ function teacherSiteHero(parent){
       prepare:[['문제은행 문항', stats.problems === null || stats.problems === undefined ? '—' : number(stats.problems) + '개']],
       class:[['접근 가능한 학급', number(stats.classes) + '개'], ['고유 학생', known ? number(stats.students) + '명' : '확인 중']],
       records:[['마감된 과제', number(stats.closed) + '개'], ['진행 중 과제', number(stats.active) + '개']],
-      settings:[['운영 준비', stats.setupDone ? '완료' : '이어서 하기']]
+      settings:[['처음 설정', stats.setupDone ? '완료' : '이어서 하기']]
     })[group.id] || [['메뉴', number(group.items.length) + '개']];
   }
   function paintWindow(group, win){
@@ -2131,9 +2357,15 @@ function teacherSiteHero(parent){
       tool.setAttribute('aria-label', item.label + (item.description ? ' — ' + item.description : ''));
       tool.title = item.description || item.label;
       tool.append(el('span', Array.from(item.label)[0] || '·', {className:'teacher-hero-dock-icon'}), el('span', item.label, {className:'teacher-hero-dock-label'}));
+      const gate = teacherItemGate(item);
       const count = badgeFor(item);
-      if(count > 0) tool.append(el('span', count > 99 ? '99+' : String(count), {className:'teacher-hero-badge'}));
-      tool.onclick = () => Promise.resolve().then(() => teacherHeroOpen(item, group)).catch(showError);
+      if(gate.state === 'locked'){
+        tool.classList.add('is-locked');
+        tool.setAttribute('aria-disabled', 'true');
+        tool.title = '잠김 · ' + gate.reason;
+        tool.append(el('span', '잠김', {className:'teacher-hero-badge'}));
+      } else if(count > 0) tool.append(el('span', count > 99 ? '99+' : String(count), {className:'teacher-hero-badge'}));
+      tool.onclick = () => Promise.resolve().then(() => openTeacherItem(item, group)).catch(showError);
       dock.append(tool);
     });
     const summary = el('div', null, {className:'teacher-hero-card'});
@@ -2252,6 +2484,43 @@ function teacherSiteHero(parent){
     }
   };
 }
+// m9: '오늘' 화면 위쪽의 띠. 진행 중인 탐구 활동으로 바로 간다. 교사에게만, 읽기에 실패하면 아무것도 그리지 않는다.
+async function openInquiryActivityFromToday(activityId){
+  const found = findTeacherNavTarget('u:inquiry');
+  if(!found) return;
+  inquiryStartActivityId = typeof activityId === 'string' && /^[A-Za-z0-9_-]+$/.test(activityId) ? activityId : '';
+  try { await openUtilityPanel('inquiry', found.group.label, found.item.label); }
+  finally { inquiryStartActivityId = ''; }
+}
+function showInquiryLiveBanners(anchor, isStopped){
+  if(role !== 'teacher' || !anchor || typeof fetch !== 'function') return;
+  if(teacherReadiness.loaded && teacherReadiness.inquiry === false) return;
+  Promise.resolve().then(() => fetch('/api/inquiry/activities', {cache:'no-store'})).then(response => response && response.ok ? response.json() : null).then(items => {
+    if((isStopped && isStopped()) || !Array.isArray(items) || !anchor.parentNode) return;
+    const live = items.filter(item => item && item.status === 'in_progress');
+    if(!live.length || !findTeacherNavTarget('u:inquiry')) return;
+    const mine = live.filter(item => item.class_id === classId), others = live.filter(item => item.class_id !== classId);
+    const ordered = mine.concat(others);
+    const roomName = item => {
+      if(item.class_name) return String(item.class_name);
+      const room = (Array.isArray(classes) ? classes : []).find(entry => entry && entry.id === item.class_id);
+      return room && room.name ? String(room.name) : '';
+    };
+    for(const item of ordered.slice(0, 3)){
+      const banner = el('div', null, {className:'coteacher-banner inquiry-live-banner', role:'status'});
+      const title = String(item.title || '').trim().slice(0, 60) || '이름 없는 활동';
+      const room = roomName(item);
+      add(banner, el('p', '진행 중인 탐구 활동: ' + title + (room ? ' · ' + room : '')),
+        button('탐구실 열기', () => openInquiryActivityFromToday(item.id).catch(showError), true));
+      anchor.parentNode.insertBefore(banner, anchor);
+    }
+    if(ordered.length > 3){
+      const more = el('div', null, {className:'coteacher-banner inquiry-live-banner', role:'status'});
+      more.append(el('p', '그 밖에 ' + (ordered.length - 3) + '개가 더 진행 중이에요.'));
+      anchor.parentNode.insertBefore(more, anchor);
+    }
+  }).catch(() => {});
+}
 async function dashboard(parent) {
   let stopped=false;
   document.body?.classList?.add('dashboard-view');
@@ -2339,15 +2608,23 @@ async function dashboard(parent) {
   const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
   // In the teacher hero the to-do card leads, so it is inside the first screen (the intro and summary follow it).
   if(hero)parent.prepend(actionCard);
+  // m9: 수업 열고 마치기. 처리 대기열 바로 다음에 둔다. 교사에게만 보이고, 기다리지 않는다.
+  if(role==='teacher'&&typeof lessonRunSection==='function'){
+    const lessonCard=card(parent,'수업 열고 마치기','오늘 · 수업');
+    const lessonBody=el('div');lessonCard.append(lessonBody);
+    if(hero){parent.prepend(lessonCard);parent.prepend(actionCard);}
+    try{Promise.resolve(lessonRunSection(lessonBody)).catch(()=>{});}catch(error){}
+  }
   // z6: 받은 공동 교사 초대가 있을 때만 처리 대기열 위에 한 줄 띠를 둔다. 실패하면 조용히 숨긴다.
   if(role==='teacher'&&isCloudMode()){
     api('my-class-invites').then(invites=>{
       if(stopped||!Array.isArray(invites)||!invites.length||!actionCard.parentNode)return;
       const banner=el('div',null,{className:'coteacher-banner',role:'status'});
-      add(banner,el('p','공동 교사 초대 '+invites.length+'건이 있습니다.'),button('확인하기',()=>render('coteachers'),true));
+      add(banner,el('p','공동 교사 초대 '+invites.length+'건이 있습니다.'),button('확인하기',()=>render('classes'),true));
       actionCard.parentNode.insertBefore(banner,actionCard);
     }).catch(()=>{});
   }
+  showInquiryLiveBanners(actionCard,()=>stopped);
   // z7-start: 보호자 결석·지각·조퇴 알림이 확인을 기다릴 때만, 위쪽에서 고른 학급 하나만 불러 한 줄 띠를 둔다. 실패하면 조용히 숨긴다.
   if(role==='teacher'&&isCloudMode()&&classId){
     const noticeClassId=classId;
@@ -2851,7 +3128,7 @@ async function dashboard(parent) {
     setClassId(item.classId);
     if(item.category==='general'){
       if(typeof openTaskRecordsModal==='function')return openTaskRecordsModal(parent,item.taskId);
-      return render('tasks');
+      return openAssignmentTab('general');
     }
     if(item.assignmentId){
       const preset=item.category==='grading'?'pending':item.category==='missing'?'missing':'';
@@ -3290,6 +3567,8 @@ async function dashboard(parent) {
   }
 }
 async function classView(parent) {
+  // 한 번 쓰고 지우는 요청: 공동 교사 구역이나 처리 기록 카드를 처음부터 펼쳐 보여 준다.
+  const manageRequest=classManageRequest;classManageRequest=null;
   // Archived classes: one row per class with a restore button. A failed list shows only its own error line.
   const archivedList=async box=>{
     let rows;
@@ -3307,7 +3586,7 @@ async function classView(parent) {
     return rows.length;
   };
   const classManageCard=room=>{
-    const details=foldCard(parent,'학급 관리',false),info=el('div',null,{className:'class-manage-section'});
+    const details=foldCard(parent,'학급 관리',manageRequest==='coteachers'),info=el('div',null,{className:'class-manage-section'});
     info.append(el('h3','학급 정보'));
     const name=field(info,'학급명','manageName',room.name),grade=field(info,'학년','manageGrade','','select'),section=field(info,'반','manageSection',room.section||'');
     option(grade,'','선택 안 함');GRADE_OPTIONS.forEach(([v,label])=>option(grade,v,label));
@@ -3319,6 +3598,12 @@ async function classView(parent) {
       await api('class-update',{class_id:room.id,name:name.value,grade:grade.value,section:section.value});
       await refresh();await render('classes');notice('학급 정보를 저장했습니다.');
     }));
+    const coteachers=el('div',null,{className:'class-manage-section'});
+    coteachers.append(el('h3','공동 교사'));
+    empty(coteachers,isCloudMode()
+      ?'내 학급에 다른 선생님을 초대합니다. 받은 선생님이 수락해야 권한이 생기며, 다른 학교 선생님도 초대할 수 있습니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.'
+      :'이 교사용 PC의 다른 교사 계정에 학급 권한을 줍니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.');
+    const coteacherLoad=lazyFold(details,()=>coteacherClassBody(coteachers,room));
     const keep=el('div',null,{className:'class-manage-section'});
     keep.append(el('h3','이 학급 보관'),el('p','보관하면 답안·기록은 그대로 남고, 학생 접속과 열린 수업이 멈춥니다. 보관된 학급은 아래에서 다시 복원할 수 있습니다.',{className:'utility-help'}));
     keep.append(button('이 학급 보관',async()=>{
@@ -3328,8 +3613,9 @@ async function classView(parent) {
     },true));
     const archived=el('div',null,{className:'class-manage-section'});
     archived.append(el('h3','보관된 학급'));
-    details.append(info,keep,archived);
-    return archivedList(archived).then(count=>{if(!count&&!archived.querySelector('.error'))empty(archived,'보관된 학급이 없습니다.');});
+    details.append(info,coteachers,keep,archived);
+    const archivedLoad=archivedList(archived).then(count=>{if(!count&&!archived.querySelector('.error'))empty(archived,'보관된 학급이 없습니다.');});
+    return Promise.all([archivedLoad,coteacherLoad]).then(()=>{if(manageRequest==='coteachers')coteachers.scrollIntoView?.({block:'start'});});
   };
   const archivedCard=async()=>{
     const box=card(parent,'보관된 학급');
@@ -3348,12 +3634,14 @@ async function classView(parent) {
     if(s.login)main.append(el('span','학생 ID: '+s.login,{className:'roster-login'}));
     row.append(main);return row;
   };
-  if(!classId){classForm(true);await archivedCard();return;}
+  await coteacherReceivedInvites(parent);
+  if(!classId){classForm(true);await archivedCard();coteacherSharedClasses(parent);return;}
   if(classes.find(c=>c.id===classId)?.owner===false){
     classForm(classes.length===0);
     const roster=card(parent,'학생 목록 · 공동 학급');
     (await api('students?class_id='+classId)).forEach(s=>roster.append(readRosterRow(s)));
-    empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 우리 반 → 공동 교사에서 확인하세요.');return;
+    empty(roster,"학생 계정과 명부 변경은 대표 교사가 관리합니다. 내 권한은 아래 '나와 공유된 학급'에서 확인하세요.");
+    coteacherSharedClasses(parent);return;
   }
   const member=card(parent,'학생 등록');
   const inline=el('div',null,{className:'inline-form'});
@@ -3541,11 +3829,31 @@ async function classView(parent) {
   });
   if(!students.length)empty(box,'아직 등록한 학생이 없습니다. 위에서 번호와 이름을 입력해 등록해 주세요.');
   if(csvCard)parent.append(csvCard);
+  // 학생별 처리 근거와 허용 기록: 처음 펼칠 때 읽는다. 읽다 실패하면 이 카드 안에만 오류 글을 둔다.
+  if(typeof processingPermissionsSection==='function'){
+    const processing=foldCard(parent,'학생별 처리 근거와 허용 기록',manageRequest==='processing');
+    const processingLoad=lazyFold(processing,()=>processingPermissionsSection(processing));
+    if(manageRequest==='processing'){await processingLoad;processing.scrollIntoView?.({block:'start'});}
+  }
   classForm(classes.length===0);
   const ownRoom=classes.find(c=>c.id===classId);
   if(ownRoom)await classManageCard(ownRoom);
+  coteacherSharedClasses(parent);
+}
+function gameContentReturnUrl(){
+  const room = gameContentReturn && /^[A-Za-z0-9_-]{1,128}$/.test(gameContentReturn.classId || '') ? '?class_id=' + encodeURIComponent(gameContentReturn.classId) : '';
+  return (isCloudMode() ? '/game-content-teacher.html' : 'game-content.html') + room;
+}
+function drawGameContentReturnBanner(parent){
+  if(!gameContentReturn) return;
+  const banner = el('div', null, {className:'coteacher-banner game-content-return-banner', role:'status'});
+  add(banner, el('p', '게임 문항 세트에 쓸 문항을 만드는 중이에요. 자동 채점 문항(선택형·OX·단답형 등)을 만든 뒤 돌아가세요.'),
+    button('문항 세트로 돌아가기', () => { const url = gameContentReturnUrl(); gameContentReturn = null; return navigateTo(url); }, true),
+    button('닫기', () => { gameContentReturn = null; banner.remove(); }, true));
+  parent.append(banner);
 }
 async function problemView(parent) {
+  drawGameContentReturnBanner(parent);
   const drafts=await api('drafts');
   const templates=await api('library?kind=rubric');
   const list=card(parent,'문제은행'),filterBar=el('div',null,{className:'problem-filters'});
@@ -4383,6 +4691,93 @@ function problemOptionLabel(p){
   const gradeName=grade?(GRADE_OPTIONS.find(([k])=>k===grade)||[grade,grade])[1]:'';
   return p.title+(p.subject?' · '+p.subject:'')+(gradeName?' · '+gradeName:'');
 }
+// MENU-M4: reusable tab row. Calls onSelect(id) on click, arrow keys, Home and End; the
+// caller redraws. Returns {bar, panel, focusSelected}.
+let teacherTabsSerial = 0;
+function teacherTabs(parent, {label = '', tabs = [], selected, onSelect, aside} = {}) {
+  teacherTabsSerial += 1;
+  const serial = teacherTabsSerial;
+  const row = el('div', null, {className:'teacher-tabs-row'});
+  const bar = el('div', null, {className:'teacher-tabs'});
+  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('aria-label', label);
+  // Also .workspace-content: essay.css styles cards as direct children of it (see '.workspace-content > section.card').
+  const panel = el('div', null, {className:'teacher-tabpanel workspace-content'});
+  panel.id = 'teacher-tabpanel-' + serial;
+  panel.setAttribute('role', 'tabpanel');
+  const selectedId = tabs.some(tab => tab.id === selected) ? selected : tabs[0]?.id;
+  const buttons = tabs.map(tab => {
+    const active = tab.id === selectedId;
+    const b = el('button', tab.label, {type:'button', className:'teacher-tab' + (active ? ' is-selected' : '')});
+    b.id = 'teacher-tab-' + serial + '-' + tab.id;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+    b.setAttribute('aria-controls', panel.id);
+    b.tabIndex = active ? 0 : -1;
+    if (active) panel.setAttribute('aria-labelledby', b.id);
+    return {id:tab.id, btn:b};
+  });
+  const choose = id => { if (id !== selectedId && typeof onSelect === 'function') return onSelect(id); };
+  buttons.forEach(({id, btn}, index) => {
+    btn.onclick = () => Promise.resolve().then(() => choose(id)).catch(showError);
+    btn.onkeydown = event => {
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      Promise.resolve().then(() => choose(buttons[next].id)).catch(showError);
+    };
+    bar.append(btn);
+  });
+  row.append(bar);
+  if (aside) row.append(aside);
+  parent.append(row, panel);
+  return {bar, panel, focusSelected: () => buttons.find(item => item.id === selectedId)?.btn.focus?.()};
+}
+// MENU-M4: '과제' screen = tabs 평가 과제 / 일반 과제. assignmentTabRequest is read once.
+let assignmentTabRequest = null;
+let assignmentHubTabs = null;
+let assignmentRedraw = false;
+let assignmentLastTab = 'eval';
+function openAssignmentTab(tab){ assignmentTabRequest = tab; return render('assignments'); }
+function assignmentGeneralTabView(parent){ assignmentTabRequest = 'general'; return assignmentHubView(parent); }
+async function assignmentHubView(parent) {
+  const requested = assignmentTabRequest;
+  assignmentTabRequest = null;
+  assignmentHubTabs = null;
+  if (typeof generalTasksView !== 'function') return assignmentView(parent);
+  const questTab = typeof questTeacherView === 'function';
+  const redraw = assignmentRedraw;
+  assignmentRedraw = false;
+  const wanted = requested || (redraw ? assignmentLastTab : 'eval');
+  const tab = !assignPreset && (wanted === 'general' || (wanted === 'quest' && questTab)) ? wanted : 'eval';
+  assignmentLastTab = tab;
+  let aside = null;
+  if (tab === 'eval') {
+    aside = button('종이 카드로 모으기 (시험 중)', () => navigateTo('paper-card-scan.html'), true);
+    aside.title = 'QR 종이 카드로 학생 응답 모으기';
+    aside.classList.add('teacher-tabs-aside');
+  }
+  const tabs = teacherTabs(parent, {
+    label:'과제 종류',
+    tabs:[{id:'eval', label:'평가 과제'}, {id:'general', label:'일반 과제'}].concat(questTab ? [{id:'quest', label:'퀘스트'}] : []),
+    selected:tab,
+    aside,
+    onSelect: async id => {
+      assignmentTabRequest = id;
+      await render('assignments');
+      assignmentHubTabs?.focusSelected();
+    }
+  });
+  assignmentHubTabs = tabs;
+  // Called by name: cloud and stage2 modules rewrap the global assignmentView.
+  if (tab === 'general') await generalTasksView(tabs.panel);
+  else if (tab === 'quest') await questTeacherView(tabs.panel);
+  else await assignmentView(tabs.panel);
+}
 async function assignmentView(parent) {
   const preset=assignPreset;assignPreset=null;
   if(!classId){const only=foldCard(parent,'새 과제 배포',true);empty(only,'학급을 먼저 선택해 주세요.');return;}
@@ -4677,7 +5072,10 @@ async function recordsView(parent) {
   const jump=el('nav',null,{className:'settings-jump'});jump.setAttribute('aria-label','설정 묶음 바로가기');
   [['settings-account','계정·보안'],['settings-data','자료 내보내기'],['settings-ai','AI·개인정보'],['settings-records','기록·백업']]
     .forEach(([id,label])=>jump.append(el('a',label,{href:'#'+id,className:'settings-jump-link'})));
-  overview.append(jump,button('내 운영 설정 열기',()=>render('setup'),true));
+  // MENU-M7: say whether the first setup is finished; the button always opens the setup screen.
+  const setupFinished=typeof teacherSetupDone==='function'&&teacherSetupDone();
+  overview.append(jump,el('p',setupFinished?'내 운영 설정: 마침':'처음 설정이 아직 남아 있어요.',{className:'muted setup-state-line'}),
+    button(setupFinished?'내 운영 설정 열기':'처음 설정 이어서 하기',()=>render('setup'),true));
 
   const account=card(parent,'계정·보안','01');account.id='settings-account';
   const data=card(parent,'자료 내보내기','02');data.id='settings-data';
@@ -4713,6 +5111,27 @@ async function recordsView(parent) {
   const endAll=button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true);
   endAll.className='secondary danger-action';account.append(endAll);
   account.append(el('p','접속 코드는 학생에게 개별 전달해 주세요. 인터넷 공개 운영은 HTTPS 설정과 학교 개인정보 처리 안내를 완료한 뒤 진행해 주세요.',{className:'muted'}));
+  // MENU-M7: notification status and a way to the notification settings page (online only).
+  // The frame and button are drawn first; the two status lines fill in after the read.
+  if(isCloudMode()){
+    const notify=el('div',null,{className:'settings-notify'});
+    const lines=el('div',null,{className:'settings-notify-lines'});
+    lines.append(el('p','알림 상태를 불러오는 중입니다.',{className:'muted'}));
+    notify.append(el('h3','알림'),lines,button('알림 설정 열기',()=>navigateTo('/notifications.html'),true),
+      el('p',"위의 '내 이메일 인증'은 로그인 주소를 확인하고, 이메일 요약은 알림 받을 주소를 따로 확인합니다. 같은 주소여도 한 번씩 필요합니다.",{className:'utility-help'}));
+    account.append(notify);
+    const viewAtStart=currentView;
+    api('notifications/settings').then(info=>{
+      if(currentView!==viewAtStart)return;
+      const digestOn=info.email_digest_enabled===true&&info.email_verified===true;
+      lines.replaceChildren(
+        el('p','푸시 알림: '+(info.push_enabled===true?'켜짐':'꺼짐')),
+        el('p','이메일 요약: '+(digestOn?'켜짐'+(info.email_masked?' · '+info.email_masked:''):'꺼짐')));
+    }).catch(()=>{
+      if(currentView!==viewAtStart)return;
+      lines.replaceChildren(el('p','알림 상태를 불러오지 못했습니다.',{className:'muted'}));
+    });
+  }
 
   if(typeof operationsView==='function')await operationsView(parent,{data,ai,records});
   // AI connection, online backup and data retention each have one home: this page.
@@ -4755,7 +5174,7 @@ function studentHome(parent) {
   cleanup=()=>{stopped=true;studentHomeCleanup.forEach(remove=>{try{remove();}catch{}});};
   const ownerKey=user&&user.id?String(user.id)+':':'';
   const activities=[],seen=new Set();
-  const sourceErrors={tasks:'',games:'',inquiry:''};
+  const sourceErrors={tasks:'',games:'',inquiry:'',quests:''};
   let loading=true;
 
   function addActivity(activity){
@@ -4894,6 +5313,30 @@ function studentHome(parent) {
     });
   }
 
+  // MENU-M11: online only. The classroom-PC build has no quests, so it never reads them.
+  const questsEnabled=()=>isCloudMode()&&typeof openStudentQuest==='function';
+  function questActivity(q){
+    if(!q||!q.material_id)return;
+    const complete=q.status==='completed';
+    const inProgress=q.status==='in_progress';
+    addActivity({
+      key:ownerKey+'quest:'+q.class_id+':'+q.material_id,
+      kind:'quest',
+      kindLabel:'퀘스트',
+      title:q.title||'퀘스트',
+      status:complete?'다 했어요':inProgress?'하는 중이에요':'아직 하지 않았어요',
+      dueAt:null,
+      next:complete?'다 마친 퀘스트예요.':inProgress?'하던 곳에서 이어서 해 보세요.':'카드를 읽고 선택지를 골라 보세요.',
+      complete,
+      past:false,
+      scheduled:false,
+      state:complete?'submitted':inProgress?'draft':'pending',
+      questId:q.material_id,
+      buttonLabel:complete?'다시 보기':inProgress?'이어서 하기':'퀘스트 열기',
+      open:()=>openStudentQuest(q.class_id,q.material_id)
+    });
+  }
+
   function dueAtValue(value){
     if(!value)return null;
     const time=Date.parse(value);
@@ -4911,7 +5354,7 @@ function studentHome(parent) {
     item.dataset.activityId=activity.key;
     item.dataset.activityState=activity.state||'pending';
     if(activity.assignmentId)item.dataset.assignmentId=activity.assignmentId;
-    const isTask=activity.kind==='assignment'||activity.kind==='general';
+    const isTask=activity.kind==='assignment'||activity.kind==='general'||activity.kind==='quest';
     if(isTask&&!activity.complete&&!activity.past&&!activity.scheduled)item.dataset.activityEmphasis='primary';
     const kind=el('span',activity.kindLabel,{className:'student-activity-kind'});
     const title=el('h3',activity.title,{className:'student-activity-title'});
@@ -4935,13 +5378,13 @@ function studentHome(parent) {
       summary.textContent='활동 정보를 확인하는 중이에요.';
     }else if(sourceErrors.tasks&&sourceErrors.games&&sourceErrors.inquiry){
       summary.textContent='활동 정보를 모두 확인하지 못했어요. 확인된 활동만 보여 드려요.';
-    }else if(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry){
+    }else if(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry||sourceErrors.quests){
       summary.textContent='일부 활동을 확인하지 못했어요. 확인된 활동만 보여 드려요.';
     }else{
       summary.textContent=value==='done'?'완료한 활동을 모았어요.':value==='all'?'모든 활동을 모았어요.':'지금 해야 할 활동을 모았어요.';
     }
     if(!visible.length){
-      const partial=Boolean(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry);
+      const partial=Boolean(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry||sourceErrors.quests);
       const message=loading?'활동을 불러오는 중이에요.'
         :partial&&value==='done'?'확인된 완료 활동이 없어요.'
         :partial&&value==='all'?'확인된 활동이 없어요.'
@@ -4951,7 +5394,7 @@ function studentHome(parent) {
         :'지금 할 일이 없어요.';
       items.append(el('p',message,{className:'student-activity-empty'}));
     }else{
-      [['tasks','해야 할 과제',activity=>activity.kind==='assignment'||activity.kind==='general'],
+      [['tasks','해야 할 과제',activity=>activity.kind==='assignment'||activity.kind==='general'||activity.kind==='quest'],
         ['together','함께 하는 활동',activity=>activity.kind==='game'||activity.kind==='inquiry']].forEach(([key,title,matches])=>{
         const grouped=visible.filter(matches);
         if(!grouped.length)return;
@@ -4962,8 +5405,8 @@ function studentHome(parent) {
         items.append(groupBox);
       });
     }
-    if(!loading&&(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry)){
-      const errorText=[sourceErrors.tasks,sourceErrors.games,sourceErrors.inquiry].filter(Boolean).join(' ');
+    if(!loading&&(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry||sourceErrors.quests)){
+      const errorText=[sourceErrors.tasks,sourceErrors.games,sourceErrors.inquiry,sourceErrors.quests].filter(Boolean).join(' ');
       const warning=el('p',errorText,{className:'student-activity-warning'});
       warning.setAttribute('role','status');alerts.append(warning);
       alerts.append(button('다시 확인',()=>retryActivities(),true));
@@ -4971,13 +5414,13 @@ function studentHome(parent) {
   }
   async function retryActivities(){
     if(stopped)return;
-    sourceErrors.tasks='';sourceErrors.games='';sourceErrors.inquiry='';
+    sourceErrors.tasks='';sourceErrors.games='';sourceErrors.inquiry='';sourceErrors.quests='';
     loading=true;
     drawActivities();
     await loadExtraActivities().catch(()=>{if(!stopped){loading=false;sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';drawActivities();}});
   }
   async function loadExtraActivities(){
-    const [taskResult,gameResult,inquiryResult]=await Promise.allSettled([
+    const [taskResult,gameResult,inquiryResult,questResult]=await Promise.allSettled([
       api('general-tasks'),
       (async()=>{
         const response=await fetch('/api/games/participation',{cache:'no-store'});
@@ -4992,7 +5435,8 @@ function studentHome(parent) {
         if(response.status===401){resumeSession=true;showLoginView({animate:false});}
         if(!response.ok)throw new Error(data.error||'탐구 활동 정보를 불러오지 못했습니다.');
         return Array.isArray(data.activities)?data.activities:[];
-      })()
+      })(),
+      questsEnabled()?api('interactive-material-runs'):Promise.resolve(null)
     ]);
     if(stopped)return;
     if(taskResult.status==='fulfilled'&&Array.isArray(taskResult.value))taskResult.value.forEach(generalTaskActivity);
@@ -5001,6 +5445,10 @@ function studentHome(parent) {
     else sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';
     if(inquiryResult.status==='fulfilled'&&Array.isArray(inquiryResult.value))inquiryResult.value.forEach(inquiryActivity);
     else sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';
+    if(questsEnabled()){
+      if(questResult.status==='fulfilled'&&Array.isArray(questResult.value))questResult.value.forEach(questActivity);
+      else sourceErrors.quests='퀘스트를 불러오지 못했어요.';
+    }
     loading=false;drawActivities();
   }
   group.onchange=drawActivities;
@@ -5502,6 +5950,14 @@ async function weeklyCalendarView(parent) {
   const editorAllClasses = field(allClassesBox,'내 학급 모두에 넣기','schedule_all_classes',false,'checkbox');
   editorAllClasses.checked = false;
   add(academicFields,allClassesBox);
+  // MENU-M12: the class's school year and term are set in the student list, not here.
+  if(isCloudMode()){
+    const termLink = el('div',null,{className:'schedule-term-link'});
+    termLink.append(el('p','학급의 학년도·학기(1학기/2학기)는 우리 반 → 학생 명단·로그인에서 따로 정합니다.',{className:'utility-help'}),
+      el('p','여기에 학기 날짜를 넣어도 저절로 바뀌지 않습니다.',{className:'utility-help'}),
+      button('학생 명단·로그인 열기',()=>render('classes'),true));
+    academicFields.append(termLink);
+  }
   add(editor,timetableFields,datedFields,academicFields);
   const editorNotes = field(editor,'메모(선택)','schedule_notes','','textarea');
   const editorActions = el('div',null,{className:'schedule-editor-actions'});
@@ -5728,7 +6184,7 @@ async function weeklyCalendarView(parent) {
         kind:'task-due',sourceLabel:'일반 과제 마감',when:task.due_at,
         title:task.title || '일반 과제',classId:task.class_id || '',
         className:classNameFor(task.class_id),status:generalTaskStatusLabel(task),taskId:task.id,
-        open:role === 'teacher' ? () => render('tasks')
+        open:role === 'teacher' ? () => openAssignmentTab('general')
           : () => openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),
         actionLabel:'과제 목록 열기',
       })) missingCount.tasks += 1;
@@ -5742,7 +6198,7 @@ async function weeklyCalendarView(parent) {
         title:announcement.title || '학급 알림',classId:announcement.class_id || '',
         className:classNameFor(announcement.class_id),status:announcementStatusLabel(announcement),
         announcementId:announcement.id,
-        open:role === 'teacher' ? () => render('tasks')
+        open:role === 'teacher' ? () => render('notices')
           : () => openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),
         actionLabel:'알림장 열기',
       });

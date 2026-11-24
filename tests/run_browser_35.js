@@ -267,7 +267,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await teacher.locator('input[name=attachment]').setInputFiles({name:'참고.txt',mimeType:'text/plain',buffer:Buffer.from('가상 참고자료','utf8')});
     await teacher.getByRole('button',{name:'선택한 자료 첨부',exact:true}).click();await teacher.getByRole('link',{name:'참고.txt',exact:true}).waitFor();
     report.stages.push('P1 question creation, rubric template and protected attachment through teacher UI');
-    await openTeacherMenuItem(teacher,'과제·평가','과제 내기·채점');
+    await openTeacherMenuItem(teacher,'과제·평가','과제');
     await openFoldCard(teacher,'새 과제 배포');
     const problemValue=await teacher.locator('select[name=problem] option',{hasText:'경험 설명하기'}).first().getAttribute('value');await teacher.locator('select[name=problem]').selectOption(problemValue);await teacher.locator('select[name=target]').selectOption(fixture.students[0].id);
     await teacher.getByRole('button',{name:'배포 확정',exact:true}).click();await teacher.locator('#app-dialog').getByRole('button',{name:'배포하기',exact:true}).click();await teacher.getByText('문제를 배포했습니다.',{exact:true}).waitFor();
@@ -282,7 +282,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
       await trigger.waitFor({state:'visible'});await trigger.focus();assert(await trigger.evaluate(el=>document.activeElement===el));
       await trigger.press('ArrowDown');await teacher.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
       const menu=teacher.locator('#'+await trigger.getAttribute('aria-controls'));
-      const target=menu.getByRole('button',{name:'과제 내기·채점',exact:true});await target.waitFor({state:'visible'});
+      const target=menu.getByRole('button',{name:'과제',exact:true});await target.waitFor({state:'visible'});
       const count=await menu.getByRole('button').count();
       for(let i=0;i<count&&!await target.evaluate(el=>document.activeElement===el);i++)await teacher.keyboard.press('ArrowDown');
       assert(await target.evaluate(el=>document.activeElement===el),'menu item receives keyboard focus');await teacher.keyboard.press('Enter');
@@ -326,7 +326,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await json(setupContext,'login-measurement',{elapsed_ms:6500});setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.document.login_target_seconds,3);assert.equal(setupState.measurements.personal_target_met,false);assert.equal(setupState.measurements.standard_three_seconds_met,false);
     assert.equal((await json(teacherContext,'teacher-setup')).document.login_target_seconds,3);
     const privateAI=await json(setupContext,'ai-settings');assert.equal(privateAI.has_key,true);assert.equal(privateAI.enabled,false);assert(!JSON.stringify(privateAI).includes('sk-synthetic-browser-key-not-real'));assert.equal((await json(teacherContext,'ai-settings')).has_key,false);
-    await setupPage.reload();await setupPage.getByRole('heading',{name:'프로그램 전체 현황',exact:true}).waitFor();await openTeacherMenuItem(setupPage,'설정','운영 준비·학교 확인');await setupPage.getByRole('heading',{name:'내 운영 설정',exact:true}).waitFor();
+    await setupPage.reload();await setupPage.getByRole('heading',{name:'프로그램 전체 현황',exact:true}).waitFor();await openTeacherMenuItem(setupPage,'설정','계정·데이터·백업');await setupPage.getByRole('button',{name:'내 운영 설정 열기',exact:true}).click();await setupPage.getByRole('heading',{name:'내 운영 설정',exact:true}).waitFor();
     assert.equal(await setupPage.locator('input[name=device_phone]').inputValue(),'1');
     await setupPage.screenshot({path:path.join(out,'teacher-first-run-settings.png'),fullPage:true});await setupContext.close();
     report.stages.push('new account auto-login, private onboarding and encrypted personal OpenAI key, policy draft and personal versus standard timing (no real AI calls)');

@@ -341,7 +341,9 @@
             <input id="inq-manualGroupCount" type="number" min="1" max="12" value="4" class="inq-number">
           </label>
           <button id="inq-btnApplyGroupCount" type="button" class="secondary inq-compact">모둠 선택지 갱신</button>
+          <button id="inq-btnImportSeating" type="button" class="secondary inq-compact" hidden>자리 배치 모둠 가져오기</button>
         </div>
+        <p id="inq-manualAssignNotice" class="muted inq-small" role="status"></p>
 
         <div class="table-wrap inq-table-scroll inq-grow">
           <table class="inq-table">
@@ -586,7 +588,8 @@
     $('btnAutoAssign')?.addEventListener('click', handleAutoAssign);
     $('btnOpenManualAssignModal')?.addEventListener('click', openManualAssignModal);
     $('btnCancelManualAssign')?.addEventListener('click', () => { $('manualAssignModal').hidden = true; });
-    $('btnApplyGroupCount')?.addEventListener('click', renderManualAssignTable);
+    $('btnApplyGroupCount')?.addEventListener('click', () => { seatingImport = null; renderManualAssignTable(); });
+    $('btnImportSeating')?.addEventListener('click', importSeatingGroups);
     $('btnSaveManualAssign')?.addEventListener('click', saveManualAssignment);
     $('btnRotateRoles')?.addEventListener('click', handleRotateRoles);
     $('btnOpenHistoryModal')?.addEventListener('click', openHistoryModal);
@@ -1238,6 +1241,72 @@
   // Manual Group Assignment Modal Logic
   // -------------------------------------------------------------
   let manualClassStudents = [];
+  // 자리 배치에서 가져온 모둠 이름과 학생별 모둠·역할. 창을 열 때와 '모둠 선택지 갱신'을 누를 때 비운다.
+  let seatingImport = null;
+  const MANUAL_ROLES = ['진행자', '기록자', '발표자', '자료 탐색자', '시간 관리자'];
+
+  function setManualNotice(text) {
+    const line = $('manualAssignNotice');
+    if (line) line.textContent = text || '';
+  }
+
+  function seatingImportAvailable() {
+    return typeof isCloudMode === 'function' && isCloudMode() === true && currentSummary?.activity?.mode !== 'jigsaw';
+  }
+
+  // 자리 배치의 모둠(학생이 한 명 이상인 것만)을 표에 맞는 모양으로 바꾼다. 쓸 모둠이 없으면 null.
+  function buildSeatingImport(seatGroups, students) {
+    const inClass = new Set(students.map((st) => st.id));
+    const seen = new Set();
+    const used = [];
+    (Array.isArray(seatGroups) ? seatGroups : []).forEach((group) => {
+      const ids = (Array.isArray(group?.student_ids) ? group.student_ids : []).filter((id) => inClass.has(id) && !seen.has(id));
+      ids.forEach((id) => seen.add(id));
+      if (ids.length && used.length < 12) used.push({ name: String(group.name || '').trim().slice(0, 40), ids });
+    });
+    if (!used.length) return null;
+    const members = used.map((group) => group.ids.slice());
+    let extra = 0;
+    students.forEach((st) => {
+      if (seen.has(st.id)) return;
+      let target = 0;
+      members.forEach((list, idx) => { if (list.length < members[target].length) target = idx; });
+      members[target].push(st.id);
+      extra += 1;
+    });
+    const groupOf = new Map();
+    const roleOf = new Map();
+    members.forEach((list, idx) => list.forEach((id, pos) => {
+      groupOf.set(id, idx);
+      roleOf.set(id, MANUAL_ROLES[pos % MANUAL_ROLES.length]);
+    }));
+    return { names: used.map((group, idx) => group.name || `${idx + 1}모둠`), groupOf, roleOf, extra };
+  }
+
+  async function importSeatingGroups() {
+    if (!seatingImportAvailable()) return;
+    const act = currentSummary.activity;
+    const activityAtStart = currentActivityId;
+    let state;
+    try {
+      state = await api(`/api/essay/seating-state?class_id=${encodeURIComponent(act.class_id)}`);
+    } catch (_) {
+      setManualNotice('자리 배치 모둠을 불러오지 못했습니다.');
+      return;
+    }
+    if (activityAtStart !== currentActivityId) return;
+    const built = buildSeatingImport(state?.groups, manualClassStudents);
+    if (!built) {
+      setManualNotice('자리 배치에 모둠이 없습니다. 우리 반 → 자리 배치에서 모둠을 먼저 만들어 주세요.');
+      return;
+    }
+    seatingImport = built;
+    const countInput = $('manualGroupCount');
+    if (countInput) countInput.value = built.names.length;
+    renderManualAssignTable();
+    setManualNotice(`자리 배치 모둠 ${built.names.length}개를 가져왔습니다. 저장하기 전에 확인해 주세요.`
+      + (built.extra ? ` (자리 배치 모둠에 없던 학생 ${built.extra}명은 인원이 적은 모둠에 넣었습니다.)` : ''));
+  }
 
   async function openManualAssignModal() {
     if (!currentActivityId || !currentSummary) return;
@@ -1259,6 +1328,10 @@
       countInput.value = Math.max(1, currentGroups.length || 4);
     }
 
+    seatingImport = null;
+    setManualNotice('');
+    const importButton = $('btnImportSeating');
+    if (importButton) importButton.hidden = !seatingImportAvailable();
     renderManualAssignTable();
     $('manualAssignModal').hidden = false;
   }
@@ -1281,8 +1354,9 @@
 
     manualClassStudents.forEach((st, idx) => {
       const existing = currentMap.get(st.id);
-      const defaultGroupIdx = existing ? existing.group_index : (idx % groupCount);
-      const defaultRole = existing ? existing.role : standardRoles[idx % standardRoles.length];
+      const imported = seatingImport && seatingImport.groupOf.has(st.id) ? seatingImport : null;
+      const defaultGroupIdx = imported ? imported.groupOf.get(st.id) : existing ? existing.group_index : (idx % groupCount);
+      const defaultRole = imported ? imported.roleOf.get(st.id) : existing ? existing.role : standardRoles[idx % standardRoles.length];
 
       const tr = document.createElement('tr');
       tr.setAttribute('data-student-id', st.id);
@@ -1290,7 +1364,7 @@
       let groupOptions = '';
       for (let i = 0; i < groupCount; i++) {
         const selected = (defaultGroupIdx === i) ? 'selected' : '';
-        groupOptions += `<option value="${i}" ${selected}>${i + 1}모둠</option>`;
+        groupOptions += `<option value="${i}" ${selected}>${escapeHtml(seatingImport?.names[i] || `${i + 1}모둠`)}</option>`;
       }
 
       let roleOptions = '';
@@ -1327,7 +1401,7 @@
     const groupsPayload = [];
     for (let i = 0; i < groupCount; i++) {
       groupsPayload.push({
-        name: `${i + 1}모둠`,
+        name: seatingImport?.names[i] || `${i + 1}모둠`,
         members: []
       });
     }

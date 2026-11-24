@@ -93,6 +93,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "offline-key",
     "memberships",
     "archived-classes",
+    "teacher-readiness",
     "audit",
     "privacy-requests",
     "compare",
@@ -122,6 +123,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "my-help-requests",
     "learning-analysis",
     "ai-promise",
+    "ai-promise-status",
     "support-profile",
     "voice-feedback",
     "peer-review-task",
@@ -144,6 +146,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "interactive-material-detail",
     "interactive-materials-shared",
     "interactive-material-play",
+    "interactive-material-runs",
     "showcase-items",
     "showcase-exhibitions",
     "showcase-item-detail",
@@ -237,6 +240,7 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "interactive-material-clone",
     "interactive-material-share",
     "interactive-material-assign",
+    "interactive-material-unassign",
     "interactive-material-step",
     "showcase-item-save",
     "showcase-item-move",
@@ -543,6 +547,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.get_memberships(actor)
         if action == "archived-classes":
             return self.get_archived_classes(actor)
+        if action == "teacher-readiness":
+            return self.get_teacher_readiness(actor)
         if action == "audit":
             return self.get_audit_logs(actor)
         if action == "privacy-requests":
@@ -609,6 +615,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.get_learning_analysis(actor, q("class_id"))
         if action == "ai-promise":
             return self.get_ai_promise(actor, q("class_id"))
+        if action == "ai-promise-status":
+            return self.get_ai_promise_status(actor, q("class_id"))
 
         # D. Student Support & Peer Feedback
         if action == "support-profile":
@@ -667,6 +675,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.interactive.list_shared_materials(actor, q("query") or None)
         if action == "interactive-material-play":
             return self.interactive.get_play_state(actor, q("class_id"), q("material_id"))
+        if action == "interactive-material-runs":
+            return self.interactive.list_runs(actor, q("class_id") or None)
 
         # K. Classroom showcase and moderated student comments (B17)
         if action == "showcase-exhibitions":
@@ -885,6 +895,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.interactive.share_material(actor, payload)
         if action == "interactive-material-assign":
             return self.interactive.assign_to_class(actor, payload)
+        if action == "interactive-material-unassign":
+            return self.interactive.unassign_from_class(actor, payload)
         if action == "interactive-material-step":
             return self.interactive.step_play(actor, payload)
 
@@ -1891,6 +1903,46 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 results.append({"id": snap.id, "name": doc.get("name", "")})
         results.sort(key=lambda item: item["name"])
         return results
+
+    def get_teacher_readiness(self, actor):
+        """Two booleans for the teacher menu's step locks. Reads only; never returns documents."""
+        teacher_id = self._teacher(actor)
+        curriculum = False
+        for snap in self.db.collection("curriculumReleases").where("owner_id", "==", teacher_id).stream():
+            doc = snap.to_dict() or {}
+            if doc.get("archived") is not True and (doc.get("document") or {}).get("review_status") != "unverified":
+                curriculum = True
+                break
+        graded = any(True for _ in self.db.collection("gradingResults")
+                     .where("grader_id", "==", teacher_id).where("confirmed", "==", True).limit(1).stream())
+        if not graded:
+            # A co-teacher may do the grading for a class this teacher owns; do not lock the analysis then.
+            for room in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+                if (room.to_dict() or {}).get("active") is not True:
+                    continue
+                for grant in self.db.collection("classTeacherGrants").where("class_id", "==", room.id).stream():
+                    if grant_is_active(grant.to_dict()):
+                        graded = True
+                        break
+                if graded:
+                    break
+        inquiry = any(True for _ in self.db.collection("inquiryActivities")
+                      .where("teacher_id", "==", teacher_id).limit(1).stream())
+        # Same set the course-design screen lists as "내 수업": own or shared-to-me plans, never the built-in one.
+        courses = any(not (s.to_dict() or {}).get("is_builtin")
+                      for s in self.db.collection("lessonTemplates").where("created_by", "==", teacher_id).stream())
+        if not courses:
+            for snap in self.db.collection("lessonTemplateEditors").where("teacher_id", "==", teacher_id).stream():
+                grant = snap.to_dict() or {}
+                if grant.get("active") is not True:
+                    continue
+                template = self.db.collection("lessonTemplates").document(grant.get("template_id") or "").get()
+                if template.exists and not (template.to_dict() or {}).get("is_builtin"):
+                    courses = True
+                    break
+        adaptive = any((s.to_dict() or {}).get("archived") is not True
+                       for s in self.db.collection("adaptiveDiagnosticPaths").where("owner_id", "==", teacher_id).stream())
+        return {"curriculum": curriculum, "graded": graded, "inquiry": inquiry, "courses": courses, "adaptive": adaptive}
 
     def archive_class(self, actor, payload):
         teacher_id = self._teacher(actor)
@@ -4060,6 +4112,24 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                        "다른 교사의 자료는 목록에 나오지 않습니다."),
         }
 
+    @staticmethod
+    def _units_from_sessions(tpl):
+        """Turn a template's written session plan into one unit of sessions (no materials)."""
+        raw_sessions = [item for item in (tpl.get("sessions") or []) if isinstance(item, dict)]
+        if not raw_sessions:
+            return []
+        sessions = []
+        for index, raw in enumerate(raw_sessions[:COURSE_MAX_SESSIONS_PER_UNIT]):
+            title = raw.get("title") if isinstance(raw.get("title"), str) else ""
+            title = title.strip()[:200] or f"{index + 1}차시"
+            session = {"id": "s_" + uuid.uuid4().hex[:12], "title": title, "items": []}
+            goal = raw.get("goal")
+            if isinstance(goal, str) and goal.strip():
+                session["goal"] = goal.strip()[:2000]
+            sessions.append(session)
+        unit_title = str(tpl.get("title") or "").strip()[:200] or "1단원"
+        return [{"id": "u_" + uuid.uuid4().hex[:12], "title": unit_title, "sessions": sessions}]
+
     def clone_lesson_template(self, actor, template_id):
         teacher_id = self._teacher(actor)
         tpl = self.get_lesson_template(actor, template_id)
@@ -4073,7 +4143,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "subject": tpl.get("subject", ""),
             "overview": tpl.get("overview", ""),
             "sessions": copy.deepcopy(tpl.get("sessions", [])),
-            "units": copy.deepcopy(tpl.get("units", [])),
+            "units": copy.deepcopy(tpl.get("units", [])) or self._units_from_sessions(tpl),
             "ai_promise": copy.deepcopy(tpl.get("ai_promise", {})),
             "flow": copy.deepcopy(tpl.get("flow") or {"version": 1, "steps": []}),
             "created_by": teacher_id,
@@ -4880,7 +4950,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 return False
         return True
 
-    def _course_units_snapshot(self, actor, template, class_id, artifacts):
+    def _course_units_snapshot(self, actor, template, class_id, artifacts,
+                               starts_at=None, due_at=None):
         """Materialize only missing class artifacts and build the student snapshot."""
         units = []
         errors = []
@@ -4914,7 +4985,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                         try:
                             result = self._run_lesson_flow_step(
                                 actor, class_id, self._course_item_step(item),
-                                False, None, None)
+                                False, starts_at, due_at)
                             result["class_id"] = class_id
                             if found_key != artifact_key:
                                 artifacts.pop(found_key, None)
@@ -4950,6 +5021,14 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         run_key = str(payload.get("run_key") or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", run_key):
             raise IdentityError("공개 요청 키를 확인해 주세요.", 400, "INVALID_RUN_KEY")
+        starts_at = _date(payload.get("starts_at"), "시작 시간")
+        due_at = _date(payload.get("due_at"), "마감 시간")
+        if starts_at and due_at:
+            def _instant(value):
+                parsed = datetime.fromisoformat(value)
+                return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+            if _instant(starts_at) >= _instant(due_at):
+                raise IdentityError("마감은 시작 시간 이후여야 합니다.", 400, "INVALID_REQUEST")
 
         template = self.get_lesson_template(actor, template_id)
         if not template.get("units"):
@@ -5004,7 +5083,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
         artifacts = claimed.get("artifacts") or {}
         try:
-            units, errors = self._course_units_snapshot(actor, template, class_id, artifacts)
+            units, errors = self._course_units_snapshot(
+                actor, template, class_id, artifacts, starts_at, due_at)
         except Exception as error:
             offering_ref.update({
                 "status": "failed",
@@ -5024,6 +5104,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "artifacts": artifacts,
             "status": status,
             "errors": errors,
+            "starts_at": starts_at,
+            "due_at": due_at,
             "published_at": now,
             "updated_at": datetime.now(timezone.utc),
         }
@@ -6060,6 +6142,43 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "updated_at": updated_at,
             "acknowledged": acknowledged,
         }
+
+    def get_ai_promise_status(self, actor, class_id):
+        """Who acknowledged the class AI promise. Same gate and roster rule as the class student list; read only."""
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
+        snap = self.db.collection("classroomAiPromises").document(class_id).get()
+        updated_at = _iso((snap.to_dict() or {}).get("updated_at")) if snap.exists else None
+        acked = {}
+        for ack in self.db.collection("studentAiAcknowledgments").where("class_id", "==", class_id).stream():
+            doc = ack.to_dict() or {}
+            if isinstance(doc.get("student_id"), str):
+                acked[doc["student_id"]] = _iso(doc.get("acknowledged_at"))
+        students = []
+        for member in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            membership = member.to_dict() or {}
+            student_id = membership.get("student_id")
+            if membership.get("active") is not True or not isinstance(student_id, str) or not student_id:
+                continue
+            student_snap = self.db.collection("students").document(student_id).get()
+            student = student_snap.to_dict() if student_snap.exists else None
+            if not student or student.get("active") is not True:
+                continue
+            students.append({"student_id": student_id, "name": student.get("name", "학생"),
+                             "number": membership.get("number", ""),
+                             "acknowledged_at": acked.get(student_id)})
+
+        def order(item):
+            try:
+                numeric = int(item["number"])
+            except (ValueError, TypeError):
+                numeric = 2**31
+            return numeric, str(item["name"]).casefold(), item["student_id"]
+        students.sort(key=order)
+        return {"class_id": class_id, "updated_at": updated_at, "total": len(students),
+                "acknowledged": sum(1 for item in students if item["acknowledged_at"]),
+                "students": students}
 
     def save_ai_promise(self, actor, payload):
         teacher_id = self._teacher(actor)

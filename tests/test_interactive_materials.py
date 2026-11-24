@@ -383,6 +383,121 @@ class TestInteractiveMaterials(unittest.TestCase):
             self.service.get_play_state(unauthorized_stu, self.class_id, mat_id)
         self.assertEqual(ctx.exception.status, 403)
 
+    # -- MENU-M11 (a): answer key hidden, run list, unassign -------------------
+
+    def _save_and_assign(self, title="M11 퀘스트"):
+        saved = self.service.save_material(self.teacher_actor, {
+            "title": title, "subject": "과학", "description": "설명",
+            "start_node_id": "card_start", "nodes": self.sample_nodes,
+        })
+        self.service.assign_to_class(self.teacher_actor, {"class_id": self.class_id, "material_id": saved["id"]})
+        return saved["id"]
+
+    def _read(self, actor, action, query=None):
+        return self.le_service.read(actor, action, query or {})
+
+    def test_student_cannot_read_authoring_material(self):
+        mat_id = self._save_and_assign()
+        with self.assertRaises(IdentityError) as ctx:
+            self._read(self.stu_actor, "interactive-material-detail", {"material_id": [mat_id]})
+        self.assertEqual(ctx.exception.status, 403)
+        self.assertEqual(ctx.exception.code, "MATERIAL_ACCESS_DENIED")
+        for action in ("interactive-materials", "interactive-materials-shared"):
+            with self.assertRaises(IdentityError) as ctx:
+                self._read(self.stu_actor, action, {})
+            self.assertEqual(ctx.exception.status, 403)
+        # Teacher still reads as before
+        self.assertEqual(self._read(self.teacher_actor, "interactive-material-detail", {"material_id": [mat_id]})["id"], mat_id)
+        self.assertTrue(self._read(self.teacher_actor, "interactive-materials", {}))
+
+    def test_student_run_list_status_and_no_leak(self):
+        mat_id = self._save_and_assign()
+        # a second class the student does not belong to
+        self.db.collection("classes").document("class_other").set({
+            "id": "class_other", "name": "다른 반", "owner_id": self.teacher_id, "active": True, "status": "active"
+        })
+        self.service.assign_to_class(self.teacher_actor, {"class_id": "class_other", "material_id": mat_id})
+
+        runs = self._read(self.stu_actor, "interactive-material-runs", {})
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]["class_id"], self.class_id)
+        self.assertEqual(runs[0]["material_id"], mat_id)
+        self.assertEqual(runs[0]["title"], "M11 퀘스트")
+        self.assertEqual(runs[0]["status"], "not_started")
+        self.assertEqual(set(runs[0]), {"class_id", "material_id", "title", "description", "status", "completed_at", "assigned_at"})
+        dump = repr(runs)
+        for forbidden in ("is_correct", "nodes", "choices", "정답입니다", "card_start", "feedback"):
+            self.assertNotIn(forbidden, dump)
+
+        self.service.get_play_state(self.stu_actor, self.class_id, mat_id)
+        self.assertEqual(self._read(self.stu_actor, "interactive-material-runs", {})[0]["status"], "in_progress")
+        self.service.step_play(self.stu_actor, {"class_id": self.class_id, "material_id": mat_id, "node_id": "card_start", "choice_id": "c1"})
+        done = self._read(self.stu_actor, "interactive-material-runs", {"class_id": [self.class_id]})
+        self.assertEqual(done[0]["status"], "completed")
+        self.assertIsNotNone(done[0]["completed_at"])
+
+        with self.assertRaises(IdentityError) as ctx:
+            self._read(self.stu_actor, "interactive-material-runs", {"class_id": ["class_other"]})
+        self.assertEqual(ctx.exception.status, 403)
+
+    def test_teacher_run_list(self):
+        mat_id = self._save_and_assign()
+        with self.assertRaises(IdentityError) as ctx:
+            self._read(self.teacher_actor, "interactive-material-runs", {})
+        self.assertEqual(ctx.exception.status, 400)
+        with self.assertRaises(IdentityError) as ctx:
+            self._read(self.other_teacher_actor, "interactive-material-runs", {"class_id": [self.class_id]})
+        self.assertEqual(ctx.exception.status, 403)
+
+        self.service.get_play_state(self.stu_actor, self.class_id, mat_id)
+        self.service.get_play_state(self.other_stu_actor, self.class_id, mat_id)
+        self.service.step_play(self.stu_actor, {"class_id": self.class_id, "material_id": mat_id, "node_id": "card_start", "choice_id": "c1"})
+        runs = self._read(self.teacher_actor, "interactive-material-runs", {"class_id": [self.class_id]})
+        self.assertEqual(len(runs), 1)
+        self.assertEqual((runs[0]["started"], runs[0]["completed"], runs[0]["nodes_count"]), (2, 1, 3))
+        self.assertEqual(runs[0]["status"], "active")
+
+        self.service.unassign_from_class(self.teacher_actor, {"class_id": self.class_id, "material_id": mat_id})
+        runs = self._read(self.teacher_actor, "interactive-material-runs", {"class_id": [self.class_id]})
+        self.assertEqual(runs[0]["status"], "closed")
+        # closed runs vanish from the student list
+        self.assertEqual(self._read(self.stu_actor, "interactive-material-runs", {}), [])
+
+    def test_unassign_blocks_students_and_reassign_restores(self):
+        mat_id = self._save_and_assign()
+        self.service.get_play_state(self.stu_actor, self.class_id, mat_id)
+        # permission and missing run
+        with self.assertRaises(IdentityError) as ctx:
+            self.le_service.write(self.other_teacher_actor, "interactive-material-unassign", {"class_id": self.class_id, "material_id": mat_id})
+        self.assertEqual(ctx.exception.status, 403)
+        with self.assertRaises(IdentityError) as ctx:
+            self.le_service.write(self.stu_actor, "interactive-material-unassign", {"class_id": self.class_id, "material_id": mat_id})
+        self.assertEqual(ctx.exception.status, 403)
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.unassign_from_class(self.teacher_actor, {"class_id": self.class_id, "material_id": "nope"})
+        self.assertEqual(ctx.exception.status, 404)
+
+        res = self.le_service.write(self.teacher_actor, "interactive-material-unassign", {"class_id": self.class_id, "material_id": mat_id})
+        self.assertEqual(res["status"], "closed")
+        logs = [d.to_dict() for d in self.db.collection("auditLogs").stream()]
+        self.assertTrue(any(l.get("action") == "interactive_run_unassign" for l in logs))
+
+        with self.assertRaises(IdentityError) as ctx:
+            self._read(self.stu_actor, "interactive-material-play", {"class_id": [self.class_id], "material_id": [mat_id]})
+        self.assertEqual((ctx.exception.status, ctx.exception.code), (403, "RUN_CLOSED"))
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.step_play(self.stu_actor, {"class_id": self.class_id, "material_id": mat_id, "node_id": "card_start", "choice_id": "c1"})
+        self.assertEqual((ctx.exception.status, ctx.exception.code), (403, "RUN_CLOSED"))
+        # teacher can still read progress, and the progress record is kept
+        view = self.service.get_play_state(self.teacher_actor, self.class_id, mat_id)
+        self.assertEqual(view["status"], "closed")
+        self.assertEqual(len(view["students"]), 1)
+
+        self.service.assign_to_class(self.teacher_actor, {"class_id": self.class_id, "material_id": mat_id})
+        again = self.service.get_play_state(self.stu_actor, self.class_id, mat_id)
+        self.assertEqual(again["current_node"]["id"], "card_start")
+        self.assertEqual(len(self.service.get_play_state(self.teacher_actor, self.class_id, mat_id)["students"]), 1)
+
     def test_learning_extensions_dispatcher_integration(self):
         # 1. Write: interactive-material-save
         save_res = self.le_service.write(self.teacher_actor, "interactive-material-save", {

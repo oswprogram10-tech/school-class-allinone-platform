@@ -30,6 +30,15 @@
     .tutor-reflection-input{width:100%;min-height:80px}
     .tutor-danger{color:var(--tg-danger)}
     .tutor-hidden{display:none}
+    .tutor-step{display:grid;gap:12px}
+    .tutor-step textarea[name="tutorPromiseRules"]{min-height:11em;margin-top:6px}
+    .tutor-step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .tutor-step-head h2{margin:0;flex:1 1 auto;min-width:0}
+    .tutor-step-num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:28px;height:28px;border-radius:999px;border:1px solid var(--tg-line);font-size:14px;font-weight:700;background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .tutor-step-state{font-size:13px;color:var(--tg-text-muted)}
+    .tutor-step[data-step-kind="current"] .tutor-step-num{background:var(--tg-text);color:var(--tg-surface);border-color:var(--tg-text)}
+    .tutor-step[data-step-kind="locked"] .tutor-step-num{background:transparent;color:var(--tg-text-muted);border-color:var(--tg-line)}
+    .tutor-step button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
     @media(max-width:760px){.tutor-msg{max-width:92%}}
   `;
   document.head?.append(style);
@@ -56,8 +65,8 @@
     if (learn && !learn.items.some(item => item.utility === 'ai-tutoring')) {
       learn.items.push({
         utility: 'ai-tutoring',
-        label: '학생 AI 튜터',
-        description: '질문으로 이끄는 AI 튜터 열기·대화 검토'
+        label: 'AI 약속·학생 AI 튜터',
+        description: '학급 AI 약속 정하고 튜터 열기·대화 검토'
       });
     }
     return groups;
@@ -115,43 +124,153 @@
       return;
     }
     const roomId = classId;
-    section(root, 'AI 튜터링 관리',
+    section(root, 'AI 약속·학생 AI 튜터',
       '교사가 학습 주제와 대화 한도(최대 10턴)를 정하고, 정답 대행을 차단하는 3단계 소크라테스식 발문으로 학생의 사고를 유도합니다.');
 
     note(root, '안전 및 개인정보 보호: 학생 실명과 학번은 AI 프롬프트에 전송되지 않으며, 대화 기록은 교사 검토 목적으로 학급 내 보존되고 언제든 즉시 삭제할 수 있습니다.');
 
-    const actCard = section(root, '개설된 튜터링 활동 목록');
-    const actListDiv = el('div', null, {className:'tutor-list'});
-    actCard.append(actListDiv);
+    const room = rooms.find(r => r.id === roomId);
+    const canAssign = !!room && (room.owner === true || safeList(room.permissions).includes('assign'));
+    const stepsHost = el('div', null, {className:'tutor-page'});
+    root.append(stepsHost);
+    let sessionListDiv = null;
+    let rulesBox = null;
 
-    // Create activity button
-    const createBtnBox = el('div', null, {className:'tutor-actions tutor-mt-12'});
-    createBtnBox.append(button('새 AI 튜터링 활동 만들기', () => showCreateModal(roomId), true));
-    actCard.append(createBtnBox);
+    const dateText = value => {
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? '' : `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+    };
 
-    const sessionCard = section(root, '학생 참여 및 대화·성찰 검토');
-    const sessionListDiv = el('div', null, {className:'tutor-mt-12'});
-    sessionCard.append(sessionListDiv);
+    function step(number, title, stateText, kind) {
+      const box = el('section', null, {className:'card tutor-step'});
+      box.dataset.stepKind = kind;
+      const head = el('div', null, {className:'tutor-step-head'});
+      head.append(el('span', String(number), {className:'tutor-step-num'}), el('h2', title),
+        el('span', stateText, {className:'tutor-step-state'}));
+      box.append(head);
+      stepsHost.append(box);
+      return box;
+    }
 
-    async function loadActivities() {
-      actListDiv.replaceChildren();
-      sessionListDiv.replaceChildren();
-      const cId = roomId;
-      if (!cId) return;
+    async function draw() {
+      stepsHost.replaceChildren();
+      rulesBox = null;
+      const [promise, status, actResult] = await Promise.all([
+        api('ai-promise?class_id=' + encodeURIComponent(roomId)).catch(error => ({loadError: error})),
+        api('ai-promise-status?class_id=' + encodeURIComponent(roomId)).catch(() => null),
+        api('ai-tutoring-activities?class_id=' + encodeURIComponent(roomId))
+          .then(list => ({list: safeList(list)})).catch(error => ({loadError: error}))
+      ]);
+      const promiseKnown = !promise.loadError;
+      const promiseSaved = promiseKnown && !!promise.updated_at;
+      const activities = actResult.list || [];
+      // Narrow lock: only an unsaved promise and no activity at all. Existing activities and reviews stay open.
+      const createLocked = promiseKnown && !promiseSaved && !actResult.loadError && activities.length === 0;
 
-      let activities = [];
+      // Step 1: class promise
+      const one = step(1, '학급 AI 약속 정하기',
+        promiseSaved ? '저장함 · ' + dateText(promise.updated_at) : (promiseKnown ? '저장 전' : ''),
+        promiseSaved ? 'done' : 'current');
+      if (!promiseKnown) {
+        one.append(el('p', promise.loadError.message || '학급 약속을 불러오지 못했습니다.'));
+      } else {
+        if (!promiseSaved) one.append(el('p', '아래는 기본 약속입니다. 학급에 맞게 고쳐 저장해 주세요.', {className:'utility-help'}));
+        const rules = field(one, '규칙 (한 줄에 하나, 각 300자 이내)', 'tutorPromiseRules', safeList(promise.rules).join('\n'), 'textarea');
+        rulesBox = rules;
+        if (canAssign) {
+          one.append(button('학급 약속 저장', async () => {
+            const lines = rules.value.split('\n').map(r => r.trim()).filter(Boolean);
+            if (!lines.length) { notice('규칙을 한 줄 이상 적어 주세요.'); return; }
+            await api('ai-promise-save', {class_id: roomId, rules: lines});
+            notice('학급 약속을 저장했습니다.');
+            await draw();
+          }));
+        } else rules.readOnly = true;
+        one.append(el('p', '약속을 고쳐도 이미 한 동의는 그대로 남습니다. 크게 바꿨다면 학생들에게 다시 읽어 보라고 알려 주세요.', {className:'utility-help'}));
+      }
+
+      // Step 2: consent status (names shown only for students who have not agreed)
+      const two = step(2, '학생 동의 현황', status ? `${status.acknowledged}/${status.total}명` : '',
+        status && status.total > 0 && status.acknowledged === status.total ? 'done' : 'current');
+      if (!status) {
+        two.append(el('p', '동의 현황을 불러오지 못했습니다.'));
+      } else {
+        if (!status.total) two.append(el('p', '이 학급에 학생이 없습니다.'));
+        else two.append(el('p', `${status.total}명 중 ${status.acknowledged}명 동의`));
+        const waiting = safeList(status.students).filter(item => !item.acknowledged_at);
+        if (waiting.length) {
+          const details = el('details');
+          details.append(el('summary', `아직 동의하지 않은 학생 ${waiting.length}명`));
+          const ul = el('ul');
+          waiting.forEach(item => ul.append(el('li', `${item.number ? item.number + '번 ' : ''}${item.name}`)));
+          details.append(ul);
+          two.append(details);
+        }
+        two.append(el('p', "학생은 학생 화면의 '학급 AI 사용 약속'에서 읽고 확인 기록을 남깁니다. 동의하지 않은 학생은 튜터를 시작할 수 없습니다.", {className:'utility-help'}));
+      }
+
+      // Step 3: tutor activities
+      const three = step(3, '튜터 활동 열기',
+        createLocked ? '잠김 · 약속을 저장하면 열려요' : (activities.length ? `활동 ${activities.length}개` : ''),
+        createLocked ? 'locked' : 'current');
+      three.append(el('h3', '개설된 튜터링 활동 목록'));
+      const actListDiv = el('div', null, {className:'tutor-list'});
+      three.append(actListDiv);
+      const createBtnBox = el('div', null, {className:'tutor-actions tutor-mt-12'});
+      const createBtn = button('새 AI 튜터링 활동 만들기', async () => {
+        if (createLocked) {
+          notice('먼저 ①에서 학급 AI 약속을 저장해 주세요.');
+          if (rulesBox && typeof rulesBox.focus === 'function') rulesBox.focus();
+          return;
+        }
+        await showCreateModal(roomId);
+      }, true);
+      if (createLocked) createBtn.setAttribute('aria-disabled', 'true');
+      createBtnBox.append(createBtn);
+      three.append(createBtnBox);
+      three.append(el('h3', '학생 참여 및 대화·성찰 검토'));
+      sessionListDiv = el('div', null, {className:'tutor-mt-12'});
+      three.append(sessionListDiv);
+
+      renderActivityRows(actListDiv, actResult);
+    }
+
+    // Pause/resume must send the activity's current revision. The teacher list does not carry it; the detail does.
+    async function changeStatus(act, status, doneMessage) {
       try {
-        activities = await api('ai-tutoring-activities?class_id=' + encodeURIComponent(cId));
-      } catch (err) {
-        actListDiv.append(el('p', err.message || '활동 목록을 불러오지 못했습니다.'));
+        let revision = act.revision;
+        let detail = null;
+        if (!Number.isInteger(revision)) {
+          detail = await api('ai-tutoring-activity-detail?activity_id=' + encodeURIComponent(act.id));
+          revision = detail.revision;
+        }
+        const payload = {
+          activity_id: act.id, class_id: roomId, title: act.title, topic: act.topic, status, expected_revision: revision
+        };
+        if (detail) {
+          // The server rewrites these on every save, so pass the stored values back instead of letting defaults win.
+          payload.max_turns = detail.max_turns;
+          if (detail.instructions) payload.instructions = detail.instructions;
+        }
+        await api('ai-tutoring-activity-save', payload);
+        notice(doneMessage);
+      } catch (e) {
+        if (e && e.status === 409) notice('다른 곳에서 먼저 바뀌었습니다. 목록을 다시 불러옵니다.');
+        else { showError(e); return; }
+      }
+      await draw();
+    }
+
+    function renderActivityRows(actListDiv, actResult) {
+      if (actResult.loadError) {
+        actListDiv.append(el('p', actResult.loadError.message || '활동 목록을 불러오지 못했습니다.'));
         return;
       }
-
+      const activities = actResult.list;
       if (!activities.length) {
-        actListDiv.append(el('p', '아직 개설된 AI 튜터링 활동이 없습니다. 위 버튼을 눌러 새 활동을 만들어 보세요.'));
+        actListDiv.append(el('p', '아직 개설된 AI 튜터링 활동이 없습니다. 아래 버튼을 눌러 새 활동을 만들어 보세요.'));
         return;
       }
-
       activities.forEach(act => {
         const row = el('div', null, {className:'tutor-act-row'});
         const info = el('div');
@@ -166,27 +285,11 @@
 
         const btns = el('div', null, {className:'tutor-actions'});
         btns.append(button('학생 대화 현황 보기', () => loadSessions(act.id, act.title)));
-
         if (act.status === 'active') {
-          btns.append(button('일시 중지 (Kill Switch)', async () => {
-            try {
-              await api('ai-tutoring-activity-save', {
-                activity_id: act.id, class_id: cId, title: act.title, topic: act.topic, status: 'paused', expected_revision: 0
-              });
-              notice('활동을 일시 중지했습니다. 학생의 대화가 잠시 차단됩니다.');
-              await loadActivities();
-            } catch (e) { showError(e); }
-          }));
+          btns.append(button('일시 중지 (Kill Switch)', () =>
+            changeStatus(act, 'paused', '활동을 일시 중지했습니다. 학생의 대화가 잠시 차단됩니다.')));
         } else if (act.status === 'paused') {
-          btns.append(button('다시 시작', async () => {
-            try {
-              await api('ai-tutoring-activity-save', {
-                activity_id: act.id, class_id: cId, title: act.title, topic: act.topic, status: 'active', expected_revision: 0
-              });
-              notice('활동을 다시 시작했습니다.');
-              await loadActivities();
-            } catch (e) { showError(e); }
-          }));
+          btns.append(button('다시 시작', () => changeStatus(act, 'active', '활동을 다시 시작했습니다.')));
         }
         row.append(btns);
         actListDiv.append(row);
@@ -282,11 +385,11 @@
           class_id: cId, title: title.trim(), topic: topic.trim(), max_turns: 10, status: 'active'
         });
         notice('AI 튜터링 활동을 개설했습니다.');
-        await loadActivities();
+        await draw();
       } catch (e) { showError(e); }
     }
 
-    await loadActivities();
+    await draw();
   }
 
   // ------------------------------------------------------------------ Student

@@ -29,7 +29,7 @@ class Node {
 
 function externalHarness() {
   const calls = [];
-  const state = { panelCalls: [], watchers: [], classId: 'c7', cleanups: 0, shells: [] };
+  const state = { panelCalls: [], watchers: [], classId: 'c7', cleanups: 0, shells: [], shellNodes: [], navigations: [] };
   const context = vm.createContext({
     document: { createElement: tag => new Node(tag), head: { append() {} } },
     window: {},
@@ -38,7 +38,7 @@ function externalHarness() {
     teacherNavGroups: () => [{ id: 'prepare', items: [{ view: 'curriculum' }] }, { id: 'class', items: [] }],
     openUtilityPanel: async (...args) => { state.panelCalls.push(args); return 'base'; },
     studentHome: () => 'home',
-    mountUtilityShell: (group, label, options) => { const node = new Node('div'); state.shells.push({ group, label, options }); return node; },
+    mountUtilityShell: (group, label, options) => { const node = new Node('div'); state.shells.push({ group, label, options }); state.shellNodes.push(node); return node; },
     leaveCurrentView: async () => {},
     watchClassChange: (content, fn) => { state.watchers.push(fn); return () => { state.cleanups += 1; }; },
     renderPrimaryNav: () => {},
@@ -46,7 +46,8 @@ function externalHarness() {
     el: (tag, text, attrs) => { const node = new Node(tag); node.textContent = text || ''; Object.assign(node, attrs || {}); return node; },
     empty: (parent, message) => { parent.append(Object.assign(new Node('p'), { textContent: message })); },
     api: async (route, data) => { calls.push({ route, data }); return { links: [], hosts: [], default_expiry_days: 1, max_expiry_days: 365 }; },
-    button: () => new Node('button'),
+    button: (label, action) => Object.assign(new Node('button'), { label, action }),
+    navigateTo: href => { state.navigations.push(href); },
     labelled: () => new Node('label'),
     option: () => {},
     notice: () => {},
@@ -77,7 +78,10 @@ test('external links: nav entry is added once and other kinds fall through', asy
   const prepare = first.find(group => group.id === 'prepare');
   assert.equal(prepare.items.filter(item => item.utility === 'external-links').length, 1);
   assert.equal(second.find(group => group.id === 'prepare').items.filter(item => item.utility === 'external-links').length, 1);
-  assert.equal(prepare.items.find(item => item.utility === 'external-links').label, '외부 수업 링크');
+  const entry = prepare.items.find(item => item.utility === 'external-links');
+  assert.equal(entry.label, '외부 링크·앱');
+  assert.ok(entry.description.length <= 30, entry.description);
+  assert.ok(!prepare.items.some(item => item.label === '외부 수업 링크' || item.label === '앱 목록' || item.href === '/apps.html'));
   const result = await vm.runInContext("openUtilityPanel('settings','설정','화면')", context);
   assert.equal(result, 'base');
   assert.deepEqual(JSON.parse(JSON.stringify(state.panelCalls)), [['settings', '설정', '화면']]);
@@ -99,16 +103,51 @@ test('external links: drawTeacher requests with the class id it is given', async
   assert.equal(calls.length, before);
 });
 
+const cardTitles = node => node.children.filter(child => child.tag === 'section').map(child => child.title);
+
+test('MENU-M8: the screen has the links card, then the apps card, and the button opens /apps.html', async () => {
+  const { context, state } = externalHarness();
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  const content = state.shellNodes[0];
+  assert.deepEqual(cardTitles(content), ['학급 외부 수업 링크', '학교에서 함께 쓰는 앱']);
+  const apps = content.children.find(child => child.title === '학교에서 함께 쓰는 앱');
+  const open = apps.children.find(child => child.tag === 'button');
+  assert.equal(open.label, '앱 목록 열기');
+  open.action();
+  assert.deepEqual(state.navigations, ['/apps.html']);
+  assert.ok(externalSource.includes("앱 목록에서 엽니다. 앱 목록 맨 위의 '교사 화면으로 돌아가기'로 돌아올 수 있습니다."));
+});
+
+test('MENU-M8: redrawing the links card (class change) keeps the apps card; no class still shows it', async () => {
+  const { context, state } = externalHarness();
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  const content = state.shellNodes[0];
+  const apps = content.children.find(child => child.title === '학교에서 함께 쓰는 앱');
+  await state.watchers[0]('c9');
+  assert.equal(content.children.find(child => child.title === '학교에서 함께 쓰는 앱'), apps);
+  await state.watchers[0]('');
+  assert.deepEqual(cardTitles(content), ['학급 외부 수업 링크', '학교에서 함께 쓰는 앱']);
+  assert.ok(apps.children.some(child => child.tag === 'button' && child.label === '앱 목록 열기'));
+});
+
+test('MENU-M8: no class selected at the start still draws the apps card', async () => {
+  const { context, state } = externalHarness();
+  context.classId = '';
+  await vm.runInContext("openUtilityPanel('external-links','수업 자료','외부 링크·앱')", context);
+  assert.deepEqual(cardTitles(state.shellNodes[0]), ['학급 외부 수업 링크', '학교에서 함께 쓰는 앱']);
+});
+
 test('TEACHER_NAV_LAYOUT places the new entries', () => {
   const nav = layout();
   assert.ok(nav.prepare.includes('u:external-links'));
-  assert.equal(nav.prepare.indexOf('u:external-links'), nav.prepare.indexOf('u:interactive-materials') + 1);
+  assert.equal(nav.prepare.indexOf('u:external-links'), nav.prepare.indexOf('#marketplace-link') + 1);
+  assert.equal(nav.prepare[nav.prepare.length - 1], 'u:external-links');
+  assert.ok(!nav.prepare.includes('/apps.html'));
   assert.ok(!Object.values(nav).some(keys => keys.includes('u:inquiry-jigsaw')), 'jigsaw layout key removed');
-  assert.ok(nav.learn.includes('paper-card-scan.html'));
-  assert.equal(nav.learn.at(-1), 'paper-card-scan.html');
+  assert.ok(!nav.learn.includes('paper-card-scan.html'), 'the paper card link moved into the assignments tab');
   assert.ok(!nav.settings.includes('paper-card-scan.html'));
   assert.doesNotMatch(essay, /\{utility:'inquiry-jigsaw', label:'직소 협동학습'/);
-  assert.match(essay, /label:'종이 카드 스캔 \(시험 중\)'/);
+  assert.match(essay, /'종이 카드로 모으기 \(시험 중\)'/);
 });
 
 test('roster CSV input stays inside its label', () => {

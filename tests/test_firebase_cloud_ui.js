@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Controlled DOM/VM smoke only. No Firebase, network, emulator, browser, real
 // accounts, storage, AI calls, physical devices, deployment or backend validation.
 const assert=require('node:assert/strict');
@@ -135,6 +135,7 @@ function harness(role='teacher',opts=false) {
   function set(name,value){responses.set(name,value);}
   set('students',[{id:'s1',number:1,name:'학생 <img src=x onerror=bad()>'}]);
   set('general-tasks',[]);
+  set('my-class-invites',[]);
   set('class-grants',[{name:'공동 교사',login:'teacher@example.test',actions:['read'],subjects:[],expires:iso,revision:2}]);
   set('processing-permissions',{policy_hash:'real-shape-hash',records:[]});
   set('lesson-preflight',{active_student_accounts:1,free_bytes:null,latest_backup_at:iso,lessons:[{id:'lesson1',created_at:iso,expires:1792200000,closed_at:null,backup_state:'pending'}]});
@@ -157,37 +158,54 @@ function fakeExternalWindow(){
 async function test(name,fn){await fn();checkNames.push(name);}
 
 (async()=> {
-  await test('foundation: cloud disk, ISO/epoch dates, grant editing, persistent login QR, separate lesson record',async()=> {
+  await test('lesson section: cloud disk, ISO/epoch dates, persistent login QR, separate lesson record, redraws only itself',async()=> {
     const h=harness();h.set('lesson-close',{closed:true,backup:'not_created'});
     h.set('lesson-open',({data})=>{assert.deepEqual(data,{class_id:'c1',minutes:30,issue_cards:false});return {id:'newlesson',expires:1792200000,expires_at:iso};});
-    await h.run('foundationView(mount)');
+    await h.run('lessonRunSection(mount)');
     assert.doesNotMatch(h.mount.textContent,/디스크 공간|남은 저장 공간/);
     assert.doesNotMatch(h.mount.textContent,/0\.0GB|Invalid Date|NaN/);
     assert.match(h.mount.textContent,/2026/);
-    // Z6: grants moved to the 공동 교사 screen; this screen only points there and never reads or writes grants.
-    assert.equal(h.nodes('button').some(b=>b.textContent==='이 권한을 편집'||b.textContent==='공동 교사 권한 저장'),false);
-    assert.equal(h.calls.some(c=>String(c[0]||c.route||c.path||'').startsWith('class-grant')),false);
-    await h.click('공동 교사 화면 열기'); assert.equal(h.renders.at(-1),'coteachers');
+    // MENU-M9: the section is drawn straight into the given box (no card of its own) and the old screen name is gone.
+    assert.equal(h.run('typeof foundationView'),'undefined');
+    assert.doesNotMatch(h.mount.textContent,/공동 교사·처리 기록/);
+    assert.equal(h.calls.some(c=>/^(class-grant|processing-)/.test(String(c.action))),false);
     // Sign-in tools moved to 우리 반 → 학생 명단·로그인; this screen only points there.
     assert.equal(h.nodes('a').some(a=>a.textContent==='학생 로그인 화면 열기'),false);
     assert.match(h.mount.textContent,/우리 반 → 학생 명단·로그인에 모았습니다/);
     assert.ok(h.nodes('button').some(b=>b.textContent==='학생 명단·로그인 열기'));
+    const preflights=()=>h.calls.filter(c=>c.action==='lesson-preflight').length;
+    let reads=preflights();assert.equal(reads,1);
     await h.click('수업 운영 기록 시작');
     assert.match(h.run("$('notice').textContent"),/학생 로그인 QR은 계속 사용할 수 있습니다/);
+    assert.equal(preflights(),reads+1,'only this section is read again');assert.deepEqual(h.renders,[]);reads=preflights();
     await h.click('수업 종료');
+    assert.equal(preflights(),reads+1);assert.equal(h.renders.includes('foundation'),false);
     assert.match(h.run("$('notice').textContent"),/수업 종료 · 백업 생성되지 않음/); assert.doesNotMatch(h.run("$('notice').textContent"),/저장 완료/);
     assert.deepEqual(h.failures,[]);assert.equal(h.run('onboardingView===originalOnboarding'),true);
     assert.equal(h.run('CloudLearningUI.when("bad")'),'—');
     assert.equal(h.run('CloudLearningUI.when(1792200000)'),h.run('CloudLearningUI.when(new Date(1792200000000).toISOString())'));
   });
-  await test('foundation: shared teacher, no class, failed/foreign status, empty students',async()=> {
+  await test('lesson section: shared teacher, no class, failed/foreign status, empty students',async()=> {
     const shared=harness();shared.run('classes=[{id:"c1",owner:false,permissions:["read"],subjects:["과학"]}]');
-    await shared.run('foundationView(mount)');assert.equal(shared.calls.length,0);assert.match(shared.mount.textContent,/과학/);
-    shared.run('classId=""');await shared.run('foundationView(mount)');assert.equal(shared.calls.length,0);
+    await shared.run('lessonRunSection(mount)');assert.equal(shared.calls.length,0);assert.equal(shared.mount.textContent,'수업 열기와 마무리는 대표 교사가 합니다.');
+    shared.run('classId=""');await shared.run('lessonRunSection(mount)');assert.equal(shared.calls.length,0);assert.equal(shared.mount.textContent,'위쪽에서 학급을 고르면 수업을 열 수 있어요.');
     for(const status of [{student_direct_url:'javascript:alert(1)'},{student_direct_url:'https://foreign.test/학생용_프로그램/'},{}]) {
-      const h=harness();h.set('status',status);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
+      const h=harness();h.set('status',status);await h.run('lessonRunSection(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
     }
-    const h=harness();h.set('status-error',403);h.set('students',[]);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);assert.equal(h.button('학생 처리 기록 저장').disabled,true);
+    const h=harness();h.set('status-error',403);h.set('students',[]);await h.run('lessonRunSection(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
+  });
+  await test('processing records: drawn into the given box, saved as before, then 학급 관리 asks to show the card; no students blocks saving',async()=> {
+    const h=harness();h.set('processing-save',({data})=>{assert.deepEqual(data,{class_id:'c1',student_id:'s1',purpose:'external_ai',state:'unknown',evidence:'',policy_hash:'real-shape-hash',revision:0});return {ok:true};});
+    await h.run('processingPermissionsSection(mount)');
+    assert.match(h.mount.textContent,/학교의 실제 처리 근거를 기록하세요/);
+    assert.equal(h.button('학생 처리 기록 저장').disabled,false);
+    await h.click('학생 처리 기록 저장');
+    assert.ok(h.calls.some(c=>c.action==='processing-save'));
+    assert.equal(h.renders.at(-1),'classes');assert.equal(h.run('classManageRequest'),'processing');
+    assert.match(h.run("$('notice').textContent"),/학생 처리 기록을 저장했습니다/);
+    assert.deepEqual(h.failures,[]);
+    const none=harness();none.set('students',[]);await none.run('processingPermissionsSection(mount)');
+    assert.equal(none.button('학생 처리 기록 저장').disabled,true);
   });
   await test('operations: independent API failure, libraries, privacy review, audit and archive',async()=> {
     const h=harness();h.set('ai-settings',{error:'학교 정책 확인 필요',status:403});
@@ -259,14 +277,23 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('memberships',[]);await h.run('studentPrivacyView(mount)');assert.equal(h.button('담당 선생님에게 요청 접수').disabled,true);assert.deepEqual(h.failures,[]);
   });
   await test('templates: text-safe list, clone, AI rules and stale import preview',async()=> {
-    const h=harness();h.set('lesson-templates',[{id:'builtin',title:'관찰 계획',subject:'과학',grade_band:'3~4',overview:'수업'}]);
+    const h=harness('teacher',true);h.set('lesson-templates',[{id:'builtin',title:'관찰 계획',subject:'과학',grade_band:'3~4',overview:'수업'}]);
     h.set('lesson-template-detail',{title:'관찰 계획',sessions:[{title:'1차시',goal:'관찰',student_activities:['<img src=x> 원문','생각 쓰기'],scaffold_hints:['단어']}],ai_promise:{title:'약속',rules:['직접 쓰기']}});
     h.set('lesson-template-clone',{id:'copy',status:'cloned'});h.set('ai-promise',{class_id:'c1',rules:['직접 쓰기'],acknowledged:false});h.set('ai-promise-save',{status:'saved'});h.set('problems',[]);
     h.set('problem-shares',[{id:'share1',title:'공유 문제',subject:'과학',grade_band:'3~4학년군',unit:'상태 변화',published_at:iso,is_owner:true}]);
     await h.run('lessonTemplatesView(mount)');await h.click('상세 보기 (차시별 계획·AI 약속)');assert.equal(h.nodes('li').length,2);assert.doesNotMatch(h.mount.textContent,/\[object Object\]/);assert.equal(h.nodes('img').length,0);
     assert.doesNotMatch(h.mount.textContent,/문제 공유 패키지|교사 문제 자료실|패키지 JSON/);
     assert.equal(h.run("typeof problemShareSections"),'function');
-    await h.click('템플릿 복제하여 사용');await h.click('학급 약속 저장');
+    await h.click('템플릿 복제하여 사용');
+    // MENU-M5: the card is titled '템플릿에서 시작' and a clone leads to the '내 수업' tab.
+    assert.match(h.mount.textContent,/템플릿에서 시작/);assert.equal(h.renders.at(-1),'courses');
+    // MENU-M3: the class promise is no longer edited here; a pointer button leads to the tutor screen.
+    assert.equal(h.nodes('[name="cloudPromiseRules"]').length,0);
+    assert.equal(h.nodes('button').some(n=>n.textContent==='학급 약속 저장'),false);
+    assert.match(h.mount.textContent,/학급 AI 사용 약속은 'AI 약속·학생 AI 튜터'에서 정합니다\./);
+    assert.doesNotMatch(h.mount.textContent,/수업 템플릿·학급 AI 약속/);
+    h.button('AI 약속·학생 AI 튜터 열기');
+    assert.equal(h.calls.some(c=>c.action==='ai-promise-save'),false);
     h.mount.replaceChildren();await h.run('problemShareSections(mount)');
     assert.equal(h.nodes('summary').some(n=>n.textContent==='공유·내보내기'),true);
     assert.equal(h.nodes('summary').some(n=>n.textContent==='직접 붙여넣기'),true);
@@ -329,6 +356,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('lesson-templates',[
       {id:'builtin',title:'기본 계획',subject:'과학',grade_band:'3~4',overview:'기본',is_builtin:true,has_flow:false},
       {id:'mine',title:'내 수업',subject:'과학',grade_band:'3~4',overview:'내 흐름',is_builtin:false,has_flow:true},
+      {id:'noflow',title:'흐름 없는 수업',subject:'과학',grade_band:'3~4',overview:'',is_builtin:false,has_flow:false},
     ]);
     const savedFlow={version:1,steps:[
       {kind:'inquiry',activity_id:'act1',label:'탐구'},
@@ -364,10 +392,12 @@ async function test(name,fn){await fn();checkNames.push(name);}
         {kind:'inquiry',status:'failed',position:0,label:'탐구',error:'<img src=x onerror=bad()> 활동을 찾을 수 없습니다.'},
       ]};
     });
-    await h.run('lessonTemplatesView(mount)');
-    assert.equal(h.nodes('button').filter(b=>b.textContent==='수업 흐름 저장·재실행').length,1);
-    assert.match(h.mount.textContent,/기본 템플릿은 복제한 뒤/);
-    await h.click('수업 흐름 저장·재실행');
+    // MENU-M5: the flow editor opens from the '내 수업' tab, only for plans that already hold a flow.
+    await h.run('coursesView(mount)');
+    assert.equal(h.nodes('button').filter(b=>b.textContent==='수업 흐름 저장·재실행 (이전 방식)').length,1);
+    assert.equal(h.nodes('button').filter(b=>b.textContent==='학급에 공개').length,2);
+    assert.equal(h.nodes('button').some(b=>b.textContent==='수업 흐름 저장·재실행'),false);
+    await h.click('수업 흐름 저장·재실행 (이전 방식)');
     assert.match(h.mount.textContent,/물의 이동 탐구/);
     assert.match(h.mount.textContent,/fraction_blitz/);
     h.field('flowLabel').value='도입';
@@ -377,12 +407,16 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await h.click('수업 흐름 저장');
     assert.match(h.run("$('notice').textContent"),/다른 학급에서 다시 실행/);
     h.run('crypto.randomUUID=()=>"a04-run-1"');
+    h.field('flowStartsAt').value='2099-05-04T10:30';h.field('flowDueAt').value='2099-05-05T10:30';
     await h.click('이 수업 흐름 재실행');
+    assert.match(runs[0].starts_at,/^2099-05-0[34]T.*Z$/);assert.match(runs[0].due_at,/^2099-05-0[56]T.*Z$/);
     assert.equal(runs[0].id,'mine');assert.equal(runs[0].class_id,'c1');
     assert.equal(runs[0].run_key,'a04-run-1');assert.equal(runs[0].draft,true);
     assert.match(h.mount.textContent,/모든 단계 완료/);assert.match(h.mount.textContent,/입장 코드 ABC123/);
     h.run('crypto.randomUUID=()=>"a04-run-2"');
+    h.field('flowStartsAt').value='';h.field('flowDueAt').value='';
     await h.click('이 수업 흐름 재실행');
+    assert.equal(runs[1].starts_at,null);assert.equal(runs[1].due_at,null);
     assert.equal(runs[1].run_key,'a04-run-2');assert.match(h.mount.textContent,/일부 단계 실패/);
     assert.match(h.mount.textContent,/활동을 찾을 수 없습니다/);assert.equal(h.nodes('img').length,0);
     h.set('lesson-flow-resume',({data})=>{
@@ -553,6 +587,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('retention-policy',{class_id:'c1',status:'unconfigured',retention_days:null,backup_rule:'separate_locked_bucket_required'});
     // AI providers and retention/deletion moved to 설정 → 계정·데이터·백업.
     h.set('policy',{approved:true});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
+    // MENU-M7: the account screen reads notifications/settings (action name 'settings') online.
+    h.set('settings',{push_enabled:false,push_subscription_count:0,email_digest_enabled:false,email_verified:false,email_masked:''});
     await h.run('recordsView(mount)');await tick();
     assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|AI 연결 설정/);assert.equal((h.mount.textContent.match(/AI 연결 상태/g)||[]).length,1);assert.match(h.mount.textContent,/AI 연결 키는 여기에서만 넣고 바꿉니다\./);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
     assert.equal(h.field('ret_days').value,'');
@@ -566,6 +602,110 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await h.click('확인 후 외부 AI에 전송하여 초안 생성');assert.match(h.mount.textContent,/근거가 드러난 초안/);assert.ok(h.calls.some(c=>c.action==='ai-batch-propose'&&c.data.confirm_external===true));
     h.run('notice("가상 협의 결과가 확정되었습니다. 채점에 안전하게 반영됩니다.")');assert.match(h.run("$('notice').textContent"),/채점·결과 공개는 별도로/);
     assert.deepEqual(h.failures,[]);
+  });
+  await test('MENU-M3 tutor teacher screen: three steps, promise save, consent list, narrow lock, revision on pause',async()=> {
+    const students=[
+      {student_id:'s1',name:'김하늘',number:'1',acknowledged_at:iso},
+      {student_id:'s2',name:'이바다',number:'2',acknowledged_at:null},
+      {student_id:'s3',name:'박구름',number:'3',acknowledged_at:null}];
+    const status=(saved)=>({class_id:'c1',updated_at:saved?iso:null,total:3,acknowledged:1,students});
+    const open=async(h)=> {
+      h.run('classes=[{id:"c1",name:"학급",owner:true,permissions:[],active:true}];classId="c1";');
+      await h.run("openUtilityPanel('ai-tutoring','과제·평가','AI 약속·학생 AI 튜터')");await tick();await tick();
+      return h.run("$('workspace')");
+    };
+    const create='새 AI 튜터링 활동 만들기';
+    const q=(h,sel)=>h.run("$('workspace')").querySelectorAll(sel);
+    const find=(h,label)=>q(h,'button').find(n=>n.textContent===label);
+    const click=async(h,label)=>{await find(h,label).click();await tick();await tick();};
+    // Unsaved promise and no activity: steps in order, unsaved state, default notice, locked create button.
+    const h=harness('teacher',true);
+    h.set('ai-promise',{class_id:'c1',rules:['기본 규칙 하나','기본 규칙 둘'],updated_at:null,acknowledged:false});
+    h.set('ai-promise-status',status(false));h.set('ai-tutoring-activities',[]);
+    h.set('ai-promise-save',({data})=>{assert.deepEqual(data,{class_id:'c1',rules:['새 규칙','둘째 규칙']});return {status:'saved'};});
+    h.set('ai-tutoring-activity-save',()=>{throw new Error('create must be locked');});
+    const view=await open(h);
+        const heads=q(h,'section.tutor-step').map(n=>n.children[0].children[1].textContent);
+    assert.deepEqual(heads,['학급 AI 약속 정하기','학생 동의 현황','튜터 활동 열기']);
+    assert.deepEqual(q(h,'span.tutor-step-num').map(n=>n.textContent),['1','2','3']);
+    assert.match(view.textContent,/AI 약속·학생 AI 튜터/);
+    const states=q(h,'span.tutor-step-state').map(n=>n.textContent);
+    assert.equal(states[0],'저장 전');assert.equal(states[1],'1/3명');assert.equal(states[2],'잠김 · 약속을 저장하면 열려요');
+    assert.match(view.textContent,/아래는 기본 약속입니다\. 학급에 맞게 고쳐 저장해 주세요\./);
+    assert.match(view.textContent,/약속을 고쳐도 이미 한 동의는 그대로 남습니다/);
+    // Step 2: summary and only the students who have not agreed.
+    assert.match(view.textContent,/3명 중 1명 동의/);
+    assert.equal(q(h,'summary').some(n=>n.textContent==='아직 동의하지 않은 학생 2명'),true);
+    assert.equal(q(h,'li').map(n=>n.textContent).join('|'),'2번 이바다|3번 박구름');
+    assert.doesNotMatch(view.textContent,/김하늘/);
+    // Locked create: aria-disabled (never the disabled attribute), no save call, notice and focus on step 1.
+    const lockedBtn=find(h,create);
+    assert.equal(lockedBtn.getAttribute('aria-disabled'),'true');assert.notEqual(lockedBtn.disabled,true);
+    const focusBefore=q(h,'[name="tutorPromiseRules"]')[0].focusCount||0;
+    await click(h,create);
+    assert.match(h.run("$('notice').textContent"),/먼저 ①에서 학급 AI 약속을 저장해 주세요\./);
+    assert.equal(q(h,'[name="tutorPromiseRules"]')[0].focusCount,focusBefore+1);
+    assert.equal(h.calls.some(c=>c.action==='ai-tutoring-activity-save'),false);
+    // Empty rules are not sent; real rules are, with blank lines removed, then the steps redraw as saved.
+    q(h,'[name="tutorPromiseRules"]')[0].value='\n  \n';
+    await click(h,'학급 약속 저장');
+    assert.match(h.run("$('notice').textContent"),/규칙을 한 줄 이상 적어 주세요\./);
+    assert.equal(h.calls.some(c=>c.action==='ai-promise-save'),false);
+    q(h,'[name="tutorPromiseRules"]')[0].value=' 새 규칙 \n\n둘째 규칙\n';
+    h.set('ai-promise',{class_id:'c1',rules:['새 규칙','둘째 규칙'],updated_at:iso,acknowledged:false});
+    await click(h,'학급 약속 저장');await tick();await tick();
+    assert.equal(h.calls.filter(c=>c.action==='ai-promise-save').length,1);
+    assert.match(h.run("$('notice').textContent"),/학급 약속을 저장했습니다\./);
+    assert.match(q(h,'span.tutor-step-state')[0].textContent,/^저장함 · 2026\. 10\. 17\.$/);
+    assert.equal(find(h,create).getAttribute('aria-disabled'),null);
+    assert.deepEqual(h.failures,[]);
+
+    // Saved promise: consent list read failure keeps steps 1 and 3.
+    const f=harness('teacher',true);
+    f.set('ai-promise',{class_id:'c1',rules:['규칙'],updated_at:iso,acknowledged:false});
+    f.set('ai-promise-status',{error:'읽기 실패',status:500});f.set('ai-tutoring-activities',[]);
+    const fview=await open(f);
+    assert.match(fview.textContent,/동의 현황을 불러오지 못했습니다\./);
+    assert.equal(q(f,'section.tutor-step').length,3);assert.ok(find(f,create));assert.equal(find(f,create).getAttribute('aria-disabled'),null);
+
+    // Unsaved promise but an activity exists: not locked; review stays; pause then resume send the current revision.
+    const a=harness('teacher',true);
+    let revision=3,statusNow='active';
+    a.set('ai-promise',{class_id:'c1',rules:['규칙'],updated_at:null,acknowledged:false});
+    a.set('ai-promise-status',status(false));
+    a.set('ai-tutoring-activities',()=>[{id:'act1',class_id:'c1',title:'분수',topic:'통분',max_turns:10,status:statusNow}]);
+    a.set('ai-tutoring-activity-detail',()=>({id:'act1',title:'분수',topic:'통분',instructions:'',max_turns:10,status:statusNow,revision,sessions:[]}));
+    const seen=[];
+    a.set('ai-tutoring-activity-save',({data})=>{
+      seen.push(data);
+      if(data.expected_revision!==revision) return {error:'conflict',status:409};
+      revision+=1;statusNow=data.status;return {id:'act1',revision};
+    });
+    await open(a);
+    assert.equal(find(a,create).getAttribute('aria-disabled'),null);
+    assert.ok(find(a,'학생 대화 현황 보기'));
+    await click(a,'일시 중지 (Kill Switch)');await tick();
+    await click(a,'다시 시작');await tick();
+    assert.deepEqual(seen.map(d=>[d.status,d.expected_revision]),[['paused',3],['active',4]]);
+    assert.ok(seen.every(d=>d.expected_revision!==0));
+    // A conflict is reported and the list is read again.
+    revision=9;
+    const before=a.calls.filter(c=>c.action==='ai-tutoring-activities').length;
+    a.set('ai-tutoring-activity-detail',()=>({id:'act1',revision:5,max_turns:10,instructions:''}));
+    await click(a,'일시 중지 (Kill Switch)');await tick();await tick();
+    assert.match(a.run("$('notice').textContent"),/다른 곳에서 먼저 바뀌었습니다\. 목록을 다시 불러옵니다\./);
+    assert.ok(a.calls.filter(c=>c.action==='ai-tutoring-activities').length>before);
+    assert.deepEqual(a.failures,[]);
+
+    // A saved promise never locks; menu entries.
+    const g=harness('teacher',true);
+    const items=JSON.parse(g.run('JSON.stringify(teacherNavGroups().flatMap(x=>x.items||[]).filter(i=>i.utility==="ai-tutoring"))'));
+    assert.equal(items.length,1);
+    assert.equal(items[0].label,'AI 약속·학생 AI 튜터');
+    assert.equal(items[0].description,'학급 AI 약속 정하고 튜터 열기·대화 검토');
+    assert.ok(items[0].description.length<=30);
+    const stu=JSON.parse(g.run('JSON.stringify(studentNavGroups().flatMap(x=>x.items||[]).filter(i=>i.utility==="ai-tutoring"))'));
+    assert.deepEqual(stu.map(i=>[i.label,i.description]),[['AI 튜터와 생각 나누기','소크라테스식 대화로 스스로 답을 찾는 AI 튜터']]);
   });
   await test('student AI promise acknowledgement and OCR upload/recognition use actual payloads',async()=> {
     const h=harness('student');h.set('memberships',[{id:'c1',name:'학급'}]);h.set('ai-promise',{class_id:'c1',rules:['직접 써요'],acknowledged:false});h.set('ai-promise-ack',({data})=>{assert.equal(data.class_id,'c1');return {status:'acknowledged'};});
@@ -696,7 +836,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('lesson-template-materials',{problems:[{id:'p1',title:'관찰 문제'}],activities:[],notice:'내 자료만 연결합니다.'});
     h.set('curriculum',{standards:[]});
     await h.run('coursesView(mount)');
-    assert.match(h.mount.textContent,/수업 설계·공개 — 수업 → 단원 → 차시/);
+    assert.match(h.mount.textContent,/수업 설계 — 수업 → 단원 → 차시/);
+    assert.doesNotMatch(h.mount.textContent,/수업 설계·공개/);
     assert.match(h.mount.textContent,/과제 제출 기록만 진도로 계산/);
     await h.click('수업 설계 열기');
     assert.match(h.mount.textContent,/수업 설계 — 물의 상태/);
@@ -718,8 +859,30 @@ async function test(name,fn){await fn();checkNames.push(name);}
       assert.equal(data.id,'plan1');assert.equal(data.class_id,'c1');assert.match(data.run_key,/test-request-uuid/);
       return {status:'published',replayed:false,offering:{id:'co1',status:'published',errors:[],title:'물의 상태',template_revision:4,units:[],published_at:iso}};
     });
+    // MENU-M5: no dates typed -> the request carries only id, class and run key.
     await h.click('이 수업을 학급에 공개');
     assert.ok(published);assert.match(h.run("$('notice').textContent"),/수업을 학급에 공개/);
+    assert.deepEqual(Object.keys(published).sort(),['class_id','id','run_key']);
+    assert.deepEqual(h.failures,[]);
+    // Start must be before due: nothing is sent when it is not.
+    const publishCalls=()=>h.calls.filter(call=>call.action==='course-publish').length;
+    const before=publishCalls();
+    h.field('course_publish_starts_plan1').value='2099-05-05T10:00';h.field('course_publish_due_plan1').value='2099-05-05T10:00';
+    await h.click('이 수업을 학급에 공개');
+    assert.match(h.failures.pop(),/마감일은 시작일보다 뒤여야 합니다/);assert.equal(publishCalls(),before);
+    // Only a due date: starts_at is left out.
+    h.field('course_publish_starts_plan1').value='';h.field('course_publish_due_plan1').value='2099-05-06T10:00';
+    await h.click('이 수업을 학급에 공개');
+    assert.equal(publishCalls(),before+1);assert.equal('starts_at' in published,false);assert.match(published.due_at,/^2099-05-0[67]T.*Z$/);
+    // Both dates: UTC strings ending in Z.
+    h.field('course_publish_starts_plan1').value='2099-05-04T10:00';h.field('course_publish_due_plan1').value='2099-05-06T10:00';
+    await h.click('이 수업을 학급에 공개');
+    assert.match(published.starts_at,/^2099-05-0[34]T.*Z$/);assert.match(published.due_at,/^2099-05-0[67]T.*Z$/);
+    // The result button goes to the offerings tab.
+    await h.click('학급 공개 현황 보기');
+    assert.equal(h.renders.at(-1),'courses');
+    await h.run('coursesView(mount)');
+    assert.equal(h.nodes('button').find(b=>b.textContent==='학급 공개 현황').getAttribute('aria-selected'),'true');
     assert.deepEqual(h.failures,[]);
 
     const student=harness('student');
@@ -742,6 +905,73 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await student.run('studentCoursesView(mount)');await tick();
     assert.match(student.mount.textContent,/아직 공개된 수업이 없어요/);
     assert.deepEqual(student.failures,[]);
+  });
+  await test('MENU-M5: 수업 설계 tabs, template start, offering dates',async()=>{
+    const h=harness();
+    h.set('lesson-templates',[
+      {id:'builtin',title:'기본 계획',subject:'과학',grade_band:'3~4',overview:'기본',is_builtin:true,has_flow:false},
+      {id:'plan1',title:'물의 상태',subject:'과학',grade_band:'3~4',overview:'관찰 수업',unit_count:1,session_count:1,has_course:true,revision:2}]);
+    h.set('course-offerings',{offerings:[
+      {id:'co1',class_id:'c1',title:'물의 상태',status:'published',published_at:iso,units:[],template_revision:2,errors:[],
+       starts_at:'2026-11-24T00:00:00+00:00',due_at:'2026-11-28T07:00:00+00:00'},
+      {id:'co2',class_id:'c1',title:'날짜 없는 수업',status:'published',published_at:iso,units:[],template_revision:1,errors:[],starts_at:null,due_at:null}]});
+    h.set('lesson-template-clone',{id:'copy',status:'cloned'});
+    h.set('lesson-template-detail',{title:'기본 계획',sessions:[],ai_promise:{}});
+    const tabState=()=>Object.fromEntries(h.nodes('button').filter(b=>b.role==='tab').map(b=>[b.textContent,b['aria-selected']]));
+    // 1. three tabs, first is selected
+    await h.run('coursesView(mount)');
+    assert.deepEqual(tabState(),{'내 수업':'true','템플릿에서 시작':'false','학급 공개 현황':'false'});
+    // The tab row and its content area sit directly under the screen, not inside the title card.
+    const rowNode=h.nodes('div').find(n=>String(n.className||'').split(' ').includes('teacher-tabs-row'));
+    const panelNode=h.nodes('div').find(n=>String(n.className||'').split(' ').includes('teacher-tabpanel'));
+    assert.ok(rowNode&&panelNode);assert.equal(rowNode.parentElement,h.mount);assert.equal(panelNode.parentElement,h.mount);
+    assert.ok(String(panelNode.className).split(' ').includes('workspace-content'));
+    assert.ok(h.nodes('button').some(b=>b.textContent==='수업 만들기'));
+    assert.equal(h.nodes('button').some(b=>b.textContent==='템플릿 복제하여 사용'),false);
+    // 2. openCourseTab opens a tab once, the next draw is back on '내 수업'
+    await h.run("openCourseTab('offerings')");
+    assert.equal(h.renders.at(-1),'courses');
+    h.mount.replaceChildren();await h.run('coursesView(mount)');
+    assert.equal(tabState()['학급 공개 현황'],'true');
+    // 5. dates are shown only where the offering has them
+    assert.match(h.mount.textContent,/시작 .*· 마감 /);
+    assert.equal(h.nodes('p').filter(p=>/^시작 |^마감 /.test(p.textContent)).length,1);
+    h.mount.replaceChildren();await h.run('coursesView(mount)');
+    assert.equal(tabState()['내 수업'],'true');
+    // clicking a tab asks for it and redraws
+    h.run("render=async function(view){captureRender(view)}");
+    await h.click('템플릿에서 시작');
+    assert.equal(h.renders.at(-1),'courses');
+    h.mount.replaceChildren();await h.run('coursesView(mount)');
+    assert.equal(tabState()['템플릿에서 시작'],'true');
+    assert.match(h.mount.textContent,/복제하면 차시 계획이 단원·차시로 옮겨집니다/);
+    assert.equal(h.nodes('button').some(b=>b.textContent==='수업 흐름 저장·재실행'),false);
+    assert.doesNotMatch(h.mount.textContent,/기본 템플릿은 복제한 뒤/);
+    // 6. cloning goes to '내 수업'
+    await h.click('템플릿 복제하여 사용');
+    assert.equal(h.calls.filter(c=>c.action==='lesson-template-clone').length,1);
+    assert.equal(h.renders.at(-1),'courses');
+    h.mount.replaceChildren();await h.run('coursesView(mount)');
+    assert.equal(tabState()['내 수업'],'true');
+    assert.match(h.run("$('notice').textContent"),/내 수업.에서 단원·차시를 이어서 구성/);
+    // 3. the old screen name 'templates' opens the 템플릿에서 시작 tab (render of essay.js, here with a stub for the heavy parts)
+    assert.equal(h.run("typeof requestCourseTab"),'function');
+    // The real render() head: online (coursesView exists) 'templates' becomes 'courses' with the templates tab requested.
+    const essaySource=fs.readFileSync(path.join(root,'학생용_프로그램/essay.js'),'utf8').split(String.fromCharCode(13,10)).join(String.fromCharCode(10));
+    const head=essaySource.slice(essaySource.indexOf('async function render(view=currentView) {'));
+    const renderHead=head.slice(0,head.indexOf('renderPrimaryNav();')+'renderPrimaryNav();'.length)+String.fromCharCode(10)+'}';
+    const probe=online=>{
+      const seen={tab:null,context:null,current:null};
+      const sandbox=vm.createContext({role:'teacher',currentView:'dashboard',teacherReadinessAt:Date.now(),
+        leaveCurrentView:async()=>{},loadTeacherReadiness(){},renderPrimaryNav(){},
+        setNavContextForView(view){seen.context=view;},
+        ...(online?{coursesView(){},requestCourseTab(tab){seen.tab=tab;}}:{})});
+      vm.runInContext(renderHead+String.fromCharCode(10)+'this.renderProbe=render;',sandbox);
+      return sandbox.renderProbe('templates').then(()=>{seen.current=sandbox.currentView;return seen;});
+    };
+    assert.deepEqual(await probe(true),{tab:'templates',context:'courses',current:'courses'});
+    assert.deepEqual(await probe(false),{tab:null,context:'templates',current:'templates'});
+    assert.deepEqual(h.failures,[]);
   });
   await test('points: teacher awards/decides/reverses and student sees only own balance and ledger',async()=> {
     const h=harness();
@@ -1224,16 +1454,17 @@ async function test(name,fn){await fn();checkNames.push(name);}
     const h=harness();
     // Modules not loaded by this harness add their items like this (into 'learn' / 'settings').
     h.run(`{const base=teacherNavGroups;teacherNavGroups=function(){const g=base();
-      g.find(x=>x.id==='learn').items.push({utility:'adaptive-diagnostics',label:'a'},{utility:'ai-tutoring',label:'t'},{utility:'attendance',label:'오늘 출결 참고'},{utility:'interactive-materials',label:'i'});
+      g.find(x=>x.id==='learn').items.push({utility:'adaptive-diagnostics',label:'a'},{utility:'ai-tutoring',label:'t'},{utility:'attendance',label:'오늘 출결 참고'});
       g.find(x=>x.id==='settings').items.push({utility:'guardian-sharing',label:'g'});return g;};}`);
     const groups=JSON.parse(h.run('JSON.stringify(arrangeTeacherNav(teacherNavGroups()).map(g=>({id:g.id,label:g.label,items:(g.items||[]).map(i=>i.view||i.utility||i.href)})))'));
     const where=key=>groups.find(g=>g.items.includes(key))?.id;
     assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
     for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
-      ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
-      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['coteachers','class'],['foundation','class'],['statistics','records'],['stage4','records'],
+      ['courses','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
+      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['statistics','records'],['stage4','records'],
       ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
     assert.equal(groups.find(g=>g.id==='class').items[0],'classes');
+    assert.equal(where('coteachers'),undefined);
     assert.equal(groups.filter(g=>g.items.length).every(g=>new Set(g.items).size===g.items.length),true);
   });
   await test('B20: approved host only, student sees host and notice, and opening severs opener with no-referrer',async()=>{
@@ -1258,8 +1489,11 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.doesNotMatch(h.mount.textContent,/학급 외부 수업 링크/);
     const view=h.run("$('workspace')");
     const wf=name=>{const r=view.querySelectorAll('[name="'+name+'"]').at(-1);assert.ok(r,'Missing field '+name);return r;};
-    await h.run("openUtilityPanel('external-links','수업 자료','외부 수업 링크')");await tick();
+    await h.run("openUtilityPanel('external-links','수업 자료','외부 링크·앱')");await tick();
     assert.match(view.textContent,/학급 외부 수업 링크/);
+    // MENU-M8: the apps card follows the links card and stays when the links card is redrawn.
+    assert.ok(view.textContent.indexOf('학급 외부 수업 링크')<view.textContent.indexOf('학교에서 함께 쓰는 앱'));
+    assert.ok(view.querySelectorAll('button').some(e=>e.textContent==='앱 목록 열기'));
     assert.match(view.textContent,/classroom\.google\.com/);
     assert.doesNotMatch(view.textContent,/c\/secret/);
     wf('externalLinkTitle').value='물의 상태';
@@ -1269,6 +1503,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await view.querySelectorAll('button').find(e=>e.textContent==='링크 저장').click();await tick();
     assert.deepEqual(created,{class_id:'c1',title:'물의 상태',url:'https://classroom.google.com/c/new',
       notice:'수업 시간에만 여는 링크입니다.',expires_in_days:2});
+    assert.ok(view.querySelectorAll('button').some(e=>e.textContent==='앱 목록 열기'),'the apps card survives the redraw after saving a link');
     wf('externalHostName').value='classroom.google.com';
     wf('externalHostPurpose').value='과학 탐구 수업 자료 안내';
     await view.querySelectorAll('button').find(e=>e.textContent==='승인 요청 보내기').click();await tick();

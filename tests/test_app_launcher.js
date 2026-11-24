@@ -431,7 +431,7 @@ function response(status, body) {
     assert.equal(all(h.page.elements['apps-list'], 'button').length, 1);
   });
 
-  await test('cloud launcher puts the teacher link at the end of prepare and keeps the student group', () => {
+  await test('cloud launcher adds no teacher menu item (MENU-M8) and keeps the student group', () => {
     const context = vm.createContext({ console });
     context.window = context;
     let teacherCalls = 0, studentCalls = 0;
@@ -442,15 +442,13 @@ function response(status, body) {
     const student = vm.runInContext('studentNavGroups()', context);
     assert.equal(teacher.some(group => group.id === 'apps'), false);
     const prepare = teacher.find(group => group.id === 'prepare');
-    assert.equal(prepare.items[prepare.items.length - 1].href, '/apps.html');
-    assert.equal(prepare.items[prepare.items.length - 1].label, '앱 목록');
-    assert.equal(prepare.items[prepare.items.length - 1].description, '학교에서 함께 쓰는 다른 앱 열기');
+    assert.deepEqual(Array.from(prepare.items, item => item.view), ['problems']);
     const apps = student.filter(group => group.id === 'apps');
     assert.equal(apps.length, 1);
     assert.deepEqual(Array.from(apps[0].items, item => item.href), ['/apps.html']);
-    assert.equal(teacherCalls, 1);
+    assert.equal(teacherCalls, 1, 'teacherNavGroups is not wrapped any more');
     assert.equal(studentCalls, 1);
-    assert.equal(vm.runInContext('teacherNavGroups().find(g=>g.id==="prepare").items.filter(i=>i.href==="/apps.html").length', context), 1);
+    assert.equal(vm.runInContext('teacherNavGroups().find(g=>g.id==="prepare").items.filter(i=>i.href==="/apps.html").length', context), 0);
   });
 
   await test('cloud launcher no-ops when LAN nav functions are absent', () => {

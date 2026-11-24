@@ -3,20 +3,9 @@ function selectedClassPermission(action) {
   const room=classes.find(c=>c.id===classId);
   return room?.owner!==false||room.permissions.includes(action);
 }
-async function foundationView(parent) {
-  const backupLabel=value=>({saved:'저장 완료',saving:'저장 중',failed:'실패',pending:'대기'}[value]||statusText(value));
-  const labels={read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한만 가능)',vote:'익명 투표·룰렛'};
-  if(!classId){empty(parent,'학급을 먼저 선택하세요.');return;}
-  const room=classes.find(c=>c.id===classId);
-  if(!room?.owner){
-    const box=card(parent,'공동 학급 권한');
-    add(box,el('p','허용 작업: '+room.permissions.map(a=>labels[a]).join(', ')),el('p','교과 범위: '+(room.subjects.join(', ')||'전체')),
-      el('p','학생 계정·학교 처리 기록·입장 카드·학급 보관은 대표 교사가 관리합니다.'));return;
-  }
-  const guide=card(parent,'공동 교사');
-  empty(guide,'공동 교사 초대·권한은 우리 반 → 공동 교사 화면에서 관리합니다.');
-  guide.append(button('공동 교사 화면 열기',()=>render('coteachers'),true));
-  const permissions=await api('processing-permissions?class_id='+classId),students=await api('students?class_id='+classId),pbox=card(parent,'학생별 처리 근거와 허용 기록');
+// 학생별 처리 근거와 허용 기록. 학생 명단·로그인 화면의 접는 카드(host)에 내용만 그린다. 학급 주인에게만 부른다.
+async function processingPermissionsSection(host) {
+  const permissions=await api('processing-permissions?class_id='+classId),students=await api('students?class_id='+classId),pbox=host;
   empty(pbox,'학교에서 필요한 처리 근거·동의 확인 내용을 기록하세요. 외부 AI 허용이 없는 학생은 전송 대상에서 제외됩니다. 직접 채점은 계속 가능합니다. 학교 정책이 바뀌면 기존 허용 기록을 다시 확인합니다.');
   const student=field(pbox,'학생','processingStudent','','select');students.forEach(s=>option(student,s.id,s.number+' · '+s.name));
   const purpose=field(pbox,'처리 목적','processingPurpose','','select');[['external_ai','외부 AI'],['photo','사진 답안 (후속 기능)'],['audio','음성 답안 (후속 기능)'],['peer_review','동료 공유 (후속 기능)']].forEach(([k,label])=>option(purpose,k,label));
@@ -25,11 +14,24 @@ async function foundationView(parent) {
   function chosen(){return permissions.records.find(r=>r.student_id===student.value&&r.purpose===purpose.value);}
   function draw(){const r=chosen();state.value=r?.state||'unknown';evidence.value=r?.evidence||'';effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미확인·미허용 또는 학교 정책 변경으로 재확인 필요';}
   student.onchange=purpose.onchange=draw;draw();
-  pbox.append(button('학생 처리 기록 저장',async()=>{await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});await render('foundation');notice('학생별 처리 기록을 저장했습니다.');}));
-  const check=await api('lesson-preflight?class_id='+classId),status=await (await fetch('/api/status',{cache:'no-store'})).json(),lessonBox=card(parent,'수업 전 점검과 간편 입장');
-  const entryBase=new URL('lesson-entry.html',new URL(status.student_direct_url,location.origin));
-  add(lessonBox,el('p','학생 주소: '+decodeURI(new URL('essay.html',entryBase).href)),el('p','활성 학생 계정 '+check.active_student_accounts+'명 · 기기 수나 현재 화면 접속 수는 아닙니다.'),
-    el('p','남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB · 최근 백업 '+stamp(check.latest_backup_at?check.latest_backup_at*1000:null)),
+  pbox.append(button('학생 처리 기록 저장',async()=>{await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});await openClassManage('processing');notice('학생별 처리 기록을 저장했습니다.');}));
+}
+// 수업 구역. '오늘' 화면의 카드 '수업 열고 마치기' 안(host)에 그린다. 학급 주인에게만 서버에 묻는다. 열고 닫은 뒤에는 이 구역만 다시 그린다.
+async function lessonRunSection(host) {
+  const backupLabel=value=>({saved:'저장 완료',saving:'저장 중',failed:'실패',pending:'대기'}[value]||statusText(value));
+  host.replaceChildren();
+  if(!classId){empty(host,'위쪽에서 학급을 고르면 수업을 열 수 있어요.');return;}
+  const room=classes.find(c=>c.id===classId);
+  if(!room?.owner){empty(host,'수업 열기와 마무리는 대표 교사가 합니다.');return;}
+  let check,status;
+  try{
+    check=await api('lesson-preflight?class_id='+classId)||{};
+    status=await (await fetch('/api/status',{cache:'no-store'})).json()||{};
+  }catch(error){host.replaceChildren(el('p',error&&error.message?error.message:'수업 상태를 불러오지 못했습니다.',{className:'error'}));return;}
+  const lessonBox=host,lessons=Array.isArray(check.lessons)?check.lessons:[];
+  const entryBase=new URL('lesson-entry.html',new URL(status.student_direct_url||'',location.origin));
+  add(lessonBox,el('p','학생 주소: '+decodeURI(new URL('essay.html',entryBase).href)),el('p','활성 학생 계정 '+Number(check.active_student_accounts||0)+'명 · 기기 수나 현재 화면 접속 수는 아닙니다.'),
+    el('p','남은 저장 공간 '+(typeof check.free_bytes==='number'?(check.free_bytes/1024**3).toFixed(1)+'GB':'확인 못 함')+' · 최근 백업 '+stamp(check.latest_backup_at?check.latest_backup_at*1000:null)),
     el('p',location.protocol==='https:'?'이 화면은 HTTPS로 접속했습니다. 학생 기기의 인증서 신뢰는 별도로 확인하세요.':'HTTP 점검 환경입니다. 실제 학생 자료 운영은 학교 HTTPS 설정을 확인하세요.'));
   const minutes=field(lessonBox,'입장 유효 시간 (분, 5~120)','lessonMinutes',30,'number');minutes.min=5;minutes.max=120;
   const cards=el('div',null,{className:'entry-cards'});lessonBox.append(cards);
@@ -39,9 +41,9 @@ async function foundationView(parent) {
     cards.append(button('입장 카드 인쇄',()=>{document.body.classList.add('print-entry');const finish=()=>{document.body.classList.remove('print-entry');window.removeEventListener('afterprint',finish);};window.addEventListener('afterprint',finish);window.print();},true));
     notice('입장 카드를 발급했습니다. 다른 학생에게 카드를 공유하지 않도록 안내하세요.');
   }));
-  check.lessons.forEach(l=>{
+  lessons.forEach(l=>{
     const row=card(lessonBox,'수업 '+stamp(l.created_at));add(row,el('p',(l.closed_at?'종료됨':'입장 종료 시각 '+stamp(l.expires*1000))+' · 백업 '+backupLabel(l.backup_state)),el('p',l.backup_error||''));
-    if(l.backup_state!=='saved')row.append(button('수업 종료·일관된 백업 저장',async()=>{if(!await appConfirm('QR로 입장한 학생 세션을 종료하고 백업할까요? 게임 서버 종료는 게임 관제실에서 확인하세요.',{okLabel:'종료하기',danger:true}))return;const result=await api('lesson-close',{id:l.id});await render('foundation');notice('수업 종료 · 백업 '+backupLabel(result.backup));},true));
+    if(l.backup_state!=='saved')row.append(button('수업 종료·일관된 백업 저장',async()=>{if(!await appConfirm('QR로 입장한 학생 세션을 종료하고 백업할까요? 게임 서버 종료는 게임 관제실에서 확인하세요.',{okLabel:'종료하기',danger:true}))return;const result=await api('lesson-close',{id:l.id});await lessonRunSection(host);notice('수업 종료 · 백업 '+backupLabel(result.backup));},true));
   });
 }
 

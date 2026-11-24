@@ -35,6 +35,7 @@ const SYNTHETIC = {
   'guardian/links': [],
   'guardian/reports': [],
   'interactive-materials': [],
+  'interactive-material-runs': [],
   'ai-tutoring-activities': [],
   memberships: [],
   'focus-session-state': { active: false },
@@ -55,7 +56,7 @@ const SCREENS = {
   'ai-tutoring': ['ai-tutoring', '과제·평가', 'AI 튜터링'],
   attendance: ['attendance', '우리 반', '출결 참고'],
   guardian: ['guardian-sharing', '우리 반', '보호자 연결·주간 공유'],
-  quest: ['interactive-materials', '수업 자료', '퀘스트 제작기'],
+  quest: ['interactive-materials', '과제·평가', '퀘스트'],
   wellbeing: ['wellbeing', '우리 반', '마음 체크인·지원'],
 };
 
