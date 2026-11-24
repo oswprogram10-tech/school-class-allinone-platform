@@ -601,7 +601,7 @@ async function lessonTemplateCollabPanel(parent, template) {
 // -----------------------------------------------------------------------------
 async function lessonTemplatesView(parent) {
   const box = card(parent, '3차시 수업 템플릿 · 공유 패키지 관리');
-  box.append(el('p', '3차시 연속 수업 모델(관찰 → 설명 문장 고쳐 쓰기 → 조건 비교 및 성찰), 학급 AI 약속, 문제 공유 패키지를 관리합니다.'));
+  box.append(el('p', '3차시 연속 수업 모델(관찰 → 설명 문장 고쳐 쓰기 → 조건 비교 및 성찰), 문제 공유 패키지를 관리합니다.'));
 
   // 1. Lesson Templates Section
   const tplBox = card(parent, '수업 템플릿 목록');

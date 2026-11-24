@@ -123,6 +123,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "my-help-requests",
     "learning-analysis",
     "ai-promise",
+    "ai-promise-status",
     "support-profile",
     "voice-feedback",
     "peer-review-task",
@@ -612,6 +613,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.get_learning_analysis(actor, q("class_id"))
         if action == "ai-promise":
             return self.get_ai_promise(actor, q("class_id"))
+        if action == "ai-promise-status":
+            return self.get_ai_promise_status(actor, q("class_id"))
 
         # D. Student Support & Peer Feedback
         if action == "support-profile":
@@ -6103,6 +6106,43 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "updated_at": updated_at,
             "acknowledged": acknowledged,
         }
+
+    def get_ai_promise_status(self, actor, class_id):
+        """Who acknowledged the class AI promise. Same gate and roster rule as the class student list; read only."""
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
+        snap = self.db.collection("classroomAiPromises").document(class_id).get()
+        updated_at = _iso((snap.to_dict() or {}).get("updated_at")) if snap.exists else None
+        acked = {}
+        for ack in self.db.collection("studentAiAcknowledgments").where("class_id", "==", class_id).stream():
+            doc = ack.to_dict() or {}
+            if isinstance(doc.get("student_id"), str):
+                acked[doc["student_id"]] = _iso(doc.get("acknowledged_at"))
+        students = []
+        for member in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            membership = member.to_dict() or {}
+            student_id = membership.get("student_id")
+            if membership.get("active") is not True or not isinstance(student_id, str) or not student_id:
+                continue
+            student_snap = self.db.collection("students").document(student_id).get()
+            student = student_snap.to_dict() if student_snap.exists else None
+            if not student or student.get("active") is not True:
+                continue
+            students.append({"student_id": student_id, "name": student.get("name", "학생"),
+                             "number": membership.get("number", ""),
+                             "acknowledged_at": acked.get(student_id)})
+
+        def order(item):
+            try:
+                numeric = int(item["number"])
+            except (ValueError, TypeError):
+                numeric = 2**31
+            return numeric, str(item["name"]).casefold(), item["student_id"]
+        students.sort(key=order)
+        return {"class_id": class_id, "updated_at": updated_at, "total": len(students),
+                "acknowledged": sum(1 for item in students if item["acknowledged_at"]),
+                "students": students}
 
     def save_ai_promise(self, actor, payload):
         teacher_id = self._teacher(actor)

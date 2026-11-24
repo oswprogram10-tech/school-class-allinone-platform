@@ -166,13 +166,13 @@ async function qrLogin(ctx, student, lesson) {
     checked('student browser profile sees own published result only; private and foreign results stay hidden');
     current = 'teacher problem bundle sharing';
     await ta.getByRole('button', {name: '수업 자료', exact: true}).click();
-    await ta.getByRole('button', {name: '수업 템플릿·AI 약속', exact: true}).click();
+    await ta.getByRole('button', {name: '수업 템플릿', exact: true}).click();
     await ta.locator('[name=shareProblemSelect]').selectOption(fixture.assignments.map(row => row.problem_id));
     await ta.locator('[name=shareRightsAck]').check(); await ta.locator('[name=sharePrivacyAck]').check();
     await ta.getByRole('button', {name: '선택한 문제를 교사 자료실에 게시'}).click();
     await ta.getByText('문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.', {exact: true}).waitFor();
     await tb.getByRole('button', {name: '수업 자료', exact: true}).click();
-    await tb.getByRole('button', {name: '수업 템플릿·AI 약속', exact: true}).click();
+    await tb.getByRole('button', {name: '수업 템플릿', exact: true}).click();
     await tb.getByRole('button', {name: '내용 검토 후 가져오기', exact: true}).click();
     await tb.locator('[name=sharedProblemReview]').check();
     await tb.getByRole('button', {name: '검토한 문제를 내 문제은행에 복사'}).click();

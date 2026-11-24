@@ -204,7 +204,7 @@ const CloudLearningUI = (() => {
     const tools = card(dataHost, '학습·피드백 도구');
     empty(tools, '공통 피드백·동료 피드백 검토는 과제 제출 현황에서, 학생별 지원·음성 피드백 대체 글은 채점 화면에서 사용합니다. 글쓰기 도움은 교사가 승인한 비계를 학생 과제 화면에 표시합니다.');
     tools.append(button('마켓플레이스(문항·게임 검색·공유)', () => { location.href = '/marketplace.html'; }, true));
-    tools.append(button('수업 템플릿·학급 약속', () => render('templates'), true));
+    tools.append(button('수업 템플릿', () => render('templates'), true));
     if (can('read')) tools.append(button('과제·제출·채점', () => render('assignments'), true));
     if (can('analyze')) tools.append(button('학생·학급 학습 분석', () => render('statistics'), true));
     await section(aiHost, '개인정보 요청 처리', box => privacyRequests(box, true));
@@ -641,7 +641,7 @@ const CloudLearningUI = (() => {
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   };
   lessonTemplatesView=async function(parent) {
-    const box=card(parent,'수업 템플릿·학급 AI 약속'),templates=await api('lesson-templates');
+    const box=card(parent,'수업 템플릿'),templates=await api('lesson-templates');
     templates.forEach(template => {
       const row=card(box,template.title);
       add(row,el('p',template.subject+' · '+template.grade_band),el('p',template.overview||''),button('상세 보기 (차시별 계획·AI 약속)',async () => {
@@ -661,12 +661,20 @@ const CloudLearningUI = (() => {
       if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행',() => lessonFlowEditor(box,template),true));
       else row.append(el('p','기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.',{className:'muted'}));
     });
-    if(classId) await section(parent,'학급 AI 사용 약속',async target => {
-      const promise=await api(query('ai-promise',{class_id:classId})),rules=field(target,'규칙 (한 줄에 하나, 각 300자 이내)','cloudPromiseRules',list(promise.rules).join('\n'),'textarea');
-      if(can('assign')) target.append(button('학급 약속 저장',async () => {
-        await api('ai-promise-save',{class_id:classId,rules:rules.value.split('\n').map(r => r.trim()).filter(Boolean)}); notice('학급 약속을 저장했습니다.');
-      })); else rules.readOnly=true;
-    });
+    // The class AI promise is set on the stepped tutor screen; this is only a pointer to it.
+    const tutorEntry=(() => {
+      if(typeof arrangeTeacherNav!=='function'||typeof teacherNavGroups!=='function'||typeof openUtilityPanel!=='function') return null;
+      for(const group of (arrangeTeacherNav(teacherNavGroups())||[])) {
+        const item=(group.items||[]).find(entry => entry.utility==='ai-tutoring');
+        if(item) return {group,item};
+      }
+      return null;
+    })();
+    if(tutorEntry) {
+      const pointer=card(parent,'학급 AI 사용 약속');
+      add(pointer,el('p',"학급 AI 사용 약속은 'AI 약속·학생 AI 튜터'에서 정합니다."),
+        button('AI 약속·학생 AI 튜터 열기',() => openUtilityPanel('ai-tutoring',tutorEntry.group.label,tutorEntry.item.label),true));
+    }
   };
   // Defined as a global (not declared elsewhere) so essay.js can detect it with typeof; absent in the LAN bundle.
   globalThis.problemShareSections=async function(parent) {

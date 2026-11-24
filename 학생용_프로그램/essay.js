@@ -192,7 +192,7 @@ const teacherViewMeta = {
   assignments:['과제·평가','과제 내기·채점'],
   tasks:['과제·평가','알림장·일반 과제'],
   courses:['수업 자료','수업 설계·학급 공개'],
-  templates:['수업 자료','수업 템플릿·AI 약속'],
+  templates:['수업 자료','수업 템플릿'],
   problems:['수업 자료','문제은행·출제'],
   curriculum:['수업 자료','교육과정 자료'],
   classes:['우리 반','학생 명단·로그인'],
@@ -239,7 +239,7 @@ function teacherNavGroups(){
       {utility:'inquiry', label:'함께 탐구실', description:'모둠 탐구 활동방, 직소 협동학습 포함'},
       // Course design exists only online; the local classroom server has no screen for it.
       ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'단원·차시를 짜서 학급에 공개'}] : []),
-      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 틀과 학급 AI 사용 약속'},
+      {view:'templates', label:'수업 템플릿', description:'수업 흐름 틀 고르고 다시 쓰기'},
       // Peer of the game control room: find, upload and manage games and materials.
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
         {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'인기 자료와 게임·문항·수업 자료 찾고 올리기'}
