@@ -175,6 +175,43 @@
 - 위 막대 기능 이동 링크 이름: '과제·평가' → '과제·채점', '학교 관리' → '학교·보호자'.
 - 확인: `GUIDE_READY=false`일 때 '자세히 보기'·'기능 안내'가 하나도 안 보임 / `true`로 바꾸면 모두 보이고 주소가 표의 id와 맞음(시험 뒤 `false`로 되돌림). 시작하기 메뉴의 키보드 조작. WebGL을 끈 경우에도 메뉴가 동작.
 
+#### LAND-1·2 구현 결정 (Opus, 2026-11-24)
+LAND-1과 LAND-2는 한 에이전트가 차례로 하고 **카드마다 커밋 하나**씩 남긴다. 화면은 아직 6개다(④ 수업 활동은 LAND-5). 아래 화면 번호는 지금 마크업 순서: 0 첫 화면, 1 지금의 교실, 2 과제·채점, 3 오프라인 제출, 4 학교·보호자, 5 시작하기.
+
+**LAND-1**
+- 문구: '화면별 문구' 표의 ①(화면 0), ③(화면 2), ⑥(화면 4), ⑦(화면 5) 줄을 그대로 넣는다. 화면 4의 `aria-label`도 '학교와 보호자'로.
+- `<title>생각쑥쑥 · 초등 학급 플랫폼</title>`, `description` = 첫 화면 설명 문장.
+- **시작하기 메뉴** (위 막대 초록 `.pill`을 바꿈):
+  ```html
+  <div class="menu start" id="start-menu"><button type="button" class="pill menu-toggle" aria-expanded="false" aria-controls="start-roles">시작하기</button><div class="menu-list" id="start-roles" role="menu" aria-label="어떻게 시작할까요?" hidden><a role="menuitem" href="/school-apply.html">학교 등록 신청<span>우리 학교가 처음이라면</span></a><a role="menuitem" href="/교사용_프로그램/essay.html#signup">교사 가입<span>학교 코드를 받았다면</span></a></div></div>
+  ```
+  - 로그인 메뉴도 같은 클래스 짜임(`.menu` / `.menu-toggle` / `.menu-list`)으로 바꾸고, 지금 `.login-*` CSS를 `.menu-*`로 옮긴다. 로그인 버튼의 글자 모양(회색 글자 + 꺾쇠)은 `.menu.login .menu-toggle`, 시작하기 버튼은 `.pill` 모양 + 꺾쇠(어두운 글자색). 
+  - JS: 지금 로그인 메뉴 블록을 `function setupMenu(menu)`로 바꾸고 `document.querySelectorAll('.menu').forEach(setupMenu)`. 하나를 열면 다른 메뉴는 닫는다(`menus.forEach(m => m !== me && m.close())`). 키 처리(`keydown`의 `#login-menu` 예외)를 `.menu`로 넓힌다.
+  - 이 메뉴 코드는 장면(three.js) 만들기 **앞**에 있어야 한다(지금 위치 그대로면 된다. WebGL이 없을 때 `return`보다 앞).
+  - 휴대폰(≤820px): 두 메뉴 모두 `position:fixed; top:64px; left:16px; right:16px`. 위 막대에서 로그인·시작하기 둘 다 보인다(`.keep` 같은 숨김 규칙에 걸리지 않게).
+- 첫 화면 버튼: `<a class="pill" href="/교사용_프로그램/essay.html#signup">교사 가입</a><a class="ghost" href="/school-apply.html">우리 학교가 처음이라면 →</a>`.
+- 마지막 화면: 설명 문단 대신 두 단계 목록
+  ```html
+  <ol class="steps"><li><b>학교 등록</b>학교를 대표해 신청하면 운영자가 확인한 뒤 학교를 등록하고, 신청한 분이 학교 관리자가 됩니다.</li><li><b>교사 가입</b>학교 코드로 가입을 신청하면 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</li></ol>
+  ```
+  `.steps`: 번호 동그라미(`counter`, 지름 24px, `var(--accent)` 테두리), 두 항목 가로 두 칸(≤820px에서는 세로), 글자 `var(--mist)` 15px, `b`는 흰색 블록. 그 아래 버튼: `.pill` '학교 등록 신청'(`/school-apply.html`) + `.ghost` '교사 가입 →'(`#signup`). '설치판 다운로드' 글자 링크는 지운다(LAND-2 바닥글로 감).
+- 기능 이동 링크 글자: '과제·평가' → '과제·채점', '학교 관리' → '학교·보호자'(번호 `data-go`는 그대로 2·3·4).
+- **기능 안내 자리**: 화면 2·3·4 `.copy` 끝에 `<a class="ghost guide-link" data-guide="assignments|offline|school" href="/guide.html#…" hidden>자세히 보기 →</a>`(`.lede` 아래 `margin-top:20px`, `display:inline-block`). 위 막대 기능 이동 링크 뒤에 `<a href="/guide.html" data-guide="" hidden>기능 안내</a>`.
+  - 스크립트 맨 앞(`'use strict'` 다음): `const GUIDE_READY = false;` 와 `if (GUIDE_READY) document.querySelectorAll('[data-guide]').forEach(a => a.hidden = false);`.
+  - `[hidden]`이 CSS `display`에 덮이지 않도록 `.guide-link[hidden], nav a[hidden]{display:none}`을 둔다.
+- 확인: 1440×900·390×844에서 화면 0·4·5 사진, 두 메뉴 열린 사진(PC·휴대폰 각 1장). `GUIDE_READY`를 잠깐 `true`로 바꿔 화면 2 사진 한 장(되돌린 뒤 커밋). 키보드: Tab으로 시작하기 → Enter/↓ 열림 → ↓↑ → Esc 닫힘·초점 복귀. WebGL 끈 Edge(`--disable-webgl`)에서 메뉴 열림. 사진 폴더 `docs/ui-screens/LAND-1/`.
+
+**LAND-2**
+- '바로가기 링크 배치 › 바닥글' 그대로. 마크업:
+  ```html
+  <nav class="foot" aria-label="바로가기"><div class="foot-col"><p class="foot-title">시작하기</p><a href="/school-apply.html">학교 등록 신청</a><a href="/교사용_프로그램/essay.html#signup">교사 가입</a><a href="/downloads.html">설치판 다운로드</a></div>…</nav>
+  ```
+  네 묶음 순서: 시작하기 / 로그인(교사·학생·보호자·학교 관리자) / 둘러보기(마켓플레이스, 기능 안내 `data-guide=""` `hidden`) / 안내(이용·개인정보 안내, 알림 설정). 운영자 로그인 링크와 지금 `.links`·그 CSS는 지운다.
+- CSS: `.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:0 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:left}` `.foot-title{margin:0 0 8px;color:var(--ash);font-size:12px;letter-spacing:.06em}` `.foot a{display:block;padding:4px 0;color:var(--mist);font-size:13px;text-decoration:none}` hover 흰색. ≤820px: `grid-template-columns:1fr 1fr; gap:18px 16px`, 링크 `padding:6px 0`.
+- 낮은 화면: `@media (max-height:720px){ .page:last-of-type .steps{display:none} .page:last-of-type h2{font-size:clamp(26px,3vw,36px)} .foot{margin-top:20px;padding-top:16px} }`. 마지막 화면 `.page` 선택자가 맞는지 확인(`section.page`가 마지막 `.page`인지. 아니면 `data-last` 속성을 붙여 쓴다).
+- 휴대폰에서 마지막 화면은 `.page[data-layout="center"]`라 가운데 정렬이다. 바닥글이 화면 아래로 넘치면 위 여백을 줄이는 것이 먼저, 그래도 넘치면 `.steps`를 숨긴다(`max-height:760px` 이하 휴대폰).
+- 확인: 마지막 화면을 320×740, 360×640, 390×844, 1024×768, 1440×900에서 사진(`docs/ui-screens/LAND-2/last-<가로>x<세로>.png`). 바닥글 마지막 줄 아래 끝이 화면 높이 안, 가로 스크롤 없음을 숫자(`getBoundingClientRect`)로도 확인. `python -m pytest tests/test_school_applications_public.py -q`.
+
 ### LAND-2 — 바닥글
 - 고칠 파일: `cloud/site/index.html`만.
 - 지금 `.links` 한 줄을 '바로가기 링크 배치 › 바닥글'의 네 묶음으로 바꾼다. 운영자 로그인을 뺀다.
