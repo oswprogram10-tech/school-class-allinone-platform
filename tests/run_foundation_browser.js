@@ -116,7 +116,7 @@ async function main(){
   await teacher.addInitScript(origin=>{if(location.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
   const tpage=await login(teacher,fixture.teacher,'teacher');await tpage.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
   await tpage.getByText('입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.',{exact:true}).waitFor();
-  await openTeacherMenuItem(tpage,'우리 반','공동 교사');await tpage.getByRole('heading',{name:'내 학급의 공동 교사',exact:true}).waitFor();
+  await openTeacherMenuItem(tpage,'우리 반','학생 명단·로그인');await tpage.locator('summary',{hasText:'학급 관리'}).click();await tpage.getByRole('heading',{name:'공동 교사',exact:true}).waitFor();
   const registered=await api(teacher,'register',{login:'foundation-co-teacher',name:'합성 공동 교사',password:'synthetic-teacher-pass'});
   await tpage.getByRole('button',{name:'공동 교사 초대',exact:true}).first().click();await tpage.locator('input[name=coteacherLogin]').fill('foundation-co-teacher');await tpage.locator('select[name=coteacherBundle]').selectOption('subject');await tpage.locator('input[name=coteacherSubject][value="과학"]').check();
   await tpage.getByRole('button',{name:'권한 주기',exact:true}).click();await tpage.locator('.coteacher-title',{hasText:'합성 공동 교사'}).waitFor();
@@ -125,7 +125,7 @@ async function main(){
   const forbidden=await shared.request.get(base+'/api/essay/export?class_id='+fixture.class_id);assert.equal(forbidden.status(),403);
   report.checks.push('teacher screen grants a subject-scoped grader while CSV remains denied');
   await api(teacher,'policy-save',{document:{...Object.fromEntries(['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','ai_review'].map(k=>[k,'합성 정책 검토'])),approved:true,external_ai_approved:true}});
-  await openTeacherMenuItem(tpage,'우리 반','수업 운영 기록');await tpage.locator('select[name=processingStudent]').selectOption(fixture.students[0].id);await tpage.locator('select[name=processingState]').selectOption('allowed');await tpage.locator('textarea[name=processingEvidence]').fill('합성 승인 증빙 참조');
+  await openTeacherMenuItem(tpage,'우리 반','학생 명단·로그인');await tpage.locator('summary',{hasText:'학생별 처리 근거와 허용 기록'}).click();await tpage.locator('select[name=processingStudent]').selectOption(fixture.students[0].id);await tpage.locator('select[name=processingState]').selectOption('allowed');await tpage.locator('textarea[name=processingEvidence]').fill('합성 승인 증빙 참조');
   await tpage.getByRole('button',{name:'학생 처리 기록 저장',exact:true}).click();await tpage.getByText('현재 정책에 연결된 허용 기록',{exact:true}).waitFor();
   assert.equal((await api(teacher,'processing-permissions?class_id='+fixture.class_id)).records[0].effective,true);
   report.checks.push('teacher records a purpose-specific policy-linked permission');

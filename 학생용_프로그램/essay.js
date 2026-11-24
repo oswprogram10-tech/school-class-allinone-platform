@@ -197,7 +197,7 @@ const teacherViewMeta = {
   problems:['수업 자료','문제은행·출제'],
   curriculum:['수업 자료','교육과정 자료'],
   classes:['우리 반','학생 명단·로그인'],
-  coteachers:['우리 반','공동 교사'],
+  coteachers:['우리 반','학생 명단·로그인'],
   foundation:['우리 반','수업 운영 기록'],
   statistics:['기록·분석','학습 분석'],
   stage4:['기록·분석','성장 기록·생기부'],
@@ -250,8 +250,7 @@ function teacherNavGroups(){
     ]},
     { id:'class', label:'우리 반', items:[
       {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'},
-      {view:'coteachers', label:'공동 교사', description:'함께 맡는 선생님 초대와 권한'},
-      {view:'foundation', label:'수업 운영 기록', description:'학생 처리와 수업 운영 기록 보기'}
+      {view:'foundation', label:'수업 운영 기록', description:'수업 전 점검과 수업 마무리 기록'}
     ]},
     { id:'records', label:'기록·분석', items:[
       {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취 근거'},
@@ -275,7 +274,7 @@ const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','notices','u:adaptive-diagnostics','u:ai-tutoring'],
   prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links','/apps.html'],
-  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','coteachers','foundation'],
+  class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','foundation'],
   records:['statistics','stage4'],
   settings:['setup','records','/notifications.html','u:settings']
 };
@@ -1524,6 +1523,28 @@ function studentStatusRows(students, assignments, reports, helpItems, sortMode =
 }
 // tg-svg-end
 // z6-start: 공동 교사 화면 (LAN과 온라인 공용). 권한 묶음, 상태 칩, 초대 폼, 받은 초대, 공유받은 학급.
+// MENU-M6: 공동 교사 구역과 학생별 처리 기록은 학생 명단·로그인 화면(classView)에 있다. 한 번 쓰고 지우는 요청 값('coteachers'|'processing').
+let classManageRequest=null;
+function openClassManage(what){classManageRequest=what;return render('classes');}
+// 접는 카드의 내용을 처음 펼칠 때 한 번 읽는다. 이미 펼쳐져 있으면 바로 읽는다. 실패하면 카드 안에 오류 글만 둔다.
+function lazyFold(details,load){
+  const run=async()=>{
+    try{await load();}
+    catch(error){details.append(el('p',(error&&error.message)||'불러오지 못했습니다.',{className:'error'}));}
+  };
+  if(details.open)return run();
+  let started=false;
+  details.addEventListener('toggle',()=>{
+    if(details.open&&!started){started=true;run();}
+  });
+  return Promise.resolve();
+}
+// 승인된 보호자 연결이 없을 때: 안내 한 줄과 보호자 연결 화면을 여는 버튼.
+function guardianLinkPointer(host,message){
+  host.append(el('p',message,{className:'utility-help'}));
+  const found=findTeacherNavTarget('u:guardian-sharing');
+  if(found)host.append(button('보호자 연결 열기',()=>openTeacherItem(found.item,found.group),true));
+}
 const COTEACHER_ACTION_LABELS={read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한만 가능)',vote:'익명 투표·룰렛'};
 const COTEACHER_FOREIGN_SCHOOL_NOTE='다른 학교 선생님입니다. 학생 정보 공유가 학교 방침에 맞는지 확인해 주세요.';
 // 묶음마다 줄 권한. 온라인만 투표(vote)가 있다. 교과 전담은 교과를 하나 이상 골라야 한다.
@@ -1614,18 +1635,18 @@ async function coteacherReceivedInvites(parent){
     const buttons=el('div',null,{className:'coteacher-buttons'});
     buttons.append(button('수락',async()=>{
       await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
-      await refresh();await render('coteachers');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
+      await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
     }),button('거절',async()=>{
       if(!await appConfirm('이 초대를 거절할까요? 거절하면 대표 선생님이 다시 초대해야 합니다.',{okLabel:'거절하기',danger:true}))return;
       await api('class-invite-respond',{class_id:invite.class_id,accept:false,revision:invite.revision});
-      await render('coteachers');notice('초대를 거절했습니다.');
+      await render('classes');notice('초대를 거절했습니다.');
     },true));
     add(row,info,buttons);box.append(row);
   });
 }
-async function coteacherClassCard(parent,room,open){
-  const cloud=isCloudMode(),title=(room.name||'학급')+(room.grade?' · '+room.grade+'학년':''),details=foldCard(parent,title,open),box=el('div',null,{className:'coteacher-class'});
-  details.append(box);
+async function coteacherClassBody(host,room){
+  const cloud=isCloudMode(),box=el('div',null,{className:'coteacher-class'});
+  host.append(box);
   let grants;
   try{grants=await api('class-grants?class_id='+encodeURIComponent(room.id));}
   catch(error){box.append(el('p',error.message||'공동 교사 목록을 불러오지 못했습니다.',{className:'error'}));return;}
@@ -1647,7 +1668,7 @@ async function coteacherClassCard(parent,room,open){
     const revoke=(label,message,okLabel)=>button(label,async()=>{
       if(!await appConfirm(message,{okLabel,danger:true}))return;
       await api('class-grant-save',{class_id:room.id,login:grant.login,subjects:grant.subjects||[],actions:grant.actions||['read'],revision:grant.revision,revoked:true});
-      await refresh();await render('coteachers');notice(label==='초대 취소'?'초대를 취소했습니다.':'권한을 철회했습니다.');
+      await refresh();await openClassManage('coteachers');notice(label==='초대 취소'?'초대를 취소했습니다.':'권한을 철회했습니다.');
     },true);
     if(state.key==='declined'||state.key==='revoked'){
       buttons.append(button('다시 초대',()=>showForm({...grant,_reinvite:true})));
@@ -1709,15 +1730,16 @@ function drawCoteacherForm(host,room,grants,grant){
       subjects:SUBJECT_OPTIONS.filter(name=>subjectChecks[name].checked),expires:expires.value,revision:existing?existing.revision:0,cloud
     });
     if(!result)return;
-    await refresh();await render('coteachers');
+    await refresh();await openClassManage('coteachers');
     notice(editing?'권한을 바꿨습니다.':cloud?'초대를 보냈습니다. 상대 선생님이 수락하면 권한이 생깁니다.':'권한을 주었습니다.');
   }),button('닫기',()=>host.replaceChildren(),true));
   host.append(form);
   (login.focus||function(){}).call(login);
 }
 function coteacherSharedClasses(parent){
-  const shared=(Array.isArray(classes)?classes:[]).filter(c=>c.owner===false),box=card(parent,'나와 공유된 학급');
-  if(!shared.length){empty(box,'공유받은 학급이 없습니다.');return;}
+  const shared=(Array.isArray(classes)?classes:[]).filter(c=>c.owner===false);
+  if(!shared.length)return;
+  const box=card(parent,'나와 공유된 학급');
   const cloud=isCloudMode();
   shared.forEach(room=>{
     const row=el('div',null,{className:'coteacher-row'}),info=el('div',null,{className:'coteacher-info'});
@@ -1728,18 +1750,6 @@ function coteacherSharedClasses(parent){
     buttons.append(button('이 학급 열기',async()=>{setClassId(room.id);await render('dashboard');}));
     add(row,info,buttons);box.append(row);
   });
-}
-async function coteacherView(parent){
-  const intro=card(parent,'공동 교사');
-  empty(intro,isCloudMode()
-    ?'내 학급에 다른 선생님을 초대합니다. 받은 선생님이 수락해야 권한이 생기며, 다른 학교 선생님도 초대할 수 있습니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.'
-    :'이 교사용 PC의 다른 교사 계정에 학급 권한을 줍니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.');
-  await coteacherReceivedInvites(parent);
-  const owned=(Array.isArray(classes)?classes:[]).filter(c=>c.owner!==false&&c.active!==false);
-  parent.append(el('h2','내 학급의 공동 교사',{className:'coteacher-heading'}));
-  if(!owned.length)empty(card(parent),'대표 교사로 맡은 학급이 없습니다.');
-  for(const room of owned)await coteacherClassCard(parent,room,room.id===classId);
-  coteacherSharedClasses(parent);
 }
 // z6-end
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
@@ -2236,14 +2246,14 @@ async function render(view=currentView) {
   document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','tasks','records','setup','coteachers'].includes(view));
   // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
   document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentHubView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:coteacherView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:assignmentGeneralTabView,notices:typeof announcementsView==='function'?announcementsView:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentHubView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:parent=>{classManageRequest='coteachers';return classView(parent);},curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:assignmentGeneralTabView,notices:typeof announcementsView==='function'?announcementsView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 // First screen after teacher login: copy for each menu group's section in the hero.
 const TEACHER_HERO_COPY = {
   live:'수업 시간에 바로 꺼내 쓰는 시간표·생각 모으기·영상·게임 도구예요.',
   learn:'과제를 내고, 제출을 확인하고, 채점과 피드백 공개까지 이어서 해요.',
   prepare:'교육과정 자료, 문항, 탐구 활동과 수업 설계를 순서대로 준비해요.',
-  class:'학생 명단, 접속 코드, 공동 교사와 학급 운영 기록을 관리해요.',
+  class:'학생 명단과 접속 코드, 보호자 연결, 출결과 마음 체크인을 관리해요.',
   records:'학습 결과와 성장 기록을 모아 생기부 문안까지 정리해요.',
   settings:'계정·AI 연결·백업과 학교 운영 준비 상태를 한곳에서 정해요.'
 };
@@ -2545,7 +2555,7 @@ async function dashboard(parent) {
     api('my-class-invites').then(invites=>{
       if(stopped||!Array.isArray(invites)||!invites.length||!actionCard.parentNode)return;
       const banner=el('div',null,{className:'coteacher-banner',role:'status'});
-      add(banner,el('p','공동 교사 초대 '+invites.length+'건이 있습니다.'),button('확인하기',()=>render('coteachers'),true));
+      add(banner,el('p','공동 교사 초대 '+invites.length+'건이 있습니다.'),button('확인하기',()=>render('classes'),true));
       actionCard.parentNode.insertBefore(banner,actionCard);
     }).catch(()=>{});
   }
@@ -3491,6 +3501,8 @@ async function dashboard(parent) {
   }
 }
 async function classView(parent) {
+  // 한 번 쓰고 지우는 요청: 공동 교사 구역이나 처리 기록 카드를 처음부터 펼쳐 보여 준다.
+  const manageRequest=classManageRequest;classManageRequest=null;
   // Archived classes: one row per class with a restore button. A failed list shows only its own error line.
   const archivedList=async box=>{
     let rows;
@@ -3508,7 +3520,7 @@ async function classView(parent) {
     return rows.length;
   };
   const classManageCard=room=>{
-    const details=foldCard(parent,'학급 관리',false),info=el('div',null,{className:'class-manage-section'});
+    const details=foldCard(parent,'학급 관리',manageRequest==='coteachers'),info=el('div',null,{className:'class-manage-section'});
     info.append(el('h3','학급 정보'));
     const name=field(info,'학급명','manageName',room.name),grade=field(info,'학년','manageGrade','','select'),section=field(info,'반','manageSection',room.section||'');
     option(grade,'','선택 안 함');GRADE_OPTIONS.forEach(([v,label])=>option(grade,v,label));
@@ -3520,6 +3532,12 @@ async function classView(parent) {
       await api('class-update',{class_id:room.id,name:name.value,grade:grade.value,section:section.value});
       await refresh();await render('classes');notice('학급 정보를 저장했습니다.');
     }));
+    const coteachers=el('div',null,{className:'class-manage-section'});
+    coteachers.append(el('h3','공동 교사'));
+    empty(coteachers,isCloudMode()
+      ?'내 학급에 다른 선생님을 초대합니다. 받은 선생님이 수락해야 권한이 생기며, 다른 학교 선생님도 초대할 수 있습니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.'
+      :'이 교사용 PC의 다른 교사 계정에 학급 권한을 줍니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.');
+    const coteacherLoad=lazyFold(details,()=>coteacherClassBody(coteachers,room));
     const keep=el('div',null,{className:'class-manage-section'});
     keep.append(el('h3','이 학급 보관'),el('p','보관하면 답안·기록은 그대로 남고, 학생 접속과 열린 수업이 멈춥니다. 보관된 학급은 아래에서 다시 복원할 수 있습니다.',{className:'utility-help'}));
     keep.append(button('이 학급 보관',async()=>{
@@ -3529,8 +3547,9 @@ async function classView(parent) {
     },true));
     const archived=el('div',null,{className:'class-manage-section'});
     archived.append(el('h3','보관된 학급'));
-    details.append(info,keep,archived);
-    return archivedList(archived).then(count=>{if(!count&&!archived.querySelector('.error'))empty(archived,'보관된 학급이 없습니다.');});
+    details.append(info,coteachers,keep,archived);
+    const archivedLoad=archivedList(archived).then(count=>{if(!count&&!archived.querySelector('.error'))empty(archived,'보관된 학급이 없습니다.');});
+    return Promise.all([archivedLoad,coteacherLoad]).then(()=>{if(manageRequest==='coteachers')coteachers.scrollIntoView?.({block:'start'});});
   };
   const archivedCard=async()=>{
     const box=card(parent,'보관된 학급');
@@ -3549,12 +3568,14 @@ async function classView(parent) {
     if(s.login)main.append(el('span','학생 ID: '+s.login,{className:'roster-login'}));
     row.append(main);return row;
   };
-  if(!classId){classForm(true);await archivedCard();return;}
+  await coteacherReceivedInvites(parent);
+  if(!classId){classForm(true);await archivedCard();coteacherSharedClasses(parent);return;}
   if(classes.find(c=>c.id===classId)?.owner===false){
     classForm(classes.length===0);
     const roster=card(parent,'학생 목록 · 공동 학급');
     (await api('students?class_id='+classId)).forEach(s=>roster.append(readRosterRow(s)));
-    empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 우리 반 → 공동 교사에서 확인하세요.');return;
+    empty(roster,"학생 계정과 명부 변경은 대표 교사가 관리합니다. 내 권한은 아래 '나와 공유된 학급'에서 확인하세요.");
+    coteacherSharedClasses(parent);return;
   }
   const member=card(parent,'학생 등록');
   const inline=el('div',null,{className:'inline-form'});
@@ -3742,9 +3763,16 @@ async function classView(parent) {
   });
   if(!students.length)empty(box,'아직 등록한 학생이 없습니다. 위에서 번호와 이름을 입력해 등록해 주세요.');
   if(csvCard)parent.append(csvCard);
+  // 학생별 처리 근거와 허용 기록: 처음 펼칠 때 읽는다. 읽다 실패하면 이 카드 안에만 오류 글을 둔다.
+  if(typeof processingPermissionsSection==='function'){
+    const processing=foldCard(parent,'학생별 처리 근거와 허용 기록',manageRequest==='processing');
+    const processingLoad=lazyFold(processing,()=>processingPermissionsSection(processing));
+    if(manageRequest==='processing'){await processingLoad;processing.scrollIntoView?.({block:'start'});}
+  }
   classForm(classes.length===0);
   const ownRoom=classes.find(c=>c.id===classId);
   if(ownRoom)await classManageCard(ownRoom);
+  coteacherSharedClasses(parent);
 }
 async function problemView(parent) {
   const drafts=await api('drafts');

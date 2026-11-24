@@ -443,6 +443,26 @@ const CloudLearningUI = (() => {
     return result;
   };
 
+  // 학생별 처리 근거와 허용 기록. 학생 명단·로그인 화면의 접는 카드(box)에 내용만 그린다. 학급 주인에게만 부른다.
+  processingPermissionsSection = async function(box) {
+    const [permissions,students] = await Promise.all([api(query('processing-permissions',{class_id:classId})),api(query('students',{class_id:classId}))]);
+    empty(box,'학교의 실제 처리 근거를 기록하세요. 학교 정책과 학생별 허용 기록이 모두 유효해야 해당 처리를 이용할 수 있습니다.');
+    const student=field(box,'학생','processingStudent','','select'); students.forEach(s => option(student,s.id,s.number+' · '+s.name));
+    const purpose=field(box,'처리 목적','processingPurpose','','select');
+    [['external_ai','외부 AI'],['photo','사진 답안'],['audio','음성 답안'],['peer_review','동료 공유']].forEach(([v,label]) => option(purpose,v,label));
+    const state=field(box,'확인 상태','processingState','','select');
+    [['unknown','미확인'],['allowed','허용 근거 확인'],['denied','허용하지 않음'],['withdrawn','철회']].forEach(([v,label]) => option(state,v,label));
+    const evidence=field(box,'학교 근거·동의 확인 기록 (불필요한 개인정보 제외)','processingEvidence','','textarea'); evidence.maxLength=2000;
+    const effective=el('p'); box.append(effective);
+    const chosen=() => list(permissions.records).find(r => r.student_id===student.value && r.purpose===purpose.value);
+    const draw=() => { const r=chosen(); state.value=r?.state||'unknown'; evidence.value=r?.evidence||''; effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미허용·미확인 또는 정책 변경으로 재확인 필요'; };
+    student.onchange=purpose.onchange=draw; draw();
+    const save=button('학생 처리 기록 저장',async () => {
+      await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});
+      await openClassManage('processing'); notice('학생 처리 기록을 저장했습니다.');
+    }); save.disabled=!students.length; box.append(save);
+  };
+
   foundationView = async function(parent) {
     if (!classId) { empty(parent, '학급을 먼저 선택하세요.'); return; }
     const room = classes.find(c => c.id === classId);
@@ -452,27 +472,9 @@ const CloudLearningUI = (() => {
       add(box, el('p', '허용 작업: ' + list(room?.permissions).map(a => labels[a] || a).join(', ')), el('p', '교과 범위: ' + (list(room?.subjects).join(', ') || '전체')),
         el('p', '수업 카드·공동 교사·처리 기록 관리는 대표 교사 화면에서 확인하세요.')); return;
     }
-    await section(parent, '공동 교사', async box => {
-      empty(box, '공동 교사 초대·권한은 우리 반 → 공동 교사 화면에서 관리합니다.');
-      box.append(button('공동 교사 화면 열기', () => render('coteachers'), true));
-    });
-    await section(parent,'학생별 처리 근거와 허용 기록',async box => {
-      const [permissions,students] = await Promise.all([api(query('processing-permissions',{class_id:classId})),api(query('students',{class_id:classId}))]);
-      empty(box,'학교의 실제 처리 근거를 기록하세요. 학교 정책과 학생별 허용 기록이 모두 유효해야 해당 처리를 이용할 수 있습니다.');
-      const student=field(box,'학생','processingStudent','','select'); students.forEach(s => option(student,s.id,s.number+' · '+s.name));
-      const purpose=field(box,'처리 목적','processingPurpose','','select');
-      [['external_ai','외부 AI'],['photo','사진 답안'],['audio','음성 답안'],['peer_review','동료 공유']].forEach(([v,label]) => option(purpose,v,label));
-      const state=field(box,'확인 상태','processingState','','select');
-      [['unknown','미확인'],['allowed','허용 근거 확인'],['denied','허용하지 않음'],['withdrawn','철회']].forEach(([v,label]) => option(state,v,label));
-      const evidence=field(box,'학교 근거·동의 확인 기록 (불필요한 개인정보 제외)','processingEvidence','','textarea'); evidence.maxLength=2000;
-      const effective=el('p'); box.append(effective);
-      const chosen=() => list(permissions.records).find(r => r.student_id===student.value && r.purpose===purpose.value);
-      const draw=() => { const r=chosen(); state.value=r?.state||'unknown'; evidence.value=r?.evidence||''; effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미허용·미확인 또는 정책 변경으로 재확인 필요'; };
-      student.onchange=purpose.onchange=draw; draw();
-      const save=button('학생 처리 기록 저장',async () => {
-        await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});
-        await render('foundation'); notice('학생 처리 기록을 저장했습니다.');
-      }); save.disabled=!students.length; box.append(save);
+    await section(parent, '공동 교사·처리 기록', async box => {
+      empty(box, '공동 교사와 학생별 처리 기록은 우리 반 → 학생 명단·로그인으로 옮겼습니다.');
+      box.append(button('공동 교사·처리 기록 열기', () => openClassManage('coteachers'), true));
     });
     await section(parent,'수업 전 점검과 학생 로그인',async box => {
       const check=await api(query('lesson-preflight',{class_id:classId}));

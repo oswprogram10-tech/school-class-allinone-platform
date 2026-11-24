@@ -1,6 +1,7 @@
 'use strict';
-// Z6 co-teacher screen: bundle -> actions, pre-selected bundle, status chips, the new menu entry, the
-// slimmed-down 수업 운영 기록 screen, and the received-invite / owner / shared-class sections. Controlled VM
+// Z6 co-teacher parts: bundle -> actions, pre-selected bundle, status chips, the menu (MENU-M6: no 공동 교사
+// item any more), the slimmed-down 수업 운영 기록 screen, and the received-invite / owner body / shared-class
+// pieces that classView now draws. Controlled VM
 // test with a tiny fake DOM and synthetic data; nothing real is reachable.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -72,6 +73,18 @@ function harness({ cloud = true, classes = [], grants = {}, invites = [], confir
   return { context, calls, state, run: code => vm.runInContext(code, context) };
 }
 
+// What classView draws from these pieces: received invites on top, one body per owned class, shared classes last.
+async function drawAll(context, parent, rooms) {
+  await context.coteacherReceivedInvites(parent);
+  const hosts = [];
+  for (const room of rooms.filter(c => c.owner !== false && c.active !== false)) {
+    const host = new Node('div'); parent.append(host); hosts.push(host);
+    await context.coteacherClassBody(host, room);
+  }
+  context.coteacherSharedClasses(parent);
+  return hosts;
+}
+
 const owned = [{ id: 'c1', name: '3반', grade: '3', owner: true, active: true, permissions: [], subjects: [] },
   { id: 'c2', name: '5반', grade: '5', owner: true, active: true, permissions: [], subjects: [] }];
 const sharedRoom = { id: 'x1', name: '6학년 2반', owner: false, active: true, owner_name: '김선생', permissions: ['read', 'assign', 'grade', 'vote'], subjects: [], expires_at: '2027-02-28T00:00:00+00:00' };
@@ -116,32 +129,34 @@ test('status chips use the card wording; revoked and expired win over the invite
   assert.equal(label({ status: 'active', expires_at: '2026-12-19T00:00:00Z' }), '수락함');
 });
 
-test('menu: coteachers sits right before foundation, which is renamed and loses the co-teacher wording', () => {
+test('menu: no 공동 교사 item; the screen name coteachers opens 학생 명단·로그인 through classView', () => {
   const src = slice('function teacherNavGroups(){', 'const TEACHER_NAV_RENAME').replace(/const TEACHER_NAV_RENAME$/, '');
   const context = vm.createContext({ isCloudMode: () => true, window: { THINK_GROW_CLOUD_GAME_LINKS: true } });
   vm.runInContext(src + '\nthis.groups=teacherNavGroups();this.layout=TEACHER_NAV_LAYOUT;', context);
   const classGroup = context.groups.find(g => g.id === 'class');
-  const item = classGroup.items.find(i => i.view === 'coteachers');
-  assert.deepEqual({ ...item }, { view: 'coteachers', label: '공동 교사', description: '함께 맡는 선생님 초대와 권한' });
+  assert.ok(!classGroup.items.some(i => i.view === 'coteachers' || i.label === '공동 교사'));
   const foundation = classGroup.items.find(i => i.view === 'foundation');
   assert.equal(foundation.label, '수업 운영 기록');
-  assert.ok(!foundation.description.includes('공동 교사'));
-  const layout = context.layout.class, at = layout.indexOf('coteachers');
-  assert.ok(at >= 0 && layout[at + 1] === 'foundation', 'coteachers directly before foundation');
-  assert.match(essay, /coteachers:\['우리 반','공동 교사'\]/);
+  assert.equal(foundation.description, '수업 전 점검과 수업 마무리 기록');
+  assert.ok(!context.layout.class.includes('coteachers'));
+  assert.equal(context.layout.class.at(-1), 'foundation');
+  assert.match(essay, /coteachers:\['우리 반','학생 명단·로그인'\]/);
   assert.match(essay, /foundation:\['우리 반','수업 운영 기록'\]/);
-  assert.match(essay, /coteachers:coteacherView,/);
+  assert.match(essay, /coteachers:parent=>\{classManageRequest='coteachers';return classView\(parent\);\}/);
+  assert.ok(!essay.includes('coteacherView'));
   assert.ok(!essay.includes('공동 교사·수업 기록'));
 });
 
-test('foundation (LAN and online) no longer carries the grant form', async () => {
+test('foundation (LAN and online) no longer carries the grant form; it points to 학생 명단·로그인', async () => {
   for (const [name, source] of [['LAN', lanFoundation], ['online', cloudLearning]]) {
-    assert.ok(source.includes('공동 교사 화면 열기'), name + ' points to the new screen');
+    assert.ok(source.includes('공동 교사·처리 기록 열기'), name + ' points to the new place');
+    assert.ok(!source.includes('공동 교사 화면 열기'), name + ' old button is gone');
+    assert.ok(!source.includes("render('coteachers')"), name + ' does not open the old screen');
     assert.ok(!source.includes('class-grant-save'), name + ' no longer saves grants');
     assert.ok(!source.includes('grantLogin') && !source.includes('grantSubjects'), name + ' no grant fields');
-    assert.ok(!source.includes('공동 교사 권한 저장'), name + ' no save button');
+    assert.ok(source.includes('processingPermissionsSection'), name + ' has the processing section function');
   }
-  // run the LAN screen up to its first non-guide request
+  // run the LAN screen: it must not ask for grants or processing records any more
   const calls = [], parent = new Node('div');
   const context = vm.createContext({
     console, classId: 'c1', classes: [{ id: 'c1', owner: true, permissions: [], subjects: [] }],
@@ -152,16 +167,18 @@ test('foundation (LAN and online) no longer carries the grant form', async () =>
     empty: (p, m) => p.append(Object.assign(new Node('p'), { textContent: m })),
     button: (label, action) => Object.assign(new Node('button'), { textContent: label, action }),
     render: async view => calls.push('render:' + view),
+    openClassManage: what => { calls.push('open:' + what); },
     api: async route => { calls.push(route); throw new Error('stop'); },
     statusText: v => v,
   });
   vm.runInContext(lanFoundation, context);
   await context.foundationView(parent).catch(() => {});
-  assert.ok(!calls.some(c => String(c).startsWith('class-grants')), 'no class-grants request from foundation');
-  assert.ok(parent.text().includes('수업 운영 기록') || parent.text().includes('공동 교사'));
-  const open = parent.button('공동 교사 화면 열기');
+  assert.ok(!calls.some(c => String(c).startsWith('class-grants') || String(c).startsWith('processing-permissions')), 'no grant or processing request from foundation');
+  assert.match(parent.text(), /학생 명단·로그인으로 옮겼습니다/);
+  assert.ok(!parent.text().includes('학생별 처리 근거와 허용 기록'));
+  const open = parent.button('공동 교사·처리 기록 열기');
   assert.ok(open); await open.action();
-  assert.ok(calls.includes('render:coteachers'));
+  assert.ok(calls.includes('open:coteachers'));
 });
 
 test('invite form: subject bundle without subjects never calls the api', async () => {
@@ -184,7 +201,7 @@ test('invite form: subject bundle without subjects never calls the api', async (
   assert.deepEqual(calls[1].data.actions, ['read']);
 });
 
-test('online screen: received invites, owner classes, other-school note, shared classes', async () => {
+test('online pieces: received invites, owner class bodies, other-school note, shared classes', async () => {
   const grants = {
     c1: [
       { name: '박선생', login: 'park@x.kr', actions: ['read', 'assign', 'grade', 'vote'], subjects: [], status: 'pending', revoked: false, revision: 1, school_name: '나래초등학교', same_school: false, expires_at: null },
@@ -195,7 +212,7 @@ test('online screen: received invites, owner classes, other-school note, shared 
   const invites = [{ class_id: 'z9', class_name: '4학년 1반', owner_name: '정선생', owner_school_name: '다온초등학교', actions: ['read', 'assign', 'grade', 'vote'], subjects: ['과학'], expires_at: '2027-02-01T00:00:00Z', invited_at: '2026-11-19T00:00:00Z', revision: 7 }];
   const h = harness({ cloud: true, classes: [...owned, sharedRoom], grants, invites });
   const parent = new Node('div');
-  await h.context.coteacherView(parent);
+  const [host1, host2] = await drawAll(h.context, parent, [...owned, sharedRoom]);
   const text = parent.text();
   assert.match(text, /받은 초대/);
   assert.match(text, /4학년 1반/);
@@ -207,50 +224,71 @@ test('online screen: received invites, owner classes, other-school note, shared 
   assert.match(text, /다른 학교 선생님입니다\. 학생 정보 공유가 학교 방침에 맞는지 확인해 주세요\./);
   assert.match(text, /학교 정보 없음/);
   assert.equal((text.match(/다른 학교 선생님입니다/g) || []).length, 1, 'only the other-school teacher gets the note');
-  const folds = parent.all().filter(n => n.tag === 'details');
-  assert.equal(folds.length, 2);
-  assert.equal(folds[0].open, true, 'the picked class is open');
-  assert.equal(folds[1].open, false);
+  assert.ok(!parent.all().some(n => n.tag === 'details'), 'no fold cards of its own any more');
+  assert.ok(!text.includes('내 학급의 공동 교사'), 'no heading');
   assert.match(text, /나와 공유된 학급/);
   assert.match(text, /대표 교사: 김선생/);
   assert.match(text, /내 권한: 보조/);
   assert.match(text, /종료일: 2027\.02\.2[78]/);
   // row buttons by state
-  const [pendingFold, declinedFold] = [folds[0], folds[1]];
-  assert.ok(pendingFold.button('초대 취소') && pendingFold.button('권한 바꾸기') && pendingFold.button('권한 철회'));
-  assert.ok(declinedFold.button('다시 초대') && !declinedFold.button('권한 철회'));
+  assert.ok(host1.button('초대 취소') && host1.button('권한 바꾸기') && host1.button('권한 철회') && host1.button('공동 교사 초대'));
+  assert.ok(host2.button('다시 초대') && !host2.button('권한 철회'));
   // shared class opens the class
   await parent.button('이 학급 열기').action();
   assert.equal(h.state.classId, 'x1'); assert.deepEqual(h.state.renders, ['dashboard']);
-  // accept
+  // accept: back to the 학생 명단 screen
   await parent.button('수락').action();
   const accept = h.calls.find(c => c.route === 'class-invite-respond');
   assert.deepEqual(JSON.parse(JSON.stringify(accept.data)), { class_id: 'z9', accept: true, revision: 7 });
-  assert.equal(h.state.refreshes, 1); assert.equal(h.state.renders.at(-1), 'coteachers');
+  assert.equal(h.state.refreshes, 1); assert.equal(h.state.renders.at(-1), 'classes');
+});
+
+test('shared classes: no card at all when nothing is shared', () => {
+  const h = harness({ cloud: true, classes: owned });
+  const parent = new Node('div');
+  h.context.coteacherSharedClasses(parent);
+  assert.equal(parent.children.length, 0);
+});
+
+test('openClassManage sets the one-shot request and re-renders 학생 명단·로그인', async () => {
+  const h = harness({ cloud: true, classes: owned });
+  assert.equal(h.run('classManageRequest'), null);
+  await h.context.openClassManage('processing');
+  assert.equal(h.run('classManageRequest'), 'processing');
+  assert.deepEqual(h.state.renders, ['classes']);
 });
 
 test('declining asks first; a "no" sends nothing', async () => {
   const invites = [{ class_id: 'z9', class_name: '4학년 1반', owner_name: '정선생', actions: ['read'], subjects: [], revision: 2 }];
   for (const answer of [false, true]) {
     const h = harness({ cloud: true, classes: owned, invites, confirmAnswer: answer });
-    const parent = new Node('div'); await h.context.coteacherView(parent);
+    const parent = new Node('div'); await h.context.coteacherReceivedInvites(parent);
     await parent.button('거절').action();
     assert.equal(h.state.confirms.length, 1);
     const sent = h.calls.filter(c => c.route === 'class-invite-respond');
     assert.equal(sent.length, answer ? 1 : 0);
-    if (answer) assert.equal(sent[0].data.accept, false);
+    if (answer) { assert.equal(sent[0].data.accept, false); assert.equal(h.state.renders.at(-1), 'classes'); }
   }
 });
 
 test('no invites or a failed invite request hides the received-invite card', async () => {
   for (const opts of [{ invites: [] }, { invitesError: true }]) {
     const h = harness({ cloud: true, classes: owned, ...opts });
-    const parent = new Node('div'); await h.context.coteacherView(parent);
-    assert.doesNotMatch(parent.text(), /받은 초대/);
+    const parent = new Node('div'); await h.context.coteacherReceivedInvites(parent);
+    assert.equal(parent.children.length, 0);
   }
   const lan = harness({ cloud: false, classes: owned });
-  await lan.context.coteacherView(new Node('div'));
+  await lan.context.coteacherReceivedInvites(new Node('div'));
   assert.ok(!lan.calls.some(c => c.route === 'my-class-invites'), 'LAN never asks for invites');
+});
+
+test('a failed grant list shows only its own error line', async () => {
+  const h = harness({ cloud: true, classes: owned });
+  h.context.api = async () => { throw new Error('목록 실패'); };
+  const host = new Node('div');
+  await h.context.coteacherClassBody(host, owned[0]);
+  assert.match(host.text(), /목록 실패/);
+  assert.ok(!host.button('공동 교사 초대'));
 });
 
 test('cancel, revoke and re-invite use the right requests; LAN form says 권한 주기', async () => {
@@ -260,8 +298,9 @@ test('cancel, revoke and re-invite use the right requests; LAN form says 권한 
     { name: '최선생', login: 'choi@x.kr', actions: ['read', 'assign'], subjects: [], status: 'declined', revision: 2 },
   ] };
   const h = harness({ cloud: true, classes: [owned[0]], grants });
-  const parent = new Node('div'); await h.context.coteacherView(parent);
+  const parent = new Node('div'); await h.context.coteacherClassBody(parent, owned[0]);
   await parent.button('초대 취소').action();
+  assert.equal(h.state.renders.at(-1), 'classes'); assert.equal(h.run('classManageRequest'), 'coteachers');
   await parent.button('권한 철회').action();
   const revokes = h.calls.filter(c => c.route === 'class-grant-save');
   assert.deepEqual(revokes.map(c => [c.data.login, c.data.revoked, c.data.revision]), [['park@x.kr', true, 1], ['lee@x.kr', true, 4]]);
@@ -271,14 +310,16 @@ test('cancel, revoke and re-invite use the right requests; LAN form says 권한 
   const form = parent.all().find(n => n.className === 'coteacher-form');
   assert.equal(form.named('coteacherLogin').value, 'choi@x.kr');
   assert.equal(form.named('coteacherBundle').value, 'custom', 'read+assign matches no bundle');
+  h.run("classManageRequest = null");
   await form.button('초대 보내기').action();
   const sent = h.calls.filter(c => c.route === 'class-grant-save').at(-1);
   assert.equal(sent.data.revision, 2); assert.deepEqual(sent.data.actions, ['read', 'assign']);
   assert.ok(!sent.data.revoked);
+  assert.equal(h.run('classManageRequest'), 'coteachers', 'saving keeps 학급 관리 open');
   assert.match(h.state.notices.at(-1)[0], /초대를 보냈습니다\. 상대 선생님이 수락하면 권한이 생깁니다\./);
   // LAN
   const lan = harness({ cloud: false, classes: [owned[0]], grants: { c1: [] } });
-  const lanParent = new Node('div'); await lan.context.coteacherView(lanParent);
+  const lanParent = new Node('div'); await lan.context.coteacherClassBody(lanParent, owned[0]);
   await lanParent.button('공동 교사 초대').action();
   const lanForm = lanParent.all().find(n => n.className === 'coteacher-form');
   assert.ok(lanForm.button('권한 주기') && !lanForm.button('초대 보내기'));

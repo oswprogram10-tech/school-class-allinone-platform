@@ -461,7 +461,12 @@
     }
     const active = safeList(links).filter(link => link.status === 'active');
     if (!active.length) {
-      box.append(el('p', '승인된 보호자 연결이 있어야 마음 지원 요약을 공유할 수 있습니다.', {className:'wb-empty'}));
+      const noLink = '승인된 보호자 연결이 있어야 마음 지원 요약을 공유할 수 있습니다.';
+      if (typeof guardianLinkPointer === 'function') {
+        const pointer = el('div', null, {className:'wb-empty'});
+        guardianLinkPointer(pointer, noLink);
+        box.append(pointer);
+      } else box.append(el('p', noLink, {className:'wb-empty'}));
       return;
     }
     const form = el('div');

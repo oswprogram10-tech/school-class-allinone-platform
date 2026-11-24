@@ -13,6 +13,7 @@ class Element {
   replaceChildren(...nodes) {this.children=[];this.append(...nodes);}
   remove() {if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(n=>n!==this);}
   dispatchEvent(evt) { if(evt&&evt.type==='input'&&typeof this.oninput==='function') this.oninput(evt); }
+  addEventListener(type, fn) { (this.listeners = this.listeners || {})[type] = fn; }
   setAttribute(k, v) { this[k] = v; }
   getAttribute(k) { return this[k]; }
   querySelector(sel) {

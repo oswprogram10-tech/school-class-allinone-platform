@@ -32,6 +32,8 @@ function classViewSource() {
   return essay.slice(start, end);
 }
 
+const stubButton = label => { const node = new Node('button'); node.textContent = label; return node; };
+
 function harness({ rooms, archived, archivedError, grades } = {}) {
   const calls = [], state = { notices: [], confirms: [], classId: '', renders: [], refreshes: 0 };
   const context = vm.createContext({
@@ -45,7 +47,13 @@ function harness({ rooms, archived, archivedError, grades } = {}) {
     button: (label, action) => { const node = new Node('button'); node.textContent = label; node.action = action; return node; },
     field: (parent, label, name, value, type) => { const node = new Node(type === 'select' ? 'select' : 'input'); node.name = name; node.value = value || ''; node.label = label; parent.append(node); return node; },
     option: (select, value, label) => { select.options = select.options || []; select.options.push([value, label]); },
-    foldCard: (parent, title) => { const box = new Node('section'); box.title = title; box.className = 'fold-card'; parent.append(box); return box; },
+    foldCard: (parent, title, open) => { const box = new Node('section'); box.title = title; box.className = 'fold-card'; box.open = !!open; parent.append(box); return box; },
+    // MENU-M6: classView calls these outer functions; the real ones are tested in test_menu_m6.js / test_z6_coteacher_view.js.
+    classManageRequest: null,
+    lazyFold: (details, load) => { details.lazy = true; return load(); },
+    coteacherReceivedInvites: async () => { calls.push({ route: 'received-invites' }); },
+    coteacherClassBody: async (host, room) => { calls.push({ route: 'class-grants', data: { class_id: room.id } }); host.append(stubButton('공동 교사 초대')); },
+    coteacherSharedClasses: parent => { if ((rooms || []).some(room => room.owner === false)) { const box = new Node('section'); box.title = '나와 공유된 학급'; box.className = 'card'; parent.append(box); } },
     card: (parent, title) => { const box = new Node('section'); box.title = title; box.className = 'card'; parent.append(box); return box; },
     empty: (parent, message) => { const node = new Node('p'); node.textContent = message; parent.append(node); },
     credentialModal() {}, showCodeCards() {},
@@ -86,7 +94,9 @@ test('owner with a selected class gets the card at the end, folded, with all thr
   assert.equal(last.title, '학급 관리', 'last card is 학급 관리');
   assert.equal(last.className, 'fold-card');
   const labels = last.all().filter(node => node.tag === 'button').map(node => node.textContent);
-  assert.deepEqual(labels, ['학급 정보 저장', '이 학급 보관', '복원']);
+  assert.deepEqual(labels, ['학급 정보 저장', '공동 교사 초대', '이 학급 보관', '복원']);
+  const headings = last.all().filter(node => node.tag === 'h3').map(node => node.textContent);
+  assert.deepEqual(headings, ['학급 정보', '공동 교사', '이 학급 보관', '보관된 학급']);
   assert.match(last.text(), /지난 학급/);
   // grade select: 선택 안 함 + 초1~초6 only
   const select = last.all().find(node => node.name === 'manageGrade');
@@ -161,6 +171,9 @@ test('co-teacher class has no management card and no archived list request', asy
   await context.classView(parent);
   assert.ok(!parent.children.some(node => node.title === '학급 관리'));
   assert.ok(!calls.some(call => call.route === 'archived-classes'));
+  assert.ok(!calls.some(call => call.route === 'class-grants'), 'no co-teacher list request for a shared class');
+  assert.equal(parent.children.at(-1).title, '나와 공유된 학급');
+  assert.match(parent.text(), /아래 '나와 공유된 학급'에서 확인하세요/);
 });
 
 test('a failed archived list shows only its own error; the rest of the card stays', async () => {

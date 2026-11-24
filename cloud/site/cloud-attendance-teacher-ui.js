@@ -69,6 +69,17 @@
     const noticeList=el('div',null,{className:'attendance-notices'});noticeCard.append(noticeList);
     let notices=[];
     let noticeToken=0;
+    let activeLinkCount=null;
+    let linksRead=null;
+    // 승인된 보호자 연결 수를 한 번만 읽는다. 배열이 아니거나 실패하면 null(모름).
+    function readGuardianLinks(){
+      if(!linksRead){
+        linksRead=Promise.resolve().then(()=>api('guardian/links?class_id='+encodeURIComponent(roomId))).then(data=>{
+          activeLinkCount=Array.isArray(data)?data.filter(link=>link&&link.status==='active').length:null;
+        }).catch(()=>{activeLinkCount=null;});
+      }
+      return linksRead;
+    }
     const controls=card(root,'날짜');
     const row=el('div',null,{className:'attendance-controls'});controls.append(row);
     const dateInput=el('input',null,{type:'date',value:todayKst(),max:todayKst()});
@@ -113,7 +124,14 @@
       noticeList.replaceChildren();
       if(message){noticeList.append(el('p',message,{className:'utility-help'}));return;}
       const open=notices.filter(item=>item.status==='submitted'||item.status==='acknowledged');
-      if(!open.length){noticeList.append(el('p','지금 확인할 보호자 알림이 없습니다.',{className:'utility-help'}));return;}
+      if(!open.length){
+        // 승인된 보호자 연결이 하나도 없다고 확실할 때만 안내한다. 모르면 지금 문장 그대로.
+        if(activeLinkCount===0&&typeof guardianLinkPointer==='function'){
+          guardianLinkPointer(noticeList,'승인된 보호자 연결이 있으면 보호자가 결석·지각·조퇴를 여기로 알릴 수 있어요.');
+          return;
+        }
+        noticeList.append(el('p','지금 확인할 보호자 알림이 없습니다.',{className:'utility-help'}));return;
+      }
       const today=todayKst();
       for(const item of open){
         const row=el('div',null,{className:'attendance-notice'});
@@ -130,7 +148,7 @@
     async function loadNotices(){
       const token=noticeToken+=1;
       try{
-        const data=await api('absence-notices?class_id='+encodeURIComponent(roomId));
+        const [data]=await Promise.all([api('absence-notices?class_id='+encodeURIComponent(roomId)),readGuardianLinks()]);
         if(token!==noticeToken)return;
         notices=Array.isArray(data.notices)?data.notices:[];
         drawNotices();

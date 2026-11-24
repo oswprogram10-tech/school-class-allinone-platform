@@ -135,6 +135,7 @@ function harness(role='teacher',opts=false) {
   function set(name,value){responses.set(name,value);}
   set('students',[{id:'s1',number:1,name:'학생 <img src=x onerror=bad()>'}]);
   set('general-tasks',[]);
+  set('my-class-invites',[]);
   set('class-grants',[{name:'공동 교사',login:'teacher@example.test',actions:['read'],subjects:[],expires:iso,revision:2}]);
   set('processing-permissions',{policy_hash:'real-shape-hash',records:[]});
   set('lesson-preflight',{active_student_accounts:1,free_bytes:null,latest_backup_at:iso,lessons:[{id:'lesson1',created_at:iso,expires:1792200000,closed_at:null,backup_state:'pending'}]});
@@ -164,10 +165,12 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.doesNotMatch(h.mount.textContent,/디스크 공간|남은 저장 공간/);
     assert.doesNotMatch(h.mount.textContent,/0\.0GB|Invalid Date|NaN/);
     assert.match(h.mount.textContent,/2026/);
-    // Z6: grants moved to the 공동 교사 screen; this screen only points there and never reads or writes grants.
-    assert.equal(h.nodes('button').some(b=>b.textContent==='이 권한을 편집'||b.textContent==='공동 교사 권한 저장'),false);
-    assert.equal(h.calls.some(c=>String(c[0]||c.route||c.path||'').startsWith('class-grant')),false);
-    await h.click('공동 교사 화면 열기'); assert.equal(h.renders.at(-1),'coteachers');
+    // MENU-M6: grants and processing records moved to 우리 반 → 학생 명단·로그인; this screen only points there and never reads or writes them.
+    assert.equal(h.nodes('button').some(b=>b.textContent==='이 권한을 편집'||b.textContent==='공동 교사 권한 저장'||b.textContent==='학생 처리 기록 저장'),false);
+    assert.equal(h.calls.some(c=>/^(class-grant|processing-)/.test(String(c.action))),false);
+    assert.doesNotMatch(h.mount.textContent,/학생별 처리 근거와 허용 기록/);
+    assert.match(h.mount.textContent,/공동 교사와 학생별 처리 기록은 우리 반 → 학생 명단·로그인으로 옮겼습니다/);
+    await h.click('공동 교사·처리 기록 열기'); assert.equal(h.renders.at(-1),'classes'); assert.equal(h.run('classManageRequest'),'coteachers');
     // Sign-in tools moved to 우리 반 → 학생 명단·로그인; this screen only points there.
     assert.equal(h.nodes('a').some(a=>a.textContent==='학생 로그인 화면 열기'),false);
     assert.match(h.mount.textContent,/우리 반 → 학생 명단·로그인에 모았습니다/);
@@ -187,7 +190,20 @@ async function test(name,fn){await fn();checkNames.push(name);}
     for(const status of [{student_direct_url:'javascript:alert(1)'},{student_direct_url:'https://foreign.test/학생용_프로그램/'},{}]) {
       const h=harness();h.set('status',status);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
     }
-    const h=harness();h.set('status-error',403);h.set('students',[]);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);assert.equal(h.button('학생 처리 기록 저장').disabled,true);
+    const h=harness();h.set('status-error',403);h.set('students',[]);await h.run('foundationView(mount)');assert.equal(h.button('수업 운영 기록 시작').disabled,true);
+  });
+  await test('processing records: drawn into the given box, saved as before, then 학급 관리 asks to show the card; no students blocks saving',async()=> {
+    const h=harness();h.set('processing-save',({data})=>{assert.deepEqual(data,{class_id:'c1',student_id:'s1',purpose:'external_ai',state:'unknown',evidence:'',policy_hash:'real-shape-hash',revision:0});return {ok:true};});
+    await h.run('processingPermissionsSection(mount)');
+    assert.match(h.mount.textContent,/학교의 실제 처리 근거를 기록하세요/);
+    assert.equal(h.button('학생 처리 기록 저장').disabled,false);
+    await h.click('학생 처리 기록 저장');
+    assert.ok(h.calls.some(c=>c.action==='processing-save'));
+    assert.equal(h.renders.at(-1),'classes');assert.equal(h.run('classManageRequest'),'processing');
+    assert.match(h.run("$('notice').textContent"),/학생 처리 기록을 저장했습니다/);
+    assert.deepEqual(h.failures,[]);
+    const none=harness();none.set('students',[]);await none.run('processingPermissionsSection(mount)');
+    assert.equal(none.button('학생 처리 기록 저장').disabled,true);
   });
   await test('operations: independent API failure, libraries, privacy review, audit and archive',async()=> {
     const h=harness();h.set('ai-settings',{error:'학교 정책 확인 필요',status:403});
@@ -1441,9 +1457,10 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
     for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
       ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
-      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['coteachers','class'],['foundation','class'],['statistics','records'],['stage4','records'],
+      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['foundation','class'],['statistics','records'],['stage4','records'],
       ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
     assert.equal(groups.find(g=>g.id==='class').items[0],'classes');
+    assert.equal(where('coteachers'),undefined);
     assert.equal(groups.filter(g=>g.items.length).every(g=>new Set(g.items).size===g.items.length),true);
   });
   await test('B20: approved host only, student sees host and notice, and opening severs opener with no-referrer',async()=>{

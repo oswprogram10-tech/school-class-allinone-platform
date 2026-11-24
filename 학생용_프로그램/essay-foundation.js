@@ -3,6 +3,19 @@ function selectedClassPermission(action) {
   const room=classes.find(c=>c.id===classId);
   return room?.owner!==false||room.permissions.includes(action);
 }
+// 학생별 처리 근거와 허용 기록. 학생 명단·로그인 화면의 접는 카드(host)에 내용만 그린다. 학급 주인에게만 부른다.
+async function processingPermissionsSection(host) {
+  const permissions=await api('processing-permissions?class_id='+classId),students=await api('students?class_id='+classId),pbox=host;
+  empty(pbox,'학교에서 필요한 처리 근거·동의 확인 내용을 기록하세요. 외부 AI 허용이 없는 학생은 전송 대상에서 제외됩니다. 직접 채점은 계속 가능합니다. 학교 정책이 바뀌면 기존 허용 기록을 다시 확인합니다.');
+  const student=field(pbox,'학생','processingStudent','','select');students.forEach(s=>option(student,s.id,s.number+' · '+s.name));
+  const purpose=field(pbox,'처리 목적','processingPurpose','','select');[['external_ai','외부 AI'],['photo','사진 답안 (후속 기능)'],['audio','음성 답안 (후속 기능)'],['peer_review','동료 공유 (후속 기능)']].forEach(([k,label])=>option(purpose,k,label));
+  const state=field(pbox,'확인 상태','processingState','','select');[['unknown','미확인'],['allowed','허용 근거 확인'],['denied','허용하지 않음'],['withdrawn','철회']].forEach(([k,label])=>option(state,k,label));
+  const evidence=field(pbox,'학교 근거·동의 확인 기록 (불필요한 개인정보 제외)','processingEvidence','','textarea'),effective=el('p');pbox.append(effective);
+  function chosen(){return permissions.records.find(r=>r.student_id===student.value&&r.purpose===purpose.value);}
+  function draw(){const r=chosen();state.value=r?.state||'unknown';evidence.value=r?.evidence||'';effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미확인·미허용 또는 학교 정책 변경으로 재확인 필요';}
+  student.onchange=purpose.onchange=draw;draw();
+  pbox.append(button('학생 처리 기록 저장',async()=>{await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});await openClassManage('processing');notice('학생별 처리 기록을 저장했습니다.');}));
+}
 async function foundationView(parent) {
   const backupLabel=value=>({saved:'저장 완료',saving:'저장 중',failed:'실패',pending:'대기'}[value]||statusText(value));
   const labels={read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한만 가능)',vote:'익명 투표·룰렛'};
@@ -13,19 +26,9 @@ async function foundationView(parent) {
     add(box,el('p','허용 작업: '+room.permissions.map(a=>labels[a]).join(', ')),el('p','교과 범위: '+(room.subjects.join(', ')||'전체')),
       el('p','학생 계정·학교 처리 기록·입장 카드·학급 보관은 대표 교사가 관리합니다.'));return;
   }
-  const guide=card(parent,'공동 교사');
-  empty(guide,'공동 교사 초대·권한은 우리 반 → 공동 교사 화면에서 관리합니다.');
-  guide.append(button('공동 교사 화면 열기',()=>render('coteachers'),true));
-  const permissions=await api('processing-permissions?class_id='+classId),students=await api('students?class_id='+classId),pbox=card(parent,'학생별 처리 근거와 허용 기록');
-  empty(pbox,'학교에서 필요한 처리 근거·동의 확인 내용을 기록하세요. 외부 AI 허용이 없는 학생은 전송 대상에서 제외됩니다. 직접 채점은 계속 가능합니다. 학교 정책이 바뀌면 기존 허용 기록을 다시 확인합니다.');
-  const student=field(pbox,'학생','processingStudent','','select');students.forEach(s=>option(student,s.id,s.number+' · '+s.name));
-  const purpose=field(pbox,'처리 목적','processingPurpose','','select');[['external_ai','외부 AI'],['photo','사진 답안 (후속 기능)'],['audio','음성 답안 (후속 기능)'],['peer_review','동료 공유 (후속 기능)']].forEach(([k,label])=>option(purpose,k,label));
-  const state=field(pbox,'확인 상태','processingState','','select');[['unknown','미확인'],['allowed','허용 근거 확인'],['denied','허용하지 않음'],['withdrawn','철회']].forEach(([k,label])=>option(state,k,label));
-  const evidence=field(pbox,'학교 근거·동의 확인 기록 (불필요한 개인정보 제외)','processingEvidence','','textarea'),effective=el('p');pbox.append(effective);
-  function chosen(){return permissions.records.find(r=>r.student_id===student.value&&r.purpose===purpose.value);}
-  function draw(){const r=chosen();state.value=r?.state||'unknown';evidence.value=r?.evidence||'';effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미확인·미허용 또는 학교 정책 변경으로 재확인 필요';}
-  student.onchange=purpose.onchange=draw;draw();
-  pbox.append(button('학생 처리 기록 저장',async()=>{await api('processing-save',{class_id:classId,student_id:student.value,purpose:purpose.value,state:state.value,evidence:evidence.value,policy_hash:permissions.policy_hash,revision:chosen()?.revision||0});await render('foundation');notice('학생별 처리 기록을 저장했습니다.');}));
+  const moved=card(parent,'공동 교사·처리 기록');
+  empty(moved,'공동 교사와 학생별 처리 기록은 우리 반 → 학생 명단·로그인으로 옮겼습니다.');
+  moved.append(button('공동 교사·처리 기록 열기',()=>openClassManage('coteachers'),true));
   const check=await api('lesson-preflight?class_id='+classId),status=await (await fetch('/api/status',{cache:'no-store'})).json(),lessonBox=card(parent,'수업 전 점검과 간편 입장');
   const entryBase=new URL('lesson-entry.html',new URL(status.student_direct_url,location.origin));
   add(lessonBox,el('p','학생 주소: '+decodeURI(new URL('essay.html',entryBase).href)),el('p','활성 학생 계정 '+check.active_student_accounts+'명 · 기기 수나 현재 화면 접속 수는 아닙니다.'),
