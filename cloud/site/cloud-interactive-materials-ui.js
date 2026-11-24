@@ -166,11 +166,16 @@
     return node;
   }
 
-  // Where a student can go from a card: each choice's target, plus the hint card after a wrong answer.
+  // Where a student can go from a card.
   function cardExits(node) {
     if (node.is_terminal) return [];
-    const exits = node.choices.map(c => c.next_node_id).filter(Boolean);
-    if (node.hint_node_id && node.choices.some(c => !c.is_correct)) exits.push(node.hint_node_id);
+    // Same rule as the server: a right answer goes to its card; a wrong one goes to the hint card, else to its own card.
+    const exits = node.choices.filter(c => c.is_correct && c.next_node_id).map(c => c.next_node_id);
+    const wrong = node.choices.filter(c => !c.is_correct);
+    if (wrong.length) {
+      if (node.hint_node_id) exits.push(node.hint_node_id);
+      else wrong.forEach(c => { if (c.next_node_id) exits.push(c.next_node_id); });
+    }
     return exits;
   }
 
@@ -345,8 +350,8 @@
       const actions = el('div', null, {className:'quest-actions'});
       actions.append(button('고치기', () => { openEditor(n); renderNodes(); }));
       if (!isStart) {
-        actions.append(button('시작 카드로 지정', () => { commitEditor(); data.start_node_id = n.id; renderNodes(); }));
-        actions.append(button('지우기', () => removeCard(n)));
+        actions.append(button('시작 카드로 지정', () => { commitEditor(); data.start_node_id = n.id; renderNodes(); }, true));
+        actions.append(button('지우기', () => removeCard(n), true));
       }
       node.append(actions);
       return node;
@@ -383,7 +388,7 @@
         r.feedback = el('input', null, {value: c.feedback, maxLength: 300});
         row.append(labelled('선택지 글', r.text), correct.wrap, labelled('고르면 이동할 카드', r.next),
                    labelled('골랐을 때 보여 줄 말', r.feedback),
-                   button('선택지 지우기', () => { commitEditor(); n.choices.splice(index, 1); renderNodes(); }));
+                   button('선택지 지우기', () => { commitEditor(); n.choices.splice(index, 1); renderNodes(); }, true));
         f.rows.push(r);
         rows.append(row);
       });
@@ -414,7 +419,7 @@
         if (at >= 0) data.nodes[at] = cloneJson(editor.snapshot);
         editor = null;
         renderNodes();
-      }));
+      }, true));
       form.append(actions);
       node.append(form);
       fields = f;
@@ -433,7 +438,7 @@
     async function removeCard(n) {
       commitEditor();
       const label = labelOf(n);
-      if (!await appConfirm(`${label}을(를) 지울까요? 다른 카드에서 이 카드로 이어지던 곳은 비워집니다.`, {okLabel:'지우기', danger:true})) return;
+      if (!await appConfirm(`'${label}' 카드를 지울까요? 다른 카드에서 이 카드로 이어지던 곳은 비워집니다.`, {okLabel:'지우기', danger:true})) return;
       let cleared = 0;
       data.nodes = data.nodes.filter(x => x.id !== n.id);
       data.nodes.forEach(other => {
@@ -444,7 +449,7 @@
       });
       if (editor && editor.id === n.id) editor = null;
       renderNodes();
-      say(cleared ? `${label}을(를) 지웠습니다. 이어지던 ${cleared}곳을 비웠어요.` : `${label}을(를) 지웠습니다.`, false);
+      say(cleared ? `'${label}' 카드를 지웠습니다. 이어지던 ${cleared}곳을 비웠어요.` : `'${label}' 카드를 지웠습니다.`, false);
     }
 
     function addCard() {
@@ -743,13 +748,13 @@
       const box = el('div', null, {className:'quest-modal-box narrow'});
       modal.append(box);
 
-      box.append(el('h2', '퀘스트 학급 배정'));
-      box.append(el('p', `'${materialTitle}' 자료를 학급에 배정합니다. 배정 시점의 복사본(스냅샷)이 생성되어 학생들의 풀이가 안전하게 보호됩니다.`, {className:'utility-help'}));
+      box.append(el('h2', '퀘스트를 학급에 내기'));
+      box.append(el('p', `'${materialTitle}' 퀘스트를 학급에 냅니다. 낸 뒤에 퀘스트를 고쳐도 이미 낸 내용은 바뀌지 않습니다.`, {className:'utility-help'}));
 
       const sel = el('select', null);
       rooms.forEach(r => sel.append(el('option', r.name || r.id, {value: r.id})));
       if (rooms.some(r => r.id === classId)) sel.value = classId;
-      box.append(labelled('배정할 학급 선택', sel));
+      box.append(labelled('낼 학급', sel));
       const already = el('p', '', {className:'utility-help'});
       box.append(already);
       let hintSerial = 0;
@@ -768,10 +773,10 @@
 
       const footer = el('div', null, {className:'quest-actions quest-actions-end'});
       footer.append(button('취소', () => modal.remove()));
-      footer.append(button('배정하기', async () => {
+      footer.append(button('학급에 내기', async () => {
         try {
           await api('interactive-material-assign', {class_id: sel.value, material_id: materialId});
-          notice('학급에 퀘스트를 배정했습니다!');
+          notice('학급에 퀘스트를 냈습니다.');
           modal.remove();
           await loadRuns();
         } catch (e) { showError(e); }

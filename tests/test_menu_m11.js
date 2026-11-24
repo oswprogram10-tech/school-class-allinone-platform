@@ -376,7 +376,7 @@ test('teacher tab: the 학급에 내기 window starts on the current class, warn
   assert.equal(select.value, 'c1');
   assert.ok(textOf(modal).includes('이미 낸 퀘스트입니다. 다시 내면 지금 내용으로 바뀝니다. 학생 진행 기록은 남습니다.'));
   const reads = routesOf(h, 'interactive-material-runs').length;
-  await buttonsOf(modal, '배정하기')[0].onclick();
+  await buttonsOf(modal, '학급에 내기')[0].onclick();
   assert.deepEqual(plain(routesOf(h, 'interactive-material-assign')[0].data), { class_id: 'c1', material_id: 'm1' });
   assert.equal(routesOf(h, 'interactive-material-runs').length, reads + 1);
   assert.ok(modal.removed);
@@ -928,3 +928,34 @@ test('editor source: tokens only, 44px controls, one field per row, no ids shown
   assert.match(questUi, /minmax\(min\(280px, 100%\), 1fr\)/);
   assert.doesNotMatch(questUi, /ID: \$\{/);
 });
+
+test('editor: the way through follows the server rule, a hint card replaces the wrong choice own target', async () => {
+  const build = async () => {
+    const h = uiHarness({ routes: TEACHER_ROUTES });
+    const { box, modal } = await openNewQuest(h);
+    ctl(box, '자료 제목').value = '길 시험';
+    await pressIn(box, '카드 추가');
+    await pressIn(findAll(box, 'quest-node-editing')[0], '선택지 추가');
+    const hintCard = findAll(box, 'quest-node-editing')[0];
+    ctl(hintCard, '카드 제목').value = '힌트 카드';
+    ctl(hintCard, '선택지 글').value = '머물기';
+    await pressIn(hintCard, '카드 고치기 마침');
+    // card 1: its only choice is wrong and leads to the last card; the hint card is card 3
+    const c1 = await editCard(box, 0);
+    ctl(c1, '정답').checked = false;
+    return { h, box, modal, c1 };
+  };
+  const { h, box, modal, c1 } = await build();
+  ctl(c1, '틀렸을 때 보여 줄 힌트 카드').value = editorHintId(c1);
+  await pressIn(modal, '저장');
+  assert.equal(savesOf(h).length, 0);
+  assert.equal(alertOf(box), '시작 카드에서 마지막 카드까지 가는 길이 없어요.');
+  const second = await build();
+  ctl(second.c1, '틀렸을 때 보여 줄 힌트 카드').value = '';
+  await pressIn(second.modal, '저장');
+  assert.equal(savesOf(second.h).length, 1, alertOf(second.box));
+});
+function editorHintId(card) {
+  const options = ctl(card, '틀렸을 때 보여 줄 힌트 카드').children;
+  return options.find(o => o.textContent.includes('힌트 카드')).value;
+}
