@@ -2230,9 +2230,9 @@
     "semantic_hash": "0494d33c0929af98596255cc693fd152"
   },
   "cloud/site/guardian.js": {
-    "mtime": 1795286913.9923277,
-    "seen": 1795482814.6765432,
-    "ast_hash": "161fd6fbaea7dae4bd072ac0678da940",
+    "mtime": 1795539008.9516625,
+    "seen": 1795541151.1628146,
+    "ast_hash": "294d1b0c469fb475eedef6c8b1fe40d1",
     "semantic_hash": ""
   },
   "cloud/site/inquiry-pdf-viewer.mjs": {
@@ -48973,9 +48973,9 @@
     "semantic_hash": ""
   },
   "cloud/site/guardian.html": {
-    "mtime": 1795286913.9359336,
-    "seen": 1795482814.768281,
-    "ast_hash": "411db465f2b4536bcd43c5c848476da9",
+    "mtime": 1795538994.3832855,
+    "seen": 1795541152.7811863,
+    "ast_hash": "a60fbdc53145d45cc1f07ac33b4f0ed2",
     "semantic_hash": ""
   },
   "cloud/site/index.html": {
@@ -131425,15 +131425,15 @@
     "semantic_hash": ""
   },
   "tests/test_z7_guardian_school_life.js": {
-    "mtime": 1795286914.177706,
-    "seen": 1795482814.7631593,
-    "ast_hash": "cb788c777c4ac0b846843634f57be62f",
+    "mtime": 1795539015.261598,
+    "seen": 1795541152.668559,
+    "ast_hash": "c9cd617fd2ee4192a6a1d866ecb5f2dc",
     "semantic_hash": ""
   },
   "tests/z7_guardian_site.js": {
-    "mtime": 1795227702.575807,
-    "seen": 1795482814.7631593,
-    "ast_hash": "58c967db308ea0d0defc2303a0dd0447",
+    "mtime": 1795539023.3936598,
+    "seen": 1795541152.668559,
+    "ast_hash": "94b474885b8d2f67c4779415bdddc123",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/vendor/barcode-detector/PROVENANCE.json": {
@@ -132505,9 +132505,9 @@
     "semantic_hash": ""
   },
   "docs/design/guardian-book-plan-2026-11-24.md": {
-    "mtime": 1795474774.0967884,
-    "seen": 1795522816.9894092,
-    "ast_hash": "df9100c2d098f56305dcf0e0bd51d707",
+    "mtime": 1795540168.1586921,
+    "seen": 1795541152.7960877,
+    "ast_hash": "ec894c13170393b8f9cbc1c179ff9741",
     "semantic_hash": ""
   },
   "docs/design/landing-plan-2026-11-24.md": {
