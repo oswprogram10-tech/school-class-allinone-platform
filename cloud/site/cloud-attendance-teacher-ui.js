@@ -141,7 +141,7 @@
         text.append(el('small',item.date+(item.date>today?' (아직 지나지 않은 날짜)':'')+(item.note?' · '+item.note:'')+' · '+(item.status==='submitted'?'확인 전':'확인함')));
         const actions=el('div',null,{className:'attendance-notice-actions'});
         if(item.status==='submitted')actions.append(button('확인',()=>acknowledgeNotice(item).catch(showError),true));
-        if(item.date<=today)actions.append(button('출결에 반영',()=>applyNotice(item).catch(showError)));
+        if(item.date<=today)actions.append(button('출결에 반영',()=>applyNotice(item).catch(showError), true));
         row.append(text,actions);noticeList.append(row);
       }
     }

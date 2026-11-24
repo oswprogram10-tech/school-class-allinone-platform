@@ -1655,7 +1655,7 @@ async function coteacherReceivedInvites(parent){
     buttons.append(button('수락',async()=>{
       await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
       await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
-    }),button('거절',async()=>{
+    }, true),button('거절',async()=>{
       if(!await appConfirm('이 초대를 거절할까요? 거절하면 대표 선생님이 다시 초대해야 합니다.',{okLabel:'거절하기',danger:true}))return;
       await api('class-invite-respond',{class_id:invite.class_id,accept:false,revision:invite.revision});
       await render('classes');notice('초대를 거절했습니다.');
@@ -4384,7 +4384,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     }
     selectedStandards.forEach((std, sid) => {
       const badge = el('span', `${std.code} (${std.subject}) `, {style: 'background:#e0e7ff; color:#3730a3; padding:3px 8px; border-radius:12px; font-size:12px; display:inline-flex; align-items:center; gap:4px;'});
-      const removeBtn = el('button', '✕', {type: 'button', style: 'border:none; background:none; cursor:pointer; font-weight:bold; color:#4338ca;'});
+      const removeBtn = el('button', '✕', {type: 'button', className: 'chip-remove', style: 'border:none; background:none; cursor:pointer; font-weight:bold; color:#4338ca;'});
       removeBtn.onclick = () => { selectedStandards.delete(sid); updateSelectedBadges(); };
       badge.append(removeBtn);
       selectedStdBadgeBox.append(badge);
@@ -4793,7 +4793,7 @@ async function assignmentView(parent) {
     meta.append(el('span',!due||due==='—'?'마감 없음':'마감 '+due));
     main.append(meta);
     const actions=el('div',null,{className:'assignment-actions'});
-    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter)),button('익명 비교 화면',()=>openReport(parent,a.id,reportFilter,{focus:'anonymous'}),true));
+    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter), true),button('익명 비교 화면',()=>openReport(parent,a.id,reportFilter,{focus:'anonymous'}),true));
     const more=el('details',null,{className:'assignment-more'});
     more.append(el('summary','상태 변경'),button(a.state==='draft'?'배포 시작':'다시 진행',()=>change(a.id,'published'),true),button('마감',()=>change(a.id,'closed'),true));
     const end=button('종료',()=>change(a.id,'ended'),true);end.className+=' danger-action';more.append(end);

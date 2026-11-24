@@ -218,7 +218,7 @@
         } catch (error) {
           showError(error);
         }
-      });
+      }, true);
       revoke.classList.add('x-danger');
       actions.append(revoke);
       head.append(info, actions);

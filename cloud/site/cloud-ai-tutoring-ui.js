@@ -284,12 +284,12 @@
         row.append(info);
 
         const btns = el('div', null, {className:'tutor-actions'});
-        btns.append(button('학생 대화 현황 보기', () => loadSessions(act.id, act.title)));
+        btns.append(button('학생 대화 현황 보기', () => loadSessions(act.id, act.title), true));
         if (act.status === 'active') {
           btns.append(button('일시 중지 (Kill Switch)', () =>
-            changeStatus(act, 'paused', '활동을 일시 중지했습니다. 학생의 대화가 잠시 차단됩니다.')));
+            changeStatus(act, 'paused', '활동을 일시 중지했습니다. 학생의 대화가 잠시 차단됩니다.'), true));
         } else if (act.status === 'paused') {
-          btns.append(button('다시 시작', () => changeStatus(act, 'active', '활동을 다시 시작했습니다.')));
+          btns.append(button('다시 시작', () => changeStatus(act, 'active', '활동을 다시 시작했습니다.'), true));
         }
         row.append(btns);
         actListDiv.append(row);
@@ -336,7 +336,7 @@
 
         const actTd = el('td');
         const bBox = el('div', null, {className:'tutor-actions'});
-        bBox.append(button('대화 원문 확인', () => showSessionModal(actId, s.student_id)));
+        bBox.append(button('대화 원문 확인', () => showSessionModal(actId, s.student_id), true));
         bBox.append(button('즉시 삭제', async () => {
           if (!await appConfirm('이 학생의 대화 기록을 즉시 영구 삭제할까요?', { okLabel: '삭제', danger: true })) return;
           try {
@@ -344,7 +344,7 @@
             notice('대화 기록을 삭제했습니다.');
             await loadSessions(actId, actTitle);
           } catch (e) { showError(e); }
-        }));
+        }, true));
         actTd.append(bBox);
         tr.append(actTd);
         tbody.append(tr);

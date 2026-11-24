@@ -183,7 +183,7 @@
           notice('긍정 행동을 저장했습니다.');
           await refresh();
         } catch (error) { showError(error); }
-      });
+      }, true);
       controls.append(points, active, el('span', '사용'), save);
       row.append(controls);
       list.append(row);
@@ -272,7 +272,7 @@
           notice('보상 설정을 저장했습니다.');
           await refresh();
         } catch (error) { showError(error); }
-      }));
+      }, true));
       row.append(actions);
       list.append(row);
     }
@@ -333,7 +333,7 @@
             await refresh();
           } catch (error) { showError(error); }
         };
-        actions.append(button('승인', decide('approve'), true), button('반려·환급', decide('reject')));
+        actions.append(button('승인', decide('approve'), true), button('반려·환급', decide('reject'), true));
         controls.append(noteInput, actions);
         row.append(controls);
       }
@@ -357,7 +357,7 @@
       row.append(el('span', '누적 적립 ' + amount(account.total_awarded) + '점'));
       row.append(button('기록 보기', async () => {
         await drawLedger(ledger, state.class_id, account.student_id, account.name || '학생');
-      }));
+      }, true));
       table.append(row);
     }
     ledger.dataset.classId = state.class_id;
@@ -416,7 +416,7 @@
             box.replaceChildren();
             await drawLedger(box, classIdValue, studentId, studentName, null);
           } catch (error) { showError(error); }
-        }));
+        }, true));
       } else row.append(el('span', ''));
       wrap.append(row);
     }

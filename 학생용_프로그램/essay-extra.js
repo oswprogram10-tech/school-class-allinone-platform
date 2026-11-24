@@ -927,7 +927,7 @@ async function openTaskRecordsModal(parent, taskId) {
         backdrop.remove();
         openTaskRecordsModal(parent,taskId);
         notice(r.student_name+' 학생의 과제를 확인 완료했습니다.');
-      }));
+      }, true));
       actions.append(button('보완 요청',async()=>{
         const note=await appPrompt('학생에게 보낼 보완 안내 문구를 입력하세요:',{value:'과제 내용을 보완하여 다시 제출해 주세요.',okLabel:'요청하기'});
         if(!note)return;

@@ -126,5 +126,18 @@ class TeacherGlassButtonTests(unittest.TestCase):
         self.assertNotIn("background: rgba(255, 255, 255, .06);\n  color: var(--tg-text);\n}\n" + 'body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary:hover', self.css)
 
 
+class TeacherListButtonsAreSecondaryTests(unittest.TestCase):
+    """TGLASS-2: buttons repeated on every list row are secondary; the one that finishes the screen stays primary."""
+
+    def test_assignment_row_report_button_is_secondary_and_deploy_stays_primary(self):
+        js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
+        self.assertRegex(js, r"button\('제출 현황·채점',\(\)=>openReport\(parent,a\.id,reportFilter\), true\)")
+        self.assertIn("button('배포 확정',()=>deploy())", js)
+
+    def test_removable_badge_button_has_a_class_so_it_is_not_styled_as_a_primary_button(self):
+        js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
+        self.assertIn("el('button', '✕', {type: 'button', className: 'chip-remove'", js)
+
+
 if __name__ == "__main__":
     unittest.main()

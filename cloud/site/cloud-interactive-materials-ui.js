@@ -348,7 +348,7 @@
         node.append(list);
       }
       const actions = el('div', null, {className:'quest-actions'});
-      actions.append(button('고치기', () => { openEditor(n); renderNodes(); }));
+      actions.append(button('고치기', () => { openEditor(n); renderNodes(); }, true));
       if (!isStart) {
         actions.append(button('시작 카드로 지정', () => { commitEditor(); data.start_node_id = n.id; renderNodes(); }, true));
         actions.append(button('지우기', () => removeCard(n), true));
@@ -610,7 +610,7 @@
             await showProgress(progress, r);
             progress.hidden = false;
           } catch (e) { showError(e); }
-        }));
+        }, true));
         if (closed) {
           actions.append(button('다시 내기', async () => {
             try {
@@ -618,7 +618,7 @@
               notice('학급에 퀘스트를 다시 냈습니다.');
               await loadRuns();
             } catch (e) { showError(e); }
-          }));
+          }, true));
         } else {
           actions.append(button('배정 취소', async () => {
             if (!await appConfirm(`'${r.title}' 퀘스트를 이 학급에서 닫을까요? 학생 진행 기록은 남습니다.`, {okLabel:'배정 취소', danger:true})) return;
@@ -627,7 +627,7 @@
               notice('배정을 취소했습니다.');
               await loadRuns();
             } catch (e) { showError(e); }
-          }));
+          }, true));
         }
         head.append(info, actions);
         item.append(head, progress);
@@ -682,8 +682,8 @@
                        {className:'utility-help', style:'margin:4px 0 0;'}));
 
         const actions = el('div', null, {className:'quest-actions', style:'margin:0;'});
-        actions.append(button('편집', () => showAuthorModal(m.id)));
-        actions.append(button('학급에 내기', () => showAssignModal(m.id, m.title)));
+        actions.append(button('편집', () => showAuthorModal(m.id), true));
+        actions.append(button('학급에 내기', () => showAssignModal(m.id, m.title), true));
         actions.append(button(m.is_shared ? '공유 취소' : '자료실 공유', async () => {
           try {
             await api('interactive-material-share', {material_id: m.id, is_shared: !m.is_shared});
@@ -691,7 +691,7 @@
             await loadMyMaterials();
             await loadShared();
           } catch (e) { showError(e); }
-        }));
+        }, true));
 
         item.append(info, actions);
         myListDiv.append(item);

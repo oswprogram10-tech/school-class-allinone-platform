@@ -978,9 +978,9 @@
         };
         if (c.status === 'pending') {
           modActions.append(button('승인 (공개)', () => moderate('approve', 'approved'), true));
-          modActions.append(button('반려 (비공개)', () => moderate('reject', 'rejected')));
+          modActions.append(button('반려 (비공개)', () => moderate('reject', 'rejected'), true));
         } else if (c.status === 'approved') {
-          modActions.append(button('숨기기', () => moderate('hide', 'hidden')));
+          modActions.append(button('숨기기', () => moderate('hide', 'hidden'), true));
         }
         modActions.append(button('삭제', async () => {
           if (!await appConfirm('댓글을 삭제하시겠습니까?', {okLabel:'삭제', danger:true})) return;
@@ -989,7 +989,7 @@
             detail.comments = detail.comments.filter(item => item.id !== c.id);
             renderComments();
           } catch (e) { showError(e); }
-        }));
+        }, true));
         row.append(modActions);
         commentsDiv.append(row);
       });
@@ -1386,12 +1386,12 @@
             const result = await api('showcase-exhibition-status', {class_id:cId, exhibition_id:row.id, status:'restore'});
             notice((EX_STATUS_LABEL[result.status] || '') + ' 상태로 복원했습니다.');
             await toWheel();
-          }), button('삭제', async () => {
+          }, true), button('삭제', async () => {
             if (!await appConfirm('이 전시회를 지울까요? 작품이 없을 때만 지울 수 있습니다.', {okLabel:'삭제', danger:true})) return;
             await api('showcase-exhibition-delete', {class_id:cId, exhibition_id:row.id});
             notice('전시회를 지웠습니다.');
             await toWheel();
-          }));
+          }, true));
           list.append(entry);
         });
         stageHost.append(list);
@@ -1584,22 +1584,22 @@
             const result = await api('showcase-item-status', {class_id:cId, showcase_id:item.id, status:'restore'});
             notice(result.status === 'hidden' ? '숨김 상태로 복원했습니다.' : (result.status === 'draft' ? '초안으로 복원했습니다.' : '복원했습니다.'));
             await toWall();
-          }));
+          }, true));
         } else {
-          actions.append(button('상세 및 댓글 검토', () => { state.index = index; toViewer().catch(showError); }));
+          actions.append(button('상세 및 댓글 검토', () => { state.index = index; toViewer().catch(showError); }, true));
           const next = status === 'published' ? 'hidden' : 'published';
           actions.append(button(status === 'published' ? '전시 숨김' : '학급에 공개', async () => {
             await api('showcase-item-status', {class_id:cId, showcase_id:item.id, status:next});
             notice(next === 'published' ? '학급에 공개했습니다!' : '작품을 숨김 처리했습니다.');
             await toWall();
-          }));
+          }, true));
           actions.append(button('보관', async () => {
             if (!await appConfirm('이 작품을 보관함으로 옮길까요? 학생에게는 보이지 않습니다.', {okLabel:'보관'})) return;
             await api('showcase-item-status', {class_id:cId, showcase_id:item.id, status:'archived'});
             notice('작품을 보관함으로 옮겼습니다.');
             await toWall();
-          }));
-          actions.append(button('다른 전시회로 옮기기', () => showMoveModal(cId, item, ex.id, () => toWall())));
+          }, true));
+          actions.append(button('다른 전시회로 옮기기', () => showMoveModal(cId, item, ex.id, () => toWall()), true));
         }
         inner.append(actions);
       }
