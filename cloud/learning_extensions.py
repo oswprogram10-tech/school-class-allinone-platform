@@ -146,6 +146,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "interactive-material-detail",
     "interactive-materials-shared",
     "interactive-material-play",
+    "interactive-material-runs",
     "showcase-items",
     "showcase-exhibitions",
     "showcase-item-detail",
@@ -239,6 +240,7 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "interactive-material-clone",
     "interactive-material-share",
     "interactive-material-assign",
+    "interactive-material-unassign",
     "interactive-material-step",
     "showcase-item-save",
     "showcase-item-move",
@@ -673,6 +675,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.interactive.list_shared_materials(actor, q("query") or None)
         if action == "interactive-material-play":
             return self.interactive.get_play_state(actor, q("class_id"), q("material_id"))
+        if action == "interactive-material-runs":
+            return self.interactive.list_runs(actor, q("class_id") or None)
 
         # K. Classroom showcase and moderated student comments (B17)
         if action == "showcase-exhibitions":
@@ -891,6 +895,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.interactive.share_material(actor, payload)
         if action == "interactive-material-assign":
             return self.interactive.assign_to_class(actor, payload)
+        if action == "interactive-material-unassign":
+            return self.interactive.unassign_from_class(actor, payload)
         if action == "interactive-material-step":
             return self.interactive.step_play(actor, payload)
 
