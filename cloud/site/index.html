@@ -223,36 +223,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 camera.position.set(0, 0, 9);
 
-// ---- 3. Shapes (512-unit drawing space, like the app icon) --------------------------------
-const circle = (cx, cy, r) => `M${cx + r} ${cy}a${r} ${r} 0 1 1 ${-2 * r} 0a${r} ${r} 0 1 1 ${2 * r} 0Z`;
-const BOOK = 'M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z';
-const LEAVES = 'M256 240c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z';
-// parts without `pal` take the height gradient; `pal` marks details that must read (check, windows, lines)
-const SHAPES = [
-  [ {fill:BOOK, z:'book'},
-    {stroke:'M137 333c33-9 66-5 96 12m142-12c-33-9-66-5-96 12', w:14, pal:'spark', z:'book'},
-    {fill:LEAVES, z:'leaf', sway:1},
-    {stroke:'M256 306V204', w:14, z:'leaf', sway:1} ],
-  [ {fill:'M160 112H318l62 62V392a14 14 0 0 1-14 14H160a14 14 0 0 1-14-14V126a14 14 0 0 1 14-14Z', z:'flat'},
-    {stroke:'M318 112v48a14 14 0 0 0 14 14h48', w:10, pal:'white', z:'flat'},
-    {stroke:'M186 210H330M186 250H330M186 290H280', w:12, pal:'spark', z:'flat'},
-    {fill:circle(352, 366, 60), pal:'green', z:'round'},
-    {stroke:'M324 366l20 20 36-40', w:16, pal:'white', z:'round'} ],
-  [ {stroke:'M164 140H348a14 14 0 0 1 14 14V300H150V154a14 14 0 0 1 14-14Z', w:16, z:'flat'},
-    {fill:'M110 312H402l-26 38H136Z', z:'flat'},
-    {stroke:'M256 272V186M222 220l34-34 34 34', w:18, pal:'green', z:'leaf'} ],
-  [ {stroke:'M110 400H402', w:8, z:'flat'},
-    {fill:'M146 226H366V396H146Z', z:'flat'},
-    {fill:'M126 232L256 150L386 232Z', z:'flat'},
-    {fill:'M172 258h40v36h-40ZM300 258h40v36h-40ZM172 316h40v36h-40ZM300 316h40v36h-40Z', pal:'spark', z:'flat'},
-    {fill:'M232 318h48v78h-48Z', pal:'deep', z:'flat'},
-    {stroke:'M256 150V92', w:8, z:'flat'},
-    {fill:'M256 92h50l-12 16 12 16h-50Z', pal:'green', z:'leaf', sway:1} ],
-  [ {fill:BOOK, z:'book', at:[0.75, 0, 0, 0.75, 64, 126]},
-    {stroke:'M256 345C250 300 262 270 256 222', w:24, z:'flat'},
-    {stroke:'M256 296C236 280 214 270 196 252M257 278C280 262 300 252 318 236', w:12, z:'flat'},
-    {fill:circle(256,180,74) + circle(186,214,54) + circle(326,210,56) + circle(212,140,46) + circle(300,136,48), z:'round', sway:1} ],
-];
+// ---- 3. Colour -------------------------------------------------------------------------------
 // bottom -> top, like the reference: amber, coral, magenta, violet, blue, teal, green
 const GRADIENT = ['#ffb829','#ff7a45','#e8559a','#a35cff','#5b7cff','#2fc4d6','#38c98a'].map(c => new THREE.Color(c));
 const PAL = {
@@ -276,35 +247,7 @@ function colorize(out, grad) {
     q.c = [tmp.r, tmp.g, tmp.b];
   }
 }
-const SIZE = 512, CX = 256, CY = 262, SCALE = 4.4 / 312, STEP = 4.2 / Math.SQRT2;
 const tmp = new THREE.Color();
-function sample(parts) {
-  const masks = parts.map(p => {
-    const c = document.createElement('canvas'); c.width = c.height = SIZE;
-    const g = c.getContext('2d'); if (p.at) g.setTransform(...p.at);
-    const path = new Path2D(p.fill || p.stroke);
-    if (p.fill) g.fill(path); else { g.lineWidth = p.w; g.lineCap = g.lineJoin = 'round'; g.stroke(path); }
-    return g.getImageData(0, 0, SIZE, SIZE).data;
-  });
-  const out = []; let top = 1e9, bottom = -1e9;
-  for (let y = 60; y < 460; y += STEP) for (let x = 60; x < 452; x += STEP) {
-    const jx = x + (Math.random() - .5) * STEP, jy = y + (Math.random() - .5) * STEP;
-    const idx = ((jy | 0) * SIZE + (jx | 0)) * 4 + 3;
-    let k = parts.length - 1; while (k >= 0 && masks[k][idx] <= 128) k--;
-    if (k < 0) continue;
-    const p = parts[k]; top = Math.min(top, jy); bottom = Math.max(bottom, jy);
-    for (let layer = 0; layer < 2; layer++) {
-      const u = (jx - CX) / 156; let z;
-      if (p.z === 'book') z = -0.55 * Math.abs(u) + 0.25 + (Math.random() - .5) * 0.22;
-      else if (p.z === 'leaf') z = 0.15 + Math.sin(Math.random() * Math.PI) * 0.22 * (Math.random() < .5 ? -1 : 1);
-      else if (p.z === 'round') z = (Math.random() - .5) * 0.7;
-      else z = (Math.random() - .5) * 0.3;
-      out.push({x:(jx - CX) * SCALE, y:-(jy - CY) * SCALE, z, py:jy, pal:p.pal, sway:p.sway ? 1 : 0});
-    }
-  }
-  colorize(out, q => (bottom - q.py) / (bottom - top));
-  return out;
-}
 
 // ---- 3b. Real 3D shapes: parts (three.js geometry) -> points on their surface --------------
 // surface(fn, nu, nv): fn(u, v) -> [x, y, z] over u, v in [0,1], as a triangle soup (bent pages, leaves, flags)
@@ -338,13 +281,18 @@ function sampleModel(parts, count) {
   parts.forEach((p, k) => {
     acc += weight[k]; const upto = k === parts.length - 1 ? count : Math.round(count * acc / total);
     const {a, cum, sum, n} = tris[k];
-    for (; given < upto; given++) {
+    const draw = () => {
       const r = Math.random() * sum; let lo = 0, hi = n - 1;
       while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < r) lo = m + 1; else hi = m; }
       const o = lo * 9, s1 = Math.sqrt(Math.random()), r2 = Math.random(), w0 = 1 - s1, w1 = s1 * (1 - r2), w2 = s1 * r2;
       const y = w0 * a[o + 1] + w1 * a[o + 4] + w2 * a[o + 7];
-      out.push({x:w0 * a[o] + w1 * a[o + 3] + w2 * a[o + 6], y, z:w0 * a[o + 2] + w1 * a[o + 5] + w2 * a[o + 8],
-                py:y, pal:p.pal, sway:p.sway ? 1 : 0});
+      return {x:w0 * a[o] + w1 * a[o + 3] + w2 * a[o + 6], y, z:w0 * a[o + 2] + w1 * a[o + 5] + w2 * a[o + 8],
+              py:y, pal:p.pal, sway:p.sway ? 1 : 0};
+    };
+    for (; given < upto; given++) {
+      let q = draw();                                                 // p.keep(x, y, z) === false: draw again (20 tries at most)
+      for (let t = 1; t < 20 && p.keep && !p.keep(q.x, q.y, q.z); t++) q = draw();
+      out.push(q);
     }
   });
   return out;
@@ -360,13 +308,14 @@ function pose(pts, rx, ry) {
 }
 const NS_3D = 16000;                                       // 3D shapes get exactly this many points (2D max was ~15960)
 
-// hero (screen 1): an open book with a sprout. Units = the old mark's, y up, z towards the viewer.
-function heroModel() {
+// Units = the old mark's, y up, z towards the viewer. bookParts(k, lift): the open book scaled by k, raised by lift.
+function bookParts(k, lift) {
   const Y0 = -1.15, T = 40 * Math.PI / 180, sT = Math.sin(T), cT = Math.cos(T);
   const W = 1.8, D = 0.65;                                          // half page width, half page depth
   const h = s => 0.62 * Math.sqrt(s) * (1.15 - 0.4 * s);            // pages rise steeply from the spine: a V valley
   const thick = s => 0.08 + 0.14 * Math.min(1, s);                  // page block: thin at the spine, 0.22 at the edge
-  const pt = (x, d, dy) => [x, Y0 + h(Math.abs(x) / W) + d * sT + (dy || 0), -d * cT];
+  const pt0 = (x, d, dy) => [x, Y0 + h(Math.abs(x) / W) + d * sT + (dy || 0), -d * cT];
+  const pt = (x, d, dy) => { const q = pt0(x, d, dy); return [q[0] * k, q[1] * k + lift, q[2] * k]; };
   const parts = [];
   for (const side of [-1, 1]) {
     const x = u => side * W * u;                                    // u: 0 at the spine .. 1 at the outer edge
@@ -382,6 +331,11 @@ function heroModel() {
   }
   // cover: a separate sheet 0.03 under the page block, sticking out 0.12 past it
   parts.push({geo:surface((u, v) => { const x = -1.92 + 3.84 * u; return pt(x, -0.77 + 1.54 * v, -(thick(Math.abs(x) / W) + 0.03)); }, 40, 10), boost:0.6});
+  return parts;
+}
+// hero (screen 1): an open book with a sprout
+function heroModel() {
+  const parts = bookParts(1, 0);
   parts.push({geo:new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, -1.15, 0),
     new THREE.Vector3(0.06, -0.55, 0.03), new THREE.Vector3(-0.05, 0.25, 0), new THREE.Vector3(0, 0.75, 0)]), 24, 0.07, 8),
     sway:1, boost:1.5});
@@ -400,24 +354,83 @@ function heroModel() {
   }
   return parts;
 }
-const MODELS = [heroModel];                                // 3D shapes, one per screen that uses one
-const MODEL_FOR_SHAPE = {0: 0};                            // 2D SHAPES index -> MODELS index
-const MODEL_POSE = [[0.30, -0.45]];                        // resting attitude per model: tilt down, turn
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const tube = (pts, r, seg) => new THREE.TubeGeometry(pts.length === 2 ? new THREE.LineCurve3(pts[0], pts[1]) : new THREE.CatmullRomCurve3(pts), seg, r, 8);
+const D2R = Math.PI / 180;
+
+// assignment paper (screen 3): a sheet with a curled corner and a folded corner, four text lines, a check badge
+function paperModel() {
+  const X = u => -1.3 + 2.6 * u, Y = v => -1.7 + 3.4 * v;
+  const curl = (u, v) => Math.max(0, (u - 0.6) / 0.4) * Math.max(0, (0.35 - v) / 0.35);
+  const zAt = (u, v) => 0.12 * Math.sin(Math.PI * u) + 0.5 * Math.pow(curl(u, v), 2);   // paper surface height
+  const yAt = (u, v) => Y(v) + 0.15 * Math.pow(curl(u, v), 2);
+  const parts = [{geo:surface((u, v) => [X(u), yAt(u, v), zAt(u, v)], 26, 34)}];
+  const flat = (x, y) => [x, y, 0.12 * Math.sin(Math.PI * (x + 1.3) / 2.6) + 0.06];            // folded corner: lies on the flat part
+  parts.push({geo:new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(
+    new Float32Array([...flat(0.85, 1.7), ...flat(1.3, 1.25), ...flat(0.85, 1.25)]), 3)), pal:'white', boost:1.5});
+  [[0.9, 0.95], [0.5, 0.95], [0.1, 0.95], [-0.3, 0.35]].forEach(([y, x1]) => {                 // text lines follow the paper
+    const v0 = (y - 0.04 + 1.7) / 3.4, v1 = (y + 0.04 + 1.7) / 3.4;
+    parts.push({geo:surface((u, v) => { const x = -0.95 + (x1 + 0.95) * u, uu = (x + 1.3) / 2.6, vv = v0 + (v1 - v0) * v;
+      return [x, yAt(uu, vv), zAt(uu, vv) + 0.04]; }, 14, 1), pal:'spark', boost:2.5});
+  });
+  const BC = [0.95, -1.15, 0.55];
+  parts.push({geo:new THREE.CylinderGeometry(0.62, 0.62, 0.16, 40).rotateX(Math.PI / 2).translate(...BC), pal:'green', boost:1.4});
+  const zc = BC[2] + 0.12;
+  for (const [a, b] of [[[-0.3, 0.0], [-0.08, -0.22]], [[-0.08, -0.22], [0.32, 0.24]]])
+    parts.push({geo:tube([V3(BC[0] + a[0], BC[1] + a[1], zc), V3(BC[0] + b[0], BC[1] + b[1], zc)], 0.07, 8), pal:'white', boost:3});
+  return parts;
+}
+
+// laptop (screen 4): base with keys, lid opened 105 degrees, an up arrow floating in front of the screen
+function laptopModel() {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const parts = [{geo:box(3.4, 0.14, 2.2, 0, -1.1, 0.35)}];
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++)
+    parts.push({geo:box(0.22, 0.04, 0.2, -1.3 + 2.6 * i / 9, -1.01, -0.25 + 0.8 * j / 3), boost:0.5});
+  parts.push({geo:box(0.9, 0.02, 0.5, 0, -1.02, 1.1), boost:0.5});
+  const lid = g => g.rotateX(-15 * D2R).translate(0, -1.03, -0.75);                       // hinge on the base's back edge
+  parts.push({geo:lid(new THREE.BoxGeometry(3.3, 2.1, 0.1).translate(0, 1.05, 0))});
+  parts.push({geo:lid(surface((u, v) => [-1.5 + 3.0 * u, 0.15 + 1.8 * v, 0.06], 1, 1)), pal:'deep', boost:0.8});
+  parts.push({geo:lid(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 16).translate(0, 0.825, 0.35)), pal:'green', boost:2});
+  parts.push({geo:lid(new THREE.ConeGeometry(0.3, 0.45, 24).translate(0, 1.5, 0.35)), pal:'green', boost:2});
+  return parts;
+}
+
+// school (screen 5): ground, hall, gabled roof, windows, door, a flagpole with a waving flag
+function schoolModel() {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const roofShape = new THREE.Shape(); roofShape.moveTo(-0.85, 0); roofShape.lineTo(0.85, 0); roofShape.lineTo(0, 0.75); roofShape.closePath();
+  const parts = [{geo:box(3.8, 0.06, 2.1, 0, -1.6, 0), boost:0.6}, {geo:box(3.0, 1.8, 1.4, 0, -0.67, 0)},
+    {geo:new THREE.ExtrudeGeometry(roofShape, {depth:3.3, bevelEnabled:false}).rotateY(Math.PI / 2).translate(-1.65, 0.23, 0)}];
+  for (const x of [-0.95, 0.95]) for (const y of [-0.15, -0.85]) parts.push({geo:box(0.42, 0.38, 0.06, x, y, 0.71), pal:'spark', boost:2});
+  parts.push({geo:box(0.5, 0.85, 0.06, 0, -1.15, 0.71), pal:'deep', boost:1.5});
+  parts.push({geo:new THREE.CylinderGeometry(0.035, 0.035, 1.0, 8).translate(0, 1.48, 0)});
+  parts.push({geo:surface((u, v) => [0.035 + 0.8 * u, 1.53 + 0.45 * v, 0.08 * Math.sin(2 * Math.PI * 1.2 * u) * u], 16, 4), pal:'green', sway:1, boost:1.5});
+  return parts;
+}
+
+// tree (screen 6): a small book (0.75x) with a tree growing out of it
+function treeModel() {
+  const parts = bookParts(0.75, -0.5).map(p => ({...p, boost:(p.boost || 1) * 1.4}));
+  parts.push({geo:tube([V3(0, -1.25, 0), V3(0.05, -0.6, 0.03), V3(-0.04, 0, 0), V3(0, 0.3, 0)], 0.12, 24)});
+  for (const [a, b] of [[V3(0, -0.1, 0), V3(-0.6, 0.5, 0.1)], [V3(0, 0.05, 0), V3(0.65, 0.55, -0.1)]])
+    parts.push({geo:tube([a, a.clone().add(b).multiplyScalar(0.5).add(V3(0, 0.08, 0)), b], 0.06, 10)});
+  const balls = [[0, 0.95, 0, 0.95], [-0.85, 0.55, 0.15, 0.7], [0.9, 0.55, -0.1, 0.72], [-0.5, 1.45, -0.1, 0.6], [0.5, 1.45, 0.1, 0.62]];
+  balls.forEach(([x, y, z, r], i) => parts.push({geo:new THREE.IcosahedronGeometry(r, 2).translate(x, y, z), sway:1, boost:0.6,
+    keep:(px, py, pz) => !balls.some(([bx, by, bz, br], j) => j !== i && Math.hypot(px - bx, py - by, pz - bz) < br * 0.97)}));
+  return parts;
+}
+const MODELS = [heroModel, paperModel, laptopModel, schoolModel, treeModel];     // 3D shapes, one per screen (before the scattered one is slotted in)
+const MODEL_POSE = [[0.30, -0.45], [0.15, 0.35], [0.32, -0.5], [0.25, -0.45], [0.2, -0.3]];   // resting attitude per model: tilt down, turn
 function buildModel(k) {
   const pts = pose(sampleModel(MODELS[k](), NS_3D), ...MODEL_POSE[k]);
   let lo = 1e9, hi = -1e9; for (const q of pts) { lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
   colorize(pts, q => (q.y - lo) / (hi - lo));
   return pts;
 }
-const sets = SHAPES.map((s, k) => k in MODEL_FOR_SHAPE ? null : sample(s));
-const NS = Math.max(NS_3D, ...sets.filter(Boolean).map(s => s.length));
-sets.forEach((s, k) => { if (!s) sets[k] = buildModel(MODEL_FOR_SHAPE[k]); });
-sets.forEach(s => {
-  const base = s.length;
-  while (s.length < NS) { const q = s[(Math.random() * base) | 0];
-    s.push({...q, x:q.x + (Math.random() - .5) * 0.03, y:q.y + (Math.random() - .5) * 0.03}); }
-  s.sort((a, b) => a.x - b.x);
-});
+const NS = NS_3D;
+const sets = MODELS.map((_, k) => buildModel(k));
+sets.forEach(s => s.sort((a, b) => a.x - b.x));
 // the "scattered" screen: every particle loose in a deep field across the whole view
 // a loose cloud above the centred text, thinning out towards the edges (not an even noise)
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
