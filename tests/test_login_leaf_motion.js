@@ -159,3 +159,60 @@ test('login-leaf.js keeps the reduced-motion and high-contrast paths (still)', (
   assert.ok(/const still = reduce \|\| plain;/.test(src));
   assert.ok(/if \(still\) \{ leaf\.remove\(\); return; \}/.test(src), 'success() does not fly the leaf when still');
 });
+
+// ---- LEAF-2: 카드 확대 ----
+test('bigRect leaves 20px on PC and 12px at 700px or narrower and is the leaf stage', () => {
+  const a = T.bigRect(1280, 800);
+  assert.deepEqual([a.left, a.top, a.w, a.h, a.bottom], [20, 20, 1240, 760, 780]);
+  assert.equal(a.cx, 640);
+  assert.equal(a.cy, 400);
+  const b = T.bigRect(700, 900);
+  assert.deepEqual([b.left, b.w, b.h], [12, 676, 876]);
+  const c = T.bigRect(701, 900);
+  assert.deepEqual([c.left, c.w], [20, 661]);
+  const tiny = T.bigRect(30, 30);
+  assert.ok(tiny.w >= 0 && tiny.h >= 0);
+});
+
+test('card expansion is skipped for reduced motion / high contrast and leaves nothing behind on close', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  assert.ok(/const big = !still;/.test(src));
+  // expandBig() is called only in the branch that starts the flight (not still)
+  assert.equal(src.split('expandBig();').length, 2);
+  const ready = src.slice(src.indexOf('const ready = (async'), src.indexOf("addEventListener('resize'"));
+  assert.ok(ready.indexOf('if (still) {') < ready.indexOf('expandBig();'));
+  assert.ok(ready.indexOf('expandBig();') > ready.indexOf('} else {'));
+  const close = src.slice(src.indexOf('function close()'), src.indexOf('return {\n      host,'));
+  assert.ok(close.includes('holder?.remove()'), 'the place holder is removed by close()');
+  assert.ok(close.includes("'is-big'"));
+  assert.ok(close.includes('HOST_STYLE_KEYS'));
+});
+
+test('retry, forgot, resubmit and Esc all go through leave(): shrink, then close, then the callback, once', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  const leave = src.slice(src.indexOf('function leave('), src.indexOf('function retry()'));
+  assert.ok(leave.includes('if (leaving || closed) return;'), 'a second press during the shrink does nothing');
+  assert.ok(leave.indexOf('close();') < leave.indexOf('callback?.()'));
+  assert.ok(/SHRINK_MS = 220/.test(src) && /BIG_MS = 360/.test(src) && /FILL_MS = 300/.test(src));
+  assert.ok(src.includes("cubic-bezier(.7, 0, .3, 1)"));
+  assert.ok(src.includes('leave(opts.onRetry)'));
+  assert.ok(src.includes('leave(opts.onForgot)'));
+  assert.ok(src.includes('leave(opts.onResubmit)'));
+  assert.ok(!/close\(\); opts\.on/.test(src), 'no button closes the card without the shrink');
+});
+
+test('success() keeps the card covering the screen; only close() puts it back', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  const success = src.slice(src.indexOf('async success()'), src.indexOf('async fail('));
+  assert.ok(success.includes("top: '0px', left: '0px', width: '100vw', height: '100vh', borderRadius: '0'"));
+  assert.ok(success.includes("host.classList.add('is-expanding')"));
+  assert.ok(!success.includes('close()'));
+  assert.ok(!success.includes('HOST_STYLE_KEYS'));
+});
+
+test('login-leaf.css lays out the big card without touching the still layout', () => {
+  const css = read('학생용_프로그램/login-leaf.css');
+  assert.ok(css.includes('.leaf-login-host.is-big .leaf-login-stage'));
+  assert.ok(/\.leaf-login-host\.is-big \.leaf-login-result \{[^}]*min\(420px/.test(css));
+  assert.ok(/\.leaf-login-host\.is-big \.leaf-login-label \{[^}]*bottom/.test(css));
+});

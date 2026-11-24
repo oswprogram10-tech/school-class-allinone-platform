@@ -46,6 +46,17 @@
 .leaf-login-actions { display: grid; gap: var(--tg-space-1, 6px); }
 .leaf-login-actions button { width: 100%; }
 
+/* 큰 카드 (움직임 줄이기·고대비에서는 만들지 않는다): 로그인 버튼을 누르면 카드가 화면 가까이 커지고, 카드 전체가 잎의 무대가 된다 */
+.leaf-login-host.is-big { overflow: hidden; }
+.leaf-login-host.is-big .leaf-login-view { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.leaf-login-host.is-big .leaf-login-stage { position: absolute; inset: 0; height: auto; margin: 0; border-radius: inherit; overflow: hidden; }
+.leaf-login-host.is-big .leaf-login-label { position: absolute; left: 0; right: 0; bottom: max(20px, 6vh); margin: 0; }
+.leaf-login-host.is-big .leaf-login-slow { position: absolute; left: 0; right: 0; bottom: calc(max(20px, 6vh) + 38px); margin: 0; }
+.leaf-login-host.is-big .leaf-login-result { position: relative; width: min(420px, calc(100% - 32px)); z-index: 3; }
+/* 실패 뒤 카드가 줄어드는 동안 안내는 먼저 걷힌다 */
+.leaf-login-view.is-leaving { animation: leaf-login-out 0.12s ease both; }
+@keyframes leaf-login-out { to { opacity: 0; } }
+
 /* 잎 */
 .leaf-login-leaf {
   position: fixed;
@@ -89,6 +100,7 @@
   animation: leaf-login-bloom 0.52s ease-out both;
 }
 @keyframes leaf-login-bloom { from { opacity: 0; } to { opacity: 1; } }
+.leaf-login-host.is-big.is-expanding .leaf-login-view { animation-duration: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   .leaf-login-host.is-leaving-form > *, .leaf-login-host.is-expanding .leaf-login-view > * { transition: none; }

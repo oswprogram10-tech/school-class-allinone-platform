@@ -19,7 +19,11 @@
   const MIN_WAIT_MS = 900;
   const SLOW_MS = 8000;
   const SWAP_MS = 170;
-  const EXPAND_MS = 520;
+  const BIG_MS = 360;         // 로그인 버튼을 누르면 카드가 화면 가까이 커지는 시간
+  const FILL_MS = 300;        // 성공하면 남은 여백만 채우는 시간
+  const SHRINK_MS = 220;      // 실패 뒤 '다시 입력하기'를 누르면 원래 크기로 줄어드는 시간
+  const CARD_EASE = 'cubic-bezier(.7, 0, .3, 1)';
+  const RECT_KEYS = ['top', 'left', 'width', 'height'];
 
   const LEAF_SVG = '<svg viewBox="0 0 40 64" aria-hidden="true" focusable="false">'
     + '<defs><linearGradient x1="0" y1="0" x2="1" y2="1">'
@@ -247,6 +251,16 @@
     return st.out;
   }
 
+  /** 큰 카드의 자리: 화면에서 여백만 남긴 사각형이자 잎의 무대. PC 20px, 너비 700px 이하 12px. */
+  function bigRect(W, H) {
+    const m = W <= 700 ? 12 : 20;
+    const w = Math.max(0, W - 2 * m);
+    const h = Math.max(0, H - 2 * m);
+    return { m, left: m, top: m, w, h, cx: m + w / 2, cy: m + h / 2, bottom: m + h };
+  }
+
+  const cardTransition = (ms, withRadius) => RECT_KEYS.map((k) => `${k} ${ms}ms ${CARD_EASE}`).join(', ') + (withRadius ? `, border-radius ${ms}ms ease` : '');
+
   const HOST_STYLE_KEYS = ['position', 'top', 'left', 'width', 'height', 'minHeight', 'margin', 'zIndex', 'transition', 'borderRadius', 'maxWidth'];
 
   function start(opts = {}) {
@@ -255,6 +269,7 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const plain = document.body.classList.contains('theme-high-contrast');
     const still = reduce || plain;
+    const big = !still; // 카드 확대는 움직임 줄이기·고대비에서는 하지 않는다 (지금 모습 그대로)
     const startedAt = performance.now();
     const savedStyle = {};
     for (const k of HOST_STYLE_KEYS) savedStyle[k] = host.style[k];
@@ -298,6 +313,9 @@
     let finishPhase = null;
     let closed = false;
     let failed = false;
+    let leaving = false;
+    let cardState = 'form'; // form → big → full | shrinking
+    let holder = null; // 카드가 빠진 자리를 지키는 요소
     const slowTimer = setTimeout(() => { if (phase === 'enter' || phase === 'hover') slow.hidden = false; }, SLOW_MS);
 
     function setColor(t) {
@@ -309,6 +327,10 @@
     setColor(0);
 
     function stageBox() {
+      if (big) {
+        const b = bigRect(innerWidth, innerHeight);
+        return { cx: b.cx, cy: b.cy, w: b.w, h: b.h, bottom: b.bottom, left: b.left };
+      }
       const r = stage.getBoundingClientRect();
       return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height, bottom: r.bottom, left: r.left };
     }
@@ -317,6 +339,33 @@
     function stillAt() {
       const s = stageBox();
       return { x: s.cx, y: s.cy, r: 90 };
+    }
+
+    // 잎 크기는 화면 너비에 맞춘다 (너비 1280px에서 시안의 1.25배)
+    function sizeLeaf() {
+      const ls = Math.max(0.8, Math.min(1.6, innerWidth / 1280 * 1.25));
+      leaf.style.width = 40 * ls + 'px';
+      leaf.style.height = 64 * ls + 'px';
+    }
+
+    // 카드를 지금 자리에 띄우고(빠진 자리는 holder가 지킨다) 화면 가까이 키운다
+    function expandBig() {
+      const r = host.getBoundingClientRect();
+      const cs = getComputedStyle(host);
+      holder = el('div', 'leaf-login-holder');
+      holder.setAttribute('aria-hidden', 'true');
+      Object.assign(holder.style, { flex: 'none', width: r.width + 'px', height: r.height + 'px', maxWidth: '100%', margin: cs.margin, visibility: 'hidden' });
+      host.parentNode?.insertBefore(holder, host);
+      Object.assign(host.style, {
+        position: 'fixed', top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px',
+        minHeight: '0', maxWidth: 'none', margin: '0', zIndex: '1100', transition: 'none',
+      });
+      host.classList.add('is-big');
+      void host.offsetWidth;
+      const b = bigRect(innerWidth, innerHeight);
+      host.style.transition = cardTransition(BIG_MS, false);
+      Object.assign(host.style, { top: b.top + 'px', left: b.left + 'px', width: b.w + 'px', height: b.h + 'px' });
+      cardState = 'big';
     }
 
     function place(p) {
@@ -378,6 +427,8 @@
         place({ x: p.x, y: p.y, r: 90 });
         leaf.classList.add('is-still');
       } else {
+        sizeLeaf();
+        expandBig();
         flight = createFlight(innerWidth, innerHeight, stageBox(), { exitScale: opts.exitScale });
         phase = 'enter';
         place(flight.out);
@@ -385,7 +436,14 @@
         raf = requestAnimationFrame(tick);
       }
     })();
-    const onResize = () => { if (still && phase === 'hover') { const p = stillAt(); place({ x: p.x, y: p.y, r: 90 }); } };
+    const onResize = () => {
+      if (still) { if (phase === 'hover') { const p = stillAt(); place({ x: p.x, y: p.y, r: 90 }); } return; }
+      if (cardState !== 'big') return;
+      const b = bigRect(innerWidth, innerHeight);
+      host.style.transition = 'none';
+      Object.assign(host.style, { top: b.top + 'px', left: b.left + 'px', width: b.w + 'px', height: b.h + 'px' });
+      sizeLeaf();
+    };
     addEventListener('resize', onResize);
 
     async function waitMin() {
@@ -408,9 +466,25 @@
       if (e.key === 'Escape' && failed) { e.preventDefault(); retry(); }
     }
 
+    // 카드가 원래 자리·크기로 줄어든 뒤 close()하고, 그 뒤에 콜백을 부른다. 줄어드는 동안 두 번 눌러도 한 번만 동작한다.
+    function leave(callback) {
+      if (leaving || closed) return;
+      leaving = true;
+      if (cardState !== 'big' || !holder) { close(); callback?.(); return; }
+      cardState = 'shrinking';
+      const r = holder.getBoundingClientRect();
+      view.classList.add('is-leaving');
+      host.style.transition = cardTransition(SHRINK_MS, false);
+      Object.assign(host.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' });
+      setTimeout(() => {
+        if (closed) return;
+        close();
+        callback?.();
+      }, SHRINK_MS + 30);
+    }
+
     function retry() {
-      close();
-      opts.onRetry?.();
+      leave(opts.onRetry);
     }
 
     // 카드를 로그인 입력 화면으로 되돌린다
@@ -423,13 +497,16 @@
       document.removeEventListener('keydown', onKey, true);
       view.remove();
       leaf.remove();
-      host.classList.remove('leaf-login-host', 'is-leaving-form', 'is-busy', 'is-expanding', 'is-plain');
+      host.classList.remove('leaf-login-host', 'is-leaving-form', 'is-busy', 'is-expanding', 'is-plain', 'is-big');
       for (const k of HOST_STYLE_KEYS) host.style[k] = savedStyle[k];
+      holder?.remove();
+      holder = null;
     }
 
     return {
       host,
-      /** 성공: 잎이 오른쪽 위로 빠져나가고 로그인 카드가 화면 가득 커지며 빛이 번진다. 끝나면 resolve. */
+      /** 성공: 잎이 오른쪽 위로 빠져나가고 큰 카드가 남은 여백을 채우며 빛이 번진다. 잎이 나가고 카드가 화면을 덮으면 resolve.
+       *  카드는 화면을 덮은 채로 남는다 (다음 장면을 까는 동안). 치우는 것은 run.close(). */
       async success() {
         await waitMin();
         if (closed) return;
@@ -440,18 +517,12 @@
         const exit = runPhase('exit');
         await wait(120);
         if (closed) return;
-        // 카드를 지금 자리에 띄운 뒤 화면 전체로 키운다
-        const r = host.getBoundingClientRect();
-        Object.assign(host.style, {
-          position: 'fixed', top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px',
-          minHeight: '0', maxWidth: 'none', margin: '0', zIndex: '1100', transition: 'none',
-        });
-        void host.offsetWidth;
-        const ease = 'cubic-bezier(.7, 0, .3, 1)';
-        host.style.transition = ['top', 'left', 'width', 'height'].map((p) => `${p} ${EXPAND_MS}ms ${ease}`).join(', ') + `, border-radius ${EXPAND_MS}ms ease`;
+        // 큰 카드가 남은 여백만 채운다 (빛 번짐은 is-expanding)
+        cardState = 'full';
+        host.style.transition = cardTransition(FILL_MS, true);
         Object.assign(host.style, { top: '0px', left: '0px', width: '100vw', height: '100vh', borderRadius: '0' });
         host.classList.add('is-expanding');
-        await Promise.all([exit, wait(EXPAND_MS)]);
+        await Promise.all([exit, wait(FILL_MS)]);
         leaf.remove();
       },
       /** 실패: 카드 안에서 시들어 떨어진 뒤 안내와 버튼 두 개를 보여 준다. */
@@ -489,10 +560,10 @@
         let second;
         if (network && opts.onResubmit) {
           second = el('button', 'secondary', '다시 시도하기');
-          second.onclick = () => { close(); opts.onResubmit(); };
+          second.onclick = () => leave(opts.onResubmit);
         } else {
           second = el('button', 'secondary', '비밀번호를 잊었어요');
-          second.onclick = () => { close(); opts.onForgot?.(); };
+          second.onclick = () => leave(opts.onForgot);
         }
         second.type = 'button';
         actions.append(again, second);
@@ -509,6 +580,6 @@
     start,
     MIN_WAIT_MS,
     // 시험용: DOM 없이 돌릴 수 있는 순수 계산
-    _test: { springStep, wander, guideEnter, guideExit, guideFall, flowFor, createFlight, beginExit, beginFall, stepFlight },
+    _test: { bigRect, springStep, wander, guideEnter, guideExit, guideFall, flowFor, createFlight, beginExit, beginFall, stepFlight },
   };
 })();
