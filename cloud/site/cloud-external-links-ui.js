@@ -8,6 +8,7 @@
       || typeof mountUtilityShell !== 'function' || typeof studentHome !== 'function'
       || typeof card !== 'function' || typeof api !== 'function') return;
 
+  // a.app-open uses !important: the teacher screen's '#workspace a' link colour rule is more specific and would repaint the button text.
   const style = document.createElement('style');
   style.textContent = `
     .external-links-page{display:grid;gap:18px}
@@ -45,6 +46,7 @@
     .external-links-apps .app-action{display:grid;gap:6px;margin-top:auto;padding-top:6px}
     .external-links-apps .app-open{display:inline-flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;padding:10px 18px;border:1px solid var(--tg-accent);border-radius:var(--tg-radius-pill);background:var(--tg-accent);color:var(--tg-on-accent);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
     .external-links-apps .app-open:hover{filter:brightness(1.06)}
+    .external-links-apps a.app-open{color:var(--tg-on-accent) !important;text-decoration:none}
     .external-links-apps .app-open-disabled{background:var(--tg-surface-2);border-color:var(--tg-line);color:var(--tg-text-muted);cursor:not-allowed}
     .external-links-apps .app-action-note{margin:0;color:var(--tg-text-muted);font-size:13px}
     .external-links-apps .empty-state{display:grid;gap:12px;margin:0;padding:20px;border:1px dashed var(--tg-line-strong);border-radius:var(--tg-radius);background:var(--tg-surface);color:var(--tg-text-muted)}

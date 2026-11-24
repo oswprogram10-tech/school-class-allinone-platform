@@ -229,6 +229,8 @@ test('MENU-M15: the module style scopes every app-card selector under .external-
   assert.ok(!/(^|[\s,}])(:root|body|\*|a|\.panel|\.status|\.pill)\s*[{,]/.test(styleText));
   assert.ok(!/#[0-9a-fA-F]{3,8}|rgba?\(/.test(styleText));
   assert.match(styleText, /\.external-links-apps \.app-open\{[^}]*min-height:44px/);
+  assert.match(styleText, /\.external-links-apps a\.app-open\{[^}]*color:var\(--tg-on-accent\) !important/);
+  assert.match(styleText, /\.external-links-apps a\.app-open\{[^}]*text-decoration:none/);
   assert.match(styleText, /minmax\(min\(280px,100%\),1fr\)/);
   assert.doesNotMatch(externalSource, /['"]apps-list['"]/);
 });
