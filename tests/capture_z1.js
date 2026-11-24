@@ -108,7 +108,7 @@ async function shoot(page, name, width) {
     return true;
   }
   if (name === 'external-links') {
-    await page.evaluate(() => openUtilityPanel('external-links', '수업 자료', '외부 수업 링크'));
+    await page.evaluate(() => openUtilityPanel('external-links', '수업 자료', '외부 링크·앱'));
     await page.locator('.external-links-page').waitFor({ timeout: 15000 });
     await page.locator('text=합성 과학 탐구').waitFor({ timeout: 10000 });
     await noOverflow(page, width, name);

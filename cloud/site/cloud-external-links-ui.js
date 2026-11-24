@@ -109,8 +109,8 @@
     if (prepare && !prepare.items.some(item => item.utility === 'external-links')) {
       prepare.items.push({
         utility: 'external-links',
-        label: '외부 수업 링크',
-        description: '학교 승인 외부 사이트 링크 게시'
+        label: '외부 링크·앱',
+        description: '외부 수업 링크 게시, 학교 앱 열기'
       });
     }
     return groups;
@@ -128,6 +128,11 @@
     warning(box, '생각쑥쑥은 외부 사이트를 불러오거나 검사하지 않습니다. 승인된 주소라도 개인정보·비밀번호를 요구하면 입력하지 마세요.');
     const body = el('div', null, {className: 'external-links'});
     box.append(body);
+    // Its own card: drawTeacher() redraws only the body above, so this one is never wiped.
+    const apps = card(content, '학교에서 함께 쓰는 앱');
+    apps.classList.add('external-links-apps');
+    help(apps, "학교에서 함께 쓰는 다른 앱은 앱 목록에서 엽니다. 앱 목록 맨 위의 '교사 화면으로 돌아가기'로 돌아올 수 있습니다.");
+    apps.append(button('앱 목록 열기', () => navigateTo('/apps.html'), true));
     const draw = async id => {
       body.replaceChildren();
       if (!id) { empty(body, '위쪽에서 학급을 골라 주세요.'); return; }

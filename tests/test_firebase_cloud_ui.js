@@ -1487,8 +1487,11 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.doesNotMatch(h.mount.textContent,/학급 외부 수업 링크/);
     const view=h.run("$('workspace')");
     const wf=name=>{const r=view.querySelectorAll('[name="'+name+'"]').at(-1);assert.ok(r,'Missing field '+name);return r;};
-    await h.run("openUtilityPanel('external-links','수업 자료','외부 수업 링크')");await tick();
+    await h.run("openUtilityPanel('external-links','수업 자료','외부 링크·앱')");await tick();
     assert.match(view.textContent,/학급 외부 수업 링크/);
+    // MENU-M8: the apps card follows the links card and stays when the links card is redrawn.
+    assert.ok(view.textContent.indexOf('학급 외부 수업 링크')<view.textContent.indexOf('학교에서 함께 쓰는 앱'));
+    assert.ok(view.querySelectorAll('button').some(e=>e.textContent==='앱 목록 열기'));
     assert.match(view.textContent,/classroom\.google\.com/);
     assert.doesNotMatch(view.textContent,/c\/secret/);
     wf('externalLinkTitle').value='물의 상태';
@@ -1498,6 +1501,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await view.querySelectorAll('button').find(e=>e.textContent==='링크 저장').click();await tick();
     assert.deepEqual(created,{class_id:'c1',title:'물의 상태',url:'https://classroom.google.com/c/new',
       notice:'수업 시간에만 여는 링크입니다.',expires_in_days:2});
+    assert.ok(view.querySelectorAll('button').some(e=>e.textContent==='앱 목록 열기'),'the apps card survives the redraw after saving a link');
     wf('externalHostName').value='classroom.google.com';
     wf('externalHostPurpose').value='과학 탐구 수업 자료 안내';
     await view.querySelectorAll('button').find(e=>e.textContent==='승인 요청 보내기').click();await tick();

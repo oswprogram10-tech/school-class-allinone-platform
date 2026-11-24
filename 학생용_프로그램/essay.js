@@ -280,7 +280,7 @@ function teacherNavGroups(){
 const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','notices','u:adaptive-diagnostics','u:ai-tutoring'],
-  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links','/apps.html'],
+  prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links'],
   class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','foundation'],
   records:['statistics','stage4'],
   settings:['setup','records','u:settings']
