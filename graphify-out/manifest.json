@@ -2062,15 +2062,15 @@
     "semantic_hash": "cb0f581711fa35dd306b239098e2e497"
   },
   "cloud/site/cloud-adaptive-diagnostics-ui.js": {
-    "mtime": 1795333716.246026,
-    "seen": 1795482814.6765432,
-    "ast_hash": "c333dae320fefe32131256e2499dd0de",
+    "mtime": 1795547178.9921157,
+    "seen": 1795548937.6148758,
+    "ast_hash": "fb15a50fe76629a9ef39a2416aa801fb",
     "semantic_hash": ""
   },
   "cloud/site/cloud-ai-tutoring-ui.js": {
-    "mtime": 1795517190.1787946,
-    "seen": 1795522814.6921372,
-    "ast_hash": "130ea1483894e0ea96931bb44d76a6b5",
+    "mtime": 1795547179.4342623,
+    "seen": 1795548937.6148758,
+    "ast_hash": "63ad6abfc4c6196f7fe57a6b303daffd",
     "semantic_hash": ""
   },
   "cloud/site/cloud-app-launcher-ui.js": {
@@ -2080,9 +2080,9 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-attendance-teacher-ui.js": {
-    "mtime": 1795517190.5067687,
-    "seen": 1795522814.6921372,
-    "ast_hash": "51793c0b8b93270fc55bb18a6e49a122",
+    "mtime": 1795547179.6968064,
+    "seen": 1795548937.6148758,
+    "ast_hash": "908df5fbdf0825fbe0da2c91cad52b41",
     "semantic_hash": ""
   },
   "cloud/site/cloud-backup-ui.js": {
@@ -2104,15 +2104,15 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-class-points-ui.js": {
-    "mtime": 1795333716.5704253,
-    "seen": 1795482814.6765432,
-    "ast_hash": "0d362bf30c31029ecd596c8261694756",
+    "mtime": 1795547180.0708072,
+    "seen": 1795548937.6168823,
+    "ast_hash": "1b19cd43dcebf0db1debe619471be7b0",
     "semantic_hash": ""
   },
   "cloud/site/cloud-class-showcase-ui.js": {
-    "mtime": 1795393897.523221,
-    "seen": 1795482814.6765432,
-    "ast_hash": "66cef4043149d7d9e80523c5916e4474",
+    "mtime": 1795547180.5436645,
+    "seen": 1795548937.6168823,
+    "ast_hash": "011586d3926261595d753f30c0e1906f",
     "semantic_hash": ""
   },
   "cloud/site/cloud-classroom-diagnostics-ui.js": {
@@ -2128,9 +2128,9 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-external-links-ui.js": {
-    "mtime": 1795522077.4034646,
-    "seen": 1795522814.6931372,
-    "ast_hash": "da86e6e2ff002463f5116c638f08057a",
+    "mtime": 1795547180.8853343,
+    "seen": 1795548937.6168823,
+    "ast_hash": "18069cb3a5790177724d23ab4cb1c607",
     "semantic_hash": ""
   },
   "cloud/site/cloud-game-content-student.js": {
@@ -2164,15 +2164,15 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-interactive-materials-ui.js": {
-    "mtime": 1795517191.3706262,
-    "seen": 1795522814.6951394,
-    "ast_hash": "049ee322f48e9a6980d678afe135d023",
+    "mtime": 1795547181.5993223,
+    "seen": 1795548937.6193883,
+    "ast_hash": "a3befd3e4eb4807fc8791aee82cd4aaf",
     "semantic_hash": ""
   },
   "cloud/site/cloud-learning-ui.js": {
-    "mtime": 1795522078.3877256,
-    "seen": 1795522814.6951394,
-    "ast_hash": "62a04aa6ba5fce6671adcf98b856b54f",
+    "mtime": 1795547182.0997648,
+    "seen": 1795548937.6193883,
+    "ast_hash": "abc4e03bcf864003c0b0d7ed8a3c08b4",
     "semantic_hash": ""
   },
   "cloud/site/cloud-network-diagnostics-ui.js": {
@@ -2182,9 +2182,9 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-seating-ui.js": {
-    "mtime": 1795333716.7819755,
-    "seen": 1795482814.6765432,
-    "ast_hash": "f037d373df581a570f09417db56e85cc",
+    "mtime": 1795547182.3366976,
+    "seen": 1795548937.6193883,
+    "ast_hash": "2549a57e12246339b3cff46833c9f601",
     "semantic_hash": ""
   },
   "cloud/site/cloud-signup-ui.js": {
@@ -47389,9 +47389,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay-extra.js": {
-    "mtime": 1795517200.6977081,
-    "seen": 1795522816.894411,
-    "ast_hash": "795b4b0c2d18e3fcdac64d02e87812a4",
+    "mtime": 1795547185.2270699,
+    "seen": 1795548939.2038968,
+    "ast_hash": "b1213e2fa8d90b1822848f5f0bb6cc29",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay-foundation.js": {
@@ -47419,9 +47419,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay-stage3.js": {
-    "mtime": 1795227704.3790145,
-    "seen": 1795482814.76517,
-    "ast_hash": "94f2fe799192a6d8222135caaa2d4d13",
+    "mtime": 1795547185.8222446,
+    "seen": 1795548939.2038968,
+    "ast_hash": "30c52241852fed91225f89153acd159c",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay-stage4.js": {
@@ -47437,9 +47437,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.js": {
-    "mtime": 1795522081.810326,
-    "seen": 1795522816.894411,
-    "ast_hash": "f87174a0e8a32a6957fdad9c9b9b8c3f",
+    "mtime": 1795547187.1959965,
+    "seen": 1795548939.2038968,
+    "ast_hash": "bd4edc7a90de0ed1688553fb93a29e5a",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.js": {
@@ -54535,9 +54535,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.html": {
-    "mtime": 1795398717.9544082,
-    "seen": 1795482814.7758887,
-    "ast_hash": "1447cfe4700da8e54f156235a1910243",
+    "mtime": 1795547184.2522936,
+    "seen": 1795548939.5215461,
+    "ast_hash": "e81f2f84c9c92bd20f60b41750262929",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.html": {
@@ -129655,21 +129655,21 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/login-leaf.js": {
-    "mtime": 1794554028.7901175,
-    "seen": 1795482814.76517,
-    "ast_hash": "56e644988d2526fa353dd3b76deed8f9",
+    "mtime": 1795547187.7018805,
+    "seen": 1795548939.2038968,
+    "ast_hash": "9411b30a5653f2dbb2d5b0d9f3c74d96",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/meadow-scene.js": {
-    "mtime": 1795286921.2402186,
-    "seen": 1795482814.76517,
-    "ast_hash": "c7f2505237f148cede514be8e31fa14c",
+    "mtime": 1795547584.0713856,
+    "seen": 1795548939.2038968,
+    "ast_hash": "d023aeee77251e7c7613b4f1e521e1b5",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-meadow.js": {
-    "mtime": 1795286921.2534592,
-    "seen": 1795482814.7662566,
-    "ast_hash": "69f39b657dff40ca8f92f4e9eb4a2750",
+    "mtime": 1795547188.1922452,
+    "seen": 1795548939.2038968,
+    "ast_hash": "b0a5a5b3881f2d9f619f500d38026705",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/vendor/three/addons/math/ImprovedNoise.js": {
@@ -129865,9 +129865,9 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_meadow_reveal.js": {
-    "mtime": 1795380699.7326257,
-    "seen": 1795482814.7631593,
-    "ast_hash": "423472b20bc124eb379bd6da32b2b8ec",
+    "mtime": 1795547183.2290845,
+    "seen": 1795548939.1566436,
+    "ast_hash": "027d984a89de0587520f6e29de8b904e",
     "semantic_hash": ""
   },
   "docs/releases/RELEASE_NOTES_4.1.md": {
@@ -131713,9 +131713,9 @@
     "semantic_hash": ""
   },
   "docs/design/teacher-button-glass-plan-2026-11-23.md": {
-    "mtime": 1795465878.9893022,
-    "seen": 1795482814.768281,
-    "ast_hash": "1e661971ce4ee079242108006666e692",
+    "mtime": 1795547029.385414,
+    "seen": 1795548939.2992146,
+    "ast_hash": "e5ad106ee5fc1f2d6165d703e5219e83",
     "semantic_hash": ""
   },
   "docs/design/teacher-calendar-holidays-card-2026-11-22.md": {
@@ -131743,9 +131743,9 @@
     "semantic_hash": ""
   },
   "docs/design/teacher-login-leaf-motion-plan-2026-11-23.md": {
-    "mtime": 1795465879.2819486,
-    "seen": 1795482814.768281,
-    "ast_hash": "c4508ff6b127cc2c19683c299f9c80f4",
+    "mtime": 1795547600.7357035,
+    "seen": 1795548939.2992146,
+    "ast_hash": "9bee7abc7e6afade999f3c55b02a6ed1",
     "semantic_hash": ""
   },
   "docs/design/teacher-menu-m1-card-2026-11-24.md": {
@@ -133018,6 +133018,60 @@
     "mtime": 1795521461.4156923,
     "seen": 1795522817.2950046,
     "ast_hash": "bf6dc7e9f0511ca64b1bfc03efd1204b",
+    "semantic_hash": ""
+  },
+  "tests/test_login_leaf_motion.js": {
+    "mtime": 1795547182.4625134,
+    "seen": 1795548939.1421754,
+    "ast_hash": "e35b784f0253bee9cd5dc7f7b8f102ff",
+    "semantic_hash": ""
+  },
+  "tests/test_meadow_landing_path.js": {
+    "mtime": 1795547584.0347097,
+    "seen": 1795548939.1421754,
+    "ast_hash": "56097a33bbfee1c982bde4e55a2f84cc",
+    "semantic_hash": ""
+  },
+  "tests/test_teacher_glass_buttons.py": {
+    "mtime": 1795547182.8090582,
+    "seen": 1795548939.1566436,
+    "ast_hash": "5c0f9eca78041474bf714afb9a13b09b",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/login-leaf-scene.js": {
+    "mtime": 1795547187.2805452,
+    "seen": 1795548939.2038968,
+    "ast_hash": "0ecec32c91c346782e1f80972901b8b4",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/meadow-landing-path.js": {
+    "mtime": 1795547187.738381,
+    "seen": 1795548939.2038968,
+    "ast_hash": "61028258408e3983cf0973c3f7b38e47",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-button-glass-card-2026-11-25.md": {
+    "mtime": 1795542253.5465834,
+    "seen": 1795548939.2992146,
+    "ast_hash": "73ddd80850c00036806386edc369a2ea",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-login-leaf-2d-card-2026-11-25.md": {
+    "mtime": 1795542864.4664793,
+    "seen": 1795548939.2992146,
+    "ast_hash": "54e93094b0c0590ea73ca3f8b9f14ea7",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-login-leaf-3d-card-2026-11-25.md": {
+    "mtime": 1795543854.455901,
+    "seen": 1795548939.2992146,
+    "ast_hash": "2bfdaeaa594cae9b32ba4d82da9fc058",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-login-leaf-far-trees-card-2026-11-25.md": {
+    "mtime": 1795547371.887357,
+    "seen": 1795548939.2992146,
+    "ast_hash": "3e558a67c567b70eaf1d2e2022e5d319",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
