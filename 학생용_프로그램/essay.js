@@ -7224,8 +7224,12 @@ function startTeacherLoginLeaf(form){
   const host=form.closest('.login-panel-inner');
   if(!host)return null;
   if(typeof TeacherMeadow!=='undefined')TeacherMeadow.preload();
+  // 3D 연출을 할 때만(오늘 첫 로그인, 움직임 줄이기·고대비 아님, WebGL 가능) 잎이 나가며 1.5배까지 커져
+  // 3D 클로즈업 잎과 크기를 맞춘다. 아니면 1(지금과 같다).
+  const exitScale=typeof TeacherMeadow!=='undefined'&&TeacherMeadow.introDue?.()===true?1.5:1;
   return LoginLeaf.start({
     host,
+    exitScale,
     onRetry:()=>{const field=form.querySelector('input[name="password"]');field?.select?.();field?.focus?.();},
     onForgot:()=>{const details=$('recovery-form')?.closest?.('details');if(details){details.open=true;details.querySelector('summary')?.focus?.();}},
     onResubmit:()=>form.requestSubmit?.(),
@@ -7234,10 +7238,13 @@ function startTeacherLoginLeaf(form){
 // 같은 날 두 번째 로그인부터는 연출 없이 대시보드 자료가 준비되는 대로 화면을 넘기고, 들판은 대시보드 뒤에서 서서히 나타난다(teacher-meadow.js introDue).
 function teacherIntroSkipped(){return typeof TeacherMeadow==='undefined'||TeacherMeadow.introDue?.()===false;}
 async function playTeacherLoginSuccess(leaf,state){
-  await leaf.success();
+  // 2D 잎이 거의 다 나간 때 3D 장면을 먼저 띄운다: 3D 잎이 들어오는 데 0.45초쯤 걸려,
+  // 2D 잎이 나간 직후 바로 들어온다(잎 없는 시간 0.1초 안팎).
+  let early=null;
+  await leaf.success({onExitNear:()=>{if(!state?.cancelled&&typeof TeacherMeadow!=='undefined')early=TeacherMeadow.play();}});
   // 카드가 커지는 사이 로그인 뒤 단계에서 오류가 나 취소됐으면 3D 장면을 띄우지 않는다
   if(state?.cancelled)return {reveal:Promise.resolve(),leaf};
-  const intro=typeof TeacherMeadow!=='undefined'?TeacherMeadow.play():{reveal:Promise.resolve()};
+  const intro=early||(typeof TeacherMeadow!=='undefined'?TeacherMeadow.play():{reveal:Promise.resolve()});
   return {...intro,leaf};
 }
 // 학생 로그인: 정사각형이 결과 창(초록 ✓ / 빨강 ✕)으로 바뀌고, 성공하면 시작 타일이 모여든다(student-launch.js).

@@ -6,6 +6,8 @@
  * 쓰는 법
  *   const run = LoginLeaf.start({ host: 로그인카드, onRetry, onForgot, onResubmit });
  *   await run.success();   // 잎이 빠져나가고 로그인 카드가 화면 가득 커진다 → 다음 장면을 깔고
+ *   run.success({ onExitNear }): 잎이 거의 다 나간 때(나가기 시작 0.65초 뒤) 한 번 부른다.
+ *                          3D 장면을 미리 띄워 잎 없는 시간을 줄인다.
  *   run.close();           // 카드를 원래대로 되돌린다
  *   또는 await run.fail(error);  // 카드 안에서 잎이 시들어 떨어지고 안내 + 버튼 두 개.
  *                                // "다시 입력하기"를 누르면 카드가 로그인 입력 화면으로 돌아온다.
@@ -35,9 +37,10 @@
     + '<path d="M20 55 L20 9 M20 40 L27 31 M20 40 L13 31 M20 28 L26 20 M20 28 L14 20" class="leaf-login-vein"/>'
     + '</svg>';
 
-  // 초록 → 노랑 → 갈색
+  // 초록 → 노랑 → 갈색. 처음 초록은 3D 들판의 내 잎 색(meadow-scene.js leafTextures hero: #79c23f → #4e962a)에
+  // 가깝게 맞춰, 성공 뒤 잎이 바뀐 듯 보이지 않게 한다.
   const COLORS = [
-    [[94, 214, 140], [38, 150, 88]],
+    [[128, 200, 72], [74, 146, 40]],
     [[234, 200, 78], [196, 152, 44]],
     [[160, 108, 60], [104, 70, 38]],
   ];
@@ -78,6 +81,8 @@
   const EXIT_RUN_S = 0.72;    // 예비 동작 뒤 나가는 시간(초)
   const EXIT_DONE_S = 0.9;    // 이 시각 이후 잎이 화면 밖이면 나가기가 끝난 것
   const EXIT_LIMIT_S = 1.6;   // 어떤 경우에도 나가기는 이 시각에 끝난다
+  // 나가기 시작 뒤 이 시각에 onExitNear 를 부른다: 3D 장면이 먼저 떠오르기 시작해 잎이 나간 직후 3D 잎이 들어온다(LEAF-5)
+  const EXIT_NEAR_S = 0.65;
   const FALL_DONE_S = 1.97;   // 멈칫 0.32 + 떨어짐 1.35 + 앉아 쉬기 0.3
 
   /** 감쇠 스프링 한 걸음(8ms 이하로 나눠 적분). p, v를 그 자리에서 바꾼다. */
@@ -316,6 +321,7 @@
     let sceneAnims = [];
     let sceneFlow = -1;
     let sceneStill = false; // 배경 흐름을 멈췄는가 (실패 뒤, 성공해 카드가 덮인 뒤)
+    let exitNear = null; // success({ onExitNear }) 로 받은 콜백(한 번만 부른다)
 
     // ---- 상태 ----
     let flight = null; // 비행 중인 잎(still이면 없다)
@@ -418,7 +424,18 @@
         if (scene && !scene.classList.contains('is-wilted')) scene.classList.add('is-wilted');
         if (flight.scroll === 0) sceneStill = true; // 풍경이 멈추면 작은 움직임(초롱·새·갈대)도 함께 멈춘다
       }
-      if (phase === 'exit' && flight.exitDone) { phase = 'done'; finishPhase?.(); return; }
+      if (phase === 'exit' && exitNear && flight.pt >= EXIT_NEAR_S) {
+        const near = exitNear;
+        exitNear = null;
+        try { near(); } catch (error) { console.warn('onExitNear 를 실행하지 못했습니다.', error); }
+      }
+      if (phase === 'exit' && flight.exitDone) {
+        // 2D 잎이 화면 밖으로 나간 때(3D 잎이 보이기까지 시간 재기)
+        try { performance.mark('tg-leaf-2d-out'); } catch (_) { /* 표시를 못 남겨도 연출은 그대로 */ }
+        phase = 'done';
+        finishPhase?.();
+        return;
+      }
       if (phase === 'fall' && flight.fallDone) {
         phase = 'done';
         const o = flight.out;
@@ -553,13 +570,14 @@
       host,
       /** 성공: 잎이 오른쪽 위로 빠져나가고 큰 카드가 남은 여백을 채우며 빛이 번진다. 잎이 나가고 카드가 화면을 덮으면 resolve.
        *  카드는 화면을 덮은 채로 남는다 (다음 장면을 까는 동안). 치우는 것은 run.close(). */
-      async success() {
+      async success(successOpts = {}) {
         await waitMin();
         if (closed) return;
         clearTimeout(slowTimer);
         slow.hidden = true;
         status.textContent = '로그인했어요';
         if (still) { leaf.remove(); return; }
+        exitNear = typeof successOpts?.onExitNear === 'function' ? successOpts.onExitNear : null;
         const exit = runPhase('exit');
         await wait(120);
         if (closed) return;

@@ -203,7 +203,7 @@ test('retry, forgot, resubmit and Esc all go through leave(): shrink, then close
 
 test('success() keeps the card covering the screen; only close() puts it back', () => {
   const src = read('학생용_프로그램/login-leaf.js');
-  const success = src.slice(src.indexOf('async success()'), src.indexOf('async fail('));
+  const success = src.slice(src.indexOf('async success('), src.indexOf('async fail('));
   assert.ok(success.includes("top: '0px', left: '0px', width: '100vw', height: '100vh', borderRadius: '0'"));
   assert.ok(success.includes("host.classList.add('is-expanding')"));
   assert.ok(!success.includes('close()'));
@@ -325,4 +325,105 @@ test('big card hides floating switches through a body class and a scrim, both re
   assert.ok(src.includes("scrim?.classList.add('is-leaving')"));
   assert.ok(/body\[data-role="teacher"\]\.leaf-login-big :is\(#theme-toggle[^)]*\) \{ visibility: hidden; \}/.test(css));
   assert.ok(/\.leaf-login-scrim \{[^}]*position: fixed; inset: 0; z-index: 1090/.test(css));
+});
+
+// ---- LEAF-5: 2D 잎에서 3D 잎으로 잇기 ----
+test('2D exit: onExitNear (0.65s after the exit starts) comes before the leaf is gone, and the leaf leaves in about a second', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  const near = Number(/const EXIT_NEAR_S = ([\d.]+);/.exec(src)[1]);
+  const f = newFlight({ exitScale: 1.5 });
+  run(f, 2.5);
+  T.beginExit(f);
+  let nearAt = null, goneAt = null;
+  for (let i = 0; i < 200 && goneAt === null; i++) {
+    T.stepFlight(f, DT, box);
+    if (nearAt === null && f.pt >= near) nearAt = f.pt;
+    if (f.exitDone) goneAt = f.pt;
+  }
+  assert.ok(nearAt !== null && goneAt !== null && nearAt < goneAt, `near ${nearAt}, gone ${goneAt}`);
+  assert.ok(goneAt > 0.85 && goneAt < 1.3, `the 2D leaf is gone ${goneAt}s after the exit starts`);
+  // 3D 잎은 장면이 떠오르기 시작한 뒤 0.45초쯤에 화면에 들어온다(test_meadow_landing_path.js) → 나간 직후(0.35초 이하)에 들어온다
+  const enterAfterNear = 0.45;
+  assert.ok(near + enterAfterNear - goneAt <= 0.35, `gap ${(near + enterAfterNear - goneAt).toFixed(2)}s`);
+  assert.ok(near + enterAfterNear - goneAt > -0.35, 'and the 3D leaf does not come long before the 2D leaf is gone');
+});
+
+test('success({ onExitNear }) is wired once, only for the exit phase, and a throwing callback does not stop the exit', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  assert.ok(src.includes("exitNear = typeof successOpts?.onExitNear === 'function' ? successOpts.onExitNear : null;"));
+  assert.ok(/if \(phase === 'exit' && exitNear && flight\.pt >= EXIT_NEAR_S\) \{\s*const near = exitNear;\s*exitNear = null;\s*try \{ near\(\); \}/.test(src));
+  assert.ok(src.includes("performance.mark('tg-leaf-2d-out')"));
+  const scene = read('학생용_프로그램/meadow-scene.js');
+  assert.ok(scene.includes("performance.mark('tg-leaf-3d-in')"));
+});
+
+test('2D leaf green is close to the 3D hero leaf green (#79c23f to #4e962a), withered colors stay', () => {
+  const src = read('학생용_프로그램/login-leaf.js');
+  const m = /const COLORS = \[\s*\[\[(\d+), (\d+), (\d+)\], \[(\d+), (\d+), (\d+)\]\],\s*\[\[234, 200, 78\], \[196, 152, 44\]\],\s*\[\[160, 108, 60\], \[104, 70, 38\]\],\s*\];/.exec(src);
+  assert.ok(m, 'yellow and brown rows are unchanged');
+  const a = m.slice(1, 4).map(Number), b = m.slice(4, 7).map(Number);
+  const d = (x, y) => Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+  assert.ok(d(a, [121, 194, 63]) < 25, `top ${a}`);
+  assert.ok(d(b, [78, 150, 42]) < 25, `bottom ${b}`);
+});
+
+function pickFunction(source, name) {
+  const start = source.indexOf(name);
+  assert.ok(start >= 0, `${name} found`);
+  let depth = 0, i = source.indexOf('{', start);
+  for (let j = i; j < source.length; j++) {
+    if (source[j] === '{') depth++;
+    else if (source[j] === '}' && --depth === 0) return source.slice(start, j + 1);
+  }
+  throw new Error('unbalanced');
+}
+
+test('essay.js startTeacherLoginLeaf: exitScale 1.5 only when the 3D intro is due, otherwise 1', () => {
+  const essay = read('학생용_프로그램/essay.js');
+  const fn = pickFunction(essay, 'function startTeacherLoginLeaf(form)');
+  for (const [meadow, want] of [[{ introDue: () => true, preload() {} }, 1.5], [{ introDue: () => false, preload() {} }, 1], [{ preload() {} }, 1], [undefined, 1]]) {
+    let seen = null;
+    const form = { closest: () => ({}), querySelector: () => null };
+    const make = new Function('role', 'LoginLeaf', 'TeacherMeadow', '$', `${fn}\nreturn startTeacherLoginLeaf;`);
+    const start = make('teacher', { start: (o) => { seen = o; return {}; } }, meadow, () => null);
+    start(form);
+    assert.equal(seen.exitScale, want, JSON.stringify(Object.keys(meadow || {})));
+  }
+});
+
+test('essay.js playTeacherLoginSuccess: starts the 3D scene when the 2D leaf is almost gone, once, and still works without that call', async () => {
+  const essay = read('학생용_프로그램/essay.js');
+  const fn = pickFunction(essay, 'async function playTeacherLoginSuccess(leaf,state)');
+  const build = (meadow) => new Function('TeacherMeadow', `${fn}\nreturn playTeacherLoginSuccess;`)(meadow);
+  const handle = () => ({ reveal: Promise.resolve('r'), toBackground() {} });
+
+  // 1. 잎이 거의 나간 때 장면이 먼저 시작된다 → 성공이 끝난 뒤 다시 시작하지 않는다
+  let plays = 0, order = [];
+  const meadow = { play() { plays++; order.push('play'); return handle(); } };
+  const leaf = { success: async (o) => { order.push('exiting'); o.onExitNear(); order.push('exited'); } };
+  const r = await build(meadow)(leaf, { cancelled: false });
+  assert.deepEqual(order, ['exiting', 'play', 'exited']);
+  assert.equal(plays, 1);
+  assert.equal(await r.reveal, 'r');
+  assert.equal(r.leaf, leaf);
+
+  // 2. 움직임 줄이기 등으로 onExitNear 가 불리지 않으면 지금처럼 성공 뒤에 시작한다
+  plays = 0;
+  const still = { success: async () => {} };
+  await build({ play() { plays++; return handle(); } })(still, { cancelled: false });
+  assert.equal(plays, 1);
+
+  // 3. 이미 취소됐으면 시작하지 않는다 / 시작한 뒤 취소돼도 결과는 막힘 없이 돌려준다
+  plays = 0;
+  const cancelledFirst = { cancelled: true };
+  await build({ play() { plays++; return handle(); } })({ success: async (o) => { o.onExitNear(); } }, cancelledFirst);
+  assert.equal(plays, 0);
+  const late = { cancelled: false };
+  const rr = await build({ play() { plays++; return handle(); } })({ success: async (o) => { o.onExitNear(); late.cancelled = true; } }, late);
+  assert.equal(plays, 1);
+  assert.equal(await rr.reveal, undefined, 'a cancelled login releases the waiting view');
+
+  // 4. TeacherMeadow 가 없으면 곧바로 풀린다
+  const none = await build(undefined)({ success: async (o) => { o.onExitNear(); } }, { cancelled: false });
+  assert.equal(await none.reveal, undefined);
 });
