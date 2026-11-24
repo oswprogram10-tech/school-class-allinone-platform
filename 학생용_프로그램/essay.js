@@ -1117,17 +1117,26 @@ async function navigateTo(href){
 const TEACHER_URL_VIEWS = {
   inquiry: {utility:'inquiry', group:'수업 자료', label:'함께 탐구실', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowInquiryTeacher)},
   // 온라인에서 cloud-vote-ui.js가 실려 있을 때만 열린다. 교실 서버(LAN)에서는 무시한다.
-  vote: {utility:'vote', group:'수업', label:'익명 투표·룰렛', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowVoteUi)}
+  vote: {utility:'vote', group:'수업', label:'익명 투표·룰렛', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowVoteUi)},
+  // 문제은행은 유틸리티가 아니라 화면이다. 게임 문항 세트 화면이 '문제은행에서 만들기'로 보내 준다.
+  problems: {screen:'problems', label:'문제은행·출제', ready:() => true}
 };
+// 게임 문항 세트 화면에서 왔을 때만 값이 있다. 문제은행 맨 위에 돌아가기 띠를 둔다. 페이지를 새로 열면 없어진다.
+let gameContentReturn = null;
 function parseTeacherViewParam(search){
   let params;
   try { params = new URLSearchParams(search || ''); } catch { return null; }
   const view = params.get('view') || '';
   if(!Object.prototype.hasOwnProperty.call(TEACHER_URL_VIEWS, view)) return null;
   const id = params.get('activity_id') || '';
+  const from = view === 'problems' && params.get('from') === 'game-content' ? 'game-content' : '';
+  const room = params.get('class_id') || '';
   params.delete('view'); params.delete('activity_id');
+  if(view === 'problems'){ params.delete('from'); params.delete('class_id'); }
   const rest = params.toString();
-  return {view, activityId: /^[A-Za-z0-9_-]+$/.test(id) ? id : '', rest: rest ? '?' + rest : ''};
+  const found = {view, activityId: /^[A-Za-z0-9_-]+$/.test(id) ? id : '', rest: rest ? '?' + rest : ''};
+  if(view === 'problems'){ found.from = from; found.classId = /^[A-Za-z0-9_-]{1,128}$/.test(room) ? room : ''; }
+  return found;
 }
 // 교사 로그인 뒤 첫 화면을 고를 때 한 번 읽고, 처리하면 주소에서 지운다.
 function consumeTeacherViewParam(){
@@ -1142,6 +1151,11 @@ let inquiryStartActivityId = '';
 async function openRequestedTeacherView(request){
   const target = request && TEACHER_URL_VIEWS[request.view];
   if(!target || !target.ready()) return;
+  if(target.screen){
+    if(request.from === 'game-content') gameContentReturn = {classId: request.classId || ''};
+    if(request.classId && Array.isArray(classes) && classes.some(room => room && room.id === request.classId)) setClassId(request.classId);
+    return openTeacherView(target.label, target.screen);
+  }
   inquiryStartActivityId = request.view === 'inquiry' ? request.activityId : '';
   try { await openUtilityPanel(target.utility, target.group, target.label); }
   finally { inquiryStartActivityId = ''; }
@@ -3824,7 +3838,20 @@ async function classView(parent) {
   if(ownRoom)await classManageCard(ownRoom);
   coteacherSharedClasses(parent);
 }
+function gameContentReturnUrl(){
+  const room = gameContentReturn && /^[A-Za-z0-9_-]{1,128}$/.test(gameContentReturn.classId || '') ? '?class_id=' + encodeURIComponent(gameContentReturn.classId) : '';
+  return (isCloudMode() ? '/game-content-teacher.html' : 'game-content.html') + room;
+}
+function drawGameContentReturnBanner(parent){
+  if(!gameContentReturn) return;
+  const banner = el('div', null, {className:'coteacher-banner game-content-return-banner', role:'status'});
+  add(banner, el('p', '게임 문항 세트에 쓸 문항을 만드는 중이에요. 자동 채점 문항(선택형·OX·단답형 등)을 만든 뒤 돌아가세요.'),
+    button('문항 세트로 돌아가기', () => { const url = gameContentReturnUrl(); gameContentReturn = null; return navigateTo(url); }, true),
+    button('닫기', () => { gameContentReturn = null; banner.remove(); }, true));
+  parent.append(banner);
+}
 async function problemView(parent) {
+  drawGameContentReturnBanner(parent);
   const drafts=await api('drafts');
   const templates=await api('library?kind=rubric');
   const list=card(parent,'문제은행'),filterBar=el('div',null,{className:'problem-filters'});
