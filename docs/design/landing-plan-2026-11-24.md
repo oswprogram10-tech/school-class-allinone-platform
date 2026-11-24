@@ -343,6 +343,41 @@ LAND-1과 LAND-2는 한 에이전트가 차례로 하고 **카드마다 커밋 �
 - ④ 화면에 '자세히 보기' 링크(`data-guide="activities"`)를 넣는다.
 - 확인: 1440×900·390×844에서 ④ 화면 사진(모양이 게임 패드로 읽히는지), 7개 화면 차례로 넘기기, 점 7개, 위 막대 이동 링크가 맞는 화면으로 감. 1024×768에서 위 막대 링크 4개 + 버튼이 한 줄에 들어감. 화면 녹화는 하지 않는다(연출 카드가 아니다).
 
+#### LAND-5 구현 결정 (Opus, 2026-11-24)
+LAND-1·2·4 커밋 위(`6d12a274`)에서 이어 한다. 지금은 화면 6개, 3D 모델 5개(`MODELS = [hero, paper, laptop, school, tree]`), 흩어진 화면은 `sets.splice(1, 0, scatter)`로 끼워진다.
+
+**1. 화면 넣기**
+- 과제·채점 `section` 바로 뒤에 새 `section.page` (`data-side="left"`, `aria-label="수업 활동"`): h2 `함께 생각하고,<br>함께 놉니다.`, label `수업 활동·게임`, lede는 '화면별 문구' 표, 끝에 `<a class="ghost guide-link" data-guide="activities" href="/guide.html#activities" hidden>자세히 보기 →</a>`.
+- 뒤 화면 글 쪽을 번갈아 맞춘다: 오프라인 제출 `data-side="left"` → `"right"`, 학교·보호자 `"right"` → `"left"`.
+- 위 막대: '과제·채점'(`data-go="2"`) 뒤에 `<a href="#" data-go="3">수업 활동</a>`, 오프라인 제출 `data-go="4"`, 학교·보호자 `data-go="5"`. 1024px에서 막대가 한 줄에 들어가지 않으면 `nav` `gap`을 26px → 20px로 줄인다.
+- 점 단추는 `pages`에서 저절로 7개가 된다. 다른 곳에 화면 수(6)를 박아 둔 코드가 없는지 찾아본다.
+
+**2. STAGE (7개)**: 
+```js
+{x: 0.50, s:1.00, dim:1},              // 0 첫 화면
+{x: 0.00, s:1.00, dim:0.6, free:1},    // 1 흩어짐
+{x:-0.56, s:1.22, dim:1},              // 2 과제·채점 (글 오른쪽)
+{x: 0.50, s:1.05, dim:1},              // 3 수업 활동 (글 왼쪽) — 새
+{x:-0.52, s:1.05, dim:1},              // 4 오프라인 제출 (글 오른쪽으로 바뀜)
+{x: 0.50, s:1.05, dim:1},              // 5 학교·보호자 (글 왼쪽으로 바뀜)
+{x: 0.00, s:1.30, dim:0.3},            // 6 시작하기
+```
+
+**3. 모델 순서와 자세**: `MODELS = [heroModel, paperModel, gamepadModel, laptopModel, schoolModel, treeModel]`. 노트북과 학교는 화면 반대쪽으로 옮겨졌으므로 앞면이 다시 글 쪽을 보게 y 부호를 뒤집는다: 노트북 `(0.32, +0.5)`, 학교 `(0.12, −0.45)`. 게임 패드 `(0.35, −0.4)`(오른쪽에 놓여 글이 있는 왼쪽을 본다). 사진을 보고 반대면 y 부호만 바꾼다.
+
+**4. `gamepadModel`** (단위·좌표는 다른 모델과 같다)
+- 몸통 윤곽 `THREE.Shape`: `moveTo(-1.0, 0.75)` → `lineTo(1.0, 0.75)` → `quadraticCurveTo(1.7, 0.75, 1.7, 0.05)` → `quadraticCurveTo(1.75, -0.85, 1.25, -0.85)` → `quadraticCurveTo(0.9, -0.85, 0.65, -0.35)` → `lineTo(-0.65, -0.35)` → `quadraticCurveTo(-0.9, -0.85, -1.25, -0.85)` → `quadraticCurveTo(-1.75, -0.85, -1.7, 0.05)` → `quadraticCurveTo(-1.7, 0.75, -1.0, 0.75)`.
+  `ExtrudeGeometry(shape, {depth:0.45, bevelEnabled:true, bevelThickness:0.12, bevelSize:0.1, bevelSegments:3, curveSegments:16})`, `translate(0, -0.55, -0.225)`. 높이 색.
+- 십자 버튼: `BoxGeometry(0.6, 0.2, 0.12)`와 `BoxGeometry(0.2, 0.6, 0.12)`, 가운데 `(-0.95, -0.5, 0.36)`. `pal:'spark'`, boost 2.
+- 둥근 버튼 둘: `CylinderGeometry(0.16, 0.16, 0.12, 20).rotateX(π/2)`, `(0.8, -0.38, 0.36)` `pal:'green'`, `(1.15, -0.65, 0.36)` `pal:'deep'`, 각 boost 2.
+- 말풍선: 둥근 사각형(가로 1.3, 세로 0.8, 모서리 0.25) + 왼쪽 아래 꼬리 삼각형을 한 `Shape`로, `ExtrudeGeometry(depth 0.12, bevelEnabled:true, bevelThickness:0.04, bevelSize:0.04, bevelSegments:2)`. 위치: 몸통 오른쪽 위, 가운데 `(0.9, 1.0, 0)` 근처(몸통과 0.2 이상 떨어지게). `pal:'white'`, `sway:1`, boost 1.0.
+- 굽힌 뒤 가로 ≤ 4.4, 세로 ≤ 4.2. 넘으면 `MODEL_POSE` 세 번째 값(크기)으로 줄인다.
+
+**5. 확인** (`tmp/cap.cjs`의 `shots <w> <h> <prefix> <name:holdT:screen>` 사용. 이제 촬영 뒤 자기 Edge를 `tmp/kill-edge.ps1`로 확실히 끈다)
+- 사진 `docs/ui-screens/LAND-5/`: `gamepad-1440-center.png`, `gamepad-1440-left.png`, `gamepad-390-center.png`, `offline-1440-center.png`, `school-1440-center.png`(옮겨진 두 화면이 글 반대편에 놓이고 앞면이 글을 보는지), `nav-1024x768.png`(첫 화면 위 막대).
+- 숫자 확인: 점 단추 7개, `data-go` 링크 4개가 각각 맞는 `section`을 켬(`aria-label` 비교), 각 화면에서 모양이 화면 안(좌우 60px 이상 여백), 콘솔 오류 없음, 390 가로 스크롤 없음.
+- `python -m pytest tests/test_school_applications_public.py -q` 한 번.
+
 ## 검증 (세 카드 공통)
 - 방식: 고친 부분 사진만(`faster-card-verification`). 연출이 바뀌는 LAND-3·4·5는 넘기기 동작을 직접 확인하고, LAND-3·4는 짧은 녹화를 남긴다.
 - 시험: `python -m pytest tests/test_school_applications_public.py -q`, 그리고 병합 전에 빠른 확인 묶음.
