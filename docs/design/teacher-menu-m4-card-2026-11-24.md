@@ -80,6 +80,12 @@
   - 일반 과제 탭 안에서 다시 그릴 때는 `generalTasksView(panel)`을 직접 부르므로(3번) 일반 과제 탭에 머문다.
 - 채점 화면(`openReport`)은 평가 과제 탭의 내용 칸 안에 그려진다. 탭 줄은 그 위에 남는다. 이 상태에서 '일반 과제' 탭을 누르면 `render()`를 거쳐 정리된 뒤 넘어간다. 채점 화면을 더 고치지 않는다.
 
+### 2-1. 탭 줄을 다시 쓸 수 있는 함수로 (구현을 맡길 때 더함)
+- `essay.js`에 `teacherTabs(parent, {label, tabs:[{id,label}], selected, onSelect, aside})`를 만든다. 돌려주는 값은 `{bar, panel, focusSelected}`다. 다음 카드 M5가 같은 탭을 쓴다.
+- `parent`에 줄 하나(`div.teacher-tabs-row`)와 내용 칸(`div.teacher-tabpanel`)을 차례로 붙인다. 줄 안에 탭 묶음(`div.teacher-tabs`)과 `aside`(없어도 된다)를 둔다.
+- 클릭과 ← → Home End는 옮겨 갈 탭의 id로 `onSelect(id)`를 부르기만 한다. 다시 그리는 일은 부르는 쪽이 한다.
+- `assignmentHubView`는 이 함수로 만든다. '종이 카드로 모으기 (시험 중)' 버튼은 `aside`로 넘긴다.
+
 ### 3. `generalTasksView`를 둘로 나누기 (`essay-extra.js`)
 - `generalTasksView(parent)`는 **일반 과제 절반만** 그린다(783~845행의 만들기 폼, 목록, 학생별 확인 창). 이 절반 안에서 다시 그릴 때는 지금처럼 `generalTasksView(parent)`를 부른다.
 - 새 함수 `announcementsView(parent)`는 **알림장 절반만** 그린다(847~888행의 작성 폼, 목록, 확인한 학생 명단). 이 절반 안에서 다시 그릴 때는 `announcementsView(parent)`를 부른다.
