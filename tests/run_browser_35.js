@@ -326,7 +326,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await json(setupContext,'login-measurement',{elapsed_ms:6500});setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.document.login_target_seconds,3);assert.equal(setupState.measurements.personal_target_met,false);assert.equal(setupState.measurements.standard_three_seconds_met,false);
     assert.equal((await json(teacherContext,'teacher-setup')).document.login_target_seconds,3);
     const privateAI=await json(setupContext,'ai-settings');assert.equal(privateAI.has_key,true);assert.equal(privateAI.enabled,false);assert(!JSON.stringify(privateAI).includes('sk-synthetic-browser-key-not-real'));assert.equal((await json(teacherContext,'ai-settings')).has_key,false);
-    await setupPage.reload();await setupPage.getByRole('heading',{name:'프로그램 전체 현황',exact:true}).waitFor();await openTeacherMenuItem(setupPage,'설정','운영 준비·학교 확인');await setupPage.getByRole('heading',{name:'내 운영 설정',exact:true}).waitFor();
+    await setupPage.reload();await setupPage.getByRole('heading',{name:'프로그램 전체 현황',exact:true}).waitFor();await openTeacherMenuItem(setupPage,'설정','계정·데이터·백업');await setupPage.getByRole('button',{name:'내 운영 설정 열기',exact:true}).click();await setupPage.getByRole('heading',{name:'내 운영 설정',exact:true}).waitFor();
     assert.equal(await setupPage.locator('input[name=device_phone]').inputValue(),'1');
     await setupPage.screenshot({path:path.join(out,'teacher-first-run-settings.png'),fullPage:true});await setupContext.close();
     report.stages.push('new account auto-login, private onboarding and encrypted personal OpenAI key, policy draft and personal versus standard timing (no real AI calls)');

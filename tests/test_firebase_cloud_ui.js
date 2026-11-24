@@ -585,6 +585,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('retention-policy',{class_id:'c1',status:'unconfigured',retention_days:null,backup_rule:'separate_locked_bucket_required'});
     // AI providers and retention/deletion moved to 설정 → 계정·데이터·백업.
     h.set('policy',{approved:true});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
+    // MENU-M7: the account screen reads notifications/settings (action name 'settings') online.
+    h.set('settings',{push_enabled:false,push_subscription_count:0,email_digest_enabled:false,email_verified:false,email_masked:''});
     await h.run('recordsView(mount)');await tick();
     assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|AI 연결 설정/);assert.equal((h.mount.textContent.match(/AI 연결 상태/g)||[]).length,1);assert.match(h.mount.textContent,/AI 연결 키는 여기에서만 넣고 바꿉니다\./);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
     assert.equal(h.field('ret_days').value,'');

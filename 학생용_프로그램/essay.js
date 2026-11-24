@@ -201,7 +201,7 @@ const teacherViewMeta = {
   foundation:['우리 반','수업 운영 기록'],
   statistics:['기록·분석','학습 분석'],
   stage4:['기록·분석','성장 기록·생기부'],
-  setup:['설정','운영 준비·학교 확인'],
+  setup:['설정','처음 설정'],
   records:['설정','계정·데이터·백업'],
   'view-settings':['설정','화면 맞춤·접근성']
 };
@@ -209,7 +209,15 @@ function isCloudMode(){ return window.THINK_GROW_CLOUD === true; }
 function setNavContext(group,label){ navContext = {group,label}; }
 function setNavContextForView(view){
   const meta = teacherViewMeta[view] || teacherViewMeta.dashboard;
-  setNavContext(meta[0], meta[1]);
+  // MENU-M7: once setup is finished the same screen is called '내 운영 설정'.
+  setNavContext(meta[0], view === 'setup' && typeof teacherSetupDone === 'function' && teacherSetupDone() ? '내 운영 설정' : meta[1]);
+}
+// MENU-M7: has the teacher finished the first setup? Unknown counts as not finished, so the
+// menu keeps showing '처음 설정'. Online, the school checks must also be done.
+function teacherSetupDone(){
+  const setup = typeof teacherSetup === 'undefined' ? null : teacherSetup;
+  if(!setup || setup.completed !== true) return false;
+  return !(setup.cloud && setup.cloud.data_access_allowed === false);
 }
 // Base items. Cloud modules wrap teacherNavGroups() and push their own items into
 // 'learn' (or 'live'/'settings'); arrangeTeacherNav() then files every item, theirs
@@ -257,9 +265,8 @@ function teacherNavGroups(){
       {view:'stage4', label:'성장 기록·생기부', description:'성장 기록 모아 생기부 문안 쓰기'}
     ]},
     { id:'settings', label:'설정', items:[
-      {view:'setup', label:'운영 준비·학교 확인', description:'처음 한 번: 기기·학교망·AI 계정 점검'},
-      {view:'records', label:'계정·데이터·백업', description:'계정 인증, AI 연결, 백업과 변경 이력'},
-      ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
+      ...(typeof teacherSetupDone === 'function' && teacherSetupDone() ? [] : [{view:'setup', label:'처음 설정', description:'학교·개인정보·AI 설정을 한 번 마치기'}]),
+      {view:'records', label:'계정·데이터·백업', description:'계정 인증, 알림, AI 연결, 백업'},
       {utility:'settings', label:'화면 맞춤·접근성', description:'글자 크기·고대비·줄 간격 바꾸기'}
     ]}
   ];
@@ -276,7 +283,7 @@ const TEACHER_NAV_LAYOUT = {
   prepare:['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:interactive-materials','u:external-links','/apps.html'],
   class:['classes','u:seating','u:guardian-sharing','u:attendance','u:wellbeing','u:points','u:class-showcase','foundation'],
   records:['statistics','stage4'],
-  settings:['setup','records','/notifications.html','u:settings']
+  settings:['setup','records','u:settings']
 };
 // Step numbers for the '수업 자료' group, in preparation order.
 const TEACHER_NAV_STEPS = { curriculum:1, problems:2, 'u:inquiry':3 };
@@ -2255,7 +2262,7 @@ const TEACHER_HERO_COPY = {
   prepare:'교육과정 자료, 문항, 탐구 활동과 수업 설계를 순서대로 준비해요.',
   class:'학생 명단과 접속 코드, 보호자 연결, 출결과 마음 체크인을 관리해요.',
   records:'학습 결과와 성장 기록을 모아 생기부 문안까지 정리해요.',
-  settings:'계정·AI 연결·백업과 학교 운영 준비 상태를 한곳에서 정해요.'
+  settings:'계정과 알림, AI 연결, 백업을 한곳에서 정해요.'
 };
 function teacherHeroOpen(item, group){
   if(item.href) return navigateTo(item.href);
@@ -2326,7 +2333,7 @@ function teacherSiteHero(parent){
       prepare:[['문제은행 문항', stats.problems === null || stats.problems === undefined ? '—' : number(stats.problems) + '개']],
       class:[['접근 가능한 학급', number(stats.classes) + '개'], ['고유 학생', known ? number(stats.students) + '명' : '확인 중']],
       records:[['마감된 과제', number(stats.closed) + '개'], ['진행 중 과제', number(stats.active) + '개']],
-      settings:[['운영 준비', stats.setupDone ? '완료' : '이어서 하기']]
+      settings:[['처음 설정', stats.setupDone ? '완료' : '이어서 하기']]
     })[group.id] || [['메뉴', number(group.items.length) + '개']];
   }
   function paintWindow(group, win){
@@ -4985,7 +4992,10 @@ async function recordsView(parent) {
   const jump=el('nav',null,{className:'settings-jump'});jump.setAttribute('aria-label','설정 묶음 바로가기');
   [['settings-account','계정·보안'],['settings-data','자료 내보내기'],['settings-ai','AI·개인정보'],['settings-records','기록·백업']]
     .forEach(([id,label])=>jump.append(el('a',label,{href:'#'+id,className:'settings-jump-link'})));
-  overview.append(jump,button('내 운영 설정 열기',()=>render('setup'),true));
+  // MENU-M7: say whether the first setup is finished; the button always opens the setup screen.
+  const setupFinished=typeof teacherSetupDone==='function'&&teacherSetupDone();
+  overview.append(jump,el('p',setupFinished?'내 운영 설정: 마침':'처음 설정이 아직 남아 있어요.',{className:'muted setup-state-line'}),
+    button(setupFinished?'내 운영 설정 열기':'처음 설정 이어서 하기',()=>render('setup'),true));
 
   const account=card(parent,'계정·보안','01');account.id='settings-account';
   const data=card(parent,'자료 내보내기','02');data.id='settings-data';
@@ -5021,6 +5031,27 @@ async function recordsView(parent) {
   const endAll=button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true);
   endAll.className='secondary danger-action';account.append(endAll);
   account.append(el('p','접속 코드는 학생에게 개별 전달해 주세요. 인터넷 공개 운영은 HTTPS 설정과 학교 개인정보 처리 안내를 완료한 뒤 진행해 주세요.',{className:'muted'}));
+  // MENU-M7: notification status and a way to the notification settings page (online only).
+  // The frame and button are drawn first; the two status lines fill in after the read.
+  if(isCloudMode()){
+    const notify=el('div',null,{className:'settings-notify'});
+    const lines=el('div',null,{className:'settings-notify-lines'});
+    lines.append(el('p','알림 상태를 불러오는 중입니다.',{className:'muted'}));
+    notify.append(el('h3','알림'),lines,button('알림 설정 열기',()=>navigateTo('/notifications.html'),true),
+      el('p',"위의 '내 이메일 인증'은 로그인 주소를 확인하고, 이메일 요약은 알림 받을 주소를 따로 확인합니다. 같은 주소여도 한 번씩 필요합니다.",{className:'utility-help'}));
+    account.append(notify);
+    const viewAtStart=currentView;
+    api('notifications/settings').then(info=>{
+      if(currentView!==viewAtStart)return;
+      const digestOn=info.email_digest_enabled===true&&info.email_verified===true;
+      lines.replaceChildren(
+        el('p','푸시 알림: '+(info.push_enabled===true?'켜짐':'꺼짐')),
+        el('p','이메일 요약: '+(digestOn?'켜짐'+(info.email_masked?' · '+info.email_masked:''):'꺼짐')));
+    }).catch(()=>{
+      if(currentView!==viewAtStart)return;
+      lines.replaceChildren(el('p','알림 상태를 불러오지 못했습니다.',{className:'muted'}));
+    });
+  }
 
   if(typeof operationsView==='function')await operationsView(parent,{data,ai,records});
   // AI connection, online backup and data retention each have one home: this page.

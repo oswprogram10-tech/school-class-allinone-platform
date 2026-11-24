@@ -223,13 +223,13 @@ async function unusedPort() {
     await page.evaluate(()=>{
       window.__previewSetupNav=[];
       for(const type of ['keydown','click'])document.addEventListener(type,event=>{
-        const button=event.target.closest?.('button[aria-label="운영 준비·학교 확인"]');
+        const button=event.target.closest?.('button[aria-label="처음 설정"]');
         if(button)window.__previewSetupNav.push({type,key:type==='keydown'?event.key:null,trusted:event.isTrusted});
       },true);
     });
     try{
       const settingsMenu=await openTeacherMenu(page,'설정');
-      await chooseTeacherMenuItem(page,settingsMenu,'운영 준비·학교 확인');
+      await chooseTeacherMenuItem(page,settingsMenu,'처음 설정');
       await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
     }catch(error){
       report.setupNavigationDiagnostic={events:setupNavEvents};

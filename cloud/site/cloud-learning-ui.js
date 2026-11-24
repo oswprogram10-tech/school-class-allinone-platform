@@ -217,7 +217,7 @@ const CloudLearningUI = (() => {
       audit.append(el('p', error.message || '불러오지 못했습니다.', {className:'error'}));
     }
     await section(recordsHost, '학급 보관·복원', async box => {
-      empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
+      empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 설정 → 계정·데이터·백업에서 확인하세요.');
       box.append(el('p', '학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다.', {className:'utility-help'}));
       box.append(button('학급 관리 열기', () => render('classes'), true));
     });
