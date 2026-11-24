@@ -229,6 +229,7 @@ const GRADIENT = ['#ffb829','#ff7a45','#e8559a','#a35cff','#5b7cff','#2fc4d6','#
 const PAL = {
   spark:[['#ffb829',.7],['#ffd36b',.3]], white:[['#ffffff',1]], green:[['#38c98a',.6],['#7be3b4',.25],['#2fc4d6',.15]],
   deep:[['#5b7cff',.6],['#a35cff',.4]],
+  board:[['#3d4a8c',.6],['#4a3a7a',.4]],          // dim, so the sheet in front of the clipboard stands out
 };
 const ACCENTS = ['#ffb829','#a35cff','#2fc4d6','#e8559a','#5b7cff','#ffffff'];
 const pickPal = list => { let r = Math.random(); for (const [c, w] of list) { if ((r -= w) < 0) return c; } return list[0][0]; };
@@ -367,7 +368,7 @@ function paperModel() {
   const yAt = (u, v) => Y(v) + 0.25 * Math.pow(curl(u, v), 2);
   const parts = [{geo:surface((u, v) => [X(u), yAt(u, v), zAt(u, v)], 26, 34)}];
   const CB = new THREE.BoxGeometry(3.0, 3.8, 0.14).translate(0, 0.12, -0.19);                 // clipboard behind the sheet
-  parts.push({geo:CB, pal:'deep', boost:0.9});
+  parts.push({geo:CB, pal:'board', boost:0.9});
   parts.push({geo:new THREE.BoxGeometry(1.1, 0.32, 0.3).scale(0.65, 0.65, 0.65).translate(0, 1.95, 0.0), pal:'white', boost:1.6});   // clip base
   parts.push({geo:new THREE.TorusGeometry(0.22, 0.05, 8, 24).scale(0.65, 0.65, 0.65).translate(0, 2.11, 0.0), pal:'white', boost:1.6});  // clip ring
   const flat = (x, y) => [x, y, bend((x + 1.3) / 2.6) + 0.06];            // folded corner: lies on the flat part
@@ -426,9 +427,12 @@ function treeModel() {
   return parts;
 }
 const MODELS = [heroModel, paperModel, laptopModel, schoolModel, treeModel];     // 3D shapes, one per screen (before the scattered one is slotted in)
-const MODEL_POSE = [[0.30, -0.45], [0.22, 0.6], [0.32, -0.5], [0.12, 0.45], [0.2, -0.3]];   // resting attitude per model: tilt down, turn
+// resting attitude per model: tilt down, turn, and an optional size (the clipboard is tall, so it is drawn a little smaller)
+const MODEL_POSE = [[0.30, -0.45], [0.22, 0.6, 0.86], [0.32, -0.5], [0.12, 0.45], [0.2, -0.3]];
 function buildModel(k) {
-  const pts = pose(sampleModel(MODELS[k](), NS_3D), ...MODEL_POSE[k]);
+  const [rx, ry, size = 1] = MODEL_POSE[k];
+  const pts = pose(sampleModel(MODELS[k](), NS_3D), rx, ry);
+  if (size !== 1) for (const q of pts) { q.x *= size; q.y *= size; q.z *= size; q.py = q.y; }
   let lo = 1e9, hi = -1e9; for (const q of pts) { lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
   colorize(pts, q => (q.y - lo) / (hi - lo));
   return pts;
