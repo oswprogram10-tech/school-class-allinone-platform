@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>생각쑥쑥 · 학교와 교사를 위한 학급 플랫폼</title>
-<meta name="description" content="과제를 내고, 학생 글을 읽고, 피드백을 돌려주는 일을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.">
+<title>생각쑥쑥 · 초등 학급 플랫폼</title>
+<meta name="description" content="과제와 피드백, 수업 활동, 학급 생활을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -65,27 +65,44 @@ h2{font-size:clamp(38px,5vw,78px)}
 .hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:var(--ash);font-size:12px;letter-spacing:.06em;
   transition:opacity .6s var(--ease)}
 .hint.gone{opacity:0}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:44px}
-.links a{color:var(--ash);font-size:13px;text-decoration:none;transition:color .3s var(--ease)}
-.links a:hover{color:var(--white)}
-.login{position:relative}
-.login-toggle{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ash);font-size:14px;font-weight:600;letter-spacing:.025em;transition:color .3s var(--ease)}
-.login-toggle:hover,.login-toggle[aria-expanded="true"]{color:var(--white)}
-.login-toggle::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
-.login-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}
-.login-roles{position:absolute;top:calc(100% + 14px);right:-12px;min-width:236px;padding:8px;border-radius:18px;background:rgba(18,18,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.5)}
-.login-roles a{display:block;padding:10px 14px;border-radius:12px;color:var(--white);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em;transition:background .2s}
-.login-roles a span{display:block;margin-top:2px;color:var(--ash);font-size:12px;font-weight:400}
-.login-roles a:hover,.login-roles a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-items:start;gap:0 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
+.foot-title{margin:0 0 8px;color:var(--mist);font-size:12px;font-weight:600;letter-spacing:.06em}
+.foot a{display:block;padding:4px 0;color:rgba(255,255,255,.88);font-size:13px;font-weight:400;letter-spacing:0;text-decoration:none;transition:color .3s var(--ease)}
+.foot a:hover{color:var(--white)}
+.foot a[hidden]{display:none}
+.menu{position:relative}
+.menu-toggle{border:0;cursor:pointer;font-family:inherit}
+.menu-toggle::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.menu-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}
+.menu.login .menu-toggle{background:none;padding:0;color:var(--ash);font-size:14px;font-weight:600;letter-spacing:.025em;transition:color .3s var(--ease)}
+.menu.login .menu-toggle:hover,.menu.login .menu-toggle[aria-expanded="true"]{color:var(--white)}
+.menu-list{position:absolute;top:calc(100% + 14px);right:-12px;min-width:236px;padding:8px;border-radius:18px;background:rgba(18,18,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.5)}
+.menu-list[hidden]{display:none}
+.menu-list a{display:block;padding:10px 14px;border-radius:12px;color:var(--white);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em;transition:background .2s}
+.menu-list a span{display:block;margin-top:2px;color:var(--ash);font-size:12px;font-weight:400}
+.menu-list a:hover,.menu-list a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.guide-link[hidden],nav a[hidden]{display:none}
+.guide-link{display:inline-block;margin-top:20px}
+.steps{list-style:none;counter-reset:step;margin:20px auto 0;padding:0;max-width:700px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;text-align:left;color:var(--mist);font-size:15px;line-height:1.6;font-weight:300}
+.steps li{counter-increment:step;position:relative;padding-left:38px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:24px;height:24px;border:1px solid var(--accent);border-radius:50%;color:var(--white);font-size:12px;font-weight:600;line-height:22px;text-align:center}
+.steps b{display:block;color:var(--white);font-weight:600;margin-bottom:2px}
 @media (max-width:820px){
   .bar{padding:15px 17px} nav > a:not(.pill):not(.keep){display:none}
-  .login{position:static} .login-roles{position:fixed;top:64px;left:16px;right:16px;min-width:0}
+  nav{gap:16px} .menu{position:static} .menu-list{position:fixed;top:64px;left:16px;right:16px;min-width:0}
+  .steps{grid-template-columns:1fr;gap:14px;font-size:14px}
+  .foot{grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:28px;padding-top:20px} .foot a{padding:6px 0}
   .page{align-items:flex-end} .page .inner{padding:0 20px 9vh}
   .page[data-side="right"] .inner{justify-content:flex-start}
   .page[data-layout="center"]{align-items:center} .page[data-layout="center"] .inner{padding-bottom:0}
   h1{font-size:clamp(40px,11vw,58px)} h2{font-size:clamp(32px,9vw,46px)}
   .lede{font-size:16px} .dots{right:12px} .hint{display:none}
 }
+@media (max-height:720px){
+  .page:last-of-type .steps{display:none} .page:last-of-type h2{font-size:clamp(26px,3vw,36px)}
+  .foot{margin-top:20px;padding-top:16px}
+}
+@media (max-width:820px) and (max-height:760px){ .page:last-of-type .steps{display:none} }
 @media (prefers-reduced-motion:reduce){ .copy{transition:opacity .3s;transform:none!important;filter:none!important} }
 </style>
 <noscript><style>html,body{overflow:auto;height:auto}.page{position:static;min-height:80vh}.copy{opacity:1;transform:none;filter:none;pointer-events:auto}.dots,.hint{display:none}.fallback{display:block}</style></noscript>
@@ -105,41 +122,55 @@ h2{font-size:clamp(38px,5vw,78px)}
     생각쑥쑥
   </a>
   <nav>
-    <div class="login" id="login-menu"><button type="button" class="login-toggle" aria-expanded="false" aria-controls="login-roles">로그인</button><div class="login-roles" id="login-roles" role="menu" aria-label="누구로 로그인할까요?" hidden><a role="menuitem" href="/교사용_프로그램/essay.html">교사<span>수업과 학급 운영</span></a><a role="menuitem" href="/학생용_프로그램/essay.html">학생<span>선생님이 알려준 ID와 코드</span></a><a role="menuitem" href="/guardian.html">보호자<span>자녀 학습 기록 보기</span></a><a role="menuitem" href="/school-admin.html">학교 관리자<span>교사 승인과 학교 현황</span></a></div></div><a href="#" data-go="2">과제·평가</a><a href="#" data-go="3">오프라인 제출</a><a href="#" data-go="4">학교 관리</a>
-    <a class="pill" href="/교사용_프로그램/essay.html#signup">학교 가입 신청</a>
+    <div class="menu login" id="login-menu"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="login-roles">로그인</button><div class="menu-list" id="login-roles" role="menu" aria-label="누구로 로그인할까요?" hidden><a role="menuitem" href="/교사용_프로그램/essay.html">교사<span>수업과 학급 운영</span></a><a role="menuitem" href="/학생용_프로그램/essay.html">학생<span>선생님이 알려준 ID와 코드</span></a><a role="menuitem" href="/guardian.html">보호자<span>자녀 학습 기록 보기</span></a><a role="menuitem" href="/school-admin.html">학교 관리자<span>교사 승인과 학교 현황</span></a></div></div><a href="#" data-go="2">과제·채점</a><a href="#" data-go="3">수업 활동</a><a href="#" data-go="4">오프라인 제출</a><a href="#" data-go="5">학교·보호자</a><a href="/guide.html" data-guide="" hidden>기능 안내</a>
+    <div class="menu start" id="start-menu"><button type="button" class="pill menu-toggle" aria-expanded="false" aria-controls="start-roles">시작하기</button><div class="menu-list" id="start-roles" role="menu" aria-label="어떻게 시작할까요?" hidden><a role="menuitem" href="/school-apply.html">학교 등록 신청<span>우리 학교가 처음이라면</span></a><a role="menuitem" href="/교사용_프로그램/essay.html#signup">교사 가입<span>학교 코드를 받았다면</span></a></div></div>
   </nav>
 </div></header>
 
 <section class="page" data-side="left" aria-label="소개"><div class="inner"><div class="copy">
   <h1 id="hero-title">생각이 쑥쑥<br>자라는 교실.</h1>
-  <p class="label">학교와 교사를 위한 학급 플랫폼</p>
-  <p class="lede">과제를 내고, 학생 글을 읽고, 피드백을 돌려주는 일을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.</p>
-  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html#signup">학교 가입 신청</a><a class="ghost" href="/교사용_프로그램/essay.html">교사 로그인 →</a></div>
+  <p class="label">초등 선생님과 학생을 위한 학급 플랫폼</p>
+  <p class="lede">과제와 피드백, 수업 활동, 학급 생활을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.</p>
+  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html#signup">교사 가입</a><a class="ghost" href="/school-apply.html">우리 학교가 처음이라면 →</a></div>
 </div></div></section>
 <section class="page" data-layout="center" aria-label="지금의 교실"><div class="inner"><div class="copy">
   <h2>지금 교실의 기록은 여기저기 흩어져 있습니다.</h2>
   <p class="lede">과제는 메신저에, 학생 글은 공책에, 피드백은 선생님 기억 속에. 한 학기가 지나면 무엇이 자랐는지 다시 찾기 어렵습니다.</p>
 </div></div></section>
-<section class="page" data-side="right" aria-label="과제와 평가"><div class="inner"><div class="copy">
+<section class="page" data-side="right" aria-label="과제와 채점"><div class="inner"><div class="copy">
   <h2>글을 읽고,<br>바로 돌려줍니다.</h2>
-  <p class="label">과제와 피드백</p>
-  <p class="lede">과제를 내면 학생 글이 한 화면에 모입니다. 기준표로 채점하고, 피드백을 학생에게 바로 돌려줍니다.</p>
+  <p class="label">과제·채점·성장 기록</p>
+  <p class="lede">문제은행에서 문항을 골라 과제를 내면 학생 답안이 한 화면에 모입니다. 기준표로 채점해 바로 돌려주고, 쌓인 결과는 학생마다 성장 기록이 됩니다.</p>
+  <a class="ghost guide-link" data-guide="assignments" href="/guide.html#assignments" hidden>자세히 보기 →</a>
 </div></div></section>
-<section class="page" data-side="left" aria-label="오프라인 제출"><div class="inner"><div class="copy">
+<section class="page" data-side="left" aria-label="수업 활동"><div class="inner"><div class="copy">
+  <h2>함께 생각하고,<br>함께 놉니다.</h2>
+  <p class="label">수업 활동·게임</p>
+  <p class="lede">생각 모으기로 반 전체의 생각을 바로 확인하고, 수업 게임 방을 열어 배운 문항을 함께 풉니다. 마켓플레이스에서 다른 선생님의 자료와 게임도 가져옵니다.</p>
+  <a class="ghost guide-link" data-guide="activities" href="/guide.html#activities" hidden>자세히 보기 →</a>
+</div></div></section>
+<section class="page" data-side="right" aria-label="오프라인 제출"><div class="inner"><div class="copy">
   <h2>인터넷이 끊겨도<br>수업은 계속됩니다.</h2>
   <p class="label">설치판 오프라인 제출</p>
   <p class="lede">학생 기기에 설치판을 등록하면 인터넷 없이 글을 쓰고 제출합니다. 연결되면 기기에서 제출한 시각 그대로 선생님께 도착합니다.</p>
+  <a class="ghost guide-link" data-guide="offline" href="/guide.html#offline" hidden>자세히 보기 →</a>
 </div></div></section>
-<section class="page" data-side="right" aria-label="학교 단위 관리"><div class="inner"><div class="copy">
+<section class="page" data-side="left" aria-label="학교와 보호자"><div class="inner"><div class="copy">
   <h2>학교가 함께 쓰는<br>하나의 공간.</h2>
-  <p class="label">학교 단위 관리</p>
-  <p class="lede">학교 관리자가 교사 가입을 승인하고, 학급과 기기 등록을 한곳에서 관리합니다.</p>
+  <p class="label">학교·보호자</p>
+  <p class="lede">학교 관리자가 교사 가입을 승인하고 학급과 기기를 관리합니다. 보호자는 자녀의 주간 기록과 가정통신문을 받아 봅니다.</p>
+  <a class="ghost guide-link" data-guide="school" href="/guide.html#school" hidden>자세히 보기 →</a>
 </div></div></section>
 <section class="page" data-layout="center" aria-label="시작하기"><div class="inner"><div class="copy">
   <h2>우리 학교에서 함께 키워 가요.</h2>
-  <p class="lede">학교 코드로 가입을 신청하면, 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</p>
-  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html#signup">학교 가입 신청</a><a class="ghost" href="/downloads.html">설치판 다운로드 →</a></div>
-  <div class="links" role="navigation" aria-label="바로가기"><a href="/학생용_프로그램/essay.html">학생 로그인</a><a href="/교사용_프로그램/essay.html">교사 로그인</a><a href="/school-admin.html">학교 관리자</a><a href="/school-apply.html">학교 이용 신청</a><a href="/guardian.html">보호자</a><a href="/marketplace.html">마켓플레이스</a><a href="/notifications.html">알림 설정</a><a href="/online-scope.html">이용·개인정보 안내</a><a href="https://thinkgrow-admin-schoolclassscorecheck.web.app/" rel="noopener">운영자 로그인</a></div>
+  <ol class="steps"><li><b>학교 등록</b>학교를 대표해 신청하면 운영자가 확인한 뒤 학교를 등록하고, 신청한 분이 학교 관리자가 됩니다.</li><li><b>교사 가입</b>학교 코드로 가입을 신청하면 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</li></ol>
+  <div class="actions"><a class="pill" href="/school-apply.html">학교 등록 신청</a><a class="ghost" href="/교사용_프로그램/essay.html#signup">교사 가입 →</a></div>
+  <nav class="foot" aria-label="바로가기">
+    <div class="foot-col"><p class="foot-title">시작하기</p><a href="/school-apply.html">학교 등록 신청</a><a href="/교사용_프로그램/essay.html#signup">교사 가입</a><a href="/downloads.html">설치판 다운로드</a></div>
+    <div class="foot-col"><p class="foot-title">로그인</p><a href="/교사용_프로그램/essay.html">교사</a><a href="/학생용_프로그램/essay.html">학생</a><a href="/guardian.html">보호자</a><a href="/school-admin.html">학교 관리자</a></div>
+    <div class="foot-col"><p class="foot-title">둘러보기</p><a href="/marketplace.html">마켓플레이스</a><a href="/guide.html" data-guide="" hidden>기능 안내</a></div>
+    <div class="foot-col"><p class="foot-title">안내</p><a href="/online-scope.html">이용·개인정보 안내</a><a href="/notifications.html">알림 설정</a></div>
+  </nav>
 </div></div></section>
 <div class="dots" aria-label="화면 이동"></div>
 <p class="hint">스크롤하면 다음 화면으로 넘어갑니다</p>
@@ -148,6 +179,8 @@ h2{font-size:clamp(38px,5vw,78px)}
 <script>
 (() => {
 'use strict';
+const GUIDE_READY = false;   // flip to true once /guide.html exists: reveals every [data-guide] link
+if (GUIDE_READY) document.querySelectorAll('[data-guide]').forEach(a => { a.hidden = false; });
 const DESIGN_SCALE = 0.85;   // the whole design at 85%
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pages = [...document.querySelectorAll('.page')];
@@ -182,7 +215,7 @@ addEventListener('wheel', e => {
   go(current + (e.deltaY > 0 ? 1 : -1));
 }, {passive:false});
 addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('#login-menu')) return;   // let the login menu use its own keys
+  if (e.target.closest && e.target.closest('.menu')) return;   // let the dropdown menus use their own keys
   if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); if (!locked) go(current + 1); }
   if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); if (!locked) go(current - 1); }
   if (e.key === 'Home') go(0); if (e.key === 'End') go(pages.length - 1);
@@ -193,14 +226,18 @@ addEventListener('touchend', e => {
   if (touchY === null) return; const dy = touchY - e.changedTouches[0].clientY; touchY = null;
   if (Math.abs(dy) > 50 && !locked) go(current + (dy > 0 ? 1 : -1));
 });
-// ---- Login menu: pick who you are, go straight to that login screen ---------------------
-{
-  const menu = document.getElementById('login-menu'), toggle = menu.querySelector('.login-toggle'), list = document.getElementById('login-roles');
+// ---- Dropdown menus (login, start): one function, called for each; opening one closes the other ----
+const menus = [];
+function setupMenu(menu) {
+  const toggle = menu.querySelector('.menu-toggle'), list = menu.querySelector('.menu-list');
   const items = [...list.querySelectorAll('a')];
   const setOpen = (open, focusFirst) => {
+    if (open) menus.forEach(m => m !== api && m.close());
     list.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
     if (open && focusFirst) items[0].focus();
   };
+  const api = {close: () => setOpen(false)};
+  menus.push(api);
   toggle.addEventListener('click', () => setOpen(list.hidden, false));
   toggle.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); } });
   list.addEventListener('keydown', e => {
@@ -211,6 +248,7 @@ addEventListener('touchend', e => {
   document.addEventListener('click', e => { if (!list.hidden && !menu.contains(e.target)) setOpen(false); });
   ['wheel', 'touchstart'].forEach(type => menu.addEventListener(type, e => e.stopPropagation(), {passive: true}));
 }
+document.querySelectorAll('.menu').forEach(setupMenu);
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
 
 // ---- 2. Scene ----------------------------------------------------------------------------
@@ -223,41 +261,13 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 camera.position.set(0, 0, 9);
 
-// ---- 3. Shapes (512-unit drawing space, like the app icon) --------------------------------
-const circle = (cx, cy, r) => `M${cx + r} ${cy}a${r} ${r} 0 1 1 ${-2 * r} 0a${r} ${r} 0 1 1 ${2 * r} 0Z`;
-const BOOK = 'M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z';
-const LEAVES = 'M256 240c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z';
-// parts without `pal` take the height gradient; `pal` marks details that must read (check, windows, lines)
-const SHAPES = [
-  [ {fill:BOOK, z:'book'},
-    {stroke:'M137 333c33-9 66-5 96 12m142-12c-33-9-66-5-96 12', w:14, pal:'spark', z:'book'},
-    {fill:LEAVES, z:'leaf', sway:1},
-    {stroke:'M256 306V204', w:14, z:'leaf', sway:1} ],
-  [ {fill:'M160 112H318l62 62V392a14 14 0 0 1-14 14H160a14 14 0 0 1-14-14V126a14 14 0 0 1 14-14Z', z:'flat'},
-    {stroke:'M318 112v48a14 14 0 0 0 14 14h48', w:10, pal:'white', z:'flat'},
-    {stroke:'M186 210H330M186 250H330M186 290H280', w:12, pal:'spark', z:'flat'},
-    {fill:circle(352, 366, 60), pal:'green', z:'round'},
-    {stroke:'M324 366l20 20 36-40', w:16, pal:'white', z:'round'} ],
-  [ {stroke:'M164 140H348a14 14 0 0 1 14 14V300H150V154a14 14 0 0 1 14-14Z', w:16, z:'flat'},
-    {fill:'M110 312H402l-26 38H136Z', z:'flat'},
-    {stroke:'M256 272V186M222 220l34-34 34 34', w:18, pal:'green', z:'leaf'} ],
-  [ {stroke:'M110 400H402', w:8, z:'flat'},
-    {fill:'M146 226H366V396H146Z', z:'flat'},
-    {fill:'M126 232L256 150L386 232Z', z:'flat'},
-    {fill:'M172 258h40v36h-40ZM300 258h40v36h-40ZM172 316h40v36h-40ZM300 316h40v36h-40Z', pal:'spark', z:'flat'},
-    {fill:'M232 318h48v78h-48Z', pal:'deep', z:'flat'},
-    {stroke:'M256 150V92', w:8, z:'flat'},
-    {fill:'M256 92h50l-12 16 12 16h-50Z', pal:'green', z:'leaf', sway:1} ],
-  [ {fill:BOOK, z:'book', at:[0.75, 0, 0, 0.75, 64, 126]},
-    {stroke:'M256 345C250 300 262 270 256 222', w:24, z:'flat'},
-    {stroke:'M256 296C236 280 214 270 196 252M257 278C280 262 300 252 318 236', w:12, z:'flat'},
-    {fill:circle(256,180,74) + circle(186,214,54) + circle(326,210,56) + circle(212,140,46) + circle(300,136,48), z:'round', sway:1} ],
-];
+// ---- 3. Colour -------------------------------------------------------------------------------
 // bottom -> top, like the reference: amber, coral, magenta, violet, blue, teal, green
 const GRADIENT = ['#ffb829','#ff7a45','#e8559a','#a35cff','#5b7cff','#2fc4d6','#38c98a'].map(c => new THREE.Color(c));
 const PAL = {
   spark:[['#ffb829',.7],['#ffd36b',.3]], white:[['#ffffff',1]], green:[['#38c98a',.6],['#7be3b4',.25],['#2fc4d6',.15]],
   deep:[['#5b7cff',.6],['#a35cff',.4]],
+  board:[['#3d4a8c',.6],['#4a3a7a',.4]],          // dim, so the sheet in front of the clipboard stands out
 };
 const ACCENTS = ['#ffb829','#a35cff','#2fc4d6','#e8559a','#5b7cff','#ffffff'];
 const pickPal = list => { let r = Math.random(); for (const [c, w] of list) { if ((r -= w) < 0) return c; } return list[0][0]; };
@@ -266,49 +276,234 @@ function gradientColor(v, out) {
   const i = Math.floor(v); return out.copy(GRADIENT[i]).lerp(GRADIENT[i + 1], v - i);
 }
 
-const SIZE = 512, CX = 256, CY = 262, SCALE = 4.4 / 312, STEP = 4.2 / Math.SQRT2;
-const tmp = new THREE.Color();
-function sample(parts) {
-  const masks = parts.map(p => {
-    const c = document.createElement('canvas'); c.width = c.height = SIZE;
-    const g = c.getContext('2d'); if (p.at) g.setTransform(...p.at);
-    const path = new Path2D(p.fill || p.stroke);
-    if (p.fill) g.fill(path); else { g.lineWidth = p.w; g.lineCap = g.lineJoin = 'round'; g.stroke(path); }
-    return g.getImageData(0, 0, SIZE, SIZE).data;
-  });
-  const out = []; let top = 1e9, bottom = -1e9;
-  for (let y = 60; y < 460; y += STEP) for (let x = 60; x < 452; x += STEP) {
-    const jx = x + (Math.random() - .5) * STEP, jy = y + (Math.random() - .5) * STEP;
-    const idx = ((jy | 0) * SIZE + (jx | 0)) * 4 + 3;
-    let k = parts.length - 1; while (k >= 0 && masks[k][idx] <= 128) k--;
-    if (k < 0) continue;
-    const p = parts[k]; top = Math.min(top, jy); bottom = Math.max(bottom, jy);
-    for (let layer = 0; layer < 2; layer++) {
-      const u = (jx - CX) / 156; let z;
-      if (p.z === 'book') z = -0.55 * Math.abs(u) + 0.25 + (Math.random() - .5) * 0.22;
-      else if (p.z === 'leaf') z = 0.15 + Math.sin(Math.random() * Math.PI) * 0.22 * (Math.random() < .5 ? -1 : 1);
-      else if (p.z === 'round') z = (Math.random() - .5) * 0.7;
-      else z = (Math.random() - .5) * 0.3;
-      out.push({x:(jx - CX) * SCALE, y:-(jy - CY) * SCALE, z, py:jy, pal:p.pal, sway:p.sway ? 1 : 0});
-    }
-  }
-  for (const q of out) {                                  // colour: height gradient, a few stray sparks
+// colour: height gradient (grad(q) = 0 at the bottom .. 1 at the top), a few stray sparks, `pal` details
+function colorize(out, grad) {
+  for (const q of out) {
     const r = Math.random();
     if (q.pal) tmp.set(pickPal(PAL[q.pal]));
     else if (r < 0.12) tmp.set(ACCENTS[(Math.random() * ACCENTS.length) | 0]);
-    else gradientColor((bottom - q.py) / (bottom - top) + (Math.random() - .5) * 0.18, tmp);
+    else gradientColor(grad(q) + (Math.random() - .5) * 0.18, tmp);
     q.c = [tmp.r, tmp.g, tmp.b];
   }
+}
+const tmp = new THREE.Color();
+
+// ---- 3b. Real 3D shapes: parts (three.js geometry) -> points on their surface --------------
+// surface(fn, nu, nv): fn(u, v) -> [x, y, z] over u, v in [0,1], as a triangle soup (bent pages, leaves, flags)
+function surface(fn, nu, nv) {
+  const P = []; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(fn(i / nu, j / nv));
+  const at = (i, j) => P[i * (nv + 1) + j], arr = [];
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    arr.push(...at(i, j), ...at(i + 1, j), ...at(i, j + 1), ...at(i + 1, j), ...at(i + 1, j + 1), ...at(i, j + 1));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr), 3));
+  return g;
+}
+// sampleModel(parts, count): `count` points on the parts' surfaces. A part gets a share proportional to
+// area * boost; inside a part a triangle is chosen by cumulative area (binary search), then a uniform point
+// in it (same idea as three.js' MeshSurfaceSampler, r128 has no examples bundle).
+function sampleModel(parts, count) {
+  const tris = parts.map(p => {
+    const g = p.geo.index ? p.geo.toNonIndexed() : p.geo, a = g.attributes.position.array, n = a.length / 9;
+    const cum = new Float32Array(n); let sum = 0;
+    for (let i = 0; i < n; i++) {
+      const o = i * 9, ux = a[o + 3] - a[o], uy = a[o + 4] - a[o + 1], uz = a[o + 5] - a[o + 2],
+            vx = a[o + 6] - a[o], vy = a[o + 7] - a[o + 1], vz = a[o + 8] - a[o + 2];
+      sum += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); cum[i] = sum;
+    }
+    if (g !== p.geo) g.dispose(); p.geo.dispose();
+    return {a, cum, sum, n};
+  });
+  const weight = parts.map((p, k) => tris[k].sum * (p.boost || 1)), total = weight.reduce((x, y) => x + y, 0);
+  const out = []; let given = 0, acc = 0;
+  parts.forEach((p, k) => {
+    acc += weight[k]; const upto = k === parts.length - 1 ? count : Math.round(count * acc / total);
+    const {a, cum, sum, n} = tris[k];
+    const draw = () => {
+      const r = Math.random() * sum; let lo = 0, hi = n - 1;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < r) lo = m + 1; else hi = m; }
+      const o = lo * 9, s1 = Math.sqrt(Math.random()), r2 = Math.random(), w0 = 1 - s1, w1 = s1 * (1 - r2), w2 = s1 * r2;
+      const y = w0 * a[o + 1] + w1 * a[o + 4] + w2 * a[o + 7];
+      return {x:w0 * a[o] + w1 * a[o + 3] + w2 * a[o + 6], y, z:w0 * a[o + 2] + w1 * a[o + 5] + w2 * a[o + 8],
+              py:y, pal:p.pal, sway:p.sway ? 1 : 0};
+    };
+    for (; given < upto; given++) {
+      let q = draw();                                                 // p.keep(x, y, z) === false: draw again (20 tries at most)
+      for (let t = 1; t < 20 && p.keep && !p.keep(q.x, q.y, q.z); t++) q = draw();
+      out.push(q);
+    }
+  });
   return out;
 }
-const sets = SHAPES.map(sample);
-const NS = Math.max(...sets.map(s => s.length));
-sets.forEach(s => {
-  const base = s.length;
-  while (s.length < NS) { const q = s[(Math.random() * base) | 0];
-    s.push({...q, x:q.x + (Math.random() - .5) * 0.03, y:q.y + (Math.random() - .5) * 0.03}); }
-  s.sort((a, b) => a.x - b.x);
-});
+// pose(points, rx, ry): bake the model's resting attitude (turn about y, then tilt about x)
+function pose(pts, rx, ry) {
+  const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+  for (const q of pts) {
+    const x = q.x * cy + q.z * sy, z = -q.x * sy + q.z * cy;
+    const y = q.y * cx - z * sx; q.z = q.y * sx + z * cx; q.x = x; q.y = q.py = y;
+  }
+  return pts;
+}
+const NS_3D = 16000;                                       // 3D shapes get exactly this many points (2D max was ~15960)
+
+// Units = the old mark's, y up, z towards the viewer. bookParts(k, lift): the open book scaled by k, raised by lift.
+function bookParts(k, lift) {
+  const Y0 = -1.15, T = 40 * Math.PI / 180, sT = Math.sin(T), cT = Math.cos(T);
+  const W = 1.8, D = 0.65;                                          // half page width, half page depth
+  const h = s => 0.62 * Math.sqrt(s) * (1.15 - 0.4 * s);            // pages rise steeply from the spine: a V valley
+  const thick = s => 0.08 + 0.14 * Math.min(1, s);                  // page block: thin at the spine, 0.22 at the edge
+  const pt0 = (x, d, dy) => [x, Y0 + h(Math.abs(x) / W) + d * sT + (dy || 0), -d * cT];
+  const pt = (x, d, dy) => { const q = pt0(x, d, dy); return [q[0] * k, q[1] * k + lift, q[2] * k]; };
+  const parts = [];
+  for (const side of [-1, 1]) {
+    const x = u => side * W * u;                                    // u: 0 at the spine .. 1 at the outer edge
+    parts.push({geo:surface((u, v) => pt(x(u), -D + 2 * D * v), 24, 10)});                    // page top
+    for (let k = 0; k < 5; k++) {                                   // paper edges as 5 thin bands with gaps (stacked pages)
+      const dy = (t, v) => -(k + 0.4 * v) * t / 5;
+      parts.push({geo:surface((u, v) => pt(x(1), -D + 2 * D * u, dy(thick(1), v)), 10, 1), boost:0.4});   // outer
+      parts.push({geo:surface((u, v) => pt(x(u), -D, dy(thick(u), v)), 24, 1), boost:0.4});             // front
+    }
+    for (const d of [-0.2, 0.2])                                                              // lines of text
+      parts.push({geo:surface((u, v) => pt(x(0.22 + 0.58 * u), d - 0.035 + 0.07 * v, 0.02), 12, 1), pal:'spark', boost:2.5});
+    parts.push({geo:surface((u, v) => pt(side * 1.92, -0.77 + 1.54 * u, -(thick(1) + 0.03 + 0.04 * v)), 10, 1), boost:0.6});   // cover edge
+  }
+  // cover: a separate sheet 0.03 under the page block, sticking out 0.12 past it
+  parts.push({geo:surface((u, v) => { const x = -1.92 + 3.84 * u; return pt(x, -0.77 + 1.54 * v, -(thick(Math.abs(x) / W) + 0.03)); }, 40, 10), boost:0.6});
+  return parts;
+}
+// hero (screen 1): an open book with a sprout
+function heroModel() {
+  const parts = bookParts(1, 0);
+  parts.push({geo:new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, -1.15, 0),
+    new THREE.Vector3(0.06, -0.55, 0.03), new THREE.Vector3(-0.05, 0.25, 0), new THREE.Vector3(0, 0.75, 0)]), 24, 0.07, 8),
+    sway:1, boost:1.5});
+  for (const side of [-1, 1]) {                                     // leaves: rolled to face the viewer, folded along the vein, drooping, twisted
+    const A = 35 * Math.PI / 180, L = 1.35;
+    const dir = new THREE.Vector3(side * Math.cos(A), Math.sin(A), -side * 0.25).normalize();
+    const lat = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
+    const nrm = new THREE.Vector3().crossVectors(lat, dir).normalize();
+    if (nrm.y < 0) nrm.negate();
+    parts.push({geo:surface((u, v) => {
+      const l = 2 * v - 1, w = 0.42 * Math.pow(Math.sin(Math.PI * u), 0.8), th = side * 1.0 + 0.5 * u, c = Math.cos(th), sn = Math.sin(th);
+      const la = lat.clone().multiplyScalar(c).addScaledVector(nrm, sn), no = nrm.clone().multiplyScalar(c).addScaledVector(lat, -sn);
+      return new THREE.Vector3(0, 0.75, 0).addScaledVector(dir, L * u).addScaledVector(la, l * w)
+        .addScaledVector(no, 0.18 * Math.abs(l) * w).add(new THREE.Vector3(0, -0.25 * u * u, 0)).toArray();
+    }, 20, 8), sway:1, boost:1.3});
+  }
+  return parts;
+}
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const tube = (pts, r, seg) => new THREE.TubeGeometry(pts.length === 2 ? new THREE.LineCurve3(pts[0], pts[1]) : new THREE.CatmullRomCurve3(pts), seg, r, 8);
+const D2R = Math.PI / 180;
+
+// assignment paper (screen 3): a sheet with a curled corner and a folded corner, four text lines, a check badge
+function paperModel() {
+  const X = u => -1.3 + 2.6 * u, Y = v => -1.7 + 3.4 * v;
+  const curl = (u, v) => Math.max(0, (u - 0.45) / 0.55) * Math.max(0, (0.5 - v) / 0.5);
+  const bend = u => 0.28 * Math.sin(Math.PI * u);
+  const zAt = (u, v) => bend(u) + 0.9 * Math.pow(curl(u, v), 2);   // paper surface height
+  const yAt = (u, v) => Y(v) + 0.25 * Math.pow(curl(u, v), 2);
+  const parts = [{geo:surface((u, v) => [X(u), yAt(u, v), zAt(u, v)], 26, 34)}];
+  const CB = new THREE.BoxGeometry(3.0, 3.8, 0.14).translate(0, 0.12, -0.19);                 // clipboard behind the sheet
+  parts.push({geo:CB, pal:'board', boost:0.9});
+  parts.push({geo:new THREE.BoxGeometry(1.1, 0.32, 0.3).scale(0.65, 0.65, 0.65).translate(0, 1.95, 0.0), pal:'white', boost:1.6});   // clip base
+  parts.push({geo:new THREE.TorusGeometry(0.22, 0.05, 8, 24).scale(0.65, 0.65, 0.65).translate(0, 2.11, 0.0), pal:'white', boost:1.6});  // clip ring
+  const flat = (x, y) => [x, y, bend((x + 1.3) / 2.6) + 0.06];            // folded corner: lies on the flat part
+  parts.push({geo:new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(
+    new Float32Array([...flat(0.85, 1.7), ...flat(1.3, 1.25), ...flat(0.85, 1.25)]), 3)), pal:'white', boost:1.5});
+  [[0.9, 0.95], [0.5, 0.95], [0.1, 0.95], [-0.3, 0.35]].forEach(([y, x1]) => {                 // text lines follow the paper
+    const v0 = (y - 0.04 + 1.7) / 3.4, v1 = (y + 0.04 + 1.7) / 3.4;
+    parts.push({geo:surface((u, v) => { const x = -0.95 + (x1 + 0.95) * u, uu = (x + 1.3) / 2.6, vv = v0 + (v1 - v0) * v;
+      return [x, yAt(uu, vv), zAt(uu, vv) + 0.04]; }, 14, 1), pal:'spark', boost:2.5});
+  });
+  const BC = [0.95, -1.15, 0.55];
+  parts.push({geo:new THREE.CylinderGeometry(0.62, 0.62, 0.16, 40).rotateX(Math.PI / 2).translate(...BC), pal:'green', boost:1.4});
+  const zc = BC[2] + 0.12;
+  for (const [a, b] of [[[-0.3, 0.0], [-0.08, -0.22]], [[-0.08, -0.22], [0.32, 0.24]]])
+    parts.push({geo:tube([V3(BC[0] + a[0], BC[1] + a[1], zc), V3(BC[0] + b[0], BC[1] + b[1], zc)], 0.07, 8), pal:'white', boost:3});
+  return parts;
+}
+
+// laptop (screen 4): base with keys, lid opened 105 degrees, an up arrow floating in front of the screen
+function laptopModel() {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const parts = [{geo:box(3.4, 0.14, 2.2, 0, -1.1, 0.35)}];
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++)
+    parts.push({geo:box(0.22, 0.06, 0.2, -1.3 + 2.6 * i / 9, -1.0, -0.25 + 0.8 * j / 3), boost:1.0});
+  parts.push({geo:box(0.9, 0.02, 0.5, 0, -1.02, 1.1), boost:0.5});
+  const lid = g => g.rotateX(-15 * D2R).translate(0, -1.03, -0.75);                       // hinge on the base's back edge
+  parts.push({geo:lid(new THREE.BoxGeometry(3.3, 2.1, 0.1).translate(0, 1.05, 0))});
+  parts.push({geo:lid(surface((u, v) => [-1.5 + 3.0 * u, 0.15 + 1.8 * v, 0.06], 1, 1)), pal:'deep', boost:0.8});
+  parts.push({geo:lid(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 16).translate(0, 0.825, 0.35)), pal:'green', boost:2});
+  parts.push({geo:lid(new THREE.ConeGeometry(0.3, 0.45, 24).translate(0, 1.5, 0.35)), pal:'green', boost:2});
+  return parts;
+}
+
+// school (screen 5): ground, hall, gabled roof, windows, door, a flagpole with a waving flag
+function schoolModel() {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const roofShape = new THREE.Shape(); roofShape.moveTo(-0.95, 0); roofShape.lineTo(0.95, 0); roofShape.lineTo(0, 0.75); roofShape.closePath();
+  const parts = [{geo:box(3.8, 0.06, 2.1, 0, -1.6, 0), boost:0.6}, {geo:box(3.0, 1.8, 1.4, 0, -0.67, 0)},
+    {geo:new THREE.ExtrudeGeometry(roofShape, {depth:3.5, bevelEnabled:false}).rotateY(Math.PI / 2).translate(-1.75, 0.23, 0), pal:'deep'}];
+  for (const [x, y] of [[-1, -0.15], [0, -0.15], [1, -0.15], [-1, -0.85], [1, -0.85]]) parts.push({geo:box(0.45, 0.4, 0.06, x, y, 0.73), pal:'spark', boost:2.5});
+  parts.push({geo:box(0.5, 0.85, 0.06, 0, -1.15, 0.71), pal:'deep', boost:1.5});
+  parts.push({geo:new THREE.CylinderGeometry(0.035, 0.035, 1.0, 8).translate(0, 1.48, 0)});
+  parts.push({geo:surface((u, v) => [0.035 + 1.0 * u, 1.43 + 0.55 * v, 0.08 * Math.sin(2 * Math.PI * 1.2 * u) * u], 16, 4), pal:'green', sway:1, boost:1.5});
+  return parts;
+}
+
+// game pad (screen 3): rounded body with drooping grips, d-pad, two buttons, a speech bubble floating above
+function gamepadModel() {
+  const body = new THREE.Shape();
+  body.moveTo(-1.0, 0.75); body.lineTo(1.0, 0.75);
+  body.quadraticCurveTo(1.7, 0.75, 1.7, 0.05); body.quadraticCurveTo(1.75, -0.85, 1.25, -0.85);
+  body.quadraticCurveTo(0.9, -0.85, 0.65, -0.35); body.lineTo(-0.65, -0.35);
+  body.quadraticCurveTo(-0.9, -0.85, -1.25, -0.85); body.quadraticCurveTo(-1.75, -0.85, -1.7, 0.05);
+  body.quadraticCurveTo(-1.7, 0.75, -1.0, 0.75);
+  const bubble = new THREE.Shape(), w = 0.65, h = 0.4, r = 0.25;
+  bubble.moveTo(-w + r, -h); bubble.lineTo(w - r, -h); bubble.quadraticCurveTo(w, -h, w, -h + r);
+  bubble.lineTo(w, h - r); bubble.quadraticCurveTo(w, h, w - r, h); bubble.lineTo(-w + r, h);
+  bubble.quadraticCurveTo(-w, h, -w, h - r); bubble.lineTo(-w, -h + r);
+  bubble.quadraticCurveTo(-w, -h, -w + r, -h);
+  const tail = new THREE.Shape(); tail.moveTo(-0.5, -0.38); tail.lineTo(-0.15, -0.38); tail.lineTo(-0.6, -0.72); tail.closePath();
+  const ext = (sh, o) => new THREE.ExtrudeGeometry(sh, o);
+  const bo = {depth:0.12, bevelEnabled:true, bevelThickness:0.04, bevelSize:0.04, bevelSegments:2};
+  const parts = [{geo:ext(body, {depth:0.45, bevelEnabled:true, bevelThickness:0.12, bevelSize:0.1, bevelSegments:3, curveSegments:16}).translate(0, -0.55, -0.225)}];
+  parts.push({geo:new THREE.BoxGeometry(0.6, 0.2, 0.12).translate(-0.95, -0.5, 0.36), pal:'spark', boost:2});
+  parts.push({geo:new THREE.BoxGeometry(0.2, 0.6, 0.12).translate(-0.95, -0.5, 0.36), pal:'spark', boost:2});
+  parts.push({geo:new THREE.CylinderGeometry(0.16, 0.16, 0.12, 20).rotateX(Math.PI / 2).translate(0.8, -0.38, 0.36), pal:'green', boost:2});
+  parts.push({geo:new THREE.CylinderGeometry(0.16, 0.16, 0.12, 20).rotateX(Math.PI / 2).translate(1.15, -0.65, 0.36), pal:'deep', boost:2});
+  parts.push({geo:ext(bubble, bo).translate(0.9, 1.3, -0.06), pal:'white', sway:1, boost:1});
+  parts.push({geo:ext(tail, bo).translate(0.9, 1.3, -0.06), pal:'white', sway:1, boost:1});
+  return parts;
+}
+
+// tree (screen 6): a small book (0.75x) with a tree growing out of it
+function treeModel() {
+  const parts = bookParts(0.75, -0.5).map(p => ({...p, boost:(p.boost || 1) * 1.4}));
+  parts.push({geo:tube([V3(0, -1.25, 0), V3(0.05, -0.6, 0.03), V3(-0.04, 0, 0), V3(0, 0.3, 0)], 0.12, 24)});
+  for (const [a, b] of [[V3(0, -0.1, 0), V3(-0.6, 0.5, 0.1)], [V3(0, 0.05, 0), V3(0.65, 0.55, -0.1)]])
+    parts.push({geo:tube([a, a.clone().add(b).multiplyScalar(0.5).add(V3(0, 0.08, 0)), b], 0.06, 10)});
+  const balls = [[0, 0.95, 0, 0.95], [-0.85, 0.55, 0.15, 0.7], [0.9, 0.55, -0.1, 0.72], [-0.5, 1.45, -0.1, 0.6], [0.5, 1.45, 0.1, 0.62]];
+  balls.forEach(([x, y, z, r], i) => parts.push({geo:new THREE.IcosahedronGeometry(r, 2).translate(x, y, z), sway:1, boost:0.6,
+    keep:(px, py, pz) => !balls.some(([bx, by, bz, br], j) => j !== i && Math.hypot(px - bx, py - by, pz - bz) < br * 0.97)}));
+  return parts;
+}
+const MODELS = [heroModel, paperModel, gamepadModel, laptopModel, schoolModel, treeModel];     // 3D shapes, one per screen (before the scattered one is slotted in)
+// resting attitude per model: tilt down, turn, and an optional size (the clipboard is tall, so it is drawn a little smaller)
+const MODEL_POSE = [[0.30, -0.45], [0.22, 0.6, 0.86], [0.35, -0.4], [0.32, 0.5, 0.88], [0.12, -0.45, 0.92], [0.2, -0.3]];
+function buildModel(k) {
+  const [rx, ry, size = 1] = MODEL_POSE[k];
+  const pts = pose(sampleModel(MODELS[k](), NS_3D), rx, ry);
+  if (size !== 1) for (const q of pts) { q.x *= size; q.y *= size; q.z *= size; q.py = q.y; }
+  let lo = 1e9, hi = -1e9; for (const q of pts) { lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
+  colorize(pts, q => (q.y - lo) / (hi - lo));
+  return pts;
+}
+const NS = NS_3D;
+const sets = MODELS.map((_, k) => buildModel(k));
+sets.forEach(s => s.sort((a, b) => a.x - b.x));
 // the "scattered" screen: every particle loose in a deep field across the whole view
 // a loose cloud above the centred text, thinning out towards the edges (not an even noise)
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
@@ -349,7 +544,9 @@ for (let i = 0; i < N; i++) {
   angle[i] = Math.random() * Math.PI * 2;
   spin[i] = (Math.random() - .5) * 0.3;
   fill[i] = Math.random() < (dust ? 0.05 : 0.12) ? 1 : 0;
-  alpha[i] = dust ? 0.45 : 0.92;
+  // dust keeps its old brightness: the depth fade got steeper (for the shapes), so lift far dust to match
+  const dz = 9 - target[0].pos[i * 3 + 2], fadeOld = Math.min(1, Math.max(0.3, 1.2 - (dz - 7) * 0.14)), fadeNew = Math.min(1, Math.max(0.3, 1.25 - (dz - 8) * 0.35));
+  alpha[i] = dust ? Math.min(1, 0.45 * fadeOld / fadeNew) : 0.92;
   delay[i] = dust ? 0 : 0.28 * (i / NS) + Math.random() * 0.14;   // a soft left-to-right wave
   const a = Math.random() * Math.PI * 2, b = (Math.random() - .5) * Math.PI, m = 0.3 + Math.random() * 1.1;
   arc.set([Math.cos(a) * Math.cos(b) * m, Math.sin(b) * m, Math.sin(a) * Math.cos(b) * m], i * 3);
@@ -378,7 +575,7 @@ const mat = new THREE.ShaderMaterial({
       gl_Position = projectionMatrix * mv;
       gl_PointSize = clamp(uScale * size / -mv.z, 1.0, 64.0);
       vColor = color; vAngle = angle; vFill = fill;
-      vAlpha = alpha * uDim * clamp(1.2 - (-mv.z - 7.0) * 0.14, 0.3, 1.0);
+      vAlpha = alpha * uDim * clamp(1.25 - (-mv.z - 8.0) * 0.35, 0.3, 1.0);
     }`,
   fragmentShader:`
     varying vec3 vColor; varying float vAngle, vFill, vAlpha;
@@ -431,7 +628,8 @@ const STAGE = [
   {x:-0.56, s:1.22, dim:1},
   {x: 0.50, s:1.05, dim:1},
   {x:-0.52, s:1.05, dim:1},
-  {x: 0.00, s:1.30, dim:0.42},
+  {x: 0.50, s:1.05, dim:1},
+  {x: 0.00, s:1.30, dim:0.3},
 ];
 let shape = 0, morph = 0;
 const MORPH_SECONDS = reduce ? 0.01 : 2.1;
@@ -503,7 +701,7 @@ function frame(now) {
   const wantDim = STAGE[shape].dim * (mobile && STAGE[shape].dim < 1 ? 0.5 : 1);   // text sits on top on phones
   dim += (wantDim - dim) * glide; mat.uniforms.uDim.value = dim;
   if (!reduce) {
-    group.rotation.y = Math.sin(t * 0.17) * 0.38;
+    group.rotation.y = Math.sin(t * 0.17) * 0.5;
     group.rotation.x = Math.sin(t * 0.13) * 0.05;
   }
   const morphing = morph < 1;

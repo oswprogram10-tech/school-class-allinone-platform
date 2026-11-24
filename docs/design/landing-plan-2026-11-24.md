@@ -175,6 +175,43 @@
 - 위 막대 기능 이동 링크 이름: '과제·평가' → '과제·채점', '학교 관리' → '학교·보호자'.
 - 확인: `GUIDE_READY=false`일 때 '자세히 보기'·'기능 안내'가 하나도 안 보임 / `true`로 바꾸면 모두 보이고 주소가 표의 id와 맞음(시험 뒤 `false`로 되돌림). 시작하기 메뉴의 키보드 조작. WebGL을 끈 경우에도 메뉴가 동작.
 
+#### LAND-1·2 구현 결정 (Opus, 2026-11-24)
+LAND-1과 LAND-2는 한 에이전트가 차례로 하고 **카드마다 커밋 하나**씩 남긴다. 화면은 아직 6개다(④ 수업 활동은 LAND-5). 아래 화면 번호는 지금 마크업 순서: 0 첫 화면, 1 지금의 교실, 2 과제·채점, 3 오프라인 제출, 4 학교·보호자, 5 시작하기.
+
+**LAND-1**
+- 문구: '화면별 문구' 표의 ①(화면 0), ③(화면 2), ⑥(화면 4), ⑦(화면 5) 줄을 그대로 넣는다. 화면 4의 `aria-label`도 '학교와 보호자'로.
+- `<title>생각쑥쑥 · 초등 학급 플랫폼</title>`, `description` = 첫 화면 설명 문장.
+- **시작하기 메뉴** (위 막대 초록 `.pill`을 바꿈):
+  ```html
+  <div class="menu start" id="start-menu"><button type="button" class="pill menu-toggle" aria-expanded="false" aria-controls="start-roles">시작하기</button><div class="menu-list" id="start-roles" role="menu" aria-label="어떻게 시작할까요?" hidden><a role="menuitem" href="/school-apply.html">학교 등록 신청<span>우리 학교가 처음이라면</span></a><a role="menuitem" href="/교사용_프로그램/essay.html#signup">교사 가입<span>학교 코드를 받았다면</span></a></div></div>
+  ```
+  - 로그인 메뉴도 같은 클래스 짜임(`.menu` / `.menu-toggle` / `.menu-list`)으로 바꾸고, 지금 `.login-*` CSS를 `.menu-*`로 옮긴다. 로그인 버튼의 글자 모양(회색 글자 + 꺾쇠)은 `.menu.login .menu-toggle`, 시작하기 버튼은 `.pill` 모양 + 꺾쇠(어두운 글자색). 
+  - JS: 지금 로그인 메뉴 블록을 `function setupMenu(menu)`로 바꾸고 `document.querySelectorAll('.menu').forEach(setupMenu)`. 하나를 열면 다른 메뉴는 닫는다(`menus.forEach(m => m !== me && m.close())`). 키 처리(`keydown`의 `#login-menu` 예외)를 `.menu`로 넓힌다.
+  - 이 메뉴 코드는 장면(three.js) 만들기 **앞**에 있어야 한다(지금 위치 그대로면 된다. WebGL이 없을 때 `return`보다 앞).
+  - 휴대폰(≤820px): 두 메뉴 모두 `position:fixed; top:64px; left:16px; right:16px`. 위 막대에서 로그인·시작하기 둘 다 보인다(`.keep` 같은 숨김 규칙에 걸리지 않게).
+- 첫 화면 버튼: `<a class="pill" href="/교사용_프로그램/essay.html#signup">교사 가입</a><a class="ghost" href="/school-apply.html">우리 학교가 처음이라면 →</a>`.
+- 마지막 화면: 설명 문단 대신 두 단계 목록
+  ```html
+  <ol class="steps"><li><b>학교 등록</b>학교를 대표해 신청하면 운영자가 확인한 뒤 학교를 등록하고, 신청한 분이 학교 관리자가 됩니다.</li><li><b>교사 가입</b>학교 코드로 가입을 신청하면 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</li></ol>
+  ```
+  `.steps`: 번호 동그라미(`counter`, 지름 24px, `var(--accent)` 테두리), 두 항목 가로 두 칸(≤820px에서는 세로), 글자 `var(--mist)` 15px, `b`는 흰색 블록. 그 아래 버튼: `.pill` '학교 등록 신청'(`/school-apply.html`) + `.ghost` '교사 가입 →'(`#signup`). '설치판 다운로드' 글자 링크는 지운다(LAND-2 바닥글로 감).
+- 기능 이동 링크 글자: '과제·평가' → '과제·채점', '학교 관리' → '학교·보호자'(번호 `data-go`는 그대로 2·3·4).
+- **기능 안내 자리**: 화면 2·3·4 `.copy` 끝에 `<a class="ghost guide-link" data-guide="assignments|offline|school" href="/guide.html#…" hidden>자세히 보기 →</a>`(`.lede` 아래 `margin-top:20px`, `display:inline-block`). 위 막대 기능 이동 링크 뒤에 `<a href="/guide.html" data-guide="" hidden>기능 안내</a>`.
+  - 스크립트 맨 앞(`'use strict'` 다음): `const GUIDE_READY = false;` 와 `if (GUIDE_READY) document.querySelectorAll('[data-guide]').forEach(a => a.hidden = false);`.
+  - `[hidden]`이 CSS `display`에 덮이지 않도록 `.guide-link[hidden], nav a[hidden]{display:none}`을 둔다.
+- 확인: 1440×900·390×844에서 화면 0·4·5 사진, 두 메뉴 열린 사진(PC·휴대폰 각 1장). `GUIDE_READY`를 잠깐 `true`로 바꿔 화면 2 사진 한 장(되돌린 뒤 커밋). 키보드: Tab으로 시작하기 → Enter/↓ 열림 → ↓↑ → Esc 닫힘·초점 복귀. WebGL 끈 Edge(`--disable-webgl`)에서 메뉴 열림. 사진 폴더 `docs/ui-screens/LAND-1/`.
+
+**LAND-2**
+- '바로가기 링크 배치 › 바닥글' 그대로. 마크업:
+  ```html
+  <nav class="foot" aria-label="바로가기"><div class="foot-col"><p class="foot-title">시작하기</p><a href="/school-apply.html">학교 등록 신청</a><a href="/교사용_프로그램/essay.html#signup">교사 가입</a><a href="/downloads.html">설치판 다운로드</a></div>…</nav>
+  ```
+  네 묶음 순서: 시작하기 / 로그인(교사·학생·보호자·학교 관리자) / 둘러보기(마켓플레이스, 기능 안내 `data-guide=""` `hidden`) / 안내(이용·개인정보 안내, 알림 설정). 운영자 로그인 링크와 지금 `.links`·그 CSS는 지운다.
+- CSS: `.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:0 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:left}` `.foot-title{margin:0 0 8px;color:var(--ash);font-size:12px;letter-spacing:.06em}` `.foot a{display:block;padding:4px 0;color:var(--mist);font-size:13px;text-decoration:none}` hover 흰색. ≤820px: `grid-template-columns:1fr 1fr; gap:18px 16px`, 링크 `padding:6px 0`.
+- 낮은 화면: `@media (max-height:720px){ .page:last-of-type .steps{display:none} .page:last-of-type h2{font-size:clamp(26px,3vw,36px)} .foot{margin-top:20px;padding-top:16px} }`. 마지막 화면 `.page` 선택자가 맞는지 확인(`section.page`가 마지막 `.page`인지. 아니면 `data-last` 속성을 붙여 쓴다).
+- 휴대폰에서 마지막 화면은 `.page[data-layout="center"]`라 가운데 정렬이다. 바닥글이 화면 아래로 넘치면 위 여백을 줄이는 것이 먼저, 그래도 넘치면 `.steps`를 숨긴다(`max-height:760px` 이하 휴대폰).
+- 확인: 마지막 화면을 320×740, 360×640, 390×844, 1024×768, 1440×900에서 사진(`docs/ui-screens/LAND-2/last-<가로>x<세로>.png`). 바닥글 마지막 줄 아래 끝이 화면 높이 안, 가로 스크롤 없음을 숫자(`getBoundingClientRect`)로도 확인. `python -m pytest tests/test_school_applications_public.py -q`.
+
 ### LAND-2 — 바닥글
 - 고칠 파일: `cloud/site/index.html`만.
 - 지금 `.links` 한 줄을 '바로가기 링크 배치 › 바닥글'의 네 묶음으로 바꾼다. 운영자 로그인을 뺀다.
@@ -229,11 +266,68 @@
   - `hero-1440-before.png`: 바꾸기 전 같은 크기 사진(비교용).
   - 녹화: ffmpeg가 있으면 1440×900 4초 mp4(돌아가는 모습 + 흩어진 화면으로 넘어갔다 돌아오기). 없으면 0.4초 간격 프레임 10장.
 - 시험: `python -m pytest tests/test_school_applications_public.py -q`.
-- 콘솔 오류 없음, 390×844에서 가로 스크롤 없음. — 입자 3D: 나머지 모양
+- 콘솔 오류 없음, 390×844에서 가로 스크롤 없음.
+
+#### LAND-3 결과 (검수 통과, 2026-11-24, 커밋 `b93e60b1`)
+- 지금 2D `NS`는 약 15,960 → `NS_3D = 16000`. 3D 점 뽑기는 node에서 41~65ms.
+- 1차 검수에서 책이 '두꺼운 쟁반'처럼 보여 고침: 책장 곡선 `h(s) = 0.62·sqrt(s)·(1.15 − 0.4·s)`, 쪽 폭 ±1.8·깊이 ±0.65, 쪽 묶음 두께 `0.08 + 0.14·s`(옆면은 얇은 띠 5장), 겉표지는 0.03 아래 따로 떨어진 판(±1.92 / ±0.77), 줄기 끝 0.75, 잎 길이 1.35, 잎 기본 롤 `side·1.0`, 모델 자세 `(0.30, −0.45)`.
+- 흐림 `clamp(1.25 - (-mv.z - 8.0) * 0.35, 0.3, 1.0)`, 먼지 `alpha`는 옛 흐림 ÷ 새 흐림으로 보정.
+- 못 한 것: 실제 브라우저 첫 프레임 시간(바꾸기 전 소프트웨어 렌더 중앙값 약 2.45초).
+
+### LAND-4 — 입자 3D: 나머지 모양
 - 고칠 파일: `cloud/site/index.html`만.
 - 과제·채점, 오프라인 제출, 학교·보호자, 시작하기 모양을 '모양' 표대로 3D로 만든다.
 - 다 바꾼 뒤 2D `SHAPES`와 `sample()`, 쓰지 않게 된 SVG 경로 상수를 지운다. 다만 `.fallback` SVG(WebGL 없을 때 그림)와 위 막대 로고 SVG는 그대로 둔다.
 - 확인: '입자 3D › 검증' 전부.
+
+#### LAND-4 구현 결정 (Opus, 2026-11-24)
+같은 작업 폴더·브랜치(`task/LAND-sonnet`)에서 LAND-3 커밋 위에 이어 한다. 단위·좌표는 `heroModel`과 같다(가운데 원점, y 위, z 앞). 모델마다 기본 자세를 굽힌 뒤 **가로 ≤ 4.4, 세로 ≤ 4.2**.
+
+**0. 구조 정리**
+- 책 부분을 `bookParts(k, dy)`(배율 `k`, 세로 이동 `dy`)로 떼어 `heroModel`과 `treeModel`이 같이 쓴다. `heroModel` 결과는 바뀌지 않아야 한다(`k = 1, dy = 0`).
+- `sampleModel`에 부분별 선택값 `keep(x, y, z) → bool`을 더한다. `false`면 그 점을 버리고 같은 부분에서 다시 뽑는다(최대 20번 시도 뒤에는 그냥 쓴다). 나무 잎뭉치의 겹친 안쪽 점을 버리는 데 쓴다.
+- 다 만든 뒤 `MODELS = [heroModel, paperModel, laptopModel, schoolModel, treeModel]`, `MODEL_POSE`도 다섯 개. `sets = MODELS.map((_, k) => buildModel(k))`, `NS = NS_3D`. `MODEL_FOR_SHAPE`, `SHAPES`, `sample()`, `SIZE·CX·CY·SCALE·STEP`, `BOOK·LEAVES·circle`을 지운다. 흩어진 화면 끼우기(`sets.splice(1, 0, scatter)`)와 그 뒤는 그대로.
+- 화면 순서 = `STAGE` 순서: 0 첫 화면, 1 흩어짐, 2 과제·채점, 3 오프라인, 4 학교, 5 시작하기. `STAGE` 값은 바꾸지 않는다.
+
+**1. `paperModel` — 과제 종이와 확인 배지** (화면 2, 모양이 왼쪽에 놓임)
+- 종이: `surface`, u = 가로(x −1.3 … 1.3), v = 세로(y −1.7 … 1.7), `nu 26 × nv 34`. 가로로 살짝 휨 `z = 0.12·sin(π·u)`. 오른쪽 아래 귀퉁이 말림: `c = max(0, (u − 0.6)/0.4) · max(0, (0.35 − v)/0.35)`, `z += 0.5·c²`, `y += 0.15·c²`. 높이 색.
+- 접힌 귀퉁이: 오른쪽 위 꼭짓점 쪽에 세 점 `(0.85, 1.7)`, `(1.3, 1.25)`, `(0.85, 1.25)`의 삼각형 면(종이 위 z + 0.06). `pal:'white'`, boost 1.5.
+- 글줄 4개: 종이 면을 따라가는 띠(`surface`, 종이 함수 + z 0.04), y = 0.9 / 0.5 / 0.1 / −0.3, x −0.95 … 0.95(마지막 줄만 −0.95 … 0.35), 띠 높이 0.08. `pal:'spark'`, boost 2.5.
+- 배지: `CylinderGeometry(0.62, 0.62, 0.16, 40)`를 `rotateX(π/2)`(축이 z), 가운데 `(0.95, −1.15, 0.55)`. `pal:'green'`, boost 1.4.
+- 체크: 배지 앞면(z + 0.12) 위에 `TubeGeometry(new THREE.LineCurve3(a, b), 8, 0.07, 8)` 두 개 — 배지 가운데 기준 `(−0.3, 0.0) → (−0.08, −0.22)`, `(−0.08, −0.22) → (0.32, 0.24)`. `pal:'white'`, boost 3.
+- 자세 `(0.15, 0.35)`(글이 있는 오른쪽을 향해 돈다).
+
+**2. `laptopModel` — 노트북과 올림 화살표** (화면 3, 모양이 오른쪽에 놓임)
+- 바닥 판: `BoxGeometry(3.4, 0.14, 2.2)`, 가운데 `(0, −1.1, 0.35)`. 높이 색.
+- 자판: 바닥 판 위(y −1.01)에 `BoxGeometry(0.22, 0.04, 0.2)` 10 × 4개, x −1.3 … 1.3, z −0.25 … 0.55에 고르게. 터치패드 `BoxGeometry(0.9, 0.02, 0.5)`를 z 1.1에. 모두 boost 0.5.
+- 화면 뚜껑: `BoxGeometry(3.3, 2.1, 0.1)`을 `translate(0, 1.05, 0)`(아래 모서리가 원점) → `rotateX(−15°)`(위쪽이 뒤로) → `translate(0, −1.03, −0.75)`(바닥 판 뒤 모서리). 높이 색.
+- 화면 면: 뚜껑 앞면 0.01 앞의 3.0 × 1.8 평면(`surface`, 같은 기울기). `pal:'deep'`, boost 0.8.
+- 화살표: 화면 면 앞 0.3에 같은 기울기로, 화면 가운데 높이. 기둥 `CylinderGeometry(0.09, 0.09, 0.9, 16)`, 머리 `ConeGeometry(0.3, 0.45, 24)`를 기둥 위에. `pal:'green'`, boost 2.
+- 자세 `(0.32, −0.5)`. 앞(자판 쪽)이 글이 있는 왼쪽을 향해야 한다. 반대로 보이면 y 부호만 바꾼다.
+
+**3. `schoolModel` — 학교 건물** (화면 4, 모양이 오른쪽에 놓임)
+- 땅 판: `BoxGeometry(4.0, 0.06, 2.2)`, y −1.6. boost 0.6.
+- 본관: `BoxGeometry(3.0, 1.8, 1.4)`, 가운데 y −0.67. 높이 색.
+- 박공지붕: 삼각형 `Shape` `(−0.85, 0) (0.85, 0) (0, 0.75)`(yz 단면)를 `ExtrudeGeometry` 깊이 3.3(`bevelEnabled:false`)으로 밀고, 용마루가 x축을 따라가게 돌려 본관 위(y 0.23)에 가운데 맞춘다. 높이 색.
+- 창문 4개: `BoxGeometry(0.42, 0.38, 0.06)`, 앞면(z 0.71)에 x ±0.95, y −0.15 / −0.85. `pal:'spark'`, boost 2.
+- 문: `BoxGeometry(0.5, 0.85, 0.06)`, x 0, y −1.15, 앞면. `pal:'deep'`, boost 1.5.
+- 깃대: `CylinderGeometry(0.035, 0.035, 1.0, 8)`, 용마루 가운데 위 y 0.98 … 1.98.
+- 깃발: 깃대 꼭대기에 붙은 0.8 × 0.45 면(`surface`), 물결 `z = 0.08·sin(2π·1.2·u)·u`. `pal:'green'`, `sway:1`, boost 1.5.
+- 자세 `(0.25, −0.45)`(앞면이 글이 있는 왼쪽을 향하게. 반대면 y 부호만 바꾼다).
+
+**4. `treeModel` — 책 위의 나무** (화면 5, 가운데·글 뒤)
+- 책: `bookParts(0.75, dy)` — 책 바닥이 y −1.85 근처에 오도록 `dy`를 정한다. 책 부분 boost는 1.4배.
+- 줄기: `TubeGeometry`, 곡선 `(0, −1.25, 0) (0.05, −0.6, 0.03) (−0.04, 0, 0) (0, 0.3, 0)`, 반지름 0.12. 높이 색.
+- 가지 두 개: `(0, −0.1, 0) → (−0.6, 0.5, 0.1)`, `(0, 0.05, 0) → (0.65, 0.55, −0.1)`, 반지름 0.06(짧은 `CatmullRomCurve3` 세 점, 가운데 점을 조금 위로).
+- 잎뭉치 5개: `IcosahedronGeometry(r, 2)` — `(0, 0.95, 0) r 0.95`, `(−0.85, 0.55, 0.15) r 0.7`, `(0.9, 0.55, −0.1) r 0.72`, `(−0.5, 1.45, −0.1) r 0.6`, `(0.5, 1.45, 0.1) r 0.62`. `sway:1`, boost 0.6. `keep`: 다른 구 안(중심과의 거리 < 반지름 × 0.97)에 들어간 점은 버린다.
+- 자세 `(0.2, −0.3)`.
+
+**5. 확인 방법** (LAND-3과 같은 정적 서버·Edge 방식. **Edge는 한 번에 하나, 다 쓰면 Edge와 서버를 반드시 끈다** — LAND-3에서 머리 없는 Edge 두 개가 남아 있었다)
+- 사진 `docs/ui-screens/LAND-4/`: 모양 네 개마다 `<이름>-1440-center.png`, `<이름>-1440-left.png`(그룹 회전 −0.5), `<이름>-390-center.png`. 이름: `paper`, `laptop`, `school`, `tree`. 그리고 `hero-1440-center.png` 한 장(책 함수를 떼어낸 뒤 첫 화면이 그대로인지).
+- 프레임: 첫 화면부터 마지막 화면까지 차례로 넘기며 화면마다 자리 잡은 뒤 한 장 + 넘어가는 중간 두 장(`frames/f00…`). 녹화는 하지 않는다.
+- 첫 프레임 시간: PC가 한가할 때 한 번 재 본다(실패하면 node의 `buildModel` 다섯 개 합계만 적는다).
+- 시험: `python -m pytest tests/test_school_applications_public.py -q` 한 번. 콘솔 오류 없음, 390×844 가로 스크롤 없음.
+- 보고: 모양마다 '3D로 읽히는지·무엇으로 읽히는지' 눈으로 본 판단, 카드 값에서 바꾼 것과 까닭.
 
 ### LAND-5 — '수업 활동' 화면과 입자 모양
 - 고칠 파일: `cloud/site/index.html`만.
@@ -248,6 +342,41 @@
   - 몸통 위 오른쪽에 떠 있는 말풍선: 둥근 사각형을 얇게 밀어내고 꼬리를 단 것(`white`, 작게. '생각 모으기'를 뜻함, `sway`).
 - ④ 화면에 '자세히 보기' 링크(`data-guide="activities"`)를 넣는다.
 - 확인: 1440×900·390×844에서 ④ 화면 사진(모양이 게임 패드로 읽히는지), 7개 화면 차례로 넘기기, 점 7개, 위 막대 이동 링크가 맞는 화면으로 감. 1024×768에서 위 막대 링크 4개 + 버튼이 한 줄에 들어감. 화면 녹화는 하지 않는다(연출 카드가 아니다).
+
+#### LAND-5 구현 결정 (Opus, 2026-11-24)
+LAND-1·2·4 커밋 위(`6d12a274`)에서 이어 한다. 지금은 화면 6개, 3D 모델 5개(`MODELS = [hero, paper, laptop, school, tree]`), 흩어진 화면은 `sets.splice(1, 0, scatter)`로 끼워진다.
+
+**1. 화면 넣기**
+- 과제·채점 `section` 바로 뒤에 새 `section.page` (`data-side="left"`, `aria-label="수업 활동"`): h2 `함께 생각하고,<br>함께 놉니다.`, label `수업 활동·게임`, lede는 '화면별 문구' 표, 끝에 `<a class="ghost guide-link" data-guide="activities" href="/guide.html#activities" hidden>자세히 보기 →</a>`.
+- 뒤 화면 글 쪽을 번갈아 맞춘다: 오프라인 제출 `data-side="left"` → `"right"`, 학교·보호자 `"right"` → `"left"`.
+- 위 막대: '과제·채점'(`data-go="2"`) 뒤에 `<a href="#" data-go="3">수업 활동</a>`, 오프라인 제출 `data-go="4"`, 학교·보호자 `data-go="5"`. 1024px에서 막대가 한 줄에 들어가지 않으면 `nav` `gap`을 26px → 20px로 줄인다.
+- 점 단추는 `pages`에서 저절로 7개가 된다. 다른 곳에 화면 수(6)를 박아 둔 코드가 없는지 찾아본다.
+
+**2. STAGE (7개)**: 
+```js
+{x: 0.50, s:1.00, dim:1},              // 0 첫 화면
+{x: 0.00, s:1.00, dim:0.6, free:1},    // 1 흩어짐
+{x:-0.56, s:1.22, dim:1},              // 2 과제·채점 (글 오른쪽)
+{x: 0.50, s:1.05, dim:1},              // 3 수업 활동 (글 왼쪽) — 새
+{x:-0.52, s:1.05, dim:1},              // 4 오프라인 제출 (글 오른쪽으로 바뀜)
+{x: 0.50, s:1.05, dim:1},              // 5 학교·보호자 (글 왼쪽으로 바뀜)
+{x: 0.00, s:1.30, dim:0.3},            // 6 시작하기
+```
+
+**3. 모델 순서와 자세**: `MODELS = [heroModel, paperModel, gamepadModel, laptopModel, schoolModel, treeModel]`. 노트북과 학교는 화면 반대쪽으로 옮겨졌으므로 앞면이 다시 글 쪽을 보게 y 부호를 뒤집는다: 노트북 `(0.32, +0.5)`, 학교 `(0.12, −0.45)`. 게임 패드 `(0.35, −0.4)`(오른쪽에 놓여 글이 있는 왼쪽을 본다). 사진을 보고 반대면 y 부호만 바꾼다.
+
+**4. `gamepadModel`** (단위·좌표는 다른 모델과 같다)
+- 몸통 윤곽 `THREE.Shape`: `moveTo(-1.0, 0.75)` → `lineTo(1.0, 0.75)` → `quadraticCurveTo(1.7, 0.75, 1.7, 0.05)` → `quadraticCurveTo(1.75, -0.85, 1.25, -0.85)` → `quadraticCurveTo(0.9, -0.85, 0.65, -0.35)` → `lineTo(-0.65, -0.35)` → `quadraticCurveTo(-0.9, -0.85, -1.25, -0.85)` → `quadraticCurveTo(-1.75, -0.85, -1.7, 0.05)` → `quadraticCurveTo(-1.7, 0.75, -1.0, 0.75)`.
+  `ExtrudeGeometry(shape, {depth:0.45, bevelEnabled:true, bevelThickness:0.12, bevelSize:0.1, bevelSegments:3, curveSegments:16})`, `translate(0, -0.55, -0.225)`. 높이 색.
+- 십자 버튼: `BoxGeometry(0.6, 0.2, 0.12)`와 `BoxGeometry(0.2, 0.6, 0.12)`, 가운데 `(-0.95, -0.5, 0.36)`. `pal:'spark'`, boost 2.
+- 둥근 버튼 둘: `CylinderGeometry(0.16, 0.16, 0.12, 20).rotateX(π/2)`, `(0.8, -0.38, 0.36)` `pal:'green'`, `(1.15, -0.65, 0.36)` `pal:'deep'`, 각 boost 2.
+- 말풍선: 둥근 사각형(가로 1.3, 세로 0.8, 모서리 0.25) + 왼쪽 아래 꼬리 삼각형을 한 `Shape`로, `ExtrudeGeometry(depth 0.12, bevelEnabled:true, bevelThickness:0.04, bevelSize:0.04, bevelSegments:2)`. 위치: 몸통 오른쪽 위, 가운데 `(0.9, 1.0, 0)` 근처(몸통과 0.2 이상 떨어지게). `pal:'white'`, `sway:1`, boost 1.0.
+- 굽힌 뒤 가로 ≤ 4.4, 세로 ≤ 4.2. 넘으면 `MODEL_POSE` 세 번째 값(크기)으로 줄인다.
+
+**5. 확인** (`tmp/cap.cjs`의 `shots <w> <h> <prefix> <name:holdT:screen>` 사용. 이제 촬영 뒤 자기 Edge를 `tmp/kill-edge.ps1`로 확실히 끈다)
+- 사진 `docs/ui-screens/LAND-5/`: `gamepad-1440-center.png`, `gamepad-1440-left.png`, `gamepad-390-center.png`, `offline-1440-center.png`, `school-1440-center.png`(옮겨진 두 화면이 글 반대편에 놓이고 앞면이 글을 보는지), `nav-1024x768.png`(첫 화면 위 막대).
+- 숫자 확인: 점 단추 7개, `data-go` 링크 4개가 각각 맞는 `section`을 켬(`aria-label` 비교), 각 화면에서 모양이 화면 안(좌우 60px 이상 여백), 콘솔 오류 없음, 390 가로 스크롤 없음.
+- `python -m pytest tests/test_school_applications_public.py -q` 한 번.
 
 ## 검증 (세 카드 공통)
 - 방식: 고친 부분 사진만(`faster-card-verification`). 연출이 바뀌는 LAND-3·4·5는 넘기기 동작을 직접 확인하고, LAND-3·4는 짧은 녹화를 남긴다.
