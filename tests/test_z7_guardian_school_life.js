@@ -13,12 +13,16 @@ const browserOptions = require('./browser_launch_options');
 
 const root = path.resolve(__dirname, '..');
 
-async function withPortal(fn, { width = 1280 } = {}) {
+// motion: false (default) emulates reduced motion so the page turn and the cover stay off; cover: true lets the cover show
+async function withPortal(fn, { width = 1280, motion = false, cover = false } = {}) {
   const server = await site.start();
   const browser = await chromium.launch(browserOptions);
   try {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
-    await context.addInitScript(() => { try { localStorage.setItem('thinkgrow-theme', 'light'); } catch (error) { /* optional */ } });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: motion ? 'no-preference' : 'reduce' });
+    await context.addInitScript(skip => {
+      try { localStorage.setItem('thinkgrow-theme', 'light'); } catch (error) { /* optional */ }
+      try { if (skip && !sessionStorage.getItem('gp-cover-seen')) { sessionStorage.setItem('gp-cover-seen', '1'); } } catch (error) { /* optional */ }
+    }, !cover);
     const page = await context.newPage();
     const external = [], errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -27,7 +31,7 @@ async function withPortal(fn, { width = 1280 } = {}) {
       if (!url.startsWith(server.base) && !url.startsWith('data:')) external.push(url);
     });
     await page.goto(server.base + '/guardian.html#records');
-    await page.locator('[data-sl-block]').first().waitFor({ timeout: 15000 });
+    await page.locator('[data-sl-block]').first().waitFor({ state: cover ? 'attached' : 'visible', timeout: 15000 });
     await fn({ page, server });
     assert.deepEqual(external, [], 'nothing left the local synthetic server');
     assert.deepEqual(errors, [], 'no page errors');
@@ -444,6 +448,7 @@ test('book: arrow key, arrows and dots turn the pages; the ends disable the arro
     assert.equal(await hashOf(page), '#notices');
     // a focused text field keeps its own arrow keys
     await page.locator('.gp-dots [data-guardian-tab="me"]').click();
+    await headingFocused(page);
     await page.locator('#accept-invite-form input').focus();
     await page.keyboard.press('ArrowLeft');
     assert.equal(await hashOf(page), '#me');
@@ -545,4 +550,118 @@ test('colour rule: the teacher module and the guardian styles add no hex or rgb 
   const z7 = extra.slice(extra.indexOf('(Z7)'));
   assert.equal(/#[0-9a-fA-F]{3,8}\b/.test(z7), false);
   assert.equal(/\brgba?\(/.test(z7), false);
+});
+
+// ---------------------------------------------------------------- GBOOK-2: page turn and cover
+
+const leafGone = page => page.waitForFunction(() => !document.querySelector('.gp-leaf'), null, { timeout: 1500 });
+
+test('turn: the next arrow makes a .gp-leaf without ids that is gone within a second, leaving one visible spread', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('.gp-leaf');
+    const mid = await page.evaluate(() => ({
+      ids: document.querySelectorAll('.gp-leaf [id]').length,
+      inert: document.querySelector('.gp-leaf').inert,
+      hidden: document.querySelector('.gp-leaf').getAttribute('aria-hidden'),
+      dupIds: [...document.querySelectorAll('[id]')].map(node => node.id).filter((id, index, all) => all.indexOf(id) !== index),
+    }));
+    assert.equal(mid.ids, 0, 'no id inside the leaf');
+    assert.equal(mid.inert, true);
+    assert.equal(mid.hidden, 'true');
+    assert.deepEqual(mid.dupIds, [], 'no id twice');
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#records');
+    assert.deepEqual(await visibleSecs(page), ['records-panel']);
+    assert.equal(await page.evaluate(() => document.querySelector('.gp-sec.is-open').style.clipPath), '', 'clip removed');
+  }, { motion: true });
+});
+
+test('turn: pressing next again during a turn finishes it and starts the next; at most one leaf; ends two pages later', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('.gp-leaf');
+    await page.locator('.gp-turn.next').click();
+    assert.ok(await page.locator('.gp-leaf').count() <= 1);
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#messages');
+    assert.deepEqual(await visibleSecs(page), ['messages-panel']);
+  }, { motion: true });
+});
+
+test('turn: a dot two pages away turns one leaf; going back mirrors it', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    await page.locator('.gp-dots [data-guardian-tab="notices"]').click();
+    await page.waitForSelector('.gp-leaf.dir-fwd');
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#notices');
+    await page.locator('.gp-turn.prev').click();
+    await page.waitForSelector('.gp-leaf.dir-back');
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#messages');
+  }, { motion: true });
+});
+
+test('reduced motion: no leaf and no cover; pages change at once', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    assert.equal(await page.locator('#gp-cover').count(), 0);
+    await page.locator('.gp-turn.next').click();
+    assert.equal(await page.locator('.gp-leaf').count(), 0);
+    assert.equal(await hashOf(page), '#messages', 'the page starts on 주간 기록 (#records), so next is 메시지');
+    assert.deepEqual(await visibleSecs(page), ['messages-panel']);
+  }, { cover: true });
+});
+
+test('cover: shows on first open, goes away by itself, does not come back after a reload in the same tab', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForSelector('#gp-cover');
+    assert.equal(await page.locator('#gp-cover').getAttribute('aria-hidden'), 'true');
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), true, 'portal is inert while the cover is up');
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 1500 });
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), false);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('gp-cover-seen')), '1');
+    await page.reload();
+    await page.locator('[data-sl-block]').first().waitFor({ state: 'visible', timeout: 15000 });
+    assert.equal(await page.locator('#gp-cover').count(), 0);
+  }, { motion: true, cover: true });
+});
+
+test('cover: a click skips it at once; the guardian name is shown as plain text', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 1500 });
+    await page.evaluate(() => sessionStorage.clear());
+    await overrideHome(page, body => ({ ...body, guardian: { ...body.guardian, name: '<b>박민수</b>' } }));
+    await page.waitForSelector('#gp-cover');
+    assert.equal(await page.locator('#gp-cover b').count(), 0, 'no real tag');
+    assert.ok((await page.locator('#gp-cover').innerText()).includes('<b>박민수</b>님의 배움 책'));
+    await page.mouse.click(300, 400);
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 500 });
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), false);
+    // logging out forgets that the cover was seen
+    await page.locator('.gp-dots [data-guardian-tab="me"]').click();
+    await page.locator('#logout').click();
+    await page.waitForFunction(() => document.getElementById('portal-content').hidden);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('gp-cover-seen')), null);
+  }, { motion: true, cover: true });
+});
+
+test('phone: changing pages makes no leaf and no cover appears', async () => {
+  await withPortal(async ({ page }) => {
+    await page.waitForFunction(() => document.querySelector('.gp-dock [data-guardian-tab="messages"] .gp-count'));
+    assert.equal(await page.locator('#gp-cover').count(), 0);
+    await page.locator('.gp-dock [data-guardian-tab="messages"]').click();
+    await page.waitForTimeout(150);
+    assert.equal(await page.locator('.gp-leaf').count(), 0);
+    assert.equal(await hashOf(page), '#messages');
+  }, { width: 390, motion: true, cover: true });
 });

@@ -320,6 +320,38 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-dots-now { position: absolute; left: calc(50% + 100px); bottom: 33px; margin: 0; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); white-space: nowrap; }
   .gp-dots-now b { color: var(--tg-text); font-variant-numeric: tabular-nums; }
   .gp-book-hint { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; margin: 0; font-size: 12px; line-height: 1; color: var(--tg-text-muted); white-space: nowrap; }
+
+  /* 장 넘김: 넘어가는 장 .gp-leaf(앞면·뒷면은 면 바탕과 안쪽 여백이 실제 면과 같다) */
+  .gp-deck { perspective: 2400px; }
+  .gp-deck.is-turning { overflow: visible; }
+  .gp-sec.is-turning-out { visibility: visible; }
+  .gp-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; transform-style: preserve-3d; pointer-events: none; }
+  .gp-leaf.dir-fwd { left: 50%; transform-origin: left center; }
+  .gp-leaf.dir-back { left: 0; transform-origin: right center; }
+  .gp-face { position: absolute; inset: 0; overflow: hidden; background: var(--tg-surface); backface-visibility: hidden; }
+  .gp-face.f-back { transform: rotateY(180deg); }
+  .gp-face .gp-sec { position: absolute; inset: 0 auto 0 0; width: 200%; visibility: visible; clip-path: none; }
+  .gp-face.show-r .gp-sec { left: -100%; }
+  .gp-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .dir-fwd .gp-shade { background: linear-gradient(to left, rgba(0,0,0,0), rgba(0,0,0,.18)); }
+  .dir-back .gp-shade { background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.18)); }
+  .gp-floor { position: absolute; top: 0; bottom: 0; z-index: 0; opacity: 0; pointer-events: none; }
+  .gp-floor.dir-fwd { left: 50%; right: 0; background: linear-gradient(to right, rgba(0,0,0,.24), rgba(0,0,0,0) 70%); }
+  .gp-floor.dir-back { left: 0; right: 50%; background: linear-gradient(to left, rgba(0,0,0,.24), rgba(0,0,0,0) 70%); }
+
+  /* 표지: 닫힌 책이 가운데에 있다가 제본선을 축으로 펼쳐진다 */
+  .gp-deck.gp-covering { background: transparent; box-shadow: none !important; }
+  .gp-deck.gp-covering .gp-track, .gp-deck.gp-covering .gp-gutter { visibility: hidden; }
+  .gp-cover { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; z-index: 5; transform-style: preserve-3d; transform: translateX(-50%); }
+  .gp-cover-book { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: left center; }
+  .gp-cover-face { position: absolute; inset: 0; border-radius: 6px; backface-visibility: hidden; box-shadow: 0 24px 48px -28px rgba(0,0,0,.45), 0 2px 0 var(--tg-line), 0 4px 0 var(--tg-surface-2), 0 5px 0 var(--tg-line); }
+  .gp-cover-face.c-front { background: var(--tg-text); color: var(--gp-on-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+  .gp-cover-face.c-front::before { content: ""; position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--gp-on-ink) 40%, transparent); border-radius: 4px; pointer-events: none; }
+  .gp-cover-face.c-back { background: var(--tg-surface); transform: rotateY(180deg); }
+  .gp-cover-sprout { width: 72px; height: 72px; fill: none; stroke: var(--gp-mark-yellow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .gp-cover-title { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; }
+  .gp-cover-kind { margin: 0; font-size: 20px; font-weight: 800; }
+  .gp-cover-name { position: absolute; left: 24px; right: 24px; bottom: 40px; margin: 0; font-size: 14px; color: color-mix(in srgb, var(--gp-on-ink) 75%, transparent); }
 }
 /* 좁은 PC(960~1100px): 화살표 자리와 면 안쪽 여백을 줄여 한 면의 글 폭이 360px 아래로 내려가지 않게 */
 @media (min-width: 960px) and (max-width: 1100px) {

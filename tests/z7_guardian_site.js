@@ -79,6 +79,7 @@ function answer(state, name, method, query, body) {
       ],
     }];
   }
+  if (name === 'logout' && method === 'POST') return [200, { ok: true }];
   if (name === 'absence-notices') return [200, { notices: state.notices.slice() }];
   if (name === 'absence-notice' && method === 'POST') {
     const created = {
