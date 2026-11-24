@@ -16,21 +16,21 @@ function sliceFunction(name) {
   return essay.slice(start, end + 3);
 }
 
-function navContext(cloud) {
+function navContext(cloud, withCourses = true) {
   const context = vm.createContext({ console, window: { THINK_GROW_CLOUD: cloud, THINK_GROW_CLOUD_GAME_LINKS: cloud } });
   const layout = essay.slice(essay.indexOf('const TEACHER_NAV_LAYOUT'), essay.indexOf('function teacherNavKeys'));
   const heroStart = essay.indexOf('const TEACHER_HERO_COPY');
   const hero = essay.slice(heroStart, essay.indexOf('};', heroStart) + 2);
   vm.runInContext(['function isCloudMode(){ return window.THINK_GROW_CLOUD === true; }',
-    'function classroomDiagnosisView(){}', 'function coursesView(){}',
+    'function classroomDiagnosisView(){}', withCourses ? 'function coursesView(){}' : '',
     sliceFunction('teacherNavGroups'), layout, sliceFunction('teacherNavKeys'),
     sliceFunction('arrangeTeacherNav'), hero].join('\n'), context);
   return context;
 }
 
 // extra(groups) may push fake items from "other modules" before arranging.
-function arranged(cloud, extra) {
-  const ctx = navContext(cloud);
+function arranged(cloud, extra, withCourses = true) {
+  const ctx = navContext(cloud, withCourses);
   ctx.extra = extra || (() => {});
   return vm.runInContext('(() => { const g = teacherNavGroups(); extra(g); return arrangeTeacherNav(g); })()', ctx);
 }
@@ -43,7 +43,18 @@ const test = (name, fn) => tests.push([name, fn]);
 test('online: live and prepare order', () => {
   const groups = arranged(true);
   assert.deepEqual(keys(groups, 'live'), ['calendar', 'diagnostics', 'videos', '#cloud-game-link', '#cloud-vote-link']);
-  assert.deepEqual(keys(groups, 'prepare').slice(0, 6), ['curriculum', 'problems', 'u:inquiry', 'courses', 'templates', '#marketplace-link']);
+  assert.deepEqual(keys(groups, 'prepare').slice(0, 6), ['curriculum', 'problems', 'u:inquiry', 'courses', '#marketplace-link']);
+});
+
+test('MENU-M5: classroom PC (no coursesView) keeps 수업 템플릿 and has no 수업 설계', () => {
+  const groups = arranged(false, null, false);
+  const prepare = keys(groups, 'prepare');
+  assert.ok(prepare.includes('templates') && !prepare.includes('courses'), prepare.join());
+  const item = groups.find(group => group.id === 'prepare').items.find(entry => entry.view === 'templates');
+  assert.equal(item.label, '수업 템플릿');
+  const online = groups.length && arranged(true).find(group => group.id === 'prepare').items;
+  assert.ok(!online.some(entry => entry.view === 'templates'));
+  assert.equal(online.find(entry => entry.view === 'courses').label, '수업 설계');
 });
 
 test('class order with fake items from other modules', () => {

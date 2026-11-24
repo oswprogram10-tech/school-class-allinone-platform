@@ -204,7 +204,7 @@ const CloudLearningUI = (() => {
     const tools = card(dataHost, '학습·피드백 도구');
     empty(tools, '공통 피드백·동료 피드백 검토는 과제 제출 현황에서, 학생별 지원·음성 피드백 대체 글은 채점 화면에서 사용합니다. 글쓰기 도움은 교사가 승인한 비계를 학생 과제 화면에 표시합니다.');
     tools.append(button('마켓플레이스(문항·게임 검색·공유)', () => { location.href = '/marketplace.html'; }, true));
-    tools.append(button('수업 템플릿', () => render('templates'), true));
+    tools.append(button('수업 설계', () => render('courses'), true));
     if (can('read')) tools.append(button('과제·제출·채점', () => render('assignments'), true));
     if (can('analyze')) tools.append(button('학생·학급 학습 분석', () => render('statistics'), true));
     await section(aiHost, '개인정보 요청 처리', box => privacyRequests(box, true));
@@ -631,7 +631,7 @@ const CloudLearningUI = (() => {
       if(!pendingRunKey) pendingRunKey = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'flow-' + Date.now() + '-' + Math.random().toString(36).slice(2);
       const result = await api('lesson-flow-run',{
         id:template.id,class_id:target.value,run_key:pendingRunKey,draft:draft.checked,
-        starts_at:startsAt.value || null,due_at:dueAt.value || null
+        starts_at:localDate(startsAt.value),due_at:localDate(dueAt.value)
       });
       pendingRunKey = null;
       renderRunResult(result);
@@ -641,7 +641,8 @@ const CloudLearningUI = (() => {
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   };
   lessonTemplatesView=async function(parent) {
-    const box=card(parent,'수업 템플릿'),templates=await api('lesson-templates');
+    const box=card(parent,'템플릿에서 시작'),templates=await api('lesson-templates');
+    box.append(el('p','기본 템플릿이나 내 수업을 복제해 새 수업을 시작합니다. 복제하면 차시 계획이 단원·차시로 옮겨집니다.',{className:'muted'}));
     templates.forEach(template => {
       const row=card(box,template.title);
       add(row,el('p',template.subject+' · '+template.grade_band),el('p',template.overview||''),button('상세 보기 (차시별 계획·AI 약속)',async () => {
@@ -656,10 +657,9 @@ const CloudLearningUI = (() => {
         panel.append(button('상세 닫기',() => panel.remove(),true));
       },true),button('템플릿 복제하여 사용',async () => {
         if(!await appConfirm('수업 계획을 내 목록으로 복제할까요? 과제는 별도로 배포합니다.',{okLabel:'복제하기'})) return;
-        await api('lesson-template-clone',{id:template.id}); await render('templates'); notice('수업 계획을 복제했습니다. 과제는 별도로 배포해 주세요.');
+        await api('lesson-template-clone',{id:template.id}); await openCourseTab('mine');
+        notice("복제했습니다. '내 수업'에서 단원·차시를 이어서 구성해 주세요.");
       },true));
-      if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행',() => lessonFlowEditor(box,template),true));
-      else row.append(el('p','기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.',{className:'muted'}));
     });
     // The class AI promise is set on the stepped tutor screen; this is only a pointer to it.
     const tutorEntry=(() => {
@@ -882,15 +882,42 @@ const CloudLearningUI = (() => {
   // The plan remains a teacher-owned lessonTemplates document; publishing only
   // creates class-scoped assignments/activities through the existing services.
   const courseStatusLabels = {published:'공개됨',partial:'일부 자료 준비 실패',archived:'공개 취소',publishing:'공개 중',failed:'공개 실패'};
+  // MENU-M5: the '수업 설계' screen has tabs. A tab request is read once, then cleared.
+  let courseTabRequest=null,courseHubTabs=null;
+  const COURSE_TABS=['mine','templates','offerings'];
+  const requestCourseTab=tab=>{courseTabRequest=tab;};
+  const openCourseTab=tab=>{courseTabRequest=tab;return render('courses');};
+  globalThis.requestCourseTab=requestCourseTab;
+  globalThis.openCourseTab=openCourseTab;
   coursesView=async function(parent) {
     await beforeNavigate(); beforeNavigate=async()=>{};
     cleanup(); cleanup=()=>{};
     parent.replaceChildren();
+    const requestedTab=courseTabRequest;
+    courseTabRequest=null;
+    courseHubTabs=null;
+    const currentTab=COURSE_TABS.includes(requestedTab)?requestedTab:'mine';
 
-    const intro=card(parent,'수업 설계·공개 — 수업 → 단원 → 차시');
+    const intro=card(parent,'수업 설계 — 수업 → 단원 → 차시');
     helpNote(intro,'수업 계획은 한 번 만들고 여러 학급에 공개할 수 있습니다.','공개하면 기존 문제·탐구 활동·게임으로 학급별 과제·활동이 만들어지며, 답안·성적은 복제하지 않습니다. 학생에게는 공개한 수업만 보이고, 과제 제출 기록만 진도로 계산합니다.');
 
-    const createBox=card(intro,'새 수업 만들기');
+    courseHubTabs=teacherTabs(intro,{
+      label:'수업 설계 구역',
+      tabs:[{id:'mine',label:'내 수업'},{id:'templates',label:'템플릿에서 시작'},{id:'offerings',label:'학급 공개 현황'}],
+      selected:currentTab,
+      onSelect:async id=>{
+        courseTabRequest=id;
+        await render('courses');
+        courseHubTabs?.focusSelected();
+      }
+    });
+    const tabPanel=courseHubTabs.panel;
+    if(currentTab==='templates') await lessonTemplatesView(tabPanel);
+    else if(currentTab==='offerings') await drawCourseOfferings(tabPanel);
+    else await drawMyCourses(tabPanel);
+
+    async function drawMyCourses(panel) {
+    const createBox=card(panel,'새 수업 만들기');
     const newTitle=field(createBox,'수업 이름','course_new_title','');
     const newSubject=field(createBox,'교과 (선택)','course_new_subject','');
     const newGrade=field(createBox,'학년군 (선택)','course_new_grade','');
@@ -916,8 +943,8 @@ const CloudLearningUI = (() => {
 
     const plans=await api('lesson-templates');
     const mine=list(plans).filter(plan=>!plan.is_builtin);
-    const listBox=card(intro,'내 수업');
-    if(!mine.length) empty(listBox,'아직 만든 수업이 없습니다. 위에서 새 수업을 만들어 주세요.');
+    const listBox=card(panel,'내 수업');
+    if(!mine.length) empty(listBox,'아직 만든 수업이 없습니다. 위에서 새 수업을 만들거나, 템플릿에서 시작 탭에서 복제해 주세요.');
     mine.forEach(plan=>{
       const row=card(listBox,plan.title||'이름 없는 수업');
       const meta=[plan.subject,plan.grade_band].filter(Boolean).join(' · ');
@@ -925,9 +952,12 @@ const CloudLearningUI = (() => {
       if(plan.overview) row.append(el('p',plan.overview));
       row.append(button('수업 설계 열기',()=>courseEditor(row,plan),true));
       row.append(button('학급에 공개',()=>coursePublishPanel(row,plan),true));
+      if(plan.has_flow) row.append(button('수업 흐름 저장·재실행 (이전 방식)',()=>lessonFlowEditor(row,plan),true));
     });
+    }
 
-    const offeringsBox=card(intro,'학급 공개 현황');
+    async function drawCourseOfferings(panel) {
+    const offeringsBox=card(panel,'학급 공개 현황');
     const offerings=await api('course-offerings');
     const rows=list(offerings.offerings);
     if(!rows.length) empty(offeringsBox,'아직 학급에 공개한 수업이 없습니다.');
@@ -936,6 +966,8 @@ const CloudLearningUI = (() => {
       const row=card(offeringsBox,offering.title||'이름 없는 수업');
       row.append(el('p',(room?.name||offering.class_id||'학급')+' · '+(courseStatusLabels[offering.status]||statusText(offering.status))+' · 공개 '+when(offering.published_at),{className:'muted'}));
       row.append(el('p','단원 '+(list(offering.units).length)+' · 공개 버전 '+(offering.template_revision||'-')));
+      const span=[offering.starts_at?'시작 '+when(offering.starts_at):'',offering.due_at?'마감 '+when(offering.due_at):''].filter(Boolean);
+      if(span.length) row.append(el('p',span.join(' · '),{className:'muted'}));
       list(offering.errors).forEach(error=>row.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
       row.append(button('구조·자료 확인',()=>{
         const panel=card(row,'공개된 수업 구조');
@@ -958,9 +990,10 @@ const CloudLearningUI = (() => {
         if(!await appConfirm(offering.status==='archived'?'이 수업을 다시 학생에게 공개할까요?':'학생 화면에서 이 수업을 숨길까요? 기존 과제·활동 기록은 삭제되지 않습니다.',{okLabel:offering.status==='archived'?'공개하기':'숨기기',danger:offering.status!=='archived'})) return;
         await api('course-offering-update',{id:offering.id,action:offering.status==='archived'?'restore':'archive'});
         notice(offering.status==='archived'?'수업을 다시 공개했습니다.':'수업 공개를 취소했습니다.');
-        await render('courses');
+        await openCourseTab('offerings');
       },true));
     });
+    }
 
     function coursePublishPanel(parent,plan) {
       const panel=card(parent,'학급에 공개 — '+(plan.title||'수업'));
@@ -969,18 +1002,25 @@ const CloudLearningUI = (() => {
       if(!list(classes).length) option(room,'','먼저 학급을 만들어 주세요');
       else option(room,'','학급 선택');
       list(classes).forEach(candidate=>option(room,candidate.id,candidate.name));
+      const startInput=field(panel,'시작일 (비워 두면 바로 시작)','course_publish_starts_'+plan.id,'','datetime-local');
+      const dueInput=field(panel,'마감일 (선택)','course_publish_due_'+plan.id,'','datetime-local');
+      panel.append(el('p','날짜는 이번에 새로 만들어지는 과제에 들어갑니다. 전에 공개해서 이미 만든 과제의 날짜는 바뀌지 않습니다. 탐구 활동에는 날짜가 없습니다.',{className:'muted'}));
       let runKey=null;
       const resultBox=el('div'); panel.append(resultBox);
       panel.append(button('이 수업을 학급에 공개',async()=>{
         if(!room.value) throw new Error('공개할 학급을 선택해 주세요.');
+        if(startInput.value&&dueInput.value&&new Date(startInput.value).getTime()>=new Date(dueInput.value).getTime()) throw new Error('마감일은 시작일보다 뒤여야 합니다.');
         if(!runKey) runKey=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():('course-'+Date.now()+'-'+Math.random().toString(36).slice(2));
-        const result=await api('course-publish',{id:plan.id,class_id:room.value,run_key:runKey});
+        const publishBody={id:plan.id,class_id:room.value,run_key:runKey};
+        if(startInput.value) publishBody.starts_at=localDate(startInput.value);
+        if(dueInput.value) publishBody.due_at=localDate(dueInput.value);
+        const result=await api('course-publish',publishBody);
         runKey=null;
         resultBox.replaceChildren();
         const offering=result.offering||{};
         resultBox.append(el('p','공개 상태: '+(courseStatusLabels[offering.status||result.status]||statusText(offering.status||result.status))));
         list(offering.errors).forEach(error=>resultBox.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
-        resultBox.append(button('공개 현황 새로고침',()=>render('courses'),true));
+        resultBox.append(button('학급 공개 현황 보기',()=>openCourseTab('offerings'),true));
         notice((offering.status||result.status)==='published'?'수업을 학급에 공개했습니다.':'일부 자료를 준비하지 못했습니다. 오류를 확인해 주세요.',(offering.status||result.status)!=='published');
       },true));
     }

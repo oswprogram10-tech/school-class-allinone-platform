@@ -619,6 +619,49 @@ class FirebaseCourseCompositionTests(unittest.TestCase):
         self.assertEqual(row["submission_status"], None)
         self.assertIn(row["state"], {"active", "published", "scheduled", "closed", "ended"})
 
+    def test_publish_dates_go_to_new_assignments_and_the_offering(self):
+        # MENU-M5
+        teacher = self.register_teacher("course-publish-dates")
+        room = self.create_class(teacher)
+        problem_id, standard_id = self.setup_problem_and_standard(teacher)
+        plan = self.create_plan(teacher, "합성 날짜 수업")
+        status, saved, _ = self.save_units(teacher, plan, self.units_for(problem_id, standard_id))
+        self.assertEqual(status, 200, saved)
+        template = saved["template"]
+
+        def publish(**extra):
+            return self.call("/api/essay/course-publish", "POST", dict(
+                {"id": template["id"], "class_id": room["id"],
+                 "run_key": "course-" + uuid.uuid4().hex}, **extra), cookie=teacher["cookie"])
+
+        status, bad, _ = publish(starts_at="2099-05-05T10:00:00Z", due_at="2099-05-05T10:00:00Z")
+        self.assertEqual(status, 400, bad)
+        status, rows, _ = self.call("/api/essay/assignments", cookie=teacher["cookie"])
+        self.assertEqual([row for row in rows if row["class_id"] == room["id"]], [])
+
+        status, first, _ = publish(starts_at="2099-05-04T01:00:00Z", due_at="2099-05-06T07:00:00Z")
+        self.assertEqual(status, 200, first)
+        offering = first["offering"]
+        self.assertTrue(offering["starts_at"].startswith("2099-05-04T01:00:00"))
+        self.assertTrue(offering["due_at"].startswith("2099-05-06T07:00:00"))
+        status, rows, _ = self.call("/api/essay/assignments", cookie=teacher["cookie"])
+        mine = [row for row in rows if row["class_id"] == room["id"]]
+        self.assertEqual(len(mine), 2)
+        self.assertTrue(all(str(row["starts_at"]).startswith("2099-05-04") for row in mine), mine)
+        self.assertTrue(all(str(row["due_at"]).startswith("2099-05-06") for row in mine), mine)
+
+        # Publishing again reuses the assignments and does not change their dates.
+        status, second, _ = publish(starts_at="2099-07-01T01:00:00Z", due_at="2099-07-02T01:00:00Z")
+        self.assertEqual(status, 200, second)
+        status, rows, _ = self.call("/api/essay/assignments", cookie=teacher["cookie"])
+        again = [row for row in rows if row["class_id"] == room["id"]]
+        self.assertEqual(len(again), 2)
+        self.assertTrue(all(str(row["starts_at"]).startswith("2099-05-04") for row in again), again)
+        status, third, _ = publish()
+        self.assertEqual(status, 200, third)
+        self.assertIsNone(third["offering"]["starts_at"])
+        self.assertIsNone(third["offering"]["due_at"])
+
     # ----------------------------------------------------------------- cleanup
     def _cleanup(self):
         """Delete only records created by this test's synthetic teachers."""

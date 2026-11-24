@@ -447,8 +447,8 @@ async function lessonFlowEditor(parent, template) {
       class_id: target.value,
       run_key: runKey,
       draft: draft.checked,
-      starts_at: startsAt.value || null,
-      due_at: dueAt.value || null
+      starts_at: localDate(startsAt.value),
+      due_at: localDate(dueAt.value)
     });
     pendingRunKey = null;
     renderRunResult(result);

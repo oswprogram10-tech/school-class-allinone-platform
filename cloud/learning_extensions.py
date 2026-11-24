@@ -4106,6 +4106,24 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                        "다른 교사의 자료는 목록에 나오지 않습니다."),
         }
 
+    @staticmethod
+    def _units_from_sessions(tpl):
+        """Turn a template's written session plan into one unit of sessions (no materials)."""
+        raw_sessions = [item for item in (tpl.get("sessions") or []) if isinstance(item, dict)]
+        if not raw_sessions:
+            return []
+        sessions = []
+        for index, raw in enumerate(raw_sessions[:COURSE_MAX_SESSIONS_PER_UNIT]):
+            title = raw.get("title") if isinstance(raw.get("title"), str) else ""
+            title = title.strip()[:200] or f"{index + 1}차시"
+            session = {"id": "s_" + uuid.uuid4().hex[:12], "title": title, "items": []}
+            goal = raw.get("goal")
+            if isinstance(goal, str) and goal.strip():
+                session["goal"] = goal.strip()[:2000]
+            sessions.append(session)
+        unit_title = str(tpl.get("title") or "").strip()[:200] or "1단원"
+        return [{"id": "u_" + uuid.uuid4().hex[:12], "title": unit_title, "sessions": sessions}]
+
     def clone_lesson_template(self, actor, template_id):
         teacher_id = self._teacher(actor)
         tpl = self.get_lesson_template(actor, template_id)
@@ -4119,7 +4137,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "subject": tpl.get("subject", ""),
             "overview": tpl.get("overview", ""),
             "sessions": copy.deepcopy(tpl.get("sessions", [])),
-            "units": copy.deepcopy(tpl.get("units", [])),
+            "units": copy.deepcopy(tpl.get("units", [])) or self._units_from_sessions(tpl),
             "ai_promise": copy.deepcopy(tpl.get("ai_promise", {})),
             "flow": copy.deepcopy(tpl.get("flow") or {"version": 1, "steps": []}),
             "created_by": teacher_id,
@@ -4926,7 +4944,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 return False
         return True
 
-    def _course_units_snapshot(self, actor, template, class_id, artifacts):
+    def _course_units_snapshot(self, actor, template, class_id, artifacts,
+                               starts_at=None, due_at=None):
         """Materialize only missing class artifacts and build the student snapshot."""
         units = []
         errors = []
@@ -4960,7 +4979,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                         try:
                             result = self._run_lesson_flow_step(
                                 actor, class_id, self._course_item_step(item),
-                                False, None, None)
+                                False, starts_at, due_at)
                             result["class_id"] = class_id
                             if found_key != artifact_key:
                                 artifacts.pop(found_key, None)
@@ -4996,6 +5015,14 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         run_key = str(payload.get("run_key") or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", run_key):
             raise IdentityError("공개 요청 키를 확인해 주세요.", 400, "INVALID_RUN_KEY")
+        starts_at = _date(payload.get("starts_at"), "시작 시간")
+        due_at = _date(payload.get("due_at"), "마감 시간")
+        if starts_at and due_at:
+            def _instant(value):
+                parsed = datetime.fromisoformat(value)
+                return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+            if _instant(starts_at) >= _instant(due_at):
+                raise IdentityError("마감은 시작 시간 이후여야 합니다.", 400, "INVALID_REQUEST")
 
         template = self.get_lesson_template(actor, template_id)
         if not template.get("units"):
@@ -5050,7 +5077,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
         artifacts = claimed.get("artifacts") or {}
         try:
-            units, errors = self._course_units_snapshot(actor, template, class_id, artifacts)
+            units, errors = self._course_units_snapshot(
+                actor, template, class_id, artifacts, starts_at, due_at)
         except Exception as error:
             offering_ref.update({
                 "status": "failed",
@@ -5070,6 +5098,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "artifacts": artifacts,
             "status": status,
             "errors": errors,
+            "starts_at": starts_at,
+            "due_at": due_at,
             "published_at": now,
             "updated_at": datetime.now(timezone.utc),
         }
