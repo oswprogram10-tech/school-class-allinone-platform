@@ -1296,6 +1296,41 @@ export async function createMeadowScene(canvas, opts = {}) {
     farTrees.userData.n = n;
   }
   scene.add(farTrees);
+
+  // 둘레 나무(LEAF-6): 착륙 연출 동안 카메라가 부채꼴 밖을 볼 때만 켠다. 모양·재질은 farTrees 와 함께 쓴다.
+  // 난수 씨앗을 따로 써서 farTrees 의 흐름에 끼어들지 않는다. 각도만 부채꼴(|a| <= 1.15) 바깥에서 뽑는다.
+  const fanHalf = 1.15;
+  const ringMax = Math.round(farMax * (Math.PI * 2 - fanHalf * 2) / (fanHalf * 2));
+  const farRing = new THREE.InstancedMesh(farTrees.geometry, farTrees.material, ringMax);
+  {
+    const r = mulberry32(74), dummy = new THREE.Object3D(), c = new THREE.Color();
+    const span = Math.PI * 2 - fanHalf * 2;
+    const ringGuard = Math.round(40000 * span / (fanHalf * 2));
+    let n = 0, guard = 0;
+    while (n < ringMax && guard++ < ringGuard) {
+      const a = fanHalf + r() * span, d = 230 + r() * 170;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const x = WIDE.pos.x + (fwd.x * ca - fwd.z * sa) * d, z = WIDE.pos.z + (fwd.x * sa + fwd.z * ca) * d;
+      if (Math.abs(x) > 440 || Math.abs(z) > 440) continue;
+      const grove = noise.noise(x * 0.012, 3.3, z * 0.012), hedge = Math.abs(noise.noise(x * 0.006, 8.8, z * 0.006));
+      if (!(grove > 0.18 || hedge < 0.025)) continue;
+      const s = 2.6 + r() * 2.8;
+      dummy.position.set(x, heightAt(x, z) - 0.6, z);
+      dummy.rotation.set(0, r() * 6.28, 0);
+      dummy.scale.set(s * (0.9 + r() * 0.4), s * (0.85 + r() * 0.5), s * (0.9 + r() * 0.4));
+      dummy.updateMatrix();
+      farRing.setMatrixAt(n, dummy.matrix);
+      c.setHSL(0.25 + r() * 0.07, 0.2 + r() * 0.15, 0.62 + r() * 0.25);
+      farRing.setColorAt(n, c);
+      n++;
+    }
+    farRing.count = n;
+    farRing.userData.n = n;
+  }
+  farRing.visible = false;
+  scene.add(farRing);
+  /** 둘레 나무 켜고 끄기(착륙 연출 동안만 켠다). 끄는 때 카메라는 WIDE 라 부채꼴 밖 나무는 화면 밖이다. */
+  const setFarRing = (on) => { farRing.visible = !!on; };
   if (await step()) return null;
 
   // 나무
@@ -1841,6 +1876,7 @@ export async function createMeadowScene(canvas, opts = {}) {
     grass.count = t.grass;
     leaves.count = Math.floor(leafSpots.length * t.leaf);
     farTrees.count = Math.floor(farTrees.userData.n * t.leaf);
+    farRing.count = Math.floor(farRing.userData.n * t.leaf);
     for (const m of flowers) m.count = Math.floor(m.userData.n * t.grass / TIERS.high.grass);
     rain.setMax(t.rain); snowFx.setMax(t.snow);
     cloudLayer.material.uniforms.uOct.value = t.cloudOct;
@@ -2171,7 +2207,7 @@ export async function createMeadowScene(canvas, opts = {}) {
         }
       }
       if (!anim.revealed && t >= T.reveal) { anim.revealed = true; anim.onReveal?.(); }
-      if (t >= T.end) { const done = anim.onDone; anim = null; heroRestPose(); done?.(); }
+      if (t >= T.end) { const done = anim.onDone; anim = null; setFarRing(false); heroRestPose(); done?.(); }
     }
   }
 
@@ -2259,11 +2295,11 @@ export async function createMeadowScene(canvas, opts = {}) {
       try { if (glass.on) buildGlass(); else releaseGlass(); } catch (e) { console.warn('창유리 효과를 켜지 못했습니다.', e); glass.on = false; releaseGlass(); }
       if (paused) frame();
     },
-    setView(v) { anim = null; holdLanding = false; const s = v === 'close' ? CLOSE : WIDE; setCam(s, s, 0); heroLeaf.visible = v === 'close' ? false : heroLeaf.visible; if (paused) frame(); },
+    setView(v) { anim = null; holdLanding = false; setFarRing(false); const s = v === 'close' ? CLOSE : WIDE; setCam(s, s, 0); heroLeaf.visible = v === 'close' ? false : heroLeaf.visible; if (paused) frame(); },
     /** 전환 건너뛰기: 바로 전체 장면, 잎은 가지에 앉은 상태 */
     skip() {
       if (!anim) return;
-      const a = anim; anim = null; holdLanding = false;
+      const a = anim; anim = null; holdLanding = false; setFarRing(false);
       setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true;
       if (!a.revealed) a.onReveal?.();
       a.onDone?.();
@@ -2272,6 +2308,7 @@ export async function createMeadowScene(canvas, opts = {}) {
     playLanding({ onReveal, onDone } = {}) {
       if (reduced || !landingFor()) { setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true; onReveal?.(); onDone?.(); return; }
       holdLanding = false;
+      setFarRing(true);
       heroLeaf.visible = false;
       clock.getDelta(); // 전환 시간은 지금부터 잰다
       anim = { kind: 'landing', t: 0, onReveal, onDone };
@@ -2281,9 +2318,10 @@ export async function createMeadowScene(canvas, opts = {}) {
      *  onReveal·onDone 은 부르지 않는다. null 이면 들판 전체 장면(착륙이 끝난 모습)으로 돌아온다. */
     debugLanding(seconds) {
       anim = null;
-      if (seconds == null) { holdLanding = false; setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true; if (paused) frame(); return; }
+      if (seconds == null) { holdLanding = false; setFarRing(false); setCam(WIDE, WIDE, 0); heroRestPose(); heroLeaf.visible = true; if (paused) frame(); return; }
       if (!landingFor()) return;
       holdLanding = true;
+      setFarRing(true);
       landingFrame(M.clamp(Number(seconds) || 0, 0, T.end));
       if (paused) frame();
     },
