@@ -5841,6 +5841,14 @@ async function weeklyCalendarView(parent) {
   const editorAllClasses = field(allClassesBox,'내 학급 모두에 넣기','schedule_all_classes',false,'checkbox');
   editorAllClasses.checked = false;
   add(academicFields,allClassesBox);
+  // MENU-M12: the class's school year and term are set in the student list, not here.
+  if(isCloudMode()){
+    const termLink = el('div',null,{className:'schedule-term-link'});
+    termLink.append(el('p','학급의 학년도·학기(1학기/2학기)는 우리 반 → 학생 명단·로그인에서 따로 정합니다.',{className:'utility-help'}),
+      el('p','여기에 학기 날짜를 넣어도 저절로 바뀌지 않습니다.',{className:'utility-help'}),
+      button('학생 명단·로그인 열기',()=>render('classes'),true));
+    academicFields.append(termLink);
+  }
   add(editor,timetableFields,datedFields,academicFields);
   const editorNotes = field(editor,'메모(선택)','schedule_notes','','textarea');
   const editorActions = el('div',null,{className:'schedule-editor-actions'});

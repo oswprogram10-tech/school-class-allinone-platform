@@ -2818,6 +2818,7 @@ body.theme-high-contrast .app-notice-icon { background: #000; color: #ff0; borde
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 0 12px;
 }
+.schedule-term-link { grid-column: 1 / -1; }
 .schedule-editor-actions {
   display: flex;
   flex-wrap: wrap;
