@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>생각쑥쑥 · 학교와 교사를 위한 학급 플랫폼</title>
-<meta name="description" content="과제를 내고, 학생 글을 읽고, 피드백을 돌려주는 일을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.">
+<title>생각쑥쑥 · 초등 학급 플랫폼</title>
+<meta name="description" content="과제와 피드백, 수업 활동, 학급 생활을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -68,18 +68,27 @@ h2{font-size:clamp(38px,5vw,78px)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:44px}
 .links a{color:var(--ash);font-size:13px;text-decoration:none;transition:color .3s var(--ease)}
 .links a:hover{color:var(--white)}
-.login{position:relative}
-.login-toggle{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ash);font-size:14px;font-weight:600;letter-spacing:.025em;transition:color .3s var(--ease)}
-.login-toggle:hover,.login-toggle[aria-expanded="true"]{color:var(--white)}
-.login-toggle::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
-.login-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}
-.login-roles{position:absolute;top:calc(100% + 14px);right:-12px;min-width:236px;padding:8px;border-radius:18px;background:rgba(18,18,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.5)}
-.login-roles a{display:block;padding:10px 14px;border-radius:12px;color:var(--white);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em;transition:background .2s}
-.login-roles a span{display:block;margin-top:2px;color:var(--ash);font-size:12px;font-weight:400}
-.login-roles a:hover,.login-roles a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.menu{position:relative}
+.menu-toggle{border:0;cursor:pointer;font-family:inherit}
+.menu-toggle::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.menu-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}
+.menu.login .menu-toggle{background:none;padding:0;color:var(--ash);font-size:14px;font-weight:600;letter-spacing:.025em;transition:color .3s var(--ease)}
+.menu.login .menu-toggle:hover,.menu.login .menu-toggle[aria-expanded="true"]{color:var(--white)}
+.menu-list{position:absolute;top:calc(100% + 14px);right:-12px;min-width:236px;padding:8px;border-radius:18px;background:rgba(18,18,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.5)}
+.menu-list[hidden]{display:none}
+.menu-list a{display:block;padding:10px 14px;border-radius:12px;color:var(--white);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em;transition:background .2s}
+.menu-list a span{display:block;margin-top:2px;color:var(--ash);font-size:12px;font-weight:400}
+.menu-list a:hover,.menu-list a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.guide-link[hidden],nav a[hidden]{display:none}
+.guide-link{display:inline-block;margin-top:20px}
+.steps{list-style:none;counter-reset:step;margin:20px auto 0;padding:0;max-width:700px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;text-align:left;color:var(--mist);font-size:15px;line-height:1.6;font-weight:300}
+.steps li{counter-increment:step;position:relative;padding-left:38px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:24px;height:24px;border:1px solid var(--accent);border-radius:50%;color:var(--white);font-size:12px;font-weight:600;line-height:22px;text-align:center}
+.steps b{display:block;color:var(--white);font-weight:600;margin-bottom:2px}
 @media (max-width:820px){
   .bar{padding:15px 17px} nav > a:not(.pill):not(.keep){display:none}
-  .login{position:static} .login-roles{position:fixed;top:64px;left:16px;right:16px;min-width:0}
+  nav{gap:16px} .menu{position:static} .menu-list{position:fixed;top:64px;left:16px;right:16px;min-width:0}
+  .steps{grid-template-columns:1fr;gap:14px;font-size:14px}
   .page{align-items:flex-end} .page .inner{padding:0 20px 9vh}
   .page[data-side="right"] .inner{justify-content:flex-start}
   .page[data-layout="center"]{align-items:center} .page[data-layout="center"] .inner{padding-bottom:0}
@@ -105,40 +114,43 @@ h2{font-size:clamp(38px,5vw,78px)}
     생각쑥쑥
   </a>
   <nav>
-    <div class="login" id="login-menu"><button type="button" class="login-toggle" aria-expanded="false" aria-controls="login-roles">로그인</button><div class="login-roles" id="login-roles" role="menu" aria-label="누구로 로그인할까요?" hidden><a role="menuitem" href="/교사용_프로그램/essay.html">교사<span>수업과 학급 운영</span></a><a role="menuitem" href="/학생용_프로그램/essay.html">학생<span>선생님이 알려준 ID와 코드</span></a><a role="menuitem" href="/guardian.html">보호자<span>자녀 학습 기록 보기</span></a><a role="menuitem" href="/school-admin.html">학교 관리자<span>교사 승인과 학교 현황</span></a></div></div><a href="#" data-go="2">과제·평가</a><a href="#" data-go="3">오프라인 제출</a><a href="#" data-go="4">학교 관리</a>
-    <a class="pill" href="/교사용_프로그램/essay.html#signup">학교 가입 신청</a>
+    <div class="menu login" id="login-menu"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="login-roles">로그인</button><div class="menu-list" id="login-roles" role="menu" aria-label="누구로 로그인할까요?" hidden><a role="menuitem" href="/교사용_프로그램/essay.html">교사<span>수업과 학급 운영</span></a><a role="menuitem" href="/학생용_프로그램/essay.html">학생<span>선생님이 알려준 ID와 코드</span></a><a role="menuitem" href="/guardian.html">보호자<span>자녀 학습 기록 보기</span></a><a role="menuitem" href="/school-admin.html">학교 관리자<span>교사 승인과 학교 현황</span></a></div></div><a href="#" data-go="2">과제·채점</a><a href="#" data-go="3">오프라인 제출</a><a href="#" data-go="4">학교·보호자</a><a href="/guide.html" data-guide="" hidden>기능 안내</a>
+    <div class="menu start" id="start-menu"><button type="button" class="pill menu-toggle" aria-expanded="false" aria-controls="start-roles">시작하기</button><div class="menu-list" id="start-roles" role="menu" aria-label="어떻게 시작할까요?" hidden><a role="menuitem" href="/school-apply.html">학교 등록 신청<span>우리 학교가 처음이라면</span></a><a role="menuitem" href="/교사용_프로그램/essay.html#signup">교사 가입<span>학교 코드를 받았다면</span></a></div></div>
   </nav>
 </div></header>
 
 <section class="page" data-side="left" aria-label="소개"><div class="inner"><div class="copy">
   <h1 id="hero-title">생각이 쑥쑥<br>자라는 교실.</h1>
-  <p class="label">학교와 교사를 위한 학급 플랫폼</p>
-  <p class="lede">과제를 내고, 학생 글을 읽고, 피드백을 돌려주는 일을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.</p>
-  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html#signup">학교 가입 신청</a><a class="ghost" href="/교사용_프로그램/essay.html">교사 로그인 →</a></div>
+  <p class="label">초등 선생님과 학생을 위한 학급 플랫폼</p>
+  <p class="lede">과제와 피드백, 수업 활동, 학급 생활을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.</p>
+  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html#signup">교사 가입</a><a class="ghost" href="/school-apply.html">우리 학교가 처음이라면 →</a></div>
 </div></div></section>
 <section class="page" data-layout="center" aria-label="지금의 교실"><div class="inner"><div class="copy">
   <h2>지금 교실의 기록은 여기저기 흩어져 있습니다.</h2>
   <p class="lede">과제는 메신저에, 학생 글은 공책에, 피드백은 선생님 기억 속에. 한 학기가 지나면 무엇이 자랐는지 다시 찾기 어렵습니다.</p>
 </div></div></section>
-<section class="page" data-side="right" aria-label="과제와 평가"><div class="inner"><div class="copy">
+<section class="page" data-side="right" aria-label="과제와 채점"><div class="inner"><div class="copy">
   <h2>글을 읽고,<br>바로 돌려줍니다.</h2>
-  <p class="label">과제와 피드백</p>
-  <p class="lede">과제를 내면 학생 글이 한 화면에 모입니다. 기준표로 채점하고, 피드백을 학생에게 바로 돌려줍니다.</p>
+  <p class="label">과제·채점·성장 기록</p>
+  <p class="lede">문제은행에서 문항을 골라 과제를 내면 학생 답안이 한 화면에 모입니다. 기준표로 채점해 바로 돌려주고, 쌓인 결과는 학생마다 성장 기록이 됩니다.</p>
+  <a class="ghost guide-link" data-guide="assignments" href="/guide.html#assignments" hidden>자세히 보기 →</a>
 </div></div></section>
 <section class="page" data-side="left" aria-label="오프라인 제출"><div class="inner"><div class="copy">
   <h2>인터넷이 끊겨도<br>수업은 계속됩니다.</h2>
   <p class="label">설치판 오프라인 제출</p>
   <p class="lede">학생 기기에 설치판을 등록하면 인터넷 없이 글을 쓰고 제출합니다. 연결되면 기기에서 제출한 시각 그대로 선생님께 도착합니다.</p>
+  <a class="ghost guide-link" data-guide="offline" href="/guide.html#offline" hidden>자세히 보기 →</a>
 </div></div></section>
-<section class="page" data-side="right" aria-label="학교 단위 관리"><div class="inner"><div class="copy">
+<section class="page" data-side="right" aria-label="학교와 보호자"><div class="inner"><div class="copy">
   <h2>학교가 함께 쓰는<br>하나의 공간.</h2>
-  <p class="label">학교 단위 관리</p>
-  <p class="lede">학교 관리자가 교사 가입을 승인하고, 학급과 기기 등록을 한곳에서 관리합니다.</p>
+  <p class="label">학교·보호자</p>
+  <p class="lede">학교 관리자가 교사 가입을 승인하고 학급과 기기를 관리합니다. 보호자는 자녀의 주간 기록과 가정통신문을 받아 봅니다.</p>
+  <a class="ghost guide-link" data-guide="school" href="/guide.html#school" hidden>자세히 보기 →</a>
 </div></div></section>
 <section class="page" data-layout="center" aria-label="시작하기"><div class="inner"><div class="copy">
   <h2>우리 학교에서 함께 키워 가요.</h2>
-  <p class="lede">학교 코드로 가입을 신청하면, 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</p>
-  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html#signup">학교 가입 신청</a><a class="ghost" href="/downloads.html">설치판 다운로드 →</a></div>
+  <ol class="steps"><li><b>학교 등록</b>학교를 대표해 신청하면 운영자가 확인한 뒤 학교를 등록하고, 신청한 분이 학교 관리자가 됩니다.</li><li><b>교사 가입</b>학교 코드로 가입을 신청하면 학교 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</li></ol>
+  <div class="actions"><a class="pill" href="/school-apply.html">학교 등록 신청</a><a class="ghost" href="/교사용_프로그램/essay.html#signup">교사 가입 →</a></div>
   <div class="links" role="navigation" aria-label="바로가기"><a href="/학생용_프로그램/essay.html">학생 로그인</a><a href="/교사용_프로그램/essay.html">교사 로그인</a><a href="/school-admin.html">학교 관리자</a><a href="/school-apply.html">학교 이용 신청</a><a href="/guardian.html">보호자</a><a href="/marketplace.html">마켓플레이스</a><a href="/notifications.html">알림 설정</a><a href="/online-scope.html">이용·개인정보 안내</a><a href="https://thinkgrow-admin-schoolclassscorecheck.web.app/" rel="noopener">운영자 로그인</a></div>
 </div></div></section>
 <div class="dots" aria-label="화면 이동"></div>
@@ -148,6 +160,8 @@ h2{font-size:clamp(38px,5vw,78px)}
 <script>
 (() => {
 'use strict';
+const GUIDE_READY = false;   // flip to true once /guide.html exists: reveals every [data-guide] link
+if (GUIDE_READY) document.querySelectorAll('[data-guide]').forEach(a => { a.hidden = false; });
 const DESIGN_SCALE = 0.85;   // the whole design at 85%
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pages = [...document.querySelectorAll('.page')];
@@ -182,7 +196,7 @@ addEventListener('wheel', e => {
   go(current + (e.deltaY > 0 ? 1 : -1));
 }, {passive:false});
 addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('#login-menu')) return;   // let the login menu use its own keys
+  if (e.target.closest && e.target.closest('.menu')) return;   // let the dropdown menus use their own keys
   if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); if (!locked) go(current + 1); }
   if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); if (!locked) go(current - 1); }
   if (e.key === 'Home') go(0); if (e.key === 'End') go(pages.length - 1);
@@ -193,14 +207,18 @@ addEventListener('touchend', e => {
   if (touchY === null) return; const dy = touchY - e.changedTouches[0].clientY; touchY = null;
   if (Math.abs(dy) > 50 && !locked) go(current + (dy > 0 ? 1 : -1));
 });
-// ---- Login menu: pick who you are, go straight to that login screen ---------------------
-{
-  const menu = document.getElementById('login-menu'), toggle = menu.querySelector('.login-toggle'), list = document.getElementById('login-roles');
+// ---- Dropdown menus (login, start): one function, called for each; opening one closes the other ----
+const menus = [];
+function setupMenu(menu) {
+  const toggle = menu.querySelector('.menu-toggle'), list = menu.querySelector('.menu-list');
   const items = [...list.querySelectorAll('a')];
   const setOpen = (open, focusFirst) => {
+    if (open) menus.forEach(m => m !== api && m.close());
     list.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
     if (open && focusFirst) items[0].focus();
   };
+  const api = {close: () => setOpen(false)};
+  menus.push(api);
   toggle.addEventListener('click', () => setOpen(list.hidden, false));
   toggle.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); } });
   list.addEventListener('keydown', e => {
@@ -211,6 +229,7 @@ addEventListener('touchend', e => {
   document.addEventListener('click', e => { if (!list.hidden && !menu.contains(e.target)) setOpen(false); });
   ['wheel', 'touchstart'].forEach(type => menu.addEventListener(type, e => e.stopPropagation(), {passive: true}));
 }
+document.querySelectorAll('.menu').forEach(setupMenu);
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
 
 // ---- 2. Scene ----------------------------------------------------------------------------
