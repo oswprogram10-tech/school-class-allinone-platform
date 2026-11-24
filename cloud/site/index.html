@@ -361,11 +361,14 @@ const D2R = Math.PI / 180;
 // assignment paper (screen 3): a sheet with a curled corner and a folded corner, four text lines, a check badge
 function paperModel() {
   const X = u => -1.3 + 2.6 * u, Y = v => -1.7 + 3.4 * v;
-  const curl = (u, v) => Math.max(0, (u - 0.6) / 0.4) * Math.max(0, (0.35 - v) / 0.35);
-  const zAt = (u, v) => 0.12 * Math.sin(Math.PI * u) + 0.5 * Math.pow(curl(u, v), 2);   // paper surface height
-  const yAt = (u, v) => Y(v) + 0.15 * Math.pow(curl(u, v), 2);
+  const curl = (u, v) => Math.max(0, (u - 0.45) / 0.55) * Math.max(0, (0.5 - v) / 0.5);
+  const bend = u => 0.28 * Math.sin(Math.PI * u);
+  const zAt = (u, v) => bend(u) + 0.9 * Math.pow(curl(u, v), 2);   // paper surface height
+  const yAt = (u, v) => Y(v) + 0.25 * Math.pow(curl(u, v), 2);
   const parts = [{geo:surface((u, v) => [X(u), yAt(u, v), zAt(u, v)], 26, 34)}];
-  const flat = (x, y) => [x, y, 0.12 * Math.sin(Math.PI * (x + 1.3) / 2.6) + 0.06];            // folded corner: lies on the flat part
+  for (const [dx, dy, dz] of [[0.08, -0.06, -0.09], [0.16, -0.12, -0.18]])                  // two sheets stacked behind
+    parts.push({geo:surface((u, v) => [X(u) + dx, Y(v) + dy, bend(u) + dz], 26, 34), boost:0.45});
+  const flat = (x, y) => [x, y, bend((x + 1.3) / 2.6) + 0.06];            // folded corner: lies on the flat part
   parts.push({geo:new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(
     new Float32Array([...flat(0.85, 1.7), ...flat(1.3, 1.25), ...flat(0.85, 1.25)]), 3)), pal:'white', boost:1.5});
   [[0.9, 0.95], [0.5, 0.95], [0.1, 0.95], [-0.3, 0.35]].forEach(([y, x1]) => {                 // text lines follow the paper
@@ -386,7 +389,7 @@ function laptopModel() {
   const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
   const parts = [{geo:box(3.4, 0.14, 2.2, 0, -1.1, 0.35)}];
   for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++)
-    parts.push({geo:box(0.22, 0.04, 0.2, -1.3 + 2.6 * i / 9, -1.01, -0.25 + 0.8 * j / 3), boost:0.5});
+    parts.push({geo:box(0.22, 0.06, 0.2, -1.3 + 2.6 * i / 9, -1.0, -0.25 + 0.8 * j / 3), boost:1.0});
   parts.push({geo:box(0.9, 0.02, 0.5, 0, -1.02, 1.1), boost:0.5});
   const lid = g => g.rotateX(-15 * D2R).translate(0, -1.03, -0.75);                       // hinge on the base's back edge
   parts.push({geo:lid(new THREE.BoxGeometry(3.3, 2.1, 0.1).translate(0, 1.05, 0))});
@@ -399,13 +402,13 @@ function laptopModel() {
 // school (screen 5): ground, hall, gabled roof, windows, door, a flagpole with a waving flag
 function schoolModel() {
   const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
-  const roofShape = new THREE.Shape(); roofShape.moveTo(-0.85, 0); roofShape.lineTo(0.85, 0); roofShape.lineTo(0, 0.75); roofShape.closePath();
+  const roofShape = new THREE.Shape(); roofShape.moveTo(-0.95, 0); roofShape.lineTo(0.95, 0); roofShape.lineTo(0, 0.75); roofShape.closePath();
   const parts = [{geo:box(3.8, 0.06, 2.1, 0, -1.6, 0), boost:0.6}, {geo:box(3.0, 1.8, 1.4, 0, -0.67, 0)},
-    {geo:new THREE.ExtrudeGeometry(roofShape, {depth:3.3, bevelEnabled:false}).rotateY(Math.PI / 2).translate(-1.65, 0.23, 0)}];
-  for (const x of [-0.95, 0.95]) for (const y of [-0.15, -0.85]) parts.push({geo:box(0.42, 0.38, 0.06, x, y, 0.71), pal:'spark', boost:2});
+    {geo:new THREE.ExtrudeGeometry(roofShape, {depth:3.5, bevelEnabled:false}).rotateY(Math.PI / 2).translate(-1.75, 0.23, 0), pal:'deep'}];
+  for (const [x, y] of [[-1, -0.15], [0, -0.15], [1, -0.15], [-1, -0.85], [1, -0.85]]) parts.push({geo:box(0.45, 0.4, 0.06, x, y, 0.73), pal:'spark', boost:2.5});
   parts.push({geo:box(0.5, 0.85, 0.06, 0, -1.15, 0.71), pal:'deep', boost:1.5});
   parts.push({geo:new THREE.CylinderGeometry(0.035, 0.035, 1.0, 8).translate(0, 1.48, 0)});
-  parts.push({geo:surface((u, v) => [0.035 + 0.8 * u, 1.53 + 0.45 * v, 0.08 * Math.sin(2 * Math.PI * 1.2 * u) * u], 16, 4), pal:'green', sway:1, boost:1.5});
+  parts.push({geo:surface((u, v) => [0.035 + 1.0 * u, 1.43 + 0.55 * v, 0.08 * Math.sin(2 * Math.PI * 1.2 * u) * u], 16, 4), pal:'green', sway:1, boost:1.5});
   return parts;
 }
 
@@ -421,7 +424,7 @@ function treeModel() {
   return parts;
 }
 const MODELS = [heroModel, paperModel, laptopModel, schoolModel, treeModel];     // 3D shapes, one per screen (before the scattered one is slotted in)
-const MODEL_POSE = [[0.30, -0.45], [0.15, 0.35], [0.32, -0.5], [0.25, -0.45], [0.2, -0.3]];   // resting attitude per model: tilt down, turn
+const MODEL_POSE = [[0.30, -0.45], [0.22, 0.6], [0.32, -0.5], [0.12, 0.45], [0.2, -0.3]];   // resting attitude per model: tilt down, turn
 function buildModel(k) {
   const pts = pose(sampleModel(MODELS[k](), NS_3D), ...MODEL_POSE[k]);
   let lo = 1e9, hi = -1e9; for (const q of pts) { lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
