@@ -9,8 +9,9 @@
   style.textContent = `
     .quest-page{display:grid;gap:18px}
     .quest-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
-    .quest-nodes-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:16px;margin-top:14px}
-    .quest-node-box{padding:14px;border:2px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);color:var(--tg-text);position:relative}
+    .quest-nodes-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr));gap:16px;margin-top:14px}
+    .quest-nodes-section{display:grid;gap:12px;margin-top:10px}
+    .quest-node-box{min-width:0;overflow-wrap:anywhere;padding:14px;border:2px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);color:var(--tg-text);position:relative}
     .quest-node-start{border-color:var(--tg-accent);background:color-mix(in srgb, var(--tg-accent) 14%, var(--tg-surface))}
     .quest-node-terminal{border-color:var(--chart-done);background:color-mix(in srgb, var(--chart-done) 14%, var(--tg-surface))}
     .quest-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
@@ -21,7 +22,7 @@
     .quest-badges{display:flex;gap:6px;margin-bottom:6px}
     .quest-node-body{margin:6px 0;max-height:60px;overflow:hidden}
     .quest-choices-list{display:grid;gap:8px;margin-top:10px}
-    .quest-choice-item{padding:8px 10px;background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    .quest-choice-item{padding:8px 10px;background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
     .quest-choice-correct{border-left:4px solid var(--chart-done)}
     .quest-choice-branch{font-size:11px;color:var(--tg-text-muted)}
     .quest-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
@@ -31,7 +32,17 @@
     .quest-modal-box{background:var(--tg-surface);color:var(--tg-text);border:1px solid var(--tg-line);border-radius:var(--tg-radius);padding:24px;width:100%;display:grid;gap:14px}
     .quest-modal-box.wide{max-width:850px;max-height:90vh;overflow-y:auto}
     .quest-modal-box.narrow{max-width:480px}
-    .quest-modal-box input,.quest-modal-box select,.quest-modal-box textarea{min-height:38px;border:1px solid var(--tg-line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
+    .quest-modal-box{box-sizing:border-box;min-width:0}
+    .quest-modal-box input,.quest-modal-box select,.quest-modal-box textarea{min-height:44px;width:100%;max-width:100%;box-sizing:border-box;border:1px solid var(--tg-line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
+    .quest-modal-box input[type=checkbox]{width:24px;height:24px;min-height:0;padding:0;flex:none}
+    .quest-modal-box button{min-height:44px}
+    .quest-modal-box [hidden]{display:none !important}
+    .quest-modal-box .quest-check{flex-direction:row;align-items:center;gap:10px;min-height:44px}
+    .quest-editor-form{display:grid;gap:12px;min-width:0}
+    .quest-node-editing{grid-column:1 / -1}
+    .quest-choice-edit{display:grid;gap:10px;padding:12px;border:1px solid var(--tg-line);border-radius:8px;background:var(--tg-surface)}
+    .quest-alert:empty{display:none}
+    .quest-info{color:var(--tg-text-muted)}
     .quest-code-input{width:220px}
     .quest-error{color:var(--tg-danger)}
     .quest-player-area{margin-top:16px}
@@ -51,7 +62,7 @@
     .quest-progress th,.quest-progress td{padding:6px 8px;border-bottom:1px solid var(--tg-line);text-align:left}
     .quest-student-card{display:grid;gap:6px}
     .quest-back{margin-bottom:12px}
-    @media(max-width:760px){.quest-player-card{padding:18px}}
+    @media(max-width:760px){.quest-player-card{padding:18px}.quest-modal-box{padding:16px}}
   `;
   document.head?.append(style);
 
@@ -104,6 +115,428 @@
     }
     renderPrimaryNav();
   };
+
+  // ------------------------------------------------------------------ Quest card editor (MENU-M11 part b)
+  const GRADE_BANDS = ['공통', '1~2학년군', '3~4학년군', '5~6학년군'];
+  const MAX_CARDS = 30;
+  const MAX_CHOICES = 6;
+  const cloneJson = value => JSON.parse(JSON.stringify(value));
+
+  // A new quest starts as two cards: a start card and a last card.
+  const startCards = () => [
+    {id: 'n1', title: '첫 카드', body: '', choices: [
+      {id: 'c1', text: '다음으로', is_correct: true, next_node_id: 'n2', feedback: ''}
+    ], hint_node_id: null, is_terminal: false},
+    {id: 'n2', title: '마지막 카드', body: '잘했어요! 퀘스트를 마쳤습니다.', choices: [], hint_node_id: null, is_terminal: true}
+  ];
+  // The old built-in sample, kept behind a button.
+  const exampleCards = () => [
+    {id: 'n1', title: '시작 미션: 상황 관찰', body: '햇볕 아래 둔 물컵의 수면 높이가 줄어들었습니다. 물은 어디로 갔을까요?', choices: [
+      {id: 'c1', text: '공기 중으로 날아갔다 (증발)', is_correct: true, next_node_id: 'n2', feedback: '정답입니다! 물이 눈에 보이지 않는 수증기로 변했습니다.'},
+      {id: 'c2', text: '컵 바닥으로 스며들었다', is_correct: false, next_node_id: 'h1', feedback: '유리컵은 물이 통과할 수 없습니다. 힌트를 확인해 보세요.'}
+    ], hint_node_id: 'h1', is_terminal: false},
+    {id: 'h1', title: '힌트 카드: 컵 관찰', body: '유리컵 바닥을 손으로 만져보세요. 젖어 있나요? 물은 컵 밖 공기 중으로 흩어집니다.', choices: [
+      {id: 'c3', text: '다시 관찰하러 가기', is_correct: true, next_node_id: 'n1', feedback: '좋아요! 다시 선택해 보세요.'}
+    ], hint_node_id: null, is_terminal: false},
+    {id: 'n2', title: '최종 미션: 탐구 성공', body: '축하합니다! 증발 현상을 바르게 이해하고 퀘스트를 완료했습니다.', choices: [], hint_node_id: null, is_terminal: true}
+  ];
+
+  function freeId(prefix, used) {
+    let i = used.size + 1;
+    while (used.has(prefix + i)) i += 1;
+    return prefix + i;
+  }
+
+  function normalizeCard(raw) {
+    const node = {
+      id: String(raw.id),
+      title: String(raw.title || ''),
+      body: String(raw.body || ''),
+      choices: safeList(raw.choices).map(c => ({
+        id: c.id ? String(c.id) : '',
+        text: String(c.text || ''),
+        is_correct: !!c.is_correct,
+        next_node_id: c.next_node_id || null,
+        feedback: String(c.feedback || '')
+      })),
+      hint_node_id: raw.hint_node_id || null,
+      is_terminal: !!raw.is_terminal
+    };
+    if (raw.problem_id) node.problem_id = raw.problem_id;
+    return node;
+  }
+
+  // Where a student can go from a card: each choice's target, plus the hint card after a wrong answer.
+  function cardExits(node) {
+    if (node.is_terminal) return [];
+    const exits = node.choices.map(c => c.next_node_id).filter(Boolean);
+    if (node.hint_node_id && node.choices.some(c => !c.is_correct)) exits.push(node.hint_node_id);
+    return exits;
+  }
+
+  function reachableCards(cards, startId) {
+    const byId = new Map(cards.map(n => [n.id, n]));
+    const seen = new Set();
+    const queue = [startId];
+    while (queue.length) {
+      const id = queue.shift();
+      if (seen.has(id) || !byId.has(id)) continue;
+      seen.add(id);
+      cardExits(byId.get(id)).forEach(next => queue.push(next));
+    }
+    return seen;
+  }
+
+  // The first thing that stops a quest from being saved: {text, nodeId?} or null.
+  function findQuestProblem(cards, startId) {
+    const number = n => cards.indexOf(n) + 1;
+    for (const n of cards) {
+      if (!n.title.trim()) return {text: `카드 ${number(n)}의 제목을 적어 주세요.`, nodeId: n.id};
+    }
+    for (const n of cards) {
+      if (n.is_terminal) continue;
+      if (n.choices.some(c => !c.text.trim())) return {text: `카드 ${number(n)}의 선택지 글을 적어 주세요.`, nodeId: n.id};
+    }
+    if (!cards.some(n => n.is_terminal)) return {text: '마지막 카드가 하나는 있어야 학생이 끝낼 수 있어요.'};
+    for (const n of cards) {
+      if (!n.is_terminal && !n.choices.length) return {text: `카드 ${number(n)}에 선택지가 없어 학생이 넘어갈 수 없어요.`, nodeId: n.id};
+    }
+    const seen = reachableCards(cards, startId);
+    if (!cards.some(n => n.is_terminal && seen.has(n.id))) return {text: '시작 카드에서 마지막 카드까지 가는 길이 없어요.'};
+    return null;
+  }
+
+  async function openQuestEditor(materialId, onSaved) {
+    const modal = el('div', null, {className:'quest-modal'});
+    const box = el('div', null, {className:'quest-modal-box wide'});
+    modal.append(box);
+    box.append(el('h2', materialId ? '퀘스트 편집' : '새 퀘스트 제작'));
+
+    let data = {
+      title: '', subject: '과학', grade_band: '3~4학년군', description: '',
+      start_node_id: 'n1', nodes: startCards(), revision: 0
+    };
+    if (materialId) {
+      try {
+        data = await api('interactive-material-detail?material_id=' + encodeURIComponent(materialId));
+      } catch (err) {
+        showError(err);
+        return;
+      }
+    }
+    data.nodes = safeList(data.nodes).map(normalizeCard);
+    const usedChoiceIds = new Set();
+    data.nodes.forEach(n => n.choices.forEach(c => { if (c.id) usedChoiceIds.add(c.id); }));
+    data.nodes.forEach(n => n.choices.forEach(c => {
+      if (!c.id) { c.id = freeId('c', usedChoiceIds); usedChoiceIds.add(c.id); }
+    }));
+    if (!data.nodes.some(n => n.id === data.start_node_id) && data.nodes.length) data.start_node_id = data.nodes[0].id;
+    const savedBand = data.grade_band || '공통';
+
+    const titleInput = el('input', null, {value: data.title || '', maxLength: 100, placeholder:'예: 초등 과학 - 증발 탐구 퀘스트'});
+    const subjectInput = el('input', null, {value: data.subject || '과학', maxLength: 50});
+    const subjectListId = 'material-subject-options';
+    subjectInput.setAttribute('list', subjectListId);
+    const subjectList = el('datalist', null, {id: subjectListId});
+    SUBJECT_OPTIONS.forEach(name => subjectList.append(el('option', null, {value: name})));
+    const gradeSelect = el('select', null);
+    (GRADE_BANDS.includes(savedBand) ? GRADE_BANDS : GRADE_BANDS.concat(savedBand))
+      .forEach(name => gradeSelect.append(el('option', name, {value: name})));
+    gradeSelect.value = savedBand;
+    const descInput = el('textarea', null, {value: data.description || '', rows: 2, maxLength: 500, placeholder:'탐구 상황과 목표 설명'});
+
+    if (materialId) {
+      box.append(el('p', '이미 학급에 낸 퀘스트는 바뀌지 않습니다. 고친 내용을 쓰려면 다시 내 주세요.', {className:'utility-help'}));
+    }
+    box.append(labelled('자료 제목', titleInput));
+    box.append(labelled('교과', subjectInput));
+    box.append(subjectList);
+    box.append(labelled('학년군', gradeSelect));
+    box.append(labelled('자료 설명', descInput));
+
+    const nodesSection = el('div', null, {className:'quest-nodes-section'});
+    nodesSection.append(el('h3', `카드 및 분기 구성 (최대 ${MAX_CARDS}장)`));
+    const nodesContainer = el('div', null, {className:'quest-nodes-grid'});
+    nodesSection.append(nodesContainer);
+    const cardTools = el('div', null, {className:'quest-actions'});
+    const limitNote = el('span', '', {className:'utility-help'});
+    nodesSection.append(cardTools);
+    box.append(nodesSection);
+
+    const alertBox = el('div', '', {className:'quest-alert'});
+    alertBox.setAttribute('role', 'alert');
+    function say(text, isError = true) {
+      alertBox.textContent = text;
+      alertBox.className = 'quest-alert ' + (isError ? 'quest-error' : 'quest-info');
+      if (text && alertBox.scrollIntoView) alertBox.scrollIntoView({block: 'nearest'});
+    }
+
+    // The card whose fields are open: {id, snapshot} and the live controls of the current drawing.
+    let editor = null;
+    let fields = null;
+    const numberOf = n => data.nodes.indexOf(n) + 1;
+    const labelOf = n => `카드 ${numberOf(n)} · ${n.title.trim() || '제목 없음'}`;
+    const cardById = id => data.nodes.find(n => n.id === id);
+    const stateKey = () => JSON.stringify([titleInput.value, subjectInput.value, gradeSelect.value,
+      descInput.value, data.start_node_id, data.nodes]);
+
+    // Copy what is typed in the open card back into the card.
+    function commitEditor() {
+      if (!fields) return;
+      const n = fields.node;
+      n.title = fields.title.value;
+      n.body = fields.body.value;
+      n.is_terminal = !!fields.term.checked;
+      n.hint_node_id = fields.hint.value || null;
+      n.choices = fields.rows.map(r => ({
+        id: r.choice.id,
+        text: r.text.value,
+        is_correct: !!r.correct.checked,
+        next_node_id: r.next.value || null,
+        feedback: r.feedback.value
+      }));
+    }
+    function openEditor(n) {
+      if (editor && editor.id === n.id) return;
+      commitEditor();
+      editor = {id: n.id, snapshot: cloneJson(n)};
+    }
+    const initialKey = stateKey();
+    function isDirty() { commitEditor(); return stateKey() !== initialKey; }
+
+    function cardSelect(selected, exceptId, noneLabel) {
+      const select = el('select', null);
+      select.append(el('option', noneLabel, {value: ''}));
+      data.nodes.filter(n => n.id !== exceptId).forEach(n => select.append(el('option', labelOf(n), {value: n.id})));
+      select.value = selected && cardById(selected) ? selected : '';
+      return select;
+    }
+    function checkField(text, checked) {
+      const input = el('input', null, {type: 'checkbox', checked: !!checked});
+      const wrap = labelled(text, input);
+      wrap.classList.add('quest-check');
+      return {input, wrap};
+    }
+
+    function summaryCard(n) {
+      const isStart = n.id === data.start_node_id;
+      const node = el('div', null, {
+        className: 'quest-node-box ' + (isStart ? 'quest-node-start' : (n.is_terminal ? 'quest-node-terminal' : ''))
+      });
+      const badges = el('div', null, {className:'quest-badges'});
+      badges.append(el('span', `카드 ${numberOf(n)}`, {className:'quest-badge quest-badge-id'}));
+      if (isStart) badges.append(el('span', '시작 카드', {className:'quest-badge quest-badge-start'}));
+      if (n.is_terminal) badges.append(el('span', '마지막 카드', {className:'quest-badge quest-badge-end'}));
+      node.append(badges, el('strong', n.title.trim() || '제목 없음'));
+      if (n.body) node.append(el('p', n.body, {className:'utility-help quest-node-body'}));
+      if (!n.is_terminal) {
+        const list = el('div', null, {className:'quest-choices-list'});
+        n.choices.forEach(c => {
+          const target = c.next_node_id && cardById(c.next_node_id);
+          const item = el('div', null, {className: 'quest-choice-item ' + (c.is_correct ? 'quest-choice-correct' : '')});
+          item.append(el('span', c.text || '(글 없음)'),
+                      el('span', target ? `→ ${labelOf(target)}` : '→ 이 카드에 머묾', {className:'quest-choice-branch'}));
+          list.append(item);
+        });
+        const hint = n.hint_node_id && cardById(n.hint_node_id);
+        if (hint) list.append(el('div', `틀리면 → ${labelOf(hint)}`, {className:'quest-choice-branch'}));
+        node.append(list);
+      }
+      const actions = el('div', null, {className:'quest-actions'});
+      actions.append(button('고치기', () => { openEditor(n); renderNodes(); }));
+      if (!isStart) {
+        actions.append(button('시작 카드로 지정', () => { commitEditor(); data.start_node_id = n.id; renderNodes(); }));
+        actions.append(button('지우기', () => removeCard(n)));
+      }
+      node.append(actions);
+      return node;
+    }
+
+    function editCard(n) {
+      const isStart = n.id === data.start_node_id;
+      const node = el('div', null, {className: 'quest-node-box quest-node-editing' + (isStart ? ' quest-node-start' : '')});
+      const badges = el('div', null, {className:'quest-badges'});
+      badges.append(el('span', `카드 ${numberOf(n)}`, {className:'quest-badge quest-badge-id'}));
+      if (isStart) badges.append(el('span', '시작 카드', {className:'quest-badge quest-badge-start'}));
+      node.append(badges);
+
+      const f = {node: n, rows: []};
+      const form = el('div', null, {className:'quest-editor-form'});
+      f.title = el('input', null, {value: n.title, maxLength: 100});
+      f.body = el('textarea', null, {value: n.body, rows: 5, maxLength: 2000});
+      const term = checkField('마지막 카드로 쓰기', n.is_terminal);
+      f.term = term.input;
+      form.append(labelled('카드 제목', f.title), labelled('카드 본문', f.body), term.wrap);
+
+      const rest = el('div', null, {className:'quest-editor-form'});
+      f.hint = cardSelect(n.hint_node_id, n.id, '없음');
+      rest.append(labelled('틀렸을 때 보여 줄 힌트 카드', f.hint));
+      rest.append(el('p', '정답을 고르면 \'이동할 카드\'로, 틀린 답을 고르면 힌트 카드(없으면 이동할 카드)로 갑니다.', {className:'utility-help'}));
+      const rows = el('div', null, {className:'quest-editor-form'});
+      n.choices.forEach((c, index) => {
+        const row = el('div', null, {className:'quest-choice-edit'});
+        const r = {choice: c};
+        r.text = el('input', null, {value: c.text, maxLength: 200});
+        const correct = checkField('정답', c.is_correct);
+        r.correct = correct.input;
+        r.next = cardSelect(c.next_node_id, n.id, '이 카드에 머묾');
+        r.feedback = el('input', null, {value: c.feedback, maxLength: 300});
+        row.append(labelled('선택지 글', r.text), correct.wrap, labelled('고르면 이동할 카드', r.next),
+                   labelled('골랐을 때 보여 줄 말', r.feedback),
+                   button('선택지 지우기', () => { commitEditor(); n.choices.splice(index, 1); renderNodes(); }));
+        f.rows.push(r);
+        rows.append(row);
+      });
+      rest.append(rows);
+      const addChoice = button('선택지 추가', () => {
+        commitEditor();
+        if (n.choices.length >= MAX_CHOICES) return;
+        usedChoiceIds.clear();
+        data.nodes.forEach(x => x.choices.forEach(c => usedChoiceIds.add(c.id)));
+        const id = freeId('c', usedChoiceIds);
+        usedChoiceIds.add(id);
+        n.choices.push({id, text: '', is_correct: false, next_node_id: null, feedback: ''});
+        renderNodes();
+      });
+      rest.append(addChoice);
+      if (n.choices.length >= MAX_CHOICES) {
+        addChoice.disabled = true;
+        rest.append(el('p', `선택지는 ${MAX_CHOICES}개까지 만들 수 있어요.`, {className:'utility-help'}));
+      }
+      rest.hidden = !!n.is_terminal;
+      f.term.addEventListener('change', () => { rest.hidden = !!f.term.checked; });
+      form.append(rest);
+
+      const actions = el('div', null, {className:'quest-actions'});
+      actions.append(button('카드 고치기 마침', () => { commitEditor(); editor = null; renderNodes(); }, true));
+      actions.append(button('취소', () => {
+        const at = data.nodes.findIndex(x => x.id === editor.id);
+        if (at >= 0) data.nodes[at] = cloneJson(editor.snapshot);
+        editor = null;
+        renderNodes();
+      }));
+      form.append(actions);
+      node.append(form);
+      fields = f;
+      return node;
+    }
+
+    function renderNodes() {
+      nodesContainer.replaceChildren();
+      fields = null;
+      data.nodes.forEach(n => nodesContainer.append(editor && editor.id === n.id ? editCard(n) : summaryCard(n)));
+      const full = data.nodes.length >= MAX_CARDS;
+      addCardButton.disabled = full;
+      limitNote.textContent = full ? `카드는 ${MAX_CARDS}장까지 만들 수 있어요.` : '';
+    }
+
+    async function removeCard(n) {
+      commitEditor();
+      const label = labelOf(n);
+      if (!await appConfirm(`${label}을(를) 지울까요? 다른 카드에서 이 카드로 이어지던 곳은 비워집니다.`, {okLabel:'지우기', danger:true})) return;
+      let cleared = 0;
+      data.nodes = data.nodes.filter(x => x.id !== n.id);
+      data.nodes.forEach(other => {
+        other.choices.forEach(c => {
+          if (c.next_node_id === n.id) { c.next_node_id = null; if (!other.is_terminal) cleared += 1; }
+        });
+        if (other.hint_node_id === n.id) { other.hint_node_id = null; if (!other.is_terminal) cleared += 1; }
+      });
+      if (editor && editor.id === n.id) editor = null;
+      renderNodes();
+      say(cleared ? `${label}을(를) 지웠습니다. 이어지던 ${cleared}곳을 비웠어요.` : `${label}을(를) 지웠습니다.`, false);
+    }
+
+    function addCard() {
+      commitEditor();
+      if (data.nodes.length >= MAX_CARDS) { say(`카드는 ${MAX_CARDS}장까지 만들 수 있어요.`); return; }
+      const node = {id: freeId('n', new Set(data.nodes.map(x => x.id))), title: '새 카드', body: '',
+                    choices: [], hint_node_id: null, is_terminal: false};
+      data.nodes.push(node);
+      editor = null;
+      openEditor(node);
+      say('');
+      renderNodes();
+    }
+
+    const addCardButton = button('카드 추가', addCard);
+    cardTools.append(addCardButton, limitNote);
+    if (!materialId) {
+      cardTools.append(button('예시 불러오기 (증발 탐구)', async () => {
+        if (isDirty() && !await appConfirm('지금 만든 카드가 예시 카드로 바뀝니다. 바꿀까요?', {okLabel:'예시로 바꾸기', danger:true})) return;
+        editor = null;
+        data.nodes = exampleCards();
+        data.start_node_id = 'n1';
+        say('');
+        renderNodes();
+      }));
+    }
+    renderNodes();
+
+    async function cancel() {
+      if (isDirty() && !await appConfirm('고친 내용이 있습니다. 저장하지 않고 닫을까요?', {okLabel:'닫기', danger:true})) return;
+      modal.remove();
+    }
+
+    async function save() {
+      commitEditor();
+      say('');
+      if (!titleInput.value.trim()) {
+        say('퀘스트 제목을 적어 주세요.');
+        if (titleInput.focus) titleInput.focus();
+        return;
+      }
+      const problem = findQuestProblem(data.nodes, data.start_node_id);
+      if (problem) {
+        const target = problem.nodeId && cardById(problem.nodeId);
+        if (target) { openEditor(target); renderNodes(); }
+        say(problem.text);
+        return;
+      }
+      const payload = {
+        material_id: materialId || undefined,
+        expected_revision: materialId ? data.revision : undefined,
+        title: titleInput.value.trim(),
+        subject: subjectInput.value.trim(),
+        grade_band: gradeSelect.value,
+        description: descInput.value.trim(),
+        start_node_id: data.start_node_id,
+        nodes: data.nodes.map(n => {
+          const out = {
+            id: n.id,
+            title: n.title.trim(),
+            body: n.body.trim(),
+            choices: n.is_terminal ? [] : n.choices.map(c => ({
+              id: c.id, text: c.text.trim(), is_correct: !!c.is_correct,
+              next_node_id: c.next_node_id || null, feedback: c.feedback.trim()
+            })),
+            hint_node_id: n.is_terminal ? null : (n.hint_node_id || null),
+            is_terminal: !!n.is_terminal
+          };
+          if (n.problem_id) out.problem_id = n.problem_id;
+          return out;
+        })
+      };
+      try {
+        await api('interactive-material-save', payload);
+      } catch (err) {
+        say(err.message || '저장하지 못했습니다.');
+        return;
+      }
+      const seen = reachableCards(data.nodes, data.start_node_id);
+      const lost = data.nodes.filter(n => !seen.has(n.id)).map(numberOf);
+      notice('퀘스트를 성공적으로 저장했습니다!' + (lost.length ? ` 카드 ${lost.join(', ')}은 어디에서도 이어지지 않습니다.` : ''));
+      modal.remove();
+      await onSaved();
+    }
+
+    box.append(alertBox);
+    const footer = el('div', null, {className:'quest-actions quest-actions-end'});
+    footer.append(button('취소', cancel));
+    footer.append(button('저장', save, true));
+    box.append(footer);
+    document.body.append(modal);
+  }
 
   // ------------------------------------------------------------------ Teacher
   // Also the body of the '퀘스트' tab on the teacher '과제' screen (essay.js calls it by name).
@@ -296,125 +729,8 @@
       });
     }
 
-    // Modal: Authoring Editor
-    async function showAuthorModal(materialId) {
-      const modal = el('div', null, {className:'quest-modal'});
-      const box = el('div', null, {className:'quest-modal-box wide'});
-      modal.append(box);
-
-      box.append(el('h2', materialId ? '퀘스트 편집' : '새 퀘스트 제작'));
-
-      let data = {
-        title: '', subject: '과학', grade_band: '3~4학년군', description: '',
-        start_node_id: 'n1',
-        nodes: [
-          {id: 'n1', title: '시작 미션: 상황 관찰', body: '햇볕 아래 둔 물컵의 수면 높이가 줄어들었습니다. 물은 어디로 갔을까요?', choices: [
-            {id: 'c1', text: '공기 중으로 날아갔다 (증발)', is_correct: true, next_node_id: 'n2', feedback: '정답입니다! 물이 눈에 보이지 않는 수증기로 변했습니다.'},
-            {id: 'c2', text: '컵 바닥으로 스며들었다', is_correct: false, next_node_id: 'h1', feedback: '유리컵은 물이 통과할 수 없습니다. 힌트를 확인해 보세요.'}
-          ], hint_node_id: 'h1', is_terminal: false},
-          {id: 'h1', title: '힌트 카드: 컵 관찰', body: '유리컵 바닥을 손으로 만져보세요. 젖어 있나요? 물은 컵 밖 공기 중으로 흩어집니다.', choices: [
-            {id: 'c3', text: '다시 관찰하러 가기', is_correct: true, next_node_id: 'n1', feedback: '좋아요! 다시 선택해 보세요.'}
-          ], hint_node_id: null, is_terminal: false},
-          {id: 'n2', title: '최종 미션: 탐구 성공', body: '축하합니다! 증발 현상을 바르게 이해하고 퀘스트를 완료했습니다.', choices: [], hint_node_id: null, is_terminal: true}
-        ],
-        revision: 0
-      };
-
-      if (materialId) {
-        try {
-          data = await api('interactive-material-detail?material_id=' + encodeURIComponent(materialId));
-        } catch (err) {
-          showError(err);
-          modal.remove();
-          return;
-        }
-      }
-
-      const titleInput = el('input', null, {value: data.title || '', placeholder:'예: 초등 과학 - 증발 탐구 퀘스트'});
-      const subjectInput = el('input', null, {value: data.subject || '과학'});
-      const subjectListId = 'material-subject-options';
-      subjectInput.setAttribute('list', subjectListId);
-      const subjectList = el('datalist', null, {id: subjectListId});
-      SUBJECT_OPTIONS.forEach(name => subjectList.append(el('option', null, {value: name})));
-      const descInput = el('textarea', null, {value: data.description || '', rows: 2, placeholder:'탐구 상황과 목표 설명'});
-
-      box.append(labelled('자료 제목', titleInput));
-      box.append(labelled('교과', subjectInput));
-      box.append(subjectList);
-      box.append(labelled('자료 설명', descInput));
-
-      const nodesSection = el('div', null, {style:'display:grid;gap:12px;margin-top:10px;'});
-      nodesSection.append(el('h3', '카드 및 분기 구성 (최대 30개)'));
-      const nodesContainer = el('div', null, {className:'quest-nodes-grid'});
-      nodesSection.append(nodesContainer);
-      box.append(nodesSection);
-
-      function renderNodes() {
-        nodesContainer.replaceChildren();
-        data.nodes.forEach((n, idx) => {
-          const isStart = n.id === data.start_node_id;
-          const nodeCard = el('div', null, {
-            className: 'quest-node-box ' + (isStart ? 'quest-node-start' : (n.is_terminal ? 'quest-node-terminal' : ''))
-          });
-
-          const badges = el('div', null, {className:'quest-badges'});
-          if (isStart) badges.append(el('span', '시작 카드', {className:'quest-badge quest-badge-start'}));
-          if (n.is_terminal) badges.append(el('span', '종료 카드', {className:'quest-badge quest-badge-end'}));
-          badges.append(el('span', `ID: ${n.id}`, {className:'quest-badge quest-badge-id'}));
-          nodeCard.append(badges);
-
-          nodeCard.append(el('strong', n.title));
-          nodeCard.append(el('p', n.body, {className:'utility-help quest-node-body'}));
-
-          const choiceList = el('div', null, {className:'quest-choices-list'});
-          (n.choices || []).forEach(c => {
-            const cItem = el('div', null, {
-              className: 'quest-choice-item ' + (c.is_correct ? 'quest-choice-correct' : '')
-            });
-            cItem.append(el('span', c.text));
-            cItem.append(el('span', `→ ${c.next_node_id || '(현재)'}`, {className:'quest-choice-branch'}));
-            choiceList.append(cItem);
-          });
-          nodeCard.append(choiceList);
-
-          const cardActions = el('div', null, {className:'quest-actions', style:'margin-top:8px;'});
-          if (!isStart) {
-            cardActions.append(button('시작 카드로 지정', () => {
-              data.start_node_id = n.id;
-              renderNodes();
-            }));
-          }
-          nodeCard.append(cardActions);
-
-          nodesContainer.append(nodeCard);
-        });
-      }
-
-      renderNodes();
-
-      const footer = el('div', null, {className:'quest-actions', style:'justify-content:flex-end;margin-top:16px;'});
-      footer.append(button('취소', () => modal.remove()));
-      footer.append(button('저장', async () => {
-        const payload = {
-          material_id: materialId || undefined,
-          expected_revision: materialId ? data.revision : undefined,
-          title: titleInput.value.trim(),
-          subject: subjectInput.value.trim(),
-          description: descInput.value.trim(),
-          start_node_id: data.start_node_id,
-          nodes: data.nodes
-        };
-        try {
-          await api('interactive-material-save', payload);
-          notice('퀘스트를 성공적으로 저장했습니다!');
-          modal.remove();
-          await loadMyMaterials();
-        } catch (err) { showError(err); }
-      }, true));
-
-      box.append(footer);
-      document.body.append(modal);
-    }
+    // Modal: Authoring Editor (the editor itself lives outside this function)
+    function showAuthorModal(materialId) { return openQuestEditor(materialId, loadMyMaterials); }
 
     // Modal: Assign to Class
     function showAssignModal(materialId, materialTitle) {
