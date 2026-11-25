@@ -446,7 +446,8 @@ class SdkResultsTeacherTests(SdkBridgeBase):
         self.assertEqual((rows["다른 학생"]["status"], rows["다른 학생"]["score"], rows["다른 학생"]["max_score"],
                           rows["다른 학생"]["correct"], rows["다른 학생"]["total"]), ("finished", 3, 5, 3, 5))
         for row in out["results"]:
-            self.assertEqual(set(row), {"name", "progress", "stage", "score", "max_score", "correct", "total", "status"})
+            # mistakes: set only when the server checked a content set (None for device reports).
+            self.assertEqual(set(row), {"name", "progress", "stage", "score", "max_score", "correct", "total", "mistakes", "status"})
 
     def test_students_and_other_teachers_are_refused(self):
         self.assertEqual(self.error_of(self.games.get_sdk_results, STUDENT, self.install_id, CLASS_B)[1], "CLASS_ACCESS_DENIED")

@@ -105,6 +105,8 @@
 !cloud/game_content_shares.py
 !cloud/marketplace.py
 !cloud/marketplace_payments.py
+!cloud/marketplace_covers.py
+!cloud/marketplace_popular.py
 !cloud/class_materials.py
 !cloud/class_materials_routes.py
 !cloud/tasks_announcements.py

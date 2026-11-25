@@ -142,7 +142,7 @@ async function main(){
   const check=await api(teacher,'lesson-preflight?class_id='+fixture.class_id);assert.equal(check.lessons[0].backup_state,'saved');
   report.checks.push('35 one-time QR cards, fragment removal, session revocation and end-of-lesson backup');
   await tpage.screenshot({path:path.join(output,'foundation-teacher.png'),fullPage:true});
-  await tpage.setViewportSize({width:390,height:844});assert(await tpage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await tpage.setViewportSize({width:390,height:844});await tpage.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+2,null,{timeout:3000}); // the nav morph panel refits on the resize event
   await tpage.screenshot({path:path.join(output,'foundation-teacher-narrow.png'),fullPage:true});report.checks.push('narrow 390px teacher view has no horizontal overflow');
   assert.equal(report.errors.length,0,report.errors.join('\n'));report.passed=true;
 }

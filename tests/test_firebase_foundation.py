@@ -209,7 +209,8 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn('href="/교사용_프로그램/essay.html"', root_page)
         self.assertIn('href="/학생용_프로그램/essay.html"', root_page)
         self.assertIn("online-scope.html", root_page)
-        self.assertIn("thinkgrow-admin-schoolclassscorecheck.web.app", root_page)
+        # LAND-2 removed the operator login link from the public home page.
+        self.assertNotIn("thinkgrow-admin-schoolclassscorecheck.web.app", root_page)
         self.assertNotIn('id="login-form"', root_page)
         teacher_page = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
         self.assertIn('id="primary-nav"', teacher_page)

@@ -32,7 +32,7 @@ async function main(){
   assert(await importButton.isDisabled(),'import stays disabled until both acknowledgements are checked');
   await page.locator('input[name=catalogReviewed]').check();assert(await importButton.isDisabled(),'content review alone is insufficient');
   await page.locator('input[name=catalogResponsibility]').check();assert(!await importButton.isDisabled(),'teacher responsibility acknowledgement enables import');
-  await importButton.click();await page.getByText('교육과정 자료를 저장했습니다.',{exact:true}).waitFor();await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
+  await importButton.click();await page.getByText(/^교육과정 자료를 저장했습니다\./).waitFor(); // MENU-M2 may add a hint about linking existing problemsawait page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
   const catalog=await api(teacher,'curriculum');assert.equal(catalog.total,1);report.checks.push('teacher previews and explicitly imports a provenance-bearing synthetic catalog');
   await openTeacherMenuItem(page,'수업 자료','문제은행·출제');
   await page.getByRole('button',{name:'새 문제 만들기',exact:true}).click();
@@ -70,7 +70,7 @@ async function main(){
   await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('button',{name:'이 개정판 보관',exact:true}).click();await page.locator('#app-dialog').getByRole('button',{name:'보관',exact:true}).click();await page.getByRole('button',{name:'이 개정판 다시 사용',exact:true}).waitFor();
   assert.equal((await api(teacher,'curriculum')).total,0);assert.equal((await api(student,'detail?assignment_id='+assignment.id)).problem.learning.standards.length,1);
   report.checks.push('problem edit and catalog archive preserve historical student assignment snapshots');
-  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+2,null,{timeout:3000}); // the nav morph panel refits on the resize event
   await page.screenshot({path:path.join(output,'curriculum-teacher-narrow.png'),fullPage:true});
   await learner.reload();await goStudentHome(learner);await learner.locator('section[data-assignment-id="'+assignment.id+'"]').getByRole('button',{name:'문제·답안·피드백 보기'}).click();
   await learner.screenshot({path:path.join(output,'curriculum-student-criteria.png'),fullPage:true});

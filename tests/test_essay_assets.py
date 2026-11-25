@@ -45,9 +45,12 @@ class EssayAssetTests(unittest.TestCase):
             online_paths = [m['path'] for m in json.loads(online[start:online.index(';\nfor(', start)])]
             shared = ['/' + p for p in essay_script_paths(teacher)]
             self.assertEqual(local_paths, shared)
-            # Online appends cloud-only scripts after the shared order.
+            # Online appends cloud-only scripts (cloud/site, e.g. /cloud-*.js, /marketplace-*.js, /apps*.js)
+            # after the shared order; none of them comes from the LAN app folders.
             self.assertEqual(online_paths[:len(shared)], shared)
-            self.assertTrue(all(p.startswith('/cloud-') for p in online_paths[len(shared):]), online_paths[len(shared):])
+            extra = online_paths[len(shared):]
+            self.assertTrue(all(p.startswith('/') and p.count('/') == 1 and p.endswith('.js') for p in extra), extra)
+            self.assertTrue(all((ROOT / 'cloud' / 'site' / p.lstrip('/')).is_file() for p in extra), extra)
 
     def test_loader_preserves_classic_script_hoisting_strictness_and_global_lexicals(self):
         body = request('/학생용_프로그램/essay-app.js', method='GET').wfile.getvalue().decode('utf-8')

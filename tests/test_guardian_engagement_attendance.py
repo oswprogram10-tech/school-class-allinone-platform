@@ -1568,8 +1568,9 @@ class IntegrationSurfaceTests(unittest.TestCase):
         # The guardian sends the version that was on screen and recovers from edits.
         self.assertIn("version: notice.version", js)
         self.assertIn("NOTICE_VERSION_CHANGED", js)
+        # GBOOK-1 replaced the .portal-tabs list with the open-book pages (dots and arrows in guardian.css).
         for marker in (".thread-card", ".message-row", ".notice-card", ".notice-choices",
-                       ".portal-tabs", "@media(max-width:760px)"):
+                       "@media(max-width:760px)"):
             self.assertIn(marker, css)
 
     def test_guardian_read_actions_are_explicit_per_item(self):

@@ -92,7 +92,7 @@ async function unusedPort() {
     const gameNotice=await lockedGames.locator('#notice').textContent();
     assert.equal(gameNotice,'온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.');
     assert.equal(await lockedGames.locator('#dashboard').isVisible(),false);
-    const dashboardLink=lockedGames.getByRole('link',{name:'교사 대시보드'});
+    const dashboardLink=lockedGames.getByRole('link',{name:'교사 로그인 화면 열기',exact:true});
     assert.equal(await dashboardLink.getAttribute('href'),'/교사용_프로그램/essay.html');
     await dashboardLink.click();
     await lockedGames.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html');
@@ -339,7 +339,7 @@ async function unusedPort() {
     assert.equal(await page.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).count(),1,'exactly the SDK game offers it');
     await sdkActive.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).click();
     await sdkActive.getByText('학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.',{exact:true}).waitFor();
-    await sdkActive.getByText('합성 학생 · 3/5점 · 3/5문항 · 완료',{exact:true}).waitFor();
+    await sdkActive.getByText('합성 학생 · 3/5점 · 문항 3/5 · 완료',{exact:true}).waitFor();
     await sdkActive.getByText('다른 학생 · 점수 없음 · 문항 기록 없음 · 진행 중 40%',{exact:true}).waitFor();
     sdkShown=false;
     const unconfiguredEngine=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});

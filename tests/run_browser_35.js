@@ -153,8 +153,10 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
       return {scrollable,panelInside:menuRect.top>=0&&menuRect.bottom<=innerHeight+1,
         lastVisible:lastRect.top>=innerRect.top-1&&lastRect.bottom<=innerRect.bottom+1};
     });
-    assert.deepEqual(shortMenuState,{scrollable:true,panelInside:true,lastVisible:true},
-      'Short viewport dropdown must scroll to its last item without leaving the viewport');
+    // The settings menu got shorter in the 2026-11-24 menu restructure and may now fit at 300px; scrolling
+    // is only needed when it does not, but the last item must be reachable and the panel on screen either way.
+    assert.deepEqual({panelInside:shortMenuState.panelInside,lastVisible:shortMenuState.lastVisible},{panelInside:true,lastVisible:true},
+      'Short viewport dropdown must reach its last item without leaving the viewport '+JSON.stringify(shortMenuState));
     await teacher.locator('#primary-nav').getByRole('button',{name:'설정',exact:true}).click();
     await teacher.setViewportSize({width:1280,height:900});
     await teacher.screenshot({path:path.join(out,'teacher-desktop.png'),fullPage:true});
