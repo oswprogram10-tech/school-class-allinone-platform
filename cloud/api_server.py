@@ -425,6 +425,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     self.identity_error(error)
                 return
             if path.startswith("/api/internal/admin/teachers/"):
+                # This route is dispatched before the global write gate below, so
+                # apply the same maintenance refusal to the membership POST here.
+                if maintenance_write_blocked(settings, path, self.command):
+                    self.send_json(503, {"error": "서비스 점검 중입니다. 학교 설정과 로그인은 이용할 수 있습니다.",
+                                         "code": "MAINTENANCE_READ_ONLY"})
+                    return
                 self.admin_directory_route(path)
                 return
             if path == "/api/internal/admin/school-admins":
