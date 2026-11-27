@@ -557,7 +557,7 @@ async function stage4View(parent) {
   // 7. W35: Education Office CSV Prototype Adapter
   // ---------------------------------------------------------------------------
   const w35Card = card(wrap, '교육청 CSV 내보내기(시험 중)');
-  w35Card.append(el('p', '엑셀에서 열 수 있는 CSV 파일로 내보냅니다. 공식 나이스 직접 연동은 교육청 표준 확정 후 제공됩니다.', { className: 'muted' }));
+  w35Card.append(el('p', '엑셀에서 열 수 있는 CSV 파일로 내보냅니다.', { className: 'muted' }));
 
   const csvPrevDiv = el('div');
   w35Card.append(csvPrevDiv);

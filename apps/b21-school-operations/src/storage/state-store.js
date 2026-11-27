@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 
-const COLLECTIONS = ['sessions', 'schedules', 'meals', 'neisSchools', 'grants', 'audit'];
+const COLLECTIONS = ['sessions', 'schedules', 'meals', 'grants', 'audit'];
 const MEAL_ORDER = { breakfast: 0, lunch: 1, dinner: 2, snack: 3 };
 
 function blankState() {
-  return { sessions: [], schedules: [], meals: [], neisSchools: [], grants: [], audit: [] };
+  return { sessions: [], schedules: [], meals: [], grants: [], audit: [] };
 }
 
 function clone(value) {
@@ -153,18 +153,6 @@ export function createStateStore({ initial = null, persist = null, mode = 'memor
         const before = draft.meals.length;
         draft.meals = draft.meals.filter(item => !(item.schoolId === schoolId && item.id === id));
         return draft.meals.length !== before;
-      });
-    },
-
-    async getNeisSchool(schoolId) {
-      const found = state.neisSchools.find(item => item.schoolId === schoolId);
-      return found ? clone(found) : null;
-    },
-    async setNeisSchool(schoolId, record) {
-      return commit(draft => {
-        draft.neisSchools = draft.neisSchools.filter(item => item.schoolId !== schoolId);
-        draft.neisSchools.push(clone({ ...record, schoolId }));
-        return clone({ ...record, schoolId });
       });
     },
 
