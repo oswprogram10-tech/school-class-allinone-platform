@@ -134,7 +134,7 @@
     const ops = env.ops;
     const bar = $('hall-bar'), section = $('hall'), stage = $('hall-stage'), host = $('hall-host');
     const indexList = $('hall-index'), info = $('hall-info'), live = $('hall-live'), hint = $('hall-hint');
-    const panel = $('hall-panel'), doorBtn = $('hall-door'), emptyBox = $('hall-empty');
+    const panel = $('hall-panel'), doorBtn = $('hall-door'), emptyBox = $('hall-empty'), stageLoading = $('hall-loading');
     let snapshot = null, games = [], total = 0;
     let current = 0, progress = 0, atDoor = false;
     let active = false, view = 'none';          // view: 'corridor' | 'fallback' | 'none'
@@ -146,6 +146,8 @@
     let tailOn = false;                           // GMDOOR: 문 앞 뒤 스크롤 칸
     let returnP = 0, placeFn = null;              // GMDOOR: 거꾸로 돌아올 때 서는 자리, 장면 모듈의 놓는 차례 함수
 
+    /* LOADFEEL: 복도 메뉴는 떴는데 3D 복도 캔버스가 아직일 때만 무대에 '복도를 준비하는 중' 표시 */
+    const setStageLoading = on => { if (stageLoading) stageLoading.hidden = !on; };
     const selectNode = () => $('game-class-select');
     const hasClass = () => Boolean(snapshot && snapshot.classId);
     const colors = () => {
@@ -400,6 +402,7 @@
       if (scene) { try { scene.destroy(); } catch { /* 이미 정리됨 */ } scene = null; }
       buildSnaps();                                 // GMDOOR: 장면이 없으면 문 앞 뒤 스크롤 칸도 없다
       host.replaceChildren(); host.removeAttribute('data-state');
+      setStageLoading(false);
       mounting = null;
     }
     function mountScene() {
@@ -420,6 +423,7 @@
         scene = made;
         sceneKey = mountedGames.map(game => game.id).join('');
         host.dataset.state = 'ready';
+        setStageLoading(false);
         buildSnaps();                                                    // GMDOOR: 문 앞 뒤 스크롤 칸(장면이 문 연출을 할 수 있을 때)
         scene.setProgress(progress, { jump: true });
         if (!active) scene.pause();
@@ -447,6 +451,7 @@
       body.dataset.hallView = 'fallback'; body.dataset.hallReason = why;
       setBodyView('fallback');
       bar.hidden = false; section.hidden = true;
+      setStageLoading(false);
       seatSelect(true);
       $('hall-report').setAttribute('aria-expanded', 'false');
     }
@@ -455,6 +460,7 @@
       body.dataset.hallView = 'corridor'; body.removeAttribute('data-hall-reason');
       setBodyView('corridor');
       bar.hidden = false; section.hidden = false;
+      setStageLoading(!scene);
       seatSelect(true);
       document.documentElement.classList.add('hall-snap-on');
       buildIndex();
@@ -516,6 +522,7 @@
       closePanel({ restore: false });
       body.classList.remove('hall-report-open', 'hall-leaving');
       bar.hidden = true; section.hidden = true;
+      setStageLoading(false);
       setBodyView('none');
       view = 'none';
       document.documentElement.classList.remove('hall-snap-on');
@@ -683,22 +690,50 @@
   }
 
   /* ------------------------------------------------------------------ 시작 */
-  async function boot() {
-    const ops = root.CloudGamesOps;
-    if (!ops || !$('hall') || !root.GameConsoleUI) return;
-    const startedOnHall = viewFor(root.GameConsoleUI.current()) === 'hall';
-    if (startedOnHall) body.classList.add('hall-pending');      // 교사 확인·목록 불러오기 동안 지금 화면이 번쩍이지 않게
-    const ok = await Promise.race([ops.whenReady(), new Promise(resolve => setTimeout(() => resolve(false), 25000))]);
+  /* LOADFEEL: 처음부터 보이는 정적 로딩 화면(#console-loading)을 걷는다. 어느 길로 끝나든 한 번은 불리고, 안전 시간 상한도 둔다. */
+  const LOADING_LIMIT_MS = 30000;
+  const nextFrame = () => new Promise(resolve => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    if (typeof root.requestAnimationFrame === 'function') root.requestAnimationFrame(() => root.requestAnimationFrame(finish));
+    setTimeout(finish, 400);                                   // 숨은 창에서는 프레임이 오지 않는다
+  });
+  function endLoading() {
     body.classList.remove('hall-pending');
-    if (!ok) return;
-    const hall = create({ ops, loadScene: () => import('/games-corridor.js') });
-    root.GameHall = hall;
-    ops.subscribe(hall.onOps);
-    document.addEventListener('gameconsole:tab', event => {
-      const name = event.detail && event.detail.name, previous = event.detail && event.detail.previous;
-      if (viewFor(name) === 'hall') { if (!hall.active || previous !== 'operation') hall.enter(); } else hall.leave();
-    });
-    if (viewFor(root.GameConsoleUI.current()) === 'hall') hall.enter();
+    const screen = $('console-loading');
+    if (screen) screen.remove();
+  }
+  async function boot() {
+    const safety = setTimeout(endLoading, LOADING_LIMIT_MS);
+    try {
+      const ops = root.CloudGamesOps;
+      if (!ops || !$('hall') || !root.GameConsoleUI) return;
+      const startedOnHall = viewFor(root.GameConsoleUI.current()) === 'hall';
+      if (startedOnHall) body.classList.add('hall-pending');      // 교사 확인·목록 불러오기 동안 지금 화면이 번쩍이지 않게
+      /* 복도 장면 코드는 교사 확인·목록을 기다리는 동안 미리 받는다(복도를 쓸 수 있는 기기에서만). */
+      let corridorImport = null;
+      if (startedOnHall && !fallbackReason({ off: root.__GM_CORRIDOR_OFF__, highContrast: contrastNow(), reduced: reducedNow(), memory: navigator.deviceMemory, cores: navigator.hardwareConcurrency, force: root.__GM_CORRIDOR_FORCE__ })) {
+        corridorImport = import('/games-corridor.js');
+        corridorImport.catch(() => {});                           // 쓰이지 않아도 처리되지 않은 거부로 남지 않게(쓰는 쪽에서 다시 오류를 받는다)
+      }
+      const ok = await Promise.race([ops.whenReady(), new Promise(resolve => setTimeout(() => resolve(false), 25000))]);
+      if (!ok || !startedOnHall) endLoading();                    // 복도로 시작하지 않거나 못 쓰면 그 화면이 곧바로 보인다
+      if (!ok) return;
+      const hall = create({ ops, loadScene: () => corridorImport || import('/games-corridor.js') });
+      root.GameHall = hall;
+      ops.subscribe(hall.onOps);
+      document.addEventListener('gameconsole:tab', event => {
+        const name = event.detail && event.detail.name, previous = event.detail && event.detail.previous;
+        if (viewFor(name) === 'hall') { if (!hall.active || previous !== 'operation') hall.enter(); } else hall.leave();
+      });
+      if (viewFor(root.GameConsoleUI.current()) === 'hall') {
+        await hall.enter();
+        await nextFrame();                                        // 복도 메뉴가 그려진 다음 프레임에 걷어 옛 목록이 한 프레임도 보이지 않게
+      }
+    } finally {
+      clearTimeout(safety);
+      endLoading();
+    }
   }
   boot();
   root.GameHallTools = exported;

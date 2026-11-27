@@ -218,6 +218,8 @@ body.market-page .mk-row-all:hover { text-decoration: underline; text-underline-
 .mk-row-body { position: relative; }
 .mk-row-track { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 4px; padding: 8px 4px 18px; margin: -8px -4px 0; scrollbar-width: thin; }
 .mk-row-track > .mk-card { flex: 0 0 auto; width: calc(var(--mk-row-h) * var(--mk-rw, 3) / var(--mk-rh, 4)); scroll-snap-align: start; }
+/* LOADFEEL: 첫 검색이 시작되기 전 결과 자리의 로딩 표시(marketplace.js showView 가 걷는다) */
+.mk-loading { color: var(--tg-text-muted, currentColor); }
 .mk-skeleton { flex: 0 0 auto; width: calc(var(--mk-row-h) * .75); height: calc(var(--mk-row-h) + var(--mk-text)); border-radius: 12px; background: var(--tg-surface-2); animation: mk-pulse 1.4s ease-in-out infinite; }
 @keyframes mk-pulse { 50% { opacity: .55; } }
 body.market-page .mk-row-nav { position: absolute; top: calc(var(--mk-row-h) / 2 - 22px); z-index: 3; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--mk-edge); border-radius: 50%; background: var(--tg-surface); color: var(--tg-text); font-size: 24px; line-height: 1; box-shadow: 0 6px 16px var(--mk-shadow); cursor: pointer; }

@@ -505,6 +505,8 @@ test('MKMAIN browser: rows, grid, popular, condition chips, back button, next ma
     await open('/marketplace.html');
     await page.locator('.mk-row').first().waitFor();
     await page.waitForFunction(() => document.querySelectorAll('#row-view .mk-card').length === 12);
+    // LOADFEEL: empty rows keep their placeholders until all four rows are done, then are hidden once
+    await page.waitForFunction(() => document.querySelector('.mk-row[data-kind="class_material"]')?.hidden === true);
     const first = searches().slice(0, 4);
     assert.deepEqual(first.map(c => c.params.type).sort(), ['class_material', 'game', 'game_content', 'problem']);
     for (const call of first) {

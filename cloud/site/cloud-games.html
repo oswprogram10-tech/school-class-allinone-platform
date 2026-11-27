@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>생각쑥쑥 · 통합 게임 관제실</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <link rel="stylesheet" href="/학생용_프로그램/loading-spinner.css">
   <script src="/학생용_프로그램/theme.js"></script>
   <link rel="stylesheet" href="/cloud-games.css">
   <link rel="stylesheet" href="/학생용_프로그램/app-dialog.css">
@@ -21,6 +22,7 @@
   <script defer src="/games-collage.js"></script>
 </head>
 <body data-role="teacher" class="game-console">
+  <div id="console-loading" class="tg-loading tg-loading--screen" role="status" aria-live="polite"><span class="tg-spinner" aria-hidden="true"></span><span class="tg-loading-text">게임 관제실을 여는 중입니다</span></div>
   <p class="hall-live" id="gm-door-live" aria-live="polite"></p>
   <div id="hall-bar" class="hall-bar" hidden>
     <h1 class="hall-title">게임 관제실</h1>
@@ -66,6 +68,7 @@
       <section id="hall" class="hall" aria-label="게임 복도" hidden>
         <div class="hall-stage" id="hall-stage">
           <div class="hall-host" id="hall-host"></div>
+          <div id="hall-loading" class="tg-loading tg-loading--inline hall-loading" role="status" aria-live="polite" hidden><span class="tg-spinner" aria-hidden="true"></span><span class="tg-loading-text">복도를 준비하는 중입니다</span></div>
           <div class="hall-ui">
             <div class="hall-info" id="hall-info" aria-hidden="true">
               <p class="hall-counter" id="hall-counter"></p>

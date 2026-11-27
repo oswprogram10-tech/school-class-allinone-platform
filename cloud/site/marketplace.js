@@ -60,6 +60,15 @@ function popup(message, isError = false) {
   if (isError) window.marketAlert?.(message);
 }
 
+/* LOADFEEL: 상태 줄에 작은 돌아가는 아이콘과 불러오는 중 문구. 다음에 상태 줄 글을 바꾸면(textContent) 아이콘도 함께 사라진다. */
+function setLoadingStatus(message) {
+  const spinner = document.createElement('span');
+  spinner.className = 'tg-spinner tg-spinner--small mk-status-spinner';
+  spinner.setAttribute('aria-hidden', 'true');
+  statusLine.replaceChildren(spinner, document.createTextNode(' ' + message));
+  statusLine.classList.remove('error');
+}
+
 function fmtDate(value) {
   if (!value) return '';
   const date = new Date(value);
@@ -465,6 +474,7 @@ const ROW_KINDS = [['problem', '새로 올라온 문항'], ['game', '새 게임'
 const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 function showView(view) {
+  $('market-loading')?.remove();   // LOADFEEL: 첫 검색이 시작되면 처음부터 있던 로딩 표시를 걷고 줄 뼈대·상태 줄 표시로 바꾼다
   state.view = view;
   rowView.hidden = view !== 'rows';
   grid.hidden = view !== 'grid';
@@ -483,8 +493,7 @@ async function search(reset) {
     clearViews(); moreButton.hidden = true; popularNote.hidden = true;
   }
   showView('grid');
-  statusLine.textContent = '자료를 불러오는 중입니다…';
-  statusLine.classList.remove('error');
+  setLoadingStatus('자료를 불러오는 중입니다…');
   try {
     const data = await call('/api/marketplace/search?' + searchParams(!state.items.length));
     if (token !== searchToken) return;
@@ -594,10 +603,15 @@ function updateRowNav(section) {
   prev.disabled = track.scrollLeft <= 2;
   next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
 }
+/* LOADFEEL: a row that is empty or failed keeps its placeholders until all four rows are done (row.done), so no row above
+   disappears and shifts the ones below. searchRows hides them once, after the last row. */
 function fillRow(row) {
   const track = row.section.querySelector('.mk-row-track');
+  if (!row.items.length) {
+    if (row.done) { track.removeAttribute('aria-busy'); row.section.hidden = true; }
+    return;
+  }
   track.removeAttribute('aria-busy');
-  if (!row.items.length) { row.section.hidden = true; return; }
   row.section.hidden = false;
   track.replaceChildren(...row.items.map((item, index) => card(item, index + 1, true)));
   setupRoving(track);
@@ -642,9 +656,8 @@ async function searchRows() {
   const token = ++searchToken;
   state.items = []; state.nextCursor = null;
   clearViews(); showView('rows'); moreButton.hidden = true; popularNote.hidden = true;
-  statusLine.textContent = '자료를 불러오는 중입니다…';
-  statusLine.classList.remove('error');
-  const rows = ROW_KINDS.map(([kind, title]) => ({ kind, title, items: [], failed: false, section: rowShell(kind, title) }));
+  setLoadingStatus('자료를 불러오는 중입니다…');
+  const rows = ROW_KINDS.map(([kind, title]) => ({ kind, title, items: [], failed: false, done: false, section: rowShell(kind, title) }));
   state.rows = rows;
   rowView.replaceChildren(...rows.map(row => row.section));
   let firstError = null;
@@ -658,11 +671,12 @@ async function searchRows() {
       fillRow(row);
     } catch (error) {
       if (token !== searchToken) return;
-      row.failed = true; row.items = []; row.section.hidden = true;
+      row.failed = true; row.items = [];
       firstError = firstError || error;
     }
   }));
   if (token !== searchToken) return;
+  for (const row of rows) { row.done = true; fillRow(row); }   // all four are done: hide the empty and failed rows, once
   if (rows.every(row => row.failed)) {
     rowView.replaceChildren();
     if (firstError && firstError.expired) popup(firstError.message, true);

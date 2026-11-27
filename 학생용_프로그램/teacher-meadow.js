@@ -52,6 +52,7 @@
     ['전북', 63, 89], ['전남', 51, 67], ['경북', 87, 106], ['경남', 91, 77], ['제주', 53, 38]];
   const PHOTO_DIR = '/학생용_프로그램/meadow-photos/';
   const WATCH_MS = 3000;
+  const PLACEHOLDER_FADE_MS = 700; // 캔버스 서서히 나타나기(0.6초)가 끝난 뒤 자리 사진을 지운다
   // 카드 방울을 얹을 곳: 대시보드 첫 화면의 히어로 창과 그 아래 카드 묶음
   const CARD_SELECTOR = '.teacher-hero-window, #workspace .teacher-hero-more > :is(.dashboard-intro, section.card, .dashboard-split, .setup-callout)';
   const WEATHER_LABELS = { sunny: '맑음', partly_cloudy: '구름 조금', overcast: '흐림', light_rain: '약한 비', heavy_rain: '강한 비',
@@ -69,6 +70,8 @@
   let lastWeather = null;
   let place = null;
   let photo = null;          // 사진 대체 화면 요소
+  let placeholder = null;    // 자리 사진: 장면이 다 만들어질 때까지 깔아 두는 날씨 사진(장면이 되면 지운다. photo 와는 다르다)
+  let placeholderTimer = 0;
   let wantPhoto = false;     // 3D를 못 써서 사진으로 대신할 때
   let dashboardReady = false; // 대시보드 배경까지 내려왔는지 (설정·고대비를 곧바로 반영할 때 씀)
   let watchTimer = 0;
@@ -131,6 +134,7 @@
     lastWeather = weather;
     updatePlace();
     if (photo && weather) setPhoto(weather.preset);
+    if (placeholder && weather) paintPhoto(placeholder, weather.preset);
     if (!world || !weather) return;
     world.setWeather(weather.preset, { instant, wind: typeof weather.wind_level === 'number' ? weather.wind_level : null });
     cardGlass?.setWeather?.(weather.preset, typeof weather.wind_level === 'number' ? weather.wind_level : null);
@@ -286,6 +290,19 @@
     loading.then((mod) => { if (mod && !world && !worldPromise) return ensureWorld(mod, { keepPaused: true }); });
   }
 
+  /** 들판 배경을 대시보드가 뜨기 전에 미리 만든다(세션 확인 직후, 데이터를 불러오는 동안). 보이지 않는 캔버스(is-preparing)와 날씨 요청을 미리 시작한다 */
+  function prepareBackground() {
+    if (world || worldPromise || !allowed()) return;
+    if (!preparedWeather) {
+      const asking = fetchWeather();
+      preparedWeather = asking;
+      asking.then((weather) => { if (weather && preparedWeather === asking) applyWeather(weather, true); });
+    }
+    const loading = preload();
+    if (!loading) return;
+    loading.then((mod) => { if (mod && !world && !worldPromise && allowed()) return ensureWorld(mod, { keepPaused: true }); });
+  }
+
   // ---- 날씨 위치 단추 (대시보드 왼쪽 아래) ----
   function placeName() { return savedLocation()?.label || '기본 위치'; }
 
@@ -396,25 +413,54 @@
 
 
   // ---- 사진 대체 화면 ----
-  function setPhoto(preset) {
-    if (!photo) return;
+  function paintPhoto(el, preset) {
     const key = WEATHER_LABELS[preset] ? preset : 'sunny';
-    if (photo.dataset.weather === key) return;
-    photo.dataset.weather = key;
+    if (el.dataset.weather === key) return;
+    el.dataset.weather = key;
     const url = PHOTO_DIR + key + '.webp';
     const img = new Image();
-    img.onload = () => { if (photo && photo.dataset.weather === key) photo.style.backgroundImage = `url("${url}")`; };
+    img.onload = () => { if (el.dataset.weather === key) el.style.backgroundImage = `url("${url}")`; };
     img.src = url;
+  }
+
+  function setPhoto(preset) {
+    if (photo) paintPhoto(photo, preset);
   }
 
   function showPhoto() {
     if (!photo) {
-      photo = document.createElement('div');
-      photo.className = 'teacher-meadow-photo';
-      photo.setAttribute('aria-hidden', 'true');
-      document.body.append(photo);
+      if (placeholder) { // 자리 사진이 이미 깔려 있으면 그대로 사진 대체 화면이 된다
+        photo = placeholder;
+        placeholder = null;
+        clearTimeout(placeholderTimer);
+        photo.classList.remove('is-placeholder');
+      } else {
+        photo = document.createElement('div');
+        photo.className = 'teacher-meadow-photo';
+        photo.setAttribute('aria-hidden', 'true');
+        document.body.append(photo);
+      }
     }
     setPhoto(lastWeather?.preset || 'sunny');
+  }
+
+  /** 장면이 만들어지는 동안 날씨 사진을 자리에 깔고 배경(teacher-meadow-on)을 먼저 켠다 */
+  function showPlaceholder() {
+    if (!placeholder) {
+      placeholder = document.createElement('div');
+      placeholder.className = 'teacher-meadow-photo is-placeholder';
+      placeholder.setAttribute('aria-hidden', 'true');
+      document.body.append(placeholder);
+    }
+    paintPhoto(placeholder, lastWeather?.preset || 'sunny');
+    document.body.classList.add('teacher-meadow-on');
+  }
+
+  function removePlaceholder() {
+    clearTimeout(placeholderTimer);
+    placeholderTimer = 0;
+    placeholder?.remove();
+    placeholder = null;
   }
 
   function removeWorld() {
@@ -458,23 +504,30 @@
     removeWorld();
     photo?.remove();
     photo = null;
+    removePlaceholder();
   }
 
   /** 로그인한 채로 배경을 다시 켤 때 (설정에서 다시 켜기, 고대비 해제): 전환 없이 들판 전체 장면으로 */
   async function startBackground() {
-    if (starting || world || photo || !allowed()) return;
+    if (starting || photo || backgroundShown() || !allowed()) return;
     starting = true;
     try {
+      if (!world) showPlaceholder(); // 장면이 아직이면 날씨 사진을 먼저 깔아 대시보드가 처음부터 들판 배경 + 유리 카드 모양이 되게
       const mod = await (preload() || Promise.resolve(null));
-      if (!dashboardReady || !allowed() || world || photo) return;
+      if (!dashboardReady || !allowed() || photo || backgroundShown()) return;
       const w = mod ? await ensureWorld(mod) : null;
       if (!dashboardReady || !allowed() || photo) return; // 만드는 사이 취소·끄기·고대비가 됐다
       wantPhoto = !w;
       w?.setView('wide');
-      applyWeather(lastWeather || await fetchWeather(), true);
+      applyWeather(lastWeather || await (preparedWeather || fetchWeather()), true);
       startWeatherRefresh();
       toBackground({ fade: true });
     } finally { starting = false; }
+  }
+
+  /** 장면 캔버스가 이미 대시보드 배경으로 내려와 있는지 */
+  function backgroundShown() {
+    return !!(world && canvas?.classList.contains('is-background'));
   }
 
   /** fade: 대시보드를 먼저 띄운 뒤 장면을 만든 경우, 캔버스를 서서히 나타낸다(전체 연출 뒤에는 곧바로 바뀐다) */
@@ -489,6 +542,10 @@
       if (pref() === 'still') { world?.setPaused(true); cardGlass?.setReduced?.(true); }
       else world?.setPaused?.(false); // 미리 만들어 멈춰 둔 장면이 연출 없이 배경으로 올 때(움직임 줄이기·숨은 창)
       world?.setGlass?.(true); // 창유리 효과는 배경으로 내릴 때부터 (전환 중에는 끈 채로)
+      if (placeholder) { // 캔버스가 자리 사진 위로 나타난 뒤 자리 사진을 지운다
+        if (fade === true) { clearTimeout(placeholderTimer); placeholderTimer = setTimeout(removePlaceholder, PLACEHOLDER_FADE_MS); }
+        else removePlaceholder();
+      }
       syncCardGlass();
       startWatch();
     } else {
@@ -584,12 +641,13 @@
   window.TeacherMeadow = {
     preload,
     prepare,
+    prepareBackground,
     introDue,
     play,
     cancel,
     /** 이미 로그인된 채로 화면을 열었을 때(새로고침·다시 열기): 전환 없이 배경만 켠다 */
     resume() {
-      if (dashboardReady || starting || world || photo || !allowed()) return;
+      if (dashboardReady || starting || photo || backgroundShown() || !allowed()) return;
       dashboardReady = true;
       startBackground();
     },
