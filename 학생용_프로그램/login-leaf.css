@@ -208,6 +208,14 @@ body.theme-high-contrast .leaf-login-leaf { filter: none; }
 body.teacher-meadow-on { background: transparent; }
 /* 사진 대체 화면: 3D를 못 쓸 때 날씨 사진 한 장 (사진을 받기 전에는 하늘색) */
 .teacher-meadow-photo { position: fixed; inset: 0; z-index: -1; background: #9cc3dc center / cover no-repeat; pointer-events: none; }
+/* 자리 사진: 장면이 만들어지는 동안 깔아 두고, 장면 캔버스(z-index -1)가 그 위로 나타난 뒤 지운다 (teacher-meadow.js startBackground) */
+.teacher-meadow-photo.is-placeholder { z-index: -2; }
+/* 자리 사진도 장면과 같은 시계를 따른다: --meadow-day(0 밤 ~ 1 낮, teacher-meadow.js dayFactor)가 낮아지면 어둡고 차갑게. 사진 대체 화면(photo)은 그대로다 */
+.teacher-meadow-photo.is-placeholder {
+  --meadow-day: 1;
+  background-color: color-mix(in srgb, #9cc3dc calc(var(--meadow-day) * 100%), #0d1824);
+  filter: brightness(calc(0.28 + 0.72 * var(--meadow-day))) saturate(calc(0.6 + 0.4 * var(--meadow-day))) hue-rotate(calc((1 - var(--meadow-day)) * 12deg));
+}
 /* 대시보드 카드 위 물방울 (createCardGlass, 2D 캔버스). 대시보드 첫 화면(dashboard-view)의 카드에만 그린다.
  * z-index 30: 카드는 z-index 가 없거나(auto) 고정 윗줄 .teacher-hero-top 이 3 이라 그 위에 얹히고,
  * .meadow-place(40)·머리글 header.app-header(800)·펼침 메뉴 .nav-dropdown(950)·도구 패널 .toolkit-panel-overlay(950)·대화상자(1000 이상)보다는 아래다.

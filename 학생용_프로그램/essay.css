@@ -1808,6 +1808,10 @@ body:not(.auth-booting) .auth-boot {
   color: var(--muted);
   font-size: 0.82em;
 }
+.auth-boot-spinner {
+  margin-top: 10px;
+  color: var(--muted);
+}
 body.auth-booting #auth {
   display: none !important;
 }

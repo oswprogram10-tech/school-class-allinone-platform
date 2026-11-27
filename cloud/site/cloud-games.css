@@ -179,6 +179,9 @@ body.game-console {
 .game-console .hall-only { display: none; }
 .game-console .hall-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body.game-console.hall-pending { background: var(--hall-black); }
+/* LOADFEEL: 처음부터 보이는 로딩 화면(games-hall.js 가 걷는다). 스크립트가 끝내 못 걷어도 35초 뒤에는 스스로 사라져 화면을 막고 남지 않는다. */
+#console-loading { --tg-loading-bg: var(--hall-black); color: white; animation: console-loading-expire 0.01s linear 35s forwards; }
+@keyframes console-loading-expire { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 body.game-console.hall-pending :is(.console-header, #dashboard) { visibility: hidden; }
 body.game-console.hall-on :is(.console-header, .console-context) { display: none; }
 body.game-console.hall-on .hall-bar { display: flex; }
@@ -222,6 +225,8 @@ body.game-console.hall-corridor {
 .hall[hidden] { display: none; }
 .hall-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--hall-black); }
 .hall-host { position: absolute; inset: 0; background: var(--hall-black); }
+/* LOADFEEL: 복도 메뉴는 떴는데 3D 복도가 아직일 때 무대 가운데 로딩 표시 */
+.hall-loading { position: absolute; inset: 0; z-index: 1; padding: 0; color: white; pointer-events: none; }
 .gm-corridor-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .hall-ui { position: absolute; inset: 0; pointer-events: none; }
 .hall-ui :is(button, a) { pointer-events: auto; }

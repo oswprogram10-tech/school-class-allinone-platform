@@ -1,0 +1,55 @@
+/* 공통 로딩 표시 (LOADFEEL)
+ * 교사 배움터 · 게임 관제실 · 마켓플레이스가 함께 쓴다. 색은 글자색(currentColor)과 각 페이지 변수만 쓴다.
+ *
+ * 마크업 규칙
+ *   <div class="tg-loading tg-loading--inline" role="status" aria-live="polite">
+ *     <span class="tg-spinner" aria-hidden="true"></span><span class="tg-loading-text">불러오는 중입니다</span>
+ *   </div>
+ * 작은 아이콘만 쓸 때: <span class="tg-spinner tg-spinner--small" aria-hidden="true"></span>
+ */
+.tg-spinner {
+  --tg-spinner-size: 28px;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--tg-spinner-size);
+  height: var(--tg-spinner-size);
+  border: max(2px, calc(var(--tg-spinner-size) / 9)) solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  vertical-align: -0.25em;
+  animation: tg-spinner-turn 0.9s linear infinite;
+}
+.tg-spinner--small { --tg-spinner-size: 16px; }
+@keyframes tg-spinner-turn { to { transform: rotate(360deg); } }
+@keyframes tg-spinner-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.tg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-strong, currentColor);
+  text-align: center;
+}
+.tg-loading-text { font-size: 0.95em; }
+.tg-loading--inline { padding: 28px 16px; }
+.tg-loading--screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: var(--tg-loading-bg, var(--app-bg, Canvas));
+}
+.tg-loading[hidden] { display: none; }
+
+/* 움직임 줄이기: 돌지 않고, 천천히 밝아졌다 어두워지기만 한다 (움직임이 아주 작게 남아 로딩 중임을 알 수 있다) */
+@media (prefers-reduced-motion: reduce) {
+  .tg-spinner { animation: tg-spinner-pulse 2s ease-in-out infinite; border-color: currentColor; }
+}
+
+/* 고대비에서도 글자색 그대로 또렷하게 */
+body.theme-high-contrast .tg-spinner { border-color: color-mix(in srgb, currentColor 40%, transparent); border-top-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  body.theme-high-contrast .tg-spinner { border-color: currentColor; }
+}

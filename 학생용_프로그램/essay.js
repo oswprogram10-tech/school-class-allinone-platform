@@ -7262,7 +7262,7 @@ for(const id of ['login-form','register-form','recovery-form']){
 }
 initPictureLogin();
 try{initStudentLoginHelpers();}catch{}
-api('session').then(async r=>{user=r;await start();}).catch(async e=>{
+api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeadow!=='undefined')TeacherMeadow.prepareBackground?.();await start();}).catch(async e=>{
   if(role==='student'&&typeof EssayOffline!=='undefined'&&e.status!==401){
     try{
       const resumed=await EssayOffline.resumeOffline();

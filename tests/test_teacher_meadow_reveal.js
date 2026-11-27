@@ -20,7 +20,7 @@ function classList() {
 }
 function element(tag) {
   return {
-    tagName: tag, classList: classList(), style: {}, children: [],
+    tagName: tag, classList: classList(), style: {}, dataset: {}, children: [],
     setAttribute() {}, addEventListener() {}, removeEventListener() {}, remove() {}, append(...c) { this.children.push(...c); },
     getContext: () => (tag === 'canvas' ? {} : null),
   };
@@ -49,7 +49,7 @@ async function load({ onLanding = () => {}, asyncScene = false, scene, store = {
   const el = rich ? tag => ({ ...element(tag), querySelector: () => stub() }) : element;
   const context = {
     importScene: async () => ({ createMeadowScene }),
-    console, URLSearchParams, Promise, Math, JSON, Date: FakeDate,
+    console, URLSearchParams, Promise, Math, JSON, Date: FakeDate, Image: class { set src(v) { this._src = v; } },
     document: { hidden: false, body, createElement: el, addEventListener() {}, removeEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
     localStorage: throwStorage
       ? { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() {} }
