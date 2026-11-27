@@ -296,8 +296,9 @@
     if (!preparedWeather) {
       const asking = fetchWeather();
       preparedWeather = asking;
-      asking.then((weather) => { if (weather && preparedWeather === asking) applyWeather(weather, true); });
+      asking.then((weather) => { if (weather && preparedWeather === asking) { applyWeather(weather, true); prefetchPhoto(weather.preset); } });
     }
+    prefetchPhoto('sunny'); // 자리 사진이 바로 그려지도록 사진을 미리 받아 둔다
     const loading = preload();
     if (!loading) return;
     loading.then((mod) => { if (mod && !world && !worldPromise && allowed()) return ensureWorld(mod, { keepPaused: true }); });
@@ -423,6 +424,10 @@
     img.src = url;
   }
 
+  function prefetchPhoto(preset) {
+    try { new Image().src = PHOTO_DIR + (WEATHER_LABELS[preset] ? preset : 'sunny') + '.webp'; } catch (e) { /* 미리 받기 실패는 무시 */ }
+  }
+
   function setPhoto(preset) {
     if (photo) paintPhoto(photo, preset);
   }
@@ -512,7 +517,7 @@
     if (starting || photo || backgroundShown() || !allowed()) return;
     starting = true;
     try {
-      if (!world) showPlaceholder(); // 장면이 아직이면 날씨 사진을 먼저 깔아 대시보드가 처음부터 들판 배경 + 유리 카드 모양이 되게
+      showPlaceholder(); // 장면이 됐든 아니든 날씨 사진을 먼저 깔아 대시보드가 처음부터 들판 배경 + 유리 카드 모양이 되게(장면은 그 위로 나타난다)
       const mod = await (preload() || Promise.resolve(null));
       if (!dashboardReady || !allowed() || photo || backgroundShown()) return;
       const w = mod ? await ensureWorld(mod) : null;

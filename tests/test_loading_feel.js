@@ -99,12 +99,13 @@ async function loadMeadow({ scene, store = {}, asyncScene = true } = {}) {
   };
   const body = element('body');
   const calls = { scenes: 0, imports: 0 };
+  const images = [];
   const createMeadowScene = scene ? (c, o) => { calls.scenes++; return scene(c, o, world); } : (asyncScene ? async () => { calls.scenes++; return world; } : () => { calls.scenes++; return world; });
   const makeEl = tag => Object.assign(element(tag), { querySelector: () => stub() });
   const context = {
     importScene: async () => { calls.imports++; return { createMeadowScene }; },
     console: { log() {}, warn() {}, error() {} }, URLSearchParams, Promise, Math, JSON, Date,
-    Image: class { set src(v) { this._src = v; } },
+    Image: class { set src(v) { images.push(v); } },
     document: { hidden: false, body, createElement: makeEl, addEventListener() {}, removeEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
     location: { search: '' },
@@ -122,7 +123,7 @@ async function loadMeadow({ scene, store = {}, asyncScene = true } = {}) {
   const run = ms => { for (const t of timers.filter(t => !t.done && t.ms <= ms)) { t.done = true; t.fn(...t.args); } };
   const placeholders = () => body.children.filter(c => c.classList.contains('is-placeholder'));
   const canvas = () => body.children.find(c => c.tagName === 'canvas');
-  return { meadow: context.TeacherMeadow, world, calls, body, run, placeholders, canvas };
+  return { meadow: context.TeacherMeadow, world, calls, body, run, placeholders, canvas, images };
 }
 const settle = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };
 
@@ -131,9 +132,10 @@ test('teacher-meadow.js exports prepareBackground', async () => {
   assert.equal(typeof meadow.prepareBackground, 'function');
 });
 
-test('prepareBackground() then resume(): straight to the background, no placeholder photo', async () => {
-  const { meadow, calls, body, placeholders, canvas, world } = await loadMeadow();
+test('prepareBackground() then resume(): placeholder first, scene fades in over it, placeholder removed after the fade', async () => {
+  const { meadow, calls, body, placeholders, canvas, world, run, images } = await loadMeadow();
   meadow.prepareBackground();
+  assert.ok(images.some(s => /sunny\.webp$/.test(s)), 'the sunny photo is prefetched');
   await settle();
   assert.equal(calls.scenes, 1, 'the scene is made while the dashboard data loads');
   assert.ok(canvas().classList.contains('is-preparing'), 'hidden canvas while preparing');
@@ -142,9 +144,13 @@ test('prepareBackground() then resume(): straight to the background, no placehol
   meadow.resume();
   await settle();
   assert.equal(calls.scenes, 1, 'resume() reuses the prepared scene');
-  assert.equal(placeholders().length, 0);
+  assert.equal(placeholders().length, 1, 'the placeholder is laid first even when the scene is ready');
   assert.ok(body.classList.contains('teacher-meadow-on'));
   assert.ok(canvas().classList.contains('is-background'));
+  assert.ok(canvas().classList.contains('is-fading-in'));
+  assert.equal(placeholders()[0].removed, false);
+  run(700);
+  assert.equal(placeholders()[0].removed, true, 'removed after the fade timer');
   assert.equal(canvas().classList.contains('is-preparing'), false);
   assert.equal(meadow.mode, 'scene');
 });
@@ -449,6 +455,33 @@ test('searchRows: failed and empty rows are hidden once, only after all four row
   assert.equal(shells.game_content.hidden, false);
   assert.equal(shells.game.hidden, true, 'the failed row is hidden after all four are done');
   assert.equal(shells.class_material.hidden, true, 'the empty row is hidden after all four are done');
+});
+
+test('searchRows: the final pass does not rebuild rows that are already filled', async () => {
+  const fillRow = new Function('setupRoving', 'updateRowNav', 'card', fillRowSource + '\nreturn fillRow;')(() => {}, () => {}, () => ({}));
+  let fills = 0;
+  const countingFill = row => { if (row.items.length) fills += 1; return fillRow(row); };
+  const shells = {}, pending = {};
+  const call = path => new Promise(resolve => { pending[new URLSearchParams(path.split('?')[1]).get('type')] = resolve; });
+  const make = new Function('deps', `
+    const { state, clearViews, showView, moreButton, popularNote, setLoadingStatus, statusLine, ROW_KINDS, rowShell, rowView, call, fillRow, showRowsEmpty, popup, URLSearchParams } = deps;
+    let searchToken = 0;
+    ${searchRowsSource}
+    return searchRows;`);
+  const searchRows = make({
+    state: { items: [], rows: [] }, clearViews() {}, showView() {}, moreButton: {}, popularNote: {}, setLoadingStatus() {}, statusLine: { classList: { remove() {} } },
+    ROW_KINDS: [['problem', 'P'], ['game', 'G']], rowShell: kind => (shells[kind] = rowSection()), rowView: { replaceChildren() {} }, call, fillRow: countingFill,
+    showRowsEmpty() {}, popup() {}, URLSearchParams,
+  });
+  const done = searchRows();
+  await settle();
+  pending.problem({ items: [{ id: 'p' }] });
+  await settle();
+  assert.equal(fills, 1);
+  pending.game({ items: [] });
+  await done;
+  assert.equal(fills, 1, 'the filled row is not rebuilt by the final pass');
+  assert.equal(shells.game.hidden, true);
 });
 
 test('searchRows and search show the loading state in the status line with a small spinner', () => {

@@ -676,7 +676,7 @@ async function searchRows() {
     }
   }));
   if (token !== searchToken) return;
-  for (const row of rows) { row.done = true; fillRow(row); }   // all four are done: hide the empty and failed rows, once
+  for (const row of rows) { row.done = true; if (!row.items.length) fillRow(row); }   // all four are done: hide the empty and failed rows, once (filled rows are not rebuilt)
   if (rows.every(row => row.failed)) {
     rowView.replaceChildren();
     if (firstError && firstError.expired) popup(firstError.message, true);
