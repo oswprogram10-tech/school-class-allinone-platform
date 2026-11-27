@@ -31,7 +31,19 @@ $runtimeSA = "$runtimeAccountId@$ProjectId.iam.gserviceaccount.com"
 
 function Invoke-GcloudText {
     param([string[]]$Arguments)
-    $result = & $script:GcloudExe @Arguments 2>&1
+    # gcloud writes progress lines ("Operation ... finished successfully.", "Listing items ...")
+    # to stderr. Under Windows PowerShell 5.1 with ErrorActionPreference=Stop, a redirected
+    # stderr line becomes a terminating NativeCommandError, so relax it for this call only and
+    # judge success by the exit code.
+    $previousPreference = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $result = & $script:GcloudExe @Arguments 2>&1 | ForEach-Object {
+            if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { $_ }
+        }
+    } finally {
+        $ErrorActionPreference = $previousPreference
+    }
     if ($LASTEXITCODE -ne 0) {
         throw "gcloud 실패($LASTEXITCODE): $($Arguments -join ' ')`n$($result -join "`n")"
     }
