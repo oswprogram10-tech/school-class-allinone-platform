@@ -3,7 +3,7 @@ import { Firestore } from '@google-cloud/firestore';
 import { AppError } from '../errors.js';
 
 const DATABASE_ID = 'b21-school-operations';
-const COLLECTIONS = ['sessions', 'schedules', 'meals', 'mealSlots', 'neisSchools', 'grants', 'audit', 'authFlows'];
+const COLLECTIONS = ['sessions', 'schedules', 'meals', 'mealSlots', 'grants', 'audit', 'authFlows'];
 const MEAL_ORDER = { breakfast: 0, lunch: 1, dinner: 2, snack: 3 };
 const digest = value => createHash('sha256').update(String(value)).digest('hex');
 const clean = value => JSON.parse(JSON.stringify(value));
@@ -193,15 +193,6 @@ export function createFirestoreStore({ projectId, databaseId, firestore } = {}) 
         const slotRef = collection('mealSlots').doc(digest(`${schoolId}\0${row.date}\0${row.mealType}`));
         tx.delete(ref); tx.delete(slotRef); return true;
       });
-    },
-    async getNeisSchool(schoolId) {
-      return scopedRecord('neisSchools', schoolId, schoolId);
-    },
-    async setNeisSchool(schoolId, record) {
-      const ref = recordRef('neisSchools', schoolId);
-      const value = clean({ ...record, schoolId });
-      await ref.set(value);
-      return value;
     },
     async deleteMealWithAudit(schoolId, id, audit) {
       const ref = recordRef('meals', id);

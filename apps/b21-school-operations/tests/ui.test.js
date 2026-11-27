@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { appRoot } from './support.js';
+import { appRoot, makeClient, startApp } from './support.js';
 
 function read(relative) {
   return readFileSync(path.join(appRoot, relative), 'utf8');
@@ -52,4 +52,20 @@ test('반응형 스타일과 접근성 기본 요소가 있다', () => {
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /role="tablist"/);
   assert.match(html, /role="alert"/);
+});
+
+test('나이스 공개자료 기능은 없다: API는 404이고 화면에 나이스 흔적이 없다', async () => {
+  const app = await startApp();
+  try {
+    const client = makeClient(app.base);
+    await client.login('admin.alpha');
+    const result = await client.request('/api/neis/school-info');
+    assert.equal(result.status, 404);
+
+    const html = await (await fetch(`${app.base}/`)).text();
+    assert.ok(!html.includes('tab-neis'));
+    assert.ok(!html.includes('나이스'));
+  } finally {
+    await app.close();
+  }
 });

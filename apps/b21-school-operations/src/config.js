@@ -97,7 +97,6 @@ export function loadConfig(env = process.env) {
     port: parsePort(env.PORT || env.B21_PORT),
     publicOrigin,
     // 인증키는 서버에서만 사용하고 /api/config 응답에는 포함하지 않는다.
-    neis: Object.freeze({ apiKey: String(env.NEIS_OPENAPI_KEY || '').trim() }),
     sessionSeconds: 8 * 60 * 60,
     // 운영 저장소는 아직 준비되지 않았다. 개발용 파일 저장도 명시적
     // B21_DEV_STORAGE=file이 있을 때만 선택한다.

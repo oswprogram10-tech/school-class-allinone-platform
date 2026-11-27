@@ -4,7 +4,6 @@ import { kstMonth, kstToday } from './time.js';
 import { parseDateQuery, parseMonthQuery } from './validation.js';
 import { createScheduleService } from './domain/schedules.js';
 import { createMealService } from './domain/meals.js';
-import { createNeisOpenApi } from './domain/neis-openapi.js';
 import {
   assertSameOrigin,
   createStaticHandler,
@@ -48,14 +47,12 @@ export function createApp({
   auth,
   store,
   publicDir,
-  neisFetchImpl = globalThis.fetch,
   now = () => new Date(),
   logger = console
 }) {
   const serveStatic = createStaticHandler(publicDir);
   const schedules = createScheduleService({ store, now });
   const meals = createMealService({ store, now });
-  const neis = createNeisOpenApi({ apiKey: config.neis?.apiKey, store, fetchImpl: neisFetchImpl, now });
 
   async function requireSession(req) {
     const session = await auth.resolve(req);
@@ -218,65 +215,6 @@ export function createApp({
     throw new AppError(404, 'NOT_FOUND', '요청한 경로를 찾을 수 없습니다.');
   }
 
-  async function handleNeis(req, res, parts, url) {
-    const session = await requireSession(req);
-    const access = await accessFor(store, session);
-    if (!access.canRead) {
-      throw new AppError(403, access.reason || 'READ_NOT_ALLOWED', '이 학교의 나이스 공개자료를 볼 권한이 없습니다.');
-    }
-
-    if (parts.length === 3 && parts[2] === 'schools' && req.method === 'GET') {
-      const items = await neis.searchSchools({ query: url.searchParams.get('query') });
-      return sendJson(res, 200, { items });
-    }
-
-    if (parts.length === 3 && parts[2] === 'school' && req.method === 'GET') {
-      const item = await neis.getLinkedSchool({ schoolId: access.schoolId });
-      return sendJson(res, 200, { item });
-    }
-
-    if (parts.length === 3 && parts[2] === 'school' && req.method === 'PUT') {
-      if (!access.canWrite) throw new AppError(403, 'WRITE_NOT_ALLOWED', '학교 관리자만 나이스 학교 연결을 변경할 수 있습니다.');
-      const body = await readJsonBody(req);
-      const item = await neis.linkSchool({
-        schoolId: access.schoolId,
-        officeCode: body.officeCode,
-        schoolCode: body.schoolCode
-      });
-      return sendJson(res, 200, { item });
-    }
-
-    if (parts.length === 3 && parts[2] === 'school-info' && req.method === 'GET') {
-      const item = await neis.getSchoolInfo({ schoolId: access.schoolId });
-      return sendJson(res, 200, { item });
-    }
-
-    if (parts.length === 3 && parts[2] === 'calendar' && req.method === 'GET') {
-      const month = parseMonthQuery(url.searchParams.get('month')) || kstMonth(now());
-      const items = await neis.getCalendar({ schoolId: access.schoolId, month });
-      return sendJson(res, 200, { items, month, source: 'NEIS', checkedAt: now().toISOString() });
-    }
-
-    if (parts.length === 3 && parts[2] === 'meals' && req.method === 'GET') {
-      const date = parseDateQuery(url.searchParams.get('date')) || kstToday(now());
-      const items = await neis.getMeals({ schoolId: access.schoolId, date });
-      return sendJson(res, 200, { items, date, source: 'NEIS', checkedAt: now().toISOString() });
-    }
-
-    if (parts.length === 3 && parts[2] === 'timetable' && req.method === 'GET') {
-      const date = parseDateQuery(url.searchParams.get('date')) || kstToday(now());
-      const items = await neis.getTimetable({
-        schoolId: access.schoolId,
-        date,
-        grade: url.searchParams.get('grade'),
-        className: url.searchParams.get('class')
-      });
-      return sendJson(res, 200, { items, date, source: 'NEIS', checkedAt: now().toISOString() });
-    }
-
-    throw new AppError(404, 'NOT_FOUND', '요청한 나이스 공개자료 경로를 찾을 수 없습니다.');
-  }
-
   async function handleApi(req, res, url) {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       assertSameOrigin(req, config);
@@ -323,9 +261,6 @@ export function createApp({
     }
     if (parts[1] === 'meals') {
       return handleMeals(req, res, parts, url);
-    }
-    if (parts[1] === 'neis') {
-      return handleNeis(req, res, parts, url);
     }
 
     throw new AppError(404, 'NOT_FOUND', '요청한 API 경로를 찾을 수 없습니다.');
