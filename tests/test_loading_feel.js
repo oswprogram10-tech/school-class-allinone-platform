@@ -82,7 +82,7 @@ function classList() {
 function element(tag) {
   const list = classList(); // className and classList stay in step, like a real element
   return {
-    tagName: tag, classList: list, style: {}, children: [], dataset: {}, removed: false,
+    tagName: tag, classList: list, style: { props: {}, setProperty(k, v) { this.props[k] = v; } }, children: [], dataset: {}, removed: false,
     get className() { return list.list().join(' '); }, set className(v) { String(v).split(/\s+/).filter(Boolean).forEach(n => list.add(n)); },
     setAttribute() {}, addEventListener() {}, removeEventListener() {}, remove() { this.removed = true; }, append(...c) { this.children.push(...c); },
     getContext: () => (tag === 'canvas' ? {} : null),
@@ -91,7 +91,7 @@ function element(tag) {
 // the weather-place button builds real DOM when the scene goes to the background; any property of this stand-in is another stand-in
 const stub = () => new Proxy(function () {}, { get: (t, k) => (k === 'classList' ? classList() : k === 'style' ? {} : k === 'textContent' || k === 'value' ? '' : stub()), apply: () => stub(), set: () => true });
 
-async function loadMeadow({ scene, store = {}, asyncScene = true } = {}) {
+async function loadMeadow({ scene, store = {}, asyncScene = true, now } = {}) {
   const timers = [];
   const world = {
     disposed: 0, paused: [], weather: [],
@@ -104,7 +104,7 @@ async function loadMeadow({ scene, store = {}, asyncScene = true } = {}) {
   const makeEl = tag => Object.assign(element(tag), { querySelector: () => stub() });
   const context = {
     importScene: async () => { calls.imports++; return { createMeadowScene }; },
-    console: { log() {}, warn() {}, error() {} }, URLSearchParams, Promise, Math, JSON, Date,
+    console: { log() {}, warn() {}, error() {} }, URLSearchParams, Promise, Math, JSON, Date: now ? class extends Date { constructor(...a) { super(...(a.length ? a : [now])); } } : Date,
     Image: class { set src(v) { images.push(v); } },
     document: { hidden: false, body, createElement: makeEl, addEventListener() {}, removeEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
@@ -174,6 +174,21 @@ test('resume() before the scene is ready: placeholder photo and teacher-meadow-o
   assert.equal(placeholders()[0].removed, true, 'then the placeholder is removed');
   assert.equal(meadow.mode, 'scene');
   assert.equal(world.disposed, 0);
+});
+
+test('placeholder follows the device clock like the scene: night is dark, noon is full day', async () => {
+  const at = async (h, m = 0) => {
+    const RealDate = Date;
+    const { meadow, placeholders } = await loadMeadow({ scene: () => new Promise(() => {}), now: new RealDate(2026, 10, 27, h, m).getTime() });
+    meadow.resume();
+    await settle();
+    return Number(placeholders()[0].style.props['--meadow-day']);
+  };
+  assert.ok((await at(21)) < 0.01, '21:00 is dark');
+  assert.equal(await at(12), 1, '12:00 is full day');
+  const dawn = await at(6, 0);
+  assert.ok(dawn > 0 && dawn < 1, 'twilight is in between');
+  assert.match(read('학생용_프로그램', 'login-leaf.css'), /\.teacher-meadow-photo\.is-placeholder \{[^}]*filter: brightness\(calc\(0\.28 \+ 0\.72 \* var\(--meadow-day\)\)\)/);
 });
 
 test('resume() when the scene cannot be made: the placeholder becomes the photo fallback', async () => {

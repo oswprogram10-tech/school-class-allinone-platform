@@ -458,7 +458,16 @@
       document.body.append(placeholder);
     }
     paintPhoto(placeholder, lastWeather?.preset || 'sunny');
+    placeholder.style.setProperty?.('--meadow-day', dayFactor().toFixed(3)); // login-leaf.css 가 이 값으로 밤에 어둡고 차갑게 만든다
     document.body.classList.add('teacher-meadow-on');
+  }
+
+  /** 장면(meadow-scene.js sunState)과 같은 기기 시계로 낮 정도(0 밤 ~ 1 낮)를 구한다. 자리 사진이 밤에도 낮 사진으로 보이다 밤 장면으로 바뀌지 않게 한다 */
+  function dayFactor(now = new Date()) {
+    const h = now.getHours() + now.getMinutes() / 60;
+    const elev = 60 * Math.sin(Math.PI * (h - 6) / 12);
+    const t = Math.min(Math.max((elev + 6) / 10, 0), 1);
+    return t * t * (3 - 2 * t);
   }
 
   function removePlaceholder() {
