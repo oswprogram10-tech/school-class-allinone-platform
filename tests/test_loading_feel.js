@@ -249,8 +249,10 @@ test('games-hall.js boot(): starts import(games-corridor.js) before ops.whenRead
   const boot = hallSource.slice(hallSource.indexOf('async function boot()'));
   const imp = boot.indexOf("import('/games-corridor.js')");
   assert.ok(imp > 0);
-  assert.ok(imp < boot.indexOf('ops.whenReady()'), 'the import starts first');
-  assert.match(boot, /loadScene: \(\) => corridorImport \|\| import\('\/games-corridor\.js'\)/);
+  assert.ok(imp < boot.indexOf('ops.whenReady()'), 'the prefetch is armed before waiting');
+  assert.match(boot, /document\.readyState === 'loading'\) document\.addEventListener\('DOMContentLoaded', schedulePrefetch/);
+  assert.match(boot, /setTimeout\(startPrefetch, 0\)/);
+  assert.match(boot, /loadScene: \(\) => corridorImport \|\| \(corridorImport = import\('\/games-corridor\.js'\)\)/);
 });
 
 const hallVmSource = hallSource.split("import('/games-corridor.js')").join('importCorridor()');
@@ -325,7 +327,9 @@ function loadHall({ hasOps = true, tab = 'operation', mountCorridor, corridorNev
 
 test('game console: the loading screen and hall-pending go only after hall.enter() has drawn the corridor menu', async () => {
   const page = loadHall();
-  assert.deepEqual(page.log.slice(0, 2), ['import', 'whenReady'], 'the corridor code is requested before waiting for the teacher check');
+  assert.deepEqual(page.log, ['whenReady'], 'the corridor prefetch waits one task after parsing');
+  page.run(0);
+  assert.deepEqual(page.log, ['whenReady', 'import'], 'the corridor code is requested while the teacher check is still pending');
   assert.equal(page.loading.removed, undefined, 'still showing while the data loads');
   assert.ok(page.body.classList.contains('hall-pending'));
   page.gate.resolve(true);
@@ -362,7 +366,13 @@ test('game console: loading screen is removed on the early-return, not-ok, other
   assert.equal(notOk.body.classList.contains('hall-pending'), false);
   assert.equal(notOk.context.GameHall, undefined, 'no hall when the console cannot be used');
 
+  const contrast = loadHall();
+  contrast.body.classList.add('theme-high-contrast'); // set after boot() but before the prefetch task, like a DOMContentLoaded handler
+  contrast.run(0);
+  assert.equal(contrast.log.includes('import'), false, 'a fallback reason found at that moment skips the prefetch');
+
   const other = loadHall({ tab: 'explore' });
+  other.run(0);
   assert.equal(other.body.classList.contains('hall-pending'), false, 'not started on the hall');
   assert.equal(other.log.includes('import'), false, 'no corridor preload for another tab');
   other.gate.resolve(true);

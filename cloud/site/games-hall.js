@@ -712,14 +712,19 @@
       if (startedOnHall) body.classList.add('hall-pending');      // 교사 확인·목록 불러오기 동안 지금 화면이 번쩍이지 않게
       /* 복도 장면 코드는 교사 확인·목록을 기다리는 동안 미리 받는다(복도를 쓸 수 있는 기기에서만). */
       let corridorImport = null;
-      if (startedOnHall && !fallbackReason({ off: root.__GM_CORRIDOR_OFF__, highContrast: contrastNow(), reduced: reducedNow(), memory: navigator.deviceMemory, cores: navigator.hardwareConcurrency, force: root.__GM_CORRIDOR_FORCE__ })) {
+      const startPrefetch = () => {
+        if (corridorImport || !startedOnHall) return;
+        if (fallbackReason({ off: root.__GM_CORRIDOR_OFF__, highContrast: contrastNow(), reduced: reducedNow(), memory: navigator.deviceMemory, cores: navigator.hardwareConcurrency, force: root.__GM_CORRIDOR_FORCE__ })) return;
         corridorImport = import('/games-corridor.js');
         corridorImport.catch(() => {});                           // 쓰이지 않아도 처리되지 않은 거부로 남지 않게(쓰는 쪽에서 다시 오류를 받는다)
-      }
+      };
+      /* 문서를 다 읽은 다음 한 틱 뒤에 시작한다(고대비 등 시작 시 바뀌는 설정을 본 뒤에 판단) */
+      const schedulePrefetch = () => setTimeout(startPrefetch, 0);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedulePrefetch, { once: true }); else schedulePrefetch();
       const ok = await Promise.race([ops.whenReady(), new Promise(resolve => setTimeout(() => resolve(false), 25000))]);
       if (!ok || !startedOnHall) endLoading();                    // 복도로 시작하지 않거나 못 쓰면 그 화면이 곧바로 보인다
       if (!ok) return;
-      const hall = create({ ops, loadScene: () => corridorImport || import('/games-corridor.js') });
+      const hall = create({ ops, loadScene: () => corridorImport || (corridorImport = import('/games-corridor.js')) });
       root.GameHall = hall;
       ops.subscribe(hall.onOps);
       document.addEventListener('gameconsole:tab', event => {
