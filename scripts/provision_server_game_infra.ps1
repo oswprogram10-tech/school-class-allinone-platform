@@ -61,8 +61,11 @@ function Invoke-GcloudJson {
 
 function Add-ProjectBinding {
     param([string]$Member, [string]$Role)
+    # The project policy already holds conditional bindings (B21/B22/school-registry Firestore
+    # access), so non-interactive gcloud refuses an add without an explicit condition.
+    # These grants are unconditional; --condition=None says so and leaves other bindings alone.
     Invoke-GcloudText -Arguments @("projects", "add-iam-policy-binding", $ProjectId,
-        "--member=$Member", "--role=$Role", "--quiet", "--format=none") | Out-Null
+        "--member=$Member", "--role=$Role", "--condition=None", "--quiet", "--format=none") | Out-Null
 }
 
 function Add-BucketBinding {
