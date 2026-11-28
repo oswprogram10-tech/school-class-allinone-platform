@@ -133,6 +133,12 @@ function submissionStatusBadge(item) {
     if (status === 'pending_build' || status === 'building') {
       return { text: '빌드 대기·진행', state: 'pending_build' };
     }
+    if (status === 'build_failed') {
+      return { text: '빌드 실패', state: 'build_failed' };
+    }
+    if (status === 'deploying') {
+      return { text: '배포 진행 중', state: 'pending_deploy' };
+    }
     if (status === 'built' || status === 'pending_approval') {
       return { text: '빌드 완료·최종 승인 대기', state: 'pending_approval' };
     }
@@ -177,6 +183,12 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  dashboard.hidden=false;grid.hidden=false;
  let classes=[],catalog=[],status={games:[]},classId='',shares=[],myShares=[],activeDetail=null,searchInput=null;
  let submissions=[],reviewSubmissions=[],shareReports=[],isReviewer=false,activeSubmission=null,submissionPreview=null,submissionFile=null;
+ // SGASYNC: one timer asks for the build/deploy result of the open server submission; the token drops answers that arrive after the screen changed.
+ let submissionPollTimer=null,submissionPollToken=0;
+ const POLL_NOTES={built:'격리 빌드가 완료되었습니다.',build_failed:'빌드가 실패했습니다.',deployed:'Cloud Run 배포를 완료했습니다.',deploy_failed:'배포가 실패했습니다.'};
+ const SUBMISSION_POLL_MS=5000,SUBMISSION_POLL_LIMIT_MS=25*60*1000;
+ function stopSubmissionPoll(){clearTimeout(submissionPollTimer);submissionPollTimer=null;submissionPollToken+=1;}
+ window.addEventListener('pagehide',stopSubmissionPoll);
  let reportRequest=0;
  try{classes=await call('/api/essay/classes');}catch(e){note(e.message);}
  const select=node('select');select.id='game-class-select';select.setAttribute('aria-label','학급');select.append(new Option(classes.length?'학급 선택':'먼저 학급을 만들어 주세요',''));
@@ -799,6 +811,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      box.append(node('p','검토 통과 후 격리 샌드박스 빌드 대기 중입니다.'));
    } else if(badge.state === 'pending_approval') {
      box.append(node('p','빌드가 완료되어 불변 버전 최종 승인을 기다리고 있습니다.'));
+   } else if(badge.state === 'build_failed') {
+     box.append(node('p','격리 빌드에 실패했습니다. 검토자가 다시 빌드할 수 있습니다.'));
+   } else if(badge.state === 'pending_deploy' && item.status === 'deploying') {
+     box.append(node('p','전용 격리 런타임을 만드는 중입니다. 잠시 후 상태가 바뀝니다.'));
    } else if(badge.state === 'pending_deploy') {
      box.append(node('p','불변 버전 승인 완료. 전용 격리 런타임 배포를 대기하고 있습니다 (격리 인프라 검증 전 게시 불가).'));
    } else if(badge.state === 'deploy_failed') {
@@ -841,6 +857,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    if(!shareReports.length)reportGrid.append(node('p','접수된 공유 게임 신고가 없습니다.'));
   }
  async function openSubmissionDetail(id){
+  stopSubmissionPoll();
   submissionDetailBox.replaceChildren(node('p','제출 상세를 불러오는 중입니다.'));
   try{
     if(String(id).startsWith('sub-srv-')){
@@ -850,6 +867,36 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     }
   }catch(e){submissionDetailBox.replaceChildren(node('p',e.message));return;}
   renderSubmissionDetail();
+  scheduleSubmissionPoll(activeSubmission,Date.now());
+ }
+ function scheduleSubmissionPoll(item,startedAt){
+  stopSubmissionPoll();
+  if(!item||item.runtime_type!=='server'||!item.reviewer_view)return;
+  const kind=item.status==='building'?'build-status':item.status==='deploying'?'deploy-status':'';
+  if(!kind)return;
+  const token=submissionPollToken,id=item.id,status=item.status;
+  submissionPollTimer=setTimeout(async()=>{
+   submissionPollTimer=null;
+   if(token!==submissionPollToken||!submissionDetailBox.isConnected)return;
+   if(Date.now()-startedAt>SUBMISSION_POLL_LIMIT_MS){note('확인 시간이 지났습니다. 새로 고침해 주세요.');return;}
+   let next;
+   try{next=await call('/api/games/server-submissions/'+encodeURIComponent(id)+'/'+kind,{});}
+   catch(e){if(token===submissionPollToken)note(e.message);return;}
+   if(token!==submissionPollToken)return;
+   if(next.status!==status){
+    await refreshSubmissions();await openSubmissionDetail(id);
+    if(POLL_NOTES[next.status])note(POLL_NOTES[next.status]);
+    return;
+   }
+   activeSubmission=next;
+   const line=submissionDetailBox.querySelector('[data-poll-status]');
+   if(line)line.textContent=pollStatusText(next);
+   scheduleSubmissionPoll(next,startedAt);
+  },SUBMISSION_POLL_MS);
+ }
+ function pollStatusText(item){
+  if(item.status==='deploying')return '격리 Cloud Run 서비스를 만드는 중입니다.';
+  return '격리 샌드박스에서 빌드 중입니다(Cloud Build 상태: '+(item.build_progress||'확인 중')+').';
  }
  function renderSubmissionDetail(){
   submissionDetailBox.replaceChildren();
@@ -914,13 +961,19 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
       box.append(node('p','본인이 제출한 패키지는 직접 검토할 수 없습니다. 다른 검토자의 확인이 필요합니다.'));
     }
 
-    if(item.reviewer_view && item.status==='pending_build'){
+    if(item.reviewer_view && (item.status==='pending_build' || item.status==='build_failed')){
       box.append(node('h4','격리 샌드박스 빌드'));
-      box.append(action('제한된 환경에서 컨테이너 빌드 실행',async()=>{
+      if(item.status==='build_failed')box.append(node('p','지난 빌드 실패 사유: '+(item.build?.error_code||'확인 필요')));
+      box.append(action(item.status==='build_failed'?'빌드 다시 실행':'제한된 환경에서 컨테이너 빌드 실행',async()=>{
         note('빌드를 시작합니다. 빌더 격리 환경을 검증 중입니다...');
         await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/build',{});
-        await refreshSubmissions();await openSubmissionDetail(item.id);note('격리 빌드가 성공적으로 완료되었습니다.');
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('빌드를 시작했습니다. 보통 2~3분 걸립니다. 이 화면에서 자동으로 확인합니다.');
       }));
+    }
+
+    if(item.reviewer_view && item.status==='building'){
+      box.append(node('h4','격리 샌드박스 빌드'));
+      const line=node('p',pollStatusText(item));line.dataset.pollStatus='1';box.append(line);
     }
 
     if(item.reviewer_view && item.status==='built' && !item.is_owner){
@@ -933,13 +986,20 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
       }));
     }
 
-    if(item.reviewer_view && item.status==='approved'){
+    if(item.reviewer_view && (item.status==='approved' || item.status==='deploy_failed')){
       box.append(node('h4','운영자 격리 배포'));
-      box.append(action('격리된 Cloud Run 샌드박스에 배포',async()=>{
+      if(item.status==='deploy_failed')box.append(node('p','지난 배포 실패 코드: '+(item.deployment_error?.code||'확인 필요')));
+      box.append(action(item.status==='deploy_failed'?'배포 다시 실행':'격리된 Cloud Run 샌드박스에 배포',async()=>{
         if(!await appConfirm('서버형 게임 전용 Cloud Run 서비스로 배포할까요?',{okLabel:'배포'}))return;
-        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/deploy',{});
-        await refreshSubmissions();await openSubmissionDetail(item.id);note('Cloud Run 배포를 완료했습니다.');
+        const res=await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/deploy',{});
+        await refreshSubmissions();await openSubmissionDetail(item.id);
+        note(res.status==='deployed'?'Cloud Run 배포를 완료했습니다.':'배포를 시작했습니다. 보통 1~2분 걸립니다. 이 화면에서 자동으로 확인합니다.');
       }));
+    }
+
+    if(item.reviewer_view && item.status==='deploying'){
+      box.append(node('h4','운영자 격리 배포'));
+      const line=node('p',pollStatusText(item));line.dataset.pollStatus='1';box.append(line);
     }
 
     if(item.reviewer_view && (item.status==='approved'||item.status==='deployed') && !item.is_owner){

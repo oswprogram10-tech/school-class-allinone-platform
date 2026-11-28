@@ -230,13 +230,45 @@ class MockCloudClient:
         self.waits: List[Dict[str, Any]] = []
         self.services = {}
         self.build_status = "SUCCESS"
+        # Statuses handed out one per GET builds/<id>; the last one repeats. Empty: use build_status.
+        self.build_sequence: List[str] = []
+        self.build_specs: Dict[str, Any] = {}
+        self.omit_build_id = False
         self.missing_digest = False
         self.wait_error = None
+        # Result of GET /v2/.../operations/...; None means {"done": True}.
+        self.run_operation: Optional[Dict[str, Any]] = None
+
+    def build_gets(self) -> List[Dict[str, Any]]:
+        return [r for r in self.requests if r["host"] == "cloudbuild.googleapis.com" and r["method"] == "GET"]
+
+    def build_posts(self) -> List[Dict[str, Any]]:
+        return [r for r in self.requests if r["host"] == "cloudbuild.googleapis.com" and r["method"] == "POST"]
 
     def request(self, host: str, path: str, method: str = "GET", payload: Any = None) -> Dict[str, Any]:
         self.requests.append({"host": host, "path": path, "method": method, "payload": payload})
         if host == "cloudbuild.googleapis.com":
-            return {"name": "operations/build-mock-12345", "done": False}
+            if method == "POST":
+                build_id = str(uuid.uuid4())
+                self.build_specs[build_id] = payload
+                metadata = {} if self.omit_build_id else {"build": {"id": build_id}}
+                return {"name": "operations/build/schoolclassscorecheck/" + build_id, "done": False, "metadata": metadata}
+            build_id = path.rsplit("/builds/", 1)[1]
+            status = (self.build_sequence.pop(0) if len(self.build_sequence) > 1
+                      else (self.build_sequence[0] if self.build_sequence else self.build_status))
+            image = self.build_specs[build_id]["images"][0]
+            return {
+                "id": build_id,
+                "status": status,
+                "results": {
+                    "images": [] if self.missing_digest else [
+                        {
+                            "name": image,
+                            "digest": "sha256:" + hashlib.sha256(image.encode()).hexdigest(),
+                        }
+                    ]
+                }
+            }
         if host == "run.googleapis.com":
             if path.endswith(":getIamPolicy"):
                 return {"etag": "synthetic-etag", "bindings": []}
@@ -248,27 +280,17 @@ class MockCloudClient:
                 self.services[base] = {**copy.deepcopy(payload), "uri": f"https://{name}-synthetic.us-central1.run.app",
                     "terminalCondition": {"state": "CONDITION_SUCCEEDED"}, "latestReadyRevision": name + "-00001", "reconciling": False}
                 return {"name": "projects/schoolclassscorecheck/locations/us-central1/operations/synthetic-run", "done": False}
+            if "/operations/" in path:
+                return copy.deepcopy(self.run_operation) if self.run_operation is not None else {"done": True}
             return copy.deepcopy(self.services[path])
         return {}
 
     def wait(self, host: str, operation_name: str, version="v1") -> Dict[str, Any]:
+        # Regional Cloud Build operations cannot be polled through the global operations URL (404).
+        assert host != "cloudbuild.googleapis.com", "Cloud Build must be read through builds/{id}, never wait()"
         self.waits.append({"host": host, "operation_name": operation_name, "version": version})
         if self.wait_error:
             raise self.wait_error
-        if host == "cloudbuild.googleapis.com":
-            spec = next(r["payload"] for r in reversed(self.requests) if r["host"] == host)
-            image = spec["images"][0]
-            return {
-                "status": self.build_status,
-                "results": {
-                    "images": [] if self.missing_digest else [
-                        {
-                            "name": image,
-                            "digest": "sha256:" + hashlib.sha256(image.encode()).hexdigest(),
-                        }
-                    ]
-                }
-            }
         return {}
 
     def optional(self, host: str, path: str) -> Optional[Dict[str, Any]]:
@@ -769,7 +791,9 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(review_view["review"]["decision"], "approved_for_build")
 
         # Stage 3: Restricted Build
-        build_view = self.service.build_submission(self.teacher_reviewer, submission_id)
+        started_view = self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(started_view["status"], "building")
+        build_view = self.service.check_build(self.teacher_reviewer, submission_id)
         self.assertEqual(build_view["status"], "built")
         self.assertTrue(build_view["build"]["success"])
         self.assertTrue(build_view["build"]["build_artifact_digest"].startswith("us-central1-docker.pkg.dev/"))
@@ -784,7 +808,8 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(approval["build_artifact_digest"], build_view["build"]["build_artifact_digest"])
 
         # Stage 5: Operator Deployment
-        deploy_view = self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(self.service.deploy_submission(self.teacher_reviewer, submission_id)["status"], "deploying")
+        deploy_view = self.service.check_deploy(self.teacher_reviewer, submission_id)
         self.assertEqual(deploy_view["status"], "deployed")
         deployment = deploy_view["deployment"]
         self.assertRegex(deployment["service_name"], r"^tg-game-quiz-battle-srv-[a-f0-9]{24}$")
@@ -815,9 +840,9 @@ class ServerGamePipelineTests(unittest.TestCase):
         v2_archive = make_zip(files_v2)
         sub_v2 = self.service.submit_server_game(self.teacher_author, {"package_base64": base64.b64encode(v2_archive).decode(), "privacy_confirmed": True})
         self.service.review_submission(self.teacher_reviewer, sub_v2["id"], {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, sub_v2["id"])
+        self.build_and_finish(sub_v2["id"])
         self.service.approve_submission(self.teacher_reviewer, sub_v2["id"])
-        self.service.deploy_submission(self.teacher_reviewer, sub_v2["id"])
+        self.deploy_and_finish(sub_v2["id"])
 
         install_v2_res = self.service.install_server_game(self.teacher_author, sub_v2["id"])
         self.assertEqual(install_v2_res["version"], "1.3.0")
@@ -850,7 +875,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, "SUBMISSION_SELF_REVIEW_DENIED")
 
         self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.build_and_finish(submission_id)
 
         with self.assertRaises(IdentityError) as ctx:
             self.service.approve_submission(self.teacher_author, submission_id)
@@ -916,7 +941,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         })
         submission_id = sub["id"]
         self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.build_and_finish(submission_id)
         self.service.approve_submission(self.teacher_reviewer, submission_id)
 
         os.environ[ENABLED_ENV_VAR] = "0"
@@ -1018,7 +1043,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         })
         submission_id = sub["id"]
         self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.build_and_finish(submission_id)
         self.service.approve_submission(self.teacher_reviewer, submission_id)
 
         with self.assertRaises(IdentityError) as ctx:
@@ -1212,7 +1237,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         })
         submission_id = sub["id"]
         self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.build_and_finish(submission_id)
         self.service.approve_submission(self.teacher_reviewer, submission_id)
 
         service_no_cloud = ServerGameService(self.db, self.bucket, session_secret=self.session_secret, cloud_client=None)
@@ -1230,7 +1255,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         })
         submission_id = sub["id"]
         self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.build_and_finish(submission_id)
         self.service.approve_submission(self.teacher_reviewer, submission_id)
 
         # Corrupt approval record to have an unresolved image digest placeholder
@@ -1297,16 +1322,26 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.service.review_submission(self.teacher_reviewer, result["id"], {"decision": "approve_for_build"})
         return result
 
+    def build_and_finish(self, submission_id):
+        """Start the build, then ask once for the (already finished) result."""
+        self.service.build_submission(self.teacher_reviewer, submission_id)
+        return self.service.check_build(self.teacher_reviewer, submission_id)
+
+    def deploy_and_finish(self, submission_id):
+        """Start the deployment, then ask once for the (already finished) result."""
+        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        return self.service.check_deploy(self.teacher_reviewer, submission_id)
+
     def test_missing_digest_and_failed_build_never_create_fake_artifacts(self):
         for status, missing, expected in [("FAILURE", False, "BUILD_NOT_SUCCESSFUL"), ("SUCCESS", True, "BUILD_DIGEST_MISSING")]:
             with self.subTest(status=status, missing=missing):
                 submitted = self.publish()
                 self.cloud_client.build_status, self.cloud_client.missing_digest = status, missing
-                with self.assertRaises(IdentityError) as context:
-                    self.service.build_submission(self.teacher_reviewer, submitted["id"])
-                self.assertEqual(context.exception.code, expected)
+                view = self.build_and_finish(submitted["id"])
+                self.assertEqual(view["status"], "build_failed")
                 stored = self.service._load_submission(submitted["id"])[1]
                 self.assertEqual(stored["status"], "build_failed")
+                self.assertEqual(stored["build"]["error_code"], expected)
                 self.assertFalse(stored["build"]["success"])
                 self.assertNotIn("build_artifact_digest", stored["build"])
 
@@ -1330,7 +1365,7 @@ class ServerGamePipelineTests(unittest.TestCase):
 
     def test_build_uses_revalidated_source_and_operator_recipe(self):
         submitted = self.publish(extra_files={"Dockerfile": "FROM malicious.invalid/image\nRUN steal-credentials", ".dockerignore": "server.js\n"})
-        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.build_and_finish(submitted["id"])
         spec = next(row["payload"] for row in self.cloud_client.requests if row["host"] == "cloudbuild.googleapis.com")
         source = spec["source"]["storageSource"]
         self.assertEqual(source["bucket"], self.build_bucket.name)
@@ -1398,7 +1433,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         submitted = self.service.submit_server_game(self.teacher_author, {
             "package_base64": base64.b64encode(make_zip(files)).decode(), "privacy_confirmed": True})
         self.service.review_submission(self.teacher_reviewer, submitted["id"], {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.build_and_finish(submitted["id"])
         spec = next(row["payload"] for row in self.cloud_client.requests if row["host"] == "cloudbuild.googleapis.com")
         source = spec["source"]["storageSource"]
         context_bytes = self.build_bucket.upload_history[source["object"]][0]
@@ -1410,15 +1445,233 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertIn(".artifact_token", ignore)
         self.assertNotIn(source["object"], self.build_bucket.files)
 
-    def test_unresolved_build_timeout_keeps_context_for_running_cloud_build(self):
+    def test_unresolved_build_keeps_context_while_cloud_build_is_running(self):
         submitted = self.publish()
-        self.cloud_client.wait_error = TimeoutError("synthetic wait timeout")
-        with self.assertRaises(IdentityError) as context:
-            self.service.build_submission(self.teacher_reviewer, submitted["id"])
-        self.assertEqual(context.exception.code, "BUILD_EXECUTION_FAILED")
+        self.cloud_client.build_status = "WORKING"
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        view = self.service.check_build(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(view["status"], "building")
+        self.assertEqual(view["build_progress"], "WORKING")
         spec = next(row["payload"] for row in self.cloud_client.requests if row["host"] == "cloudbuild.googleapis.com")
         source = spec["source"]["storageSource"]
         self.assertIn(source["object"], self.build_bucket.files)
+
+    # --------------------------------------------------------------------------
+    # SGASYNC: build and deploy start quickly and are finished by status checks
+    # --------------------------------------------------------------------------
+    def build_context_objects(self):
+        return [name for name in self.build_bucket.files if name.startswith("server-game-builds/")]
+
+    def test_build_start_returns_building_with_job_and_keeps_context(self):
+        submitted = self.publish()
+        view = self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(view["status"], "building")
+        self.assertIsNone(view["build"]["success"])
+        stored = self.service._load_submission(submitted["id"])[1]
+        job = stored["build_job"]
+        self.assertRegex(job["build_id"], r"^[a-f0-9-]{36}$")
+        self.assertTrue(job["image_tag"] and job["dockerfile"] and job["started_at"])
+        self.assertIn(job["context_object"], self.build_bucket.files)
+        self.assertIsInstance(job["context_generation"], int)
+        self.assertEqual(len(self.cloud_client.build_posts()), 1)
+        self.assertEqual(self.cloud_client.build_gets(), [])
+        self.assertEqual([w for w in self.cloud_client.waits if w["host"] == "cloudbuild.googleapis.com"], [])
+        self.assertIn("server_game_build_started", [r["action"] for r in self.db.collection(AUDIT_COLLECTION).rows.values()])
+
+    def test_check_build_keeps_building_then_finishes_on_success(self):
+        submitted = self.publish()
+        self.cloud_client.build_sequence = ["WORKING", "SUCCESS"]
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        first = self.service.check_build(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(first["status"], "building")
+        self.assertEqual(first["build_progress"], "WORKING")
+        self.assertEqual(len(self.build_context_objects()), 1)
+        second = self.service.check_build(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(second["status"], "built")
+        self.assertTrue(second["build"]["success"])
+        self.assertRegex(second["build"]["build_artifact_digest"], r"@sha256:[a-f0-9]{64}$")
+        self.assertTrue(second["build"]["isolation_verified"])
+        self.assertTrue(second["build"]["build_id"])
+        stored = self.service._load_submission(submitted["id"])[1]
+        self.assertIsNone(stored.get("build_job"))
+        self.assertEqual(self.build_context_objects(), [])
+        self.assertEqual(len(self.cloud_client.build_gets()), 2)
+        # A late status question after the end is not an error and asks Cloud Build nothing.
+        again = self.service.check_build(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(again["status"], "built")
+        self.assertEqual(len(self.cloud_client.build_gets()), 2)
+
+    def test_check_build_failure_is_recorded_without_exception(self):
+        for status in ("FAILURE", "TIMEOUT", "CANCELLED"):
+            with self.subTest(status=status):
+                submitted = self.publish()
+                self.cloud_client.build_status = status
+                self.service.build_submission(self.teacher_reviewer, submitted["id"])
+                view = self.service.check_build(self.teacher_reviewer, submitted["id"])
+                self.assertEqual(view["status"], "build_failed")
+                self.assertFalse(view["build"]["success"])
+                self.assertEqual(view["build"]["error_code"], "BUILD_NOT_SUCCESSFUL")
+                self.assertEqual(view["build"]["cloud_status"], status)
+                self.assertEqual(self.build_context_objects(), [])
+
+    def test_build_failed_submission_can_be_built_again(self):
+        submitted = self.publish()
+        self.cloud_client.build_status = "FAILURE"
+        self.build_and_finish(submitted["id"])
+        self.assertEqual(self.service._load_submission(submitted["id"])[1]["status"], "build_failed")
+        self.cloud_client.build_status = "SUCCESS"
+        view = self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(view["status"], "building")
+        self.assertIsNone(view["build"]["success"])
+        self.assertNotIn("error_code", view["build"])
+        self.assertEqual(len(self.cloud_client.build_posts()), 2)
+        self.assertEqual(self.service.check_build(self.teacher_reviewer, submitted["id"])["status"], "built")
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(context.exception.code, "SUBMISSION_NOT_PENDING_BUILD")
+
+    def test_build_status_permissions(self):
+        submitted = self.publish()
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        other = {"id": "other-teacher", "role": "teacher"}
+        with self.assertRaises(IdentityError) as context:
+            self.service.check_build(other, submitted["id"])
+        self.assertEqual(context.exception.status, 403)
+        with self.assertRaises(IdentityError) as context:
+            self.service.check_build(None, submitted["id"])
+        self.assertEqual(context.exception.status, 403)
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(None, submitted["id"])
+        self.assertEqual(context.exception.status, 403)
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(self.teacher_author, submitted["id"])
+        self.assertEqual(context.exception.status, 403)
+
+    def test_check_build_cloud_error_leaves_status_building(self):
+        submitted = self.publish()
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        original = self.cloud_client.request
+        def broken(host, path, method="GET", payload=None):
+            if method == "GET" and "/builds/" in path:
+                raise IdentityError("클라우드 게임 작업을 완료하지 못했습니다.", 502, "SERVER_GAME_CLOUD_ERROR")
+            return original(host, path, method, payload)
+        self.cloud_client.request = broken
+        with self.assertRaises(IdentityError) as context:
+            self.service.check_build(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(context.exception.code, "SERVER_GAME_CLOUD_ERROR")
+        self.assertEqual(self.service._load_submission(submitted["id"])[1]["status"], "building")
+        self.assertEqual(len(self.build_context_objects()), 1)
+
+    def test_build_without_build_id_fails_and_removes_context(self):
+        submitted = self.publish()
+        self.cloud_client.omit_build_id = True
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(context.exception.code, "BUILD_ID_MISSING")
+        self.assertEqual(context.exception.status, 502)
+        stored = self.service._load_submission(submitted["id"])[1]
+        self.assertEqual(stored["status"], "build_failed")
+        self.assertEqual(stored["build"]["error_code"], "BUILD_ID_MISSING")
+        self.assertEqual(self.build_context_objects(), [])
+
+    def test_deploy_start_then_check_finishes_and_opens_iam(self):
+        submitted = self.publish()
+        self.build_and_finish(submitted["id"])
+        self.service.approve_submission(self.teacher_reviewer, submitted["id"])
+        self.cloud_client.run_operation = {"done": False}
+        started = self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(started["status"], "deploying")
+        stored = self.service._load_submission(submitted["id"])[1]
+        self.assertTrue(stored["deployment_operation"])
+        self.assertFalse(any(r["path"].endswith(":setIamPolicy") for r in self.cloud_client.requests))
+        self.assertEqual([w for w in self.cloud_client.waits if w["host"] == "run.googleapis.com"], [])
+        running = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(running["status"], "deploying")
+        self.assertEqual(running["deploy_progress"], "running")
+        self.cloud_client.run_operation = {"done": True}
+        finished = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(finished["status"], "deployed")
+        self.assertTrue(finished["deployment"]["cloud_run_url"].startswith("https://"))
+        self.assertTrue(any(r["path"].endswith(":setIamPolicy") for r in self.cloud_client.requests))
+        self.assertEqual(self.service.check_deploy(self.teacher_reviewer, submitted["id"])["status"], "deployed")
+
+    def test_deploy_operation_error_marks_failed_and_can_run_again(self):
+        submitted = self.publish()
+        self.build_and_finish(submitted["id"])
+        self.service.approve_submission(self.teacher_reviewer, submitted["id"])
+        self.cloud_client.run_operation = {"done": True, "error": {"code": 13}}
+        self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        failed = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(failed["status"], "deploy_failed")
+        self.assertEqual(failed["deployment_error"]["code"], "SERVER_GAME_OPERATION_FAILED")
+        self.cloud_client.run_operation = {"done": True}
+        again = self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        self.assertIn(again["status"], {"deploying", "deployed"})
+        if again["status"] == "deploying":
+            again = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(again["status"], "deployed")
+        self.assertIsNone(self.service._load_submission(submitted["id"])[1].get("deployment_error"))
+
+    def test_review_queue_lists_building_and_failed_builds(self):
+        building = self.publish("2.0.0")
+        failed = self.publish("2.1.0")
+        self.service.build_submission(self.teacher_reviewer, building["id"])
+        self.cloud_client.build_status = "FAILURE"
+        self.build_and_finish(failed["id"])
+        rows = {row["id"]: row["status"] for row in self.service.list_pending_submissions(self.teacher_reviewer)["submissions"]}
+        self.assertEqual(rows[building["id"]], "building")
+        self.assertEqual(rows[failed["id"]], "build_failed")
+
+    def test_route_reports_service_errors_and_dispatches_status_checks(self):
+        class MockSettings:
+            public_origin = "https://school.example.com"
+
+        class MockIdentity:
+            def __init__(self, actor):
+                self.actor = actor
+            def session(self, cookie):
+                return self.actor
+
+        def call(path, service, body=None):
+            handler = MockHttpHandler(command="POST", path=path, body=body or {})
+            handled = dispatch_server_game_route(
+                handler, path, settings=MockSettings(),
+                identity_provider=lambda: MockIdentity(self.teacher_reviewer),
+                server_game_service_provider=lambda: service)
+            self.assertTrue(handled)
+            return handler
+
+        submitted = self.publish()
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        # An IdentityError keeps its own status, message and code.
+        handler = call("/api/games/server-submissions/%s/build" % submitted["id"], self.service)
+        self.assertEqual(handler.sent_status, 409)
+        self.assertEqual(handler.sent_json["code"], "SUBMISSION_NOT_PENDING_BUILD")
+        self.assertIn("빌드", handler.sent_json["error"])
+
+        class Boom:
+            def check_build(self, actor, submission_id):
+                raise RuntimeError("synthetic failure")
+
+        handler = call("/api/games/server-submissions/x/build-status", Boom())
+        self.assertEqual(handler.sent_status, 500)
+        self.assertEqual(handler.sent_json["code"], "UNKNOWN_ERROR")
+
+        class Recorder:
+            calls = []
+            def check_build(self, actor, submission_id):
+                self.calls.append(("build", submission_id))
+                return {"status": "built"}
+            def check_deploy(self, actor, submission_id):
+                self.calls.append(("deploy", submission_id))
+                return {"status": "deployed"}
+
+        recorder = Recorder()
+        handler = call("/api/games/server-submissions/abc/build-status", recorder)
+        self.assertEqual((handler.sent_status, handler.sent_json), (200, {"status": "built"}))
+        handler = call("/api/games/server-submissions/abc/deploy-status", recorder)
+        self.assertEqual((handler.sent_status, handler.sent_json), (200, {"status": "deployed"}))
+        self.assertEqual(recorder.calls, [("build", "abc"), ("deploy", "abc")])
 
     def test_realistic_v2_contract_teacher_version_isolation_and_live_pin(self):
         first = self.publish("2.0.0")
@@ -1427,9 +1680,9 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.db.collection(SUBMISSION_COLLECTION).document(first["id"]).update({
             "visibility": "public", "rights_confirmed": True,
         })
-        self.service.build_submission(self.teacher_reviewer, first["id"])
+        self.build_and_finish(first["id"])
         self.service.approve_submission(self.teacher_reviewer, first["id"])
-        self.service.deploy_submission(self.teacher_reviewer, first["id"])
+        self.deploy_and_finish(first["id"])
         self.service.install_server_game(self.teacher_author, first["id"])
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": installed})
@@ -1439,9 +1692,9 @@ class ServerGamePipelineTests(unittest.TestCase):
         other_doc = self.db.collection(MODULES_COLLECTION).document(other_install["install_id"]).get().to_dict()
         self.assertNotEqual(installed["service_name"], other_doc["service_name"])
         second = self.publish("2.1.0")
-        self.service.build_submission(self.teacher_reviewer, second["id"])
+        self.build_and_finish(second["id"])
         self.service.approve_submission(self.teacher_reviewer, second["id"])
-        self.service.deploy_submission(self.teacher_reviewer, second["id"])
+        self.deploy_and_finish(second["id"])
         self.service.install_server_game(self.teacher_author, second["id"])
         latest = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         self.assertNotEqual(installed["service_name"], latest["service_name"])
@@ -1469,7 +1722,7 @@ class ServerGamePipelineTests(unittest.TestCase):
 
     def test_pending_runtime_never_marked_deployed(self):
         submitted = self.publish()
-        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.build_and_finish(submitted["id"])
         self.service.approve_submission(self.teacher_reviewer, submitted["id"])
         original = self.cloud_client.request
         def not_ready(host, path, method="GET", payload=None):
@@ -1478,10 +1731,10 @@ class ServerGamePipelineTests(unittest.TestCase):
                 result["reconciling"] = True
             return result
         self.cloud_client.request = not_ready
-        with self.assertRaises(IdentityError) as error:
-            self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
-        self.assertEqual(error.exception.code, "RUNTIME_NOT_READY")
-        self.assertEqual(self.service._load_submission(submitted["id"])[1]["status"], "approved")
+        view = self.deploy_and_finish(submitted["id"])
+        self.assertEqual(view["status"], "deploy_failed")
+        self.assertEqual(view["deployment_error"]["code"], "RUNTIME_NOT_READY")
+        self.assertEqual(self.service._load_submission(submitted["id"])[1]["status"], "deploy_failed")
 
 
     # --------------------------------------------------------------------------
@@ -1586,7 +1839,7 @@ class ServerGamePipelineTests(unittest.TestCase):
             "package_base64": base64.b64encode(make_zip(files)).decode(), "privacy_confirmed": True})
         self.assertEqual(result["status"], "pending_review", result.get("inspection_reasons"))
         self.service.review_submission(self.teacher_reviewer, result["id"], {"decision": "approve_for_build"})
-        self.service.build_submission(self.teacher_reviewer, result["id"])
+        self.build_and_finish(result["id"])
         return result["id"]
 
     def _set_operator(self, owner_id):
@@ -1639,7 +1892,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(detail["manifest"]["ui"]["fullscreen"], True)
 
     def _v1_live_room(self, submission_id):
-        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.deploy_and_finish(submission_id)
         self.service.install_server_game(self.teacher_author, submission_id)
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         room_ref = self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id)
@@ -1743,7 +1996,7 @@ class ServerGamePipelineTests(unittest.TestCase):
 
     def _state_room(self, submission_id):
         self.service.approve_submission(self.teacher_reviewer, submission_id)
-        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.deploy_and_finish(submission_id)
         self.service.install_server_game(self.teacher_author, submission_id)
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": {
@@ -1882,7 +2135,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(load_asset_pack_config(), expected)
 
     def _asset_room(self, submission_id):
-        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.deploy_and_finish(submission_id)
         self.service.install_server_game(self.teacher_author, submission_id)
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": {
@@ -2005,7 +2258,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertNotIn("content_sharing", inspected["manifest"]["permissions"])
 
     def _sharing_room(self, submission_id):
-        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.deploy_and_finish(submission_id)
         self.service.install_server_game(self.teacher_author, submission_id)
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         # The same keys GameService copies when a room opens (cloud/game_service.py).
