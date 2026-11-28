@@ -393,7 +393,7 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         # Step 4: Deploy to isolated runtime -> deployed
         self.server_games._is_server_games_enabled = lambda: True
         self.server_games.cloud_client = object()
-        self.server_games._deploy_runtime = lambda doc, owner, ref: {
+        self.server_games._deploy_runtime = lambda doc, owner, ref=None, wait=True: {
             "runtime_boundary": "isolated-cloud-run",
             "image_digest": image_digest,
             "cloud_run_url": "https://gate.a.run.app",
@@ -719,7 +719,7 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         self.server_games.approve_submission(TEACHER_REVIEWER, srv_id)
         self.server_games._is_server_games_enabled = lambda: True
         self.server_games.cloud_client = object()
-        self.server_games._deploy_runtime = lambda doc, owner, ref: {
+        self.server_games._deploy_runtime = lambda doc, owner, ref=None, wait=True: {
             "runtime_boundary": "isolated-cloud-run", "image_digest": image_digest, "cloud_run_url": "https://repub.a.run.app"
         }
         self.server_games.deploy_submission(TEACHER_REVIEWER, srv_id)
@@ -758,7 +758,7 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         self.server_games.approve_submission(TEACHER_REVIEWER, srv_id)
         self.server_games._is_server_games_enabled = lambda: True
         self.server_games.cloud_client = object()
-        self.server_games._deploy_runtime = lambda doc, owner, ref: {
+        self.server_games._deploy_runtime = lambda doc, owner, ref=None, wait=True: {
             "runtime_boundary": "isolated-cloud-run", "image_digest": image_digest, "cloud_run_url": "https://guide.a.run.app"
         }
         self.server_games.deploy_submission(TEACHER_REVIEWER, srv_id)
@@ -818,7 +818,7 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         self.server_games._is_server_games_enabled = lambda: True
         self.server_games.cloud_client = object()
         runtime_url = "https://e2e-full.a.run.app"
-        self.server_games._deploy_runtime = lambda doc, owner, ref=None: {
+        self.server_games._deploy_runtime = lambda doc, owner, ref=None, wait=True: {
             "runtime_boundary": "isolated-cloud-run",
             "image_digest": image_digest,
             "cloud_run_url": runtime_url,

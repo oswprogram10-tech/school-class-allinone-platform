@@ -207,12 +207,31 @@ class MockCloudClient:
         self.services = {}
         self.build_status = "SUCCESS"
         self.missing_digest = False
+        self.build_specs = {}
 
     def request(self, host, path, method="GET", payload=None):
         self.requests.append({"host": host, "path": path, "method": method, "payload": payload})
         if host == "cloudbuild.googleapis.com":
-            return {"name": "operations/build-phase2-mock", "done": False}
+            if method == "POST":
+                build_id = str(uuid.UUID(hashlib.sha256(path.encode()).hexdigest()[:32]))
+                self.build_specs[build_id] = payload
+                return {"name": "operations/build/thinkgrow-phase2-synthetic/" + build_id, "done": False,
+                        "metadata": {"build": {"id": build_id}}}
+            build_id = path.rsplit("/builds/", 1)[1]
+            image = self.build_specs[build_id]["images"][0]
+            source = hashlib.sha256(("phase2-mock:" + image).encode()).hexdigest()
+            return {
+                "id": build_id,
+                "status": self.build_status,
+                "results": {
+                    "images": [] if self.missing_digest else [
+                        {"name": image, "digest": "sha256:" + source}
+                    ]
+                },
+            }
         if host == "run.googleapis.com":
+            if "/operations/" in path:
+                return {"done": True}
             if path.endswith(":getIamPolicy"):
                 return {"etag": "synthetic-etag", "bindings": []}
             if path.endswith(":setIamPolicy"):
@@ -232,19 +251,9 @@ class MockCloudClient:
         return {}
 
     def wait(self, host, operation_name, version="v1"):
+        # Regional Cloud Build operations cannot be polled; builds are read through builds/{id}.
+        assert host != "cloudbuild.googleapis.com", "Cloud Build must be read through builds/{id}, never wait()"
         self.waits.append({"host": host, "operation_name": operation_name, "version": version})
-        if host == "cloudbuild.googleapis.com":
-            spec = next(row["payload"] for row in reversed(self.requests) if row["host"] == host)
-            image = spec["images"][0]
-            source = hashlib.sha256(("phase2-mock:" + image).encode()).hexdigest()
-            return {
-                "status": self.build_status,
-                "results": {
-                    "images": [] if self.missing_digest else [
-                        {"name": image, "digest": "sha256:" + source}
-                    ]
-                },
-            }
         return {}
 
     def optional(self, host, path):
@@ -475,7 +484,9 @@ class ServerGameLifecyclePhase2Tests(unittest.TestCase):
 
         # Mock build: no Cloud Build/Run network call is possible; the mock
         # records the shape and returns a deterministic sha256.
-        built = self.service.build_submission(self.reviewer, submission_id)
+        started = self.service.build_submission(self.reviewer, submission_id)
+        self.assertEqual(started["status"], "building")
+        built = self.service.check_build(self.reviewer, submission_id)
         self.assertEqual(built["status"], "built")
         build_digest = built["build"]["build_artifact_digest"]
         mock_build_requests = [row for row in self.cloud.requests if row["host"] == "cloudbuild.googleapis.com"]
@@ -489,7 +500,9 @@ class ServerGameLifecyclePhase2Tests(unittest.TestCase):
 
         # Deploy through the in-memory Cloud Run mock before installation:
         # production semantics correctly reject installation before deploy.
-        deployed = self.service.deploy_submission(self.reviewer, submission_id)
+        started_deploy = self.service.deploy_submission(self.reviewer, submission_id)
+        self.assertEqual(started_deploy["status"], "deploying")
+        deployed = self.service.check_deploy(self.reviewer, submission_id)
         self.assertEqual(deployed["status"], "deployed")
         self.assertIn("phase2-mock-runtime-token", self.service.runtime_token_provider("x"))
         status_row("mock deploy", "MOCK_PASS", f"service={deployed['deployment']['service_name']}, no real Cloud Run call")
