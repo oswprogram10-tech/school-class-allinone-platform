@@ -78,7 +78,7 @@ from cloud.server_game_service import (
     render_server_game_template,
     ServerGameService,
 )
-from cloud.server_game_cloud import v2_service
+from cloud.server_game_cloud import runtime_template_matches, v2_service
 
 
 # ==============================================================================
@@ -1594,6 +1594,70 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertTrue(finished["deployment"]["cloud_run_url"].startswith("https://"))
         self.assertTrue(any(r["path"].endswith(":setIamPolicy") for r in self.cloud_client.requests))
         self.assertEqual(self.service.check_deploy(self.teacher_reviewer, submitted["id"])["status"], "deployed")
+
+    def test_deploy_accepts_service_in_the_shape_cloud_run_returns(self):
+        """Cloud Run omits minInstanceCount 0, writes cpu "1.0" as "1" and may return full network names."""
+        submitted = self.publish()
+        self.build_and_finish(submitted["id"])
+        self.service.approve_submission(self.teacher_reviewer, submitted["id"])
+        self.cloud_client.run_operation = {"done": False}
+        self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        create = next(r for r in self.cloud_client.requests if r["method"] == "POST" and "serviceId=" in r["path"])
+        env_names = [item["name"] for item in create["payload"]["template"]["containers"][0].get("env", [])]
+        self.assertNotIn("PORT", env_names)  # reserved by Cloud Run: a create carrying it is rejected (INVALID_ARGUMENT)
+        self.assertIs(create["payload"]["template"]["containers"][0]["resources"]["cpuIdle"], True)
+        base = create["path"].split("/services?")[0] + "/services/" + create["path"].split("serviceId=")[1]
+        template = self.cloud_client.services[base]["template"]
+        template["scaling"].pop("minInstanceCount")
+        limits = template["containers"][0]["resources"]["limits"]
+        limits["cpu"] = str(int(float(limits["cpu"]))) if float(limits["cpu"]).is_integer() else limits["cpu"]
+        iface = template["vpcAccess"]["networkInterfaces"][0]
+        iface["network"] = "projects/schoolclassscorecheck/global/networks/" + iface["network"]
+        iface["subnetwork"] = "projects/schoolclassscorecheck/regions/us-central1/subnetworks/" + iface["subnetwork"]
+        template["containers"][0]["resources"]["startupCpuBoost"] = False
+        self.cloud_client.run_operation = {"done": True}
+        finished = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(finished["status"], "deployed")
+
+    def test_deploy_still_rejects_a_service_whose_isolation_differs(self):
+        submitted = self.publish()
+        self.build_and_finish(submitted["id"])
+        self.service.approve_submission(self.teacher_reviewer, submitted["id"])
+        self.cloud_client.run_operation = {"done": False}
+        self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        create = next(r for r in self.cloud_client.requests if r["method"] == "POST" and "serviceId=" in r["path"])
+        base = create["path"].split("/services?")[0] + "/services/" + create["path"].split("serviceId=")[1]
+        self.cloud_client.services[base]["template"]["vpcAccess"]["egress"] = "PRIVATE_RANGES_ONLY"
+        self.cloud_client.run_operation = {"done": True}
+        failed = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(failed["status"], "deploy_failed")
+        self.assertEqual(failed["deployment_error"]["code"], "RUNTIME_CONFIGURATION_MISMATCH")
+
+    def test_runtime_template_comparison_normalizes_only_cloud_run_formatting(self):
+        expected = {
+            "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2", "timeout": "300s", "maxInstanceRequestConcurrency": 80,
+            "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
+            "vpcAccess": {"networkInterfaces": [{"network": "net", "subnetwork": "sub", "tags": ["thinkgrow-untrusted-game"]}],
+                          "egress": "ALL_TRAFFIC"},
+            "containers": [{"resources": {"limits": {"cpu": "1.0", "memory": "512Mi"}, "cpuIdle": True}}],
+        }
+        returned = copy.deepcopy(expected)
+        returned["scaling"] = {"maxInstanceCount": 1}
+        returned["containers"][0]["resources"] = {"limits": {"cpu": "1000m", "memory": "512Mi"}, "cpuIdle": True,
+                                                  "startupCpuBoost": False}
+        returned["vpcAccess"]["networkInterfaces"][0]["network"] = "projects/p/global/networks/net"
+        self.assertTrue(runtime_template_matches(returned, expected))
+        for change in (lambda t: t["scaling"].update(maxInstanceCount=3),
+                       lambda t: t["containers"][0]["resources"]["limits"].update(memory="2Gi"),
+                       lambda t: t["containers"][0]["resources"]["limits"].update(cpu="2"),
+                       lambda t: t["containers"][0]["resources"].update(cpuIdle=False),
+                       lambda t: t["vpcAccess"]["networkInterfaces"][0].update(tags=[]),
+                       lambda t: t["vpcAccess"]["networkInterfaces"][0].update(subnetwork="other"),
+                       lambda t: t.update(maxInstanceRequestConcurrency=1000),
+                       lambda t: t.update(executionEnvironment="EXECUTION_ENVIRONMENT_GEN1")):
+            bad = copy.deepcopy(returned)
+            change(bad)
+            self.assertFalse(runtime_template_matches(bad, expected))
 
     def test_deploy_operation_error_marks_failed_and_can_run_again(self):
         submitted = self.publish()
