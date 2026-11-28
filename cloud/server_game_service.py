@@ -39,7 +39,7 @@ from .server_game_package import (asset_pack_reasons, inspect_server_package, is
                                   load_asset_pack_config, normalize_asset_packs, normalize_content_sharing,
                                   normalize_identity, normalize_ui, parse_asset_pack_config)
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
-from .server_game_cloud import ready_service, runtime_identity_token, v2_service
+from .server_game_cloud import ready_service, runtime_identity_token, runtime_template_matches, v2_service
 
 SERVER_GAME_TERMS_VERSION = "teacher-server-game-submission-v1"
 SUBMISSION_COLLECTION = "serverGameSubmissions"
@@ -278,8 +278,8 @@ spec:
                                 },
                             },
                             "env": [
+                                # PORT is reserved: Cloud Run sets it from containerPort and rejects it in env.
                                 {"name": "NODE_ENV", "value": "production"},
-                                {"name": "PORT", "value": str(port)},
                                 {"name": "THINKGROW_RUNTIME_ISOLATION", "value": "1"},
                             ],
                             "startupProbe": {
@@ -1194,12 +1194,8 @@ class ServerGameService:
             self.cloud_client.wait("run.googleapis.com", operation, version="v2")
         deployed = self.cloud_client.request("run.googleapis.com", base)
         uri = ready_service(deployed, image, spec["template"]["serviceAccount"])
-        actual_template = deployed["template"]
-        for field in ("vpcAccess", "executionEnvironment", "timeout", "maxInstanceRequestConcurrency", "scaling"):
-            if actual_template.get(field) != spec["template"][field]:
-                raise IdentityError("실행 서비스의 격리·자원 설정이 승인 내용과 다릅니다.", 502, "RUNTIME_CONFIGURATION_MISMATCH")
-        if actual_template["containers"][0].get("resources") != spec["template"]["containers"][0]["resources"]:
-            raise IdentityError("실행 서비스의 자원 한도가 다릅니다.", 502, "RUNTIME_CONFIGURATION_MISMATCH")
+        if not runtime_template_matches(deployed["template"], spec["template"]):
+            raise IdentityError("실행 서비스의 격리·자원 설정이 승인 내용과 다릅니다.", 502, "RUNTIME_CONFIGURATION_MISMATCH")
         policy = self.cloud_client.request("run.googleapis.com", base + ":getIamPolicy")
         bindings = [item for item in policy.get("bindings", []) if item.get("role") != "roles/run.invoker"]
         bindings.append({"role": "roles/run.invoker", "members": [f"serviceAccount:think-grow-api-sa@{project}.iam.gserviceaccount.com"]})

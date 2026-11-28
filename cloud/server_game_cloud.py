@@ -124,9 +124,53 @@ def v2_service(knative):
                 }],
                 "egress": "ALL_TRAFFIC",
             },
-            "containers": spec["containers"],
+            # cpu-throttling=true in the Knative descriptor is cpuIdle in v2; Cloud Run returns it explicitly.
+            "containers": [{**container, "resources": {**(container.get("resources") or {}), "cpuIdle": True}}
+                           for container in spec["containers"]],
         },
     }
+
+
+def _cpu_amount(value):
+    text = str(value or "").strip()
+    try:
+        return float(text[:-1]) / 1000 if text.endswith("m") else float(text)
+    except ValueError:
+        return None
+
+
+def _last_segment(value):
+    return str(value or "").rstrip("/").rsplit("/", 1)[-1]
+
+
+def _comparable_template(template):
+    """Reduce a v2 service template to the isolation and resource fields, in the form Cloud Run returns them.
+
+    Cloud Run omits zero values (minInstanceCount 0), writes cpu as "1" for "1.0", and may return the
+    network and subnetwork as full resource names, so a literal comparison would reject a correct service.
+    """
+    template = template or {}
+    scaling = template.get("scaling") or {}
+    vpc = template.get("vpcAccess") or {}
+    interfaces = [{"network": _last_segment(item.get("network")), "subnetwork": _last_segment(item.get("subnetwork")),
+                   "tags": sorted(item.get("tags") or [])} for item in vpc.get("networkInterfaces") or []]
+    containers = template.get("containers") or [{}]
+    resources = containers[0].get("resources") or {}
+    limits = resources.get("limits") or {}
+    return {
+        "executionEnvironment": template.get("executionEnvironment"),
+        "timeout": template.get("timeout"),
+        "maxInstanceRequestConcurrency": int(template.get("maxInstanceRequestConcurrency") or 0),
+        "scaling": (int(scaling.get("minInstanceCount") or 0), int(scaling.get("maxInstanceCount") or 0)),
+        "vpcAccess": (interfaces, vpc.get("egress")),
+        "cpu": _cpu_amount(limits.get("cpu")),
+        "memory": str(limits.get("memory") or ""),
+        "cpuIdle": bool(resources.get("cpuIdle")),
+    }
+
+
+def runtime_template_matches(actual_template, expected_template):
+    return _comparable_template(actual_template) == _comparable_template(expected_template)
 
 
 def ready_service(service, expected_image, expected_account):
