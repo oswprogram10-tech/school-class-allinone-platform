@@ -54,6 +54,7 @@ class ServerGameCloudClient:
             raise
 
     def wait(self, host, name, version="v1", timeout=600):
+        """Poll a long-running operation. Not for regional Cloud Build builds (the global operations URL is 404): read builds/{id} instead."""
         if not re.fullmatch(r"[A-Za-z0-9_./-]+", name):
             raise ValueError("Invalid operation name")
         deadline = time.monotonic() + timeout

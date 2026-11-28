@@ -587,6 +587,7 @@ class ServerGameService:
                 "build": doc.get("build"),
                 "approval": doc.get("approval"),
                 "deployment": doc.get("deployment"),
+                "deployment_error": doc.get("deployment_error"),
                 "revocation": doc.get("revocation"),
             })
             # Lets the review screen say up front that a real-name or sharing request from a
@@ -837,7 +838,8 @@ class ServerGameService:
         self._require_reviewer(actor)
         rows = []
         for snap in (self.db.collection(SUBMISSION_COLLECTION)
-                     .where("status", "in", ["pending_review", "pending_build", "built", "pending_approval", "approved", "deployed"])
+                     .where("status", "in", ["pending_review", "pending_build", "building", "build_failed", "built",
+                               "pending_approval", "approved", "deploying", "deploy_failed", "deployed"])
                      .limit(100).stream()):
             rows.append(self._submission_view(actor, snap.id, snap.to_dict() or {}, reviewer_view=True, detail=True))
         rows.sort(key=lambda x: x.get("created_at") or "", reverse=True)
@@ -908,6 +910,7 @@ class ServerGameService:
           package remains quarantined.
         - Fail-closed: Cloud Build client must be explicitly configured and connected.
         """
+        self._require_teacher(actor)
         snap, doc = self._load_submission(submission_id)
 
         actor_id = actor.get("id") or actor.get("uid")
@@ -916,8 +919,8 @@ class ServerGameService:
 
         reviewer_uid = self._require_reviewer(actor)
 
-        if doc.get("status") != "pending_build":
-            raise IdentityError("빌드 대기(pending_build) 상태의 제출물만 빌드할 수 있습니다.", 409, "SUBMISSION_NOT_PENDING_BUILD")
+        if doc.get("status") not in {"pending_build", "build_failed"}:
+            raise IdentityError("빌드 대기 또는 빌드 실패 상태의 제출물만 빌드할 수 있습니다.", 409, "SUBMISSION_NOT_PENDING_BUILD")
 
         # Invariant: Builder isolation verification
         build_isolation_verified = os.environ.get(BUILD_ISOLATION_ENV_VAR, "0") in {"1", "true", "True"}
@@ -963,49 +966,112 @@ class ServerGameService:
                 503, "BUILD_CLIENT_NOT_CONFIGURED"
             )
 
-        runtime = doc["manifest"]["runtime"]
         project_id, region = self._cloud_location()
         build_context = None
-        build_terminal = False
         try:
             image_tag, build_spec, dockerfile_content, build_context = prepare_build(
                 self.bucket, self.build_bucket, doc, project_id, region)
             build_op = self.cloud_client.request("cloudbuild.googleapis.com", f"/v1/projects/{project_id}/locations/{region}/builds", "POST", build_spec)
-            snap.reference.update({"build_operation": build_op["name"]})
-            res = self.cloud_client.wait("cloudbuild.googleapis.com", build_op["name"])
-            build_terminal = True
-            build_artifact_digest = verified_image(res, image_tag)
         except Exception as exc:
+            # The build did not start: the uploaded source is not needed any more.
+            cleanup_build_context(build_context)
             snap.reference.update({"status": "build_failed", "updated_at": _now_iso(),
                                    "build": {"success": False, "error_code": getattr(exc, "code", "BUILD_EXECUTION_FAILED")}})
             if isinstance(exc, IdentityError):
                 raise
-            raise IdentityError("Cloud Build 빌드를 완료하지 못했습니다.", 502, "BUILD_EXECUTION_FAILED") from exc
-        finally:
-            # Keep the source available if submission/wait timed out: Cloud Build may
-            # still be reading it. The dedicated bucket lifecycle removes leftovers.
-            if build_terminal:
-                cleanup_build_context(build_context)
+            raise IdentityError("Cloud Build 빌드를 시작하지 못했습니다.", 502, "BUILD_EXECUTION_FAILED") from exc
 
-        build_record = {
-            "builder": "isolated-sandbox-builder",
-            "built_at": now,
-            "engine": runtime["engine"],
-            "entrypoint": runtime.get("entrypoint"),
-            "dockerfile": dockerfile_content,
-            "build_artifact_digest": build_artifact_digest,
-            "success": True,
-            "isolation_verified": True,
-            "operation": build_op["name"],
-        }
+        # Never wait here: the request path is cut at 60s and a build takes minutes. The regional
+        # build operation name cannot be polled (404); check_build reads builds/{id} instead.
+        build_id = ((build_op.get("metadata") or {}).get("build") or {}).get("id") if isinstance(build_op, dict) else None
+        if not isinstance(build_id, str) or not re.fullmatch(r"[a-f0-9-]{36}", build_id):
+            cleanup_build_context(build_context)
+            snap.reference.update({"status": "build_failed", "updated_at": _now_iso(),
+                                   "build": {"success": False, "error_code": "BUILD_ID_MISSING"}})
+            raise IdentityError("빌드 식별자를 확인하지 못했습니다.", 502, "BUILD_ID_MISSING")
 
         updates = {
-            "status": "built",
-            "build": build_record,
+            "status": "building",
             "updated_at": now,
+            "build_operation": build_op.get("name"),
+            "build_job": {
+                "build_id": build_id,
+                "image_tag": image_tag,
+                "dockerfile": dockerfile_content,
+                "started_at": now,
+                "context_object": build_context["blob"].name,
+                "context_generation": build_context["generation"],
+            },
+            "build": {"builder": "isolated-sandbox-builder", "started_at": now, "success": None},
         }
         snap.reference.update(updates)
-        self._record_audit(actor["id"], "server_game_build_success", snap.id, build_record)
+        self._record_audit(actor["id"], "server_game_build_started", snap.id,
+                           {"builder": "isolated-sandbox-builder", "build_id": build_id})
+        return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
+
+    def _cleanup_build_job_context(self, job: Dict[str, Any]) -> None:
+        name, generation = job.get("context_object"), job.get("context_generation")
+        if not name or not isinstance(generation, int) or not self.build_bucket:
+            return
+        cleanup_build_context({"blob": self.build_bucket.blob(name), "generation": generation})
+
+    def check_build(self, actor: Dict[str, Any], submission_id: str) -> Dict[str, Any]:
+        """Ask Cloud Build once about a started build and finish the submission if it ended."""
+        self._require_teacher(actor)
+        snap, doc = self._load_submission(submission_id)
+        self._require_reviewer(actor)
+        if doc.get("status") != "building":
+            return self._submission_view(actor, snap.id, doc, reviewer_view=True, detail=True)
+        if not self.cloud_client:
+            raise IdentityError("격리 빌드 인프라(Cloud Build 클라이언트)가 연결되지 않아 빌드를 확인할 수 없습니다.",
+                                503, "BUILD_CLIENT_NOT_CONFIGURED")
+        job = doc.get("build_job") if isinstance(doc.get("build_job"), dict) else {}
+        build_id = job.get("build_id")
+        now = _now_iso()
+        if not isinstance(build_id, str) or not re.fullmatch(r"[a-f0-9-]{36}", build_id):
+            updates = {"status": "build_failed", "updated_at": now, "build_job": None,
+                       "build": {"success": False, "error_code": "BUILD_ID_MISSING"}}
+            snap.reference.update(updates)
+            self._record_audit(actor["id"], "server_game_build_failed", snap.id, updates["build"])
+            return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
+        project_id, region = self._cloud_location()
+        # A cloud lookup error is left to the caller: the build may still be running.
+        result = self.cloud_client.request(
+            "cloudbuild.googleapis.com", f"/v1/projects/{project_id}/locations/{region}/builds/{build_id}")
+        status = (result or {}).get("status") or "STATUS_UNKNOWN"
+        if status in {"STATUS_UNKNOWN", "PENDING", "QUEUED", "WORKING"}:
+            view = self._submission_view(actor, snap.id, doc, reviewer_view=True, detail=True)
+            view["build_progress"] = status
+            return view
+
+        runtime = (doc.get("manifest") or {}).get("runtime") or {}
+        try:
+            digest, error_code = verified_image(result, job.get("image_tag")), None
+        except IdentityError as exc:
+            digest, error_code = None, exc.code
+        if digest:
+            build_record = {
+                "builder": "isolated-sandbox-builder",
+                "built_at": now,
+                "engine": runtime.get("engine"),
+                "entrypoint": runtime.get("entrypoint"),
+                "dockerfile": job.get("dockerfile"),
+                "build_artifact_digest": digest,
+                "success": True,
+                "isolation_verified": True,
+                "operation": doc.get("build_operation"),
+                "build_id": build_id,
+            }
+            updates = {"status": "built", "build": build_record, "build_job": None, "updated_at": now}
+            audit_action = "server_game_build_success"
+        else:
+            build_record = {"success": False, "error_code": error_code or "BUILD_NOT_SUCCESSFUL",
+                            "cloud_status": status, "build_id": build_id}
+            updates = {"status": "build_failed", "build": build_record, "build_job": None, "updated_at": now}
+            audit_action = "server_game_build_failed"
+        snap.reference.update(updates)
+        self._cleanup_build_job_context(job)
+        self._record_audit(actor["id"], audit_action, snap.id, build_record)
         return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
 
     # --------------------------------------------------------------------------
@@ -1089,7 +1155,12 @@ class ServerGameService:
             raise IdentityError("명시적인 클라우드 프로젝트·리전 설정이 필요합니다.", 503, "CLOUD_LOCATION_REQUIRED")
         return project, region
 
-    def _deploy_runtime(self, doc, owner_id, progress_ref=None):
+    def _deploy_runtime(self, doc, owner_id, progress_ref=None, wait=True):
+        """Create (if missing), verify and open the isolated Cloud Run service.
+
+        wait=False returns {"pending": True, ...} right after the create call instead of waiting for
+        the Cloud Run operation; check_deploy later calls this again once the service exists.
+        """
         if not self._is_server_games_enabled():
             raise IdentityError("서버형 게임 실행이 비활성화되어 있습니다.", 403, "SERVER_GAMES_DISABLED")
         if not self.cloud_client:
@@ -1118,6 +1189,8 @@ class ServerGameService:
             operation = created["name"]
             if progress_ref is not None:
                 progress_ref.update({"deployment_operation": operation})
+            if not wait:
+                return {"pending": True, "operation": operation, "service_name": service_name}
             self.cloud_client.wait("run.googleapis.com", operation, version="v2")
         deployed = self.cloud_client.request("run.googleapis.com", base)
         uri = ready_service(deployed, image, spec["template"]["serviceAccount"])
@@ -1159,15 +1232,29 @@ class ServerGameService:
                 503, "DEPLOYMENT_CLIENT_NOT_CONFIGURED"
             )
 
-        if doc.get("status") != "approved":
-            raise IdentityError("승인된(approved) 제출물만 배포할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
+        if doc.get("status") not in {"approved", "deploy_failed"}:
+            raise IdentityError("승인된(approved) 또는 배포 실패 상태의 제출물만 배포할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
 
         approval = doc.get("approval")
         if not isinstance(approval, dict):
             raise IdentityError("승인 기록이 올바르지 않습니다.", 409, "SUBMISSION_APPROVAL_INVALID")
 
         now = _now_iso()
-        deployment_record = self._deploy_runtime(doc, doc["owner_id"], snap.reference)
+        # The Cloud Run create call can take close to the 60s request limit, so start it and let
+        # check_deploy finish the job. An already existing service is verified right away.
+        record = self._deploy_runtime(doc, doc["owner_id"], None, wait=False)
+        if record.get("pending"):
+            updates = {"status": "deploying", "deployment_operation": record["operation"],
+                       "deploy_started_at": now, "deployment_error": None, "updated_at": now}
+            snap.reference.update(updates)
+            self._record_audit(actor["id"], "server_game_deploy_started", snap.id,
+                               {"service_name": record.get("service_name")})
+            return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
+        return self._finish_deploy(actor, snap, doc, record, operator_uid)
+
+    def _finish_deploy(self, actor: Dict[str, Any], snap: Any, doc: Dict[str, Any],
+                       deployment_record: Dict[str, Any], operator_uid: str) -> Dict[str, Any]:
+        now = _now_iso()
         deployment_record["deployed_by"] = operator_uid
 
         updates = {
@@ -1175,6 +1262,8 @@ class ServerGameService:
             "deployment": deployment_record,
             "updated_at": now,
         }
+        if doc.get("deployment_error"):
+            updates["deployment_error"] = None
         if doc.get("visibility") == "public" and doc.get("rights_confirmed") is True:
             from .marketplace import search_blob_from_fields
             description = doc.get("description", "")
@@ -1208,6 +1297,52 @@ class ServerGameService:
         snap.reference.update(updates)
         self._record_audit(actor["id"], "server_game_deploy", snap.id, deployment_record)
         return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
+
+    def check_deploy(self, actor: Dict[str, Any], submission_id: str) -> Dict[str, Any]:
+        """Ask Cloud Run once about a started deployment and finish the submission if it ended."""
+        self._require_teacher(actor)
+        snap, doc = self._load_submission(submission_id)
+        if not self._is_server_games_enabled():
+            raise IdentityError("서버형 게임 운영 배포 및 실행이 현재 비활성화되어 있습니다 (THINKGROW_SERVER_GAMES_ENABLED=0). 운영 환경 승인이 필요합니다.",
+                                403, "SERVER_GAMES_DISABLED")
+        operator_uid = self._require_reviewer(actor)
+        if doc.get("status") != "deploying":
+            return self._submission_view(actor, snap.id, doc, reviewer_view=True, detail=True)
+        if not self.cloud_client:
+            raise IdentityError("Cloud Run 배포 클라이언트(cloud_client)가 구성되지 않아 배포를 확인할 수 없습니다.",
+                                503, "DEPLOYMENT_CLIENT_NOT_CONFIGURED")
+        operation = doc.get("deployment_operation")
+        now = _now_iso()
+
+        def failed(code: str) -> Dict[str, Any]:
+            updates = {"status": "deploy_failed", "deployment_error": {"code": code, "at": now}, "updated_at": now}
+            snap.reference.update(updates)
+            self._record_audit(actor["id"], "server_game_deploy_failed", snap.id, {"code": code})
+            return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
+
+        if not isinstance(operation, str) or not re.fullmatch(r"projects/[A-Za-z0-9_.-]+/locations/[a-z0-9-]+/operations/[A-Za-z0-9_.-]+", operation):
+            return failed("DEPLOYMENT_OPERATION_MISSING")
+        # A cloud lookup error is left to the caller: the deployment may still be running.
+        result = self.cloud_client.request("run.googleapis.com", "/v2/" + operation)
+        if not (result or {}).get("done"):
+            view = self._submission_view(actor, snap.id, doc, reviewer_view=True, detail=True)
+            view["deploy_progress"] = "running"
+            return view
+        if result.get("error"):
+            return failed("SERVER_GAME_OPERATION_FAILED")
+        try:
+            record = self._deploy_runtime(doc, doc["owner_id"], None, wait=False)
+        except Exception as exc:
+            return failed(getattr(exc, "code", "DEPLOYMENT_VERIFY_FAILED"))
+        if record.get("pending"):
+            # The service vanished after the operation finished; keep waiting on the new operation.
+            updates = {"deployment_operation": record["operation"], "updated_at": now}
+            snap.reference.update(updates)
+            view = self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
+            view["deploy_progress"] = "running"
+            return view
+        record["operation"] = operation
+        return self._finish_deploy(actor, snap, doc, record, operator_uid)
 
     # --------------------------------------------------------------------------
     # 6. Revocation
