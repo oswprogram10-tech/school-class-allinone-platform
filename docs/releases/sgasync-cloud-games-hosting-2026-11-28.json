@@ -1,0 +1,19 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/14ddb09c09f70cfb",
+  "paths": [
+    "/cloud-games.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/cloud-games.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/7ef51296cd648e30",
+  "release": "sites/schoolclassscorecheck/releases/1795899172105000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/cloud-games.js": "6867c66af74f5c8765889781d54537c5755368eb94153ee86999d4e59cce9aaa"
+  }
+}
