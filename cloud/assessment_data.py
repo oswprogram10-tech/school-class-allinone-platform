@@ -6,7 +6,6 @@ optimistic locking, and strict separation between grading and publication.
 """
 import copy
 from datetime import datetime, timezone
-import hashlib
 import json
 import re
 import uuid
