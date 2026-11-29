@@ -1615,6 +1615,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         iface["network"] = "projects/schoolclassscorecheck/global/networks/" + iface["network"]
         iface["subnetwork"] = "projects/schoolclassscorecheck/regions/us-central1/subnetworks/" + iface["subnetwork"]
         template["containers"][0]["resources"]["startupCpuBoost"] = False
+        self.cloud_client.services[base].pop("invokerIamDisabled", None)  # Cloud Run omits false booleans
         self.cloud_client.run_operation = {"done": True}
         finished = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
         self.assertEqual(finished["status"], "deployed")
@@ -1632,6 +1633,20 @@ class ServerGamePipelineTests(unittest.TestCase):
         failed = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
         self.assertEqual(failed["status"], "deploy_failed")
         self.assertEqual(failed["deployment_error"]["code"], "RUNTIME_CONFIGURATION_MISMATCH")
+
+    def test_deploy_rejects_a_service_with_invoker_iam_disabled(self):
+        submitted = self.publish()
+        self.build_and_finish(submitted["id"])
+        self.service.approve_submission(self.teacher_reviewer, submitted["id"])
+        self.cloud_client.run_operation = {"done": False}
+        self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        create = next(r for r in self.cloud_client.requests if r["method"] == "POST" and "serviceId=" in r["path"])
+        base = create["path"].split("/services?")[0] + "/services/" + create["path"].split("serviceId=")[1]
+        self.cloud_client.services[base]["invokerIamDisabled"] = True
+        self.cloud_client.run_operation = {"done": True}
+        failed = self.service.check_deploy(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(failed["status"], "deploy_failed")
+        self.assertEqual(failed["deployment_error"]["code"], "RUNTIME_NOT_READY")
 
     def test_runtime_template_comparison_normalizes_only_cloud_run_formatting(self):
         expected = {
