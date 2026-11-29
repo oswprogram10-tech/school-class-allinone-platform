@@ -9,12 +9,10 @@ Implements Step 1A requirements with separate collections:
 Provides strict class and student isolation, idempotency on student actions,
 optimistic concurrency revision checks, and full audit logging.
 """
-import copy
-import json
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError
 
 
 def _task_uuid():
