@@ -45,6 +45,18 @@ test('student surfaces always offer a return route', () => {
   assert.match(serverEntry, /href="\/game-entry\.html"/);
 });
 
+test('server game launch page sends its origin so the gateway origin check can pass', () => {
+  // Hosting serves every page with Referrer-Policy: no-referrer; a cross-origin form POST then carries
+  // "Origin: null" (Fetch spec), which server_game_gateway.js refuses. The page overrides it for itself only.
+  const serverEntry = read('cloud/site/game-server-entry.html');
+  assert.match(serverEntry, /<meta name="referrer" content="strict-origin">/);
+  const gateway = read('cloud/server_game_gateway.js');
+  assert.match(gateway, /req\.headers\.origin!==hostingOrigin/);
+  const entry = read('cloud/site/game-server-entry.js');
+  assert.match(entry, /form\.method = 'POST'/);
+  assert.match(entry, /history\.replaceState\(null, '', window\.location\.pathname\)/);
+});
+
 test('uploaded static games are entered through a content grant after join', () => {
   const source = read('cloud/site/game-entry.js');
   const join = source.indexOf("'/join'");
