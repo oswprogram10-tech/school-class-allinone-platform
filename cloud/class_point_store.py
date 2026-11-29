@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import uuid
 
 from . import class_roster
+from .class_roster import ClassRosterGuardMixin
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 
@@ -82,7 +83,7 @@ def _request_id(value):
     return value
 
 
-class ClassPointStoreService:
+class ClassPointStoreService(ClassRosterGuardMixin):
     """Teacher-managed positive point ledger and classroom reward requests."""
 
     def __init__(self, identity_service):
@@ -90,20 +91,6 @@ class ClassPointStoreService:
         self.db = identity_service.db
 
     # -- guards ---------------------------------------------------------------
-
-    def _teacher_uid(self, actor):
-        if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
-            raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        profile = self.db.collection("teachers").document(actor["id"]).get()
-        if not profile.exists:
-            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-        return (profile.to_dict() or {}).get("uid") or actor["id"]
-
-    def _teacher_class(self, actor, class_id, action="read"):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        room = self.identity.authorize_teacher_class(uid, class_id, action=action, roster=True)
-        return class_id, room or {}
 
     def _owner_class(self, actor, class_id):
         """Class-scoped cleanup is limited to the owner, never a co-teacher."""
@@ -113,34 +100,8 @@ class ClassPointStoreService:
                                 403, "ROSTER_OWNER_REQUIRED")
         return class_id, room
 
-    def _student_class(self, actor, class_id):
-        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
-            raise IdentityError("학생 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        class_id = _safe_id(class_id, "학급")
-        self.identity.authorize_student_class(actor["id"], class_id)
-        return class_id
-
-    def _class_name(self, class_id):
-        snap = self.db.collection("classes").document(class_id).get()
-        return (snap.to_dict() or {}).get("name", "") if snap.exists else ""
-
     def _roster(self, class_id):
         return class_roster.active_roster(self.db, class_id)
-
-    def _member_ok(self, class_id, student_id, tx=None):
-        ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
-        snap = ref.get(transaction=tx) if tx is not None else ref.get()
-        return snap.exists and (snap.to_dict() or {}).get("active") is True
-
-    def _audit(self, actor_id, action, target_type, target_id, details=None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
-            "actor_id": actor_id,
-            "action": action,
-            "target_type": target_type,
-            "target_id": target_id,
-            "details": details or {},
-            "created_at": _now(),
-        })
 
     # -- views ----------------------------------------------------------------
 

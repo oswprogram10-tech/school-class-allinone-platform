@@ -17,9 +17,9 @@ Privacy contract
   no background scheduler, so the UI must describe this lazy timing honestly.
 """
 import re
-import uuid
 from datetime import date, datetime, timedelta, timezone
 
+from .class_roster import ClassRosterGuardMixin
 from .identity import IdentityError, _email_key, _timestamp
 from .learning_common import iso as _iso
 from .learning_common import safe_id as _safe_id
@@ -146,7 +146,7 @@ def _doc_id(value, label, limit=400):
     return value
 
 
-class WellbeingService:
+class WellbeingService(ClassRosterGuardMixin):
     """Minimal, teacher-controlled emotional check-in and support records."""
 
     def __init__(self, identity_service):
@@ -211,32 +211,10 @@ class WellbeingService:
                                 403, "WELLBEING_ACCESS_DENIED")
         return "support", room
 
-    def _student_class(self, actor, class_id):
-        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
-            raise IdentityError("학생 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        class_id = _safe_id(class_id, "학급")
-        self.identity.authorize_student_class(actor["id"], class_id)
-        return class_id
-
-    def _member_ok(self, class_id, student_id, tx=None):
-        ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
-        snap = ref.get(transaction=tx) if tx is not None else ref.get()
-        return snap.exists and (snap.to_dict() or {}).get("active") is True
-
     def _student_row(self, student_id):
         snap = self.db.collection("students").document(student_id).get()
         row = snap.to_dict() if snap.exists else None
         return (student_id, row) if row else (student_id, None)
-
-    def _audit(self, actor_id, action, target_type, target_id, details=None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
-            "actor_id": actor_id,
-            "action": action,
-            "target_type": target_type,
-            "target_id": target_id,
-            "details": details or {},
-            "created_at": _now(),
-        })
 
     # -- retention ------------------------------------------------------------
     def _settings_ref(self, class_id):
