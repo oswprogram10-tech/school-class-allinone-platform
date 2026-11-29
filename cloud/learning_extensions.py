@@ -5717,11 +5717,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             )
         return response
 
-    def get_learning_analysis(self, actor, class_id):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
-
+    def _analysis_today_candidates(self, class_id):
+        """Students needing help or mid-revision, in assignment/stream order (get_learning_analysis)."""
         candidates = []
         assignments_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
         for a_snap in assignments_stream:
@@ -5762,12 +5759,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                         "problem_title": ptitle,
                         "note": "",
                     })
+        return candidates
 
-        # Achievement-standard evidence. Linkage comes from each assignment's saved
-        # standard snapshot (never the live catalog by guesswork), and only the
-        # analyzing teacher's own non-archived standards/releases are counted.
-        # Draft and archived assignments are not evidence. Class-level aggregates
-        # never include answer bodies, student names, or self-reflection notes.
+    def _analysis_own_standards(self, actor):
+        """The analyzing teacher's own non-archived standards that have a release (get_learning_analysis)."""
         own_standards = {}
         for s_snap in self.db.collection("curriculumStandards").where("owner_id", "==", actor["id"]).stream():
             s_doc = s_snap.to_dict() or {}
@@ -5777,6 +5772,108 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             if not release_id:
                 continue
             own_standards[s_snap.id] = (release_id, s_doc)
+        return own_standards
+
+    def _analysis_roster(self, class_id):
+        """Active class roster name/number lookup (get_learning_analysis)."""
+        roster = {}
+        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            m_doc = m_snap.to_dict() or {}
+            if m_doc.get("active") is not True:
+                continue
+            sid = m_doc.get("student_id")
+            if not sid:
+                continue
+            st_snap = self.db.collection("students").document(sid).get()
+            st_doc = (st_snap.to_dict() or {}) if st_snap.exists else {}
+            roster[sid] = {
+                "name": st_doc.get("name") or "학생",
+                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
+            }
+        return roster
+
+    @staticmethod
+    def _analysis_student_evidence_row(standard_id, student_id, person, assignment_id, a_doc,
+                                       current_version, submitted_at, latest_confirmed):
+        """One per-student standard evidence row (get_learning_analysis)."""
+        confirmed_at = _iso(latest_confirmed.get("created_at")) if latest_confirmed is not None else None
+        is_published = bool(latest_confirmed is not None and latest_confirmed.get("public") is True)
+        if is_published:
+            row_status, row_label = "published", "공개된 평가"
+        elif latest_confirmed is not None:
+            row_status, row_label = "teacher_confirmed", "교사 확인"
+        else:
+            row_status, row_label = "submitted", "제출"
+        return {
+            "standard_id": standard_id,
+            "student_id": student_id,
+            "student_name": person["name"],
+            "student_number": person["number"],
+            "assignment_id": assignment_id,
+            "assignment_title": (a_doc.get("snapshot") or {}).get("title") or "과제",
+            "answer_version": current_version,
+            "submitted_at": submitted_at,
+            "teacher_confirmed_at": confirmed_at,
+            "published_at": confirmed_at if is_published else None,
+            "status": row_status,
+            "status_label": row_label,
+        }
+
+    @staticmethod
+    def _analysis_standards_progress(referenced, own_standards, snapshot_meta, evidence):
+        """Per-standard progress rows in `referenced` iteration order (get_learning_analysis)."""
+        standards_progress = []
+        for standard_id in referenced:
+            _release_id, live = own_standards[standard_id]
+            meta = snapshot_meta.get(standard_id) or {}
+            item = evidence.get(standard_id) or {
+                "assignment_count": 0, "submitted_students": set(),
+                "evaluated_students": set(), "published_students": set(),
+                "latest_submitted_at": None, "latest_evaluated_at": None,
+            }
+            assignment_count = item["assignment_count"]
+            submitted_count = len(item["submitted_students"])
+            evaluated_count = len(item["evaluated_students"])
+            published_count = len(item["published_students"])
+            if assignment_count <= 0:
+                progress_status, status_label = "unlinked", "미연결·미평가"
+            elif submitted_count <= 0:
+                progress_status, status_label = "awaiting_response", "과제 배정·응답 대기"
+            elif evaluated_count <= 0:
+                progress_status, status_label = "pending_review", "응답 제출·교사 확인 전"
+            else:
+                progress_status, status_label = "evaluated", "교사 평가 기록 있음"
+            standards_progress.append({
+                "id": standard_id,
+                "code": meta.get("code") or live.get("code", ""),
+                "body": meta.get("body") or live.get("body", ""),
+                "subject": meta.get("subject") or live.get("subject", ""),
+                "grade_band": meta.get("grade_band") or live.get("grade_band", ""),
+                "content_area": meta.get("content_area") or live.get("content_area", ""),
+                "assignment_count": assignment_count,
+                "submitted_count": submitted_count,
+                "evaluated_count": evaluated_count,
+                "published_count": published_count,
+                "latest_submitted_at": item["latest_submitted_at"],
+                "latest_evaluated_at": item["latest_evaluated_at"],
+                "status": progress_status,
+                "status_label": status_label,
+            })
+        return standards_progress
+
+    def get_learning_analysis(self, actor, class_id):
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
+
+        candidates = self._analysis_today_candidates(class_id)
+
+        # Achievement-standard evidence. Linkage comes from each assignment's saved
+        # standard snapshot (never the live catalog by guesswork), and only the
+        # analyzing teacher's own non-archived standards/releases are counted.
+        # Draft and archived assignments are not evidence. Class-level aggregates
+        # never include answer bodies, student names, or self-reflection notes.
+        own_standards = self._analysis_own_standards(actor)
 
         release_cache = {}
 
@@ -5801,20 +5898,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         # Per-student evidence is only returned to a teacher who passed the
         # analyze+roster gate above. Names/numbers stay inside this payload and
         # are never added to the class aggregate fields.
-        roster = {}
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-            m_doc = m_snap.to_dict() or {}
-            if m_doc.get("active") is not True:
-                continue
-            sid = m_doc.get("student_id")
-            if not sid:
-                continue
-            st_snap = self.db.collection("students").document(sid).get()
-            st_doc = (st_snap.to_dict() or {}) if st_snap.exists else {}
-            roster[sid] = {
-                "name": st_doc.get("name") or "학생",
-                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
-            }
+        roster = self._analysis_roster(class_id)
 
         evidence = {}
         referenced = set()
@@ -5917,67 +6001,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     if row_key in student_evidence_seen:
                         continue
                     student_evidence_seen.add(row_key)
-                    confirmed_at = _iso(latest_confirmed.get("created_at")) if latest_confirmed is not None else None
-                    is_published = bool(latest_confirmed is not None and latest_confirmed.get("public") is True)
-                    if is_published:
-                        row_status, row_label = "published", "공개된 평가"
-                    elif latest_confirmed is not None:
-                        row_status, row_label = "teacher_confirmed", "교사 확인"
-                    else:
-                        row_status, row_label = "submitted", "제출"
                     person = roster.get(student_id) or {"name": "학생", "number": ""}
-                    student_evidence.append({
-                        "standard_id": standard_id,
-                        "student_id": student_id,
-                        "student_name": person["name"],
-                        "student_number": person["number"],
-                        "assignment_id": a_snap.id,
-                        "assignment_title": (a_doc.get("snapshot") or {}).get("title") or "과제",
-                        "answer_version": current_version,
-                        "submitted_at": submitted_at,
-                        "teacher_confirmed_at": confirmed_at,
-                        "published_at": confirmed_at if is_published else None,
-                        "status": row_status,
-                        "status_label": row_label,
-                    })
+                    student_evidence.append(self._analysis_student_evidence_row(
+                        standard_id, student_id, person, a_snap.id, a_doc,
+                        current_version, submitted_at, latest_confirmed))
 
-        standards_progress = []
-        for standard_id in referenced:
-            _release_id, live = own_standards[standard_id]
-            meta = snapshot_meta.get(standard_id) or {}
-            item = evidence.get(standard_id) or {
-                "assignment_count": 0, "submitted_students": set(),
-                "evaluated_students": set(), "published_students": set(),
-                "latest_submitted_at": None, "latest_evaluated_at": None,
-            }
-            assignment_count = item["assignment_count"]
-            submitted_count = len(item["submitted_students"])
-            evaluated_count = len(item["evaluated_students"])
-            published_count = len(item["published_students"])
-            if assignment_count <= 0:
-                progress_status, status_label = "unlinked", "미연결·미평가"
-            elif submitted_count <= 0:
-                progress_status, status_label = "awaiting_response", "과제 배정·응답 대기"
-            elif evaluated_count <= 0:
-                progress_status, status_label = "pending_review", "응답 제출·교사 확인 전"
-            else:
-                progress_status, status_label = "evaluated", "교사 평가 기록 있음"
-            standards_progress.append({
-                "id": standard_id,
-                "code": meta.get("code") or live.get("code", ""),
-                "body": meta.get("body") or live.get("body", ""),
-                "subject": meta.get("subject") or live.get("subject", ""),
-                "grade_band": meta.get("grade_band") or live.get("grade_band", ""),
-                "content_area": meta.get("content_area") or live.get("content_area", ""),
-                "assignment_count": assignment_count,
-                "submitted_count": submitted_count,
-                "evaluated_count": evaluated_count,
-                "published_count": published_count,
-                "latest_submitted_at": item["latest_submitted_at"],
-                "latest_evaluated_at": item["latest_evaluated_at"],
-                "status": progress_status,
-                "status_label": status_label,
-            })
+        standards_progress = self._analysis_standards_progress(
+            referenced, own_standards, snapshot_meta, evidence)
         standards_progress.sort(key=lambda s: (s["code"], s["id"]))
         student_evidence.sort(key=lambda r: (
             str(r.get("student_number") or ""), str(r.get("student_name") or ""),
