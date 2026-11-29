@@ -449,34 +449,6 @@ class JigsawInquiryMixin:
             "activity": act_updated,
         }
 
-    def _ensure_group_notes_and_reflection(self, group_id: str, activity_id: str, actor_id: str, now: str) -> None:
-        note_ref = self.db.collection("inquirySharedNotes").document(group_id)
-        if not note_ref.get().exists:
-            note_ref.set({
-                "id": group_id,
-                "group_id": group_id,
-                "activity_id": activity_id,
-                "version": 1,
-                "cards": [],
-                "conclusion": "",
-                "checklist": [],
-                "mission_progress": {},
-                "updated_by": actor_id,
-                "updated_at": now,
-            })
-        ref_ref = self.db.collection("inquiryGroupReflections").document(group_id)
-        if not ref_ref.get().exists:
-            ref_ref.set({
-                "id": group_id,
-                "group_id": group_id,
-                "activity_id": activity_id,
-                "collaboration_praise": "",
-                "evidence_used": "",
-                "next_improvements": "",
-                "updated_by": actor_id,
-                "updated_at": now,
-            })
-
     # --------------------------------------------------------------------------
     # Stage Transitions with Concurrency / Revision Lock
     # --------------------------------------------------------------------------
