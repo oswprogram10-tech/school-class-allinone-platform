@@ -180,7 +180,8 @@ def ready_service(service, expected_image, expected_account):
     if (service.get("reconciling") or condition.get("state") != "CONDITION_SUCCEEDED"
             or not service.get("latestReadyRevision") or not containers or containers[0].get("image") != expected_image
             or (service.get("template") or {}).get("serviceAccount") != expected_account
-            or service.get("ingress") != "INGRESS_TRAFFIC_ALL" or service.get("invokerIamDisabled") is not False
+            # Cloud Run omits false booleans, so a missing invokerIamDisabled means the IAM check is on.
+            or service.get("ingress") != "INGRESS_TRAFFIC_ALL" or service.get("invokerIamDisabled", False) is not False
             or parsed.scheme != "https" or not (parsed.hostname or "").endswith(".run.app")
             or parsed.username or parsed.password or parsed.port or parsed.path not in {"", "/"} or parsed.query or parsed.fragment):
         raise IdentityError("실제 게임 서비스의 이미지·격리 설정·준비 상태를 확인할 수 없습니다.", 502, "RUNTIME_NOT_READY")
