@@ -182,24 +182,40 @@ gcloud iam service-accounts add-iam-policy-binding tg-server-game-ops@<프로젝
 네트워크 쪽 확인(`THINKGROW_SERVER_GAME_NETWORK_ISOLATION_VERIFIED`): 코드는 이 값이 `1`인지와 VPC·서브넷 이름 모양만 본다. **방화벽이 실제로 막는지는 코드가 확인하지 않는다**(10-21 문서). 사람이 2-1절의 세 가지 확인을 마친 뒤에만 `1`로 둔다. 5절의 예행에서 게임 서버가 정말 밖으로 나가지 못하는지 보는 방법은 **확인 필요**(게임에서 외부 주소를 부르는 합성 게임이 저장소에 없다).
 
 ### 2-6. 실행 중인 게임 서버의 격리 확인 (확인용 게임)
-2-5절은 **빌드할 때**의 격리다. **돌고 있는 게임 서버**가 밖으로 통신하지 못하고 Google 계정 토큰을 얻지 못하는지는 확인용 게임으로 본다. 게임 저장소의 `server-games/_isolation-probe/`이고, 쓰는 법은 그 폴더의 `README.md`에 있다.
+2-5절은 **빌드할 때**의 격리다. **돌고 있는 게임 서버**가 밖으로 통신하지 못하고, 손에 넣을 수 있는 Google 계정 토큰이 쓸모없는지는 확인용 게임과 아래 6번의 읽기 명령으로 본다. 게임 저장소의 `server-games/_isolation-probe/`이고, 쓰는 법은 그 폴더의 `README.md`에 있다.
 
 1. 게임 저장소에서 패키지를 만든다.
    ```powershell
    npm run package:server -- server-games/_isolation-probe
    ```
-   결과는 `dist/server/tg-isolation-probe-1.0.0.zip`이다.
+   결과는 `dist/server/tg-isolation-probe-1.1.0.zip`이다.
 2. 5-2절과 같은 순서로 제출 → 검토 → 빌드 → 승인 → 배포하고, 교사 계정으로 설치해 방을 연다. 이 게임은 실명·화면 권한·자료 묶음·나눔을 신청하지 않는다(검토 화면의 "이 게임이 신청한 것"이 "추가로 신청한 것이 없습니다."인지 본다).
 3. 교사 화면에서 "확인 실행"을 누른다(1분에 3번까지). 화면 위쪽의 "지금 실행 환경"이 **Cloud Run**인지 본다.
 4. 맨 위 요약을 읽는다.
-   - "격리 확인: 모두 통과"면 된다.
-   - "실패 N건 — 서버형 게임을 켜지 마세요"면 표에서 실패 줄을 본다. 계정 토큰이 받아졌거나, 밖의 주소로 연결됐거나, 비밀값처럼 보이는 환경 변수 이름이 있거나, 인증 정보 폴더가 있다는 뜻이다. **이 상태로는 6절로 넘어가지 않는다.** 2-1절의 방화벽과 게임 실행 계정의 권한을 다시 본다.
-5. 확인이 끝나면 이 게임의 승인을 회수해 내린다(5-2절). 그 뒤 옛 서비스 정리는 5-5절과 같다.
+   - "실패 N건 — 서버형 게임을 켜지 마세요"면 표에서 실패 줄을 본다. 밖의 주소로 연결됐거나, 비밀값처럼 보이는 환경 변수 이름이 있거나, 인증 정보 폴더 안에 무엇이 있다는 뜻이다. **이 상태로는 6절로 넘어가지 않는다.** 2-1절의 방화벽과 게임 실행 계정의 권한을 다시 본다.
+   - "격리 확인: 모두 통과"면 5번으로 간다. 아직 끝이 아니다.
+5. 1번 줄(토큰)은 Cloud Run에서 **"참고"**로 나온다. Cloud Run은 메타데이터 서버를 끌 수 없어서 모든 서비스가 자기 실행 계정의 토큰을 받을 수 있다. 진짜 방어는 "게임 실행 계정 `tg-game-runtime`에 역할이 하나도 없음"이므로 6번에서 따로 확인한다.
+6. **[읽기]** 게임 실행 계정의 권한을 본다.
+   ```powershell
+   gcloud projects get-iam-policy <프로젝트 id> --flatten="bindings[].members" --filter="bindings.members:tg-game-runtime" --format="value(bindings.role)"
+   gcloud asset search-all-iam-policies --scope=projects/<프로젝트 id> --query="policy:tg-game-runtime" --format="value(resource,policy.bindings.role)"
+   gcloud iam service-accounts get-iam-policy tg-game-runtime@<프로젝트 id>.iam.gserviceaccount.com --format=json
+   ```
+   - 기대하는 결과: 첫째·둘째 명령은 **아무것도 출력하지 않는다**(프로젝트에도, 버킷 같은 개별 리소스에도 역할이 없다). 셋째 명령은 `tg-server-game-ops`에게 `roles/iam.serviceAccountUser`를 준 줄 하나뿐이다(배포할 때 이 계정을 실행 계정으로 지정하는 데 필요하다).
+   - 둘째 명령은 Cloud Asset API(`cloudasset.googleapis.com`)가 켜져 있어야 한다.
+   - 하나라도 다르면 6절로 넘어가지 않는다.
+7. 확인이 끝나면 이 게임의 승인을 회수해 내린다(5-2절). 그 뒤 옛 서비스 정리는 5-5절과 같다.
 
 - 이 게임은 정해진 주소 몇 곳(메타데이터 서버, `example.com`, `1.1.1.1`, `storage.googleapis.com`)에만 연결을 **시도**한다. 실서버에서는 방화벽이 막아야 한다. 토큰이 받아지더라도 길이만 보여 주고 값은 버린다.
+- 7번 줄(`/var/run/secrets`)은 폴더가 있는지가 아니라 **안에 무엇이 있는지**로 판정한다. 이미지 빌드가 저장소 토큰을 `RUN --mount=type=secret`으로 넘기면서 빈 `/run/secrets` 폴더를 이미지 층에 남기기 때문이다. 안에 무엇이 있거나 안을 볼 수 없으면 실패다.
 - 개발 PC의 로컬 시험 관문에서 돌리면 밖으로 연결되므로 연결 항목이 실패로 나온다. 그것은 정상이다. 판정은 실서버(Cloud Run)에서 낸 결과만 본다.
 - 이 확인은 **게임 서버가 실행되는 동안**의 격리만 본다. 빌드 때의 격리(2-5절)와 관문이 막는 것(브라우저가 게임 서버의 내부 경로에 닿지 못하는 것)은 따로다.
-- 이 게임은 2026-11-20에 만들었고 실서버에서는 아직 돌려 보지 않았다.
+
+**2026-11-29 실서버 결과 (버전 1.0.0으로 실행, 통과로 판정)**
+- 실행 환경 Cloud Run. 밖으로 TCP 3건·HTTPS 1건 모두 막힘(시간 초과). 환경 변수 이름 12개 중 비밀값처럼 보이는 이름 없음. `.config/gcloud` 없음.
+- 1.0.0은 두 줄을 실패로 냈다. 둘 다 실제 구멍이 아니어서 1.1.0에서 판정을 고쳤다.
+  - 1번 토큰: 받아졌다(길이만 표시). 6번의 세 명령 결과가 기대와 같았다(프로젝트 역할 없음, 리소스 권한 없음, 계정 자신의 정책은 `tg-server-game-ops`의 `serviceAccountUser` 하나).
+  - 7.1번 `/var/run/secrets`: 있었다. 확인 게임과 edu-runner 이미지의 층을 읽어 보니 마지막 층(`RUN --mount=type=secret` 층)에 빈 `run/secrets` 폴더만 있고 파일은 없었다. `/root/.npmrc`도 남아 있지 않았다.
 
 ---
 
