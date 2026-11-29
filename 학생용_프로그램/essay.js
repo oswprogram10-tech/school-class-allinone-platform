@@ -1725,7 +1725,6 @@ function drawCoteacherForm(host,room,grants,grant){
   SUBJECT_OPTIONS.forEach(name=>{subjectChecks[name]=field(subjectBox,name,'coteacherSubject','','checkbox');subjectChecks[name].value=name;});
   form.append(subjectBox);
   const expires=field(form,'종료일 (선택)','coteacherExpires','','date');
-  const labelOf=key=>(bundles.find(b=>b.key===key)||{}).label;
   const syncBundle=()=>{
     const chosen=bundles.find(b=>b.key===bundle.value)||bundles[0];
     checkBox.hidden=chosen.key!=='custom';
@@ -3947,7 +3946,6 @@ async function problemView(parent) {
         return;
       }
       qtypeBox.hidden = false;
-      const typeLabel = fields.question_type.options?.[fields.question_type.selectedIndex]?.text || fields.question_type.value || type;
       const defaultScore = (type === 'matching' ? ((currentConfig.pairs?.length || 2) * (currentConfig.points_per_pair || 2)) : 5);
       const initialPoints = Number(currentConfig.max_score ?? currentConfig.points ?? defaultScore);
       currentConfig.max_score = initialPoints;
