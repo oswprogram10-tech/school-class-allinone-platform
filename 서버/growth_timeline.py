@@ -3,9 +3,7 @@
 Consolidates evidence from essay answers, observations, inquiry reflections,
 team products, game activities, and general tasks into a unified, privacy-respecting timeline.
 """
-from datetime import datetime, timezone
 import json
-import re
 from typing import Any, Dict, List, Optional
 
 KNOWN_GAMES = {
