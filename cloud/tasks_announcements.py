@@ -55,6 +55,15 @@ def _parse_iso_date(value):
         raise IdentityError("시간대가 포함된 날짜가 필요합니다.", 400, "INVALID_REQUEST")
 
 
+def _student_sort_key(x):
+    """학생 번호, 이름 순 정렬 키."""
+    try:
+        num = int(x.get("student_number") or 9999)
+    except ValueError:
+        num = 9999
+    return (num, str(x.get("student_name") or ""))
+
+
 class TasksAnnouncementsService:
     """Manages General Tasks (일반 과제) and Announcements (알림장) in Cloud Firestore."""
 
@@ -386,14 +395,7 @@ class TasksAnnouncementsService:
             rec["student_number"] = mem_data.get("number", "")
             records.append(rec)
 
-        def sort_key(x):
-            try:
-                num = int(x.get("student_number") or 9999)
-            except ValueError:
-                num = 9999
-            return (num, str(x.get("student_name") or ""))
-
-        records.sort(key=sort_key)
+        records.sort(key=_student_sort_key)
         return {
             "task": {
                 "id": task["id"],
@@ -998,14 +1000,7 @@ class TasksAnnouncementsService:
                 "is_current_version": ack_v == ann.get("version", 1),
             })
 
-        def sort_key(x):
-            try:
-                num = int(x.get("student_number") or 9999)
-            except ValueError:
-                num = 9999
-            return (num, str(x.get("student_name") or ""))
-
-        reads.sort(key=sort_key)
+        reads.sort(key=_student_sort_key)
         return {
             "announcement": {
                 "id": ann["id"],
