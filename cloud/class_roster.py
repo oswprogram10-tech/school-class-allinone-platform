@@ -10,8 +10,9 @@ The service guard mixins below were moved unchanged from methods that were
 copied verbatim into several service classes: _audit (ai_tutoring,
 class_focus_mode, class_showcase, interactive_materials, class_point_store,
 seating_chart, wellbeing), the teacher/student guards of ai_tutoring,
-class_focus_mode, class_showcase and interactive_materials, and the class
-guards of class_point_store, seating_chart and wellbeing. Each service keeps
+class_focus_mode, class_showcase and interactive_materials, the class
+guards of class_point_store and seating_chart, and the student/member guards
+those two share with wellbeing. Each service keeps
 its own differing variants (other defaults, other error codes) as overrides.
 """
 import uuid
@@ -95,8 +96,24 @@ class TeacherStudentGuardMixin(ServiceAuditMixin):
         return class_id
 
 
-class ClassRosterGuardMixin(ServiceAuditMixin):
-    """CLASS_ACCESS_DENIED class guards (needs self.db, self.identity)."""
+class ClassMemberGuardMixin(ServiceAuditMixin):
+    """CLASS_ACCESS_DENIED student/member guards (needs self.db, self.identity)."""
+
+    def _student_class(self, actor, class_id):
+        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
+            raise IdentityError("학생 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
+        class_id = _safe_id(class_id, "학급")
+        self.identity.authorize_student_class(actor["id"], class_id)
+        return class_id
+
+    def _member_ok(self, class_id, student_id, tx=None):
+        ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
+        snap = ref.get(transaction=tx) if tx is not None else ref.get()
+        return snap.exists and (snap.to_dict() or {}).get("active") is True
+
+
+class ClassRosterGuardMixin(ClassMemberGuardMixin):
+    """CLASS_ACCESS_DENIED teacher/class guards on top of the member guards."""
 
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
@@ -112,18 +129,6 @@ class ClassRosterGuardMixin(ServiceAuditMixin):
         room = self.identity.authorize_teacher_class(uid, class_id, action=action, roster=True)
         return class_id, room or {}
 
-    def _student_class(self, actor, class_id):
-        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
-            raise IdentityError("학생 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        class_id = _safe_id(class_id, "학급")
-        self.identity.authorize_student_class(actor["id"], class_id)
-        return class_id
-
     def _class_name(self, class_id):
         snap = self.db.collection("classes").document(class_id).get()
         return (snap.to_dict() or {}).get("name", "") if snap.exists else ""
-
-    def _member_ok(self, class_id, student_id, tx=None):
-        ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
-        snap = ref.get(transaction=tx) if tx is not None else ref.get()
-        return snap.exists and (snap.to_dict() or {}).get("active") is True

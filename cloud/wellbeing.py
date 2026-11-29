@@ -19,7 +19,7 @@ Privacy contract
 import re
 from datetime import date, datetime, timedelta, timezone
 
-from .class_roster import ClassRosterGuardMixin
+from .class_roster import ClassMemberGuardMixin
 from .identity import IdentityError, _email_key, _timestamp
 from .learning_common import iso as _iso
 from .learning_common import safe_id as _safe_id
@@ -146,7 +146,7 @@ def _doc_id(value, label, limit=400):
     return value
 
 
-class WellbeingService(ClassRosterGuardMixin):
+class WellbeingService(ClassMemberGuardMixin):
     """Minimal, teacher-controlled emotional check-in and support records."""
 
     def __init__(self, identity_service):
