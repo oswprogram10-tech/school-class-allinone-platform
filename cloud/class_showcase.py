@@ -22,7 +22,6 @@ import base64
 import binascii
 import hashlib
 import json
-import copy
 import re
 import threading
 import uuid

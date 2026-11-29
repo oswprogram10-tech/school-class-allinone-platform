@@ -3,12 +3,10 @@
 Consolidates evidence from evaluations, observations, inquiry activities,
 game events, and general tasks into a unified, privacy-respecting timeline.
 """
-from datetime import datetime, timezone
-import re
 from typing import Any, Dict, List, Optional
 
 from .identity import IdentityError, grant_is_active
-from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from .learning_common import iso as _iso, safe_id as _safe_id
 
 KNOWN_GAMES = {
     "question-quiz": ("공통 문항 퀴즈", "학습활동"),

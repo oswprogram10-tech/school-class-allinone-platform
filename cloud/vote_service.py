@@ -12,7 +12,7 @@ import secrets
 import threading
 import uuid
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
 
 _VOTE_LOCK = threading.Lock()
