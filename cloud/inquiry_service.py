@@ -24,7 +24,7 @@ import uuid
 
 from .identity import IdentityError
 from .inquiry_file_validation import InquiryFileValidationMixin
-from .jigsaw_inquiry import JigsawInquiryMixin
+from .jigsaw_inquiry import JigsawInquiryMixin, _clean_text_jigsaw
 
 
 GROUP_COLORS = [
@@ -55,14 +55,7 @@ def _ident() -> str:
     return uuid.uuid4().hex
 
 
-def _clean_text(value: Any, name: str, limit: int = 5000, required: bool = True) -> str:
-    if value is None:
-        if not required:
-            return ""
-        raise IdentityError(f"{name}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
-        raise IdentityError(f"{name}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    return value.strip()
+_clean_text = _clean_text_jigsaw  # same validator as the jigsaw module (identical body)
 
 
 def _generate_entry_code() -> str:
