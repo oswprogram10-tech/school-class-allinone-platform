@@ -2965,16 +2965,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     def _publish_author_metadata(self, payload, teacher_id, now):
         return problem_packages.publish_author_metadata(payload, teacher_id, now)
 
-    def publish_problem_share(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
-            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
-
-        if any(payload.get(key) is not None for key in
-               ("confirmed_metadata", "reviewer_id", "reviewed_by")):
-            raise IdentityError("검토자 확인 정보는 게시자가 입력할 수 없습니다.",
-                                403, "REVIEWER_METADATA_FORBIDDEN")
-
+    @staticmethod
+    def _share_problem_ids(payload):
+        """Validate and normalise the problem id list of a share request (publish_problem_share)."""
         raw_ids = payload.get("problem_ids")
         if raw_ids is None:
             raw_ids = [payload.get("problem_id")]
@@ -2983,30 +2976,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 or len(set(raw_ids)) != len(raw_ids)):
             raise IdentityError("서로 다른 문제를 1~30개 선택해 주세요.", 400, "INVALID_PROBLEM_BUNDLE")
         problem_ids = [_safe_id(value, "문제 ID") for value in raw_ids]
-        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
-                    for problem_id in problem_ids]
-        if len(packages) == 1:
-            package = packages[0]
-        else:
-            package = problem_packages.build_problem_bundle(payload.get("title"), packages)
-        preview = self.preview_problem_package(actor, package)
-        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
-            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+        return problem_ids
 
-        content_hash = package["manifest"]["sha256"]
-        source_key = ":".join(problem_ids)
-        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
-        ref = self.db.collection("problemShares").document(share_id)
-        existing_snap = ref.get()
-        existing = existing_snap.to_dict() if existing_snap.exists else {}
-        if existing and existing.get("owner_id") != teacher_id:
-            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
-        if existing and existing.get("content_sha256") != content_hash:
-            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
-        if existing and existing.get("status") not in {"published", "withdrawn"}:
-            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
-
-        share_description = _text(payload.get("description"), "공유 설명", 500) if payload.get("description") else ""
+    @staticmethod
+    def _share_tags(payload):
+        """Validate and normalise the share tags (publish_problem_share)."""
         raw_tags = payload.get("tags")
         if raw_tags is None:
             raw_tags = []
@@ -3014,35 +2988,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 or any(not isinstance(tag, str) or not tag.strip() or len(tag.strip()) > 30 for tag in raw_tags)):
             raise IdentityError("태그는 30자 이하 문자열 10개까지 입력할 수 있습니다.", 400, "INVALID_REQUEST")
         share_tags = [_text(tag, "태그", 30) for tag in raw_tags]
-        author_metadata = self._publish_author_metadata(payload, teacher_id, datetime.now(timezone.utc))
-        problem_data = [item["problem"] for item in packages]
-        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
-        created_snapshot_ids = []
-        if not existing:
-            refs_by_problem = []
-            try:
-                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
-                    refs = self._snapshot_problem_attachments(
-                        teacher_id, problem_id, share_id, item.get("attachments", []))
-                    # Firestore rejects arrays directly containing arrays,
-                    # including [[]] for a problem without attachments.
-                    refs_by_problem.append({"attachments": [
-                        {"id": row["id"], "owner_id": teacher_id,
-                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
-                    created_snapshot_ids.extend(row["id"] for row in refs)
-            except Exception:
-                for attachment_id in created_snapshot_ids:
-                    self.db.collection("attachments").document(attachment_id).delete()
-                    bucket = getattr(self.materials, "bucket", None)
-                    if bucket is not None:
-                        bucket.blob(f"attachments/{attachment_id}").delete()
-                    else:
-                        getattr(self.materials, "blobs", {}).pop(attachment_id, None)
-                raise
-        elif len(refs_by_problem) != len(problem_ids):
-            refs_by_problem = [{"attachments": []} for _ in problem_ids]
-        now = datetime.now(timezone.utc)
-        first_problem = problem_data[0]
+        return share_tags
+
+    @staticmethod
+    def _problem_share_record(share_id, teacher_id, problem_ids, first_problem, preview, content_hash,
+                              package, refs_by_problem, now, share_description, share_tags,
+                              author_metadata, existing):
+        """Build the new problemShares document (publish_problem_share)."""
         record = {
             "id": share_id,
             "owner_id": teacher_id,
@@ -3082,6 +3034,81 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 preview.get("subject", ""), first_problem.get("grade_band", first_problem.get("grade", "")),
                 first_problem.get("unit", ""), share_tags),
         }
+        return record
+
+    def _discard_share_snapshot_attachments(self, created_snapshot_ids):
+        """Delete attachment snapshots created for a share that was not stored (publish_problem_share)."""
+        for attachment_id in created_snapshot_ids:
+            self.db.collection("attachments").document(attachment_id).delete()
+            bucket = getattr(self.materials, "bucket", None)
+            if bucket is not None:
+                bucket.blob(f"attachments/{attachment_id}").delete()
+            else:
+                getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+
+    def publish_problem_share(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
+            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
+
+        if any(payload.get(key) is not None for key in
+               ("confirmed_metadata", "reviewer_id", "reviewed_by")):
+            raise IdentityError("검토자 확인 정보는 게시자가 입력할 수 없습니다.",
+                                403, "REVIEWER_METADATA_FORBIDDEN")
+
+        problem_ids = self._share_problem_ids(payload)
+        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
+                    for problem_id in problem_ids]
+        if len(packages) == 1:
+            package = packages[0]
+        else:
+            package = problem_packages.build_problem_bundle(payload.get("title"), packages)
+        preview = self.preview_problem_package(actor, package)
+        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
+            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+
+        content_hash = package["manifest"]["sha256"]
+        source_key = ":".join(problem_ids)
+        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
+        ref = self.db.collection("problemShares").document(share_id)
+        existing_snap = ref.get()
+        existing = existing_snap.to_dict() if existing_snap.exists else {}
+        if existing and existing.get("owner_id") != teacher_id:
+            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
+        if existing and existing.get("content_sha256") != content_hash:
+            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
+        if existing and existing.get("status") not in {"published", "withdrawn"}:
+            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
+
+        share_description = _text(payload.get("description"), "공유 설명", 500) if payload.get("description") else ""
+        share_tags = self._share_tags(payload)
+        author_metadata = self._publish_author_metadata(payload, teacher_id, datetime.now(timezone.utc))
+        problem_data = [item["problem"] for item in packages]
+        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
+        created_snapshot_ids = []
+        if not existing:
+            refs_by_problem = []
+            try:
+                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
+                    refs = self._snapshot_problem_attachments(
+                        teacher_id, problem_id, share_id, item.get("attachments", []))
+                    # Firestore rejects arrays directly containing arrays,
+                    # including [[]] for a problem without attachments.
+                    refs_by_problem.append({"attachments": [
+                        {"id": row["id"], "owner_id": teacher_id,
+                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
+                    created_snapshot_ids.extend(row["id"] for row in refs)
+            except Exception:
+                self._discard_share_snapshot_attachments(created_snapshot_ids)
+                raise
+        elif len(refs_by_problem) != len(problem_ids):
+            refs_by_problem = [{"attachments": []} for _ in problem_ids]
+        now = datetime.now(timezone.utc)
+        first_problem = problem_data[0]
+        record = self._problem_share_record(
+            share_id, teacher_id, problem_ids, first_problem, preview, content_hash,
+            package, refs_by_problem, now, share_description, share_tags,
+            author_metadata, existing)
         if existing:
             # Re-publication refreshes availability and the share metadata the
             # publisher just confirmed; the package snapshot and content hash
@@ -3114,13 +3141,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if (concurrent and concurrent.get("owner_id") == teacher_id
                         and concurrent.get("content_sha256") == content_hash
                         and concurrent.get("status") == "published"):
-                    for attachment_id in created_snapshot_ids:
-                        self.db.collection("attachments").document(attachment_id).delete()
-                        bucket = getattr(self.materials, "bucket", None)
-                        if bucket is not None:
-                            bucket.blob(f"attachments/{attachment_id}").delete()
-                        else:
-                            getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+                    self._discard_share_snapshot_attachments(created_snapshot_ids)
                     return {"id": share_id, "status": "published", "title": concurrent.get("title", preview["title"]), "already_published": True}
                 raise
         self._create_audit(teacher_id, "problem_share_publish", "problem_share", share_id,
