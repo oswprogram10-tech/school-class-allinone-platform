@@ -1128,14 +1128,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         results.sort(key=lambda item: str(item.get("updated_at") or ""))
         return results
 
-    def save_class_grant(self, actor, payload):
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self._require_class_owner(actor, class_id)
-
-        login = _text(payload.get("login"), "공동 교사 로그인 ID", 254).casefold()
-        actions = payload.get("actions")
-        subjects = payload.get("subjects", [])
-
+    @staticmethod
+    def _validate_grant_scope(actions, subjects):
+        """Validate the grant actions/subjects and return the cleaned subject list (save_class_grant)."""
         if (not isinstance(actions, list) or not actions
                 or any(not isinstance(x, str) or x not in CLASS_ACTIONS for x in actions)
                 or "read" not in actions
@@ -1146,7 +1141,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         clean_subjects = sorted(set(x.strip() for x in subjects))
         if clean_subjects and "game" in actions:
             raise IdentityError("게임 관리 권한은 교과 한정 권한과 함께 부여할 수 없습니다.", 400, "INVALID_REQUEST")
+        return clean_subjects
 
+    @staticmethod
+    def _parse_grant_expires(payload):
+        """Parse the optional grant end date; it must lie in the future (save_class_grant)."""
         expires_val = payload.get("expires")
         expires_dt = None
         if expires_val:
@@ -1159,8 +1158,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     raise IdentityError("권한 종료일 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
             if expires_dt and expires_dt.timestamp() <= time.time():
                 raise IdentityError("권한 종료일은 현재 이후여야 합니다.", 400, "INVALID_REQUEST")
+        return expires_dt
 
-        # Resolve target teacher by login
+    def _resolve_grant_teacher(self, login):
+        """Find the active teacher id for a login or e-mail, or None (save_class_grant)."""
         target_teacher_id = None
         email_key = _email_key(login)
         email_snap = self.db.collection("teacherEmails").document(email_key).get()
@@ -1179,6 +1180,22 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if t_doc.get("active") is True:
                     target_teacher_id = t_snap.id
                     break
+        return target_teacher_id
+
+    def save_class_grant(self, actor, payload):
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self._require_class_owner(actor, class_id)
+
+        login = _text(payload.get("login"), "공동 교사 로그인 ID", 254).casefold()
+        actions = payload.get("actions")
+        subjects = payload.get("subjects", [])
+
+        clean_subjects = self._validate_grant_scope(actions, subjects)
+
+        expires_dt = self._parse_grant_expires(payload)
+
+        # Resolve target teacher by login
+        target_teacher_id = self._resolve_grant_teacher(login)
 
         if not target_teacher_id or target_teacher_id == actor["id"]:
             raise IdentityError("다른 활성 교사 계정을 지정해 주세요.", 400, "INVALID_REQUEST")
@@ -1762,67 +1779,51 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "limits": limits,
         }
 
-    def save_class_schedule(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-        kind = payload.get("kind")
-        if kind not in SCHEDULE_KINDS:
-            raise IdentityError("일정 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-        title = _text(payload.get("title"), "일정 제목", SCHEDULE_TITLE_LIMIT)
-        notes = payload.get("notes") or ""
-        if not isinstance(notes, str) or len(notes) > SCHEDULE_NOTE_LIMIT:
-            raise IdentityError("일정 메모를 확인해 주세요.", 400, "INVALID_REQUEST")
-        entry_id = (payload.get("id") or "").strip() or None
-        if entry_id is not None:
-            entry_id = _safe_id(entry_id, "일정")
+    def _schedule_academic_fields(self, payload):
+        """Validate an academic entry; returns (academic_type, starts_on, ends_on) (save_class_schedule)."""
+        academic_type = payload.get("academic_type")
+        if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
+            raise IdentityError("학사 일정의 세부 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+        first_day = self._schedule_day(payload.get("starts_on"), "시작 날짜", True)
+        last_day = self._schedule_day(payload.get("ends_on"), "끝 날짜") or first_day
+        if last_day < first_day:
+            raise IdentityError("끝 날짜는 시작 날짜와 같거나 이후여야 합니다.", 400, "INVALID_REQUEST")
+        if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
+            raise IdentityError(f"학사 일정은 최대 {SCHEDULE_ACADEMIC_MAX_DAYS}일까지 넣을 수 있습니다.", 400, "INVALID_REQUEST")
+        starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
+        return academic_type, starts_on, ends_on
 
-        weekday = period = None
-        start_time = end_time = starts_at = ends_at = activity_id = None
-        academic_type = starts_on = ends_on = None
-        if kind == "academic":
-            academic_type = payload.get("academic_type")
-            if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
-                raise IdentityError("학사 일정의 세부 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-            first_day = self._schedule_day(payload.get("starts_on"), "시작 날짜", True)
-            last_day = self._schedule_day(payload.get("ends_on"), "끝 날짜") or first_day
-            if last_day < first_day:
-                raise IdentityError("끝 날짜는 시작 날짜와 같거나 이후여야 합니다.", 400, "INVALID_REQUEST")
-            if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
-                raise IdentityError(f"학사 일정은 최대 {SCHEDULE_ACADEMIC_MAX_DAYS}일까지 넣을 수 있습니다.", 400, "INVALID_REQUEST")
-            starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
-        elif kind == "timetable":
-            if type(payload.get("weekday")) is not int or not 1 <= payload["weekday"] <= 7:
-                raise IdentityError("요일을 월요일부터 일요일 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-            if type(payload.get("period")) is not int or not 1 <= payload["period"] <= SCHEDULE_MAX_PERIOD:
-                raise IdentityError(f"교시를 1~{SCHEDULE_MAX_PERIOD} 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-            weekday, period = payload["weekday"], payload["period"]
-            start_time = self._schedule_clock(payload.get("start_time"), "시작 시각")
-            end_time = self._schedule_clock(payload.get("end_time"), "종료 시각")
-            if (start_time is None) != (end_time is None):
-                raise IdentityError("시간표 시작과 종료 시각을 함께 입력해 주세요.", 400, "INVALID_REQUEST")
-            if start_time and end_time <= start_time:
-                raise IdentityError("종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
-            activity_id = (payload.get("activity_id") or "").strip()[:128] or None
-        else:
-            starts_at = self._schedule_timestamp(payload.get("starts_at"), "일정 시작 시각", True)
-            ends_at = self._schedule_timestamp(payload.get("ends_at"), "일정 종료 시각")
-            if ends_at and ends_at <= starts_at:
-                raise IdentityError("일정 종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
-            raw_activity = payload.get("activity_id")
-            if raw_activity is not None and not isinstance(raw_activity, str):
-                raise IdentityError("연결 활동 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
-            activity_id = (raw_activity or "").strip()[:128] or None
+    def _schedule_timetable_fields(self, payload):
+        """Validate a timetable entry; returns (weekday, period, start_time, end_time, activity_id) (save_class_schedule)."""
+        if type(payload.get("weekday")) is not int or not 1 <= payload["weekday"] <= 7:
+            raise IdentityError("요일을 월요일부터 일요일 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
+        if type(payload.get("period")) is not int or not 1 <= payload["period"] <= SCHEDULE_MAX_PERIOD:
+            raise IdentityError(f"교시를 1~{SCHEDULE_MAX_PERIOD} 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
+        weekday, period = payload["weekday"], payload["period"]
+        start_time = self._schedule_clock(payload.get("start_time"), "시작 시각")
+        end_time = self._schedule_clock(payload.get("end_time"), "종료 시각")
+        if (start_time is None) != (end_time is None):
+            raise IdentityError("시간표 시작과 종료 시각을 함께 입력해 주세요.", 400, "INVALID_REQUEST")
+        if start_time and end_time <= start_time:
+            raise IdentityError("종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
+        activity_id = (payload.get("activity_id") or "").strip()[:128] or None
+        return weekday, period, start_time, end_time, activity_id
 
-        now = datetime.now(timezone.utc)
-        collection = self.db.collection("classScheduleEntries")
-        existing = collection.document(entry_id).get() if entry_id else None
-        existing_data = existing.to_dict() if existing and existing.exists else None
-        if entry_id and not existing_data:
-            raise IdentityError("수정할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
-        if existing_data and existing_data.get("class_id") != class_id:
-            raise IdentityError("일정의 학급을 변경할 수 없습니다.", 409, "CONFLICT")
+    def _schedule_event_fields(self, payload):
+        """Validate a timed entry; returns (starts_at, ends_at, activity_id) (save_class_schedule)."""
+        starts_at = self._schedule_timestamp(payload.get("starts_at"), "일정 시작 시각", True)
+        ends_at = self._schedule_timestamp(payload.get("ends_at"), "일정 종료 시각")
+        if ends_at and ends_at <= starts_at:
+            raise IdentityError("일정 종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
+        raw_activity = payload.get("activity_id")
+        if raw_activity is not None and not isinstance(raw_activity, str):
+            raise IdentityError("연결 활동 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
+        activity_id = (raw_activity or "").strip()[:128] or None
+        return starts_at, ends_at, activity_id
+
+    def _check_schedule_duplicate(self, collection, class_id, kind, entry_id, title, academic_type,
+                                  starts_on, weekday, period, starts_at, activity_id):
+        """Refuse an entry that duplicates an existing one in the class (save_class_schedule)."""
         if kind == "academic":
             for snap in (collection.where("class_id", "==", class_id)
                          .where("kind", "==", "academic").stream()):
@@ -1847,6 +1848,44 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if (activity_id and data.get("activity_id") == activity_id) or (
                         not activity_id and data.get("title") == title):
                     raise IdentityError("같은 시각에 동일한 일정이 이미 있습니다.", 409, "CONFLICT")
+
+    def save_class_schedule(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        uid = self._teacher_uid(actor)
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self.identity.authorize_teacher_class(uid, class_id, action="assign")
+        kind = payload.get("kind")
+        if kind not in SCHEDULE_KINDS:
+            raise IdentityError("일정 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+        title = _text(payload.get("title"), "일정 제목", SCHEDULE_TITLE_LIMIT)
+        notes = payload.get("notes") or ""
+        if not isinstance(notes, str) or len(notes) > SCHEDULE_NOTE_LIMIT:
+            raise IdentityError("일정 메모를 확인해 주세요.", 400, "INVALID_REQUEST")
+        entry_id = (payload.get("id") or "").strip() or None
+        if entry_id is not None:
+            entry_id = _safe_id(entry_id, "일정")
+
+        weekday = period = None
+        start_time = end_time = starts_at = ends_at = activity_id = None
+        academic_type = starts_on = ends_on = None
+        if kind == "academic":
+            academic_type, starts_on, ends_on = self._schedule_academic_fields(payload)
+        elif kind == "timetable":
+            weekday, period, start_time, end_time, activity_id = self._schedule_timetable_fields(payload)
+        else:
+            starts_at, ends_at, activity_id = self._schedule_event_fields(payload)
+
+        now = datetime.now(timezone.utc)
+        collection = self.db.collection("classScheduleEntries")
+        existing = collection.document(entry_id).get() if entry_id else None
+        existing_data = existing.to_dict() if existing and existing.exists else None
+        if entry_id and not existing_data:
+            raise IdentityError("수정할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
+        if existing_data and existing_data.get("class_id") != class_id:
+            raise IdentityError("일정의 학급을 변경할 수 없습니다.", 409, "CONFLICT")
+        self._check_schedule_duplicate(
+            collection, class_id, kind, entry_id, title, academic_type,
+            starts_on, weekday, period, starts_at, activity_id)
         saved_id = entry_id or uuid.uuid4().hex
         record = {
             "class_id": class_id,
@@ -5085,16 +5124,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             units.append(out_unit)
         return units, errors
 
-    def publish_course(self, actor, payload):
-        """Publish a lesson plan to one class, reusing already-created artifacts.
-
-        The offering keeps references only. Assignments, inquiry clones and game
-        reflections are created through the existing services, and a repeated
-        request with the same ``run_key`` returns the stored result.
-        """
-        teacher_id = self._teacher(actor)
-        template_id = _text(payload.get("id"), "수업 ID", 128)
-        class_id = _text(payload.get("class_id"), "학급 ID", 128)
+    @staticmethod
+    def _course_publish_window(payload):
+        """Validate the run key and start/due times; returns (run_key, starts_at, due_at) (publish_course)."""
         run_key = str(payload.get("run_key") or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", run_key):
             raise IdentityError("공개 요청 키를 확인해 주세요.", 400, "INVALID_RUN_KEY")
@@ -5106,6 +5138,39 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
             if _instant(starts_at) >= _instant(due_at):
                 raise IdentityError("마감은 시작 시간 이후여야 합니다.", 400, "INVALID_REQUEST")
+        return run_key, starts_at, due_at
+
+    @staticmethod
+    def _course_offering_stored(template, units, artifacts, status, errors, starts_at, due_at, now):
+        """The offering fields written after a publish run (publish_course)."""
+        stored = {
+            "title": template.get("title", ""),
+            "subject": template.get("subject", ""),
+            "grade_band": template.get("grade_band", ""),
+            "overview": template.get("overview", ""),
+            "template_revision": int(template.get("revision") or 1),
+            "units": units,
+            "artifacts": artifacts,
+            "status": status,
+            "errors": errors,
+            "starts_at": starts_at,
+            "due_at": due_at,
+            "published_at": now,
+            "updated_at": datetime.now(timezone.utc),
+        }
+        return stored
+
+    def publish_course(self, actor, payload):
+        """Publish a lesson plan to one class, reusing already-created artifacts.
+
+        The offering keeps references only. Assignments, inquiry clones and game
+        reflections are created through the existing services, and a repeated
+        request with the same ``run_key`` returns the stored result.
+        """
+        teacher_id = self._teacher(actor)
+        template_id = _text(payload.get("id"), "수업 ID", 128)
+        class_id = _text(payload.get("class_id"), "학급 ID", 128)
+        run_key, starts_at, due_at = self._course_publish_window(payload)
 
         template = self.get_lesson_template(actor, template_id)
         if not template.get("units"):
@@ -5171,21 +5236,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             raise
 
         status = "published" if not errors else "partial"
-        stored = {
-            "title": template.get("title", ""),
-            "subject": template.get("subject", ""),
-            "grade_band": template.get("grade_band", ""),
-            "overview": template.get("overview", ""),
-            "template_revision": int(template.get("revision") or 1),
-            "units": units,
-            "artifacts": artifacts,
-            "status": status,
-            "errors": errors,
-            "starts_at": starts_at,
-            "due_at": due_at,
-            "published_at": now,
-            "updated_at": datetime.now(timezone.utc),
-        }
+        stored = self._course_offering_stored(
+            template, units, artifacts, status, errors, starts_at, due_at, now)
         offering_ref.update(stored)
         self._create_audit(teacher_id, "course_publish", "lesson_template", template_id,
                            {"offering_id": offering_id, "class_id": class_id,
