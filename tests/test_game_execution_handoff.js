@@ -57,6 +57,18 @@ test('server game launch page sends its origin so the gateway origin check can p
   assert.match(entry, /history\.replaceState\(null, '', window\.location\.pathname\)/);
 });
 
+test('engine launch pages send their origin so the /engine-launch origin check can pass', () => {
+  // Same Origin rule as above: the bundled-engine launch is a cross-origin form POST to /engine-launch,
+  // which games_runtime.js refuses unless Origin is the Hosting origin.
+  const runtime = read('cloud/games_runtime.js');
+  assert.match(runtime, /req\.url==='\/engine-launch'[\s\S]{0,200}req\.headers\.origin!==hostingOrigin/);
+  for (const [page, script] of [['cloud/site/cloud-games.html', 'cloud/site/cloud-games.js'], ['cloud/site/game-entry.html', 'cloud/site/game-entry.js']]) {
+    assert.match(read(page), /<meta name="referrer" content="strict-origin">/, page);
+    assert.match(read(script), /engine-ticket/, script);
+  }
+  assert.match(read('cloud/site/cloud-games.js'), /form\.method='POST'/);
+});
+
 test('uploaded static games are entered through a content grant after join', () => {
   const source = read('cloud/site/game-entry.js');
   const join = source.indexOf("'/join'");
