@@ -2595,11 +2595,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     def choice_summary(self, problem, raw, members):
         return learning_analysis.choice_summary(problem, raw, members)
 
-    def get_statistics(self, actor, class_id, since=None, until=None):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
-
+    @staticmethod
+    def _validate_statistics_range(since, until):
+        """Reject malformed or reversed since/until dates (get_statistics)."""
         for val in (since, until):
             if val:
                 try:
@@ -2610,13 +2608,45 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         if since and until and since > until:
             raise IdentityError("통계 시작일과 종료일을 확인해 주세요.", 400, "INVALID_REQUEST")
 
-        groups = {}
-        students = {}
+    def _statistics_active_members(self, class_id):
+        """Student ids with an active membership in the class (get_statistics)."""
         members = set()
         for member_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
             member = member_snap.to_dict() or {}
             if member.get("student_id") and (member.get("active") is True or member.get("status") == "active"):
                 members.add(member["student_id"])
+        return members
+
+    def _finalize_statistics_group(self, g, members):
+        """Fill one comparison group's aggregates in place; pops the private keys (get_statistics)."""
+        latest = {}
+        for r in sorted(g["records"], key=lambda item: (item["at"], item["version"])):
+            latest[r["student_id"]] = r
+        samples = list(latest.values())
+        g["sample_students"] = len(samples)
+        totals = [r["total"] for r in samples if r.get("total") is not None]
+        g["mean"] = sum(totals) / len(totals) if totals else None
+        g["levels"] = {lvl: sum(r.get("level") == lvl for r in samples)
+                      for lvl in ["매우 잘함", "잘함", "보통", "노력 필요"]}
+        g["criterion_means"] = {
+            r.get("id"): sum(x.get("scores", {}).get(r.get("id"), 0) for x in samples) / len(samples)
+            for r in g["rubrics"]
+        } if g["mode"] == "score" and samples else {}
+        problem = g.pop("_problem")
+        raw = g.pop("_choices")
+        g["choices"] = self.choice_summary(problem, raw, members)
+        g["choices"]["version_key"] = g["version_key"]
+
+    def get_statistics(self, actor, class_id, since=None, until=None):
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
+
+        self._validate_statistics_range(since, until)
+
+        groups = {}
+        students = {}
+        members = self._statistics_active_members(class_id)
         assignments_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
 
         for a_snap in assignments_stream:
@@ -2733,23 +2763,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     })
 
         for g in groups.values():
-            latest = {}
-            for r in sorted(g["records"], key=lambda item: (item["at"], item["version"])):
-                latest[r["student_id"]] = r
-            samples = list(latest.values())
-            g["sample_students"] = len(samples)
-            totals = [r["total"] for r in samples if r.get("total") is not None]
-            g["mean"] = sum(totals) / len(totals) if totals else None
-            g["levels"] = {lvl: sum(r.get("level") == lvl for r in samples)
-                          for lvl in ["매우 잘함", "잘함", "보통", "노력 필요"]}
-            g["criterion_means"] = {
-                r.get("id"): sum(x.get("scores", {}).get(r.get("id"), 0) for x in samples) / len(samples)
-                for r in g["rubrics"]
-            } if g["mode"] == "score" and samples else {}
-            problem = g.pop("_problem")
-            raw = g.pop("_choices")
-            g["choices"] = self.choice_summary(problem, raw, members)
-            g["choices"]["version_key"] = g["version_key"]
+            self._finalize_statistics_group(g, members)
 
         return {
             "groups": list(groups.values()),
