@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Hosting sends Referrer-Policy: no-referrer, under which the cross-origin launch form POST carries
+       "Origin: null" and the gateway refuses it. strict-origin sends only the app origin (no path; the
+       ticket is never in the URL). -->
+  <meta name="referrer" content="strict-origin">
   <title>생각쑥쑥 · 서버형 게임 배움터</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
   <script defer src="/game-server-entry.js"></script>
