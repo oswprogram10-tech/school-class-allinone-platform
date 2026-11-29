@@ -11,7 +11,6 @@ import copy
 import difflib
 import hashlib
 import hmac
-import json
 import random
 import re
 import secrets
@@ -24,7 +23,7 @@ from .identity import IdentityError, _digest, _email_key, _timestamp, grant_is_a
 from .marketplace import search_blob_from_fields
 from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
-from .assessment_data import REVIEW_KEYS, _compute_state, _date
+from .assessment_data import _compute_state, _date
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .learning_peer_review import DEFAULT_PEER_ALIASES, PeerReviewMixin
 from .class_point_store import ClassPointStoreService
@@ -52,7 +51,6 @@ except ImportError:
     from class_focus_mode import ClassFocusModeService
 
 try:
-    from .question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from .qti_export import build_qti3_package
     from .migration import MigrationMixin
     from . import help_requests
@@ -66,7 +64,6 @@ try:
         PROBLEM_SHARE_MAX_ATTACHMENT_BYTES, canonical_json as _canonical_json,
     )
 except ImportError:
-    from question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from qti_export import build_qti3_package
     from migration import MigrationMixin
     import help_requests
@@ -328,7 +325,6 @@ COURSE_MAX_UNITS = 20
 COURSE_MAX_SESSIONS_PER_UNIT = 20
 COURSE_MAX_ITEMS_PER_SESSION = 30
 COURSE_ITEM_KINDS = frozenset({"assignment", "inquiry", "game", "material", "quest"})
-COURSE_PUBLISH_STALE_SECONDS = 600
 COURSE_PROGRESS_NOTICE = (
     "과제 제출 기록만 진도로 계산합니다. 탐구 활동·게임 화면을 열어 본 것은 "
     "완료나 성취로 계산하지 않습니다."
