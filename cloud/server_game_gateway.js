@@ -24,6 +24,14 @@ const AUTH_CACHE_MS = 3000;
 const AUTH_CACHE_MAX = 2000;
 // Cumulative limit for responses that are piped through unchanged (event streams are exempt).
 const MAX_PIPED_BYTES = 64 * 1024 * 1024;
+// Event streams get a comment line (":", ignored by EventSource) this often, only between events.
+// Cloud Run's front end does not pass a browser's disconnect on to an idle stream; the gateway
+// only learns of it when a write fails. Without this, a stream outlived its page by the full
+// 3600 s in the 2026-11-30 rehearsal and kept the game instance (and state saves) running.
+const STREAM_HEARTBEAT_MS = 15000;
+// True when the last bytes of an event stream end an event (a blank line), so a comment line
+// written now cannot land inside an event. Unclear endings answer false: no heartbeat then.
+function atEventBoundary(tail){return /\n\n$|\r\n\r\n$|\n\r\n$|\r\r$/.test(tail);}
 function flag(ui,key){return !!ui&&typeof ui==='object'&&Object.prototype.hasOwnProperty.call(ui,key)&&ui[key]===true;}
 function sandboxTokens(ui){return [BASE_SANDBOX,...UI_SANDBOX.filter(([key])=>flag(ui,key)).map(([,token])=>token)].join(' ');}
 function frameAllow(ui){return flag(ui,'fullscreen')?UI_FULLSCREEN_ATTRS:'';}
@@ -92,8 +100,15 @@ function shim(prefix, context, packs=[], kinds=[]) {
 function sharingKinds(ctx) {
   return ctx&&ctx.context&&ctx.context.role==='teacher'?library.approvedKinds(ctx.content_sharing):[];
 }
-function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}}) {
+function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}, streamHeartbeatMs=STREAM_HEARTBEAT_MS}) {
   const activeSockets=new Set();
+  function keepStreamAlive(r,res) {
+    if(!(streamHeartbeatMs>0))return;
+    let tail='\n\n'; // the start of a stream counts as a boundary
+    r.on('data',chunk=>{tail=(tail+Buffer.from(chunk).subarray(-4).toString('latin1')).slice(-4);});
+    const timer=setInterval(()=>{if(!res.writableEnded&&!res.destroyed&&atEventBoundary(tail))res.write(':\n\n');},streamHeartbeatMs);
+    res.on('close',()=>clearInterval(timer));
+  }
   function upstream(ctx) {
     const target = new URL(ctx.origin);
     if (target.username||target.password||target.pathname!=='/'||target.search||target.hash ||
@@ -279,7 +294,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
               else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
               res.writeHead(r.statusCode,h);res.end(value);
             });
-          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);
+          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);if(stream)keepStreamAlive(r,res);r.pipe(res);
             if(stream&&ctx.state&&!restoreNeeded){const done=stateSync.open(ctx);res.on('close',done);}}
           r.on('error',()=>error(res,502,'게임 응답을 받지 못했습니다.'));
           let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{stateSync.refresh(await recheck(req,target));}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);

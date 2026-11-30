@@ -302,6 +302,36 @@ test('event streams are exempt from the cumulative response limit; other piped r
   try{const big=await fetch(origin+pathOf(idA,session)+'/big',{headers:{origin:'null'}}),reader=big.body.getReader();for(;;){const {done,value}=await reader.read();if(done)break;got+=value.length;}}catch{cut=true;}
   assert.ok(cut||got<5000,'a non-stream response over the limit must be cut (got '+got+')');
 });
+// 2026-11-30 rehearsal: Cloud Run's front end kept an idle event stream open for 3600 s after the
+// page was gone. A comment line between events lets the gateway's write fail and the stream close.
+test('idle event streams get a comment line between events, never inside one',{timeout:20000},async t=>{
+  const session='s'.repeat(43);let runtimeRes;
+  const {origin}=await rig(t,{options:{streamHeartbeatMs:40},runtimeHandler:(req,res)=>{
+    if(req.url==='/sse'){res.writeHead(200,{'Content-Type':'text/event-stream'});res.write('data: 1\n\n');return;}
+    if(req.url==='/half'){runtimeRes=res;res.writeHead(200,{'Content-Type':'text/event-stream'});res.write('data: par');return;}
+    if(req.url==='/plain'){res.writeHead(200,{'Content-Type':'application/octet-stream'});res.write('x');return;}
+    res.writeHead(404);res.end();
+  }});
+  const readFor=async(path,ms)=>{
+    const ctrl=new AbortController(),r=await fetch(origin+pathOf(idA,session)+path,{headers:{origin:'null'},signal:ctrl.signal});
+    const reader=r.body.getReader(),decoder=new TextDecoder();let text='';
+    const stop=setTimeout(()=>ctrl.abort(),ms);
+    try{for(;;){const {done,value}=await reader.read();if(done)break;text+=decoder.decode(value,{stream:true});}}catch{}finally{clearTimeout(stop);}
+    return text;
+  };
+  const idle=await readFor('/sse',400);
+  assert.ok(idle.startsWith('data: 1\n\n'),idle);
+  assert.ok((idle.match(/^:\n\n/gm)||[]).length>=2,'an idle stream must get comment lines: '+JSON.stringify(idle));
+  // Mid-event: nothing is inserted until the event ends.
+  const half=readFor('/half',600);
+  await new Promise(r=>setTimeout(r,300));
+  runtimeRes.write('tial\n\n');
+  const text=await half;
+  assert.ok(text.startsWith('data: partial\n\n'),'no comment may land inside an event: '+JSON.stringify(text));
+  assert.ok(/data: partial\n\n(:\n\n)+$/.test(text),'comments resume after the event ends: '+JSON.stringify(text));
+  // Other piped responses are never touched.
+  assert.equal(await readFor('/plain',300),'x');
+});
 
 // ---------------------------------------------------------------- GAME-V3 state keeping
 // A small game server that implements the state contract, and an in-memory stand-in for
