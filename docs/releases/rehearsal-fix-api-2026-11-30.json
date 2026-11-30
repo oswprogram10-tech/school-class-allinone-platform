@@ -12,5 +12,17 @@
   "template_compared": "env (52 entries), container settings, service account, concurrency 250, timeout 3600 identical to 00214-tav; only the image changed",
   "steps": "source upload with gcloud storage cp (urllib upload of the 277 MiB tarball timed out twice), Cloud Build as in firebase_deploy.py build, gcloud run deploy --no-traffic --tag=rehearsalfix, then update-traffic 00216-ter=100",
   "checks": "tag URL and live URL gave the same status codes before the switch; after it traffic is 100% on 00216-ter and /api/essay/session answers 401 without a session",
-  "hosting": "docs/releases/rehearsal-fix-hosting-2026-11-30.json (version 3e87e73e, rollback 910d46fb)"
+  "hosting": "docs/releases/rehearsal-fix-hosting-2026-11-30.json (version 3e87e73e, rollback 910d46fb)",
+  "second_release": {
+    "what": "gateway ends each event stream after 5 minutes at an event boundary (the 15 s heartbeat had no effect)",
+    "source_commit": "da4cf265",
+    "build_id": "b7c11ab8-a006-4d5c-a376-903bc8fa90f5",
+    "build_source_sha256": "c06fb55647a749e7bc2d2bebec3c92f0e6133432f69cff83de35ca0f5b896623",
+    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:8f0128a8c2f2041be2c603c43c533b41328b5409e3e72ea9ec96122a71264769",
+    "revision": "think-grow-api-00218-buz",
+    "rollback_revision": "think-grow-api-00216-ter",
+    "traffic_switched_utc": "2026-11-30T07:13:41Z",
+    "template_compared": "identical to 00216-ter except the image",
+    "result": "gateway side works (streams end every 5 min); the game service side still keeps each ended stream until its own 3600 s timeout"
+  }
 }
