@@ -11,7 +11,10 @@ test('server-game tickets move through one-time sessionStorage, never the URL', 
   const consoleSource = read('cloud/site/cloud-games.js');
   const entrySource = read('cloud/site/game-entry.js');
   const serverEntry = read('cloud/site/game-server-entry.js');
-  for (const source of [consoleSource, entrySource]) {
+  // The student app's own game list ("학급 게임 참여") enters server games too (2026-11-30 rehearsal:
+  // it put the ticket in the hash, which game-server-entry never reads).
+  const learnerEntry = read('학생용_프로그램/game-entry.js');
+  for (const source of [consoleSource, entrySource, learnerEntry]) {
     assert.match(source, /sessionStorage\.setItem\('thinkgrow\.serverGameTicket'/);
     assert.doesNotMatch(source, /hash\s*=\s*new URLSearchParams\(\{\s*ticket/);
     assert.doesNotMatch(source, /[?&]ticket=/);
