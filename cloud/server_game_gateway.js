@@ -17,7 +17,7 @@ const UI_FULLSCREEN_ATTRS = ' allow="fullscreen" allowfullscreen';
 // Browsers never reach it.
 const PRIVATE_SEGMENT = '__thinkgrow';
 // Per-socket idle limit for proxied requests; matches the longest approved run
-// (resources.timeout_seconds 3600 for realtime transports).
+// (resources.timeout_seconds 3600 for WebSocket games; games with SSE stay at 300).
 const PROXY_IDLE_MS = 3600 * 1000;
 // Successful authorize results are reused for this long, per (session id, session value).
 const AUTH_CACHE_MS = 3000;
