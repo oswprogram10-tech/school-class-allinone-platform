@@ -154,16 +154,16 @@
     .showcase-wall-cover{width:100%;height:clamp(120px,22vw,220px);border-radius:16px;overflow:hidden;background:var(--tg-surface-2)}
     .showcase-wall-cover img{display:block;width:100%;height:100%;object-fit:cover}
     .showcase-intro{position:fixed;inset:0;z-index:2000;overflow:hidden;cursor:pointer}
-    .showcase-intro-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:rgba(10,12,16,.96)}
+    .showcase-intro-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:black;background:color-mix(in srgb,black 96%,transparent)}
     .showcase-intro-half[data-side="left"]{left:0}
     .showcase-intro-half[data-side="right"]{right:0}
-    body.theme-high-contrast .showcase-intro-half{background:rgba(0,0,0,1)}
+    body.theme-high-contrast .showcase-intro-half{background:black}
     .showcase-intro-pillar{position:absolute;top:0;bottom:0;width:clamp(84px,16vw,200px)}
     .showcase-intro-half[data-side="left"] .showcase-intro-pillar{left:clamp(12px,5vw,72px)}
     .showcase-intro-half[data-side="right"] .showcase-intro-pillar{right:clamp(12px,5vw,72px)}
-    .showcase-intro-tile{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.08);will-change:transform}
+    .showcase-intro-tile{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:color-mix(in srgb,white 8%,transparent);will-change:transform}
     .showcase-intro-tile img{display:block;width:100%;height:100%;object-fit:cover}
-    .showcase-intro-title{position:absolute;left:0;right:0;top:50%;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;pointer-events:none;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(28px,5vw,64px);line-height:1.25;color:rgba(255,255,255,.96);overflow-wrap:anywhere}
+    .showcase-intro-title{position:absolute;left:0;right:0;top:50%;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;pointer-events:none;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(28px,5vw,64px);line-height:1.25;color:white;color:color-mix(in srgb,white 96%,transparent);overflow-wrap:anywhere}
     .showcase-intro-word{display:inline-block;margin:0 .14em}
     .showcase-intro-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .showcase-enter-zoom{position:fixed;z-index:1900;margin:0;display:grid;place-items:center;overflow:hidden;border-radius:16px;transform-origin:0 0;pointer-events:none;background:var(--tgx-bg,var(--tg-surface-2));color:var(--tgx-ink,var(--tg-text))}
