@@ -757,4 +757,4 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
   - 5종은 상수(`REMOVED_ENGINE_GAME_IDS`)로 항상 은퇴. Firestore `retired_engines`는 더 읽지 않는다. 다른 학급에 열린 옛 엔진 방은 닫기만 되는 카드로 남는다. `--retire-engine`·`--restore-engine`은 없어졌다.
   - 저장소에 남긴 것: LAN 사본, `cloud/engine_state.js`(LAN 사본이 참조), 옛 엔진 데이터의 백업·보존 기간 삭제 코드.
   - 검수: 관련 시험 Python 892 통과·48 건너뜀, node 22 통과. Docker 빌드, 전체 로컬 CI, 브라우저 시험은 돌리지 않음. 배포 전에 전체 로컬 CI를 돌린다.
-- 2026-12-02: **V16 끝남**(문서만. 앱 저장소 문서와 게임 저장소 README를 고침, 저장소마다 커밋 하나, 브랜치 `task/GAME-V16`, 검수 전이라 병합·푸시 안 함). 카드 `docs/game-modules/tasks/GAME-V16.md`.
+- 2026-12-02: **V16 끝남**(문서만. 앱 저장소 문서와 게임 저장소 README를 고침, 저장소마다 커밋 하나, 브랜치 `task/GAME-V16`, 검수 뒤 로컬 main에 병합: 앱 `88d98739`, 게임 저장소 `abc7cf7`. 푸시 안 함). 카드 `docs/game-modules/tasks/GAME-V16.md`.
