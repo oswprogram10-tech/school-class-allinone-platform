@@ -81,14 +81,54 @@ for (const asyncScene of [false, true]) test(`dashboard appears within the wall-
   await settle();
   assert.ok(world.landing, 'landing transition started');
   assert.equal(reveal.settled, false, 'still waiting for the scene');
-  const limit = timers.find(t => !t.done && t.ms > 1000 && t.ms <= 10000);
-  assert.ok(limit, 'a wall-clock limit is armed while the landing plays');
-  assert.equal(limit.ms, 8500, 'the landing now lasts 6.5s (dashboard at 5.9s), so the limit leaves room for it');
-  run(limit.ms);
+  const pending = timers.filter(t => !t.done && t.ms > 1000 && t.ms <= 10000).map(t => t.ms).sort((a, b) => a - b);
+  assert.deepEqual(pending, [8000, 8500], 'the login deadline (from play) and the landing limit (from the landing start) are both armed');
+  run(8000);
   await settle();
   assert.equal(world.skipped, 1, 'the existing skip path is used');
   assert.equal(reveal.settled, true);
   assert.equal(done.settled, true);
+  run(8500);
+  await settle();
+  assert.equal(world.skipped, 1, 'the landing limit does nothing after the deadline already skipped');
+});
+
+// GitHub CI (software WebGL, 35 browsers on one runner) showed the scene can take longer than the
+// landing limit just to load and build; the login deadline counts from play() so it still holds.
+test('login deadline: the dashboard appears after 8s even when the scene is still being made, and the scene then fades in behind it', async () => {
+  let release;
+  const { meadow, world, body, timers, run } = await load({ rich: true, scene: (c, o, w) => new Promise(r => { release = () => r(w); }) });
+  const handle = meadow.play();
+  const reveal = track(handle.reveal), done = track(handle.done);
+  await settle();
+  const deadline = timers.find(t => !t.done && t.ms === 8000);
+  assert.ok(deadline, 'the deadline is armed when play() starts, before the scene exists');
+  run(8000);
+  await settle();
+  assert.equal(reveal.settled, true, 'the login view is released at the deadline');
+  handle.toBackground(); // essay.js does this on reveal; there is no canvas to move yet
+  release();
+  await settle();
+  run(1000); // weather wait
+  await settle();
+  assert.equal(world.landing, null, 'the landing is not started after the dashboard is already up');
+  const canvas = body.children.find(c => c.tagName === 'canvas');
+  assert.ok(canvas.classList.contains('is-background'), 'the late scene is the dashboard background');
+  assert.equal(canvas.classList.contains('is-intro') || canvas.classList.contains('is-preparing'), false, 'never shown as the intro');
+  assert.equal(done.settled, true);
+});
+
+test('login deadline: a reveal before 8s disarms it', async () => {
+  const { meadow, world, timers, run } = await load({ onLanding: h => setImmediate(() => h.onReveal()) });
+  const handle = meadow.play();
+  const reveal = track(handle.reveal);
+  await settle();
+  run(1000);
+  await settle();
+  assert.equal(reveal.settled, true);
+  assert.equal(timers.find(t => t.ms === 8000).done, true, 'deadline cleared');
+  run(8000);
+  assert.equal(world.skipped, 0);
 });
 
 for (const asyncScene of [false, true]) test(`a scene that reveals on time disarms the limit and is not skipped (${asyncScene ? 'async' : 'sync'} scene)`, async () => {
