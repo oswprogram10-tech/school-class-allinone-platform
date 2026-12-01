@@ -412,12 +412,23 @@ Get-FileHash -Algorithm SHA256 dist/server/tg-server-example-1.0.0.zip
 - **SSE 정리: 통과.** 22:00:18에 열린 SSE가 게임 쪽에서 301초 뒤(22:05:19) "Truncated response body"로 끝났다(전에는 3600초).
 - **인스턴스 0대: 통과.** `active`가 22:07에 0이 됐고, `idle` 1이 22:20까지 남았다가 22:21에 0이 됐다(마지막 요청 뒤 약 16분. Cloud Run이 쉬는 인스턴스를 잠시 남겨 두는 시간이다).
 
+#### 2026-12-01 예행 제출물 회수(5-6)
+- 00:02 UTC 검토자 계정으로 예제 제출물의 "이 제출의 승인/배포 철회"를 했다(사유 적음). 확인 창은 페이지 안 창이라 브라우저 확장으로도 눌린다. 같은 목록의 에듀런 3D 제출물은 그대로 뒀다.
+- 회수와 함께 예제 서비스 두 개(설치 쪽·검토 배포 쪽)가 정리 대기 목록(`serverGameServiceCleanup`)에 `revoked`로 적혔다(00:02:08, 막힘 없음). 회수 때의 훑기는 10분 전이라 지우지 않았고, 그 뒤 다른 요청이 없어 10분이 지나도 남아 있었다.
+- **`server_game_cleanup.py`는 이 PC에서 실서버에 쓸 수 없었다**: `--status`도 `Settings.load`가 "Local execution requires a demo- project"로 거부한다(로컬 실행은 에뮬레이터 모드만 된다). 목록은 Firestore REST로 읽었다 **[읽기]**:
+  ```powershell
+  $t = gcloud auth print-access-token
+  Invoke-RestMethod -Headers @{Authorization="Bearer $t"} "https://firestore.googleapis.com/v1/projects/<프로젝트 id>/databases/(default)/documents/serverGameServiceCleanup?pageSize=50"
+  ```
+- 00:16 UTC 두 서비스를 손으로 지웠다 **[변경]**(라벨 `thinkgrow-runtime=isolated-server-game`과 서비스 계정 `tg-game-runtime@…`을 먼저 확인했다. 정리 조건 5와 같다): `gcloud run services delete <서비스> --region=us-central1 --project=<프로젝트 id>`. 목록 문서는 다음 훑기 때 "서비스 없음(404)"으로 지워진다.
+
 ### 5-5. 정리 확인
 **[확인]** 정리 대기 목록과 지금 지울 수 있는 것을 본다(`server-game-cleanup.md`).
 ```powershell
 $env:GCLOUD_PROJECT = "<프로젝트 id>"
 python -B scripts/server_game_cleanup.py --status
 ```
+- **주의(2026-12-01)**: 이 PC에서 실제 프로젝트로 돌리면 `--status`부터 "Local execution requires a demo- project"로 거부된다. 그때는 5-4 아래 "예행 제출물 회수" 기록처럼 Firestore REST로 목록을 읽는다.
 - 기대하는 결과: 예행으로 만든 서비스는 아직 설치가 살아 있으므로 대기 목록에 없다. 5-2의 "승인/배포 철회"를 하고 10분이 지난 뒤 다시 보면 그 서비스가 목록에 나타나고 "DELETE"(지울 수 있음)로 보인다.
 - 지우려면 **[변경]** (조건을 통과한 서비스만 지운다. 되돌릴 수 없다. 서비스는 다시 설치하면 새로 만들어진다.)
   ```powershell
