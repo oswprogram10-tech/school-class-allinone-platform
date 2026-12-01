@@ -37,7 +37,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/adaptive_diagnostics.py", "cloud/ai_tutoring.py", "cloud/interactive_materials.py",
                 "cloud/class_showcase.py", "cloud/class_exhibitions.py", "cloud/class_focus_mode.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
-                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/authoring_items.py", "cloud/class_roster.py", "cloud/learning_analysis.py", "cloud/problem_packages.py", "cloud/lesson_flows.py", "cloud/help_requests.py", "cloud/student_support.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
+                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/authoring_items.py", "cloud/class_roster.py", "cloud/learning_analysis.py", "cloud/problem_packages.py", "cloud/lesson_flows.py", "cloud/help_requests.py", "cloud/student_support.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/internal_auth.py", "cloud/games_runtime.js",
                 "cloud/picture_password.py",
                 "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/jigsaw_inquiry.py", "cloud/evaluation_exports.py",
                 "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py", "cloud/evaluation_ai_live.py", "cloud/ai_provider_client.py",
@@ -54,54 +54,12 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/marketplace.py", "cloud/marketplace_payments.py", "cloud/marketplace_covers.py", "cloud/marketplace_popular.py", "cloud/game_content_shares.py",
                 "cloud/class_materials.py", "cloud/class_materials_routes.py", "cloud/installer_security.py", "cloud/game_scanning.py", "cloud/scan_rules/game_js.yar", "cloud/app_converter.py", "cloud/conversion_worker.py", "cloud/converter_cloud.py", "cloud/security-entrypoint.sh",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js", "cloud/server_game_state_sync.js", "cloud/server_game_assets.js", "cloud/server_game_library.js", "cloud/asset_packs.json",
-                "cloud/run-server-game.template.yaml",
-                "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
+                "cloud/run-server-game.template.yaml")
 
 
 def build_source_files():
     """Positive source selection; never archive local DBs, credentials or installs."""
     names = set(SOURCE_FILES)
-    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.
-    names.update(('experiments/eduworld-3d-prototype/home.html', 'experiments/eduworld-3d-prototype/index.html', 'experiments/eduworld-3d-prototype/teacher.html', 'experiments/eduworld-3d-prototype/student.html', 'experiments/eduworld-3d-prototype/room.html', 'experiments/eduworld-3d-prototype/performance.html', 'experiments/eduworld-3d-prototype/map-lab.html', 'experiments/eduworld-3d-prototype/styles.css', 'experiments/eduworld-3d-prototype/classroom.css', 'experiments/eduworld-3d-prototype/server.cjs', 'experiments/eduworld-3d-prototype/server/store.cjs', 'experiments/eduworld-3d-prototype/server/classroom.cjs', 'experiments/eduworld-3d-prototype/server/platform.cjs', 'experiments/eduworld-3d-prototype/server/tasks.cjs', 'experiments/eduworld-3d-prototype/src/core.js', 'experiments/eduworld-3d-prototype/src/terrain.js', 'experiments/eduworld-3d-prototype/src/process.js', 'experiments/eduworld-3d-prototype/src/map.js', 'experiments/eduworld-3d-prototype/src/map-editor.js', 'experiments/eduworld-3d-prototype/src/map-lab.js', 'experiments/eduworld-3d-prototype/src/assets.js', 'experiments/eduworld-3d-prototype/src/lessons.js', 'experiments/eduworld-3d-prototype/src/app.js', 'experiments/eduworld-3d-prototype/src/api.js', 'experiments/eduworld-3d-prototype/src/teacher.js', 'experiments/eduworld-3d-prototype/src/student.js', 'experiments/eduworld-3d-prototype/src/room.js', 'experiments/eduworld-3d-prototype/src/glb-loader.js', 'experiments/eduworld-3d-prototype/src/view.js', 'experiments/eduworld-3d-prototype/src/performance.js', 'experiments/eduworld-3d-prototype/vendor/three.min.js', 'experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt'))
-    names.add("experiments/eduworld-3d-prototype/assets/asset-catalog.json")
-    names.update(("experiments/eduworld-3d-prototype/server/spaces.cjs", "experiments/eduworld-3d-prototype/src/spaces.js", "experiments/eduworld-3d-prototype/src/interior-view.js", "experiments/eduworld-3d-prototype/src/entry-controls.js", "experiments/eduworld-3d-prototype/src/entry-editor.js"))
-    eduworld_assets = ROOT / "experiments/eduworld-3d-prototype/assets"
-    if eduworld_assets.is_symlink():
-        raise RuntimeError("EduWorld asset directory must not be a symlink")
-    if eduworld_assets.is_dir():
-        asset_root = eduworld_assets.resolve()
-        for file in sorted(eduworld_assets.rglob("*")):
-            if file.is_symlink():
-                raise RuntimeError("EduWorld asset tree must not contain symlinks: " + str(file.relative_to(ROOT)))
-            if file.is_dir():
-                continue
-            if file.suffix.lower() != ".glb":
-                continue
-            if not file.is_file() or not file.resolve().is_relative_to(asset_root):
-                raise RuntimeError("EduWorld GLB must be a regular in-assets file: " + str(file.relative_to(ROOT)))
-            names.add(file.relative_to(ROOT).as_posix())
-    roots = ("교사용_프로그램/alley8", "교사용_프로그램/donut", "교사용_프로그램/pico",
-             "학생용_프로그램/alley8", "학생용_프로그램/donut", "학생용_프로그램/pico",
-             "교사용_프로그램/edu-runner-3d/frontend_build", "교사용_프로그램/edu-runner-3d/public")
-    from scripts.firebase_prepare import web_files, SECRET_PATTERN
-    for directory in roots:
-        for file, relative in web_files(ROOT / directory):
-            # Runtime JavaScript, package locks and known sample questions are
-            # added explicitly below; arbitrary data/config JSON is not shipped.
-            if file.suffix.lower() == ".json":
-                continue
-            if SECRET_PATTERN.search(file.read_bytes()):
-                raise RuntimeError("Possible credential in game source: " + directory + "/" + relative.as_posix())
-            names.add(file.relative_to(ROOT).as_posix())
-    for game in ("alley8", "donut", "pico", "edu-runner-3d"):
-        names.add(f"교사용_프로그램/{game}/server.js")
-    for game in ("pico", "edu-runner-3d"):
-        for filename in ("package.json", "package-lock.json"):
-            names.add(f"교사용_프로그램/{game}/{filename}")
-    names.update(("교사용_프로그램/alley8/data/default_quizzes.json", "학생용_프로그램/alley8/data/quiz_data.json"))
-    for file in (ROOT / "교사용_프로그램/edu-runner-3d/prisma").rglob("*"):
-        if file.is_file() and file.suffix in {".prisma", ".sql", ".toml"}:
-            names.add(file.relative_to(ROOT).as_posix())
     for name in names:
         file = ROOT / name
         if file.is_symlink() or not file.is_file() or not file.resolve().is_relative_to(ROOT.resolve()):

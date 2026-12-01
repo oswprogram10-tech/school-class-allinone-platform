@@ -60,11 +60,8 @@ test('server game launch page sends its origin so the gateway origin check can p
   assert.match(entry, /history\.replaceState\(null, '', window\.location\.pathname\)/);
 });
 
-test('engine launch pages send their origin so the /engine-launch origin check can pass', () => {
-  // Same Origin rule as above: the bundled-engine launch is a cross-origin form POST to /engine-launch,
-  // which games_runtime.js refuses unless Origin is the Hosting origin.
-  const runtime = read('cloud/games_runtime.js');
-  assert.match(runtime, /req\.url==='\/engine-launch'[\s\S]{0,200}req\.headers\.origin!==hostingOrigin/);
+test('engine launch pages keep sending their origin (the engine route itself was removed in GAME-V15)', () => {
+  // The site scripts still carry the old engine-ticket form; the gateway no longer handles /engine-launch.
   for (const [page, script] of [['cloud/site/cloud-games.html', 'cloud/site/cloud-games.js'], ['cloud/site/game-entry.html', 'cloud/site/game-entry.js']]) {
     assert.match(read(page), /<meta name="referrer" content="strict-origin">/, page);
     assert.match(read(script), /engine-ticket/, script);

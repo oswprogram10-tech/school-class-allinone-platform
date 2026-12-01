@@ -100,7 +100,6 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
     teacher_tools = services.teacher_tools
     learning = services.learning
     backups = services.backups
-    engines = services.engines
     classroom_data = services.classroom_data
     assessment_data = services.assessment_data
     curriculum_data = services.curriculum_data
@@ -312,7 +311,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
         def game_route(self, path):
             return dispatch_game_route(
                 self, path, settings=settings, identity_provider=identity,
-                game_service_provider=game_service, engine_provider=engines,
+                game_service_provider=game_service,
                 server_game_service_provider=services.server_game,
             )
 
@@ -383,25 +382,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if path.startswith("/api/oidc/"):
                 self.oidc_route(path)
                 return
-            if path.startswith("/internal/engines/"):
-                try:
-                    from .engine_bridge import EngineBridge
-                    EngineBridge.require_internal(self.headers.get("Authorization", ""))
-                    action = path.removeprefix("/internal/engines/")
-                    if self.command != "POST" or action not in {"exchange", "authorize", "lease", "renew_lease", "checkpoint"}:
-                        self.send_json(404, {"error": "Not found"}); return
-                    if settings.service_state != "active" and action != "checkpoint":
-                        self.send_json(503, {"error": "게임 서버 점검 중입니다.", "code": "MAINTENANCE_READ_ONLY"}); return
-                    payload = self.read_json(16 * 1024 * 1024)
-                    if payload is not None:
-                        self.send_json(200, getattr(engines(), action)(payload))
-                except Exception as error:
-                    self.identity_error(error)
-                return
             if path.startswith("/internal/server-games/"):
                 try:
-                    from .engine_bridge import EngineBridge
-                    EngineBridge.require_internal(self.headers.get("Authorization", ""))
+                    from .internal_auth import require_internal_bearer
+                    require_internal_bearer(self.headers.get("Authorization", ""))
                     action = path.removeprefix("/internal/server-games/")
                     if self.command != "POST" or action not in {"exchange", "authorize", "state_load", "state_save", "library"}:
                         self.send_json(404, {"error": "Not found"}); return

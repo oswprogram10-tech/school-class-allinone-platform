@@ -20,7 +20,6 @@ class CloudServices:
         self._teacher_tools = None
         self._learning = None
         self._backups = None
-        self._engines = None
         self._classroom_data = None
         self._assessment_data = None
         self._curriculum_data = None
@@ -125,16 +124,6 @@ class CloudServices:
             from .backup_service import BackupService
             return BackupService(self.identity(), self.evaluation_materials())
         return self._get("_backups", create)
-
-    def engines(self):
-        def create():
-            from .engine_bridge import EngineBridge
-            try:
-                materials = self.evaluation_materials()
-            except Exception:
-                materials = None
-            return EngineBridge(self.identity(), self.game(), materials)
-        return self._get("_engines", create)
 
     def classroom_data(self):
         def create():

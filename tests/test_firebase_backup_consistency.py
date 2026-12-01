@@ -16,7 +16,12 @@ from cloud.identity import IdentityError
 class CollectionInventoryTests(unittest.TestCase):
     def test_actual_source_literals_are_classified(self):
         actual = S.source_collection_literals()
-        self.assertIn("engineStates", actual)
+        # GAME-V15: engine_bridge.py (the only source literal of the engine collections) was removed,
+        # but old engine data stays in the project: backup and retention must keep classifying it.
+        self.assertNotIn("engineStates", actual)
+        self.assertLessEqual({"engineStates", "engineLeases", "engineSessions", "engineEntryTokens"},
+                             S.classified_collections())
+        self.assertIn("serverGameStates", actual)
         self.assertTrue(S.validate_coverage(actual))
         self.assertTrue(actual <= S.classified_collections())
 

@@ -30,7 +30,7 @@ def game_content_headers(app_origin):
     )
 
 
-def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider, server_game_service_provider=None):
+def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, server_game_service_provider=None):
     if not (path.startswith("/api/games") or path.startswith("/api/game-modules")):
         return False
     norm_path = path.replace("/api/game-modules", "/api/games")
@@ -344,7 +344,12 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 elif action == "uninstall":
                     result = svc.uninstall_module(actor, game_id, payload)
                 elif action == "engine-ticket":
-                    result = engine_provider().issue(actor, game_id, payload, handler.cookie_value())
+                    # GAME-V15: engine games are gone; old screens get a clear answer.
+                    from .game_service import REMOVED_ENGINE_GAME_IDS, _engine_game_retired
+                    from .identity import IdentityError
+                    if game_id in REMOVED_ENGINE_GAME_IDS:
+                        raise _engine_game_retired()
+                    raise IdentityError("게임을 찾을 수 없습니다.", 404, "ENGINE_NOT_FOUND")
                 elif action == "sdk-progress":
                     result = svc.save_sdk_progress(actor, game_id, payload)
                 elif action == "sdk-result":
