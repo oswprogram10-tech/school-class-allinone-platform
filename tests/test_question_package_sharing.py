@@ -34,14 +34,14 @@ from cloud.assessment_data import AssessmentDataService
 from cloud.evaluation_materials import EvaluationMaterialsService
 from cloud.learning_extensions import LearningExtensionsService
 try:
-    from tests.test_firebase_learning_extensions import (
+    from test_firebase_learning_extensions import (
         MockFirestore,
         MockIdentityService,
         MockAssessmentService,
         MockMaterialsService,
     )
 except ImportError:
-    from test_firebase_learning_extensions import (
+    from tests.test_firebase_learning_extensions import (
         MockFirestore,
         MockIdentityService,
         MockAssessmentService,

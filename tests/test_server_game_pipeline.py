@@ -50,6 +50,7 @@ from cloud.backup_scope import KNOWN_COLLECTIONS, COLLECTION_RULES, STORAGE_PREF
 from cloud.game_service import GameService
 from cloud.identity import IdentityError
 from cloud.server_game_package import (
+    deploy_timeout_seconds,
     ALLOWED_ENGINES,
     ALLOWED_SERVER_ENGINES,
     MAX_ENTRYPOINT_TOKENS,
@@ -1873,7 +1874,7 @@ class ServerGamePipelineTests(unittest.TestCase):
                 override["transports"] = transports
             return validate_server_manifest(valid_server_manifest(override))
 
-        for transports in (["http", "websocket"], ["wss"], ["https", "sse"], ["HTTP", "WebSocket"]):
+        for transports in (["http", "websocket"], ["wss"], ["HTTP", "WebSocket"]):
             with self.subTest(transports=transports):
                 for timeout in (300, 301, 3600):
                     valid, reasons, _ = check(transports, timeout)
@@ -1884,7 +1885,8 @@ class ServerGamePipelineTests(unittest.TestCase):
                 normalized = normalize_server_manifest(valid_server_manifest(
                     {"transports": transports, "resources": {"timeout_seconds": 3600}}))
                 self.assertEqual(normalized["resources"]["timeout_seconds"], 3600)
-        for transports in (None, ["http"], ["http", "https"]):
+        # SSE requests outlive a closed page until the timeout (2026-11-30), so any SSE game stays at 300.
+        for transports in (None, ["http"], ["http", "https"], ["https", "sse"], ["http", "sse", "websocket"], ["SSE"]):
             with self.subTest(transports=transports):
                 self.assertTrue(check(transports, 300)[0])
                 for timeout in (301, 3600):
@@ -1911,6 +1913,17 @@ class ServerGamePipelineTests(unittest.TestCase):
         service = v2_service(descriptor)
         self.assertEqual(service["template"]["timeout"], "3600s")
         self.assertEqual(service["template"]["maxInstanceRequestConcurrency"], 250)
+        # An SSE game approved under the old 3600 cap is still deployed with 300.
+        older = {"transports": ["http", "sse", "websocket"],
+                 "resources": {"timeout_seconds": 3600, "max_concurrency": 80, "max_instances": 1}}
+        _, descriptor = render_server_game_template(
+            "schoolclassscorecheck", "us-central1", "quiz", self.fixture_image, older)
+        self.assertEqual(descriptor["spec"]["template"]["spec"]["timeoutSeconds"], 300)
+        self.assertEqual(deploy_timeout_seconds(older), 300)
+        self.assertEqual(deploy_timeout_seconds({"transports": ["websocket"], "resources": {"timeout_seconds": 3600}}), 3600)
+        self.assertEqual(deploy_timeout_seconds({"resources": {"timeout_seconds": 3600}}), 300)
+        self.assertEqual(deploy_timeout_seconds({"transports": ["sse"], "resources": {"timeout_seconds": 120}}), 120)
+        self.assertEqual(deploy_timeout_seconds({"transports": ["sse"], "resources": {"timeout_seconds": "x"}}), 300)
 
     def _v1_publish(self, version, manifest_override):
         files = valid_server_package_files({"version": version, **manifest_override})
@@ -2204,13 +2217,13 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(list(mixed), ["eduworld-library"])
         for value in (None, [], "x", 3):
             self.assertEqual(parse_asset_pack_config(value), {})
-        # The committed file approves the EduWorld library, version 1, in its public bucket
+        # The committed file approves the EduWorld library, versions 1-3, in its public bucket
         # (docs/game-modules/runbooks/eduworld-asset-pack.md), and it passes the rules above.
         committed = {"eduworld-library": {"base": "https://storage.googleapis.com/schoolclassscorecheck-eduworld-assets",
-                                          "versions": ["1"]}}
+                                          "versions": ["1", "2", "3"]}}
         with open(os.path.join(os.path.dirname(__file__), "..", "cloud", "asset_packs.json"), encoding="utf-8") as handle:
             self.assertEqual(json.load(handle), committed)
-        expected = {"eduworld-library": {"base": committed["eduworld-library"]["base"], "versions": ("1",)}}
+        expected = {"eduworld-library": {"base": committed["eduworld-library"]["base"], "versions": ("1", "2", "3")}}
         self.assertEqual(load_asset_pack_config(), expected)
 
     def _asset_room(self, submission_id):

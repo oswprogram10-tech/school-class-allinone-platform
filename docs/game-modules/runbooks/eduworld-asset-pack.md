@@ -139,4 +139,7 @@ python scripts/eduworld_asset_pack.py verify --out D:\eduworld-pack\out ^
    `plan2.json`의 `upload`에 버킷에 없는 파일만, 경로·헤더와 함께 들어 있다. 도구는 올리지 않는다. (PowerShell의 `>`는 UTF-16으로 쓸 수 있는데, 도구는 UTF-8과 UTF-16을 모두 읽는다. **확인 필요: `ls` 출력 형식이 버전마다 같은지** — 도구는 `gs://…` 주소가 든 줄과 `gs://…:` 폴더 줄만 가려낸다.)
 4. `plan2.json`의 `upload` 항목마다 `path`를 `<out2>`에서 `gs://<버킷>/<path>`로 올린다. 헤더는 항목의 `content_type`, `content_encoding`, `cache_control` 값을 3번과 같은 옵션으로 준다. 새 파일이 몇 개 안 될 때 쓰는 방법이다. `pack.json`을 맨 마지막에 올린다.
 5. `verify`를 새 `pack.json` 기준으로 돌린다. 옛 버전 `packs/eduworld-library/<옛 버전>/pack.json`과 옛 조각은 그대로 둔다.
-6. 게임 저장소에는 `--game-out`의 두 파일을 복사하고, `cloud/asset_packs.json`에 새 버전을 적는 일은 V5 이후에 별도 작업으로 한다.
+6. 게임 저장소에는 `--game-out`의 두 파일을 복사한다. 그다음 두 곳을 고친다.
+   - 앱 `cloud/asset_packs.json`의 `eduworld-library`에 `versions`로 새 버전을 더하는 PR을 내고 재배포한다. 설정에 같은 버전이 없으면 게임 승인 단계에서 걸린다(계획 8장 2026-11-20 기록).
+   - 게임 저장소 `server-games/tg-eduworld-3d/game.json`의 `asset_packs`를 새 버전으로 바꾼다. zip 내용이 바뀌므로 게임 `version`도 올린다. 같은 버전은 다시 낼 수 없다(`runbooks/server-games-separation.md` 6-5절).
+7. 게임 zip을 게시자 계정으로 제출하고, 검토자 계정으로 검토·빌드·승인·배포한다(`runbooks/server-games-separation.md` 5-2절).

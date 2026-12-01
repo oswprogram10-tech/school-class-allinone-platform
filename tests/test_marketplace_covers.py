@@ -140,7 +140,7 @@ class SaveTests(CoverBase):
         self.assertIn(err.status, (401, 403))
 
     def test_builtin_game_and_missing_materials_are_refused(self):
-        builtin = builtin_market_id(next(g for g in BUILTIN_GAMES if g not in self.games.retired_engines()))
+        builtin = builtin_market_id(next(iter(BUILTIN_GAMES)))
         err = self.error(self.market.cover_save, TEACHER_A, {"kind": "game", "share_id": builtin,
                                                              "data_base64": b64(webp()), "width": 600, "height": 800})
         self.assertEqual((err.status, err.code), (400, "COVER_BUILTIN_NOT_ALLOWED"))
@@ -241,7 +241,7 @@ class ReadAndModerationTests(CoverBase):
         self.assertEqual(self.error(self.read, TEACHER_B, "problem").status, 404)
         for kind, share_id in (("bogus", "x"), ("problem", "../x"), ("problem", ""), ("game_content", "z" * 300)):
             self.assertEqual(self.error(self.market.cover_read, TEACHER_B, kind, share_id).status, 404)
-        builtin = builtin_market_id(next(g for g in BUILTIN_GAMES if g not in self.games.retired_engines()))
+        builtin = builtin_market_id(next(iter(BUILTIN_GAMES)))
         self.assertEqual(self.error(self.market.cover_read, TEACHER_B, "game", builtin).status, 404)
 
     def test_a_broken_file_is_409_and_a_missing_file_is_404(self):

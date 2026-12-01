@@ -17,9 +17,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cloud.game_service import GameService
 from cloud.identity import IdentityError
 try:
-    from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
-except ImportError:
     from test_firebase_learning_extensions import MockFirestore, MockIdentityService
+except ImportError:
+    from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
 
 
 TEACHER = {"id": "t_cloud_1", "role": "teacher", "name": "합성 담임"}

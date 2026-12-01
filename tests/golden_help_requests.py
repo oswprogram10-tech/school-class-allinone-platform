@@ -19,12 +19,12 @@ from cloud.identity import IdentityError
 from cloud.learning_extensions import LearningExtensionsService
 
 try:
-    from tests.test_firebase_learning_extensions import (
+    from test_firebase_learning_extensions import (
         MockAssessmentService, MockCollectionReference, MockFirestore,
         MockIdentityService, MockMaterialsService,
     )
 except ImportError:
-    from test_firebase_learning_extensions import (
+    from tests.test_firebase_learning_extensions import (
         MockAssessmentService, MockCollectionReference, MockFirestore,
         MockIdentityService, MockMaterialsService,
     )

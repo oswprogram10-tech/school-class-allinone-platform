@@ -41,6 +41,10 @@ test('A16 copy dialog carries the server install warning and existing confirmati
   assert.match(html, /내용·출처·검토 상태를 확인했습니다/);
   assert.match(script, /승인된 서버형 실행본을 설치한 뒤 배정합니다/);
   assert.match(script, /if \(!\$\('copy-reviewed'\)\.checked\)/);
+  // The shared dialog names the action by item: server games are installed, everything else copied.
+  assert.match(html, /id="copy-submit"/);
+  assert.match(script, /\$\('copy-title'\)\.textContent = serverInstall \? '설치 후 바로 배정' : '복사 후 바로 배정'/);
+  assert.match(script, /\$\('copy-submit'\)\.textContent = serverInstall \? '설치 후 배정' : '복사 후 배정'/);
 });
 
 test('A15 marketplace detail separates recorded "none" from unrecorded metadata', () => {

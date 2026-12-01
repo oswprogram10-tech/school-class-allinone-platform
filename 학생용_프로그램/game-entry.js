@@ -156,9 +156,15 @@ async function enterGame(game, verifiedLaunch, message) {
         }
         return;
       }
-      const target = new URL('/game-server-entry.html', window.location.origin);
-      target.hash = new URLSearchParams({ticket: ticketData.ticket, game_id: gameId, class_id: classId, room_code: roomCode}).toString();
-      window.location.href = target.href;
+      // Same one-time handoff as the QR entry (cloud/site/game-entry.js): the ticket goes through
+      // sessionStorage, never the address bar; game-server-entry.html reads only this key.
+      try {
+        sessionStorage.setItem('thinkgrow.serverGameTicket', JSON.stringify({ticket: ticketData.ticket, game_id: gameId, class_id: classId}));
+      } catch (_) {
+        alert('⚠️ 브라우저 저장소를 사용할 수 없어 게임 입장권을 전달하지 못했습니다.');
+        return;
+      }
+      window.location.replace('/game-server-entry.html');
       return;
     } catch (serverErr) {
       alert(`⚠️ 서버형 게임 실행 오류: ${serverErr.message}`);

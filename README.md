@@ -38,6 +38,8 @@
 
 Firebase 온라인 시범판은 교사 PC판과 별도로 배포·운영하며, Hosting·Cloud Run·Firestore를 사용합니다. 기존 로컬 SQLite 평가 자료와 게임 자료는 온라인으로 자동 이관되지 않습니다. 로그인 후 [앱 목록](https://schoolclassscorecheck.web.app/apps.html)에서 역할에 맞는 독립 앱을 열 수 있습니다. ThinkGrow SSO가 연결되어 있으며, B22는 교사와 학생, B21은 학교 관리자에게 표시됩니다. [B21 학교 운영](https://b21-school-operations-hsadavgjkq-uc.a.run.app)은 일정·급식 관리 앱이고, [B22 중학교 전환 지원](https://b22-transition-support-hsadavgjkq-uc.a.run.app)은 초6 2학기~중1 1학기 전환 준비 앱입니다. 합성 교사 계정으로 B22 SSO와 B21 역할 차단을 검증했으며, 학교 관리자·학생 계정의 실제 로그인은 별도로 검증하지 않았습니다. 온라인판은 로컬판 전체 기능의 완전 이전이 아닙니다. 기능 범위와 제한은 [온라인 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [배포 보고서](cloud/DEPLOYMENT_REPORT.md), 운영 설정은 [클라우드 안내](cloud/README.md)를 참고하세요.
 
+온라인 시범판의 서버형 게임 5종(골목, 도넛, 피코, 에듀런 3D, EduWorld 3D)은 교사가 마켓에서 설치하고, 방을 열 때만 그 게임 서버가 켜집니다. 교사 PC판은 지금처럼 내장 사본을 씁니다. 계획과 전환 기록은 [서버형 게임 5종 분리 계획](docs/game-modules/server-games-separation-plan-2026-11-20.md)과 [전환 실행 설명서](docs/game-modules/runbooks/server-games-separation.md)에 있습니다.
+
 Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 게임 서버 라이브러리가 없는 PC는 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치하므로 초기 설치에는 인터넷 연결이 필요합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
 
 ~~~powershell

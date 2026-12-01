@@ -4,7 +4,9 @@
 const CloudLearningUI = (() => {
   const rawApi = api;
   const list = value => Array.isArray(value) ? value : [];
-  const COURSE_GAME_OPTIONS = [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['edu-runner-3d', '에듀런 3D (edu-runner-3d)'], ['fraction_blitz', '분수 대작전 (기본)']];
+  // alley8, donut, pico, edu-runner-3d left the online image (GAME-V15) and are marketplace server games now.
+  // A course that already uses one still lists that id (coursesView adds unknown saved ids).
+  const COURSE_GAME_OPTIONS = [['fraction_blitz', '분수 대작전 (기본)']];
   const COURSE_GRADE_BAND_OPTIONS = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년'];
   const query = (action, values) => action + '?' + new URLSearchParams(values);
   const can = action => {

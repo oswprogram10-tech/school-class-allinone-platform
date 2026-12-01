@@ -22,6 +22,7 @@ import secrets
 from typing import Any, Dict, List, Optional
 import uuid
 
+from .game_service import REMOVED_ENGINE_GAME_IDS
 from .identity import IdentityError
 from .inquiry_file_validation import InquiryFileValidationMixin
 from .jigsaw_inquiry import JigsawInquiryMixin
@@ -45,6 +46,19 @@ STANDARD_ROLES = [
     "자료 탐색자",  # Resource & Evidence Explorer
     "시간 관리자",  # Timekeeper
 ]
+
+
+# GAME-V15: the five engine games left the API image. They are now marketplace server games a
+# teacher installs and opens from the game console, so an inquiry mission cannot link or launch them.
+ENGINE_GAME_MISSION_TEACHER_MESSAGE = (
+    "이 게임은 마켓에서 설치해 게임 관제실에서 여는 게임으로 바뀌어 탐구 미션으로 연결할 수 없습니다. "
+    "다른 게임이나 미션을 골라 주세요."
+)
+ENGINE_GAME_MISSION_STUDENT_MESSAGE = "이 탐구 미션의 게임은 더 열 수 없습니다. 선생님께 알려 주세요."
+
+
+def _removed_engine_game(mission_config: Dict[str, Any]) -> bool:
+    return str((mission_config or {}).get("game_id") or "") in REMOVED_ENGINE_GAME_IDS
 
 
 def _utc_now() -> str:
@@ -234,9 +248,6 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         known_games = [
             {"id": "fraction_blitz", "title": "⚡ 분수 연산 스피드 챌린지 (수학)", "category": "math"},
             {"id": "word_match", "title": "🧩 교과 핵심 어휘 매칭 (다교과)", "category": "korean"},
-            {"id": "alley8", "title": "🏮 8번 골목 (우리 동네 안심 귀갓길 3D)", "category": "social"},
-            {"id": "donut", "title": "🍩 스마트 도넛 카운티 (2.5D 물리 배틀)", "category": "science"},
-            {"id": "pico", "title": "🐾 에듀 파크 (2D 교과 연계 퍼즐 액션)", "category": "integrated"},
         ]
         return {"quizzes": problems_list, "games": known_games}
 
@@ -262,6 +273,8 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         mission_config = payload.get("mission_config") or {}
         if not isinstance(mission_config, dict):
             mission_config = {}
+        if _removed_engine_game(mission_config):
+            raise IdentityError(ENGINE_GAME_MISSION_TEACHER_MESSAGE, 400, "ENGINE_GAME_RETIRED")
 
         mode = str(payload.get("mode") or "standard").strip().lower()
         if mode not in ("standard", "jigsaw"):
@@ -505,6 +518,13 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         mission_config = payload.get("mission_config") or {}
         if not isinstance(mission_config, dict):
             mission_config = {}
+        if _removed_engine_game(mission_config):
+            # An older activity keeps its stored mission so other fields can still be edited;
+            # only newly linking one of the removed games is refused.
+            current = self.db.collection("inquiryActivities").document(activity_id).get()
+            stored = ((current.to_dict() or {}) if current.exists else {}).get("mission_config") or {}
+            if str(stored.get("game_id") or "") != str(mission_config.get("game_id") or ""):
+                raise IdentityError(ENGINE_GAME_MISSION_TEACHER_MESSAGE, 400, "ENGINE_GAME_RETIRED")
 
         now = _utc_now()
         self.db.collection("inquiryActivities").document(activity_id).update({
@@ -1693,11 +1713,12 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             known_games = {
                 "fraction_blitz": "⚡ 분수 연산 스피드 챌린지 (수학)",
                 "word_match": "🧩 교과 핵심 어휘 매칭 (다교과)",
-                "alley8": "🏮 8번 골목 (우리 동네 안심 귀갓길 3D 루프)",
-                "donut": "🍩 스마트 도넛 카운티 (2.5D 물리 흡수 퀴즈 배틀)",
-                "pico": "🐾 에듀 파크 (2D 교과 연계 협동 퍼즐 액션)",
             }
-            if game_id in known_games:
+            if game_id in REMOVED_ENGINE_GAME_IDS:
+                result["available"] = False
+                result["message"] = ENGINE_GAME_MISSION_TEACHER_MESSAGE
+                result["fallback_title"] = mission_config.get("title", f"게임 ({game_id})")
+            elif game_id in known_games:
                 result["available"] = True
                 result["game_id"] = game_id
                 result["title"] = known_games[game_id]
@@ -1751,6 +1772,10 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
         if game_id and game_id != expected_game_id:
             raise IdentityError("요청한 게임이 활동의 연계 게임과 일치하지 않습니다.", 400, "GAME_MISMATCH")
+
+        if expected_game_id in REMOVED_ENGINE_GAME_IDS:
+            message = ENGINE_GAME_MISSION_TEACHER_MESSAGE if role == "teacher" else ENGINE_GAME_MISSION_STUDENT_MESSAGE
+            raise IdentityError(message, 409, "ENGINE_GAME_RETIRED")
 
         mission_status = self._resolve_mission_status(mission_config)
         game_title = mission_status.get("title") or mission_config.get("title") or expected_game_id

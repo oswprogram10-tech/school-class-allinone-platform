@@ -103,6 +103,9 @@ const SERVER_ITEM = "{ type: 'game', runtime: 'server', id: 's1', title: '서버
     await page.waitForFunction(() => typeof openCopy === 'function' && document.getElementById('copy-dialog'));
     await page.evaluate(`openCopy(${SERVER_ITEM})`);
     await page.locator('#copy-class option[value="c1"]').waitFor({ state: 'attached' });
+    // Server games are installed, not copied: the dialog says so (2026-11-30 rehearsal).
+    assert.equal(await page.locator('#copy-title').textContent(), '설치 후 바로 배정');
+    assert.equal(await page.locator('#copy-form button[type="submit"]').textContent(), '설치 후 배정');
     await page.locator('#copy-class').selectOption('c1');
     await page.locator('#copy-reviewed').check();
     const submit = page.locator('#copy-form button[type="submit"]');

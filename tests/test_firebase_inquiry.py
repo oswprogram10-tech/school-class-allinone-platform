@@ -411,7 +411,7 @@ class CloudInquiryServiceTests(unittest.TestCase):
             "guide": "모둠별로 역할을 나누어 3가지 실험을 진행하세요.",
             "expected_duration": 40,
             "stages": ["문제 탐색", "실험 관찰", "결론 도출", "모둠 성찰"],
-            "mission_config": {"mission_type": "game", "game_id": "donut", "mission_title": "도넛 물리 탐구 미션"},
+            "mission_config": {"mission_type": "game", "game_id": "fraction_blitz", "mission_title": "분수 탐구 미션"},
         })
         self.assertIn("id", act)
         self.assertEqual(act["title"], "빛과 렌즈 모둠 탐구실")
@@ -423,6 +423,54 @@ class CloudInquiryServiceTests(unittest.TestCase):
         fetched = self.service.get_activity(self.teacher, act["id"])
         self.assertEqual(fetched["title"], act["title"])
         self.assertEqual(fetched["entry_code"], act["entry_code"])
+
+    def test_01a_removed_engine_games_cannot_be_inquiry_missions(self):
+        # GAME-V15 removed alley8, donut, pico, edu-runner-3d and eduworld-3d from the API image;
+        # they are marketplace server games now, so inquiry missions no longer offer or launch them.
+        offered = {g["id"] for g in self.service.get_available_resources(self.teacher)["games"]}
+        self.assertEqual(offered, {"fraction_blitz", "word_match"})
+
+        for game_id in ("alley8", "donut", "pico", "edu-runner-3d", "eduworld-3d"):
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.create_activity(self.teacher, {
+                    "class_id": self.class_id, "title": "탐구", "learning_goal": "목표",
+                    "mission_config": {"type": "game", "game_id": game_id},
+                })
+            self.assertEqual((ctx.exception.status, ctx.exception.code), (400, "ENGINE_GAME_RETIRED"), game_id)
+
+        act = self.service.create_activity(self.teacher, {
+            "class_id": self.class_id, "title": "분수 탐구", "learning_goal": "목표",
+            "mission_config": {"type": "game", "game_id": "fraction_blitz"},
+        })
+        # Linking a removed game on edit is refused too.
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.update_activity(self.teacher, act["id"], {
+                "title": "분수 탐구", "learning_goal": "목표", "mission_config": {"type": "game", "game_id": "pico"},
+            })
+        self.assertEqual(ctx.exception.code, "ENGINE_GAME_RETIRED")
+
+        # An activity made before the change (stored with donut) still opens and can be edited,
+        # shows the mission as unavailable, and refuses the game launch with a clear message.
+        self.db.collection("inquiryActivities").document(act["id"]).update(
+            {"mission_config": {"type": "game", "game_id": "donut", "title": "도넛 탐험"}})
+        updated = self.service.update_activity(self.teacher, act["id"], {
+            "title": "도넛 탐구(예전 활동)", "learning_goal": "목표",
+            "mission_config": {"type": "game", "game_id": "donut", "title": "도넛 탐험"},
+        })
+        self.assertEqual(updated["title"], "도넛 탐구(예전 활동)")
+        status = self.service.get_activity(self.teacher, act["id"])["mission_status"]
+        self.assertFalse(status["available"])
+        self.assertIn("마켓에서 설치해", status["message"])
+        self.assertEqual(status["fallback_title"], "도넛 탐험")
+
+        self.service.auto_assign_groups(self.teacher, act["id"], group_size=2)
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.verify_game_launch({"id": "st_01", "role": "student"}, act["id"], "donut")
+        self.assertEqual((ctx.exception.status, ctx.exception.code), (409, "ENGINE_GAME_RETIRED"))
+        self.assertIn("선생님께 알려 주세요", str(ctx.exception))
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.verify_game_launch(self.teacher, act["id"], "donut")
+        self.assertIn("다른 게임이나 미션", str(ctx.exception))
 
     def test_01b_clone_activity_to_target_class_without_student_work(self):
         other_class = "class_grade5_2"
@@ -1668,16 +1716,28 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
         status, outsider_res = self._request("GET", f"/api/inquiry/game-launch?activity_id={act_id}&game_id=fraction_blitz", cookie=outsider_cookie)
         self.assertEqual(status, 403)
 
-    def test_13_inquiry_engine_game_entry_join_and_ticket_flow(self):
-        # 1. Teacher creates activity with an engine game (donut)
-        status, act = self._request("POST", "/api/inquiry/activity-create", {
+    def test_13_inquiry_game_entry_and_retired_engine_ticket(self):
+        # 1. A new inquiry mission cannot link one of the removed engine games (GAME-V15).
+        status, refused = self._request("POST", "/api/inquiry/activity-create", {
             "class_id": self.class_id,
             "title": "도넛 물리 엔진 협력 탐구",
             "learning_goal": "모둠 협력으로 물리 엔진 미션을 달성한다.",
             "mission_config": {"type": "game", "game_id": "donut", "title": "도넛 탐험"},
         }, cookie=self.teacher_cookie)
+        self.assertEqual(status, 400)
+        self.assertEqual(refused.get("code"), "ENGINE_GAME_RETIRED")
+
+        # An activity made before the change still holds donut as its mission.
+        status, act = self._request("POST", "/api/inquiry/activity-create", {
+            "class_id": self.class_id,
+            "title": "도넛 물리 엔진 협력 탐구",
+            "learning_goal": "모둠 협력으로 물리 엔진 미션을 달성한다.",
+            "mission_config": {"type": "game", "game_id": "fraction_blitz", "title": "분수 탐험"},
+        }, cookie=self.teacher_cookie)
         self.assertEqual(status, 201)
         act_id = act["id"]
+        self.db.collection("inquiryActivities").document(act_id).update(
+            {"mission_config": {"type": "game", "game_id": "donut", "title": "도넛 탐험"}})
 
         status, groups = self._request("POST", "/api/inquiry/groups-auto", {
             "activity_id": act_id,
@@ -1704,62 +1764,26 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
             "updated_at": now_iso,
         })
 
-        # 3. Student calls inquiry game-launch verification
+        # 3. The student's inquiry game-launch for that older activity is refused with a clear code,
+        #    even with an old engine room still marked running.
         status, launch = self._request(
             "GET",
             f"/api/inquiry/game-launch?activity_id={act_id}&game_id=donut",
             cookie=self.student_cookie,
         )
-        self.assertEqual(status, 200)
-        self.assertTrue(launch["verified"])
-        self.assertEqual(launch["game_id"], "donut")
-        self.assertEqual(launch["class_id"], self.class_id)
-        self.assertEqual(launch["room_code"], "5678")
-        self.assertTrue(launch["is_running"])
-        self.assertIsNotNone(launch["group_name"])
+        self.assertEqual(status, 409)
+        self.assertEqual(launch.get("code"), "ENGINE_GAME_RETIRED")
 
-        # 4. Engine ticket attempt BEFORE join -> rejected with 403 (ROOM_NOT_JOINED)
-        status, pre_ticket = self._request(
+        # 4. The five engine games were removed from the online image (GAME-V15): the old
+        #    engine-ticket route answers 409 ENGINE_GAME_RETIRED for them, joined or not.
+        status, retired = self._request(
             "POST",
             "/api/games/donut/engine-ticket",
             {"class_id": self.class_id},
             cookie=self.student_cookie,
         )
-        self.assertEqual(status, 403)
-        self.assertIn("방 코드로 먼저 참여", pre_ticket.get("error", ""))
-
-        # 5. Wrong room code join -> rejected with 400 (INVALID_ROOM_CODE)
-        status, bad_join = self._request(
-            "POST",
-            "/api/games/donut/join",
-            {"class_id": self.class_id, "room_code": "9999"},
-            cookie=self.student_cookie,
-        )
-        self.assertEqual(status, 400)
-        self.assertEqual(bad_join.get("code"), "INVALID_ROOM_CODE")
-
-        # 6. Correct join with verified room code -> 200 OK and registered
-        status, join_res = self._request(
-            "POST",
-            "/api/games/donut/join",
-            {"class_id": self.class_id, "room_code": launch["room_code"]},
-            cookie=self.student_cookie,
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(join_res["success"])
-        self.assertIn("st_http_1", join_res["participants"])
-
-        # 7. Engine ticket issuance AFTER join -> 200 OK with token & launch_url
-        status, ticket_res = self._request(
-            "POST",
-            "/api/games/donut/engine-ticket",
-            {"class_id": self.class_id},
-            cookie=self.student_cookie,
-        )
-        self.assertEqual(status, 200)
-        self.assertIn("token", ticket_res)
-        self.assertEqual(ticket_res["launch_url"], "https://engine.test.invalid/engine-launch")
-        self.assertEqual(ticket_res["expires_in"], 60)
+        self.assertEqual(status, 409)
+        self.assertEqual(retired.get("code"), "ENGINE_GAME_RETIRED")
 
     def test_14_http_file_submission_presentation_and_security(self):
         status, act = self._request("POST", "/api/inquiry/activity-create", {
