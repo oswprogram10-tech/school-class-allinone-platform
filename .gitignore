@@ -73,6 +73,8 @@ tests/device-results/
 dist/
 *.tsbuildinfo
 .firebase/
+# graphify keeps dated snapshots of the graph (about 50MB each); only the current graph is committed.
+graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
 
 # Generated local EduWorld galleries embed large preview payloads and are not
 # part of the Hosting/Cloud Run source allowlist.
