@@ -1668,7 +1668,7 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
         status, outsider_res = self._request("GET", f"/api/inquiry/game-launch?activity_id={act_id}&game_id=fraction_blitz", cookie=outsider_cookie)
         self.assertEqual(status, 403)
 
-    def test_13_inquiry_engine_game_entry_join_and_ticket_flow(self):
+    def test_13_inquiry_game_entry_and_retired_engine_ticket(self):
         # 1. Teacher creates activity with an engine game (donut)
         status, act = self._request("POST", "/api/inquiry/activity-create", {
             "class_id": self.class_id,
@@ -1718,48 +1718,16 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
         self.assertTrue(launch["is_running"])
         self.assertIsNotNone(launch["group_name"])
 
-        # 4. Engine ticket attempt BEFORE join -> rejected with 403 (ROOM_NOT_JOINED)
-        status, pre_ticket = self._request(
+        # 4. The five engine games were removed from the online image (GAME-V15): the old
+        #    engine-ticket route answers 409 ENGINE_GAME_RETIRED for them, joined or not.
+        status, retired = self._request(
             "POST",
             "/api/games/donut/engine-ticket",
             {"class_id": self.class_id},
             cookie=self.student_cookie,
         )
-        self.assertEqual(status, 403)
-        self.assertIn("방 코드로 먼저 참여", pre_ticket.get("error", ""))
-
-        # 5. Wrong room code join -> rejected with 400 (INVALID_ROOM_CODE)
-        status, bad_join = self._request(
-            "POST",
-            "/api/games/donut/join",
-            {"class_id": self.class_id, "room_code": "9999"},
-            cookie=self.student_cookie,
-        )
-        self.assertEqual(status, 400)
-        self.assertEqual(bad_join.get("code"), "INVALID_ROOM_CODE")
-
-        # 6. Correct join with verified room code -> 200 OK and registered
-        status, join_res = self._request(
-            "POST",
-            "/api/games/donut/join",
-            {"class_id": self.class_id, "room_code": launch["room_code"]},
-            cookie=self.student_cookie,
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(join_res["success"])
-        self.assertIn("st_http_1", join_res["participants"])
-
-        # 7. Engine ticket issuance AFTER join -> 200 OK with token & launch_url
-        status, ticket_res = self._request(
-            "POST",
-            "/api/games/donut/engine-ticket",
-            {"class_id": self.class_id},
-            cookie=self.student_cookie,
-        )
-        self.assertEqual(status, 200)
-        self.assertIn("token", ticket_res)
-        self.assertEqual(ticket_res["launch_url"], "https://engine.test.invalid/engine-launch")
-        self.assertEqual(ticket_res["expires_in"], 60)
+        self.assertEqual(status, 409)
+        self.assertEqual(retired.get("code"), "ENGINE_GAME_RETIRED")
 
     def test_14_http_file_submission_presentation_and_security(self):
         status, act = self._request("POST", "/api/inquiry/activity-create", {

@@ -2217,13 +2217,13 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(list(mixed), ["eduworld-library"])
         for value in (None, [], "x", 3):
             self.assertEqual(parse_asset_pack_config(value), {})
-        # The committed file approves the EduWorld library, version 1, in its public bucket
+        # The committed file approves the EduWorld library, versions 1-3, in its public bucket
         # (docs/game-modules/runbooks/eduworld-asset-pack.md), and it passes the rules above.
         committed = {"eduworld-library": {"base": "https://storage.googleapis.com/schoolclassscorecheck-eduworld-assets",
-                                          "versions": ["1"]}}
+                                          "versions": ["1", "2", "3"]}}
         with open(os.path.join(os.path.dirname(__file__), "..", "cloud", "asset_packs.json"), encoding="utf-8") as handle:
             self.assertEqual(json.load(handle), committed)
-        expected = {"eduworld-library": {"base": committed["eduworld-library"]["base"], "versions": ("1",)}}
+        expected = {"eduworld-library": {"base": committed["eduworld-library"]["base"], "versions": ("1", "2", "3")}}
         self.assertEqual(load_asset_pack_config(), expected)
 
     def _asset_room(self, submission_id):
