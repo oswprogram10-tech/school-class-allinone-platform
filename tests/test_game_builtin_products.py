@@ -185,11 +185,13 @@ class NoProductUnavailableTests(BuiltinProductBase):
 
     def test_other_builtins_never_use_products(self):
         self.set_owner("t_cloud_1")
-        for game_id in ("alley8", "donut", "pico", "edu-runner-3d", "eduworld-3d", "question-quiz"):
+        for game_id in ("question-quiz",):
             self.assertIsNone(gs._builtin_product_module(self.db, game_id))
             self.assertEqual(self.error_of(self.games.issue_content_grant, TEACHER_B, game_id, {}),
                              (400, "CONTENT_GRANT_UNSUPPORTED"))
-        self.assertEqual(self.listed("alley8")["studentPath"], "/play/alley8/student/")
+        # GAME-V15: the five engine games are not built-in games any more (no product, no module).
+        for game_id in ("alley8", "donut", "pico", "edu-runner-3d", "eduworld-3d"):
+            self.assertIsNone(gs._builtin_product_module(self.db, game_id))
 
     def test_a_read_failure_is_raised_not_turned_into_unavailable(self):
         class Boom:

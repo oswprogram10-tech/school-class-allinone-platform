@@ -1593,9 +1593,9 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
         return [row for row in self.market.search(teacher, query)["items"]
                 if row.get("source_type") == "builtin"]
 
-    def test_marketplace_lists_all_twelve_builtin_games_once(self):
+    def test_marketplace_lists_all_seven_builtin_games_once(self):
         from cloud.game_service import BUILTIN_GAMES
-        self.assertEqual(len(BUILTIN_GAMES), 12)
+        self.assertEqual(len(BUILTIN_GAMES), 7)
         self.assertNotIn("class-goal", BUILTIN_GAMES, "class goal is a mode of question-quiz")
         rows = self.builtin_rows(TEACHER_B)
         self.assertEqual([row["id"] for row in rows],
@@ -1627,7 +1627,7 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
         self.seed_class(TEACHER_B, class_id="class_b")
         self.assertEqual(self.console_builtins(TEACHER_B), [])
         catalog = self.games.get_status(TEACHER_B)["builtin_catalog"]
-        self.assertEqual(len(catalog), 12)
+        self.assertEqual(len(catalog), 7)
         self.assertFalse(any(row["in_library"] for row in catalog))
         with self.assertRaises(IdentityError) as blocked:
             self.games.start_game(TEACHER_B, "fraction_blitz", {"class_id": "class_b"})
@@ -1671,19 +1671,19 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
 
     def test_add_and_remove_without_assignment(self):
         self.new_teacher(TEACHER_B)
-        added = self.games.set_builtin_in_library(TEACHER_B, "alley8", True)
+        added = self.games.set_builtin_in_library(TEACHER_B, "edu-road", True)
         self.assertTrue(added["changed"])
-        self.assertFalse(self.games.set_builtin_in_library(TEACHER_B, "alley8", True)["changed"])
+        self.assertFalse(self.games.set_builtin_in_library(TEACHER_B, "edu-road", True)["changed"])
         self.games.set_builtin_in_library(TEACHER_B, "question-quiz", True)
-        self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz", "alley8"])
-        self.db.collection("gameRooms").document("alley8__class_b").set({
-            "game_id": "alley8", "class_id": "class_b", "teacher_id": TEACHER_B["id"],
+        self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz", "edu-road"])
+        self.db.collection("gameRooms").document("edu-road__class_b").set({
+            "game_id": "edu-road", "class_id": "class_b", "teacher_id": TEACHER_B["id"],
             "status": "running"})
         with self.assertRaises(IdentityError) as running:
-            self.games.set_builtin_in_library(TEACHER_B, "alley8", False)
+            self.games.set_builtin_in_library(TEACHER_B, "edu-road", False)
         self.assertEqual(running.exception.code, "GAME_ROOM_RUNNING")
-        self.db.collection("gameRooms").document("alley8__class_b").update({"status": "stopped"})
-        self.games.set_builtin_in_library(TEACHER_B, "alley8", False)
+        self.db.collection("gameRooms").document("edu-road__class_b").update({"status": "stopped"})
+        self.games.set_builtin_in_library(TEACHER_B, "edu-road", False)
         self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz"])
         with self.assertRaises(IdentityError) as unknown:
             self.games.set_builtin_in_library(TEACHER_B, "not-a-game", True)
@@ -1694,16 +1694,16 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
         self.db.collection("teacherGameLibrary").document(TEACHER_B["id"]).set(
             {"builtin_ids": ["class-goal", "word_match"], "created_at": "2026-11-14T00:00:00+00:00"})
         self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz", "word_match"])
-        self.games.set_builtin_in_library(TEACHER_B, "donut", True)
+        self.games.set_builtin_in_library(TEACHER_B, "edu-road", True)
         stored = self.db.collection("teacherGameLibrary").document(TEACHER_B["id"]).get().to_dict()["builtin_ids"]
-        self.assertEqual(stored, ["question-quiz", "donut", "word_match"])
+        self.assertEqual(stored, ["question-quiz", "edu-road", "word_match"])
 
     def test_existing_teacher_can_remove_then_re_add(self):
         from cloud.game_service import BUILTIN_GAMES
-        self.games.set_builtin_in_library(TEACHER_A, "donut", False)
-        self.assertNotIn("donut", self.console_builtins(TEACHER_A))
+        self.games.set_builtin_in_library(TEACHER_A, "edu-road", False)
+        self.assertNotIn("edu-road", self.console_builtins(TEACHER_A))
         self.assertEqual(len(self.console_builtins(TEACHER_A)), len(BUILTIN_GAMES) - 1)
-        self.games.set_builtin_in_library(TEACHER_A, "donut", True)
+        self.games.set_builtin_in_library(TEACHER_A, "edu-road", True)
         self.assertEqual(self.console_builtins(TEACHER_A), list(BUILTIN_GAMES))
 
     def test_builtin_cannot_be_downloaded_as_a_file(self):

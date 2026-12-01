@@ -16,15 +16,9 @@ the publisher is the ``owner_id`` of the Firestore document
     --clear-owner --project-confirm <project> remove the setting: the six built-ins can no
                                               longer be opened (there is no copy any more)
 
-    --retire-engine <game id> --project-confirm <project>
-                                              (GAME-V4a) close the engine route of one server-run
-                                              game (alley8, donut, pico, edu-runner-3d, eduworld-3d):
-                                              it leaves the built-in list and can only be installed
-                                              from the marketplace (``tg-<id>``). Adds the id to
-                                              ``retired_engines``; nothing else in the document changes
-    --restore-engine <game id> --project-confirm <project>
-                                              take the id out of ``retired_engines`` again (the engine
-                                              route works again)
+Engine games (alley8, donut, pico, edu-runner-3d, eduworld-3d) were removed from the online
+image in GAME-V15 and run as marketplace server-game products; ``--retire-engine`` and
+``--restore-engine`` no longer exist (``retired_engines`` is not read any more).
 
 The teacher id is the id of the account document in ``teachers`` (the id the app
 uses as ``owner_id`` of a product), not a Firebase Auth uid.
@@ -50,8 +44,7 @@ from cloud.identity import IdentityError  # noqa: E402
 
 USES_PRODUCT = "제품 사용"
 NOT_RUNNABLE = "준비 중(실행 불가)"
-ENGINE_RUNNING = "엔진으로 실행 중"
-ENGINE_RETIRED = "은퇴함(마켓에서 설치)"
+ENGINE_GAMES_LINE = "엔진 게임 5종: 온라인 이미지에서 제거됨(V15), 마켓 서버형 제품으로 운영"
 OWNER_FIELDS = ("owner_id", "updated_at", "updated_by")
 
 
@@ -93,17 +86,12 @@ def status(service):
     config = read_config(db)
     owner_id = config.get("owner_id") if config else None
     owner_id = owner_id.strip() if isinstance(owner_id, str) and owner_id.strip() else None
-    retired = gs.retired_engine_ids(config or {})
     return {
         "owner_id": owner_id,
         "updated_at": (config or {}).get("updated_at"),
         "updated_by": (config or {}).get("updated_by"),
         "games": [_game_row(db, owner_id, game_id, source)
                   for game_id, source in gs.BUILTIN_PRODUCT_SOURCES.items()],
-        "engines": [{"game_id": game_id, "retired": game_id in retired,
-                     "mode": ENGINE_RETIRED if game_id in retired else ENGINE_RUNNING,
-                     "market_product_id": "tg-" + game_id}
-                    for game_id in gs.ENGINE_GAME_IDS],
     }
 
 
@@ -117,9 +105,7 @@ def format_status(report):
                      f"{row['latest_version'] or '-':<10} {row['sdk_major'] or '-':<4} {row['mode']}"
                      + (f"  [{','.join(row['sdk_permissions'])}]" if row["sdk_permissions"] else ""))
     lines.append("")
-    lines.append(f"{'engine game':<16} mode")
-    for row in report["engines"]:
-        lines.append(f"{row['game_id']:<16} {row['mode']}")
+    lines.append(ENGINE_GAMES_LINE)
     return "\n".join(lines)
 
 
@@ -148,7 +134,7 @@ def set_owner(service, teacher_id, actor="builtin_products.py"):
         return {"error": problem}
     previous = read_config(db)
     now_iso = datetime.now(timezone.utc).isoformat()
-    # Fields this call does not own (``retired_engines``) are kept.
+    # Fields this call does not own are kept.
     new = {**{k: v for k, v in (previous or {}).items() if k not in OWNER_FIELDS},
            "owner_id": teacher_id, "updated_at": now_iso, "updated_by": actor}
     _config_ref(db).set(new)
@@ -161,34 +147,11 @@ def clear_owner(service):
     previous = read_config(db)
     kept = {k: v for k, v in (previous or {}).items() if k not in OWNER_FIELDS}
     if kept:
-        _config_ref(db).set(kept)  # only the owner fields go; ``retired_engines`` stays
+        _config_ref(db).set(kept)  # only the owner fields go; other fields stay
     elif previous is not None:
         _config_ref(db).delete()
     gs._clear_pointer_cache()
     return {"previous": previous, "new": kept or None, "written": previous is not None}
-
-
-def set_engine_retired(service, game_id, retired, actor="builtin_products.py"):
-    """Add (retired=True) or remove an engine game id in ``retired_engines``.
-
-    Returns ``{"error": code}``, or ``{"previous", "new", "written"}`` (``written`` False when the
-    game is already in that state: nothing is written). Only the ``retired_engines`` field changes.
-    """
-    db = service.db
-    if not isinstance(game_id, str) or game_id.strip() not in gs.ENGINE_GAME_IDS:
-        return {"error": "invalid_engine_id"}
-    game_id = game_id.strip()
-    config = read_config(db)
-    raw = (config or {}).get("retired_engines")
-    previous = list(raw) if isinstance(raw, list) else []
-    if retired:
-        new = previous if game_id in previous else previous + [game_id]
-    else:
-        new = [item for item in previous if item != game_id]
-    if new == previous:
-        return {"previous": previous, "new": new, "written": False}
-    _config_ref(db).set({**(config or {}), "retired_engines": new})
-    return {"previous": previous, "new": new, "written": True}
 
 
 def _require_explicit_target():
@@ -218,17 +181,13 @@ def main(argv=None):
     action.add_argument("--set-owner", metavar="TEACHER_ID", help="set the platform publisher account")
     action.add_argument("--clear-owner", action="store_true",
                         help="remove the setting; the six built-ins can no longer be opened (no copy to fall back to)")
-    action.add_argument("--retire-engine", metavar="GAME_ID",
-                        help="close the engine route of one server-run game (it moves to the marketplace)")
-    action.add_argument("--restore-engine", metavar="GAME_ID",
-                        help="reopen the engine route of a retired game")
     parser.add_argument("--project-confirm", default=None, metavar="PROJECT_ID",
                         help="required for writes on a real project; must equal GCLOUD_PROJECT")
     parser.add_argument("--json", action="store_true", help="print the status as JSON")
     args = parser.parse_args(argv)
     if not _require_explicit_target():
         return 2
-    writing = bool(args.set_owner or args.clear_owner or args.retire_engine or args.restore_engine)
+    writing = bool(args.set_owner or args.clear_owner)
     if writing and not _confirm_real_project(args.project_confirm):
         return 2
     from cloud.config import Settings
@@ -239,23 +198,6 @@ def main(argv=None):
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_status(report))
         return 0
     current = read_config(service.db)
-    if args.retire_engine or args.restore_engine:
-        retiring = bool(args.retire_engine)
-        game_id = args.retire_engine or args.restore_engine
-        print(f"current retired_engines: {json.dumps((current or {}).get('retired_engines'), ensure_ascii=False)}")
-        if retiring and game_id.strip() in gs.ENGINE_GAME_IDS:
-            print(f"WARNING: retiring {game_id} closes its engine route. Did you check that its marketplace "
-                  f"product (tg-{game_id}) is approved and deployed? (이 게임의 마켓 제품(tg-{game_id})이 "
-                  "승인·배포되어 있는지 확인했습니까?)")
-        result = set_engine_retired(service, game_id, retiring)
-        if result.get("error"):
-            print(f"Refusing to write: {result['error']} (allowed: {', '.join(gs.ENGINE_GAME_IDS)})",
-                  file=sys.stderr)
-            return 2
-        if not result["written"]:
-            print(f"{game_id} is already {'retired' if retiring else 'running on the engine'}: nothing written.")
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0
     if args.set_owner:
         print(f"current: {json.dumps(current, ensure_ascii=False)}")
         print(f"new owner_id: {args.set_owner.strip()}")
