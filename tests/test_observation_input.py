@@ -9,11 +9,11 @@ from cloud.identity import IdentityError
 from 서버.essay_service import EssayError, EssayService
 
 try:
-    from tests.test_evaluation_growth import MockGrowthService
-    from tests.test_growth_timeline import MockFirestore, MockIdentityService
-except ImportError:
     from test_evaluation_growth import MockGrowthService
     from test_growth_timeline import MockFirestore, MockIdentityService
+except ImportError:
+    from tests.test_evaluation_growth import MockGrowthService
+    from tests.test_growth_timeline import MockFirestore, MockIdentityService
 
 
 def _today():

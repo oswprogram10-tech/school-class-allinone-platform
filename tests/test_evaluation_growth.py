@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 from cloud.evaluation_growth import EvaluationGrowthMixin, validate_school_record_guidelines
 from cloud.identity import IdentityError
 try:
-    from tests.test_growth_timeline import MockFirestore, MockIdentityService
-except ImportError:
     from test_growth_timeline import MockFirestore, MockIdentityService
+except ImportError:
+    from tests.test_growth_timeline import MockFirestore, MockIdentityService
 
 
 class SchoolRecordGuidelineTests(unittest.TestCase):
