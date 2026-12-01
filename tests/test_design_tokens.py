@@ -69,7 +69,10 @@ class DesignTokenTests(unittest.TestCase):
     def test_cloud_games_uses_essay_tokens_and_theme(self):
         html = (ROOT / "cloud/site/cloud-games.html").read_text(encoding="utf-8")
         self.assertIn("/학생용_프로그램/theme.js", html)
-        self.assertIn('id="theme-toggle"', html)
+        # Since the 2026-11-24 game console redesign (one shared top bar) the console
+        # has no theme switch of its own; theme.js applies the saved choice.
+        # tests/test_games_collage.js checks the switch stays out.
+        self.assertNotIn('id="theme-toggle"', html)
         self.assertNotIn("/tokens.css", html)
 
     def test_theme_helper_uses_the_shared_key_and_light_default(self):
