@@ -18,9 +18,9 @@ from cloud.identity import IdentityError
 from scripts.firebase_prepare import prepare
 
 try:
-    from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
-except ImportError:
     from test_firebase_learning_extensions import MockFirestore, MockIdentityService
+except ImportError:
+    from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
 
 
 TEACHER = {"id": "t_exec_1", "role": "teacher", "name": "합성 담임"}

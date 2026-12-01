@@ -29,12 +29,15 @@ from cloud.learning_extensions import LearningExtensionsService
 from cloud.server_game_service import ServerGameService, _install_id
 from cloud.marketplace import (MarketplaceService, normalize_search_text,
                                search_blob_from_fields)
+# Bare name first: the game tests import the doubles as ``test_firebase_learning_extensions``
+# and patch those classes. Importing ``tests.…`` here would load a second copy whose classes
+# the patches miss (only where ``tests`` is the repo folder, as on the Linux CI).
 try:
-    from tests.test_firebase_learning_extensions import (
+    from test_firebase_learning_extensions import (
         MockFirestore, MockIdentityService, MockAssessmentService, MockMaterialsService,
     )
 except ImportError:
-    from test_firebase_learning_extensions import (
+    from tests.test_firebase_learning_extensions import (
         MockFirestore, MockIdentityService, MockAssessmentService, MockMaterialsService,
     )
 
