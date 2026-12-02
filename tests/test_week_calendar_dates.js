@@ -27,7 +27,9 @@ const DATES = [
 
 for (const [date, weekday, why] of DATES) {
   test('week calendar tests pass when today is ' + date + ' (' + weekday + ', ' + why + ')', () => {
-    const result = spawnSync(process.execPath, ['--test', TARGET], {
+    // The reporter is named because the default differs between Node versions (tap on 22, spec on 24 when
+    // the output is not a terminal) and the checks below read tap lines.
+    const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', TARGET], {
       encoding: 'utf8',
       timeout: 240000,
       env: { ...childEnv, TZ: 'Asia/Seoul', CALENDAR_TEST_TODAY: date + 'T10:00:00+09:00' },
