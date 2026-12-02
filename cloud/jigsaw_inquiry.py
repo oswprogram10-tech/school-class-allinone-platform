@@ -250,6 +250,8 @@ class JigsawInquiryMixin:
                 s_id = m.get("student_id")
                 hg_id = m.get("home_group_id") or home_groups[0]["id"]
                 t_id = m.get("topic_id") or topics[0]["id"]
+                if t_id not in expert_groups:
+                    raise IdentityError("선택한 소주제를 찾을 수 없습니다. 소주제를 확인한 뒤 다시 시도해 주세요.", 400, "TOPIC_NOT_FOUND")
                 eg_id = expert_groups[t_id]["id"]
                 student_assignments.append({
                     "student_id": s_id,
