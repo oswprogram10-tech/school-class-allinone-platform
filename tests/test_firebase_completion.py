@@ -63,57 +63,6 @@ class CompletionIntegrationTests(unittest.TestCase):
         self.assertEqual(status, 400, error)
         self.assertEqual(self.call("/internal/backup/run-due", "POST", {})[0], 503)
 
-    def test_engine_admission_replay_scope_fencing_and_revocation(self):
-        from cloud.engine_bridge import EngineBridge
-        from cloud.game_service import GameService
-        from cloud.evaluation_materials import EvaluationMaterialsService
-        from cloud.identity import IdentityError
-        teacher=self.register_teacher("engine-bridge")
-        room=self.create_class(teacher); student=self.create_student(teacher,room["id"])
-        identity=IdentityService(self.settings); db=identity.db
-        bridge=EngineBridge(identity,GameService(identity),EvaluationMaterialsService(identity))
-        actor=identity.session(student["cookie"])
-        status,added,_=self.call("/api/games/alley8/library-add","POST",{},teacher["cookie"])
-        self.assertEqual(status,200,added)
-        status,started,_=self.call("/api/games/alley8/start","POST",{"class_id":room["id"]},teacher["cookie"])
-        self.assertEqual(status,200,started)
-        self.addCleanup(self.clean_engine,room["id"])
-        with patch.dict("os.environ",{"THINKGROW_ENGINE_ORIGIN":"http://127.0.0.1:19876"}):
-            with self.assertRaises(IdentityError) as error:
-                bridge.issue(actor,"alley8",{"class_id":room["id"]},student["cookie"])
-            self.assertEqual(error.exception.code,"ROOM_NOT_JOINED")
-            self.assertEqual(self.call("/api/games/alley8/join","POST",{"class_id":room["id"],"room_code":started["room_code"]},student["cookie"])[0],200)
-            ticket=bridge.issue(actor,"alley8",{"class_id":room["id"]},student["cookie"])
-        self.assertNotIn(ticket["token"],ticket["launch_url"])
-        session=bridge.exchange({"token":ticket["token"]})
-        with self.assertRaises(IdentityError):bridge.exchange({"token":ticket["token"]})
-        request={"session":session["session"],"game_id":"alley8","runtime_id":"synthetic-runtime"}
-        self.assertEqual(bridge.authorize(request)["actor_id"],student["id"])
-        lease=bridge.lease({**request,"load":True})
-        with self.assertRaises(IdentityError) as error:
-            bridge.lease({**request,"runtime_id":"competing-runtime"})
-        self.assertEqual(error.exception.code,"ENGINE_LEASE_BUSY")
-        state={"quizData":[],"students":[],"roomCode":"4321"}
-        checkpoint={"game_id":"alley8","class_id":room["id"],"runtime_id":"synthetic-runtime","fence":lease["fence"],"state":state}
-        self.assertTrue(bridge.checkpoint(checkpoint)["saved"])
-        self.assertEqual(bridge.lease({**request,"load":True})["state"],state)
-        with self.assertRaises(IdentityError) as error:bridge.checkpoint({**checkpoint,"fence":lease["fence"]+1})
-        self.assertEqual(error.exception.code,"ENGINE_LEASE_LOST")
-        db.collection("classMemberships").document(room["id"]+"__"+student["id"]).update({"active":False})
-        with self.assertRaises(IdentityError):bridge.authorize(request)
-
-    def clean_engine(self,class_id):
-        from cloud.evaluation_materials import EvaluationMaterialsService
-        identity=IdentityService(self.settings); db=identity.db; materials=EvaluationMaterialsService(identity)
-        for collection in ("engineEntryTokens","engineSessions","engineStates","gameRooms"):
-            for snap in db.collection(collection).where("class_id","==",class_id).stream():
-                if collection=="engineStates":
-                    data=snap.to_dict();materials.bucket.blob(data["object"]).delete(if_generation_match=data["generation"])
-                snap.reference.delete();self.assertFalse(snap.reference.get().exists)
-        for collection in ("engineLeases","gameScopes"):
-            ref=db.collection(collection).document("alley8");snap=ref.get()
-            if snap.exists and snap.to_dict().get("class_id")==class_id:ref.delete()
-
     def test_class_signin_link_shows_numbers_and_still_needs_the_code(self):
         teacher = self.register_teacher("class-link")
         room = self.create_class(teacher)

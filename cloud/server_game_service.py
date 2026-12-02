@@ -35,7 +35,7 @@ from urllib.parse import urlsplit
 from .identity import IdentityError, grant_is_active
 from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
-from .server_game_package import (asset_pack_reasons, inspect_server_package, is_asset_pack_id, is_asset_pack_version,
+from .server_game_package import (asset_pack_reasons, deploy_timeout_seconds, inspect_server_package, is_asset_pack_id, is_asset_pack_version,
                                   load_asset_pack_config, normalize_asset_packs, normalize_content_sharing,
                                   normalize_identity, normalize_ui, parse_asset_pack_config)
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
@@ -224,7 +224,7 @@ spec:
 
     cpu = str(resources.get("cpu") or "1.0")
     memory = str(resources.get("memory") or "512Mi")
-    timeout = int(resources.get("timeout_seconds") or 300)
+    timeout = deploy_timeout_seconds(manifest)
     concurrency = int(resources.get("max_concurrency") or 80)
     max_scale = str(resources.get("max_instances") or "2")
     port = int(runtime.get("port") or 8080)

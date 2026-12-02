@@ -1517,6 +1517,10 @@ async function openCopy(detail) {
   state.copyAttempt = null;
   $('copy-form').reset();
   copyResult.replaceChildren();
+  // Server games are installed (approved image, own service), never copied; other items are copied.
+  const serverInstall = detail.type === 'game' && detail.runtime === 'server';
+  $('copy-title').textContent = serverInstall ? '설치 후 바로 배정' : '복사 후 바로 배정';
+  $('copy-submit').textContent = serverInstall ? '설치 후 배정' : '복사 후 배정';
   $('copy-source').textContent = `${detail.title || '(제목 없음)'} · v${detail.version || '?'} · `
     + `${detail.type === 'problem' ? '문항' : '게임'} · ${reviewLabel(detail)}`
     + (detail.type === 'game' && detail.runtime === 'server'

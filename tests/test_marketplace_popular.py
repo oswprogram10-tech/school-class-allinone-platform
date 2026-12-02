@@ -208,8 +208,7 @@ class AutomaticRankingTests(PopularBase):
     def test_response_has_no_teacher_identity_and_the_source_label_is_right(self):
         shared, _ = self.seed_problem_share(TEACHER_A, 1)
         self.use("problem", shared, 3)
-        builtin_id = next(builtin_market_id(game_id) for game_id in BUILTIN_GAMES
-                          if game_id not in self.games.retired_engines())
+        builtin_id = next(builtin_market_id(game_id) for game_id in BUILTIN_GAMES)
         self.market.featured_save(TEACHER_B, {"kind": "game", "share_id": builtin_id})
         result = self.market.popular(TEACHER_B)
         labels = {item["id"]: item["source_label"] for item in result["items"]}

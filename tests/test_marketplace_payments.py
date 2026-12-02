@@ -7,9 +7,9 @@ from types import SimpleNamespace
 from unittest import mock
 
 try:
-    from tests.test_marketplace import MarketplaceTestBase, TEACHER_A, TEACHER_B
-except ImportError:
     from test_marketplace import MarketplaceTestBase, TEACHER_A, TEACHER_B
+except ImportError:
+    from tests.test_marketplace import MarketplaceTestBase, TEACHER_A, TEACHER_B
 from cloud.identity import IdentityError
 from cloud.config import Settings
 from cloud.marketplace_payments import MarketplacePaymentService, has_active_entitlement

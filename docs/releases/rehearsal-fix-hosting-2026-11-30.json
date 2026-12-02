@@ -1,0 +1,28 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/910d46fb638547cf",
+  "paths": [
+    "/cloud-class-academic-ui.js",
+    "/marketplace.html",
+    "/marketplace.js",
+    "/학생용_프로그램/game-entry.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/cloud-class-academic-ui.js",
+    "/marketplace.html",
+    "/marketplace.js",
+    "/학생용_프로그램/game-entry.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/3e87e73e9d031edf",
+  "release": "sites/schoolclassscorecheck/releases/1796014905965000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/marketplace.html": "190d058d708417368d76275e620bd907d70f53431a678f2e87d189286940a7c9",
+    "/marketplace.js": "45ce1cd2a9418e1ce58e171f9ff4ffe0287f1eea6f8409cf5075b6bf71659bf0",
+    "/cloud-class-academic-ui.js": "fbc4f92f6217df7556bc70faf024632283e43c3deb3f00ee46f6e5fec5aae218",
+    "/학생용_프로그램/game-entry.js": "bd86dc354e2e4e9f15a891bb3a20c305cbb574bad52aed2b45be054e70279206"
+  }
+}

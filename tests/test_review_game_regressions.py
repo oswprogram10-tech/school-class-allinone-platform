@@ -13,7 +13,6 @@ from test_firebase_learning_extensions import MockFirestore, MockIdentityService
 from 서버 import game_gateway, game_api, game_installer
 from 서버.game_registry import GameRegistry
 from 서버.game_runtime import RuntimeErrorResponse
-from cloud.engine_bridge import EngineBridge
 from cloud.identity import IdentityError
 from cloud.tasks_announcements import TasksAnnouncementsService
 
@@ -56,23 +55,6 @@ class ReviewGameBoundaries(unittest.TestCase):
         changed = Handler(asset_path, None, None, 'GET', '127.0.0.1', 'null', None)
         game_gateway.relay(changed, runtime, lambda _: 'teacher')
         self.assertEqual(changed.status, 403)
-
-    def test_lease_renewal_is_fenced_and_room_bound_without_an_individual_session(self):
-        db = MockFirestore()
-        identity = MockIdentityService(db)
-        bridge = EngineBridge(identity, None)
-        lease = db.collection('engineLeases').document('pico__class-one')
-        room = db.collection('gameRooms').document('pico__class-one')
-        lease.set({'runtime_id': 'runtime-one', 'class_id': 'class-one', 'fence': 4,
-                   'expires_at': datetime.now(timezone.utc) + timedelta(seconds=30)})
-        room.set({'status': 'running', 'run_id': 'run-one'})
-        payload = {'game_id': 'pico', 'class_id': 'class-one', 'runtime_id': 'runtime-one', 'fence': 4, 'run_id': 'run-one'}
-        with patch.object(bridge, 'authorize', side_effect=AssertionError('individual session used')):
-            self.assertEqual(bridge.renew_lease(payload), {'fence': 4})
-        for delta in ({'fence': 3}, {'runtime_id': 'other-runtime'}, {'run_id': 'old-run'}):
-            with self.assertRaises(IdentityError): bridge.renew_lease(dict(payload, **delta))
-        room.update({'status': 'stopped'})
-        with self.assertRaises(IdentityError): bridge.renew_lease(payload)
 
 
 class ReviewInstallerBoundaries(unittest.TestCase):

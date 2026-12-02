@@ -17,13 +17,23 @@ const UI_FULLSCREEN_ATTRS = ' allow="fullscreen" allowfullscreen';
 // Browsers never reach it.
 const PRIVATE_SEGMENT = '__thinkgrow';
 // Per-socket idle limit for proxied requests; matches the longest approved run
-// (resources.timeout_seconds 3600 for realtime transports).
+// (resources.timeout_seconds 3600 for WebSocket games; games with SSE stay at 300).
 const PROXY_IDLE_MS = 3600 * 1000;
 // Successful authorize results are reused for this long, per (session id, session value).
 const AUTH_CACHE_MS = 3000;
 const AUTH_CACHE_MAX = 2000;
 // Cumulative limit for responses that are piped through unchanged (event streams are exempt).
 const MAX_PIPED_BYTES = 64 * 1024 * 1024;
+// Cloud Run's front end does not tell the gateway when a page with an event stream goes away:
+// writes keep succeeding (the example game writes every 15 s), so in the 2026-11-30 rehearsal a
+// stream outlived its page by the full 3600 s and kept the game instance (and state saves) running.
+// Each event stream is therefore ended after this long, between two events. EventSource
+// (TgClient.sse) reconnects by itself within a second; a page that is gone does not.
+const STREAM_MAX_AGE_MS = 5 * 60 * 1000;
+const STREAM_END_CHECK_MS = 1000;
+// True when the last bytes of an event stream end an event (a blank line), so ending the stream
+// now cannot cut an event in half. Unclear endings answer false: the end waits for the next check.
+function atEventBoundary(tail){return /\n\n$|\r\n\r\n$|\n\r\n$|\r\r$/.test(tail);}
 function flag(ui,key){return !!ui&&typeof ui==='object'&&Object.prototype.hasOwnProperty.call(ui,key)&&ui[key]===true;}
 function sandboxTokens(ui){return [BASE_SANDBOX,...UI_SANDBOX.filter(([key])=>flag(ui,key)).map(([,token])=>token)].join(' ');}
 function frameAllow(ui){return flag(ui,'fullscreen')?UI_FULLSCREEN_ATTRS:'';}
@@ -92,8 +102,19 @@ function shim(prefix, context, packs=[], kinds=[]) {
 function sharingKinds(ctx) {
   return ctx&&ctx.context&&ctx.context.role==='teacher'?library.approvedKinds(ctx.content_sharing):[];
 }
-function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}}) {
+function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}, streamMaxAgeMs=STREAM_MAX_AGE_MS, streamEndCheckMs=STREAM_END_CHECK_MS}) {
   const activeSockets=new Set();
+  function limitStreamAge(r,res) {
+    if(!(streamMaxAgeMs>0))return;
+    let tail='\n\n',check=null; // the start of a stream counts as a boundary
+    r.on('data',chunk=>{tail=(tail+Buffer.from(chunk).subarray(-4).toString('latin1')).slice(-4);});
+    const finish=()=>{
+      if(res.writableEnded||res.destroyed||!atEventBoundary(tail))return;
+      clearInterval(check);r.unpipe(res);r.destroy();res.end();
+    };
+    const due=setTimeout(()=>{check=setInterval(finish,streamEndCheckMs);finish();},streamMaxAgeMs);
+    res.on('close',()=>{clearTimeout(due);clearInterval(check);});
+  }
   function upstream(ctx) {
     const target = new URL(ctx.origin);
     if (target.username||target.password||target.pathname!=='/'||target.search||target.hash ||
@@ -279,7 +300,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
               else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
               res.writeHead(r.statusCode,h);res.end(value);
             });
-          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);
+          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);if(stream)limitStreamAge(r,res);r.pipe(res);
             if(stream&&ctx.state&&!restoreNeeded){const done=stateSync.open(ctx);res.on('close',done);}}
           r.on('error',()=>error(res,502,'게임 응답을 받지 못했습니다.'));
           let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{stateSync.refresh(await recheck(req,target));}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);
