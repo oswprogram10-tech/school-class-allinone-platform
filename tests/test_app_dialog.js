@@ -11,6 +11,7 @@ const root = path.join(__dirname, '..');
 const dialogScript = fs.readFileSync(path.join(root, '학생용_프로그램', 'app-dialog.js'), 'utf8');
 const CONVERTED = [
   '학생용_프로그램/essay.js',
+  '학생용_프로그램/essay-dashboard.js',
   '학생용_프로그램/essay-extra.js',
   '학생용_프로그램/essay-stage2.js',
   '학생용_프로그램/essay-stage3.js',

@@ -461,7 +461,9 @@ class ClientCsvEncodingTests(unittest.TestCase):
         source = (ROOT / "학생용_프로그램" / "essay.js").read_text(encoding="utf-8")
         self.assertIn("new TextDecoder('utf-8',{fatal:true})", source)
         self.assertIn("new TextDecoder('euc-kr',{fatal:true})", source)
-        self.assertNotIn("await selected.text()", source)
+        # dashboard(parent) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+        dashboard = (ROOT / "학생용_프로그램" / "essay-dashboard.js").read_text(encoding="utf-8")
+        self.assertNotIn("await selected.text()", source + dashboard)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)

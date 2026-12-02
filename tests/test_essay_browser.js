@@ -72,6 +72,8 @@ function harness(saveRequest,readRequest,role='student',leadingButton=false) {
       return saveRequest(JSON.parse(options.body));
     }});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay.js'),'utf8'),context);
+  // Page order: essay-dashboard.js (dashboard()) runs right after essay.js (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-dashboard.js'),'utf8'),context);
   return {context,elements,intervals,timeouts,durations};
 }
 

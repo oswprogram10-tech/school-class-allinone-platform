@@ -10,6 +10,8 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
 const extra = read('학생용_프로그램/essay-extra.js');
 const css = read('학생용_프로그램/essay.css');
 const inquiry = read('교사용_프로그램/inquiry.js');
@@ -244,12 +246,12 @@ test('TEACHER_NAV_LAYOUT places the new entries', () => {
   assert.ok(!Object.values(nav).some(keys => keys.includes('u:inquiry-jigsaw')), 'jigsaw layout key removed');
   assert.ok(!nav.learn.includes('paper-card-scan.html'), 'the paper card link moved into the assignments tab');
   assert.ok(!nav.settings.includes('paper-card-scan.html'));
-  assert.doesNotMatch(essay, /\{utility:'inquiry-jigsaw', label:'직소 협동학습'/);
+  assert.doesNotMatch(essay + dashboard, /\{utility:'inquiry-jigsaw', label:'직소 협동학습'/);
   assert.match(essay, /'종이 카드로 모으기 \(시험 중\)'/);
 });
 
 test('roster CSV input stays inside its label', () => {
-  assert.ok(!essay.includes('add(importer,fileInput'));
+  assert.ok(!(essay + dashboard).includes('add(importer,fileInput'));
   assert.match(essay, /add\(importer,previewBtn,importStatus,previewBox,confirmWrap,applyBtn\)/);
   assert.match(css, /input\[type=file\]\{max-width:100%;box-sizing:border-box\}/);
 });
