@@ -5,9 +5,10 @@ one of them wins (version + 1, its content stored) and the other gets the
 existing conflict response.
 
 Cloud edition (CloudInquiryService):
-    The shared fake Firestore in tests/test_firebase_inquiry.py has no
-    transactions, so this file wraps it (without changing it) to emulate the
-    part of real Firestore behaviour that matters here:
+    The shared fake Firestore in tests/test_firebase_inquiry.py only has a
+    pass-through transaction (each write is applied at once, nothing can
+    conflict), so this file wraps it to emulate the part of real Firestore
+    behaviour that matters here:
       * db.transaction() returns a transaction that remembers every document
         read through ref.get(transaction=tx) together with the data it saw;
       * writes made through tx.update/tx.set/tx.create are buffered and only
