@@ -380,12 +380,8 @@ class GuardianPortalService:
                 "guardian_email": email, "expires_at": expires.isoformat()}
 
     def list_links(self, actor, class_id):
-        teacher_id = self._teacher(actor)
-        class_id = _safe(class_id, "학급", 128)
-        uid = self._teacher_uid(teacher_id)
-        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        if room.get("owner_id") != teacher_id:
-            raise IdentityError("보호자 연결 관리는 학급 담당 교사만 할 수 있습니다.", 403, "ROSTER_OWNER_REQUIRED")
+        teacher_id, class_id = self._roster_owner_class(actor, class_id,
+                                                        "보호자 연결 관리는 학급 담당 교사만 할 수 있습니다.")
         rows = []
         for snap in self.db.collection("guardianLinks").where("class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
             row = snap.to_dict() or {}
@@ -546,12 +542,8 @@ class GuardianPortalService:
         return {"status": "published", "report_id": report_id, "message": "선택한 보호자에게 주간 요약을 공유했습니다."}
 
     def list_reports(self, actor, class_id):
-        teacher_id = self._teacher(actor)
-        class_id = _safe(class_id, "학급", 128)
-        uid = self._teacher_uid(teacher_id)
-        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        if room.get("owner_id") != teacher_id:
-            raise IdentityError("보호자 공유 관리는 학급 담당 교사만 할 수 있습니다.", 403, "ROSTER_OWNER_REQUIRED")
+        teacher_id, class_id = self._roster_owner_class(actor, class_id,
+                                                        "보호자 공유 관리는 학급 담당 교사만 할 수 있습니다.")
         rows = []
         for snap in self.db.collection("guardianReports").where("class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
             report = snap.to_dict() or {}
@@ -649,13 +641,8 @@ class GuardianPortalService:
                 "message": "선생님이 작성한 마음 지원 요약을 보호자에게 공유했습니다."}
 
     def list_wellbeing_summaries(self, actor, class_id):
-        teacher_id = self._teacher(actor)
-        class_id = _safe(class_id, "학급", 128)
-        uid = self._teacher_uid(teacher_id)
-        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        if room.get("owner_id") != teacher_id:
-            raise IdentityError("마음 지원 요약 관리는 학급 담당 교사만 할 수 있습니다.",
-                                403, "ROSTER_OWNER_REQUIRED")
+        teacher_id, class_id = self._roster_owner_class(actor, class_id,
+                                                        "마음 지원 요약 관리는 학급 담당 교사만 할 수 있습니다.")
         rows = []
         for snap in self.db.collection(WELLBEING_SUMMARIES).where(
                 "class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
@@ -717,6 +704,16 @@ class GuardianPortalService:
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return profile["uid"]
+
+    def _roster_owner_class(self, actor, class_id, owner_message):
+        """Return (teacher_id, class_id) after requiring the class's roster-owner teacher."""
+        teacher_id = self._teacher(actor)
+        class_id = _safe(class_id, "학급", 128)
+        uid = self._teacher_uid(teacher_id)
+        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
+        if room.get("owner_id") != teacher_id:
+            raise IdentityError(owner_message, 403, "ROSTER_OWNER_REQUIRED")
+        return teacher_id, class_id
 
     def _email_is_verified(self, uid):
         try:
