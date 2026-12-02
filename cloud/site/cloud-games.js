@@ -199,7 +199,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  try{classes=await take('/api/essay/classes');}catch(e){note(e.message);}
  const select=node('select');select.id='game-class-select';select.setAttribute('aria-label','학급');select.append(new Option(classes.length?'학급 선택':'먼저 학급을 만들어 주세요',''));
  for(const cls of classes){const op=node('option',cls.name);op.value=cls.id;select.append(op);}const requestedClassId=new URLSearchParams(location.search).get('class_id');classId=classes.some(cls=>cls.id===requestedClassId)?requestedClassId:(classes[0]?.id||'');select.value=classId;controls.append(select);
- if(classId)earlySend(reportPath(classId),true);earlySend(statusPath(classId),true);
+ earlySend(statusPath(classId),true);if(classId)earlySend(reportPath(classId),true);
  select.onchange=async()=>{classId=select.value;reportRequest++;const reportBox=document.getElementById('game-report');if(reportBox)reportBox.replaceChildren(node('p',classId?'학급을 바꾸어 게임별 리포트를 다시 불러옵니다.':'학급을 선택하면 게임별 리포트를 볼 수 있습니다.'));window.GameConsoleUI.closeRoom();const url=new URL(location.href);if(classId)url.searchParams.set('class_id',classId);else url.searchParams.delete('class_id');history.replaceState(null,'',url.pathname+url.search+url.hash);await refreshStatus();};
  const sourceFilter=document.getElementById('game-source-filter');
  const gradeFilter=document.getElementById('game-grade-filter'),subjectFilter=document.getElementById('game-subject-filter'),modeFilter=document.getElementById('game-mode-filter');
@@ -220,7 +220,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function renderDiscovery(){updateMetadataFilters();renderBuiltinDiscovery();renderCatalog();renderShares();document.getElementById('builtin-section').hidden=!['all','builtin'].includes(sourceFilter.value);document.getElementById('catalog-section').hidden=!['all','catalog'].includes(sourceFilter.value);document.getElementById('shared-section').hidden=!['all','shared'].includes(sourceFilter.value);}
  for(const filter of [sourceFilter,gradeFilter,subjectFilter,modeFilter])filter.onchange=renderDiscovery;
  if(searchBox){const searchLabel=node('label','게임 검색');searchLabel.htmlFor='gameShareSearch';searchInput=node('input');searchInput.type='search';searchInput.id='gameShareSearch';searchInput.placeholder='게임 이름, 설명, 과목, 태그로 검색';searchInput.setAttribute('aria-label','게임 검색');searchInput.oninput=renderDiscovery;searchBox.append(searchLabel,searchInput);}
- async function refreshUsage(early){if(!usagePanel)return;try{const usage=await (early?take:call)('/api/games/usage');usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'));usagePanel.append(node('p','게임 저장: '+fmtBytes(usage.storage_bytes)+' / '+fmtBytes(usage.storage_limit_bytes)));usagePanel.append(node('p','오늘(UTC) 다운로드: '+fmtBytes(usage.daily_download_bytes)+' / '+fmtBytes(usage.daily_download_limit_bytes)));if(usage.storage_estimated_for_legacy_installs)usagePanel.append(node('p','기존 설치 일부는 패키지 크기 기록이 없어 안전을 위해 최대 패키지 크기로 추정했습니다.'));}catch(e){usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'),node('p',e.message));}}
+ async function refreshUsage(early){if(!usagePanel)return;try{const usage=await (early===true?take:call)('/api/games/usage');usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'));usagePanel.append(node('p','게임 저장: '+fmtBytes(usage.storage_bytes)+' / '+fmtBytes(usage.storage_limit_bytes)));usagePanel.append(node('p','오늘(UTC) 다운로드: '+fmtBytes(usage.daily_download_bytes)+' / '+fmtBytes(usage.daily_download_limit_bytes)));if(usage.storage_estimated_for_legacy_installs)usagePanel.append(node('p','기존 설치 일부는 패키지 크기 기록이 없어 안전을 위해 최대 패키지 크기로 추정했습니다.'));}catch(e){usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'),node('p',e.message));}}
  let statusRequest=0;
  async function refreshStatus(early){
   const request=++statusRequest,requestedClass=classId;
@@ -230,7 +230,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   document.getElementById('active-games').replaceChildren(node('p','게임 방 상태를 불러오는 중입니다.'));
   document.getElementById('active-room-count').textContent='—';
   let next;
-  try{next=await (early?take:call)(statusPath(requestedClass));}
+  try{next=await (early===true?take:call)(statusPath(requestedClass));}
   catch(e){if(request!==statusRequest)return;note(e.message);next={games:[]};}
   if(request!==statusRequest)return;
   status=next;render();
@@ -321,20 +321,20 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   const request=++reportRequest,requestedClass=classId;
   box.replaceChildren(node('p','게임별 리포트를 불러오는 중입니다.'));
   let data;
-  try{data=await (early?take:call)(reportPath(requestedClass));}
+  try{data=await (early===true?take:call)(reportPath(requestedClass));}
   catch(e){if(request!==reportRequest||requestedClass!==classId)return;box.replaceChildren(node('p','게임별 리포트를 불러오지 못했습니다: '+e.message));return;}
   if(request!==reportRequest||requestedClass!==classId)return;
   renderGameReport(box,data);
  }
  document.getElementById('game-report-refresh').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{await refreshGameReport();}finally{button.disabled=false;}};
  async function refreshShares(early){
-  const get=early?take:call;
+  const get=early===true?take:call;
   try{shares=(await get('/api/games/shares')).shares||[];}catch(e){note(e.message);shares=[];}
   try{myShares=(await get('/api/games/shares/mine')).shares||[];}catch(e){myShares=[];}
   updateMetadataFilters();renderDiscovery();renderShareLists();hallEmit();dataEmit();
  }
  async function refreshSubmissions(early){
-  const get=early?take:call;
+  const get=early===true?take:call;
   try{
    const [staticRes, serverRes] = await Promise.all([
     get('/api/games/submissions').catch(()=>({submissions:[],reviewer:false})),
@@ -1256,5 +1256,6 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  await refreshShares(true);
  hallSettle(true);
  await refreshSubmissions(true);
+ earlyCalls.clear();
  if(['#share','#server-submissions'].includes(location.hash))setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}),0);
 })().catch(e=>note(e.message));
