@@ -126,8 +126,8 @@ const EXPECTED_ORDER = [
 const FIRST_FOUR = EXPECTED_ORDER.slice(0, 9);
 const LAST_TWO = EXPECTED_ORDER.slice(9);
 const BODIES = [['핵심 요약', 'summaryBody'], ['지금 처리할 일', 'actionBody'], ['과제 진행', 'assignmentBody'], ['학습 결과', 'learningBody'], ['처음 설정 남은 일', 'readinessBody'], ['학생 현황', 'studentBody'], ['기능 영역', 'featureBody']];
-const EARLY = ['actionBody', 'assignmentBody', 'readinessBody', 'featureBody'];
-const LATE = ['summaryBody', 'learningBody', 'studentBody'];
+const EARLY = ['actionBody', 'assignmentBody'];
+const LATE = ['summaryBody', 'learningBody', 'readinessBody', 'studentBody', 'featureBody'];
 const FIRST_SCOPE = '접근 가능한 학급 범위를 확인하는 중입니다.';
 
 // ---------------------------------------------------------------- harness
@@ -328,7 +328,7 @@ test('4. at most six requests are out; each answer lets one more leave; the orde
 });
 
 // ---------------------------------------------------------------- 5. the first card draws early
-test('5. once the four kinds have answered, the to-do, assignments, setup and feature cards are drawn; the rest still loads', async () => {
+test('5. once the four kinds have answered, the to-do and assignment cards are drawn; the rest still loads', async () => {
   const h = harness();
   const outcome = startDashboard(h);
   await answerAll(h, {hold: ['students?', 'statistics?']});
