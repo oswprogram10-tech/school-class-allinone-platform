@@ -309,3 +309,20 @@ test('15. online build: render("templates") opens courses and the address says v
   await h.run("render('templates')");
   assert.equal(h.view(), 'courses');
 });
+
+test('16. start() with ?view=problems alone opens the problem bank once, without the one-time link and without the dashboard', async () => {
+  const h = harness({url: '/essay.html?view=problems'});
+  await startTeacher(h);
+  assert.equal(h.events().some(e => e.type === 'consume'), false, 'consumeTeacherViewParam is not used');
+  assert.deepEqual(h.screens(), ['problemView']);
+  assert.equal(h.events().filter(e => e.type === 'render').length, 1, 'drawn once');
+  assert.equal(h.view(), 'problems');
+});
+
+test('17. student role: opening a utility panel never calls replaceState', async () => {
+  const h = harness({role: 'student', url: '/essay.html?view=classes'});
+  h.run("user={id:'s1',role:'student',name:'합성 학생'};");
+  h.run("mountUtilityShell('함께 활동','패널')");
+  assert.equal(h.replaced.length, 0);
+  assert.equal(h.location.search, '?view=classes');
+});
