@@ -628,6 +628,7 @@
       canvas.classList.add('is-intro');
       // 한 프레임 그린 뒤 빛 속에서 장면이 떠오르게
       requestAnimationFrame(() => canvas.classList.add('is-visible'));
+      if (landingAbort) landingAbort(); // 앞선 연출이 아직 남아 있으면(연출 도중 다시 로그인) 그것부터 정리한다
       const cv = canvas; // 연출 도중 장면이 걷혀 canvas가 null이 되어도 리스너를 뗄 수 있게 잡아 둔다
       const stop = () => { if (world === w) w.skip(); }; // 걷힌 장면의 skip()은 부르지 않는다
       const onKey = (e) => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); stop(); } };
@@ -643,9 +644,10 @@
         document.removeEventListener('keydown', onKey, true);
         document.removeEventListener('visibilitychange', onHide);
         cv.removeEventListener('click', stop);
-        landingAbort = null;
+        if (landingAbort === abort) landingAbort = null;
       };
-      landingAbort = () => { cleanup(); revealResolve(); doneResolve(); };
+      const abort = () => { cleanup(); revealResolve(); doneResolve(); };
+      landingAbort = abort;
       markIntroDay(); // 오늘의 첫 연출을 시작한다(같은 날 두 번째 로그인부터는 연출 없이)
       w.playLanding({
         onReveal: () => { clearTimeout(revealLimit); revealResolve(); },
