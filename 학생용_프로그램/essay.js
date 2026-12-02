@@ -1874,11 +1874,12 @@ const withProblemTitles = rows => Array.isArray(rows)
   ? rows.map(a => a && !a.title && a.problem_title ? {...a, title:a.problem_title} : a)
   : rows;
 async function refresh() {
-  assignments = withProblemTitles(await api('assignments'));
-  if(role==='teacher') {
-    [classes,problems] = await Promise.all([api('classes'),api('problems')]);
-    if(!classes.some(c=>c.id===classId)) setClassId(classes[0]?.id || '', {silent:true});
-  }
+  if(role!=='teacher') { assignments = withProblemTitles(await api('assignments')); return; }
+  // The three lists do not depend on each other: ask together, assign only once all three answered.
+  const [assignmentRows,classRows,problemRows] = await Promise.all([api('assignments'),api('classes'),api('problems')]);
+  assignments = withProblemTitles(assignmentRows);
+  classes = classRows; problems = problemRows;
+  if(!classes.some(c=>c.id===classId)) setClassId(classes[0]?.id || '', {silent:true});
 }
 async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
