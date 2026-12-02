@@ -1,5 +1,19 @@
 // A03: synthetic UI checks for the weekly calendar built from stored schedule
 // fields only. Runs the real essay.js controller with a small DOM and no network.
+//
+// CALENDAR_TEST_TODAY (for example 2026-11-30T10:00:00+09:00) pins "now" for this file and for the
+// essay.js / teacher-calendar.js code it runs in the vm context. Unset, the real clock is used.
+// tests/test_week_calendar_dates.js runs this file once per pinned date.
+const FIXED_TODAY_MS = process.env.CALENDAR_TEST_TODAY ? new Date(process.env.CALENDAR_TEST_TODAY).getTime() : NaN;
+const FixedDate = Number.isNaN(FIXED_TODAY_MS) ? null : class extends Date {
+  constructor(...args) {
+    if (args.length === 0) super(FIXED_TODAY_MS);
+    else super(...args);
+  }
+  static now() { return FIXED_TODAY_MS; }
+};
+if (process.env.CALENDAR_TEST_TODAY && !FixedDate) throw new Error('CALENDAR_TEST_TODAY is not a valid date: ' + process.env.CALENDAR_TEST_TODAY);
+if (FixedDate) globalThis.Date = FixedDate;
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -93,6 +107,7 @@ function harness(options = {}) {
   const writes = [];
   const context = vm.createContext({
     console,
+    ...(FixedDate ? { Date: FixedDate } : {}),
     document: {
       body: { dataset: { role: options.role || 'teacher' }, classList: { add() {}, remove() {}, toggle() {} }, append() {} },
       getElementById: id => elements[id] || null,
