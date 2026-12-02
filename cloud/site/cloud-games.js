@@ -1,5 +1,4 @@
 'use strict';
-const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);
 // GMHALL: the corridor screen (games-hall.js) calls this console's own room functions through this small export.
 // It only hands over the same start / stop / QR / refresh functions the buttons below use; nothing here changes what a button does.
 const hallListeners=new Set(),hallWaiters=[];let hallDone=false;
@@ -366,10 +365,6 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    try{sessionStorage.setItem('thinkgrow.serverGameTicket',JSON.stringify({ticket:ticket.ticket,game_id:game.id,class_id:roomClassId}));}
    catch(error){throw Error('브라우저 저장소를 사용할 수 없어 게임 입장 티켓을 전달하지 못했습니다.');}
    location.assign('/game-server-entry.html');
-  }else{
-   const ticket=await call('/api/games/'+encodeURIComponent(game.id)+'/engine-ticket',{class_id:roomClassId});const target=new URL(ticket.launch_url);
-   if(target.protocol!=='https:'&&!(location.hostname==='127.0.0.1'&&target.hostname==='127.0.0.1'))throw Error('안전한 게임 실행 주소가 아닙니다.');
-   const form=document.createElement('form');form.action=target.href;form.method='POST';const input=document.createElement('input');input.type='hidden';input.name='token';input.value=ticket.token;form.append(input);document.body.append(form);form.submit();
   }
  }
  // Optional "문항 세트" select of a game that lists the "content" permission; options load from the existing content-sets endpoint.
@@ -1175,7 +1170,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     participants:active&&Number.isFinite(game.participant_count)?game.participant_count:null,
     isBuiltin:Boolean(game.is_builtin),runtimeType:game.runtime_type||'',contentMode:Boolean(game.content_mode),issue,
     preparing:!active&&!issue&&Boolean(game.is_builtin)&&!game.content_mode&&!['bundled-engine','server'].includes(game.runtime_type)&&!game.studentPath,
-    retired:Boolean(game.engine_retired),canTeacherLaunch:!game.engine_retired&&(game.runtime_type==='server'||engines.has(game.id)),
+    retired:Boolean(game.engine_retired),canTeacherLaunch:!game.engine_retired&&game.runtime_type==='server',
     version:game.version?String(game.version):'',description:pick('description'),subject:pick('subject'),grade:pick('grade_band'),
     lastOpenedAt:String(game.last_started_at||game.last_opened_at||''),
     cover:share&&share.cover&&Number(share.cover.w)>0?{shareId:share.id,...share.cover}:null,
