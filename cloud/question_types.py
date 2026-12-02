@@ -130,7 +130,7 @@ def _validate_matching_config(config: dict[str, Any], clean: dict[str, Any]) -> 
 
     # Anti-leak: Check if left and right item IDs reveal pairwise correlation (e.g. L1/R1, same digits, same suffix)
     correlates = False
-    pair_dict = {str(p.get("left_id")): str(p.get("right_id")) for p in (pairs or []) if isinstance(p, dict)}
+    pair_dict = {str(p.get("left_id")): str(p.get("right_id")) for p in (pairs if isinstance(pairs, list) else []) if isinstance(p, dict)}
     for lid_raw, rid_raw in pair_dict.items():
         l_nums = re.findall(r"\d+", lid_raw)
         r_nums = re.findall(r"\d+", rid_raw)
