@@ -132,7 +132,7 @@ test('2. every entry is the current global of the same name; 36 functions, 6 sta
   assert.equal(FUNCTIONS.length, 36);
   for (const [label, make] of DIRECT_VARIANTS) {
     const h = make();
-    for (const name of NAMES) assert.equal(h.run(`${BUNDLE}.${JSON.stringify(name).slice(1, -1)} === ${name}`), true, `${label}: ${name}`);
+    for (const name of NAMES) assert.equal(h.run(`${BUNDLE}.${name} === ${name}`), true, `${label}: ${name}`);
     for (const name of FUNCTIONS) assert.equal(h.run(`typeof ${BUNDLE}.${name}`), 'function', `${label}: ${name} is a function`);
   }
 });
@@ -156,13 +156,34 @@ test('4. changed state follows: classes assigned later is the same value through
   assert.equal(h.run(`${BUNDLE}.classId`), 'c9');
 });
 
-test('5. the 8 assignable entries write through to the global of the same name', () => {
+test('5. the 8 assignable entries write through to the global of the same name and to nothing else', () => {
   assert.equal(SETTABLE.length, 8);
   const h = harness({role: 'teacher'});
+  const snapshot = `[${NAMES.join(',')}]`;
   for (const name of SETTABLE) {
+    h.run(`globalThis.__before = ${snapshot}`);
     h.run(`globalThis.__fn = function marker_${name}(){}; ${BUNDLE}.${name} = globalThis.__fn;`);
     assert.equal(h.run(`${name} === globalThis.__fn`), true, name);
     assert.equal(h.run(`${BUNDLE}.${name} === ${name}`), true, name);
+    const changed = Array.from(h.run(`${snapshot}.map((value, i) => value !== globalThis.__before[i])`));
+    assert.deepEqual(NAMES.filter((_, i) => changed[i]), [name], `${name}: only this global changed`);
+  }
+});
+
+// const names cannot be replaced at all; every other name must be read at use time, not copied once.
+const CONSTANT = ['$', 'SUBJECT_OPTIONS', 'role'];
+test('5b. every replaceable name is read at use time: a later value of the global shows through the bundle', async () => {
+  const h = harness({role: 'teacher'});
+  // Let the start-up calls of essay.js finish first, so nothing of the page still runs when its helpers are swapped.
+  for (let i = 0; i < 50; i++) await new Promise(resolve => setImmediate(resolve));
+  const replaceable = NAMES.filter(name => !CONSTANT.includes(name));
+  assert.equal(replaceable.length, 39);
+  for (const name of replaceable) {
+    h.run(`globalThis.__next = {marker: ${JSON.stringify(name)}}; ${name} = globalThis.__next;`);
+    assert.equal(h.run(`${BUNDLE}.${name} === globalThis.__next`), true, name);
+  }
+  for (const name of CONSTANT) {
+    assert.equal(h.run(`(function(){'use strict'; try { ${name} = 1; } catch (e) { return e instanceof TypeError; } return false; })()`), true, `${name} is a constant`);
   }
 });
 
@@ -210,4 +231,5 @@ test('10. the bundle code is at the very end of essay.js, after the start-up api
   const startAt = ESSAY.indexOf("api('session').then(async r=>{");
   assert.ok(startAt >= 0, 'the start-up call is still in essay.js');
   assert.ok(bundleAt > startAt);
+  assert.ok(ESSAY.trimEnd().endsWith('window.ThinkGrowUI=Object.freeze(bundle);\n})();'), 'nothing follows the bundle block');
 });

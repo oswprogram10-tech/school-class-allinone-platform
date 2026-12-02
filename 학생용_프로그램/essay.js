@@ -7356,8 +7356,8 @@ api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeado
   showLoginView({animate:true});
 });
 
-// One named bundle of the essay.js helpers and shared state that two or more other scripts on this
-// page use (plan 5-1). The plain global names stay as they are. Every entry reads the current global,
+// One named bundle of the essay.js helpers and shared state that two or more of the other scripts
+// loaded with this file use (plan 5-1). The plain global names stay as they are. Every entry reads the current global,
 // so a helper that a later script replaced (teacherNavGroups, cleanup, ...) is seen as replaced.
 // Only the names that two or more other scripts assign today can be assigned through the bundle.
 (function(){
