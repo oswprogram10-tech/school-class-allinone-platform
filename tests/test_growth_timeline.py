@@ -747,7 +747,7 @@ class CloudGrowthTimelineTests(unittest.TestCase):
 
     def test_cloud_malformed_game_records_skip_only_that_item(self):
         """A game record with a non-numeric sequence/score must not break the whole timeline."""
-        for i, bad in enumerate((None, "abc", "")):
+        for i, bad in enumerate((None, "abc", "", float("inf"))):
             self.db.collection("gameActivityLogs").document(f"game_bad_{i}").set({
                 "id": f"game_bad_{i}", "class_id": self.class_id, "student_id": self.stu1_id,
                 "game_id": "fraction_blitz", "event_type": "play", "sequence": bad,

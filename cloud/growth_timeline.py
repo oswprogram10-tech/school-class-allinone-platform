@@ -336,7 +336,7 @@ class GrowthTimelineService:
             event_type = g.get("event_type", "play")
             try:
                 seq = int(g.get("sequence", 0))
-            except (ValueError, TypeError):
+            except (ValueError, TypeError, OverflowError):
                 continue
             details = g.get("details") or {}
             score = details.get("score")
@@ -401,7 +401,7 @@ class GrowthTimelineService:
                 score = int(progress.get("score", 0))
                 max_score = int(progress.get("max_score", 0))
                 attempts = int(progress.get("attempts", 0))
-            except (ValueError, TypeError):
+            except (ValueError, TypeError, OverflowError):
                 continue
             title = item.get("title") or "문항"
             items.append({
