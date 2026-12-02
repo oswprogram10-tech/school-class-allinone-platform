@@ -79,6 +79,7 @@
   let dashboardReady = false; // 대시보드 배경까지 내려왔는지 (설정·고대비를 곧바로 반영할 때 씀)
   let watchTimer = 0;
   let slowCount = 0;
+  let landingAbort = null;   // 착륙 연출 도중 장면이 걷힐 때 그 연출의 타이머·리스너를 정리하는 함수
   let starting = false;
   let cardGlass = null;      // 카드 위 물방울 (createCardGlass)
   let cardCanvas = null;
@@ -481,6 +482,7 @@
   }
 
   function removeWorld() {
+    if (landingAbort) landingAbort(); // 연출 도중 걷히면 타이머·리스너를 정리하고 reveal/done을 푼다
     clearInterval(watchTimer);
     removeCardGlass();
     if (buildToken) buildToken.cancelled = true; // 만드는 중이면 멈추고 걷어낸다
@@ -626,25 +628,28 @@
       canvas.classList.add('is-intro');
       // 한 프레임 그린 뒤 빛 속에서 장면이 떠오르게
       requestAnimationFrame(() => canvas.classList.add('is-visible'));
-      const stop = () => w.skip();
+      const cv = canvas; // 연출 도중 장면이 걷혀 canvas가 null이 되어도 리스너를 뗄 수 있게 잡아 둔다
+      const stop = () => { if (world === w) w.skip(); }; // 걷힌 장면의 skip()은 부르지 않는다
       const onKey = (e) => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); stop(); } };
       const onHide = () => { if (document.hidden) stop(); };
       document.addEventListener('keydown', onKey, true);
       document.addEventListener('visibilitychange', onHide);
-      canvas.addEventListener('click', stop);
+      cv.addEventListener('click', stop);
       handle.skip = stop;
       // 장면이 너무 느리게 그려져도 대시보드는 정해진 시간 안에 보여 준다(남은 전환은 건너뛴다).
       const revealLimit = setTimeout(() => { if (world === w) stop(); }, REVEAL_LIMIT_MS);
+      const cleanup = () => {
+        clearTimeout(revealLimit);
+        document.removeEventListener('keydown', onKey, true);
+        document.removeEventListener('visibilitychange', onHide);
+        cv.removeEventListener('click', stop);
+        landingAbort = null;
+      };
+      landingAbort = () => { cleanup(); revealResolve(); doneResolve(); };
       markIntroDay(); // 오늘의 첫 연출을 시작한다(같은 날 두 번째 로그인부터는 연출 없이)
       w.playLanding({
         onReveal: () => { clearTimeout(revealLimit); revealResolve(); },
-        onDone: () => {
-          clearTimeout(revealLimit);
-          document.removeEventListener('keydown', onKey, true);
-          document.removeEventListener('visibilitychange', onHide);
-          canvas.removeEventListener('click', stop);
-          doneResolve();
-        },
+        onDone: () => { cleanup(); doneResolve(); },
       });
     })();
     return handle;
