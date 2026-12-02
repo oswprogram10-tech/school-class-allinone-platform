@@ -310,7 +310,7 @@ def _validate_fill_in_blank_config(config: dict[str, Any], clean: dict[str, Any]
         })
 
     # Check that blanks exist in body as [[blank:id]] or as (      ) blanks
-    missing_tokens = [f"[[blank:{bid}]]" for bid in blank_ids if f"[[blank:{bid}]]" not in body]
+    missing_tokens = [f"[[blank:{b['id']}]]" for b in clean_blanks if f"[[blank:{b['id']}]]" not in body]
     if missing_tokens:
         paren_matches = list(re.finditer(r"\([ _\s]{2,}\)|（[ _\s]{2,}）|\(\s*\)", body))
         if len(paren_matches) < len(blank_ids):
