@@ -1146,6 +1146,35 @@ function consumeTeacherViewParam(){
   try { history.replaceState(null, '', location.pathname + found.rest + (location.hash || '')); } catch {}
   return found;
 }
+// A reload reopens the menu screen the teacher was on: the address keeps ?view=<screen>.
+// Not the first screen, not first setup, not panels (those still use the one-time links above).
+function teacherStayView(view){
+  if(role !== 'teacher' || !view || view === 'dashboard' || view === 'setup') return false;
+  const target = findTeacherNavTarget(view);
+  return Boolean(target && target.item.view === view);
+}
+function writeTeacherStayView(view){
+  if(role !== 'teacher' || typeof location === 'undefined' || typeof history === 'undefined') return;
+  let params;
+  try { params = new URLSearchParams(location.search || ''); } catch { return; }
+  const had = params.get('view');
+  const want = teacherStayView(view) ? view : null;
+  if(want === had) return;
+  if(want) params.set('view', want); else params.delete('view');
+  const rest = params.toString();
+  try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (location.hash || '')); } catch {}
+}
+// Read once in start(). One-time links (they carry from / class_id / activity_id) are left to consumeTeacherViewParam.
+function readTeacherStayView(){
+  if(role !== 'teacher' || typeof location === 'undefined') return null;
+  let params;
+  try { params = new URLSearchParams(location.search || ''); } catch { return null; }
+  const view = params.get('view') || '';
+  if(!view || params.has('from') || params.has('class_id') || params.has('activity_id')) return null;
+  if(!teacherStayView(view)) return null;
+  if(teacherNavGate([view], teacherNavFacts()).state === 'locked') return null;
+  return view;
+}
 // 클라우드 모듈이 openUtilityPanel을 (kind, group, label) 세 값으로 감싸므로, 시작할 활동은 변수로 넘긴다.
 let inquiryStartActivityId = '';
 async function openRequestedTeacherView(request){
@@ -1810,6 +1839,7 @@ function buildWorkspaceToolbar({classPicker=true, onClassChange}={}){
 }
 function mountUtilityShell(group,label,{classPicker=true,className=''}={}){
   setNavContext(group,label);
+  if(typeof writeTeacherStayView==='function')writeTeacherStayView(null);
   const root=$('workspace');
   if(!root)return null;
   root.replaceChildren();
@@ -1913,7 +1943,9 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=setupLoad?await setupLoad:teacherSetup!==setupBefore?teacherSetup:await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='student'&&currentView==='dashboard')currentView='student-start';
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof problemShareSections==='function'))currentView='problems';
-  const requestedView=role==='teacher'&&currentView!=='setup'?consumeTeacherViewParam():null;
+  const stayView=role==='teacher'&&currentView==='dashboard'?readTeacherStayView():null;
+  if(stayView)currentView=stayView;
+  const requestedView=role==='teacher'&&currentView!=='setup'&&!stayView?consumeTeacherViewParam():null;
   await render();
   if(requestedView)await openRequestedTeacherView(requestedView).catch(showError);
   const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
@@ -2256,6 +2288,7 @@ async function render(view=currentView) {
   assignmentRedraw = view==='assignments' && currentView==='assignments';
   await leaveCurrentView(); currentView=view;
   if(role==='teacher'){
+    if(typeof writeTeacherStayView==='function')writeTeacherStayView(view);
     setNavContextForView(view);
     if(Date.now() - teacherReadinessAt > 15000) loadTeacherReadiness();
   }
@@ -7300,7 +7333,7 @@ if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();t
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};
 if($('recovery-form'))$('recovery-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('recover',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('비밀번호를 복구했습니다. 로그인해 주세요.\n새 복구 코드: '+r.recovery_code);}catch(error){showError(error);}};
-$('logout').onclick=async()=>{try{if(offlineSession){if(!await appConfirm('이 기기에 보관한 오프라인 수업과 답안을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우고 로그아웃',danger:true}))return;await EssayOffline.forgetDevice();EssayOffline.lock();offlineSession=false;location.reload();return;}if(!await appConfirm('현재 입력을 저장하고 로그아웃할까요?',{okLabel:'로그아웃',danger:true}))return;await beforeNavigate();await api('logout',{});try{sessionStorage.removeItem('thinkgrow-login-at');}catch(_){}if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&await appConfirm('공동 기기를 위해 이 기기에 보관한 답안과 오프라인 과제 보관본을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우기',danger:true}))await EssayOffline.clear();EssayOffline.lock();}cleanup();location.reload();}catch(error){showError(error);}};
+$('logout').onclick=async()=>{try{if(offlineSession){if(!await appConfirm('이 기기에 보관한 오프라인 수업과 답안을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우고 로그아웃',danger:true}))return;await EssayOffline.forgetDevice();EssayOffline.lock();offlineSession=false;writeTeacherStayView(null);location.reload();return;}if(!await appConfirm('현재 입력을 저장하고 로그아웃할까요?',{okLabel:'로그아웃',danger:true}))return;await beforeNavigate();await api('logout',{});try{sessionStorage.removeItem('thinkgrow-login-at');}catch(_){}if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&await appConfirm('공동 기기를 위해 이 기기에 보관한 답안과 오프라인 과제 보관본을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우기',danger:true}))await EssayOffline.clear();EssayOffline.lock();}cleanup();writeTeacherStayView(null);location.reload();}catch(error){showError(error);}};
 // Never allow the browser's default credential form navigation before handlers exist.
 for(const id of ['login-form','register-form','recovery-form']){
   const submit=$(id)?.querySelector?.('button:not([type]),button[type="submit"]');
