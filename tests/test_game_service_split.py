@@ -62,6 +62,7 @@ BASE_IMPORT_NAMES = (
 SPLIT_MODULES = (
     ("cloud/game_service_status.py", "GameStatusMixin"),
     ("cloud/game_service_report.py", "GameReportMixin"),
+    ("cloud/game_service_rooms.py", "GameRoomsMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
@@ -198,6 +199,19 @@ class GameServiceSplitTests(unittest.TestCase):
                 with self.subTest(name=name):
                     self.assertNotIn(name, seen, f"{name} in {seen.get(name)} and {cls.__name__}")
                 seen[name] = cls.__name__
+
+
+class GameServicePatchHelperTests(unittest.TestCase):
+    def test_patch_helper_lists_every_game_service_module(self):
+        try:
+            from game_service_patch import GAME_SERVICE_MODULES
+        except ImportError:
+            from tests.game_service_patch import GAME_SERVICE_MODULES
+        on_disk = {"cloud." + path.stem for path in (ROOT / "cloud").glob("game_service*.py")}
+        self.assertEqual(sorted(GAME_SERVICE_MODULES), sorted(on_disk))
+        self.assertEqual(set(GAME_SERVICE_MODULES),
+                         {"cloud.game_service", "cloud.game_service_shared"}
+                         | {"cloud." + Path(path).stem for path, _ in SPLIT_MODULES})
 
 
 if __name__ == "__main__":
