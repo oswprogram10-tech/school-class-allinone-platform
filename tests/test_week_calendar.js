@@ -223,7 +223,9 @@ test('A03 teacher week uses only stored assignment, task and announcement schedu
 test('A03 student calendar shows own task and announcement sources without class-scoped teacher calls', async () => {
   const monday = weekStart();
   const pad = value => String(value).padStart(2, '0');
-  const tuesdayKey = [monday.getFullYear(), pad(monday.getMonth() + 1), pad(monday.getDate() + 1)].join('-');
+  // Date arithmetic, not monday.getDate() + 1: on a Monday the 30th that would build 2026-11-31.
+  const tuesdayDate = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 1);
+  const tuesdayKey = [tuesdayDate.getFullYear(), pad(tuesdayDate.getMonth() + 1), pad(tuesdayDate.getDate())].join('-');
   const h = await openCalendar({
     role: 'student',
     assignments: [{ id: 'a1', class_id: 'c1', title: '내 과제', state: 'active', due_at: at(1, 13) }],
