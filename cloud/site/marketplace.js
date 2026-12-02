@@ -18,6 +18,7 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
 const mainSection = $('all-materials'), skipAll = $('skip-all'), openPopular = $('open-popular');
 let popular = null;          // MarketPopular controller (marketplace-popular.js)
 let popularCount = 0;
+let popularReady = false;   // true once boot has all three answers and the popular screen is set up
 let mode = 'all';            // 'scene' (popular materials: scene or its list) | 'all' (main menu)
 let mainSearched = false;
 
@@ -311,6 +312,7 @@ async function boot() {
   ]);
   popularCount = popular.count;
   popular.start();
+  popularReady = true;
   mode = window.MarketPopular.modeFor(location.search, location.hash, popularCount);
   applyMode(mode);
   if (mode === 'all') {
@@ -2272,7 +2274,7 @@ function kindLabelOf(item) {
   return item.type === 'problem' && item.bundle ? '문항 묶음' : KIND_NAMES[item.type] || '자료';
 }
 function updateOpenPopular() {
-  openPopular.hidden = !(popularCount > 0) || mode === 'scene';
+  openPopular.hidden = !popularReady || !(popularCount > 0) || mode === 'scene';
   // MKTRANS: the small stack icon and the count are real DOM; the poster stack of the transition flies into the icon's place.
   openPopular.replaceChildren(Object.assign(document.createElement('span'), { className: 'mk-stack-icon' }), document.createTextNode('인기 자료'),
     Object.assign(document.createElement('span'), { className: 'mk-count', textContent: String(popularCount) }));
