@@ -4,6 +4,8 @@ Uses the in-memory Firestore double from test_game_room_stop; no real Firebase.
 The game is an installed module (``mod1``), not one of REMOVED_ENGINE_GAME_IDS.
 The limits asserted here are the defaults of cloud/rate_limiter.check_rate_limit
 (5 failed attempts, then 429 TOO_MANY_ATTEMPTS).
+The double has no ``db.transaction``, so only the in-process attempt cache is exercised;
+the Firestore record shared between instances is not covered here.
 """
 import os
 import sys
