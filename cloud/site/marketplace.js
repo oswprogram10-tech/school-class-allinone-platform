@@ -288,18 +288,27 @@ async function boot() {
     return;
   }
   sessionState.textContent = (actor.name || '교사') + ' · 로그인됨';
-  try { paymentConfig = await call('/api/marketplace/payments/config'); }
-  catch { paymentConfig = { enabled: false }; }
-  $('open-payment-orders').hidden = paymentConfig.enabled !== true;
-  await finishReturnedPayment();
-  try {
-    const reportAccess = await call('/api/marketplace/reports');
-    $('open-reports').hidden = reportAccess.reviewer !== true;
-    isReviewer = reportAccess.reviewer === true;
-  } catch { $('open-reports').hidden = true; }
-  // MKFLOOR: ask for the popular materials first; none (or no answer) means the main menu opens straight away.
-  popular = window.MarketPopular.create(popularEnv());
-  try { await popular.load(); } catch { /* the session text is already set; the main menu says the rest */ }
+  // The three groups below do not wait for each other: payment, report access and the popular materials.
+  await Promise.all([
+    (async () => {
+      try { paymentConfig = await call('/api/marketplace/payments/config'); }
+      catch { paymentConfig = { enabled: false }; }
+      $('open-payment-orders').hidden = paymentConfig.enabled !== true;
+      await finishReturnedPayment();
+    })(),
+    (async () => {
+      try {
+        const reportAccess = await call('/api/marketplace/reports');
+        $('open-reports').hidden = reportAccess.reviewer !== true;
+        isReviewer = reportAccess.reviewer === true;
+      } catch { $('open-reports').hidden = true; }
+    })(),
+    (async () => {
+      // MKFLOOR: ask for the popular materials first; none (or no answer) means the main menu opens straight away.
+      popular = window.MarketPopular.create(popularEnv());
+      try { await popular.load(); } catch { /* the session text is already set; the main menu says the rest */ }
+    })(),
+  ]);
   popularCount = popular.count;
   popular.start();
   mode = window.MarketPopular.modeFor(location.search, location.hash, popularCount);
