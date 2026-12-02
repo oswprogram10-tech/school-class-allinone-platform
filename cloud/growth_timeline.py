@@ -400,6 +400,7 @@ class GrowthTimelineService:
             try:
                 score = int(progress.get("score", 0))
                 max_score = int(progress.get("max_score", 0))
+                attempts = int(progress.get("attempts", 0))
             except (ValueError, TypeError):
                 continue
             title = item.get("title") or "문항"
@@ -407,7 +408,7 @@ class GrowthTimelineService:
                 "id": f"game_content__{progress_snap.id}",
                 "source_type": "verified_game_content",
                 "source_id": progress_snap.id,
-                "version": int(progress.get("attempts", 0)),
+                "version": attempts,
                 "class_id": class_id,
                 "student_id": student_id,
                 "occurred_at": _iso(progress.get("updated_at")),
@@ -423,7 +424,7 @@ class GrowthTimelineService:
                     "mode": session.get("mode"), "game_id": game_id,
                     "question_id": progress.get("problem_id"), "question_title": title,
                     "solved": solved, "score": score, "max_score": max_score,
-                    "attempts": int(progress.get("attempts", 0)), "official_grade": False,
+                    "attempts": attempts, "official_grade": False,
                 },
             })
 

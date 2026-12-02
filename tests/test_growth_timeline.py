@@ -767,6 +767,11 @@ class CloudGrowthTimelineTests(unittest.TestCase):
                 "session_id": "sess_ok", "problem_id": "pr_ok", "score": bad, "max_score": 5,
                 "attempts": 1, "solved": False, "updated_at": "2026-10-14T16:00:00Z",
             })
+        self.db.collection("gameContentProgress").document("prog_bad_attempts").set({
+            "id": "prog_bad_attempts", "class_id": self.class_id, "student_id": self.stu1_id,
+            "session_id": "sess_ok", "problem_id": "pr_ok", "score": 3, "max_score": 5,
+            "attempts": "abc", "solved": True, "updated_at": "2026-10-14T16:10:00Z",
+        })
         self.db.collection("gameContentProgress").document("prog_good").set({
             "id": "prog_good", "class_id": self.class_id, "student_id": self.stu1_id,
             "session_id": "sess_ok", "problem_id": "pr_ok", "score": 3, "max_score": 5,

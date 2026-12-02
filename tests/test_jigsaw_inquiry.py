@@ -840,6 +840,14 @@ class TestCloudJigsawInquiry(unittest.TestCase):
                 },
             )
         self.assertEqual(ctx.exception.status, 400)
+        self.assertEqual(ctx.exception.code, "INVALID_TOPIC_ID")
+        # a value that cannot even be looked up (a list) is refused the same way, not with a TypeError
+        with self.assertRaises(IdentityError) as odd:
+            self.inquiry_service.assign_jigsaw_groups(
+                teacher, act["id"],
+                {"expected_revision": 2, "manual_mapping": [{"student_id": "cs1", "topic_id": ["t1"]}]},
+            )
+        self.assertEqual((odd.exception.status, odd.exception.code), (400, "INVALID_TOPIC_ID"))
         self.assertEqual(
             len(self.db.collection("inquiryGroups").where("activity_id", "==", act["id"]).get()),
             groups_before,
