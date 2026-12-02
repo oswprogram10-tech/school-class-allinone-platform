@@ -7356,7 +7356,6 @@ api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeado
   showLoginView({animate:true});
 });
 
-
 // One named bundle of the essay.js helpers and shared state that two or more other scripts on this
 // page use (plan 5-1). The plain global names stay as they are. Every entry reads the current global,
 // so a helper that a later script replaced (teacherNavGroups, cleanup, ...) is seen as replaced.
@@ -7372,13 +7371,11 @@ api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeado
     section:()=>section,setClassId:()=>setClassId,showError:()=>showError,stamp:()=>stamp,statusText:()=>statusText,studentHome:()=>studentHome,
     studentNavGroups:()=>studentNavGroups,teacherNavGroups:()=>teacherNavGroups,watchClassChange:()=>watchClassChange
   };
-  /* eslint-disable no-func-assign */
   const write={
     assignmentView:value=>{assignmentView=value;},beforeNavigate:value=>{beforeNavigate=value;},classView:value=>{classView=value;},
     cleanup:value=>{cleanup=value;},openUtilityPanel:value=>{openUtilityPanel=value;},studentHome:value=>{studentHome=value;},
     studentNavGroups:value=>{studentNavGroups=value;},teacherNavGroups:value=>{teacherNavGroups=value;}
   };
-  /* eslint-enable no-func-assign */
   const bundle={};
   for(const name of Object.keys(read))Object.defineProperty(bundle,name,{enumerable:true,get:read[name],set:write[name]});
   window.ThinkGrowUI=Object.freeze(bundle);
