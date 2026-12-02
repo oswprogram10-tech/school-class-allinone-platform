@@ -312,7 +312,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.equal(h.nodes('button').some(b=>b.textContent==='검토 확인 및 내 문제은행으로 가져오기'),true);
     h.field('pkgFile').files=[{size:1024*1024+1,text:async()=>'{}'}];await h.field('pkgFile').onchange();
     assert.match(h.failures.pop(),/1MB/);
-    h.set('game-reflection-assign',({data})=>{assert.equal(data.class_id,'c1');assert.equal(data.game_id,'alley8');return {status:'assigned'};});
+    h.set('game-reflection-assign',({data})=>{assert.equal(data.class_id,'c1');assert.equal(data.game_id,'fraction_blitz');return {status:'assigned'};});
     // Reflection and remedial assignment cards render under 과제·평가 → 과제 내기·채점.
     assert.equal(h.nodes('button').some(b=>b.textContent==='학급에 "생각 한 스푼" 과제 배포'),false);
     h.mount.replaceChildren();await h.run('assignmentView(mount)');
@@ -810,8 +810,9 @@ async function test(name,fn){await fn();checkNames.push(name);}
     const game=h.field('course_game_id');
     assert.equal(game.tagName,'select');
     const ids=game.children.map(o=>o.value);
-    assert.deepEqual(ids,['','alley8','donut','pico','edu-runner-3d','fraction_blitz','runner']);
-    game.value='donut';
+    // The removed engine games (GAME-V15) are no longer offered; a saved unknown id ('runner') still shows.
+    assert.deepEqual(ids,['','fraction_blitz','runner']);
+    game.value='fraction_blitz';
     const secondary=label=>h.mount.querySelectorAll('button').filter(b=>b.textContent===label);
     ['위로','아래로','단원 삭제','차시 삭제','삭제'].forEach(label=>{
       const found=secondary(label);assert.ok(found.length,label);

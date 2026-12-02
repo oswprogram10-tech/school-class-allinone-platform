@@ -15,7 +15,14 @@
     level.value = room.school_level || '';
     const year = field(box, '학년도', 'academicYear', room.academic_year || new Date().getFullYear(), 'number');
     year.min = '2000'; year.max = '2100';
-    const grade = field(box, '학년', 'academicGrade', room.grade_level || '', 'number'); grade.min = '1'; grade.max = '6';
+    const grade = field(box, '학년', 'academicGrade', room.grade_level || '', 'number'); grade.min = '1';
+    // 중학교 is kept only for the 중1 1학기 transition roster (B22), so its grades stop at 3.
+    const fitGrade = () => {
+      grade.max = level.value === 'middle' ? '3' : '6';
+      if (Number(grade.value) > Number(grade.max)) grade.value = '';
+    };
+    fitGrade();
+    level.addEventListener('change', fitGrade);
     const term = field(box, '학기', 'academicTerm', '', 'select');
     option(term, '', '선택해 주세요'); option(term, '1', '1학기'); option(term, '2', '2학기'); term.value = String(room.term || '');
     box.append(button('학년 정보 저장', async () => {

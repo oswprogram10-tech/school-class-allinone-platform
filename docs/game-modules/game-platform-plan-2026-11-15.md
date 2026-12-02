@@ -184,3 +184,9 @@ Content-Security-Policy: sandbox allow-scripts allow-forms;
 - 게임 출처로 쓸 주소(Firebase 추가 Hosting 사이트 vs 별도 도메인).
 - 게임 전용 저장소 생성(이름·공개 여부).
 - 재검사에서 걸린 승인 버전을 자동 회수할지, 검토자 확인 후 회수할지.
+
+## 10. 완료 기록(2026-12-02)
+
+- 브라우저형 게임 6개(단계 T)는 이 문서 7장대로 플랫폼 제품이 됐다. T4·T5까지 끝났고, 기본 게임 6개는 제품으로만 돈다. 운영 절차는 [기본 게임 제품 실행 절차서](runbooks/builtin-products.md)에 있다.
+- 서버형 게임 5종(골목·도넛·피코·에듀런 3D·EduWorld 3D)은 이 문서가 아니라 [서버형 게임 5종 분리 계획](server-games-separation-plan-2026-11-20.md)으로 옮겼다. 마켓의 서버형 제품으로 2026-12-01에 전환을 끝냈다.
+- 근거: 분리 계획 8장 진행 기록, [서버형 게임 5종 전환 실행 설명서](runbooks/server-games-separation.md) 6-5절.
