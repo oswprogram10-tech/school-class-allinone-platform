@@ -22,6 +22,7 @@ SPLIT = (
     ("cloud/learning_ext_compare.py", "AnonymousCompareMixin"),
     ("cloud/learning_ext_courses.py", "CourseCompositionMixin"),
     ("cloud/learning_ext_cardscan.py", "PaperCardScanMixin"),
+    ("cloud/learning_ext_help.py", "HelpRequestsMixin"),
 )
 
 MOVED_METHODS = {
@@ -62,6 +63,13 @@ MOVED_METHODS = {
     "PaperCardScanMixin": (
         "_paper_card_token_hash", "_paper_card_session_doc", "_paper_card_view", "_paper_card_roster",
         "create_paper_card_session", "get_paper_card_session", "resolve_paper_card", "confirm_paper_card",
+    ),
+    "HelpRequestsMixin": (
+        "_help_request_id", "_help_request_key", "_help_request_identity", "_help_request_ref",
+        "_help_stored_request_id", "_help_status_label", "_help_context_title", "_help_public",
+        "_help_active_memberships", "_help_latest_reflections", "_help_legacy_doc", "_help_student_name",
+        "_help_context_for_student", "get_help_requests", "get_my_help_requests",
+        "create_student_help_request", "update_help_request_status",
     ),
 }
 
