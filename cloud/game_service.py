@@ -819,29 +819,6 @@ _GAME_FAILED_ATTEMPTS = {}
 _MODULE_WRITES = tuple(threading.Lock() for _ in range(64))
 
 
-def _record_game_failed_attempt(key, window_seconds=300, max_attempts=5):
-    now = time.time()
-    with _GAME_LOCK:
-        attempts = [t for t in _GAME_FAILED_ATTEMPTS.get(key, []) if now - t < window_seconds]
-        attempts.append(now)
-        _GAME_FAILED_ATTEMPTS[key] = attempts
-        return len(attempts) >= max_attempts
-
-
-def _check_game_rate_limit(key, window_seconds=300, max_attempts=5):
-    now = time.time()
-    with _GAME_LOCK:
-        attempts = [t for t in _GAME_FAILED_ATTEMPTS.get(key, []) if now - t < window_seconds]
-        _GAME_FAILED_ATTEMPTS[key] = attempts
-        if len(attempts) >= max_attempts:
-            raise IdentityError("게임 참여 코드 입력 시도 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.", 429, "TOO_MANY_ATTEMPTS")
-
-
-def _clear_game_failed_attempts(key):
-    with _GAME_LOCK:
-        _GAME_FAILED_ATTEMPTS.pop(key, None)
-
-
 class GameService:
     """Manages Game scopes, realtime room state synchronization, and module packages."""
 
