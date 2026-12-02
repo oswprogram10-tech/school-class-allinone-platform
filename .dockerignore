@@ -61,6 +61,7 @@
 !cloud/student_support.py
 !cloud/learning_peer_review.py
 !cloud/learning_ext_worksheet.py
+!cloud/learning_ext_video.py
 !cloud/picture_password.py
 !cloud/vote_routes.py
 !cloud/backup_service.py
