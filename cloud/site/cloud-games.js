@@ -220,9 +220,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function renderDiscovery(){updateMetadataFilters();renderBuiltinDiscovery();renderCatalog();renderShares();document.getElementById('builtin-section').hidden=!['all','builtin'].includes(sourceFilter.value);document.getElementById('catalog-section').hidden=!['all','catalog'].includes(sourceFilter.value);document.getElementById('shared-section').hidden=!['all','shared'].includes(sourceFilter.value);}
  for(const filter of [sourceFilter,gradeFilter,subjectFilter,modeFilter])filter.onchange=renderDiscovery;
  if(searchBox){const searchLabel=node('label','게임 검색');searchLabel.htmlFor='gameShareSearch';searchInput=node('input');searchInput.type='search';searchInput.id='gameShareSearch';searchInput.placeholder='게임 이름, 설명, 과목, 태그로 검색';searchInput.setAttribute('aria-label','게임 검색');searchInput.oninput=renderDiscovery;searchBox.append(searchLabel,searchInput);}
- async function refreshUsage(early){if(!usagePanel)return;try{const usage=await (early===true?take:call)('/api/games/usage');usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'));usagePanel.append(node('p','게임 저장: '+fmtBytes(usage.storage_bytes)+' / '+fmtBytes(usage.storage_limit_bytes)));usagePanel.append(node('p','오늘(UTC) 다운로드: '+fmtBytes(usage.daily_download_bytes)+' / '+fmtBytes(usage.daily_download_limit_bytes)));if(usage.storage_estimated_for_legacy_installs)usagePanel.append(node('p','기존 설치 일부는 패키지 크기 기록이 없어 안전을 위해 최대 패키지 크기로 추정했습니다.'));}catch(e){usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'),node('p',e.message));}}
+ async function refreshUsage(early){if(early!==true)earlyCalls.clear();if(!usagePanel)return;try{const usage=await (early===true?take:call)('/api/games/usage');usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'));usagePanel.append(node('p','게임 저장: '+fmtBytes(usage.storage_bytes)+' / '+fmtBytes(usage.storage_limit_bytes)));usagePanel.append(node('p','오늘(UTC) 다운로드: '+fmtBytes(usage.daily_download_bytes)+' / '+fmtBytes(usage.daily_download_limit_bytes)));if(usage.storage_estimated_for_legacy_installs)usagePanel.append(node('p','기존 설치 일부는 패키지 크기 기록이 없어 안전을 위해 최대 패키지 크기로 추정했습니다.'));}catch(e){usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'),node('p',e.message));}}
  let statusRequest=0;
  async function refreshStatus(early){
+  if(early!==true)earlyCalls.clear(); // a refresh the teacher caused: what was asked for before it must not be drawn over it
   const request=++statusRequest,requestedClass=classId;
   window.GameConsoleUI.closeRoom();
   document.getElementById('panel-operation').setAttribute('aria-busy','true');
@@ -316,6 +317,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   }
  }
  async function refreshGameReport(early){
+  if(early!==true)earlyCalls.clear();
   const box=document.getElementById('game-report');if(!box)return;
   if(!classId){reportRequest++;box.replaceChildren(node('p','학급을 선택하면 게임별 리포트를 볼 수 있습니다.'));return;}
   const request=++reportRequest,requestedClass=classId;
@@ -328,12 +330,14 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  }
  document.getElementById('game-report-refresh').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{await refreshGameReport();}finally{button.disabled=false;}};
  async function refreshShares(early){
+  if(early!==true)earlyCalls.clear();
   const get=early===true?take:call;
   try{shares=(await get('/api/games/shares')).shares||[];}catch(e){note(e.message);shares=[];}
   try{myShares=(await get('/api/games/shares/mine')).shares||[];}catch(e){myShares=[];}
   updateMetadataFilters();renderDiscovery();renderShareLists();hallEmit();dataEmit();
  }
  async function refreshSubmissions(early){
+  if(early!==true)earlyCalls.clear();
   const get=early===true?take:call;
   try{
    const [staticRes, serverRes] = await Promise.all([

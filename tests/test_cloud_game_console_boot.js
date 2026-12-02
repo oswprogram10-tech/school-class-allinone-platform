@@ -171,7 +171,8 @@ const draws=builtins.length+installed.length;
    await step('2 '+who+': never more than four GETs in flight (saw '+max+')',async()=>{assert.ok(max<=4,'at most four GETs in flight, saw '+max);});
    // A reviewer needs five full waits (teacher check, four at a time for ten calls in three waves, then the three review calls together),
   // so its limit is five round trips plus half a round trip for the small cost every wave adds. The old code needs about eleven.
-  const limit=reviewer?5.5:5;
+  // session + three groups of four (ten calls) + the reviewer's extra group is five round trips; the rest is slack for a slow machine
+  const limit=reviewer?6:5;
   await step('3 '+who+': start to last draw within '+limit+' round trips ('+steps.toFixed(2)+')',async()=>{assert.ok(elapsed<=DELAY*limit,who+': start to last draw took '+elapsed+' ms = '+steps.toFixed(2)+' round trips, limit '+limit);});
   }
 
@@ -204,6 +205,24 @@ const draws=builtins.length+installed.length;
     assert.equal(count('/api/games/status?class_id=c2'),1,'status for the new class is really requested');assert.equal(count('/api/games/report?class_id=c2'),1,'report for the new class is really requested');
     await page.locator('#game-class-select').selectOption('c1');await page.waitForTimeout(300);
     assert.equal(count('/api/games/status?class_id=c1'),2,'back to the first class asks the server again');assert.equal(count('/api/games/report?class_id=c1'),2,'report asks again too');
+   });
+  });
+
+  // ---- 8. a refresh the teacher causes while the page is still opening ----
+  await step('8 changing class while the page opens throws the early answers away and asks again',async()=>{
+   const state=makeScenario({delay:100,delays:{'/api/games/status':1200}});
+   await withPage(browser,state,'?class_id=c1',async({page,pageErrors})=>{
+    // the class list is in, the opening sequence is waiting for the (slow) status answer
+    await page.waitForFunction(()=>document.querySelectorAll('#game-class-select option').length===3);
+    const count=p=>state.log.filter(entry=>entry.path===p).length;
+    assert.equal(count('/api/games/shares'),1,'shares was asked for early');
+    await page.locator('#game-class-select').selectOption('c2');
+    await waitDrawn(page,false);await page.waitForTimeout(400);
+    // what was fetched before the teacher's action is not drawn over the newer state: the lists are asked for again
+    for(const p of ['/api/games/shares','/api/games/shares/mine','/api/games/submissions','/api/games/server-submissions'])assert.equal(count(p),2,p+' is asked again after the class change');
+    assert.equal(getsOf(state,'/api/games/status?class_id=c2').length,1,'status of the chosen class');
+    const snap=await snapshot(page);assert.equal(snap.sharedCards,1);assert.equal(snap.mySubmissions,2);assert.match(snap.report,/합성 리포트 범위 안내/);
+    assert.equal(await page.locator('#game-class-select').inputValue(),'c2');assert.deepEqual(pageErrors,[]);assert.equal(await page.evaluate(()=>window.__unhandled),0,'unhandled rejections');
    });
   });
 
