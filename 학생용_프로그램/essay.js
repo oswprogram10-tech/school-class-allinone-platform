@@ -3604,7 +3604,7 @@ async function dashboard(parent) {
       if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.groups))statsByClass.set(room.id,{data:result.value});
       else statsErrors.push(room);
     });
-    const aggregate=aggregateReports();
+    aggregateReports();
     const warningParts=[];
     if(studentErrors.length)warningParts.push(`학생 수 ${studentErrors.length}개 학급 확인 불가`);
     if(reportErrors.length)warningParts.push(`제출 현황 ${reportErrors.length}개 과제 확인 불가`);
