@@ -3198,7 +3198,7 @@ async function dashboard(parent) {
       notice(error.message||'도움 요청 목록을 다시 불러오지 못했습니다.',true);
     }
     renderActionCenter();
-    renderStudents();
+    if(restLoaded)renderStudents();
   }
   async function changeHelpStatus(item,status,trigger){
     const row=trigger.closest?.('.teacher-help-row');
@@ -3429,36 +3429,33 @@ async function dashboard(parent) {
     featureBody.append(el('p','영역별 실제 자료 수와 현재 상태만 표시합니다. 메뉴가 있다는 사실이나 방문 횟수를 기능 사용량으로 간주하지 않습니다.',{className:'dashboard-chart-hint'}));
   }
 
+  // Ask at most six at a time, in the order asked. What is still waiting when the teacher leaves this view is not sent.
+  const waitingCalls=[];let callsOut=0;
+  const sendWaiting=()=>{
+    if(stopped){waitingCalls.splice(0).forEach(job=>job.reject(new Error('stopped')));return;}
+    while(callsOut<6&&waitingCalls.length){
+      const job=waitingCalls.shift();callsOut++;
+      api(job.path).then(job.resolve,job.reject).finally(()=>{callsOut--;sendWaiting();});
+    }
+  };
+  const ask=path=>new Promise((resolve,reject)=>{waitingCalls.push({path,resolve,reject});sendWaiting();});
+  // Set once the student and learning-result data has been drawn; until then a help-request change does not redraw the student card.
+  let restLoaded=false;
+
   try{
-    const [studentResults,reportResults,statsResults,taskResults,peerResults,helpResults]=await Promise.all([
-      Promise.allSettled(classList.map(c=>api('students?class_id='+encodeURIComponent(c.id)))),
-      Promise.allSettled(activeAssignments.map(a=>api('submissions?assignment_id='+encodeURIComponent(a.id)))),
-      Promise.allSettled(analyzeClasses.map(c=>api('statistics?class_id='+encodeURIComponent(c.id)))),
-      Promise.allSettled(gradeClasses.map(c=>api('general-tasks?class_id='+encodeURIComponent(c.id)))),
-      Promise.allSettled(peerAssignments.map(a=>api('peer-reviews-teacher?assignment_id='+encodeURIComponent(a.id)+'&status=pending_review'))),
-      Promise.allSettled(helpClasses.map(c=>api('help-requests?class_id='+encodeURIComponent(c.id))))
-    ]);
+    // The to-do card leads the screen: its four kinds of request are asked first and it is drawn as soon as they answered.
+    const reportLoad=Promise.allSettled(activeAssignments.map(a=>ask('submissions?assignment_id='+encodeURIComponent(a.id))));
+    const helpLoad=Promise.allSettled(helpClasses.map(c=>ask('help-requests?class_id='+encodeURIComponent(c.id))));
+    const taskLoad=Promise.allSettled(gradeClasses.map(c=>ask('general-tasks?class_id='+encodeURIComponent(c.id))));
+    const peerLoad=Promise.allSettled(peerAssignments.map(a=>ask('peer-reviews-teacher?assignment_id='+encodeURIComponent(a.id)+'&status=pending_review')));
+    const studentLoad=Promise.allSettled(classList.map(c=>ask('students?class_id='+encodeURIComponent(c.id))));
+    const statsLoad=Promise.allSettled(analyzeClasses.map(c=>ask('statistics?class_id='+encodeURIComponent(c.id))));
+    const [reportResults,taskResults,peerResults,helpResults]=await Promise.all([reportLoad,taskLoad,peerLoad,helpLoad]);
     if(stopped)return;
-    const studentSet=new Set();
-    studentResults.forEach((result,index)=>{
-      const room=classList[index];
-      if(result.status==='fulfilled'&&Array.isArray(result.value)){
-        if(room?.id)studentsByClass.set(room.id,result.value);
-        memberships+=result.value.length;
-        result.value.forEach(s=>{if(s&&s.id)studentSet.add(s.id);});
-      }else studentErrors.push(room?.id||index);
-    });
-    uniqueStudents=studentSet.size;
-    if(classList.length===0)studentErrors=[];
     reportResults.forEach((result,index)=>{
       const a=activeAssignments[index];
       if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.students))reports.set(a.id,result.value);
       else reportErrors.push(a);
-    });
-    statsResults.forEach((result,index)=>{
-      const room=analyzeClasses[index];
-      if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.groups))statsByClass.set(room.id,{data:result.value});
-      else statsErrors.push(room);
     });
     taskResults.forEach((result,index)=>{
       const room=gradeClasses[index];
@@ -3555,6 +3552,25 @@ async function dashboard(parent) {
         });
       }
     });
+    renderActionCenter();renderAssignments();
+    const [studentResults,statsResults]=await Promise.all([studentLoad,statsLoad]);
+    if(stopped)return;
+    const studentSet=new Set();
+    studentResults.forEach((result,index)=>{
+      const room=classList[index];
+      if(result.status==='fulfilled'&&Array.isArray(result.value)){
+        if(room?.id)studentsByClass.set(room.id,result.value);
+        memberships+=result.value.length;
+        result.value.forEach(s=>{if(s&&s.id)studentSet.add(s.id);});
+      }else studentErrors.push(room?.id||index);
+    });
+    uniqueStudents=studentSet.size;
+    if(classList.length===0)studentErrors=[];
+    statsResults.forEach((result,index)=>{
+      const room=analyzeClasses[index];
+      if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.groups))statsByClass.set(room.id,{data:result.value});
+      else statsErrors.push(room);
+    });
     const aggregate=aggregateReports();
     const warningParts=[];
     if(studentErrors.length)warningParts.push(`학생 수 ${studentErrors.length}개 학급 확인 불가`);
@@ -3569,7 +3585,8 @@ async function dashboard(parent) {
       scopeNote.textContent='학급을 만들고 학생을 등록하면 프로그램 현황이 표시됩니다. 상단의 학급 선택은 상세 화면 이동에 사용됩니다.';
     }
     if(warningParts.length)scopeNote.textContent+=' '+warningParts.join(' · ')+'.';
-    renderSummary();renderActionCenter();renderAssignments();renderLearning();renderReadiness();renderStudents();renderFeatures();
+    restLoaded=true;
+    renderSummary();renderLearning();renderReadiness();renderStudents();renderFeatures();
     if(hero){const aggregate=aggregateReports();hero.update({loaded:aggregate.loaded>0||activeAssignments.length===0,pending:aggregate.pending,missing:aggregate.missing,students:uniqueStudents});}
   }catch(error){
     if(stopped)return;
