@@ -393,12 +393,16 @@ function monthLabel(offset = 0) {
 }
 function dayButton(h, key) { return all(h.elements.workspace).find(node => node.tagName === 'BUTTON' && node['data-date'] === key); }
 function keyOf(year, month, date) { return year + '-' + String(month + 1).padStart(2, '0') + '-' + String(date).padStart(2, '0'); }
+// The month grid reserves a bar lane for a whole week row, so the long assignment must not end
+// in the same Monday-to-Sunday row as the day with five tasks (the 20th). That happens only when
+// the 14th is a Monday (the 20th is then the Sunday of that row), so end on the 13th in that month.
+const LONG_END = new Date(new Date().getFullYear(), new Date().getMonth(), 14).getDay() === 1 ? 13 : 14;
 const monthFixture = {
   role: 'teacher',
   calendar: true,
   classes: [{ id: 'c1', name: '1반' }],
   assignments: [
-    { id: 'a1', class_id: 'c1', title: '긴 과제', state: 'active', starts_at: monthAt(3), due_at: monthAt(14, 15) },
+    { id: 'a1', class_id: 'c1', title: '긴 과제', state: 'active', starts_at: monthAt(3), due_at: monthAt(LONG_END, 15) },
     { id: 'a2', class_id: 'c1', title: '같은 날 과제', state: 'active', starts_at: monthAt(8, 9), due_at: monthAt(8, 17) },
     { id: 'a3', class_id: 'c1', title: '시작만 있는 과제', state: 'active', starts_at: monthAt(21) },
   ],
@@ -466,7 +470,7 @@ test('CALMONTH month grid shows bars, chips and a +n개 더 line, with reading n
   const month = now.getMonth() + 1;
   const bars = withClass(h, 'tcal-bar');
   assert.ok(bars.length >= 2, 'the long assignment and the same-day assignment are bars');
-  assert.ok(bars.some(node => node['aria-label'] === '과제 긴 과제, ' + month + '월 3일 시작, ' + month + '월 14일 마감'));
+  assert.ok(bars.some(node => node['aria-label'] === '과제 긴 과제, ' + month + '월 3일 시작, ' + month + '월 ' + LONG_END + '일 마감'));
   assert.ok(bars.some(node => node['aria-label'] === '과제 같은 날 과제, ' + month + '월 8일 시작, ' + month + '월 8일 마감'));
   assert.equal(withClass(h, 'is-same-day').length, 1);
   assert.ok(bars.every(node => node.tagName === 'BUTTON'));
@@ -497,7 +501,7 @@ test('CALMONTH picking a day fills the side panel and 이 주 보기 goes to tha
   dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 10)).onclick();
   const side2 = withClass(h, 'tcal-side')[0];
   const barLine = all(side2).find(node => node.className === 'tcal-side-bar-text');
-  assert.equal(barLine.textContent, '과제 긴 과제 · ' + month + '월 3일 시작 · ' + month + '월 14일 마감');
+  assert.equal(barLine.textContent, '과제 긴 과제 · ' + month + '월 3일 시작 · ' + month + '월 ' + LONG_END + '일 마감');
   assert.ok(all(side2).some(node => node.tagName === 'BUTTON' && node.textContent === '과제 열기'));
   await all(side2).find(node => node.tagName === 'BUTTON' && node.textContent === '이 주 보기').onclick();
   assert.equal(withClass(h, 'tcal-month-view')[0].hidden, true);
