@@ -815,6 +815,40 @@ class TestCloudJigsawInquiry(unittest.TestCase):
         self.assertEqual(len(sum_items), 1)
         self.assertIn("주제1", sum_items[0]["title"])
 
+    def test_cloud_manual_mapping_rejects_unknown_topic_id_before_writing(self):
+        """Manual mapping with a topic_id outside the activity is a validation error, not a crash."""
+        teacher = self._teacher_actor()
+        act = self.inquiry_service.create_activity(
+            teacher,
+            {"class_id": "c_cloud", "title": "수동 배정", "learning_goal": "수동 배정 목표", "mode": "jigsaw"},
+        )
+        topics = [{"id": "t1", "title": "주제1"}, {"id": "t2", "title": "주제2"}]
+        self.inquiry_service.configure_jigsaw_topics(teacher, act["id"], {"topics": topics, "expected_revision": 1})
+        groups_before = len(self.db.collection("inquiryGroups").where("activity_id", "==", act["id"]).get())
+        members_before = len(self.db.collection("inquiryGroupMembers").where("activity_id", "==", act["id"]).get())
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.inquiry_service.assign_jigsaw_groups(
+                teacher,
+                act["id"],
+                {
+                    "expected_revision": 2,
+                    "manual_mapping": [
+                        {"student_id": "cs1", "topic_id": "t1"},
+                        {"student_id": "cs2", "topic_id": "no_such_topic"},
+                    ],
+                },
+            )
+        self.assertEqual(ctx.exception.status, 400)
+        self.assertEqual(
+            len(self.db.collection("inquiryGroups").where("activity_id", "==", act["id"]).get()),
+            groups_before,
+        )
+        self.assertEqual(
+            len(self.db.collection("inquiryGroupMembers").where("activity_id", "==", act["id"]).get()),
+            members_before,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
