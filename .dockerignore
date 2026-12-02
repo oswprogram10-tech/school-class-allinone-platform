@@ -110,6 +110,7 @@
 !cloud/marketplace_detail.py
 !cloud/marketplace_fit.py
 !cloud/marketplace_ranking.py
+!cloud/marketplace_reports.py
 !cloud/marketplace_search.py
 !cloud/class_materials.py
 !cloud/class_materials_routes.py
