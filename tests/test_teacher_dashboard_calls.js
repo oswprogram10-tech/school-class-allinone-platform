@@ -451,3 +451,33 @@ test('8. an exception while handling the answers puts the error sentence in all 
   assert.equal(snap.scope, '데이터 범위를 확인하지 못했습니다.');
   checkAgainst('exception', snap);
 });
+
+// ---------------------------------------------------------------- 9, 10. the second stage on its own
+test('9. an exception while handling the second-stage answers also puts the error sentence in all seven cards', async () => {
+  const h = harness();
+  const outcome = startDashboard(h);
+  const bad = () => new Proxy([{id: 's1'}], {get(target, key) { if (key === 'length') throw new Error('합성 둘째 단계 오류'); return Reflect.get(target, key); }});
+  await answerAll(h, {raw: {'students?class_id=c1': bad}});
+  assert.equal(outcome.done, true);
+  assert.equal(outcome.error, null, 'dashboard() itself does not throw');
+  const snap = h.snapshot();
+  for (const [, key] of BODIES) assert.match(snap[key], /dashboard-alert[\s\S]*합성 둘째 단계 오류/, key);
+  assert.equal(snap.scope, '데이터 범위를 확인하지 못했습니다.');
+});
+
+test('10. leaving the view between the two stages: the first-stage cards stay, nothing else is drawn, no unhandled rejection', async () => {
+  const guard = rejectionsDuring();
+  const h = harness();
+  const outcome = startDashboard(h);
+  await answerAll(h, {hold: ['students?', 'statistics?']});
+  const before = h.snapshot();
+  if (!WRITE) for (const key of EARLY) assert.equal(before[key], recorded.complete[key], key + ' is drawn before leaving');
+  assert.equal(outcome.done, false, 'the second stage is still waiting');
+  h.run('cleanup()');
+  await answerAll(h);
+  assert.deepEqual(h.snapshot(), before, 'no card changed after leaving');
+  assert.equal(outcome.done, true, 'the dashboard call finished, nothing is left hanging');
+  assert.equal(outcome.error, null);
+  await guard.stop();
+  assert.deepEqual(guard.seen, []);
+});
