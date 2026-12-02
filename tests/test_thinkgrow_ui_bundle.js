@@ -124,7 +124,7 @@ test('1. Object.keys(ThinkGrowUI) is exactly the 42 names (teacher and student)'
   assert.deepEqual([...NAMES].sort(), NAMES);
   for (const [label, make] of DIRECT_VARIANTS) {
     const h = make();
-    assert.deepEqual(h.run(`Object.keys(${BUNDLE})`).sort(), NAMES, label);
+    assert.deepEqual(Array.from(h.run(`Object.keys(${BUNDLE})`)).sort(), NAMES, label);
   }
 });
 
@@ -199,7 +199,7 @@ test('8. the plain global names are still there', () => {
 
 test('9. the online build text patch (3 replacements) still gets the same bundle', () => {
   const h = harness({role: 'teacher', cloud: true, source: onlineSource()});
-  assert.deepEqual(h.run(`Object.keys(${BUNDLE})`).sort(), NAMES);
+  assert.deepEqual(Array.from(h.run(`Object.keys(${BUNDLE})`)).sort(), NAMES);
   for (const name of NAMES) assert.equal(h.run(`${BUNDLE}.${name} === ${name}`), true, name);
   for (const name of FUNCTIONS) assert.equal(h.run(`typeof ${BUNDLE}.${name}`), 'function', name);
 });
