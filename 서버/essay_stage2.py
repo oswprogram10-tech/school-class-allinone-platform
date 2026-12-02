@@ -410,15 +410,6 @@ class EssayStage2Mixin:
                         except ValueError:
                             pass
 
-    def invalidate_learning_review(self, db, problem_id):
-        """When problem text/rubrics are modified, invalidate the inspection mark so teacher must re-inspect."""
-        row = db.execute('SELECT document FROM problem_learning_specs WHERE problem_id=?', (problem_id,)).fetchone()
-        if row:
-            spec = json.loads(row['document'])
-            spec['review'] = {k: False for k in spec.get('review', {})}
-            db.execute('UPDATE problem_learning_specs SET document=? WHERE problem_id=?',
-                       (canonical_json(spec), problem_id))
-
     # --------------------------------------------------------------------------
     # W09 Shared Package Export / Import
     # --------------------------------------------------------------------------
