@@ -11,7 +11,10 @@ test('server-game tickets move through one-time sessionStorage, never the URL', 
   const consoleSource = read('cloud/site/cloud-games.js');
   const entrySource = read('cloud/site/game-entry.js');
   const serverEntry = read('cloud/site/game-server-entry.js');
-  for (const source of [consoleSource, entrySource]) {
+  // The student app's own game list ("학급 게임 참여") enters server games too (2026-11-30 rehearsal:
+  // it put the ticket in the hash, which game-server-entry never reads).
+  const learnerEntry = read('학생용_프로그램/game-entry.js');
+  for (const source of [consoleSource, entrySource, learnerEntry]) {
     assert.match(source, /sessionStorage\.setItem\('thinkgrow\.serverGameTicket'/);
     assert.doesNotMatch(source, /hash\s*=\s*new URLSearchParams\(\{\s*ticket/);
     assert.doesNotMatch(source, /[?&]ticket=/);
@@ -55,6 +58,15 @@ test('server game launch page sends its origin so the gateway origin check can p
   const entry = read('cloud/site/game-server-entry.js');
   assert.match(entry, /form\.method = 'POST'/);
   assert.match(entry, /history\.replaceState\(null, '', window\.location\.pathname\)/);
+});
+
+test('engine launch pages keep sending their origin (the engine route itself was removed in GAME-V15)', () => {
+  // The site scripts still carry the old engine-ticket form; the gateway no longer handles /engine-launch.
+  for (const [page, script] of [['cloud/site/cloud-games.html', 'cloud/site/cloud-games.js'], ['cloud/site/game-entry.html', 'cloud/site/game-entry.js']]) {
+    assert.match(read(page), /<meta name="referrer" content="strict-origin">/, page);
+    assert.match(read(script), /engine-ticket/, script);
+  }
+  assert.match(read('cloud/site/cloud-games.js'), /form\.method='POST'/);
 });
 
 test('uploaded static games are entered through a content grant after join', () => {

@@ -47,6 +47,11 @@ ALLOWED_ROLES = {"teacher", "student"}
 REALTIME_TRANSPORTS = {"websocket", "wss", "sse"}
 MAX_TIMEOUT_SECONDS = 300
 MAX_REALTIME_TIMEOUT_SECONDS = 3600
+# A game that uses SSE stays at 300 s. Cloud Run's front end does not pass a closed page (or the
+# gateway ending a stream) on to the game, so an SSE request lives until this timeout and keeps the
+# instance running (2026-11-30 rehearsal). WebSocket closes do reach the game, so WebSocket-only
+# games keep the hour. The gateway also ends each event stream after 5 minutes.
+MAX_SSE_TIMEOUT_SECONDS = 300
 MAX_CONCURRENCY = 250
 # What the game server receives as the player's name. "display_name" also needs an
 # operator-submitted package (enforced at approval, not here).
@@ -385,9 +390,25 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
 
 
 def _timeout_cap(transports: Any) -> int:
-    if isinstance(transports, list) and any(str(t).lower() in REALTIME_TRANSPORTS for t in transports):
+    names = {str(t).lower() for t in transports} if isinstance(transports, list) else set()
+    if "sse" in names:
+        return MAX_SSE_TIMEOUT_SECONDS
+    if names & REALTIME_TRANSPORTS:
         return MAX_REALTIME_TIMEOUT_SECONDS
     return MAX_TIMEOUT_SECONDS
+
+
+def deploy_timeout_seconds(manifest: Any) -> int:
+    """The Cloud Run request timeout for an approved manifest, capped by today's rule, so a
+    submission approved under an older, higher cap is still deployed within it."""
+    manifest = manifest if isinstance(manifest, dict) else {}
+    resources = manifest.get("resources") if isinstance(manifest.get("resources"), dict) else {}
+    cap = _timeout_cap(manifest.get("transports", ["http"]))
+    try:
+        value = int(resources.get("timeout_seconds") or MAX_TIMEOUT_SECONDS)
+    except (TypeError, ValueError):
+        value = MAX_TIMEOUT_SECONDS
+    return max(1, min(value, cap))
 
 
 def normalize_identity(value: Any) -> str:

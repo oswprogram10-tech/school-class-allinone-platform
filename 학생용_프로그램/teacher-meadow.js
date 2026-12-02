@@ -44,6 +44,9 @@
   const WEATHER_WAIT_MS = 700;
   // 전환(대시보드는 착륙 시작 5.9초 뒤, 전체 6.5초) 중 대시보드를 보여 주기까지 기다리는 최대 시간(5.9초 + 여유)
   const REVEAL_LIMIT_MS = 8500;
+  // 전환을 시작한 때(play)부터 대시보드를 보여 주기까지의 절대 상한. 3D 모듈 받기·장면 만들기가 느린 기기
+  // (그래픽 가속이 없는 PC 등)에서도 로그인 뒤 이 시간 안에 대시보드가 나오고, 남은 전환은 건너뛴다.
+  const LOGIN_REVEAL_DEADLINE_MS = 8000;
   const LOCATION_KEY = 'thinkgrow-meadow-location';
   const INTRO_DAY_KEY = 'thinkgrow-meadow-intro-day';
   // 시·도청 자리의 5km 격자 (cloud/weather.py latlon_to_grid 로 계산)
@@ -571,11 +574,19 @@
 
   /** 줄기 장면부터 전환을 재생한다. reveal: 대시보드를 보여 줄 때 resolve. done: 전환이 끝날 때 resolve. */
   function play() {
-    let revealResolve, doneResolve;
-    const reveal = new Promise((r) => { revealResolve = r; });
+    let resolveReveal, doneResolve, revealed = false, deadline = null;
+    const reveal = new Promise((r) => { resolveReveal = r; });
     const done = new Promise((r) => { doneResolve = r; });
+    const revealResolve = () => {
+      if (revealed) return;
+      revealed = true;
+      clearTimeout(deadline);
+      resolveReveal();
+    };
     const handle = { reveal, done, toBackground, skip() {} };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 상한이 지나면 전환이 어디까지 왔든 건너뛰고 대시보드를 보여 준다(장면이 아직 없으면 그냥 보여 준다).
+    deadline = setTimeout(() => { if (!revealed) { handle.skip(); revealResolve(); } }, LOGIN_REVEAL_DEADLINE_MS);
 
     cancelled = false;
     wantPhoto = false;
@@ -602,6 +613,14 @@
       startWeatherRefresh();
       if (cancelled) { revealResolve(); doneResolve(); return; }
       // 움직임 줄이기, 또는 창이 가려진 상태(장면이 멈춰 있어 전환이 끝나지 않는다)면 곧바로 들판 전체로
+      // 상한이 먼저 지나 대시보드가 이미 나왔으면 전환을 시작하지 않고 들판 전체로 둔다.
+      // 장면이 대시보드보다 늦게 만들어졌으면(그때는 배경으로 내릴 캔버스가 없었다) 지금 서서히 배경으로 내린다.
+      if (revealed && !reduce && !document.hidden) {
+        w.setView('wide');
+        if (!dashboardReady) toBackground({ fade: true });
+        doneResolve();
+        return;
+      }
       if (reduce || document.hidden) { w.setView('wide'); revealResolve(); doneResolve(); return; }
       canvas.classList.remove('is-preparing');
       canvas.classList.add('is-intro');

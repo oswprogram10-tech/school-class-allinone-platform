@@ -1,13 +1,11 @@
 'use strict';
-// Shared Chrome/CDP + synthetic gateway harness for phase-2 engine checks.
+// Shared Chrome/CDP helpers for the loopback browser checks (the engine gateway part was removed in GAME-V15).
 // No Playwright, no real accounts, no Firebase, no network beyond loopback.
 const http = require('node:http');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
-const crypto = require('node:crypto');
-const { createGateway } = require('../cloud/games_runtime');
 
 const ROOT = path.resolve(__dirname, '..');
 const CHROME = process.env.THINKGROW_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -38,110 +36,6 @@ function freePort() {
       probe.close(error => error ? reject(error) : resolve(port));
     });
   });
-}
-
-// The synthetic backend is deliberately the only identity/lease authority.
-// Sessions are opaque strings issued by exchange(); no real token is involved.
-function createSyntheticBackend(options = {}) {
-  const secret = options.secret || 'phase2-synthetic-bridge-secret';
-  const checkpoints = new Map();
-  const sessions = new Map();
-  const add = (session, value) => sessions.set(session, value);
-  add('teacher-session', { role: 'teacher', actor_id: 'synthetic-teacher', display_name: '합성 교사', class_id: options.classId || 'synthetic-class-a' });
-  add('student-session', { role: 'student', actor_id: 'synthetic-pupil', display_name: '합성 학생', class_id: options.classId || 'synthetic-class-a' });
-  add('other-teacher-session', { role: 'teacher', actor_id: 'synthetic-other-teacher', display_name: '합성 다른교사', class_id: 'synthetic-class-b' });
-  add('other-student-session', { role: 'student', actor_id: 'synthetic-other-pupil', display_name: '합성 다른학생', class_id: 'synthetic-class-b' });
-  const calls = [];
-  const server = http.createServer(async (req, res) => {
-    const send = (status, value) => {
-      res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify(value));
-    };
-    try {
-      if (!req.url.startsWith('/internal/engines/')) return send(404, { error: 'not found' });
-      if (req.headers.authorization !== 'Bearer ' + secret) return send(401, { error: 'bad bridge secret' });
-      let raw = '';
-      for await (const chunk of req) raw += chunk;
-      const payload = raw ? JSON.parse(raw) : {};
-      const action = req.url.split('/').pop();
-      calls.push({ action, payload });
-      if (action === 'exchange') {
-        const value = sessions.get(String(payload.token || ''));
-        if (!value) return send(401, { error: 'invalid synthetic token' });
-        const entry = options.entries?.[value.role] || (value.role === 'teacher' ? '/teacher/' : '/student/');
-        return send(200, { session: payload.token, game_id: options.gameId || 'alley8',
-          class_id: value.class_id, entry, room_code: options.roomCode || '4321' });
-      }
-      if (action === 'authorize') {
-        const value = sessions.get(String(payload.session || ''));
-        if (!value) return send(401, { error: 'session expired' });
-        return send(200, { game_id: payload.game_id, class_id: value.class_id, room_code: options.roomCode || '4321',
-          role: value.role, actor_id: value.actor_id, display_name: value.display_name });
-      }
-      if (action === 'lease') {
-        return send(200, { fence: 1, run_id: 'synthetic-run', state: payload.load ? checkpoints.get(payload.game_id + ':' + payload.class_id) || null : null });
-      }
-      // cloud/games_runtime.js renews every 5 s and stops the engine when renewal fails.
-      if (action === 'renew_lease') return send(200, { fence: 1 });
-      if (action === 'checkpoint') {
-        checkpoints.set(payload.game_id + ':' + payload.class_id, payload.state);
-        return send(200, { saved: true });
-      }
-      return send(404, { error: 'unknown bridge action' });
-    } catch (error) {
-      send(500, { error: error.message });
-    }
-  });
-  return { server, secret, sessions, checkpoints, calls, addSession: add };
-}
-
-async function startHostingMock() {
-  const server = http.createServer((req, res) => {
-    const url = new URL(req.url, 'http://127.0.0.1');
-    if (url.pathname === '/game-entry.html') {
-      const token = url.searchParams.get('token') || '';
-      const native = url.searchParams.get('native_query') || '';
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end('<!doctype html><meta charset="utf-8"><title>합성 게임 입장</title><body data-page="hosting-entry">' +
-        '<form id="entry" method="post" action="' + url.searchParams.get('target') + '/engine-launch">' +
-        '<input type="hidden" name="token" value="' + token.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">' +
-        '<input type="hidden" name="native_query" value="' + native.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">' +
-        '<button id="enter" type="submit">게임 입장</button></form>' +
-        '<script>document.getElementById("entry").submit();</script></body>');
-      return;
-    }
-    if (url.pathname === '/cloud-games.html') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end('<!doctype html><meta charset="utf-8"><title>게임 관제실</title><body data-page="teacher-console"><h1>게임 관제실</h1></body>');
-      return;
-    }
-    if (decodeURIComponent(url.pathname) === '/학생용_프로그램/essay.html') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end('<!doctype html><meta charset="utf-8"><title>학생 배움터</title><body data-page="student-hub"><h1>학생 배움터</h1></body>');
-      return;
-    }
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('not found');
-  });
-  const port = await listen(server);
-  return { server, port, origin: 'http://127.0.0.1:' + port };
-}
-
-async function startGateway(options) {
-  const origin = 'http://127.0.0.1:' + await freePort();
-  const hostingOrigin = options.hostingOrigin || 'https://synthetic-school.invalid';
-  const env = options.maxEngines === undefined ? process.env.THINKGROW_MAX_GAME_ENGINES : String(options.maxEngines);
-  const previous = process.env.THINKGROW_MAX_GAME_ENGINES;
-  if (env === undefined) delete process.env.THINKGROW_MAX_GAME_ENGINES;
-  else process.env.THINKGROW_MAX_GAME_ENGINES = env;
-  const gateway = createGateway({ backendPort: options.backendPort, secret: options.secret, origin, hostingOrigin });
-  if (previous === undefined) delete process.env.THINKGROW_MAX_GAME_ENGINES;
-  else process.env.THINKGROW_MAX_GAME_ENGINES = previous;
-  await new Promise((resolve, reject) => {
-    gateway.server.once('error', reject);
-    gateway.server.listen(new URL(origin).port ? Number(new URL(origin).port) : 0, '127.0.0.1', resolve);
-  });
-  return { ...gateway, origin, hostingOrigin };
 }
 
 function chromeLaunch(label) {
@@ -335,18 +229,6 @@ async function key(browser, keyName, code, keyCode, text) {
   await browser.session.send('Input.dispatchKeyEvent', { type: 'keyUp', key: keyName, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode });
 }
 
-// A cross-origin hosting form POST mirrors game-entry.html: the browser sends
-// Origin: <hosting origin>, the gateway validates it, replies 303, and sets the
-// path-scoped HttpOnly engine cookie before landing on the real game entry.
-async function enterViaLaunch(browser, gateway, hosting, token, nativeQuery = '') {
-  const entry = hosting.origin + '/game-entry.html?' + new URLSearchParams({
-    token, native_query: nativeQuery, target: gateway.origin
-  });
-  await navigate(browser, entry, 'hosting game entry');
-  await browser.session.waitFor(`location.origin===${JSON.stringify(gateway.origin)} && location.pathname.startsWith('/play/')`, 'gateway redirect', 20000);
-  return { status: 200, url: await browser.session.evaluate('location.href') };
-}
-
 async function cookieHeader(browser, url) {
   const result = await browser.session.send('Network.getCookies', { urls: [url] });
   return (result.cookies || []).map(c => c.name + '=' + c.value).join('; ');
@@ -383,7 +265,7 @@ async function screenshot(browser, file) {
 }
 
 module.exports = {
-  ROOT, CHROME, sleep, killProcessTree, listen, freePort, createSyntheticBackend, startHostingMock, startGateway,
-  chromeLaunch, openBrowser, closeBrowser, navigate, click, type, key, enterViaLaunch, cookieHeader, screenshot,
+  ROOT, CHROME, sleep, killProcessTree, listen, freePort,
+  chromeLaunch, openBrowser, closeBrowser, navigate, click, type, key, cookieHeader, screenshot,
   httpRequest, holdKeys, KEYS, centerOf, moveMouse, clickText, acceptDialog, autoAcceptDialogs, waitText, pageText, fetchStatus
 };

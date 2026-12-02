@@ -17,7 +17,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from cloud import game_service as gs
-from cloud.engine_bridge import EngineBridge
 from cloud.game_service import GameService, _clear_room_cache, _room_live
 from cloud.identity import IdentityError, _digest
 
@@ -326,19 +325,6 @@ class ContentGrantTests(unittest.TestCase):
         self.assertNotIn("run_id", self.db.rows["gameContentGrants"][gs._grant_doc_id(token)])
 
 
-class EngineRoomCheckPinTest(unittest.TestCase):
-    """EngineBridge already refuses students of a closed room (authorize -> _actor -> _scope); keep it that way."""
-
-    def test_closed_room_refuses_a_student_engine_session(self):
-        db, svc = build_world(game_id="alley8")
-        bridge = EngineBridge(FakeIdentity(db), svc)
-        self.assertEqual(bridge._scope(S1, "alley8", "c1")["run_id"], "run-1")
-        svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
-        with self.assertRaises(IdentityError) as error:
-            bridge._scope(S1, "alley8", "c1")
-        self.assertEqual((error.exception.status, error.exception.code), (409, "ENGINE_ROOM_CLOSED"))
-
-
 # ---------------------------------------------------------------------------
 # Emulator tests through the real routes.
 # ---------------------------------------------------------------------------
@@ -437,34 +423,6 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         status, body, _ = self.call(student_path)
         self.assertEqual((status, body.get("code")), (403, "ROOM_STOPPED"), "ticket from the earlier run")
         self.assertEqual(self.call(teacher_path)[0], 200)
-
-    def test_engine_session_is_refused_after_close_and_after_reopen(self):
-        from cloud.engine_bridge import EngineBridge
-        from cloud.evaluation_materials import EvaluationMaterialsService
-        from cloud.identity import IdentityService
-        teacher, class_id, student, _ = self.world("alley8")
-        identity = IdentityService(self.settings)
-        bridge = EngineBridge(identity, GameService(identity), EvaluationMaterialsService(identity))
-        actor = identity.session(student["cookie"])
-        self.assertEqual(self.call("/api/games/alley8/library-add", "POST", {}, teacher["cookie"])[0], 200)
-        started = self.start(teacher, class_id, "alley8")
-        self.join(student, class_id, started["room_code"], "alley8")
-        self.addCleanup(lambda: [r.reference.delete() for coll in ("engineEntryTokens", "engineSessions")
-                                 for r in identity.db.collection(coll).where("class_id", "==", class_id).stream()])
-        with mock.patch.dict("os.environ", {"THINKGROW_ENGINE_ORIGIN": "http://127.0.0.1:19876"}):
-            ticket = bridge.issue(actor, "alley8", {"class_id": class_id}, student["cookie"])
-        session = bridge.exchange({"token": ticket["token"]})
-        request = {"session": session["session"], "game_id": "alley8", "runtime_id": "stop-runtime"}
-        self.assertEqual(bridge.authorize(request)["actor_id"], student["id"])
-        self.assertEqual(self.call("/api/games/alley8/stop", "POST", {"class_id": class_id}, teacher["cookie"])[0], 200)
-        with self.assertRaises(IdentityError) as error:
-            bridge.authorize(request)
-        self.assertEqual(error.exception.code, "ENGINE_ROOM_CLOSED")
-        self.start(teacher, class_id, "alley8")
-        with self.assertRaises(IdentityError) as error:
-            bridge.authorize(request)
-        # The restart clears participants, so the room scope check fails first.
-        self.assertEqual(error.exception.code, "ROOM_NOT_JOINED")
 
 
 if __name__ == "__main__":
