@@ -34,6 +34,7 @@ for (const [date, weekday, why] of DATES) {
     });
     const output = (result.stdout || '') + (result.stderr || '');
     const failing = output.split('\n').filter(line => /^\s*not ok /.test(line) || /^# (pass|fail) /.test(line));
+    assert.match(output, /^# tests [1-9]\d*$/m, 'the child run reported no tests for today = ' + date + ' (it did not run the file)');
     assert.equal(result.status, 0,
       'tests/test_week_calendar.js failed with today = ' + date + ' (' + weekday + ')'
       + (result.error ? ': ' + result.error.message : '') + '\n' + failing.join('\n'));
