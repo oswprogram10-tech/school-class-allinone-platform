@@ -448,7 +448,10 @@ test('CALMONTH choosing 월 draws the grid, hides the week grid and renames the 
   assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, true);
   assert.equal(nodes(h, 'week-timetable')[0].hidden, true);
   assert.equal(byRole(h, 'columnheader').map(node => node.textContent).join(''), '월화수목금토일');
-  assert.ok(byRole(h, 'row').length >= 6);
+  // One header row plus one row per Monday-to-Sunday week of the month (four in a February that starts on a Monday).
+  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  const monthDays = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0).getDate();
+  assert.equal(byRole(h, 'row').length, 1 + Math.ceil(((monthStart.getDay() + 6) % 7 + monthDays) / 7));
   assert.ok(byRole(h, 'gridcell').length >= 28 && byRole(h, 'gridcell').length % 7 === 0);
   assert.ok(buttonByText(h, '이전 달') && buttonByText(h, '이번 달') && buttonByText(h, '다음 달'));
   assert.equal(buttonByText(h, '이전 주'), undefined);
