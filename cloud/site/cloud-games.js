@@ -384,11 +384,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   }).catch(()=>{});
   return {label,select};
  }
- const environmentIssue=game=>game.runtime_type==='bundled-engine'&&game.engine_configured!==true
-   ?'이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.'
-   :game.runtime_type==='server'&&game.server_games_enabled!==true
-    ?'이 서버에서 서버형 게임 실행(THINKGROW_SERVER_GAMES_ENABLED)이 켜져 있지 않습니다.'
-    :'';
+ const environmentIssue=game=>game.runtime_type==='server'&&game.server_games_enabled!==true?'이 서버에서 서버형 게임 실행(THINKGROW_SERVER_GAMES_ENABLED)이 켜져 있지 않습니다.':'';
  // Room start and stop, shared by the buttons below and by the corridor (same calls, same refresh, same QR dialog).
  async function startRoom(game,roomClassId,contentSetId){
   await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId,...(contentSetId?{content_set_id:contentSetId}:{})});await refreshStatus();
@@ -413,12 +409,13 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     more.append(node('p','불변 문항 세트를 서버에서 채점합니다. 서술형은 자동 채점에서 제외되며 공식 성적에 반영되지 않습니다.'));
     const manage=node('a','문항 세트 만들기 / 모드 시작');manage.className='button primary';manage.href='/game-content-teacher.html'+(roomClassId?'?class_id='+encodeURIComponent(roomClassId):'');buttons.append(manage);
    }else if(roomClassId){
-    if(issue&&!game.content_mode){
+    if(game.engine_retired){
+     buttons.append(node('p','이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.'));
+    }else if(issue&&!game.content_mode){
      const reason=node('p','실행할 수 없습니다: '+issue);reason.className='empty-state';buttons.append(reason);
      buttons.append(action('실행 환경 다시 확인',async()=>{await refreshStatus();const current=(status.games||[]).find(item=>item.id===game.id);note(current&&!environmentIssue(current)?'실행 환경이 확인되었습니다. 게임 방을 열 수 있습니다.':(current&&environmentIssue(current))||issue);}));
     }else if(active){
-     if(game.engine_retired)buttons.append(node('p','이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.'));
-     else if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
+     if(game.runtime_type==='server')buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
     }else{
      // A game with the "content" permission may play a teacher's content set; the choice is optional.
      const setSelect=contentSetSelect(game,roomClassId);if(setSelect)buttons.append(setSelect.label);
