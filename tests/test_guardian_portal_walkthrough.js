@@ -755,6 +755,28 @@ test('logout: POST logout, back to an empty login screen, and the next guardian 
   });
 });
 
+test('notice filters: each chip shows only its notices, marks itself pressed, and asks the server for nothing', async () => {
+  await withWalkthrough(async ({ page, server }) => {
+    await dot(page, 'notices').click();
+    await page.waitForFunction(() => location.hash === '#notices');
+    const before = names(server).length;
+    const rows = () => page.locator('#notices-panel .gp-row').count();
+    const chip = text => page.locator('#notices-panel .gp-filter', { hasText: text });
+    const number = async text => Number((await chip(text).textContent()).replace(/\D+/g, ''));
+    const [all, waiting, done] = [await number('전체'), await number('회신 필요'), await number('회신 완료')];
+    assert.ok(waiting > 0 && done > 0 && waiting !== done, 'the synthetic data has both kinds, in different numbers');
+    assert.equal(all, waiting + done);
+    assert.equal(await rows(), all);
+    for (const [label, expected] of [['회신 완료', done], ['회신 필요', waiting], ['전체', all]]) {
+      await chip(label).click();
+      await page.waitForFunction(text => document.querySelector('#notices-panel .gp-filter[aria-pressed="true"]').textContent.startsWith(text), label);
+      assert.equal(await page.locator('#notices-panel .gp-filter[aria-pressed="true"]').count(), 1);
+      assert.equal(await rows(), expected, label);
+    }
+    assert.equal(names(server).length, before, 'filtering sends nothing');
+  });
+});
+
 // ---------------------------------------------------------------- 9. phone width
 
 test('phone width (390): the home page and the menu strip match the reference records; the dock moves between menus without requests', async () => {
