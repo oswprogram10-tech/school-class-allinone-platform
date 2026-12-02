@@ -6380,11 +6380,15 @@ async function weeklyCalendarView(parent) {
     if (!teacherCal || next === calView) return;
     const now = new Date();
     if (calView === 'week') {
-      // Week to month or year: the month that holds the Monday of the week being viewed
-      // (for the year, that month sits in the school year being shown).
-      const monday = weeklyCalendarWeekStart(now);
-      monday.setDate(monday.getDate() + weekOffset * 7);
-      cursor = new Date(monday.getFullYear(),monday.getMonth(),1);
+      // Week to month or year: the month of today while this week is shown, otherwise the month that
+      // holds the Monday of the week being viewed (for the year, that month sits in the school year shown).
+      if (weekOffset === 0) {
+        cursor = new Date(now.getFullYear(),now.getMonth(),1);
+      } else {
+        const monday = weeklyCalendarWeekStart(now);
+        monday.setDate(monday.getDate() + weekOffset * 7);
+        cursor = new Date(monday.getFullYear(),monday.getMonth(),1);
+      }
       selectedDay = null;
       selectedBar = '';
     } else if (next === 'year') {
