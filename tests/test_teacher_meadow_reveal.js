@@ -460,3 +460,9 @@ test('login intro limit: a stale timer of a failed login must not tear down the 
   assert.equal(world.landing !== null, true, 'the second landing is still running');
   assert.equal(reveal.settled, false, 'the second reveal was not released by the stale timer');
 });
+
+test('essay.js login: the failure path stops the 10s limit before dropping the intro', () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  assert.match(essay, /TeacherMeadow\.cancel\(\);loginIntro\?\.stop\?\.\(\);loginIntro=null;leaf\?\.close\(\);showError\(error\);\}\};/);
+  assert.match(essay, /leaf,stop:\(\)=>clearTimeout\(timer\)\};/);
+});
