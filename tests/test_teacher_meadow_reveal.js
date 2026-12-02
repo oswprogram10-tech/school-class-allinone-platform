@@ -402,3 +402,49 @@ test('debugLanding returns false when the 3D scene cannot be used', async () => 
   const { meadow } = await load({ search: '?meadow-debug=1', store: { 'thinkgrow-meadow': 'off' } });
   assert.equal(await meadow.debugLanding(1), false);
 });
+
+// 착륙 연출 도중 장면이 걷히면(essay.js의 10초 상한이 cancel()을 부른다) 타이머와 리스너가 남지 않아야 한다.
+test('cancel during the landing: the 8s deadline does not throw and reveal/done are released', async () => {
+  const { meadow, world, run } = await load({});
+  const handle = meadow.play();
+  const reveal = track(handle.reveal), done = track(handle.done);
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  meadow.cancel();
+  assert.doesNotThrow(() => run(8000));
+  await settle();
+  assert.equal(reveal.settled, true);
+  assert.equal(done.settled, true);
+});
+
+test('cancel during the landing: the keydown and visibilitychange listeners on document are removed', async () => {
+  const { meadow, world, run, context } = await load({});
+  const added = [], removed = [];
+  context.document.addEventListener = (type, fn, opt) => added.push({ type, fn, opt });
+  context.document.removeEventListener = (type, fn, opt) => removed.push({ type, fn, opt });
+  const handle = meadow.play();
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  for (const type of ['keydown', 'visibilitychange']) {
+    assert.ok(added.some(a => a.type === type), type + ' listener added');
+  }
+  meadow.cancel();
+  for (const type of ['keydown', 'visibilitychange']) {
+    const a = added.find(x => x.type === type);
+    assert.ok(removed.some(r => r.type === type && r.fn === a.fn && r.opt === a.opt), type + ' listener removed');
+  }
+  void handle;
+});
+
+test('cancel during the landing: handle.skip() afterwards does not call skip() of the removed scene', async () => {
+  const { meadow, world, run } = await load({});
+  const handle = meadow.play();
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  meadow.cancel();
+  handle.skip();
+  assert.equal(world.skipped, 0);
+});
