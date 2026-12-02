@@ -61,6 +61,7 @@ BASE_IMPORT_NAMES = (
 # never imports cloud.game_service (that module imports them).
 SPLIT_MODULES = (
     ("cloud/game_service_status.py", "GameStatusMixin"),
+    ("cloud/game_service_report.py", "GameReportMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
