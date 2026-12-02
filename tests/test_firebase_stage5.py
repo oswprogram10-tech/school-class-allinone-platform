@@ -183,6 +183,22 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 200, data)
         self.assertTrue(data["in_library"], data)
 
+    def seed_static_module(self, teacher, label):
+        """GAME-V15: engine games are gone, so rooms run on an installed static module.
+
+        The module document is planted straight into the emulator Firestore (owned
+        by `teacher`) and registered for tearDown cleanup. Returns its id.
+        """
+        from cloud.identity import IdentityService
+        module_id = f"stage5-{label}-{uuid.uuid4().hex[:8]}"
+        IdentityService(self.settings).db.collection("gameModules").document(module_id).set({
+            "id": module_id, "owner_id": teacher["id"], "status": "installed",
+            "name": f"시험 모듈 {label}", "runtime_type": "static",
+            "endpoints": {"student": "/index.html"}, "version": "1.0.0",
+            "source_module_id": module_id})
+        self.installed_modules.append(module_id)
+        return module_id
+
     def create_class(self, teacher, name="합성 5학년 1반"):
         status, data, _ = self.call(
             "/api/essay/class", "POST",
@@ -710,12 +726,12 @@ class FirebaseStage5Tests(unittest.TestCase):
         t2 = self.register_teacher("game-t2")
         c1 = self.create_class(t1, "5학년 1반 게임실")
         c2 = self.create_class(t2, "5학년 2반 게임실")
-        game_id = "alley8"
-        self.created_scopes.extend((f"{game_id}__{c1['id']}", f"{game_id}__{c2['id']}"))
-        self.created_rooms.append(f"{game_id}__{c1['id']}")
-        self.created_rooms.append(f"{game_id}__{c2['id']}")
-        self.add_builtin(t1, game_id)
-        self.add_builtin(t2, game_id)
+        # Each teacher owns an installed copy; the two classes run concurrently.
+        mod1 = self.seed_static_module(t1, "room-a")
+        mod2 = self.seed_static_module(t2, "room-b")
+        game_id = mod1
+        self.created_scopes.extend((f"{mod1}__{c1['id']}", f"{mod2}__{c2['id']}"))
+        self.created_rooms.extend((f"{mod1}__{c1['id']}", f"{mod2}__{c2['id']}"))
 
         # 1. Teacher 1 starts alley8 in Class 1
         status, start1, _ = self.call(
@@ -730,7 +746,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         # A global dashboard must not expose the active class or owning teacher.
         status, global_status, _ = self.call("/api/games/status", cookie=t2["cookie"])
         self.assertEqual(status, 200, global_status)
-        alley_global = next(game for game in global_status["games"] if game["id"] == game_id)
+        alley_global = next(game for game in global_status["games"] if game["id"] == mod2)
         self.assertIsNone(alley_global["scope"])
         self.assertNotIn(c1["id"], json.dumps(global_status))
         self.assertNotIn(t1["id"], json.dumps(global_status))
@@ -751,7 +767,7 @@ class FirebaseStage5Tests(unittest.TestCase):
 
         # 2. A second class can use the same bundled engine concurrently.
         status, start2, _ = self.call(
-            f"/api/games/{game_id}/start", "POST",
+            f"/api/games/{mod2}/start", "POST",
             {"class_id": c2["id"]},
             cookie=t2["cookie"]
         )
@@ -769,7 +785,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         # Stopping one class leaves the other room running; Class 1 can restart.
         status, class2_status, _ = self.call(f"/api/games/status?class_id={c2['id']}", cookie=t2["cookie"])
         self.assertEqual(status, 200, class2_status)
-        self.assertTrue(next(g for g in class2_status["games"] if g["id"] == game_id)["running"])
+        self.assertTrue(next(g for g in class2_status["games"] if g["id"] == mod2)["running"])
         status, start1_again, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": c1["id"]}, cookie=t1["cookie"])
         self.assertEqual(status, 200, start1_again)
 
@@ -792,7 +808,7 @@ class FirebaseStage5Tests(unittest.TestCase):
 
         # Class 1 release does not stop Class 2, which remains available.
         status, start2_ok, _ = self.call(
-            f"/api/games/{game_id}/start", "POST",
+            f"/api/games/{mod2}/start", "POST",
             {"class_id": c2["id"]},
             cookie=t2["cookie"]
         )
@@ -807,10 +823,9 @@ class FirebaseStage5Tests(unittest.TestCase):
         t1 = self.register_teacher("game-sync-t")
         c1 = self.create_class(t1, "5학년 5반")
         s1 = self.create_student(t1, c1["id"], "김철수", "05")
-        game_id = "pico"
+        game_id = self.seed_static_module(t1, "sync")
         self.created_scopes.append(f"{game_id}__{c1['id']}")
         self.created_rooms.append(f"{game_id}__{c1['id']}")
-        self.add_builtin(t1, game_id)
 
         # 1. Start room
         status, started, _ = self.call(
@@ -1231,14 +1246,15 @@ class FirebaseStage5Tests(unittest.TestCase):
         v1_str = v1_restored_html if isinstance(v1_restored_html, str) else v1_restored_html.decode("utf-8")
         self.assertIn("플래시 퀴즈 카드 (학생용)", v1_str)
 
-        # 10. Built-in module uninstall is blocked
+        # 10. GAME-V15: "alley8" is a retired engine id with no module document,
+        # so uninstall answers MODULE_NOT_FOUND (it used to be a blocked built-in).
         status, un_builtin, _ = self.call(
             "/api/games/alley8/uninstall", "POST",
             {"keep_data": False},
             cookie=t1["cookie"]
         )
-        self.assertEqual(status, 400, un_builtin)
-        self.assertEqual(un_builtin.get("code"), "BUILTIN_CANNOT_BE_UNINSTALLED")
+        self.assertEqual(status, 404, un_builtin)
+        self.assertEqual(un_builtin.get("code"), "MODULE_NOT_FOUND")
 
         # 11. Uninstall custom module with keep_data=False -> purges Storage files
         status, un_res, _ = self.call(

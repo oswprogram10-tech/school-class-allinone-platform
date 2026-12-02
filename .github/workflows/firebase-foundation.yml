@@ -45,11 +45,7 @@ jobs:
         run: node --test tests/test_firebase_cloud_ui.js tests/test_firebase_game_sharing_ui.js
       - name: Real demo Auth Firestore Storage Hosting checks
         run: python -B scripts/firebase_local.py test
-      - name: Install trusted bundled engine dependencies
-        run: |
-          npm ci --prefix 교사용_프로그램/pico --no-audit --no-fund
-          npm ci --prefix 교사용_프로그램/edu-runner-3d --no-audit --no-fund
-      - name: Real bundled engines and gateway security
+      - name: Game gateway security
         run: node --test tests/test_game_gateway.js tests/test_cloud_games_runtime.js
       - name: Install browser verification
         run: |

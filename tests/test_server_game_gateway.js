@@ -302,6 +302,43 @@ test('event streams are exempt from the cumulative response limit; other piped r
   try{const big=await fetch(origin+pathOf(idA,session)+'/big',{headers:{origin:'null'}}),reader=big.body.getReader();for(;;){const {done,value}=await reader.read();if(done)break;got+=value.length;}}catch{cut=true;}
   assert.ok(cut||got<5000,'a non-stream response over the limit must be cut (got '+got+')');
 });
+// 2026-11-30 rehearsal: Cloud Run's front end kept an event stream open for 3600 s after the page
+// was gone, even though the game wrote to it every 15 s. The gateway ends each stream after a
+// maximum age, between two events; EventSource reconnects by itself, a gone page does not.
+test('event streams end after their maximum age, never inside an event',{timeout:20000},async t=>{
+  const session='s'.repeat(43);let runtimeRes;const upstreamClosed={};
+  const {origin}=await rig(t,{options:{streamMaxAgeMs:200,streamEndCheckMs:20},runtimeHandler:(req,res)=>{
+    res.on('close',()=>{upstreamClosed[req.url]=true;});
+    if(req.url==='/sse'){res.writeHead(200,{'Content-Type':'text/event-stream'});res.write('data: 1\n\n');return;}
+    if(req.url==='/half'){runtimeRes=res;res.writeHead(200,{'Content-Type':'text/event-stream'});res.write('data: par');return;}
+    if(req.url==='/plain'){res.writeHead(200,{'Content-Type':'application/octet-stream'});res.write('x');return;}
+    res.writeHead(404);res.end();
+  }});
+  // Reads until the gateway ends the response (ended=true) or until ms passes (ended=false).
+  const readFor=async(path,ms)=>{
+    const ctrl=new AbortController(),r=await fetch(origin+pathOf(idA,session)+path,{headers:{origin:'null'},signal:ctrl.signal});
+    const reader=r.body.getReader(),decoder=new TextDecoder();let text='',ended=false;const started=Date.now();
+    const stop=setTimeout(()=>ctrl.abort(),ms);
+    try{for(;;){const {done,value}=await reader.read();if(done){ended=true;break;}text+=decoder.decode(value,{stream:true});}}catch{}finally{clearTimeout(stop);}
+    return {text,ended,took:Date.now()-started};
+  };
+  const quiet=await readFor('/sse',2000);
+  assert.equal(quiet.text,'data: 1\n\n','nothing is added to the stream');
+  assert.equal(quiet.ended,true,'the stream ends after its maximum age');
+  assert.ok(quiet.took>=150,'not before its maximum age: '+quiet.took);
+  await until(()=>upstreamClosed['/sse'],2000,'the game side of the stream to close');
+  // Mid-event at the deadline: the end waits until the event is complete.
+  const half=readFor('/half',3000);
+  await new Promise(r=>setTimeout(r,500));
+  assert.ok(runtimeRes&&!runtimeRes.destroyed,'an event in progress is not cut');
+  runtimeRes.write('tial\n\n');
+  const text=await half;
+  assert.equal(text.text,'data: partial\n\n','the whole event arrives, then the stream ends');
+  assert.equal(text.ended,true);
+  // Other piped responses are never ended by this.
+  const plain=await readFor('/plain',600);
+  assert.equal(plain.text,'x');assert.equal(plain.ended,false);
+});
 
 // ---------------------------------------------------------------- GAME-V3 state keeping
 // A small game server that implements the state contract, and an in-memory stand-in for

@@ -81,14 +81,54 @@ for (const asyncScene of [false, true]) test(`dashboard appears within the wall-
   await settle();
   assert.ok(world.landing, 'landing transition started');
   assert.equal(reveal.settled, false, 'still waiting for the scene');
-  const limit = timers.find(t => !t.done && t.ms > 1000 && t.ms <= 10000);
-  assert.ok(limit, 'a wall-clock limit is armed while the landing plays');
-  assert.equal(limit.ms, 8500, 'the landing now lasts 6.5s (dashboard at 5.9s), so the limit leaves room for it');
-  run(limit.ms);
+  const pending = timers.filter(t => !t.done && t.ms > 1000 && t.ms <= 10000).map(t => t.ms).sort((a, b) => a - b);
+  assert.deepEqual(pending, [8000, 8500], 'the login deadline (from play) and the landing limit (from the landing start) are both armed');
+  run(8000);
   await settle();
   assert.equal(world.skipped, 1, 'the existing skip path is used');
   assert.equal(reveal.settled, true);
   assert.equal(done.settled, true);
+  run(8500);
+  await settle();
+  assert.equal(world.skipped, 1, 'the landing limit does nothing after the deadline already skipped');
+});
+
+// GitHub CI (software WebGL, 35 browsers on one runner) showed the scene can take longer than the
+// landing limit just to load and build; the login deadline counts from play() so it still holds.
+test('login deadline: the dashboard appears after 8s even when the scene is still being made, and the scene then fades in behind it', async () => {
+  let release;
+  const { meadow, world, body, timers, run } = await load({ rich: true, scene: (c, o, w) => new Promise(r => { release = () => r(w); }) });
+  const handle = meadow.play();
+  const reveal = track(handle.reveal), done = track(handle.done);
+  await settle();
+  const deadline = timers.find(t => !t.done && t.ms === 8000);
+  assert.ok(deadline, 'the deadline is armed when play() starts, before the scene exists');
+  run(8000);
+  await settle();
+  assert.equal(reveal.settled, true, 'the login view is released at the deadline');
+  handle.toBackground(); // essay.js does this on reveal; there is no canvas to move yet
+  release();
+  await settle();
+  run(1000); // weather wait
+  await settle();
+  assert.equal(world.landing, null, 'the landing is not started after the dashboard is already up');
+  const canvas = body.children.find(c => c.tagName === 'canvas');
+  assert.ok(canvas.classList.contains('is-background'), 'the late scene is the dashboard background');
+  assert.equal(canvas.classList.contains('is-intro') || canvas.classList.contains('is-preparing'), false, 'never shown as the intro');
+  assert.equal(done.settled, true);
+});
+
+test('login deadline: a reveal before 8s disarms it', async () => {
+  const { meadow, world, timers, run } = await load({ onLanding: h => setImmediate(() => h.onReveal()) });
+  const handle = meadow.play();
+  const reveal = track(handle.reveal);
+  await settle();
+  run(1000);
+  await settle();
+  assert.equal(reveal.settled, true);
+  assert.equal(timers.find(t => t.ms === 8000).done, true, 'deadline cleared');
+  run(8000);
+  assert.equal(world.skipped, 0);
 });
 
 for (const asyncScene of [false, true]) test(`a scene that reveals on time disarms the limit and is not skipped (${asyncScene ? 'async' : 'sync'} scene)`, async () => {
@@ -251,6 +291,65 @@ test('essay.js login uses the quick entry only when introDue() is false', () => 
   const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
   assert.match(essay, /function teacherIntroSkipped\(\)\{return typeof TeacherMeadow==='undefined'\|\|TeacherMeadow\.introDue\?\.\(\)===false;\}/);
   assert.match(essay, /if\(teacherIntroSkipped\(\)\)\{loginIntro=\{reveal:Promise\.resolve\(\),leaf\};\}else\{if\(typeof TeacherMeadow!=='undefined'\)TeacherMeadow\.prepare\?\.\(\);const intro=playTeacherLoginSuccess/);
+});
+
+// ---- essay.js: the whole login intro (2D leaf, then the 3D landing) has a 10s limit from login success ----
+// GitHub CI showed the 2D leaf itself never finishing when frames are very slow (its flight advances per frame).
+function loadIntroLimit() {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  const limit = /const TEACHER_LOGIN_INTRO_LIMIT_MS=(\d+);/.exec(essay);
+  const fn = /function limitTeacherIntro\([\s\S]*?\r?\n\}\r?\n/.exec(essay);
+  assert.ok(limit && fn, 'limitTeacherIntro and its limit are in essay.js');
+  const timers = [], meadowCalls = [];
+  const context = {
+    Promise,
+    setTimeout: (f, ms) => { const t = { f, ms, done: false }; timers.push(t); return t; },
+    clearTimeout: t => { if (t) t.done = true; },
+    TeacherMeadow: { cancel: () => meadowCalls.push('cancel') },
+  };
+  vm.runInNewContext(`const TEACHER_LOGIN_INTRO_LIMIT_MS=${limit[1]};${fn[0]};this.limitTeacherIntro=limitTeacherIntro;`, context);
+  const run = () => { for (const t of timers.filter(t => !t.done)) { t.done = true; t.f(); } };
+  return { limitTeacherIntro: context.limitTeacherIntro, ms: Number(limit[1]), timers, run, meadowCalls };
+}
+
+test('login intro limit: a leaf that never finishes still releases the dashboard after 10s and drops the intro', async () => {
+  const { limitTeacherIntro, ms, timers, run, meadowCalls } = loadIntroLimit();
+  assert.equal(ms, 10000);
+  const state = { cancelled: false }, leaf = {};
+  const intro = limitTeacherIntro(new Promise(() => {}), state, leaf);
+  assert.equal(intro.leaf, leaf);
+  const reveal = track(intro.reveal);
+  await settle();
+  assert.equal(reveal.settled, false);
+  assert.deepEqual(timers.map(t => t.ms), [10000]);
+  run();
+  await settle();
+  assert.equal(reveal.settled, true, 'dashboard released at the limit');
+  assert.equal(state.cancelled, true, 'the 3D landing is not started afterwards (onExitNear checks this)');
+  assert.deepEqual(meadowCalls, ['cancel'], 'a started or prepared scene is cleared; resume() puts the background back');
+  const back = track(intro.toBackground());
+  await settle();
+  assert.equal(back.settled, true, 'finishLoginView does not wait for the stuck intro');
+});
+
+test('login intro limit: an intro that reveals in time is untouched', async () => {
+  const { limitTeacherIntro, timers, run, meadowCalls } = loadIntroLimit();
+  const state = { cancelled: false };
+  let moved = 0;
+  const intro = limitTeacherIntro(Promise.resolve({ reveal: Promise.resolve(), toBackground: () => { moved++; } }), state, {});
+  await intro.reveal;
+  await settle();
+  assert.equal(timers[0].done, true, 'limit cleared');
+  run();
+  assert.equal(state.cancelled, false);
+  assert.deepEqual(meadowCalls, []);
+  await intro.toBackground();
+  assert.equal(moved, 1);
+});
+
+test('essay.js login wraps the teacher intro in the limit', () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  assert.match(essay, /const intro=playTeacherLoginSuccess\(leaf,introState\);loginIntro=limitTeacherIntro\(intro,introState,leaf\);/);
 });
 
 test('essay.js writes thinkgrow-login-at on a new teacher login and clears it on logout (SHOWENTER)', () => {

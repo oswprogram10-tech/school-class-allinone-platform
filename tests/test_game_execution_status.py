@@ -18,9 +18,9 @@ from cloud.identity import IdentityError
 from scripts.firebase_prepare import prepare
 
 try:
-    from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
-except ImportError:
     from test_firebase_learning_extensions import MockFirestore, MockIdentityService
+except ImportError:
+    from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
 
 
 TEACHER = {"id": "t_exec_1", "role": "teacher", "name": "합성 담임"}
@@ -53,16 +53,18 @@ class GameExecutionStatusTests(unittest.TestCase):
             self.assertFalse(game["engine_configured"])
             self.assertFalse(game["server_games_enabled"])
 
-    def test_capabilities_reflect_explicit_engine_and_server_flags(self):
+    def test_capabilities_reflect_the_server_flag_but_never_a_bundled_engine(self):
+        # GAME-V15: the bundled engines are gone, so the engine flags stay off even when the old
+        # environment variables are still set on the service.
         data = self._status({
             "THINKGROW_ENGINE_ORIGIN": "https://engine.invalid",
             "THINKGROW_ENGINE_BRIDGE_SECRET": "synthetic-bridge-secret",
             "THINKGROW_SERVER_GAMES_ENABLED": "1",
         })
-        self.assertTrue(data["capabilities"]["bundled_engine"])
+        self.assertFalse(data["capabilities"]["bundled_engine"])
         self.assertTrue(data["capabilities"]["server_games"])
         for game in data["games"]:
-            self.assertTrue(game["engine_configured"])
+            self.assertFalse(game["engine_configured"])
             self.assertTrue(game["server_games_enabled"])
         serialized = repr(data)
         self.assertNotIn("synthetic-bridge-secret", serialized)
@@ -75,8 +77,6 @@ class GameExecutionStatusTests(unittest.TestCase):
             "drawer-sort": "static", "shape-clippers": "static",
             "edu-road": "static", "colorful-lab": "static",
             "fraction_blitz": "static", "word_match": "static",
-            "alley8": "bundled-engine", "donut": "bundled-engine", "pico": "bundled-engine",
-            "edu-runner-3d": "bundled-engine", "eduworld-3d": "bundled-engine",
         }
         self.assertEqual({key: games[key]["runtime_type"] for key in expected}, expected)
         # T5: the six product built-ins have no copy; without a published product they list no path ("preparing").

@@ -1,7 +1,7 @@
 """Firestore-backed Realtime Game Rooms, State Sync/Recovery, and Module Lifecycle Service for Phase 5.
 
 Adheres to Cloud Run stateless constraints:
-- Each class has an independent room and bundled-engine runtime lease.
+- Each class has an independent room.
 - Game room and participant states persisted in Firestore `gameRooms` for seamless reconnection recovery.
 - Cloud Run allows static educational modules whose stable content matches the
   server-managed approved catalog or whose package carries a valid signature
@@ -590,36 +590,6 @@ BUILTIN_GAMES = {
              "teacher_path": None, "is_builtin": True}
        for key, title in (("drawer-sort", "서랍 정리"), ("shape-clippers", "도형 자르기"),
                           ("edu-road", "배움길 교통 설계"), ("colorful-lab", "컬러풀 랩"))},
-    "alley8": {
-        "id": "alley8",
-        "title": "8번 골목 (3D 루프 퍼즐)",
-        "runtime_type": "bundled-engine",
-        "student_path": "/play/alley8/student/",
-        "teacher_path": "/play/alley8/teacher/",
-        "is_builtin": True,
-    },
-    "donut": {
-        "id": "donut",
-        "title": "스마트 도넛 카운티 (2.5D 물리 배틀)",
-        "runtime_type": "bundled-engine",
-        "student_path": "/play/donut/student.html",
-        "teacher_path": "/play/donut/teacher.html",
-        "is_builtin": True,
-    },
-    "pico": {
-        "id": "pico",
-        "title": "에듀 파크 (2D 협동 액션)",
-        "runtime_type": "bundled-engine",
-        "student_path": "/play/pico/student.html",
-        "teacher_path": "/play/pico/dashboard",
-        "is_builtin": True,
-    },
-    "edu-runner-3d": {
-        "id": "edu-runner-3d", "title": "에듀런 3D", "runtime_type": "bundled-engine",
-        "student_path": "/play/edu-runner-3d/", "teacher_path": "/play/edu-runner-3d/teacher.html", "is_builtin": True,
-    },
-    "eduworld-3d": {"id": "eduworld-3d", "title": "EduWorld 3D", "runtime_type": "bundled-engine",
-        "student_path": "/play/eduworld-3d/student.html", "teacher_path": "/play/eduworld-3d/teacher.html", "is_builtin": True},
     "fraction_blitz": {
         "id": "fraction_blitz",
         "title": "분수 연산 스피드 챌린지",
@@ -658,10 +628,18 @@ def _builtin_product_unavailable():
     return IdentityError(BUILTIN_PRODUCT_UNAVAILABLE_MESSAGE, 409, "BUILTIN_PRODUCT_UNAVAILABLE")
 
 
-# Server-run engine games (cloud/engine_bridge.py ENGINES keys). ``retired_engines`` in the
-# builtinProducts document names the ones whose engine route is closed (GAME-V4a): a retired
-# game leaves the built-in list and can only be installed from the marketplace (``tg-<id>``).
-ENGINE_GAME_IDS = ("alley8", "donut", "pico", "edu-runner-3d", "eduworld-3d")
+# GAME-V15: the five former bundled-engine games were removed from the online image. They are
+# always treated as retired (no Firestore switch any more): they are not built-in games, they run
+# only as marketplace server-game products (``tg-<id>``). Rooms that were left open in other
+# classes stay visible to the teacher as close-only cards.
+REMOVED_ENGINE_GAME_IDS = frozenset(("alley8", "donut", "pico", "edu-runner-3d", "eduworld-3d"))
+REMOVED_ENGINE_GAME_TITLES = {
+    "alley8": "8번 골목 (3D 루프 퍼즐)",
+    "donut": "스마트 도넛 카운티 (2.5D 물리 배틀)",
+    "pico": "에듀 파크 (2D 협동 액션)",
+    "edu-runner-3d": "에듀런 3D",
+    "eduworld-3d": "EduWorld 3D",
+}
 ENGINE_GAME_RETIRED_MESSAGE = "이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 마켓에서 설치한 뒤 방을 다시 열어 주세요."
 
 
@@ -676,14 +654,6 @@ def _load_builtin_config(db, tx=None):
     """
     snap = db.collection(BUILTIN_PRODUCT_CONFIG_COLLECTION).document(BUILTIN_PRODUCT_CONFIG_DOC).get(transaction=tx)
     return (snap.to_dict() or {}) if snap.exists else {}
-
-
-def retired_engine_ids(config):
-    """Engine game ids switched off in a loaded config. Anything unexpected means none."""
-    raw = config.get("retired_engines") if isinstance(config, dict) else None
-    if not isinstance(raw, list):
-        return frozenset()
-    return frozenset(item for item in raw if isinstance(item, str) and item in ENGINE_GAME_IDS)
 
 
 def _builtin_product_module(db, game_id, tx=None, config=None):
@@ -733,11 +703,6 @@ BUILTIN_MARKET_INFO = {
     "shape-clippers": ("도형을 잘라 맞추는 초등 수학 도형 퍼즐입니다.", "브라우저 게임"),
     "edu-road": ("우리 고장의 길과 교통망을 설계하는 사회·실과 시뮬레이션입니다.", "브라우저 게임"),
     "colorful-lab": ("마법 물감으로 과학 연구소를 되살리는 게임입니다.", "브라우저 게임"),
-    "alley8": ("학급 방을 열고 함께 하는 3D 루프 퍼즐 게임입니다.", "함께 하는 게임"),
-    "donut": ("학급 방을 열고 함께 하는 2.5D 물리 배틀 게임입니다.", "함께 하는 게임"),
-    "pico": ("학급 방을 열고 친구들과 협동하는 2D 액션 게임입니다.", "함께 하는 게임"),
-    "edu-runner-3d": ("학급 방을 열고 함께 하는 3D 달리기 게임입니다.", "함께 하는 게임"),
-    "eduworld-3d": ("학급 방을 열고 함께 하는 3D 게임입니다.", "함께 하는 게임"),
     "fraction_blitz": ("제한 시간 안에 분수 계산 문제를 빠르게 푸는 게임입니다.", "브라우저 게임"),
     "word_match": ("교과 핵심 개념과 뜻을 짝짓는 게임입니다.", "브라우저 게임"),
 }
@@ -1412,8 +1377,6 @@ class GameService:
         game_id = _safe_id(game_id, "게임 ID")
         if game_id not in BUILTIN_GAMES:
             raise IdentityError("기본 제공 게임을 찾을 수 없습니다.", 404, "BUILTIN_GAME_NOT_FOUND")
-        if present and game_id in self.retired_engines():
-            raise _engine_game_retired()
         if not present:
             running = (self.db.collection("gameRooms")
                        .where("teacher_id", "==", actor["id"])
@@ -1441,17 +1404,11 @@ class GameService:
                 "changed": already != bool(present),
                 "title": BUILTIN_GAMES[game_id]["title"]}
 
-    def retired_engines(self, config=None):
-        """Engine games whose engine route is closed (one read of the switch document)."""
-        return retired_engine_ids(_load_builtin_config(self.db) if config is None else config)
-
-    def builtin_catalog(self, actor, library=None, retired=frozenset()):
-        """Every built-in (retired engine games excluded) with whether it is in this teacher's console."""
+    def builtin_catalog(self, actor, library=None):
+        """Every built-in with whether it is in this teacher's console."""
         library = set(self.builtin_library_ids(actor) if library is None else library)
         rows = []
         for game_id, spec in BUILTIN_GAMES.items():
-            if game_id in retired:
-                continue
             description, category = BUILTIN_MARKET_INFO.get(game_id, ("", ""))
             rows.append({
                 "id": game_id, "market_id": builtin_market_id(game_id),
@@ -1468,7 +1425,7 @@ class GameService:
         if class_id:
             class_id = _safe_id(class_id, "학급 ID")
             self._verify_class_access(actor, class_id, required_role="teacher", action="read")
-        engine_configured = bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET"))
+        engine_configured = False  # GAME-V15: bundled engines no longer exist in the online image
         server_games_enabled = os.environ.get("THINKGROW_SERVER_GAMES_ENABLED", "0") in {"1", "true", "True"}
 
         # Combine builtins and installed modules
@@ -1476,22 +1433,25 @@ class GameService:
         installed_docs = {d.id: d.to_dict() for d in self.db.collection("gameModules").where("owner_id", "==", actor["id"]).stream()}
 
         config = _load_builtin_config(self.db)
-        retired = retired_engine_ids(config)
         library = self.builtin_library_ids(actor)
-        all_keys = [key for key in library if key not in retired]
-        if retired and class_id:
-            # A room opened before the game was retired stays visible so the teacher can close it.
-            for key in library:
-                if key in retired:
-                    room_snap = self.db.collection("gameRooms").document(f"{key}__{class_id}").get()
-                    if room_snap.exists and (room_snap.to_dict() or {}).get("status") == "running":
-                        all_keys.append(key)
+        all_keys = list(library)
+        if class_id:
+            # A room of a removed engine game that was left open in this class stays visible
+            # (close-only card) so the teacher can close it.
+            for key in REMOVED_ENGINE_GAME_TITLES:
+                room_snap = self.db.collection("gameRooms").document(f"{key}__{class_id}").get()
+                if room_snap.exists and (room_snap.to_dict() or {}).get("status") == "running":
+                    all_keys.append(key)
         for k in installed_docs:
             if k not in all_keys and k not in BUILTIN_GAMES:
                 all_keys.append(k)
 
         for key in all_keys:
+            removed_engine = key in REMOVED_ENGINE_GAME_IDS
             spec = BUILTIN_GAMES.get(key)
+            if removed_engine:
+                spec = {"id": key, "title": REMOVED_ENGINE_GAME_TITLES[key], "runtime_type": "bundled-engine",
+                        "student_path": None, "teacher_path": None, "is_builtin": True}
             installed = installed_docs.get(key)
 
             title = spec["title"] if spec else (installed.get("name") if installed else key)
@@ -1516,7 +1476,8 @@ class GameService:
                     status_room = status_room_snap.to_dict() if status_room_snap.exists else None
                     if status_room and status_room.get("status") == "running":
                         running_room = status_room
-                student_path = self._builtin_student_path(key, running_room, config)
+                student_path = (None if removed_engine
+                                else self._builtin_student_path(key, running_room, config))
                 teacher_path = spec.get("teacher_path")
             elif installed:
                 endpoints = installed.get("endpoints", {})
@@ -1608,7 +1569,7 @@ class GameService:
                 "shared_share_id": shared_share_id,
                 "engine_configured": engine_configured,
                 "server_games_enabled": server_games_enabled,
-                **({"engine_retired": True} if key in retired else {}),
+                **({"engine_retired": True} if removed_engine else {}),
                 **({"follow": (installed.get("product_ref") or {}).get("follow"),
                     "pinned_version": (installed.get("product_ref") or {}).get("pinned_version")}
                    if is_pointer else {}),
@@ -1621,7 +1582,7 @@ class GameService:
 
         return {
             "games": games_list,
-            "builtin_catalog": self.builtin_catalog(actor, library, retired),
+            "builtin_catalog": self.builtin_catalog(actor, library),
             "scopeMode": "multiple-classes-per-engine",
             "capabilities": {
                 "bundled_engine": engine_configured,
@@ -1657,11 +1618,10 @@ class GameService:
 
         entries = []
         config = _load_builtin_config(self.db)
-        retired = retired_engine_ids(config)
         for r in rooms:
             data = r.to_dict()
             gid = data.get("game_id")
-            if gid in retired:
+            if gid in REMOVED_ENGINE_GAME_IDS:
                 continue  # a retired engine game is not offered to students any more
             spec = BUILTIN_GAMES.get(gid)
             if spec:
@@ -2122,7 +2082,7 @@ class GameService:
 
         if BUILTIN_GAMES.get(game_id, {}).get("content_mode"):
             raise IdentityError("문항 게임은 교사 문항 세트와 모드를 선택해 시작해 주세요.", 409, "CONTENT_SESSION_REQUIRED")
-        if game_id in ENGINE_GAME_IDS and game_id in self.retired_engines():
+        if game_id in REMOVED_ENGINE_GAME_IDS:
             raise _engine_game_retired()
         self._require_builtin_in_library(actor, game_id)
 

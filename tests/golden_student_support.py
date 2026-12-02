@@ -8,9 +8,9 @@ tests/fixtures/student_support_golden_w3.json from LearningExtensionsService
 before the pure rules moved. Synthetic data only.
 """
 try:
-    from tests.golden_help_requests import ACTORS, R, W, reflection, run_case
-except ImportError:
     from golden_help_requests import ACTORS, R, W, reflection, run_case
+except ImportError:
+    from tests.golden_help_requests import ACTORS, R, W, reflection, run_case
 
 ACTORS.setdefault("admin", {"id": "u_admin", "role": "admin"})
 

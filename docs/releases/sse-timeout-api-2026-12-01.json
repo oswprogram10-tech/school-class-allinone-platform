@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "what": "server games that list sse get at most a 300 s request timeout (cloud/server_game_package.py, cloud/server_game_service.py); the Cloud Run front end does not pass on a client leaving an SSE stream",
+  "source_commit": "65e115bc (branch task/MIDDLE-GRADE, built from the worktree)",
+  "build_id": "cc39fba4-b5d0-4d3a-95f9-a7b87341ac81",
+  "build_source_sha256": "71b33fe4668dd5737ba3ef74108d79a05abe83a5c4116fa538432dba96dc911e",
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:62a5be633c21b830cee6dd39aff5ad89721ab3c623d876e272435ebbb52a9ad9",
+  "revision": "think-grow-api-00220-diz",
+  "rollback_revision": "think-grow-api-00218-buz",
+  "template_compared": "revision spec identical to 00218-buz except the image",
+  "steps": "source upload with gcloud storage cp, Cloud Build submitted separately (Firebase login refresh failed after the upload), gcloud run deploy --no-traffic --tag=ssetimeout, then update-traffic 00220-diz=100",
+  "checks": "/health 200 on the tag URL and the live URL; /api/health answers 503 on both 00218-buz and 00220-diz (not a health path)",
+  "game_services": {
+    "what": "existing example game services moved from 3600 to 300 s by hand (gcloud run services update --timeout=300), so the next platform deploy does not stop on RUNTIME_CONFIGURATION_MISMATCH",
+    "services": {
+      "tg-game-tg-server-exampl-3ba1627a547f8b5756793cff (install)": "revision 00002-qt2, timeout 300",
+      "tg-game-tg-server-exampl-aea18ec9b53c8ba9f562c955 (review deploy)": "revision 00002-rvt, timeout 300"
+    }
+  },
+  "games_repo": "thinkgrow-games 753ffe6 (branch task/SSE-TIMEOUT): rules and the example, donut and eduworld game.json at 300"
+}

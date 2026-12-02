@@ -1,10 +1,3 @@
-FROM node:24-bookworm-slim AS games
-WORKDIR /app
-COPY ["교사용_프로그램/pico/", "/app/교사용_프로그램/pico/"]
-COPY ["교사용_프로그램/edu-runner-3d/", "/app/교사용_프로그램/edu-runner-3d/"]
-RUN npm ci --omit=dev --prefix /app/교사용_프로그램/pico \
-    && npm ci --omit=dev --prefix /app/교사용_프로그램/edu-runner-3d
-
 # Scanner tooling for uploaded games. retire.js and its vulnerability list are
 # fetched here, at build time only; the running service never needs the network
 # for them. Tool versions are the newest releases at least 14 days old when this
@@ -46,22 +39,11 @@ COPY --from=scanners /opt/retire /opt/retire
 ENV THINKGROW_GUARDDOG=/opt/guarddog/bin/guarddog THINKGROW_NODE=/usr/local/bin/node \
     THINKGROW_RETIRE=/opt/retire/node_modules/retire/lib/cli.js \
     THINKGROW_RETIRE_REPO=/opt/retire/jsrepository.json
-# Layer order: rarely changed, large layers first (Python deps, the 3 GB eduworld
-# assets, engine builds), the often-edited cloud/ code last, so a code-only change
-# reuses every layer above it instead of re-copying and re-exporting gigabytes.
+# Layer order: rarely changed, large layers first (Python deps), the often-edited
+# cloud/ code last, so a code-only change reuses every layer above it.
 COPY cloud/requirements.txt /app/cloud/requirements.txt
 RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
-COPY ["experiments/eduworld-3d-prototype/", "/app/experiments/eduworld-3d-prototype/"]
-COPY --from=games /usr/local/bin/node /usr/local/bin/node
-COPY --from=games /app/ /app/
-COPY ["교사용_프로그램/alley8/", "/app/교사용_프로그램/alley8/"]
-COPY ["교사용_프로그램/donut/", "/app/교사용_프로그램/donut/"]
-COPY ["학생용_프로그램/alley8/", "/app/학생용_프로그램/alley8/"]
-COPY ["학생용_프로그램/donut/", "/app/학생용_프로그램/donut/"]
-COPY ["학생용_프로그램/pico/", "/app/학생용_프로그램/pico/"]
-COPY ["서버/classroom_security.js", "/app/서버/classroom_security.js"]
-COPY ["게임_서버/game_gateway.js", "/app/게임_서버/game_gateway.js"]
-COPY ["교사용_프로그램/qrcode.min.js", "/app/교사용_프로그램/qrcode.min.js"]
+COPY --from=scanners /usr/local/bin/node /usr/local/bin/node
 COPY version.json /app/version.json
 COPY cloud/ /app/cloud/
 RUN sed -i 's/\r$//' /app/cloud/security-entrypoint.sh
