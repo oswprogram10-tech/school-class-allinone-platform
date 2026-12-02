@@ -334,7 +334,10 @@ class GrowthTimelineService:
                 continue
 
             event_type = g.get("event_type", "play")
-            seq = int(g.get("sequence", 0))
+            try:
+                seq = int(g.get("sequence", 0))
+            except (ValueError, TypeError):
+                continue
             details = g.get("details") or {}
             score = details.get("score")
             level = details.get("level")
@@ -394,8 +397,11 @@ class GrowthTimelineService:
             if session.get("mode") == "class_goal":
                 game_title = KNOWN_GAMES["class-goal"][0]
             solved = progress.get("solved") is True
-            score = int(progress.get("score", 0))
-            max_score = int(progress.get("max_score", 0))
+            try:
+                score = int(progress.get("score", 0))
+                max_score = int(progress.get("max_score", 0))
+            except (ValueError, TypeError):
+                continue
             title = item.get("title") or "문항"
             items.append({
                 "id": f"game_content__{progress_snap.id}",
