@@ -35,6 +35,7 @@ MOVED_NAMES = (
 # cloud.marketplace (that module imports them).
 SPLIT_MODULES = (
     "cloud/marketplace_fit.py",
+    "cloud/marketplace_search.py",
 )
 
 # The method names of MarketplaceService before the split (origin/main), written out so that a
