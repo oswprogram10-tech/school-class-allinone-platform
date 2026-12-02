@@ -40,6 +40,7 @@ SPLIT_MODULES = (
     "cloud/marketplace_detail.py",
     "cloud/marketplace_reports.py",
     "cloud/marketplace_collections.py",
+    "cloud/marketplace_copy.py",
 )
 
 # The method names of MarketplaceService before the split (origin/main), written out so that a
