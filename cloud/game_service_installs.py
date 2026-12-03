@@ -20,6 +20,7 @@ from .game_service_shared import (APPROVED_CATALOG, BUILTIN_GAMES, BUILTIN_PRODU
                                   _require_no_inline_script, _resolve_pointer, _room_live, _safe_id,
                                   _sdk_content_scoring, _sdk_major_value, _sdk_permission_list,
                                   _shared_install_id, _version_doc_id, _version_state)
+from . import core_store
 
 
 class GameInstallsMixin:
@@ -181,7 +182,7 @@ class GameInstallsMixin:
         """
         product_id = version_doc["product_id"]
         version_ref = self.db.collection(GAME_VERSIONS).document(version_doc["id"])
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         now_iso = datetime.now(timezone.utc).isoformat()
         doc_data = {
             "id": install_id,
@@ -393,7 +394,7 @@ class GameInstallsMixin:
             "installed_at": now_iso,
             **dict(extra_fields or {}),
         }
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
 
         from google.cloud.firestore import transactional
 
@@ -620,7 +621,7 @@ class GameInstallsMixin:
         restored_data.pop("backed_up_at", None)
         if backup_layout != "versioned":
             restored_data["storage_layout"] = "legacy-versioned"
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         backup_ref = self.db.collection("gameModuleBackups").document(f"{game_id}__{target_version}")
 
         from google.cloud.firestore import transactional
@@ -696,7 +697,7 @@ class GameInstallsMixin:
         module_ref = self.db.collection("gameModules").document(game_id)
         product_ref = self.db.collection(GAME_PRODUCTS).document(product_id)
         now_iso = datetime.now(timezone.utc).isoformat()
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         from google.cloud.firestore import transactional
 
         @transactional

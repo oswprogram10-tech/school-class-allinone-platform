@@ -23,6 +23,7 @@ from .picture_password import (
     normalize_sequence as _picture_sequence,
     secret as _picture_secret,
 )
+from . import core_store
 
 
 class IdentityError(Exception):
@@ -686,7 +687,7 @@ class IdentityService:
             }
             audit_action = "disable_student_picture_password"
         student_ref.update(update)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": audit_action,
             "target_type": "user", "target_id": actor["id"],
             "details": {"catalog_version": CATALOG_VERSION}, "created_at": now,
@@ -809,7 +810,7 @@ class IdentityService:
                               "name": student.get("name", "학생"), "login": student.get("login", ""),
                               "code": code, "reset_required": code is None})
             cards.sort(key=lambda c: (int(c["number"]) if c["number"].isdigit() else 999999, c["number"], c["name"]))
-            self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                 "actor_id": actor["id"], "action": "view_class_access_codes",
                 "target_type": "class", "target_id": class_id,
                 "details": {"count": len(cards)}, "created_at": datetime.now(timezone.utc),
@@ -827,7 +828,7 @@ class IdentityService:
             student = ref.get().to_dict()
             if action == "view-code":
                 code = self._decrypt_student_access_code(student_id, student)
-                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                     "actor_id": actor["id"], "action": "view_student_access_code",
                     "target_type": "user", "target_id": student_id,
                     "details": {"class_id": class_id, "available": code is not None},
@@ -851,7 +852,7 @@ class IdentityService:
                 })
             else:
                 update["active"] = False
-            audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+            audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
             batch = self.db.batch()
             batch.update(ref, update)
             batch.set(audit_ref, {

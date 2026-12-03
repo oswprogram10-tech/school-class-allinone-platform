@@ -26,6 +26,7 @@ from .game_service_shared import (AdminReviewer, BUILTIN_GAMES, GAME_PRODUCTS, G
                                   _clear_pointer_cache, _manifest_runtime, _product_id,
                                   _require_no_inline_script, _safe_id, _share_path, _share_text,
                                   _shared_game_id, _version_doc_id)
+from . import core_store
 
 
 class GameSubmissionsMixin:
@@ -39,7 +40,7 @@ class GameSubmissionsMixin:
         if report.get("verdict") == "skipped":
             return
         try:
-            self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                 "actor_id": actor_id, "action": "game_scan",
                 "target_type": target_type, "target_id": target_id,
                 "details": {"stage": report.get("stage"), "verdict": report.get("verdict"),
@@ -403,7 +404,7 @@ class GameSubmissionsMixin:
                 raise IdentityError("이미 있는 버전입니다. manifest의 version을 올려 주세요.", 409,
                                     "GAME_VERSION_EXISTS") from exc
             raise IdentityError("제출 기록을 저장하지 못했습니다.", 503, "SUBMISSION_STORAGE_FAILED") from exc
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "action": "game_submission_create",
             "target_type": "game_submission",
@@ -668,7 +669,7 @@ class GameSubmissionsMixin:
                 title, description, subject, grade_band, "", tag_fields, category),
         }
         self.db.collection("gameShares").document(share_id).set(share_doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": owner_id, "action": "game_share_publish",
             "target_type": "game_share", "target_id": share_id,
             "details": {"source_submission_id": submission_id, "package_hash": package_hash},
@@ -782,7 +783,7 @@ class GameSubmissionsMixin:
         _mark_approved(self.db.transaction())
         _clear_pointer_cache()
         self._record_game_scan(actor["id"], "game_submission", snap.id, review_report)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_approve",
             "target_type": "game_submission", "target_id": snap.id,
             "details": {"package_hash": doc.get("package_hash"),
@@ -852,7 +853,7 @@ class GameSubmissionsMixin:
 
         _mark_rejected(self.db.transaction())
         _clear_pointer_cache()
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_reject",
             "target_type": "game_submission", "target_id": snap.id,
             "details": {"reason": reason}, "created_at": now_iso,
@@ -942,7 +943,7 @@ class GameSubmissionsMixin:
                 })
                 drop_quietly(getattr(self, "cover_drop", None), "game", share.id)  # MKCOVER
                 revoked_shares += 1
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_revoke",
             "target_type": "game_submission", "target_id": snap.id,
             "details": {"reason": reason, "revoked_shares": revoked_shares},

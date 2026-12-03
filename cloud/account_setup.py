@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError, _field
 from .ai_provider_client import PROVIDERS
+from . import core_store
 
 POLICY_FIELDS = ("purpose", "items", "retention", "contact", "deletion_procedure",
                  "backup_retention", "consent_procedure", "confirmation_note", "ai_review")
@@ -223,7 +224,7 @@ class AccountSetupService:
             transaction.set(policy_ref, policy)
             if account is not None:
                 transaction.set(ai_ref, ai)
-            transaction.set(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            transaction.set(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": owner, "action": "teacher_setup_save", "target_id": owner,
                 "details": {"revision": revision + 1, "completed": complete,
                             "data_access_allowed": data_allowed(row, policy), "approval_source": "account_user_reported"},

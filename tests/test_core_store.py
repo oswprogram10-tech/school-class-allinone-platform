@@ -104,5 +104,71 @@ class CoreStoreTests(unittest.TestCase):
         self.assertEqual(imports, [])
 
 
+# Collections whose inline ``.collection("<name>")`` calls have all been moved to core_store.
+# Add a name here when its last inline call is converted, so the names do not scatter again.
+CONVERTED_COLLECTIONS = ("auditLogs",)
+
+
+def cloud_modules():
+    """(path, syntax tree) of every Python file under cloud/ except core_store.py."""
+    for path in sorted((ROOT / "cloud").rglob("*.py")):
+        if path.name == "core_store.py" or "__pycache__" in path.parts:
+            continue
+        yield path, ast.parse(path.read_text(encoding="utf-8"))
+
+
+def inline_calls_in(tree, names):
+    """(line, name) of every ``<anything>.collection("<name>")`` call in one syntax tree."""
+    return sorted((node.lineno, node.args[0].value) for node in ast.walk(tree)
+                  if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                  and node.func.attr == "collection" and len(node.args) == 1
+                  and isinstance(node.args[0], ast.Constant) and node.args[0].value in names)
+
+
+def inline_collection_calls(names):
+    """Every ``<anything>.collection("<name>")`` written inline under cloud/ (core_store.py excepted)."""
+    return [f"{path.relative_to(ROOT).as_posix()}:{line} {name}"
+            for path, tree in cloud_modules() for line, name in inline_calls_in(tree, names)]
+
+
+def imports_core_store(tree):
+    return any(isinstance(stmt, ast.ImportFrom) and stmt.level == 1 and stmt.module is None
+               and any(alias.name == "core_store" and alias.asname is None for alias in stmt.names)
+               for stmt in tree.body)
+
+
+class CoreCollectionNamesStayInOnePlaceTests(unittest.TestCase):
+    """A converted collection is reached through core_store, not by naming it again inline.
+
+    Not covered on purpose (they are not ``.collection("<name>")`` calls): backup scope and restore
+    lists of collection names, helpers that take a collection name as an argument, module constants
+    such as ``AUDIT_COLLECTION`` in server_game_service.py, and dictionary keys that happen to use
+    the same word.
+    """
+
+    def test_converted_collections_are_not_named_inline(self):
+        self.assertEqual(inline_collection_calls(set(CONVERTED_COLLECTIONS)), [])
+
+    def test_the_scan_itself_finds_inline_calls(self):
+        # Guards the guard: the scan must see an inline call when one exists, and only the names asked for.
+        tree = ast.parse('x = db.collection("auditLogs").document(i)\n'
+                         'y = self.db.collection("teachers")\n'
+                         'z = core_store.audit_log_doc(db, i)\n')
+        self.assertEqual(inline_calls_in(tree, {"auditLogs"}), [(1, "auditLogs")])
+        self.assertEqual(inline_calls_in(tree, {"auditLogs", "teachers"}), [(1, "auditLogs"), (2, "teachers")])
+        self.assertEqual(inline_calls_in(tree, {"classes"}), [])
+
+    def test_every_module_that_uses_core_store_imports_it(self):
+        # A missing import would only show up as a NameError when that line runs.
+        missing, users = [], 0
+        for path, tree in cloud_modules():
+            if any(isinstance(node, ast.Name) and node.id == "core_store" for node in ast.walk(tree)):
+                users += 1
+                if not imports_core_store(tree):
+                    missing.append(path.relative_to(ROOT).as_posix())
+        self.assertEqual(missing, [])
+        self.assertGreater(users, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
