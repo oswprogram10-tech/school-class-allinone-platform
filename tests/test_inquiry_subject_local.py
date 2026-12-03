@@ -269,6 +269,72 @@ class LocalInquirySubjectServiceTests(LocalInquirySubjectBase):
                 self.assertEqual(len(params), 8)
                 self.assertEqual(self.stored_subject(act["id"]), "사회")
 
+    def test_update_without_subject_sends_the_same_eight_values(self):
+        act = self._create(subject="사회")
+        with mock.patch("서버.inquiry_service.utc_now", return_value="2026-11-01T00:00:00+00:00"):
+            _, (sql, params) = self._update_recorded(act["id"])
+        self.assertEqual(sql, OLD_UPDATE_SQL)
+        self.assertEqual(params, (
+            "고친 탐구", "고친 목표", "", 40,
+            '["문제 탐색", "모둠 토의", "결론 도출", "공유 및 성찰"]', "{}",
+            "2026-11-01T00:00:00+00:00", act["id"],
+        ))
+
+    def _rows(self, ids):
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            return {i: dict(conn.execute("SELECT * FROM inquiry_activities WHERE id=?", (i,)).fetchone()) for i in ids}
+
+    def test_update_leaves_other_activities_untouched(self):
+        with self.service.connection() as db:
+            db.execute("INSERT INTO classes (id, name, teacher_id, grade, section, status, created_at) "
+                       "VALUES ('c2', '다른반', 't1', '5', '2', 'active', ?)", (NOW,))
+        a = self._create(subject="국어")
+        b = self._create(subject="수학", title="B 탐구")
+        c = self.service.create_activity("t1", {"class_id": "c2", "title": "C 탐구", "learning_goal": "C 목표",
+                                                "subject": "미술"})
+        before = self._rows([b["id"], c["id"]])
+        self._update(a["id"], subject="사회")
+        self.assertEqual(self.stored_subject(a["id"]), "사회")
+        self.assertEqual(self._rows(before), before)
+        self._update(a["id"], title="제목만 바꿈")
+        self.assertEqual(self.stored_subject(a["id"]), "사회")
+        self.assertEqual(self._rows(before), before)
+
+    # Leading/trailing whitespace, newlines included (str.strip), is cut off; inner spacing must match.
+    def test_create_boundaries_strip_surrounding_whitespace_and_newlines(self):
+        cases = {"바른생활": "과학", "국어\n": "국어", "　과학": "과학", "　사회　": "사회", "\t음악\r\n": "음악"}
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                act = self._create(subject=value)
+                self.assertEqual(self.stored_subject(act["id"]), expected)
+
+    def test_update_boundaries_strip_surrounding_whitespace_and_newlines(self):
+        cases = {"바른생활": "사회", "국어\n": "국어", "　과학": "과학"}
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                act = self._create(subject="사회")
+                _, (sql, _params) = self._update_recorded(act["id"], subject=value)
+                self.assertEqual(self.stored_subject(act["id"]), expected)
+                if expected == "사회":
+                    self.assertEqual(sql, OLD_UPDATE_SQL)
+
+    def test_update_of_finished_activity_is_allowed_and_changes_subject(self):
+        # Current behaviour (before and after O8): update_activity does not check the status.
+        act = self._create(subject="국어")
+        self.service.set_activity_status("t1", act["id"], "finished")
+        result = self._update(act["id"], subject="사회")
+        self.assertEqual(result["status"], "finished")
+        self.assertEqual(result["subject"], "사회")
+        self.assertEqual(self.stored_subject(act["id"]), "사회")
+
+    def test_clone_of_clone_keeps_subject(self):
+        a = self._create(subject="사회")
+        b = self.service.clone_activity("t1", a["id"])
+        c = self.service.clone_activity("t1", b["id"])
+        self.assertEqual(len({a["id"], b["id"], c["id"]}), 3)
+        self.assertEqual(self.stored_subject(c["id"]), "사회")
+
     # clone -------------------------------------------------------------------
     def test_clone_keeps_subject(self):
         act = self._create(subject="체육")
@@ -311,6 +377,13 @@ class LocalInquirySubjectServiceTests(LocalInquirySubjectBase):
         self.assertEqual(set(inquiry_subjects(self.essay, "t1", {"subject": "사회"})), {social})
         self.assertEqual(set(inquiry_subjects(self.essay, "t1", {"subject": "과학"})), {science})
 
+    def test_timeline_empty_stored_subject_reads_as_science(self):
+        social, _ = self._timeline_setup()
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("UPDATE inquiry_activities SET subject='' WHERE id=?", (social,))
+        got = inquiry_subjects(self.essay, "t1")
+        self.assertEqual(got[social], dict.fromkeys(KINDS, "과학"))
+
     def test_timeline_co_teacher_with_social_only(self):
         social, _ = self._timeline_setup()
         got = inquiry_subjects(self.essay, "t_social")
@@ -351,6 +424,21 @@ class LocalInquirySubjectOldDatabaseTests(LocalInquirySubjectBase):
         self.assertEqual(self.stored_subject("inq_old"), "과학")
         got = inquiry_subjects(EssayService(self.db_path), "t1")
         self.assertEqual(got["inq_old"], dict.fromkeys(KINDS, "과학"))
+
+    def test_full_flow_old_db_two_starts_then_edit_and_timeline(self):
+        self.assertEqual(inquiry_subjects(EssayService(self.db_path), "t1")["inq_old"], dict.fromkeys(KINDS, "과학"))
+        InquiryService(self.db_path)
+        service = InquiryService(self.db_path)
+        with sqlite3.connect(self.db_path) as conn:
+            names = [row[1] for row in conn.execute("PRAGMA table_info(inquiry_activities)")]
+        self.assertEqual(names.count("subject"), 1)
+        self.assertEqual(self.stored_subject("inq_old"), "과학")
+        updated = service.update_activity("t1", "inq_old", {"title": "옛 탐구", "learning_goal": "옛 목표", "subject": "사회"})
+        self.assertEqual(updated["subject"], "사회")
+        self.assertEqual(self.stored_subject("inq_old"), "사회")
+        got = inquiry_subjects(EssayService(self.db_path), "t1")
+        self.assertEqual(got["inq_old"], dict.fromkeys(KINDS, "사회"))
+        self.assertEqual(set(inquiry_subjects(EssayService(self.db_path), "t_social")), {"inq_old"})
 
     def test_after_initialising_an_edited_subject_shows(self):
         service = InquiryService(self.db_path)

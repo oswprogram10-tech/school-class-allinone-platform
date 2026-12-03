@@ -157,6 +157,56 @@ class CloudInquirySubjectServiceTests(unittest.TestCase):
                 clone = self.service.clone_activity(self.teacher, act["id"])
                 self.assertEqual(self._stored(clone["id"])["subject"], "과학")
 
+    def test_update_leaves_other_activities_untouched(self):
+        self.db.collection("classes").document("class_other").set(
+            {"id": "class_other", "owner_id": "teacher_01", "name": "다른반", "active": True})
+        a = self._create(subject="국어")
+        b = self._create(subject="수학", title="B 탐구")
+        c = self.service.create_activity(self.teacher, {
+            "class_id": "class_other", "title": "C 탐구", "learning_goal": "C 목표", "subject": "미술"})
+        before = {key: self._stored(key) for key in (b["id"], c["id"])}
+        self._update(a["id"], subject="사회")
+        self.assertEqual(self._stored(a["id"])["subject"], "사회")
+        self.assertEqual({key: self._stored(key) for key in before}, before)
+        self._update(a["id"], title="제목만 바꿈")
+        self.assertEqual(self._stored(a["id"])["subject"], "사회")
+        self.assertEqual({key: self._stored(key) for key in before}, before)
+
+    # Leading/trailing whitespace, newlines included (str.strip), is cut off; inner spacing must match.
+    def test_create_boundaries_strip_surrounding_whitespace_and_newlines(self):
+        cases = {"바른생활": "과학", "국어\n": "국어", "　과학": "과학", "　사회　": "사회", "\t음악\r\n": "음악"}
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                act = self._create(subject=value)
+                self.assertEqual(self._stored(act["id"])["subject"], expected)
+
+    def test_update_boundaries_strip_surrounding_whitespace_and_newlines(self):
+        cases = {"바른생활": "사회", "국어\n": "국어", "　과학": "과학"}
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                act = self._create(subject="사회")
+                _, sent = self._update(act["id"], subject=value)
+                self.assertEqual(self._stored(act["id"])["subject"], expected)
+                if expected == "사회":
+                    self.assertNotIn("subject", sent)
+
+    def test_update_of_finished_activity_is_allowed_and_changes_subject(self):
+        # Current behaviour (before and after O8): update_activity does not check the status.
+        act = self._create(subject="국어")
+        self.service.set_activity_status(self.teacher, act["id"], "finished")
+        result, sent = self._update(act["id"], subject="사회")
+        self.assertEqual(sent["subject"], "사회")
+        self.assertEqual(result["status"], "finished")
+        self.assertEqual(self._stored(act["id"])["subject"], "사회")
+        self.assertEqual(self._stored(act["id"])["status"], "finished")
+
+    def test_clone_of_clone_keeps_subject(self):
+        a = self._create(subject="사회")
+        b = self.service.clone_activity(self.teacher, a["id"])
+        c = self.service.clone_activity(self.teacher, b["id"])
+        self.assertEqual(len({a["id"], b["id"], c["id"]}), 3)
+        self.assertEqual(self._stored(c["id"])["subject"], "사회")
+
     # read --------------------------------------------------------------------
     def test_get_and_list_carry_subject(self):
         act = self._create(subject="도덕")

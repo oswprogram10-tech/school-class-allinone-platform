@@ -96,6 +96,29 @@ test('create: 13 options, default 과학, payload carries subject after the old 
   }
 });
 
+test('reopening the create form resets the subject to 과학 (after cancel, and after an edit form)', async () => {
+  const browser = await chromium.launch(browserOptions);
+  try {
+    const page = await openPage(browser);
+    const cancel = () => page.click('#inq-btnCancelModal');
+    await page.click('#inq-btnOpenCreateModal');
+    await page.selectOption('#inq-formSubject', '사회');
+    assert.equal((await selectState(page)).value, '사회');
+    await cancel();
+    await page.click('#inq-btnOpenCreateModal');
+    assert.equal((await selectState(page)).value, '과학', 'create form after cancel');
+    await cancel();
+    await page.click('.btn-edit-act[data-id="act_social"]');
+    assert.equal((await selectState(page)).value, '사회');
+    await cancel();
+    await page.click('#inq-btnOpenCreateModal');
+    assert.equal((await selectState(page)).value, '과학', 'create form after an edit form');
+    assert.equal(await page.evaluate(() => window.__posts.length), 0, 'nothing was saved');
+  } finally {
+    await browser.close();
+  }
+});
+
 test('edit: stored subject is selected, old or unknown subject shows 과학', async () => {
   const browser = await chromium.launch(browserOptions);
   try {
