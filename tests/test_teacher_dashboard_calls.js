@@ -14,6 +14,8 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const ESSAY = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay.js'), 'utf8');
+// dashboard() lives in essay-dashboard.js, which the page runs right after essay.js (plan 5-3).
+const DASHBOARD = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay-dashboard.js'), 'utf8');
 const FIXTURE = path.join(__dirname, 'fixtures/teacher_dashboard_calls.json');
 const WRITE = process.env.TEACHER_DASHBOARD_WRITE === '1';
 const recorded = WRITE || !fs.existsSync(FIXTURE) ? {} : JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
@@ -175,6 +177,7 @@ function harness({rooms = ROOMS, assignments = ASSIGNMENTS} = {}) {
     },
   });
   vm.runInContext(ESSAY, context);
+  vm.runInContext(DASHBOARD, context);
   vm.runInContext('let teacherSetup=null;function onboardingView(){}', context);
   context.teacherSiteHero = parent => {
     const more = new Element('div');

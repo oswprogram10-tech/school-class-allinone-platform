@@ -12,6 +12,8 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
 const lanFoundation = read('학생용_프로그램/essay-foundation.js');
 const cloudLearning = read('cloud/site/cloud-learning-ui.js');
 
@@ -139,10 +141,10 @@ test('menu: no 공동 교사 item; the screen name coteachers opens 학생 명�
   assert.ok(!context.layout.class.includes('coteachers'));
   assert.ok(!context.layout.class.includes('foundation'));
   assert.match(essay, /coteachers:\['우리 반','학생 명단·로그인'\]/);
-  assert.ok(!/foundation:\['우리 반'/.test(essay));
+  assert.ok(!/foundation:\['우리 반'/.test(essay + dashboard));
   assert.match(essay, /coteachers:parent=>\{classManageRequest='coteachers';return classView\(parent\);\}/);
-  assert.ok(!essay.includes('coteacherView'));
-  assert.ok(!essay.includes('공동 교사·수업 기록'));
+  assert.ok(!(essay + dashboard).includes('coteacherView'));
+  assert.ok(!(essay + dashboard).includes('공동 교사·수업 기록'));
 });
 
 test('lesson section (LAN and online) no longer carries the grant form', async () => {

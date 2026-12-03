@@ -97,6 +97,8 @@ function harness(role='teacher',opts=false) {
   // credential-form setup and automatic session bootstrap, absent in this VM.
   const essay=fs.readFileSync(path.join(root,'학생용_프로그램/essay.js'),'utf8');
   run(essay.slice(0,essay.indexOf("$('login-form').onsubmit=")));
+  // Page order: essay-dashboard.js (dashboard()) runs right after essay.js (plan 5-3).
+  run(fs.readFileSync(path.join(root,'학생용_프로그램/essay-dashboard.js'),'utf8'));
   for(const name of ['essay-extra.js','essay-foundation.js','essay-curriculum.js','essay-stage2.js','essay-stage3.js','essay-stage4.js']) {
     let source=fs.readFileSync(path.join(root,'학생용_프로그램',name),'utf8');
     // The prepare script already applies these two substitutions in its bundle.

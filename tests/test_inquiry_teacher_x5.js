@@ -10,6 +10,8 @@ const browserOptions = require('./browser_launch_options');
 const root = path.resolve(__dirname, '..');
 const inquirySource = fs.readFileSync(path.join(root, '교사용_프로그램', 'inquiry.js'), 'utf8');
 const essaySource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay.js'), 'utf8');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboardSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-dashboard.js'), 'utf8');
 
 test('inquiry.js has no auto start, own login, class select or fixed colors', () => {
   assert.doesNotMatch(inquirySource, /DOMContentLoaded/);
@@ -34,7 +36,7 @@ test('essay.js: team menu entry is a utility, student menu keeps the page link',
   const student = essaySource.slice(essaySource.indexOf('function studentNavGroups'));
   assert.match(student, /href:'inquiry\.html'/);
   assert.match(essaySource, /prepare:\[[^\]]*'u:inquiry'/);
-  assert.doesNotMatch(essaySource, /live:\[[^\]]*'u:inquiry'/);
+  assert.doesNotMatch(essaySource + dashboardSource, /live:\[[^\]]*'u:inquiry'/);
 });
 
 function loadParser(location) {
