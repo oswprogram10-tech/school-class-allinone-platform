@@ -4,7 +4,6 @@ Provides independent tables, state transitions, idempotency, optimistic concurre
 and role/class isolation without polluting essay assessments with dummy answers or zero scores.
 """
 import json
-import sqlite3
 import uuid
 from datetime import datetime, timezone
 
