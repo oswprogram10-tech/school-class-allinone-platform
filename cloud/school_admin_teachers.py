@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from .admin_application_bridge import AdminApplicationBridge
 from .identity import IdentityError
 from .school_admin import require_school_admin
+from . import core_store
 
 REQUEST_STATUSES = ("pending", "approved", "rejected", "revoked", "completed")
 REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -60,7 +61,7 @@ class SchoolAdminTeacherService:
         return self.bridge
 
     def _audit(self, actor, action, target_type, target_id, details):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"], "actor_role": "school_admin", "action": action,
             "target_type": target_type, "target_id": target_id,
             "details": details, "created_at": _now(),

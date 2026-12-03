@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from .identity import IdentityError
 from .internal_service_auth import require_admin_directory_service
+from . import core_store
 
 
 TEACHER_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -119,7 +120,7 @@ def _dispatch_membership_link(handler, teacher_id, settings, identity_provider):
             raise _inactive()
         membership_ref = db.collection("schoolMemberships").document(teacher_id)
         school_ref = db.collection("schools").document(school_id)
-        audit_ref = db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(db, uuid.uuid4().hex)
         outcome = {}
 
         @identity._transactional

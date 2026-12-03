@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from .identity import IdentityError
 from .marketplace_covers import drop_quietly
 from .marketplace_shared import _iso_text
+from . import core_store
 
 
 class MarketplaceReportsMixin:
@@ -28,7 +29,7 @@ class MarketplaceReportsMixin:
         share_ref = db.collection("problemShares").document(share_id)
         report_id = hashlib.sha256(f"{reporter_id}:problem:{share_id}".encode("utf-8")).hexdigest()
         report_ref = db.collection("problemShareReports").document(report_id)
-        audit_ref = db.collection("auditLogs").document(hashlib.sha256(
+        audit_ref = core_store.audit_log_doc(db, hashlib.sha256(
             f"problem-report:{report_id}".encode("utf-8")).hexdigest()[:32])
         now = datetime.now(timezone.utc)
 
@@ -119,7 +120,7 @@ class MarketplaceReportsMixin:
         db = self.learning.db
         report_id = hashlib.sha256(f"{reporter_id}:server_game:{share_id}".encode("utf-8")).hexdigest()
         report_ref = db.collection("serverGameShareReports").document(report_id)
-        audit_ref = db.collection("auditLogs").document(hashlib.sha256(
+        audit_ref = core_store.audit_log_doc(db, hashlib.sha256(
             f"server-game-report:{report_id}".encode("utf-8")).hexdigest()[:32])
         now = datetime.now(timezone.utc)
 
@@ -176,7 +177,7 @@ class MarketplaceReportsMixin:
         server_report_ref = db.collection("serverGameShareReports").document(report_id)
         game_report_ref = db.collection("gameShareReports").document(report_id)
         content_report_ref = db.collection("gameContentShareReports").document(report_id)
-        audit_ref = db.collection("auditLogs").document(hashlib.sha256(
+        audit_ref = core_store.audit_log_doc(db, hashlib.sha256(
             f"problem-report-review:{report_id}:{reviewer_uid}".encode("utf-8")).hexdigest()[:32])
         now = datetime.now(timezone.utc)
         decided = {}

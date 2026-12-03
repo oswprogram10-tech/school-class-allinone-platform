@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from . import class_roster
 from .identity import IdentityError
 from .admin_application_bridge import AdminApplicationBridge
+from . import core_store
 
 SCHOOL_ADMIN_MEMBERSHIPS = "schoolAdminMemberships"
 
@@ -379,7 +380,7 @@ class SchoolAdminDashboardService:
                 "updated_at": _iso(plan.get("updated_at")),
             }
 
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "actor_role": "school_admin",
             "action": "school_admin.class_detail.read",

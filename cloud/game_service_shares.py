@@ -25,6 +25,7 @@ from .game_service_shared import (BUILTIN_GAMES, GAME_SHARE_REPORTS, SHARED_GAME
                                   _manifest_runtime, _module_storage_prefix, _safe_id,
                                   _share_endpoints, _share_path, _share_permissions, _share_text,
                                   _share_transports, _shared_game_id, _shared_install_id)
+from . import core_store
 
 
 class GameSharesMixin:
@@ -183,7 +184,7 @@ class GameSharesMixin:
         share_ref = self.db.collection("gameShares").document(share_id)
         report_id = hashlib.sha256(f"{reporter_id}:{share_id}".encode("utf-8")).hexdigest()
         ref = self.db.collection(GAME_SHARE_REPORTS).document(report_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         now = datetime.now(timezone.utc)
         from google.cloud.firestore import transactional
 
@@ -240,7 +241,7 @@ class GameSharesMixin:
             raise IdentityError("검토 메모는 500자 이내로 입력해 주세요.", 400, "INVALID_REPORT_NOTE")
         ref = self.db.collection(GAME_SHARE_REPORTS).document(report_id)
         now = datetime.now(timezone.utc)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         from google.cloud.firestore import transactional
 
         @transactional
@@ -415,7 +416,7 @@ class GameSharesMixin:
             "search_blob": search_blob_from_fields(
                 name, description_override, subject_field, grade_field, "", tag_fields, category),
         }
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
 
         from google.cloud.firestore import transactional
 
@@ -737,7 +738,7 @@ class GameSharesMixin:
                 })
             except Exception:
                 pass
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "action": "game_share_withdraw",
             "target_type": "game_share",
@@ -842,7 +843,7 @@ class GameSharesMixin:
             },
         }
         local_ref = self.db.collection("gameModules").document(local_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
 
         from google.cloud.firestore import transactional
 

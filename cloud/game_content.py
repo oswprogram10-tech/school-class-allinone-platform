@@ -17,6 +17,7 @@ from .identity import IdentityError
 from .game_service import _clear_room_cache
 from .assessment_data import student_problem
 from .question_types import QuestionValidationError, auto_grade_answer, validate_question_config
+from . import core_store
 
 
 AUTOGRADED_TYPES = (
@@ -168,7 +169,7 @@ class GameContentService:
             "created_at": now, "updated_at": now,
         }
         set_ref = self.db.collection("gameContentSets").document(set_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional

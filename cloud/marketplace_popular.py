@@ -15,6 +15,7 @@ import hashlib
 import logging
 import uuid
 from datetime import datetime, timedelta, timezone
+from . import core_store
 
 _LOG = logging.getLogger(__name__)
 
@@ -203,7 +204,7 @@ class MarketplacePopularStore:
             featured_doc_id(kind, share_id)).delete()
 
     def audit(self, action, kind, share_id, reviewer_uid, now):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "action": action, "kind": kind, "share_id": share_id,
             "reviewer_uid": reviewer_uid, "at": now,
         })
