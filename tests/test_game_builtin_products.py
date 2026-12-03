@@ -407,10 +407,10 @@ class OldCopyPathsGoneTests(unittest.TestCase):
         for token in ("'/games/'", "'/play/'", "GAME_SITE_IDS", "fraction_blitz", "word_match"):
             self.assertNotIn(token, play)
 
-    def test_engine_games_still_leave_through_the_engine_ticket(self):
+    def test_engine_games_no_longer_leave_through_the_engine_ticket(self):
         entry = self.read("game-entry.js")
-        self.assertIn("const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);", entry)
-        self.assertIn("'/engine-ticket'", entry)
+        self.assertNotIn("const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);", entry)
+        self.assertNotIn("'/engine-ticket'", entry)
 
     def test_the_console_has_no_old_minigame_scores_button(self):
         console = self.read("cloud-games.js")
