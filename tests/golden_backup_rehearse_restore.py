@@ -44,10 +44,15 @@ No code path iterates a set while calling storage: restored_module_prefixes is
 only tested for membership, and _cleanup_rehearsal walks sorted collections and
 dicts/lists in insertion order. So the calls are compared in order, strictly.
 
-Regenerate the fixture ONLY from the pre-split code (never from the split code),
-from the repository root, with one line:
+Regenerate the fixture ONLY from the pre-split code (never from the split code).
+The split landed after commit fa526471; from the repository root this one line
+compiles that commit's cloud/backup_rehearsal.py in memory and records from it
+(the work tree is not touched):
 
-    python -B -c "import sys; sys.path[:0] = ['.', 'tests']; from golden_backup_rehearse_restore import record; record()"
+    python -B -c "import sys, subprocess; sys.path[:0] = ['.', 'tests']; from golden_backup_rehearse_restore import record; record(subprocess.run(['git', 'show', 'fa526471:cloud/backup_rehearsal.py'], capture_output=True, text=True, check=True).stdout)"
+
+Cases added after the first recording (LATER_CASES) are numbered after the sweep in
+the fixture, so the earlier part of the fixture stays as it was first written.
 
 ``record()`` is never called while the tests run; the tests only replay.
 Synthetic data only; no emulator, network or real account.
@@ -96,6 +101,10 @@ NS = "drill"
 
 class InjectedFault(Exception):
     """Raised by the recording fakes in place of (or right after) one storage call."""
+
+
+class SecondInjectedFault(InjectedFault):
+    """A second injected fault in the same run, so the record shows which of the two escaped."""
 
 
 class FrozenDatetime(datetime):
@@ -150,7 +159,8 @@ class Recorder:
         self.docs = {}
         self.count = 0
         self.sweep = sweep
-        self.fail = [tuple(item) for item in hooks.get("fail", [])]
+        # [op, target, mode] or [op, target, mode, "second"] (raises SecondInjectedFault)
+        self.fail = [tuple(item) + (None,) * (4 - len(item)) for item in hooks.get("fail", [])]
         self.swaps = {(label, path, nth): text for label, path, nth, text in hooks.get("download_swap", [])}
         self.before_create = {path: data for path, data in hooks.get("before_create_set", [])}
         self.after_create = {path: data for path, data in hooks.get("after_create_set", [])}
@@ -161,14 +171,16 @@ class Recorder:
         self.count += 1
         self.kinds.append((op, write))
         mode = None
+        fault = InjectedFault
         if self.sweep and self.sweep[0] == self.count:
             mode = self.sweep[1]
-        for fail_op, fail_target, fail_mode in self.fail:
+        for fail_op, fail_target, fail_mode, fail_kind in self.fail:
             if fail_op == op and fail_target == target:
                 mode = fail_mode
+                fault = SecondInjectedFault if fail_kind == "second" else InjectedFault
         if mode == "before":
             self.calls.append(line + " !! injected before")
-            raise InjectedFault(line)
+            raise fault(line)
         try:
             out, note = action()
         except Exception as error:
@@ -177,7 +189,7 @@ class Recorder:
         self.calls.append(line + (" -> " + note if note else ""))
         if mode == "after":
             self.calls.append("  !! injected after")
-            raise InjectedFault(line)
+            raise fault(line)
         return out
 
 
@@ -494,12 +506,14 @@ def _manifest(db, backup):
     return json.loads(backup.store[run["manifest_object"]][0])
 
 
-def _sign(db, backup, manifest):
-    """Store an edited manifest and point the run at its new hash (valid by M.validate_manifest)."""
+def _sign(db, backup, manifest, validate=True):
+    """Store an edited manifest and point the run at its new hash (valid by M.validate_manifest
+    unless ``validate`` is False, for a manifest the service must refuse)."""
     manifest["totals"]["fragment_bytes"] = sum(entry["bytes"] for entry in manifest["fragments"])
     manifest["totals"]["documents"] = sum(entry["count"] for entry in manifest["fragments"])
     manifest["totals"]["fragments"] = len(manifest["fragments"])
-    M.validate_manifest(manifest)
+    if validate:
+        M.validate_manifest(manifest)
     raw = M.canonical_bytes(manifest)
     run = db.data["backupRuns/" + RUN_ID]
     backup.put(run["manifest_object"], raw)
@@ -541,10 +555,10 @@ def _add_duplicate(db, backup, collection, change):
     _sign(db, backup, manifest)
 
 
-def _edit_manifest(db, backup, edit):
+def _edit_manifest(db, backup, edit, validate=True):
     manifest = _manifest(db, backup)
     edit(manifest)
-    _sign(db, backup, manifest)
+    _sign(db, backup, manifest, validate)
 
 
 def apply_setup(db, backup, media, steps):
@@ -572,6 +586,25 @@ def apply_setup(db, backup, media, steps):
                 entry = next(item for item in manifest["media"] if item["collection"] == collection)
                 entry["module_package"]["files"] += delta
             _edit_manifest(db, backup, edit)
+        elif op == "fragment_count":
+            # The manifest's count for a collection (fragment entry and scope index together);
+            # the fragment bytes themselves are not changed.
+            def edit(manifest, collection=step[1], delta=step[2]):
+                entry = next(item for item in manifest["fragments"] if item["collection"] == collection)
+                entry["count"] += delta
+                for item in manifest["scope"]["collections"]:
+                    if item["collection"] == collection:
+                        item["expected_documents"] += delta
+            _edit_manifest(db, backup, edit)
+        elif op == "scope_unchecked":
+            # Scope index edits that M.validate_manifest refuses, stored without validation.
+            def edit(manifest, what=step[1], collection=step[2]):
+                items = manifest["scope"]["collections"]
+                if what == "drop_collection":
+                    items[:] = [item for item in items if item["collection"] != collection]
+                else:
+                    next(item for item in items if item["collection"] == collection).pop("expected_documents")
+            _edit_manifest(db, backup, edit, validate=False)
         else:
             raise ValueError(op)
 
@@ -781,6 +814,36 @@ def CASES():
         {"name": "cleanup_meets_foreign_changes", "world": "full", "actor": "teacher", "payload": full,
          "hooks": {"before_cleanup": [["doc_set", f"reh_{NS}__teachers/t1", {"foreign": True}],
                                       ["obj_put", "media", f"rehearsal/{NS}/engineStates/quiz__c1", "replaced"]]}},
+    ] + LATER_CASES(full)
+
+
+# Cases added after the first recording (41 cases). record() numbers their lines and outcomes
+# after the sweep's, so the first recording's part of the fixture stays as it was.
+FIRST_RECORDING_CASES = 41
+
+
+def LATER_CASES(full):
+    marker = f"backupRehearsals/{NS}"
+    return [
+        # Per-collection counts differ, the total agrees: only "not mismatches" fails verification.
+        {"name": "count_mismatch_with_equal_total", "world": "plain", "actor": "teacher", "payload": full,
+         "setup": [["fragment_count", "classes", 1], ["fragment_count", "students", -1]]},
+        # Legacy manifest (no scope index, so no per-collection comparison) whose total is one more
+        # than the documents restored: only the total condition fails verification.
+        {"name": "legacy_manifest_total_differs", "world": "plain", "actor": "teacher", "payload": full,
+         "setup": [["fragment_duplicate", "classes", False], ["scope_field", "collections", []]]},
+        # Scope index without a collection that has records, or without expected_documents:
+        # M.validate_manifest refuses both before any rehearsal step.
+        {"name": "scope_index_missing_a_collection", "world": "plain", "actor": "teacher", "payload": full,
+         "setup": [["scope_unchecked", "drop_collection", "students"]]},
+        {"name": "scope_index_missing_expected_documents", "world": "plain", "actor": "teacher", "payload": full,
+         "setup": [["scope_unchecked", "drop_expected", "students"]]},
+        # The marker create fails and so does the get that checks whether the marker exists.
+        {"name": "marker_create_and_check_fail", "world": "plain", "actor": "teacher", "payload": full,
+         "hooks": {"fail": [["create", marker, "before"], ["get", marker, "before", "second"]]}},
+        {"name": "marker_create_committed_then_check_fails", "world": "plain", "actor": "teacher",
+         "payload": full,
+         "hooks": {"fail": [["create", marker, "after"], ["get", marker, "before", "second"]]}},
     ]
 
 
@@ -868,7 +931,45 @@ def sweep_calls(data, run, k):
 REFERENCES = {"full": "full_cleanup_default", "plain": "plain_cleanup_default_reh_prefix_target"}
 
 
-def record():
+def _install_source(source):
+    """Put the members of BackupRehearsalMixin compiled from ``source`` onto the live class."""
+    import linecache
+    path = rehearsal_module.__file__
+    cls = rehearsal_module.BackupRehearsalMixin
+    saved = dict(vars(cls))
+    linecache.cache[path] = (len(source), None, source.splitlines(True), path)
+    exec(compile(source, path, "exec"), rehearsal_module.__dict__)
+    compiled = rehearsal_module.BackupRehearsalMixin
+    rehearsal_module.BackupRehearsalMixin = cls
+    for name in [name for name in vars(cls) if name not in vars(compiled)]:
+        if isinstance(vars(cls)[name], (types.FunctionType, staticmethod, classmethod)):
+            delattr(cls, name)
+    for name, value in vars(compiled).items():
+        if isinstance(value, (types.FunctionType, staticmethod, classmethod)):
+            setattr(cls, name, value)
+
+    def restore():
+        linecache.cache.pop(path, None)
+        for name in list(vars(cls)):
+            if name not in saved:
+                delattr(cls, name)
+        for name, value in saved.items():
+            if isinstance(value, (types.FunctionType, staticmethod, classmethod)):
+                setattr(cls, name, value)
+    return restore
+
+
+def record(source=None):
+    """Write the fixture. ``source``: text of cloud/backup_rehearsal.py to record from (in memory)."""
+    restore = _install_source(source) if source is not None else None
+    try:
+        return _record()
+    finally:
+        if restore:
+            restore()
+
+
+def _record():
     import inspect
     lines, outcomes, docs = Table(), Table(), {}
     traced = set()
@@ -913,9 +1014,11 @@ def record():
             outcome["result"] = {key: values.add(value) for key, value in outcome["result"].items()}
         return outcomes.add(outcome)
 
-    raw_cases = [(case, calls, pack(outcome)) for case, calls, outcome in raw_cases]
+    first = FIRST_RECORDING_CASES
+    raw_cases = [(case, calls, pack(outcome)) for case, calls, outcome in raw_cases[:first]] + raw_cases[first:]
     sweep_raw = [(k, mode, calls, pack(outcome)) for k, mode, calls, outcome in sweep_raw]
     base_outcome = pack(base_outcome)
+    raw_cases = raw_cases[:first] + [(case, calls, pack(outcome)) for case, calls, outcome in raw_cases[first:]]
     cases = [{"name": case["name"], "args": case, "calls": encode(references[case["world"]], calls),
               "outcome": outcome} for case, calls, outcome in raw_cases]
     base_lines = [lines.items[index] for index in references["full"]]
@@ -938,15 +1041,17 @@ def record():
         return [op if isinstance(op, list) else used.add(lines.items[op]) for op in ops]
 
     references = {name: [used.add(lines.items[index]) for index in calls] for name, calls in references.items()}
-    for case in cases:
+    for case in cases[:first]:
         case["calls"] = renumber(case["calls"])
     for run in runs:
         run[3] = renumber(run[3])
+    for case in cases[first:]:
+        case["calls"] = renumber(case["calls"])
     lines = used
-    source, first = inspect.getsourcelines(rehearsal_module.BackupRehearsalMixin.rehearse_restore)
-    untraced = [first + offset for offset, text in enumerate(source)
+    source, first_line = inspect.getsourcelines(rehearsal_module.BackupRehearsalMixin.rehearse_restore)
+    untraced = [first_line + offset for offset, text in enumerate(source)
                 if offset > 0 and text.strip() and not text.strip().startswith("#")
-                and first + offset not in traced]
+                and first_line + offset not in traced]
     data = {
         "about": "Recorded from the unsplit BackupRehearsalMixin.rehearse_restore; "
                  "see tests/golden_backup_rehearse_restore.py.",
