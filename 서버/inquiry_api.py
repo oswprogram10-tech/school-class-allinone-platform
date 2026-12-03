@@ -391,6 +391,11 @@ def _dispatch_group_routes(handler, action, service, payload, q, actor):
         return True
 
     # --- Group File Management & Presentation (PDF·PPTX) ---
+    return _dispatch_file_jigsaw_routes(handler, action, service, payload, q, actor)
+
+
+def _dispatch_file_jigsaw_routes(handler, action, service, payload, q, actor):
+    """Route the group file, presentation and jigsaw learning actions."""
     if action == "files" and handler.command == "GET":
         activity_id = q("activity_id")
         group_id = q("group_id") or None
