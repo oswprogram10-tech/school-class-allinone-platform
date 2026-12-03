@@ -1681,54 +1681,13 @@ class EssayStage4Mixin:
             self.role(db, actor_id, 'teacher')
             self.own_class(db, actor_id, class_id)
 
-            policy = db.execute("SELECT * FROM retention_policies WHERE class_id=?", (class_id,)).fetchone()
-            if not policy or policy['status'] != 'approved':
-                raise self.Error('보유·삭제 정책이 확정 및 2인 승인되지 않아 실제 삭제를 실행할 수 없습니다.', 400)
-
-            if not dual_confirmed:
-                raise self.Error('삭제 실행을 위해서는 관리자의 2차 승인 확인이 필수입니다.', 400)
-
-            if not approver_2_id or not approver_2_password:
-                raise self.Error('2차 승인자의 확인 계정과 비밀번호가 필요합니다.', 400)
-
-            # Verify approver 2 identity matches policy
-            if policy['approver_2'] != approver_2_id:
-                app2_row = db.execute(
-                    "SELECT id FROM users WHERE id=? OR id=(SELECT user_id FROM essay_credentials WHERE login=?)",
-                    (approver_2_id, approver_2_id)
-                ).fetchone()
-                if not app2_row or app2_row['id'] != policy['approver_2']:
-                    raise self.Error('지정된 2차 승인자와 일치하지 않습니다.', 403)
-                target_id = app2_row['id']
-            else:
-                target_id = policy['approver_2']
-
-            # Cryptographic verification of approver 2 password
-            if not self.verify_user_password(db, target_id, approver_2_password):
-                raise self.Error('2차 승인자의 비밀번호가 일치하지 않아 삭제를 실행할 수 없습니다.', 403)
+            policy, target_id = self._retention_verify_second_approver(class_id, dual_confirmed, approver_2_id, approver_2_password, db)
 
             # ------------------------------------------------------------------
             # MANDATORY PRE-DELETION BACKUP GUARANTEE
             # Guaranteed creation of an immutable SQLite snapshot before any deletion
             # ------------------------------------------------------------------
-            backup_dir = Path(self.path).parent / 'backups'
-            backup_dir.mkdir(exist_ok=True)
-            pre_backup_target = backup_dir / (
-                datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') +
-                '-before-retention-deletion-' + uuid.uuid4().hex[:8] + '.sqlite3'
-            )
-            # Do not call backup() on the BEGIN IMMEDIATE connection: SQLite may wait
-            # indefinitely while it tries to checkpoint that connection's active txn.
-            # A separate read-only connection captures the committed pre-deletion DB;
-            # the active writer lock prevents competing writes until this txn completes.
-            with self.read_connection() as source, closing(sqlite3.connect(str(pre_backup_target), timeout=15)) as dst:
-                source.backup(dst)
-                dst.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
-                result = dst.execute('PRAGMA integrity_check').fetchone()
-                if not result or result[0] != 'ok':
-                    pre_backup_target.unlink(missing_ok=True)
-                    raise self.Error('삭제 전 백업의 무결성 검증에 실패하여 삭제를 중단했습니다.', 500)
-            pre_deletion_backup_path = str(pre_backup_target)
+            pre_deletion_backup_path = self._retention_pre_deletion_backup()
 
             # ------------------------------------------------------------------
             # REAL DATABASE DELETION
@@ -1761,58 +1720,7 @@ class EssayStage4Mixin:
             expired_ai_job_ids = [row['id'] for row in expired_ai_jobs]
 
             v_ids = [r['version_id'] for r in expired_versions]
-            deleted_answers_cnt = 0
-            deleted_gradings_cnt = 0
-            deleted_media_cnt = 0
-            deleted_transcripts_cnt = 0
-
-            if v_ids:
-                placeholders = ','.join('?' for _ in v_ids)
-
-                # 1. Feedback & Grading scores & Grading results
-                g_rows = db.execute(f"SELECT id FROM grading_results WHERE answer_version_id IN ({placeholders})", v_ids).fetchall()
-                g_ids = [g['id'] for g in g_rows]
-                deleted_gradings_cnt = len(g_ids)
-                if g_ids:
-                    g_placeholders = ','.join('?' for _ in g_ids)
-                    db.execute(f"DELETE FROM feedback WHERE grading_id IN ({g_placeholders})", g_ids)
-                    db.execute(f"DELETE FROM grading_scores WHERE grading_id IN ({g_placeholders})", g_ids)
-                    db.execute(f"DELETE FROM grading_results WHERE id IN ({g_placeholders})", g_ids)
-
-                # 2. Virtual Deliberations
-                db.execute(f"DELETE FROM ai_virtual_deliberations WHERE version_id IN ({placeholders})", v_ids)
-
-                # 3. Detach expired versions first. Shared media and its transcripts
-                # remain available to surviving versions or voice-feedback records.
-                media_plan = self._retention_media_plan(db, v_ids)
-                db.execute(f"DELETE FROM answer_version_media WHERE version_id IN ({placeholders})", v_ids)
-                for mid, keep in media_plan:
-                    if keep:
-                        db.execute('UPDATE answer_media SET answer_version_id=? WHERE id=?',
-                                   (None if keep is True else keep, mid))
-                    else:
-                        deleted_transcripts_cnt += db.execute(
-                            'DELETE FROM answer_transcripts WHERE media_id=?', (mid,)
-                        ).rowcount
-                        deleted_media_cnt += db.execute('DELETE FROM answer_media WHERE id=?', (mid,)).rowcount
-
-                try:
-                    t_cnt2 = db.execute(f"SELECT COUNT(*) as c FROM transcripts WHERE version_id IN ({placeholders})", v_ids).fetchone()['c']
-                    deleted_transcripts_cnt += t_cnt2
-                    db.execute(f"DELETE FROM transcripts WHERE version_id IN ({placeholders})", v_ids)
-                except sqlite3.OperationalError:
-                    pass
-
-                # 4. Answer versions
-                db.execute(f"DELETE FROM answer_versions WHERE id IN ({placeholders})", v_ids)
-
-                # 5. Clean up empty answers
-                ans_ids = list({r['answer_id'] for r in expired_versions})
-                for aid in ans_ids:
-                    rem = db.execute("SELECT COUNT(*) as c FROM answer_versions WHERE answer_id=?", (aid,)).fetchone()['c']
-                    if rem == 0:
-                        db.execute("DELETE FROM answers WHERE id=?", (aid,))
-                        deleted_answers_cnt += 1
+            deleted_answers_cnt, deleted_gradings_cnt, deleted_media_cnt, deleted_transcripts_cnt = self._retention_delete_expired_answers(db, expired_versions, v_ids)
 
             deleted_ai_authoring_jobs_cnt = 0
             if expired_ai_job_ids:
@@ -1824,29 +1732,7 @@ class EssayStage4Mixin:
 
             # Expired, already-closed game sessions and their student records are
             # removed; active sessions and teacher-owned reusable sets are retained.
-            game_session_rows = db.execute(
-                "SELECT id,closed_at FROM game_content_sessions WHERE class_id=? AND status!='active' AND closed_at IS NOT NULL",
-                (class_id,)
-            ).fetchall()
-            expired_game_session_ids = [row['id'] for row in game_session_rows
-                                        if _is_before_retention_cutoff(row['closed_at'], cutoff_iso)]
-            deleted_game_attempts_cnt = 0
-            deleted_game_progress_cnt = 0
-            deleted_game_participants_cnt = 0
-            for offset in range(0, len(expired_game_session_ids), 300):
-                batch = expired_game_session_ids[offset:offset + 300]
-                placeholders = ','.join('?' for _ in batch)
-                deleted_game_attempts_cnt += db.execute(
-                    f"DELETE FROM game_content_attempts WHERE session_id IN ({placeholders})", batch
-                ).rowcount
-                deleted_game_progress_cnt += db.execute(
-                    f"DELETE FROM game_content_progress WHERE session_id IN ({placeholders})", batch
-                ).rowcount
-                deleted_game_participants_cnt += db.execute(
-                    f"DELETE FROM game_content_participants WHERE session_id IN ({placeholders})", batch
-                ).rowcount
-                db.execute(f"DELETE FROM game_content_sessions WHERE id IN ({placeholders})", batch)
-            deleted_game_sessions_cnt = len(expired_game_session_ids)
+            deleted_game_attempts_cnt, deleted_game_progress_cnt, deleted_game_participants_cnt, deleted_game_sessions_cnt = self._retention_delete_expired_game_content(class_id, db, cutoff_iso)
 
             # Record deletion execution log
             lid = uuid.uuid4().hex
@@ -1905,6 +1791,140 @@ class EssayStage4Mixin:
             'preserved_backups': True,
             'message': f'보존 기한 경과 데이터(답안 버전 {len(v_ids)}건, 미디어 {deleted_media_cnt}건, 전사문 {deleted_transcripts_cnt}건, AI 초안 {deleted_ai_authoring_jobs_cnt}건)를 안전하게 삭제했습니다. 삭제 전 복구용 백업이 생성되었습니다.'
         }
+
+    def _retention_verify_second_approver(self, class_id, dual_confirmed, approver_2_id, approver_2_password, db):
+        """Check the approved policy and verify the second approver before deletion."""
+        policy = db.execute("SELECT * FROM retention_policies WHERE class_id=?", (class_id,)).fetchone()
+        if not policy or policy['status'] != 'approved':
+            raise self.Error('보유·삭제 정책이 확정 및 2인 승인되지 않아 실제 삭제를 실행할 수 없습니다.', 400)
+
+        if not dual_confirmed:
+            raise self.Error('삭제 실행을 위해서는 관리자의 2차 승인 확인이 필수입니다.', 400)
+
+        if not approver_2_id or not approver_2_password:
+            raise self.Error('2차 승인자의 확인 계정과 비밀번호가 필요합니다.', 400)
+
+        # Verify approver 2 identity matches policy
+        if policy['approver_2'] != approver_2_id:
+            app2_row = db.execute(
+                "SELECT id FROM users WHERE id=? OR id=(SELECT user_id FROM essay_credentials WHERE login=?)",
+                (approver_2_id, approver_2_id)
+            ).fetchone()
+            if not app2_row or app2_row['id'] != policy['approver_2']:
+                raise self.Error('지정된 2차 승인자와 일치하지 않습니다.', 403)
+            target_id = app2_row['id']
+        else:
+            target_id = policy['approver_2']
+
+        # Cryptographic verification of approver 2 password
+        if not self.verify_user_password(db, target_id, approver_2_password):
+            raise self.Error('2차 승인자의 비밀번호가 일치하지 않아 삭제를 실행할 수 없습니다.', 403)
+        return policy, target_id
+
+    def _retention_pre_deletion_backup(self):
+        """Write and integrity-check the mandatory pre-deletion SQLite backup."""
+        backup_dir = Path(self.path).parent / 'backups'
+        backup_dir.mkdir(exist_ok=True)
+        pre_backup_target = backup_dir / (
+            datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') +
+            '-before-retention-deletion-' + uuid.uuid4().hex[:8] + '.sqlite3'
+        )
+        # Do not call backup() on the BEGIN IMMEDIATE connection: SQLite may wait
+        # indefinitely while it tries to checkpoint that connection's active txn.
+        # A separate read-only connection captures the committed pre-deletion DB;
+        # the active writer lock prevents competing writes until this txn completes.
+        with self.read_connection() as source, closing(sqlite3.connect(str(pre_backup_target), timeout=15)) as dst:
+            source.backup(dst)
+            dst.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
+            result = dst.execute('PRAGMA integrity_check').fetchone()
+            if not result or result[0] != 'ok':
+                pre_backup_target.unlink(missing_ok=True)
+                raise self.Error('삭제 전 백업의 무결성 검증에 실패하여 삭제를 중단했습니다.', 500)
+        pre_deletion_backup_path = str(pre_backup_target)
+        return pre_deletion_backup_path
+
+    def _retention_delete_expired_answers(self, db, expired_versions, v_ids):
+        """Delete expired answer versions with their gradings, media, transcripts and empty answers."""
+        deleted_answers_cnt = 0
+        deleted_gradings_cnt = 0
+        deleted_media_cnt = 0
+        deleted_transcripts_cnt = 0
+
+        if v_ids:
+            placeholders = ','.join('?' for _ in v_ids)
+
+            # 1. Feedback & Grading scores & Grading results
+            g_rows = db.execute(f"SELECT id FROM grading_results WHERE answer_version_id IN ({placeholders})", v_ids).fetchall()
+            g_ids = [g['id'] for g in g_rows]
+            deleted_gradings_cnt = len(g_ids)
+            if g_ids:
+                g_placeholders = ','.join('?' for _ in g_ids)
+                db.execute(f"DELETE FROM feedback WHERE grading_id IN ({g_placeholders})", g_ids)
+                db.execute(f"DELETE FROM grading_scores WHERE grading_id IN ({g_placeholders})", g_ids)
+                db.execute(f"DELETE FROM grading_results WHERE id IN ({g_placeholders})", g_ids)
+
+            # 2. Virtual Deliberations
+            db.execute(f"DELETE FROM ai_virtual_deliberations WHERE version_id IN ({placeholders})", v_ids)
+
+            # 3. Detach expired versions first. Shared media and its transcripts
+            # remain available to surviving versions or voice-feedback records.
+            media_plan = self._retention_media_plan(db, v_ids)
+            db.execute(f"DELETE FROM answer_version_media WHERE version_id IN ({placeholders})", v_ids)
+            for mid, keep in media_plan:
+                if keep:
+                    db.execute('UPDATE answer_media SET answer_version_id=? WHERE id=?',
+                               (None if keep is True else keep, mid))
+                else:
+                    deleted_transcripts_cnt += db.execute(
+                        'DELETE FROM answer_transcripts WHERE media_id=?', (mid,)
+                    ).rowcount
+                    deleted_media_cnt += db.execute('DELETE FROM answer_media WHERE id=?', (mid,)).rowcount
+
+            try:
+                t_cnt2 = db.execute(f"SELECT COUNT(*) as c FROM transcripts WHERE version_id IN ({placeholders})", v_ids).fetchone()['c']
+                deleted_transcripts_cnt += t_cnt2
+                db.execute(f"DELETE FROM transcripts WHERE version_id IN ({placeholders})", v_ids)
+            except sqlite3.OperationalError:
+                pass
+
+            # 4. Answer versions
+            db.execute(f"DELETE FROM answer_versions WHERE id IN ({placeholders})", v_ids)
+
+            # 5. Clean up empty answers
+            ans_ids = list({r['answer_id'] for r in expired_versions})
+            for aid in ans_ids:
+                rem = db.execute("SELECT COUNT(*) as c FROM answer_versions WHERE answer_id=?", (aid,)).fetchone()['c']
+                if rem == 0:
+                    db.execute("DELETE FROM answers WHERE id=?", (aid,))
+                    deleted_answers_cnt += 1
+        return deleted_answers_cnt, deleted_gradings_cnt, deleted_media_cnt, deleted_transcripts_cnt
+
+    def _retention_delete_expired_game_content(self, class_id, db, cutoff_iso):
+        """Delete expired closed game sessions and their student records in batches."""
+        game_session_rows = db.execute(
+            "SELECT id,closed_at FROM game_content_sessions WHERE class_id=? AND status!='active' AND closed_at IS NOT NULL",
+            (class_id,)
+        ).fetchall()
+        expired_game_session_ids = [row['id'] for row in game_session_rows
+                                    if _is_before_retention_cutoff(row['closed_at'], cutoff_iso)]
+        deleted_game_attempts_cnt = 0
+        deleted_game_progress_cnt = 0
+        deleted_game_participants_cnt = 0
+        for offset in range(0, len(expired_game_session_ids), 300):
+            batch = expired_game_session_ids[offset:offset + 300]
+            placeholders = ','.join('?' for _ in batch)
+            deleted_game_attempts_cnt += db.execute(
+                f"DELETE FROM game_content_attempts WHERE session_id IN ({placeholders})", batch
+            ).rowcount
+            deleted_game_progress_cnt += db.execute(
+                f"DELETE FROM game_content_progress WHERE session_id IN ({placeholders})", batch
+            ).rowcount
+            deleted_game_participants_cnt += db.execute(
+                f"DELETE FROM game_content_participants WHERE session_id IN ({placeholders})", batch
+            ).rowcount
+            db.execute(f"DELETE FROM game_content_sessions WHERE id IN ({placeholders})", batch)
+        deleted_game_sessions_cnt = len(expired_game_session_ids)
+        return deleted_game_attempts_cnt, deleted_game_progress_cnt, deleted_game_participants_cnt, deleted_game_sessions_cnt
 
     def restore_from_backup(self, backup_path, actor=None):
         """Trusted offline operator only: stop the server before calling this method.
