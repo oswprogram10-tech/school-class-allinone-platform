@@ -19,6 +19,7 @@ SPLIT = (
     ("cloud/learning_ext_video.py", "VideoActivitiesMixin"),
     ("cloud/learning_ext_lesson_flow.py", "LessonFlowMixin"),
     ("cloud/learning_ext_schedule.py", "ClassScheduleMixin"),
+    ("cloud/learning_ext_compare.py", "AnonymousCompareMixin"),
 )
 
 MOVED_METHODS = {
@@ -41,6 +42,13 @@ MOVED_METHODS = {
         "_schedule_teacher_classes", "_schedule_student_classes", "list_class_schedules",
         "_schedule_academic_fields", "_schedule_timetable_fields", "_schedule_event_fields",
         "_check_schedule_duplicate", "save_class_schedule", "delete_class_schedule",
+    ),
+    "AnonymousCompareMixin": (
+        "_anonymous_display_card", "_anonymous_client_key", "_anonymous_rate", "_anonymous_redact_terms",
+        "_anonymous_redact", "_anonymous_display_public_cards", "_anonymous_display_status",
+        "_anonymous_display_session_row", "_anonymous_candidates", "get_anonymous_compare",
+        "create_anonymous_display", "list_anonymous_displays", "revoke_anonymous_display",
+        "public_anonymous_compare",
     ),
 }
 
@@ -68,6 +76,20 @@ MOVED_NAMES = (
     ("SCHEDULE_TITLE_LIMIT", "cloud.learning_ext_schedule", "SCHEDULE_TITLE_LIMIT"),
     ("SCHEDULE_NOTE_LIMIT", "cloud.learning_ext_schedule", "SCHEDULE_NOTE_LIMIT"),
     ("SCHEDULE_TIME_PATTERN", "cloud.learning_ext_schedule", "SCHEDULE_TIME_PATTERN"),
+    ("ANONYMOUS_DISPLAY_MIN_MINUTES", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_MIN_MINUTES"),
+    ("ANONYMOUS_DISPLAY_MAX_MINUTES", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_MAX_MINUTES"),
+    ("ANONYMOUS_DISPLAY_DEFAULT_MINUTES", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_DEFAULT_MINUTES"),
+    ("ANONYMOUS_DISPLAY_MAX_CARDS", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_MAX_CARDS"),
+    ("ANONYMOUS_DISPLAY_BODY_LIMIT", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_BODY_LIMIT"),
+    ("ANONYMOUS_DISPLAY_NOTICE", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_NOTICE"),
+    ("ANONYMOUS_DISPLAY_EXPIRY_NOTICE", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_EXPIRY_NOTICE"),
+    ("ANONYMOUS_DISPLAY_WARNINGS", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_WARNINGS"),
+    ("ANONYMOUS_DISPLAY_MAX_REDACT_TERMS", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_MAX_REDACT_TERMS"),
+    ("ANONYMOUS_DISPLAY_REDACT_TERM_LIMIT", "cloud.learning_ext_compare", "ANONYMOUS_DISPLAY_REDACT_TERM_LIMIT"),
+    ("ANONYMOUS_RATE_WINDOW_SECONDS", "cloud.learning_ext_compare", "ANONYMOUS_RATE_WINDOW_SECONDS"),
+    ("ANONYMOUS_RATE_MAX_REQUESTS", "cloud.learning_ext_compare", "ANONYMOUS_RATE_MAX_REQUESTS"),
+    ("ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS", "cloud.learning_ext_compare", "ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS"),
+    ("ANONYMOUS_RATE_MAX_FAILURES", "cloud.learning_ext_compare", "ANONYMOUS_RATE_MAX_FAILURES"),
 )
 
 # LearningExtensionsService methods before the split (commit 51b55b56), in class order.
