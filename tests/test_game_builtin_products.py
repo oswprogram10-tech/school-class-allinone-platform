@@ -35,6 +35,10 @@ try:
     from game_emulator_fixture import EMULATOR_REASON, EMULATOR_SETTINGS, GameEmulatorFixture
 except ImportError:
     from tests.game_emulator_fixture import EMULATOR_REASON, EMULATOR_SETTINGS, GameEmulatorFixture
+try:
+    from game_service_patch import patch_game_global
+except ImportError:
+    from tests.game_service_patch import patch_game_global
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -100,7 +104,7 @@ class BuiltinProductBase(SdkBridgeBase):
         self.assertEqual(self.error_of(self.games.get_room_status, STUDENT, game_id, CLASS_B), REOPEN)
         self.assertEqual(self.error_of(self.games.get_play_session, STUDENT, game_id, CLASS_B), REOPEN)
         self.assertEqual(self.error_of(self.games.save_sdk_result, STUDENT, game_id, self.result_payload()), REOPEN)
-        with mock.patch.object(gs, "check_rate_limit"):
+        with patch_game_global("check_rate_limit"):
             self.assertEqual(self.error_of(self.games.join_room, STUDENT, game_id,
                                            {"class_id": CLASS_B, "room_code": "1234"}), REOPEN)
         self.assertIsNone(self.student_list_path(game_id))
@@ -383,7 +387,7 @@ class ProductFlowTests(BuiltinProductBase):
         self.assertEqual(self.student_list_path("fraction_blitz"), "/api/games/fraction_blitz/content/index.html")
         self.games.save_sdk_result(STUDENT, "fraction_blitz", self.result_payload())
         code = self.room_doc("fraction_blitz")["room_code"]
-        with mock.patch.object(gs, "check_rate_limit"):
+        with patch_game_global("check_rate_limit"):
             self.games.join_room(STUDENT, "fraction_blitz", {"class_id": CLASS_B, "room_code": code})
         self.assertIn("sdk_result", self.room_doc("fraction_blitz")["participants"][STUDENT["id"]])
         self.assertEqual(self.error_of(self.games.save_sdk_result, STUDENT, "fraction_blitz", self.result_payload(score=0)),

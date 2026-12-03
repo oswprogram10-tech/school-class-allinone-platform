@@ -62,6 +62,7 @@ BASE_IMPORT_NAMES = (
 SPLIT_MODULES = (
     ("cloud/game_service_status.py", "GameStatusMixin"),
     ("cloud/game_service_report.py", "GameReportMixin"),
+    ("cloud/game_service_rooms.py", "GameRoomsMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
@@ -119,6 +120,13 @@ SERVICE_METHOD_KINDS = {
     "_owned_pointer_module": "function", "set_module_version": "function",
     "list_module_versions": "function", "uninstall_module": "function",
     "get_module_data": "function",
+}
+
+
+# Module-level names that tests replace through tests/game_service_patch.py, and the GameService
+# methods that read them.
+PATCHED_GLOBAL_READERS = {
+    "check_rate_limit": ("join_room",),
 }
 
 
@@ -198,6 +206,34 @@ class GameServiceSplitTests(unittest.TestCase):
                 with self.subTest(name=name):
                     self.assertNotIn(name, seen, f"{name} in {seen.get(name)} and {cls.__name__}")
                 seen[name] = cls.__name__
+
+
+class GameServicePatchHelperTests(unittest.TestCase):
+    def test_patch_helper_lists_every_game_service_module(self):
+        try:
+            from game_service_patch import GAME_SERVICE_MODULES
+        except ImportError:
+            from tests.game_service_patch import GAME_SERVICE_MODULES
+        on_disk = {"cloud." + path.stem for path in (ROOT / "cloud").glob("game_service*.py")}
+        self.assertEqual(sorted(GAME_SERVICE_MODULES), sorted(on_disk))
+        self.assertEqual(set(GAME_SERVICE_MODULES),
+                         {"cloud.game_service", "cloud.game_service_shared"}
+                         | {"cloud." + Path(path).stem for path, _ in SPLIT_MODULES})
+
+    def test_patched_names_reach_the_moved_methods(self):
+        # Tests replace these module-level names with patch_game_global; the methods that read them
+        # must see the replacement wherever they live now.
+        try:
+            from game_service_patch import patch_game_global
+        except ImportError:
+            from tests.game_service_patch import patch_game_global
+        from cloud.game_service import GameService
+        for name, readers in PATCHED_GLOBAL_READERS.items():
+            fake = object()
+            with patch_game_global(name, fake):
+                for method in readers:
+                    with self.subTest(name=name, method=method):
+                        self.assertIs(getattr(GameService, method).__globals__[name], fake)
 
 
 if __name__ == "__main__":
