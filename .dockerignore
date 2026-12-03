@@ -82,6 +82,7 @@
 !cloud/vote_routes.py
 !cloud/backup_service.py
 !cloud/backup_shared.py
+!cloud/backup_retention.py
 !cloud/backup_schedule.py
 !cloud/backup_scope.py
 !cloud/backup_manifest.py
