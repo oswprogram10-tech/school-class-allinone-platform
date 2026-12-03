@@ -15,6 +15,12 @@ KNOWN_GAMES = {
 }
 
 
+def _inquiry_subject_sql(db):
+    """SQL for an inquiry activity's subject; a database gets the column when the inquiry service first starts."""
+    columns = {row[1] for row in db.execute("PRAGMA table_info(inquiry_activities)")}
+    return "a.subject" if "subject" in columns else "'과학'"
+
+
 def _dedupe_timeline_items(items):
     """id가 같은 항목은 처음 나온 것만 남긴다."""
     deduped: Dict[str, Dict[str, Any]] = {}
@@ -340,9 +346,10 @@ class GrowthTimelineLocalMixin:
         """탐구 개인 성찰(exit ticket) 기록을 items에 추가한다."""
         has_exit_tickets = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_exit_tickets'").fetchone()
         if has_exit_tickets:
+            subject_sql = _inquiry_subject_sql(db)
             ticket_rows = db.execute(
-                """SELECT t.id, t.activity_id, t.group_id, t.my_contribution, t.learned_new, t.remaining_questions, t.submitted_at,
-                              a.title as activity_title
+                f"""SELECT t.id, t.activity_id, t.group_id, t.my_contribution, t.learned_new, t.remaining_questions, t.submitted_at,
+                              a.title as activity_title, {subject_sql} AS activity_subject
                        FROM inquiry_exit_tickets t
                        JOIN inquiry_activities a ON a.id=t.activity_id
                        WHERE a.class_id=? AND t.student_id=?""",
@@ -350,7 +357,7 @@ class GrowthTimelineLocalMixin:
             ).fetchall()
 
             for t in ticket_rows:
-                act_subj = "과학"
+                act_subj = t["activity_subject"] or "과학"
                 if allowed_subjects and act_subj not in allowed_subjects:
                     continue
 
@@ -392,10 +399,11 @@ class GrowthTimelineLocalMixin:
         """모둠 산출물 기록을 items에 추가한다."""
         has_inquiry_files = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_files'").fetchone()
         if has_inquiry_files:
+            subject_sql = _inquiry_subject_sql(db)
             file_rows = db.execute(
-                """SELECT DISTINCT f.id, f.activity_id, f.group_id, f.file_name, f.file_type, f.file_size, f.sha256,
+                f"""SELECT DISTINCT f.id, f.activity_id, f.group_id, f.file_name, f.file_type, f.file_size, f.sha256,
                               f.uploader_id, f.uploader_name, f.status, f.created_at,
-                              g.name as group_name, a.title as activity_title
+                              g.name as group_name, a.title as activity_title, {subject_sql} AS activity_subject
                        FROM inquiry_files f
                        JOIN inquiry_activities a ON a.id=f.activity_id
                        JOIN inquiry_groups g ON g.id=f.group_id
@@ -405,7 +413,7 @@ class GrowthTimelineLocalMixin:
             ).fetchall()
 
             for f in file_rows:
-                act_subj = "과학"
+                act_subj = f["activity_subject"] or "과학"
                 if allowed_subjects and act_subj not in allowed_subjects:
                     continue
 
@@ -450,9 +458,10 @@ class GrowthTimelineLocalMixin:
         """직소 소주제 개인 요약 기록을 items에 추가한다."""
         has_personal_summaries = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_personal_summaries'").fetchone()
         if has_personal_summaries:
+            subject_sql = _inquiry_subject_sql(db)
             sum_rows = db.execute(
-                """SELECT s.id, s.activity_id, s.student_id, s.topic_id, s.summary_text, s.key_points, s.updated_at,
-                              a.title as activity_title, a.jigsaw_config
+                f"""SELECT s.id, s.activity_id, s.student_id, s.topic_id, s.summary_text, s.key_points, s.updated_at,
+                              a.title as activity_title, a.jigsaw_config, {subject_sql} AS activity_subject
                        FROM inquiry_personal_summaries s
                        JOIN inquiry_activities a ON a.id=s.activity_id
                        WHERE a.class_id=? AND s.student_id=?""",
@@ -460,7 +469,7 @@ class GrowthTimelineLocalMixin:
             ).fetchall()
 
             for s in sum_rows:
-                act_subj = "과학"
+                act_subj = s["activity_subject"] or "과학"
                 if allowed_subjects and act_subj not in allowed_subjects:
                     continue
                 sid = s["id"]

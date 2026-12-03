@@ -65,6 +65,21 @@ GROUP_COLORS = [
 STANDARD_ROLES = ["진행자", "기록자", "발표자", "자료 탐색자"]
 EXTENDED_ROLES = ["진행자", "기록자", "발표자", "자료 탐색자", "시간 지킴이", "나눔이"]
 
+# O8: an activity's subject. Same elementary list and order as essay.js SUBJECT_OPTIONS.
+INQUIRY_SUBJECTS = (
+    "국어", "수학", "사회", "과학", "영어", "도덕", "실과", "체육", "음악", "미술",
+    "바른 생활", "슬기로운 생활", "즐거운 생활",
+)
+DEFAULT_INQUIRY_SUBJECT = "과학"
+
+
+def _inquiry_subject(value: Any) -> Optional[str]:
+    """The subject when ``value`` names one in the list (spaces trimmed), otherwise None."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    return value if value in INQUIRY_SUBJECTS else None
+
 
 def generate_entry_code() -> str:
     # 6-character uppercase alphanumeric without easily confused glyphs (0, O, 1, I)
@@ -275,6 +290,7 @@ class InquiryService(JigsawInquiryLocalMixin):
                 "ALTER TABLE inquiry_group_members ADD COLUMN explanation_status TEXT NOT NULL DEFAULT 'pending'",
                 "ALTER TABLE inquiry_group_members ADD COLUMN explanation_note TEXT NOT NULL DEFAULT ''",
                 "ALTER TABLE inquiry_group_members ADD COLUMN teacher_confirmed INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE inquiry_activities ADD COLUMN subject TEXT NOT NULL DEFAULT '과학'",
             ):
                 try:
                     db.execute(col_sql)
@@ -459,6 +475,7 @@ class InquiryService(JigsawInquiryLocalMixin):
             jigsaw_config.setdefault("topics", [])
             jigsaw_config.setdefault("exemptions", [])
         jigsaw_json = json.dumps(jigsaw_config, ensure_ascii=False)
+        subject = _inquiry_subject(payload.get("subject")) or DEFAULT_INQUIRY_SUBJECT
 
         activity_id = ident()
         now = utc_now()
@@ -481,8 +498,8 @@ class InquiryService(JigsawInquiryLocalMixin):
                 INSERT INTO inquiry_activities (
                     id, class_id, teacher_id, title, learning_goal, guide,
                     expected_duration, stages, current_stage_index, status,
-                    entry_code, code_active, mission_config, mode, jigsaw_config, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?, ?, ?)
+                    entry_code, code_active, mission_config, mode, jigsaw_config, subject, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     activity_id,
@@ -497,6 +514,7 @@ class InquiryService(JigsawInquiryLocalMixin):
                     mission_json,
                     mode,
                     jigsaw_json,
+                    subject,
                     now,
                     now,
                 ),
@@ -647,15 +665,28 @@ class InquiryService(JigsawInquiryLocalMixin):
             mission_json = json.dumps(mission_config, ensure_ascii=False)
 
             now = utc_now()
-            db.execute(
-                """
+            # A request without a known subject (e.g. from an older screen) keeps the stored one.
+            subject = _inquiry_subject(payload.get("subject"))
+            if subject:
+                db.execute(
+                    """
+                UPDATE inquiry_activities
+                SET title=?, learning_goal=?, guide=?, expected_duration=?,
+                    stages=?, mission_config=?, subject=?, updated_at=?
+                WHERE id=?
+                """,
+                    (title, learning_goal, guide, expected_duration, stages_json, mission_json, subject, now, activity_id),
+                )
+            else:
+                db.execute(
+                    """
                 UPDATE inquiry_activities
                 SET title=?, learning_goal=?, guide=?, expected_duration=?,
                     stages=?, mission_config=?, updated_at=?
                 WHERE id=?
                 """,
-                (title, learning_goal, guide, expected_duration, stages_json, mission_json, now, activity_id),
-            )
+                    (title, learning_goal, guide, expected_duration, stages_json, mission_json, now, activity_id),
+                )
 
         return self.get_activity(actor, activity_id)
 
@@ -733,8 +764,8 @@ class InquiryService(JigsawInquiryLocalMixin):
                 INSERT INTO inquiry_activities (
                     id, class_id, teacher_id, title, learning_goal, guide,
                     expected_duration, stages, current_stage_index, status,
-                    entry_code, code_active, mission_config, mode, jigsaw_config, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?, ?, ?)
+                    entry_code, code_active, mission_config, mode, jigsaw_config, subject, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     new_id,
@@ -749,6 +780,7 @@ class InquiryService(JigsawInquiryLocalMixin):
                     original["mission_config"],
                     original.get("mode", "standard"),
                     original.get("jigsaw_config", "{}"),
+                    _inquiry_subject(original.get("subject")) or DEFAULT_INQUIRY_SUBJECT,
                     now,
                     now,
                 ),
