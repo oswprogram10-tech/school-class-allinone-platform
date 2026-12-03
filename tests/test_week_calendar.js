@@ -1,5 +1,19 @@
 // A03: synthetic UI checks for the weekly calendar built from stored schedule
 // fields only. Runs the real essay.js controller with a small DOM and no network.
+//
+// CALENDAR_TEST_TODAY (for example 2026-11-30T10:00:00+09:00) pins "now" for this file and for the
+// essay.js / teacher-calendar.js code it runs in the vm context. Unset, the real clock is used.
+// tests/test_week_calendar_dates.js runs this file once per pinned date.
+const FIXED_TODAY_MS = process.env.CALENDAR_TEST_TODAY ? new Date(process.env.CALENDAR_TEST_TODAY).getTime() : NaN;
+const FixedDate = Number.isNaN(FIXED_TODAY_MS) ? null : class extends Date {
+  constructor(...args) {
+    if (args.length === 0) super(FIXED_TODAY_MS);
+    else super(...args);
+  }
+  static now() { return FIXED_TODAY_MS; }
+};
+if (process.env.CALENDAR_TEST_TODAY && !FixedDate) throw new Error('CALENDAR_TEST_TODAY is not a valid date: ' + process.env.CALENDAR_TEST_TODAY);
+if (FixedDate) globalThis.Date = FixedDate;
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -93,6 +107,7 @@ function harness(options = {}) {
   const writes = [];
   const context = vm.createContext({
     console,
+    ...(FixedDate ? { Date: FixedDate } : {}),
     document: {
       body: { dataset: { role: options.role || 'teacher' }, classList: { add() {}, remove() {}, toggle() {} }, append() {} },
       getElementById: id => elements[id] || null,
@@ -152,6 +167,8 @@ function harness(options = {}) {
     },
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay.js'), 'utf8'), context);
+  // weeklyCalendarView() lives in essay-weekly-calendar.js, which the page runs after essay.js (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-weekly-calendar.js'), 'utf8'), context);
   // CALMONTH: only the teacher page loads teacher-calendar.js; tests opt in with calendar: true.
   if (options.calendar) vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/teacher-calendar.js'), 'utf8'), context);
   return { context, elements, calls, writes };
@@ -223,7 +240,9 @@ test('A03 teacher week uses only stored assignment, task and announcement schedu
 test('A03 student calendar shows own task and announcement sources without class-scoped teacher calls', async () => {
   const monday = weekStart();
   const pad = value => String(value).padStart(2, '0');
-  const tuesdayKey = [monday.getFullYear(), pad(monday.getMonth() + 1), pad(monday.getDate() + 1)].join('-');
+  // Date arithmetic, not monday.getDate() + 1: on a Monday the 30th that would build 2026-11-31.
+  const tuesdayDate = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 1);
+  const tuesdayKey = [tuesdayDate.getFullYear(), pad(tuesdayDate.getMonth() + 1), pad(tuesdayDate.getDate())].join('-');
   const h = await openCalendar({
     role: 'student',
     assignments: [{ id: 'a1', class_id: 'c1', title: '내 과제', state: 'active', due_at: at(1, 13) }],
@@ -391,12 +410,16 @@ function monthLabel(offset = 0) {
 }
 function dayButton(h, key) { return all(h.elements.workspace).find(node => node.tagName === 'BUTTON' && node['data-date'] === key); }
 function keyOf(year, month, date) { return year + '-' + String(month + 1).padStart(2, '0') + '-' + String(date).padStart(2, '0'); }
+// The month grid reserves a bar lane for a whole week row, so the long assignment must not end
+// in the same Monday-to-Sunday row as the day with five tasks (the 20th). That happens only when
+// the 14th is a Monday (the 20th is then the Sunday of that row), so end on the 13th in that month.
+const LONG_END = new Date(new Date().getFullYear(), new Date().getMonth(), 14).getDay() === 1 ? 13 : 14;
 const monthFixture = {
   role: 'teacher',
   calendar: true,
   classes: [{ id: 'c1', name: '1반' }],
   assignments: [
-    { id: 'a1', class_id: 'c1', title: '긴 과제', state: 'active', starts_at: monthAt(3), due_at: monthAt(14, 15) },
+    { id: 'a1', class_id: 'c1', title: '긴 과제', state: 'active', starts_at: monthAt(3), due_at: monthAt(LONG_END, 15) },
     { id: 'a2', class_id: 'c1', title: '같은 날 과제', state: 'active', starts_at: monthAt(8, 9), due_at: monthAt(8, 17) },
     { id: 'a3', class_id: 'c1', title: '시작만 있는 과제', state: 'active', starts_at: monthAt(21) },
   ],
@@ -427,7 +450,10 @@ test('CALMONTH choosing 월 draws the grid, hides the week grid and renames the 
   assert.equal(nodes(h, 'week-calendar-grid')[0].hidden, true);
   assert.equal(nodes(h, 'week-timetable')[0].hidden, true);
   assert.equal(byRole(h, 'columnheader').map(node => node.textContent).join(''), '월화수목금토일');
-  assert.ok(byRole(h, 'row').length >= 6);
+  // One header row plus one row per Monday-to-Sunday week of the month (four in a February that starts on a Monday).
+  const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  const monthDays = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0).getDate();
+  assert.equal(byRole(h, 'row').length, 1 + Math.ceil(((monthStart.getDay() + 6) % 7 + monthDays) / 7));
   assert.ok(byRole(h, 'gridcell').length >= 28 && byRole(h, 'gridcell').length % 7 === 0);
   assert.ok(buttonByText(h, '이전 달') && buttonByText(h, '이번 달') && buttonByText(h, '다음 달'));
   assert.equal(buttonByText(h, '이전 주'), undefined);
@@ -464,7 +490,7 @@ test('CALMONTH month grid shows bars, chips and a +n개 더 line, with reading n
   const month = now.getMonth() + 1;
   const bars = withClass(h, 'tcal-bar');
   assert.ok(bars.length >= 2, 'the long assignment and the same-day assignment are bars');
-  assert.ok(bars.some(node => node['aria-label'] === '과제 긴 과제, ' + month + '월 3일 시작, ' + month + '월 14일 마감'));
+  assert.ok(bars.some(node => node['aria-label'] === '과제 긴 과제, ' + month + '월 3일 시작, ' + month + '월 ' + LONG_END + '일 마감'));
   assert.ok(bars.some(node => node['aria-label'] === '과제 같은 날 과제, ' + month + '월 8일 시작, ' + month + '월 8일 마감'));
   assert.equal(withClass(h, 'is-same-day').length, 1);
   assert.ok(bars.every(node => node.tagName === 'BUTTON'));
@@ -495,7 +521,7 @@ test('CALMONTH picking a day fills the side panel and 이 주 보기 goes to tha
   dayButton(h, keyOf(now.getFullYear(), now.getMonth(), 10)).onclick();
   const side2 = withClass(h, 'tcal-side')[0];
   const barLine = all(side2).find(node => node.className === 'tcal-side-bar-text');
-  assert.equal(barLine.textContent, '과제 긴 과제 · ' + month + '월 3일 시작 · ' + month + '월 14일 마감');
+  assert.equal(barLine.textContent, '과제 긴 과제 · ' + month + '월 3일 시작 · ' + month + '월 ' + LONG_END + '일 마감');
   assert.ok(all(side2).some(node => node.tagName === 'BUTTON' && node.textContent === '과제 열기'));
   await all(side2).find(node => node.tagName === 'BUTTON' && node.textContent === '이 주 보기').onclick();
   assert.equal(withClass(h, 'tcal-month-view')[0].hidden, true);

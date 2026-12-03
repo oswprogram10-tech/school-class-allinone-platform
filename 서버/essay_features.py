@@ -1012,7 +1012,7 @@ class EssayFeatureMixin:
         prompts=self._video_prompts(payload.get('prompts'))
         with self.connection() as db:
             self.role(db,actor,'teacher')
-            room=self.class_access(db,actor,class_id,'assign')
+            self.class_access(db,actor,class_id,'assign')
             activity_id=payload.get('id')
             now=stamp()
             if activity_id:

@@ -201,6 +201,20 @@ class TestVoteOperations(unittest.TestCase):
         restored_check = vote_ops.inspect_vote(cli_restore_target)
         self.assertTrue(restored_check['valid'])
 
+    def test_cli_restore_failure_exits_with_code_1(self):
+        import io
+        from unittest import mock
+        missing_backup = Path(self.temp_dir.name) / 'no_such_backup.sqlite3'
+        target = Path(self.temp_dir.name) / 'never_restored.sqlite3'
+        argv = ['vote_ops', 'restore', str(missing_backup), '--target', str(target)]
+        out = io.StringIO()
+        with mock.patch.object(sys, 'argv', argv), mock.patch('sys.stdout', out):
+            with self.assertRaises(SystemExit) as ctx:
+                vote_ops.main()
+        self.assertEqual(ctx.exception.code, 1)
+        self.assertIn('[오류] 작업 실패', out.getvalue())
+        self.assertFalse(target.exists())
+
 
 class TestVoteRuntimeAndService(unittest.TestCase):
     """Integration tests running the isolated child Node.js vote server."""

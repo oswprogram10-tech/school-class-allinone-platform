@@ -3,15 +3,9 @@ Handles /vote/*, /student, /student.html, /vote.html, and /교사용_프로그�
 Injects HMAC-signed teacher authorization headers to protect admin operations.
 """
 import http.client
-import json
-import os
 import select
-import socket
-import ssl
-import sys
 import threading
-import time
-from urllib.parse import urlsplit, quote
+from urllib.parse import urlsplit
 
 from . import classroom_tls, game_access
 
