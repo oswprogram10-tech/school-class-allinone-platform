@@ -107,6 +107,7 @@
 !cloud/marketplace_covers.py
 !cloud/marketplace_popular.py
 !cloud/marketplace_shared.py
+!cloud/marketplace_fit.py
 !cloud/class_materials.py
 !cloud/class_materials_routes.py
 !cloud/tasks_announcements.py
