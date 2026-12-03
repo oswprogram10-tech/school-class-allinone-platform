@@ -179,3 +179,26 @@ test('teacher page: assignments is not asked before the session answers', async 
   assert.equal(p.count('assignments'), 0);
   session.resolve(reply(401, { error: 'login' })); await settle();
 });
+
+test('student, session 401 although the early assignments call succeeded: a later form login does not use that early answer', async () => {
+  const p = page('student', {
+    session: () => reply(401, { error: 'login' }),
+    assignments: n => reply(200, rows(n === 1 ? 'stale-early' : 'after-login'))
+  });
+  await noUnhandled(async () => {
+    p.load(); await settle();
+    await vm.runInContext('acceptLogin(' + JSON.stringify(student) + ',null)', p.context);
+    assert.equal(p.count('assignments'), 2);
+    assert.deepEqual(p.list(), rows('after-login'));
+  });
+});
+
+test('student: the early answer is taken once even if refresh runs twice during start-up', async () => {
+  const session = deferred();
+  const p = page('student', { session: () => session.promise, assignments: n => reply(200, rows(n === 1 ? 'early' : 'fresh')) });
+  p.load(); await settle();
+  vm.runInContext('{const base=refresh; refresh=async function(){await base.apply(this,arguments); return base.apply(this,arguments);};}', p.context);
+  session.resolve(reply(200, student)); await settle();
+  assert.equal(p.count('assignments'), 2, 'early answer once, then one fresh request');
+  assert.deepEqual(p.list(), rows('fresh'));
+});
