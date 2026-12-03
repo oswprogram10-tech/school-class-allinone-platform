@@ -12,6 +12,7 @@ from .backup_snapshot import MODE as SNAPSHOT_MODE
 from .identity import IdentityError, _email_key
 from .backup_shared import (MAX_GET_CHUNK, MAX_IDS_PER_SET, MAX_QUERY_CHUNK, MAX_TASKS,
                             _external_module_row, _in_chunks)
+from . import core_store
 
 
 class BackupPlanMixin:
@@ -253,7 +254,7 @@ class BackupPlanMixin:
         self._teacher_uid(owner_id)
         # Authorization uses live data; backup content always uses the pinned reader.
         for ids in _in_chunks(class_ids, MAX_GET_CHUNK):
-            refs = [self.db.collection("classes").document(i) for i in ids]
+            refs = [core_store.class_doc(self.db, i) for i in ids]
             rows = list(self.db.get_all(refs))
             if len(rows) != len(ids) or any(not row.exists or (row.to_dict() or {}).get("owner_id") != owner_id
                                             for row in rows):

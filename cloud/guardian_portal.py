@@ -118,7 +118,7 @@ class GuardianPortalService:
 
         mapping_ref = self.db.collection("uidMappings").document(uid)
         link_ref = self.db.collection("guardianLinks").document(_link_id(uid, class_id, student_id))
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
         membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
         teacher_ref = self.db.collection("teachers").document(teacher_id)
@@ -273,7 +273,7 @@ class GuardianPortalService:
                    for value in (class_id, student_id, teacher_id)):
             raise IdentityError("초대 정보를 확인할 수 없습니다.", 400, "INVITE_INVALID")
         link_ref = self.db.collection("guardianLinks").document(_link_id(guardian["id"], class_id, student_id))
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
         member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
         teacher_ref = self.db.collection("teachers").document(teacher_id)
@@ -433,7 +433,7 @@ class GuardianPortalService:
             status = "revoked"
         now = _now()
         transaction = self.db.transaction()
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
         membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
         audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
@@ -783,7 +783,7 @@ class GuardianPortalService:
                 found_name = str(row.get("guardian_name") or "").strip()
             if row.get("status") not in {"pending", "active"}:
                 continue
-            class_snap = self.db.collection("classes").document(row.get("class_id", "")).get()
+            class_snap = core_store.class_doc(self.db, row.get("class_id", "")).get()
             student_snap = self.db.collection("students").document(row.get("student_id", "")).get()
             membership = self.db.collection("classMemberships").document(
                 str(row.get("class_id", "")) + "__" + str(row.get("student_id", ""))).get()

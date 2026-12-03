@@ -313,7 +313,7 @@ class IdentityService:
             row = member.to_dict() or {}
             if row.get("active") is not True or not isinstance(row.get("class_id"), str):
                 continue
-            room = self.db.collection("classes").document(row["class_id"]).get()
+            room = core_store.class_doc(self.db, row["class_id"]).get()
             if room.exists and (room.to_dict() or {}).get("active") is True:
                 active_membership = True
                 break
@@ -346,7 +346,7 @@ class IdentityService:
         teacher = self._teacher_profile(uid)
         if not isinstance(class_id, str) or not class_id or action not in {"read", "assign", "grade", "publish", "export", "analyze", "game", "vote"}:
             raise IdentityError("학급 또는 작업 권한을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
-        room_ref = self.db.collection("classes").document(class_id)
+        room_ref = core_store.class_doc(self.db, class_id)
         room_snap = room_ref.get()
         room = room_snap.to_dict() if room_snap.exists else None
         if not room or room.get("active") is not True:
@@ -372,7 +372,7 @@ class IdentityService:
             raise IdentityError("학급 접근 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
         member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
         member = member_ref.get()
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         if (not member.exists or (member.to_dict() or {}).get("active") is not True
                 or not room.exists or (room.to_dict() or {}).get("active") is not True):
             raise IdentityError("현재 학급의 학생 계정이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
@@ -580,7 +580,7 @@ class IdentityService:
         link = snap.to_dict() if snap.exists else None
         if not link or link.get("active") is not True or not isinstance(link.get("class_id"), str):
             raise IdentityError("반 로그인 링크가 멈췄거나 바뀌었습니다. 선생님께 새 링크를 받아 주세요.", 404, "CLASS_LINK_INVALID")
-        room_snap = self.db.collection("classes").document(link["class_id"]).get()
+        room_snap = core_store.class_doc(self.db, link["class_id"]).get()
         room = room_snap.to_dict() if room_snap.exists else None
         if not room or room.get("active") is not True or room.get("status") == "archived":
             raise IdentityError("반 로그인 링크가 멈췄거나 바뀌었습니다. 선생님께 새 링크를 받아 주세요.", 404, "CLASS_LINK_INVALID")

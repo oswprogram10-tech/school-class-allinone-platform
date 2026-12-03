@@ -261,7 +261,7 @@ class AccountSetupService:
             data = member.to_dict()
             if data.get("active") is not True:
                 continue
-            room = self.db.collection("classes").document(data["class_id"]).get()
+            room = core_store.class_doc(self.db, data["class_id"]).get()
             if not room.exists or room.to_dict().get("active") is not True:
                 continue
             record = room.to_dict(); count += 1
@@ -282,7 +282,7 @@ class AccountSetupService:
             for member in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
                 row = member.to_dict()
                 if row.get("active") is True:
-                    room = self.db.collection("classes").document(row["class_id"]).get()
+                    room = core_store.class_doc(self.db, row["class_id"]).get()
                     if room.exists and room.to_dict().get("active") is True:
                         owners.append(room.to_dict().get("owner_id"))
         if not owners:
@@ -292,7 +292,7 @@ class AccountSetupService:
     def require_class(self, class_id):
         if not isinstance(class_id, str) or not class_id or "/" in class_id:
             raise IdentityError("학급을 확인해 주세요.", 400, "INVALID_REQUEST")
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         if not room.exists or room.to_dict().get("active") is not True:
             raise IdentityError("학급을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
         self.require_owners([room.to_dict().get("owner_id")])

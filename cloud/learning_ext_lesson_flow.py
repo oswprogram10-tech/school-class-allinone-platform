@@ -12,6 +12,7 @@ from .assessment_data import _date
 from .learning_common import text as _text
 from .learning_common import created_at_sort_key as _created_at_sort_key
 from . import lesson_flows
+from . import core_store
 
 
 class LessonFlowMixin:
@@ -314,7 +315,7 @@ class LessonFlowMixin:
             if current.get("teacher_id") != teacher_id:
                 raise IdentityError("실행 기록을 찾을 수 없습니다.", 404,
                                     "LESSON_FLOW_RUN_NOT_FOUND")
-            self.db.collection("classes").document(class_id).get(transaction=t)
+            core_store.class_doc(self.db, class_id).get(transaction=t)
             status = current.get("status")
             if status == "completed":
                 claimed["run"] = current

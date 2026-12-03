@@ -91,5 +91,5 @@ class ClassRosterGuardMixin(ClassMemberGuardMixin):
         return class_id, room or {}
 
     def _class_name(self, class_id):
-        snap = self.db.collection("classes").document(class_id).get()
+        snap = core_store.class_doc(self.db, class_id).get()
         return (snap.to_dict() or {}).get("name", "") if snap.exists else ""

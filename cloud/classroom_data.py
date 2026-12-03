@@ -94,7 +94,7 @@ class ClassroomDataService:
         section = _text(payload.get("section", ""), "반", 30, False)
         class_id = _safe_id(migration_id, "이관 학급") if migration_id else uuid.uuid4().hex
         if migration_id:
-            previous = self.db.collection("classes").document(class_id).get()
+            previous = core_store.class_doc(self.db, class_id).get()
             if previous.exists:
                 current = previous.to_dict() or {}
                 if current.get("owner_id") != actor["id"] or current.get("migration_id") != migration_id:
@@ -124,7 +124,7 @@ class ClassroomDataService:
         if has_active_membership:
             document["school_id"] = verified_school_id
         batch = self.db.batch()
-        batch.create(self.db.collection("classes").document(class_id), document)
+        batch.create(core_store.class_doc(self.db, class_id), document)
         batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": actor["id"], "action": "create", "target_type": "class",
             "target_id": class_id, "details": {}, "created_at": created,
@@ -137,7 +137,7 @@ class ClassroomDataService:
         uid = self._teacher_uid(actor)
         self.identity._teacher_profile(uid)
         rows = {}
-        owner_query = self.db.collection("classes").where("owner_id", "==", actor["id"])
+        owner_query = core_store.class_collection(self.db).where("owner_id", "==", actor["id"])
         for snapshot in owner_query.stream():
             data = snapshot.to_dict() or {}
             if data.get("active") is True:
@@ -214,7 +214,7 @@ class ClassroomDataService:
                 or term not in {1, 2}):
             raise IdentityError("학교급·학년도·학년·학기를 확인해 주세요.", 400, "INVALID_ACADEMIC_PROFILE")
         from google.cloud.firestore import transactional
-        ref = self.db.collection("classes").document(class_id)
+        ref = core_store.class_doc(self.db, class_id)
         @transactional
         def save(tx):
             snap = ref.get(transaction=tx)
@@ -242,7 +242,7 @@ class ClassroomDataService:
         section = _text(payload.get("section", ""), "반", 30, False)
         grade = _text(payload.get("grade", ""), "학년", 30, False)
         from google.cloud.firestore import transactional
-        ref = self.db.collection("classes").document(class_id)
+        ref = core_store.class_doc(self.db, class_id)
         @transactional
         def save(tx):
             snap = ref.get(transaction=tx)

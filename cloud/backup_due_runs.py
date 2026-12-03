@@ -10,6 +10,7 @@ from datetime import timedelta
 from .identity import IdentityError, _timestamp
 from .backup_shared import (DEFAULT_OPERATOR_DEADLINE, POLICY_COLLECTION, RUN_COLLECTION,
                             RUN_COMPLETE, RUN_STALE, _LOGGER, _now)
+from . import core_store
 
 
 class BackupDueRunsMixin:
@@ -23,7 +24,7 @@ class BackupDueRunsMixin:
             raise IdentityError("수업 ID를 확인해 주세요.", 400, "BACKUP_REQUEST_INVALID")
         ref = self.db.collection("lessons").document(lesson_id)
         lesson = ref.get().to_dict() or {}
-        room = self.db.collection("classes").document(str(lesson.get("class_id") or "missing")).get().to_dict() or {}
+        room = core_store.class_doc(self.db, str(lesson.get("class_id") or "missing")).get().to_dict() or {}
         if lesson.get("teacher_id") != owner_id or room.get("owner_id") != owner_id:
             raise IdentityError("본인 수업의 백업만 진행할 수 있습니다.", 403, "BACKUP_ACCESS_DENIED")
         result = {"backup": lesson.get("backup_state", "not_created"),

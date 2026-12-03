@@ -196,7 +196,7 @@ class ClassroomToolkitService:
         if actor["role"] == "student":
             views = []
             for cid in self._student_class_ids(actor, class_id):
-                room_snap = self.db.collection("classes").document(cid).get()
+                room_snap = core_store.class_doc(self.db, cid).get()
                 views.append({
                     "class_id": cid,
                     "class_name": (room_snap.to_dict() or {}).get("name", "") if room_snap.exists else "",

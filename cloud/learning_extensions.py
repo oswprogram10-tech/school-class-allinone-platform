@@ -920,7 +920,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         if tx is not None:
             self.db.collection("teachers").document(actor["id"]).get(transaction=tx)
             self.db.collection("uidMappings").document(uid).get(transaction=tx)
-            room_snap = self.db.collection("classes").document(class_id).get(transaction=tx)
+            room_snap = core_store.class_doc(self.db, class_id).get(transaction=tx)
             room_data = room_snap.to_dict() if room_snap.exists else {}
             if (room_data.get("owner_id") != actor["id"] or room_data.get("active") is not True
                     or room_data.get("status") == "archived"):
@@ -1233,7 +1233,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             class_id = g.get("class_id")
             if not isinstance(class_id, str) or not class_id:
                 continue
-            room_snap = self.db.collection("classes").document(class_id).get()
+            room_snap = core_store.class_doc(self.db, class_id).get()
             room = room_snap.to_dict() if room_snap.exists else None
             if not room or room.get("active") is not True or room.get("status") == "archived":
                 continue
@@ -1350,7 +1350,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         if op not in {"status", "issue", "stop"}:
             raise IdentityError("요청 형식이 올바르지 않습니다.", 400, "INVALID_REQUEST")
         self._require_class_owner(actor, class_id)
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         links = self.db.collection("classSigninLinks")
         now = datetime.now(timezone.utc)
 
@@ -1400,7 +1400,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             raise IdentityError("입장 카드 설정을 확인해 주세요.", 400, "INVALID_REQUEST")
 
         lesson_id = uuid.uuid4().hex
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
 
         @self.identity._transactional
         def persist(tx):
@@ -1485,7 +1485,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                         "backup_run_id": lesson.get("backup_run_id"),
                         "backup_error": lesson.get("backup_error"),
                         "backup_pending": lesson.get("backup_pending") is True}
-            class_ref = self.db.collection("classes").document(class_id)
+            class_ref = core_store.class_doc(self.db, class_id)
             room = class_ref.get(transaction=tx).to_dict() or {}
             tokens = [s for s in self.db.collection("lessonEntryTokens").where("lesson_id", "==", lesson_id)
                       .stream(transaction=tx) if (s.to_dict() or {}).get("consumed") is not True]
@@ -1569,7 +1569,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             class_id = m_doc.get("class_id")
             if not class_id:
                 continue
-            c_snap = self.db.collection("classes").document(class_id).get()
+            c_snap = core_store.class_doc(self.db, class_id).get()
             if c_snap.exists:
                 c_doc = c_snap.to_dict() or {}
                 if c_doc.get("active") is True and c_doc.get("status") == "active":
@@ -1579,7 +1579,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
 
     def get_archived_classes(self, actor):
         teacher_id = self._teacher(actor)
-        query = self.db.collection("classes").where("owner_id", "==", teacher_id).stream()
+        query = core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream()
         results = []
         for snap in query:
             doc = snap.to_dict() or {}
@@ -1601,7 +1601,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                      .where("grader_id", "==", teacher_id).where("confirmed", "==", True).limit(1).stream())
         if not graded:
             # A co-teacher may do the grading for a class this teacher owns; do not lock the analysis then.
-            for room in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+            for room in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
                 if (room.to_dict() or {}).get("active") is not True:
                     continue
                 for grant in self.db.collection("classTeacherGrants").where("class_id", "==", room.id).stream():
@@ -1631,7 +1631,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
     def archive_class(self, actor, payload):
         teacher_id = self._teacher(actor)
         class_id = _safe_id(payload.get("class_id"), "학급")
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         snap = class_ref.get()
         if not snap.exists:
             raise IdentityError("학급을 찾을 수 없습니다.", 404, "CLASS_NOT_FOUND")
@@ -1716,7 +1716,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             raise IdentityError("요청 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
         body = _text(payload.get("body"), "요청 내용", 2000)
 
-        c_snap = self.db.collection("classes").document(class_id).get()
+        c_snap = core_store.class_doc(self.db, class_id).get()
         c_doc = c_snap.to_dict() or {}
         teacher_id = c_doc.get("owner_id")
         if not teacher_id:
@@ -1887,7 +1887,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             assignment, _ = self.assessment._authorize_teacher_assignment(actor, assignment_id, "grade", tx=t)
             # Track authorization records so revocation competes with the commit.
             self.db.collection("teachers").document(teacher_id).get(transaction=t)
-            self.db.collection("classes").document(assignment["class_id"]).get(transaction=t)
+            core_store.class_doc(self.db, assignment["class_id"]).get(transaction=t)
             self.db.collection("classTeacherGrants").document(f"{assignment['class_id']}__{teacher_id}").get(transaction=t)
             self.assessment._authorize_teacher_assignment(actor, assignment_id, "grade", tx=t)
             snap = receipt_ref.get(transaction=t)

@@ -24,6 +24,7 @@ from .identity import IdentityError, _email_key, _timestamp
 from .learning_common import iso as _iso
 from .learning_common import safe_id as _safe_id
 from .learning_common import text as _text
+from . import core_store
 
 CHECKINS = "wellbeingCheckins"
 CASES = "wellbeingCases"
@@ -164,7 +165,7 @@ class WellbeingService(ClassMemberGuardMixin):
         return profile["uid"]
 
     def _class_doc(self, class_id):
-        snap = self.db.collection("classes").document(class_id).get()
+        snap = core_store.class_doc(self.db, class_id).get()
         return snap.to_dict() if snap.exists else None
 
     def _class_ready(self, class_id, class_row=None):
@@ -492,7 +493,7 @@ class WellbeingService(ClassMemberGuardMixin):
         teacher_id = actor["id"]
         self._teacher_uid(actor)
         result = {}
-        for snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+        for snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
             row = snap.to_dict() or {}
             if row.get("active") is True and row.get("status") != "archived":
                 result[snap.id] = {"class_id": snap.id, "name": row.get("name", "학급"), "role": "owner"}

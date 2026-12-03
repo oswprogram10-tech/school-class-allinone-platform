@@ -12,6 +12,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 KST = timezone(timedelta(hours=9), "Asia/Seoul")
@@ -317,7 +318,7 @@ class NotificationService:
     def _active_student_member(self, class_id, student_id):
         if not isinstance(class_id, str) or not class_id or not isinstance(student_id, str) or not student_id:
             return False
-        classroom = self.db.collection("classes").document(class_id).get()
+        classroom = core_store.class_doc(self.db, class_id).get()
         if not classroom.exists or (classroom.to_dict() or {}).get("active") is not True:
             return False
         membership = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()

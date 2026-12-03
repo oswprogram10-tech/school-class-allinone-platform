@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 
 # A13 paper-card scan. The QR carries only an opaque, single-use student token.
@@ -222,7 +223,7 @@ class PaperCardScanMixin:
             if current.get("id") != session["id"]:
                 raise IdentityError("종이 카드 수업 세션을 찾을 수 없습니다.", 404,
                                     "PAPER_CARD_SESSION_NOT_FOUND")
-            self.db.collection("classes").document(current.get("class_id")).get(transaction=t)
+            core_store.class_doc(self.db, current.get("class_id")).get(transaction=t)
             index_snap = index_ref.get(transaction=t)
             index = index_snap.to_dict() if index_snap.exists else {}
             if not index:

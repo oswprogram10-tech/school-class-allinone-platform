@@ -677,7 +677,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         teacher_id = self._teacher(actor)
         self._teacher_uid(actor)
         class_id = _text(payload.get("class_id"), "학급 ID", 64)
-        c_snap = self.db.collection("classes").document(class_id).get()
+        c_snap = core_store.class_doc(self.db, class_id).get()
         if not c_snap.exists or c_snap.to_dict().get("owner_id") != teacher_id:
             raise IdentityError("본인의 학급에 대해서만 보존 정책을 설정할 수 있습니다.", 403, "ACCESS_DENIED")
 
@@ -967,7 +967,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
     def execute_retention_deletion(self, actor, payload):
         teacher_id = self._teacher(actor)
         class_id = _text(payload.get("class_id"), "학급 ID", 64)
-        c_snap = self.db.collection("classes").document(class_id).get()
+        c_snap = core_store.class_doc(self.db, class_id).get()
         if not c_snap.exists or c_snap.to_dict().get("owner_id") != teacher_id:
             raise IdentityError("본인의 학급에 대해서만 삭제를 실행할 수 있습니다.", 403, "ACCESS_DENIED")
 

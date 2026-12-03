@@ -26,6 +26,7 @@ from .game_service import REMOVED_ENGINE_GAME_IDS
 from .identity import IdentityError
 from .inquiry_file_validation import InquiryFileValidationMixin
 from .jigsaw_inquiry import JigsawInquiryMixin, _clean_text_jigsaw
+from . import core_store
 
 
 GROUP_COLORS = [
@@ -197,9 +198,9 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     # --------------------------------------------------------------------------
     def list_teacher_classes(self, actor: Dict[str, Any]) -> List[Dict[str, Any]]:
         self._teacher_uid(actor)
-        classes_ref = list(self.db.collection("classes").where("owner_id", "==", actor["id"]).stream())
+        classes_ref = list(core_store.class_collection(self.db).where("owner_id", "==", actor["id"]).stream())
         if not classes_ref:
-            classes_ref = list(self.db.collection("classes").where("teacher_id", "==", actor["id"]).stream())
+            classes_ref = list(core_store.class_collection(self.db).where("teacher_id", "==", actor["id"]).stream())
         results = []
         for c_snap in classes_ref:
             c = c_snap.to_dict()
@@ -398,7 +399,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             class_id = act.get("class_id")
             if not class_id:
                 continue
-            class_doc = self.db.collection("classes").document(class_id).get()
+            class_doc = core_store.class_doc(self.db, class_id).get()
             if not class_doc.exists:
                 continue
             class_data = class_doc.to_dict() or {}

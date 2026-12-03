@@ -413,7 +413,7 @@ class GameContentService:
         attempt_ref = self.db.collection("gameContentAttempts").document(attempt_id)
         contribution_ref = progress_ref
         member_ref = self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}")
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         room_snap_ref = room_ref
         transaction = self.db.transaction()
         answer_grade = {"is_correct": bool(grade.get("is_correct")), "score": int(grade.get("score", 0)),

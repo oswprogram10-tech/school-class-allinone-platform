@@ -106,7 +106,7 @@ class CoreStoreTests(unittest.TestCase):
 
 # Collections whose inline ``.collection("<name>")`` calls have all been moved to core_store.
 # Add a name here when its last inline call is converted, so the names do not scatter again.
-CONVERTED_COLLECTIONS = ("auditLogs",)
+CONVERTED_COLLECTIONS = ("auditLogs", "classes")
 
 
 def cloud_modules():

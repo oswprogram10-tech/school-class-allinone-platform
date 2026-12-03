@@ -10,6 +10,7 @@ from datetime import date, datetime, timezone
 
 from .identity import IdentityError, grant_is_active
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 
 # A03 weekly timetable and dated activity schedules.
@@ -95,7 +96,7 @@ class ClassScheduleMixin:
         teacher_id = self._teacher(actor)
         uid = self._teacher_uid(actor)
         found = {}
-        for snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+        for snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
             room = snap.to_dict() or {}
             if room.get("active") is True and room.get("status") != "archived":
                 found[snap.id] = room
@@ -123,7 +124,7 @@ class ClassScheduleMixin:
             class_id = member.get("class_id")
             if not class_id or class_id in found:
                 continue
-            room_snap = self.db.collection("classes").document(class_id).get()
+            room_snap = core_store.class_doc(self.db, class_id).get()
             room = room_snap.to_dict() if room_snap.exists else None
             if room and room.get("active") is True and room.get("status") == "active":
                 self.identity.authorize_student_class(student_id, class_id)
@@ -142,7 +143,7 @@ class ClassScheduleMixin:
                     self._teacher(actor)
                     self.identity.authorize_teacher_class(
                         self._teacher_uid(actor), class_id, action="read")
-                rooms = {class_id: rooms.get(class_id) or self.db.collection("classes").document(class_id).get().to_dict()}
+                rooms = {class_id: rooms.get(class_id) or core_store.class_doc(self.db, class_id).get().to_dict()}
         elif role == "student":
             rooms = self._schedule_student_classes(actor)
             if class_id:

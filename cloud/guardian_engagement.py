@@ -178,7 +178,7 @@ class GuardianEngagementService:
         """
         class_id = _id(link.get("class_id"), "학급")
         teacher_id = _id(link.get("teacher_id"), "교사")
-        room_snap = self.db.collection("classes").document(class_id).get()
+        room_snap = core_store.class_doc(self.db, class_id).get()
         room = room_snap.to_dict() if room_snap.exists else None
         if (not room or room.get("active") is not True
                 or room.get("owner_id") != teacher_id):
@@ -928,7 +928,7 @@ class GuardianEngagementService:
                 continue
             student = self.db.collection("students").document(link["student_id"]).get()
             student_row = student.to_dict() if student.exists else {}
-            class_snap = self.db.collection("classes").document(link["class_id"]).get()
+            class_snap = core_store.class_doc(self.db, link["class_id"]).get()
             class_row = class_snap.to_dict() if class_snap.exists else {}
             notices = []
             for notice_snap in self.db.collection("guardianNotices").where(

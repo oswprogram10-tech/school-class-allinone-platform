@@ -16,6 +16,7 @@ from .backup_shared import (MAX_ACTIVE_RESTORE_DOCUMENTS, MAX_ACTIVE_RESTORE_MED
                             RESTORE_LOCK_COLLECTION, RESTORE_OPERATION_COLLECTION,
                             RESTORE_OPERATION_ID_RE, RESTORE_STATE_COLLECTIONS, RUN_COLLECTION,
                             RUN_COMPLETE, _now)
+from . import core_store
 
 
 class BackupRestoreMixin:
@@ -361,7 +362,7 @@ class BackupRestoreMixin:
 
         def class_ok(class_id):
             if class_id not in cache:
-                snap = self.db.collection("classes").document(class_id).get()
+                snap = core_store.class_doc(self.db, class_id).get()
                 cache[class_id] = bool(snap.exists and (snap.to_dict() or {}).get("owner_id") == owner_id)
             return cache[class_id]
         return class_ok
