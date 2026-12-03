@@ -185,7 +185,7 @@ class RequestConcurrencyTests(unittest.TestCase):
                     "template": {"serviceAccount": firebase_deploy.RUNTIME, "maxInstanceRequestConcurrency": 80,
                         "timeout": "3600s", "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
                         "containers": [{"image": image, "ports": [{"containerPort": 8080}], "env": env,
-                            "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": False},
+                            "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": True},
                             "startupProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 3, "failureThreshold": 20}}]}}
         self.assertEqual(body, expected)
 

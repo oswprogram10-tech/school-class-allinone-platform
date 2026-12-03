@@ -494,3 +494,67 @@ test('a second play() during the landing first clears the timers and listeners o
   assert.doesNotThrow(() => run(8000));
   void second;
 });
+
+// ---- the 10s limit must not outlive a login whose post-login step failed (plan 1-4b) ----
+// onsubmit's catch (after the teacher login itself succeeded) does: introState.cancelled=true; TeacherMeadow.cancel(); loginIntro=null.
+test('login intro limit: after a failed post-login step the 10s timer must not cancel the meadow again', async () => {
+  const { limitTeacherIntro, timers, run, meadowCalls } = loadIntroLimit();
+  const state = { cancelled: false };
+  const intro = limitTeacherIntro(new Promise(() => {}), state, {});
+  assert.equal(timers.filter(t => !t.done).length, 1, 'the limit timer is armed');
+  // what the catch path does
+  state.cancelled = true;
+  meadowCalls.push('cancel');
+  intro.stop?.();
+  run();
+  await settle();
+  assert.deepEqual(meadowCalls, ['cancel'], 'only the failure handling cancelled; the stale timer stays quiet');
+  assert.equal(timers.filter(t => !t.done).length, 0, 'no live timer is left');
+});
+
+test('login intro limit: a stale timer of a failed login must not tear down the next login scene (real teacher-meadow.js)', async () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  const limit = /const TEACHER_LOGIN_INTRO_LIMIT_MS=(\d+);/.exec(essay);
+  const fn = /function limitTeacherIntro\([\s\S]*?\r?\n\}\r?\n/.exec(essay);
+  const { meadow, world, timers: meadowTimers, run: runMeadow, body } = await load({ asyncScene: true });
+  const limitTimers = [];
+  const context = {
+    Promise,
+    setTimeout: (f, ms) => { const t = { f, ms, done: false }; limitTimers.push(t); return t; },
+    clearTimeout: t => { if (t) t.done = true; },
+    TeacherMeadow: meadow,
+  };
+  vm.runInNewContext(`const TEACHER_LOGIN_INTRO_LIMIT_MS=${limit[1]};${fn[0]};this.limitTeacherIntro=limitTeacherIntro;`, context);
+  // first login: intro starts, the post-login step then fails (catch path)
+  const state1 = { cancelled: false };
+  meadow.prepare();
+  await settle();
+  const intro1 = context.limitTeacherIntro(new Promise(() => {}), state1, {});
+  state1.cancelled = true;
+  meadow.cancel();
+  intro1.stop?.();
+  await settle();
+  // second login: a new scene is prepared and played
+  meadow.prepare();
+  await settle();
+  const handle = meadow.play();
+  const reveal = track(handle.reveal);
+  await settle();
+  runMeadow(1000);
+  await settle();
+  assert.ok(world.landing, 'second landing started');
+  const canvas = body.children[body.children.length - 1];
+  const before = { mode: meadow.mode, scene: meadow.world !== null, intro: canvas.classList.contains('is-intro') };
+  // the old 10s timer fires (if it was left alive)
+  for (const t of limitTimers.filter(t => !t.done)) { t.done = true; t.f(); }
+  await settle();
+  assert.deepEqual({ mode: meadow.mode, scene: meadow.world !== null, intro: canvas.classList.contains('is-intro') }, before, 'the second login scene is untouched');
+  assert.equal(world.landing !== null, true, 'the second landing is still running');
+  assert.equal(reveal.settled, false, 'the second reveal was not released by the stale timer');
+});
+
+test('essay.js login: the failure path stops the 10s limit before dropping the intro', () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  assert.match(essay, /TeacherMeadow\.cancel\(\);loginIntro\?\.stop\?\.\(\);loginIntro=null;leaf\?\.close\(\);showError\(error\);\}\};/);
+  assert.match(essay, /leaf,stop:\(\)=>clearTimeout\(timer\)\};/);
+});

@@ -1074,52 +1074,7 @@ class AssessmentDataService:
         body, structured_answer, q_type, q_config, submit = self._prepare_answer_body(
             payload, problem, student_id, assignment_id)
 
-        now = datetime.now(timezone.utc)
-        judge = offline["effective_at"] if offline is not None else now
-        if assignment.get("status") not in {"published", "active", "closed"}:
-            raise IdentityError("마감되었거나 비활성 상태인 과제입니다.", 403, "ASSIGNMENT_NOT_ACTIVE")
-
-        starts_at = assignment.get("starts_at")
-        if starts_at:
-            s_dt = datetime.fromisoformat(starts_at) if isinstance(starts_at, str) else starts_at
-            if s_dt.tzinfo is None:
-                s_dt = s_dt.replace(tzinfo=timezone.utc)
-            if judge < s_dt:
-                raise IdentityError("아직 제출 기간이 아닙니다.", 409, "NOT_STARTED")
-
-        ex_snap = self.db.collection("assignmentExceptions").document(f"{assignment_id}__{student_id}").get()
-        ex = ex_snap.to_dict() if ex_snap.exists else None
-
-        if assignment.get("status") == "closed":
-            if offline is not None:
-                # A closed assignment still accepts a device-frozen submission
-                # made before its deadline, whether or not a student exception
-                # exists. The web path below keeps its original behavior.
-                closed_due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
-                closed_dt = None
-                if closed_due:
-                    closed_dt = datetime.fromisoformat(closed_due) if isinstance(closed_due, str) else closed_due
-                    if closed_dt.tzinfo is None:
-                        closed_dt = closed_dt.replace(tzinfo=timezone.utc)
-                if not (closed_dt and judge < closed_dt):
-                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
-            else:
-                ex_due_dt = None
-                if ex and ex.get("due_at"):
-                    ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
-                    if ex_due_dt.tzinfo is None:
-                        ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
-                if not (ex_due_dt and judge < ex_due_dt):
-                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
-
-        due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
-        d_dt = None
-        if due:
-            d_dt = datetime.fromisoformat(due) if isinstance(due, str) else due
-            if d_dt.tzinfo is None:
-                d_dt = d_dt.replace(tzinfo=timezone.utc)
-            if judge > d_dt and not assignment.get("allow_late") and not (ex and ex.get("allow_resubmission")):
-                raise IdentityError("마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.", 409, "DEADLINE_EXCEEDED")
+        now, d_dt = self._answer_submit_window(assignment, assignment_id, student_id, offline)
 
         ans_id = f"{assignment_id}__{student_id}"
         ans_ref = self.db.collection("answers").document(ans_id)
@@ -1299,6 +1254,61 @@ class AssessmentDataService:
             result_holder["response"] = response
 
         persist(transaction)
+        self._attach_answer_media(payload, assignment_id, student_id, result_holder)
+        return result_holder["response"]
+
+    def _answer_submit_window(self, assignment, assignment_id, student_id, offline):
+        """Check status, start time, exception and deadline; return (now, d_dt)."""
+        now = datetime.now(timezone.utc)
+        judge = offline["effective_at"] if offline is not None else now
+        if assignment.get("status") not in {"published", "active", "closed"}:
+            raise IdentityError("마감되었거나 비활성 상태인 과제입니다.", 403, "ASSIGNMENT_NOT_ACTIVE")
+
+        starts_at = assignment.get("starts_at")
+        if starts_at:
+            s_dt = datetime.fromisoformat(starts_at) if isinstance(starts_at, str) else starts_at
+            if s_dt.tzinfo is None:
+                s_dt = s_dt.replace(tzinfo=timezone.utc)
+            if judge < s_dt:
+                raise IdentityError("아직 제출 기간이 아닙니다.", 409, "NOT_STARTED")
+
+        ex_snap = self.db.collection("assignmentExceptions").document(f"{assignment_id}__{student_id}").get()
+        ex = ex_snap.to_dict() if ex_snap.exists else None
+
+        if assignment.get("status") == "closed":
+            if offline is not None:
+                # A closed assignment still accepts a device-frozen submission
+                # made before its deadline, whether or not a student exception
+                # exists. The web path below keeps its original behavior.
+                closed_due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+                closed_dt = None
+                if closed_due:
+                    closed_dt = datetime.fromisoformat(closed_due) if isinstance(closed_due, str) else closed_due
+                    if closed_dt.tzinfo is None:
+                        closed_dt = closed_dt.replace(tzinfo=timezone.utc)
+                if not (closed_dt and judge < closed_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+            else:
+                ex_due_dt = None
+                if ex and ex.get("due_at"):
+                    ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
+                    if ex_due_dt.tzinfo is None:
+                        ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
+                if not (ex_due_dt and judge < ex_due_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+
+        due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+        d_dt = None
+        if due:
+            d_dt = datetime.fromisoformat(due) if isinstance(due, str) else due
+            if d_dt.tzinfo is None:
+                d_dt = d_dt.replace(tzinfo=timezone.utc)
+            if judge > d_dt and not assignment.get("allow_late") and not (ex and ex.get("allow_resubmission")):
+                raise IdentityError("마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.", 409, "DEADLINE_EXCEEDED")
+        return now, d_dt
+
+    def _attach_answer_media(self, payload, assignment_id, student_id, result_holder):
+        """Link uploaded media to the saved answer version."""
         media_ids = payload.get("media_ids")
         if isinstance(media_ids, list) and media_ids:
             created_vid = result_holder.get("vid")
@@ -1312,7 +1322,6 @@ class AssessmentDataService:
                         })
                         if not m.get("answer_version_id"):
                             self.db.collection("answerMedia").document(mid).update({"answer_version_id": created_vid})
-        return result_holder["response"]
 
     def submit_proxy_answer(self, actor, payload):
         teacher_id = self._teacher(actor)

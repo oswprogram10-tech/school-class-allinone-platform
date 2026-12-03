@@ -12,11 +12,9 @@ state, inside an atomic transaction that enforces optimistic concurrency on
 ``revision``. Students receive only the viewable timer/focus subset.
 """
 import copy
-import json
 
 from .identity import IdentityError, _timestamp
 
-TIMER_STATES = {"idle", "running", "paused"}
 FOCUS_ACTIONS = {"publish", "clear"}
 BOARD_ACTIONS = {"save", "clear"}
 PICKER_ACTIONS = {"exclude", "include", "reset", "record"}

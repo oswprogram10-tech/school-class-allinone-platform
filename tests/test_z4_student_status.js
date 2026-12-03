@@ -9,6 +9,8 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').split('\r\n').join('\n');
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
 const extra = read('학생용_프로그램/essay-extra.js');
 const css = read('학생용_프로그램/essay.css');
 
@@ -130,11 +132,11 @@ test('studentStatusRows: attention sort is help desc, missing desc, number', () 
 });
 
 test('dashboard wiring: 06 card sits before 05, student ids are kept, no score in the card', () => {
-  assert.ok(essay.indexOf("'06 · 학생'") > essay.indexOf("'04 · 설정'"));
-  assert.ok(essay.indexOf("'06 · 학생'") < essay.indexOf("'05 · 바로가기'"));
-  assert.match(essay, /studentId:request\.student_id\|\|''/);
-  assert.match(essay, /renderReadiness\(\);renderStudents\(\);renderFeatures\(\);/);
-  const body = essay.slice(essay.indexOf('function renderStudents()'), essay.indexOf('function renderFeatures()'));
+  assert.ok(dashboard.indexOf("'06 · 학생'") > dashboard.indexOf("'04 · 설정'"));
+  assert.ok(dashboard.indexOf("'06 · 학생'") < dashboard.indexOf("'05 · 바로가기'"));
+  assert.match(dashboard, /studentId:request\.student_id\|\|''/);
+  assert.match(dashboard, /renderReadiness\(\);renderStudents\(\);renderFeatures\(\);/);
+  const body = dashboard.slice(dashboard.indexOf('function renderStudents()'), dashboard.indexOf('function renderFeatures()'));
   assert.ok(!/score|level|answer/.test(body));
 });
 

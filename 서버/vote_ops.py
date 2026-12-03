@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import sqlite3
+import sys
 
 SERVER_DIR = Path(__file__).resolve().parent
 DEFAULT_VOTE_DB = SERVER_DIR / 'data' / 'vote.sqlite3'

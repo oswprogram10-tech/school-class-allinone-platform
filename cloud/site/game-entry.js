@@ -7,7 +7,6 @@
  const activityId=getParam('activity_id');
  let groupName=getParam('group');
  history.replaceState(null,'',location.pathname+location.search);
- const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);
  const note=text=>document.getElementById('notice').textContent=text;
  const loginHelp=document.getElementById('qr-help'),join=document.getElementById('join');
  async function api(path,data){const response=await fetch('/api/'+path,data===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let value;try{value=await response.json();}catch{value={};}if(!response.ok)throw Error(value.error||'입장하지 못했습니다.');return value;}
@@ -26,17 +25,6 @@
    const target=new URL('/game-content-student.html',location.origin);
    target.searchParams.set('game_id',id);target.searchParams.set('class_id',classId);
    location.replace(target.pathname+target.search);return;
-  }
-  if(engines.has(id)){
-   const ticket=await api('games/'+encodeURIComponent(id)+'/engine-ticket',{class_id:classId});
-   const url=new URL(ticket.launch_url);if(url.protocol!=='https:'&&!(location.hostname==='127.0.0.1'&&url.hostname==='127.0.0.1'))throw Error('안전한 게임 실행 주소가 아닙니다.');
-   const native=new URLSearchParams();for(const key of ['room','code','group','pin']){const val=getParam(key);if(val)native.set(key,val);}
-   if(groupName)native.set('group',groupName);
-   native.set('code',code);
-   native.set('room',code);
-   const form=document.createElement('form');form.method='POST';form.action=url.href;
-   for(const [name,value]of Object.entries({token:ticket.token,native_query:native.toString()})){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input);}
-   document.body.append(form);form.submit();return;
   }
   if(selected?.runtime_type==='server'){
    const ticketRes=await api('games/server-sessions/ticket',{game_id:id,class_id:classId,room_code:code,version:selected.version});
