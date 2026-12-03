@@ -586,6 +586,37 @@ def _games_many(db):
     _game(db, "gm-live", "completed", LIVE, students=("s-2",))
 
 
+def _distinct_counts(db):
+    """Every count a deletion step returns differs from the others (1..8), so swapped returns show."""
+    _base(db)
+    _answer(db, "an-1", "a-1", "s-1", [("v-1a", EXPIRED_1), ("v-1b", EXPIRED_2)])           # 1 answer
+    _grading(db, "g-1", "v-1a", [("r-1", 3)])                                                # 2 gradings
+    _grading(db, "g-2", "v-1b", [("r-2", 1)])
+    _media(db, "m-1", "a-1", "s-1", "v-1a", ["v-1a"], ["tr-1a", "tr-1b"])                    # 3 media,
+    _media(db, "m-2", "a-1", "s-1", "v-1b", ["v-1b"], ["tr-2"])                              # 4 transcripts
+    _media(db, "m-3", "a-1", "s-1", "v-1b", ["v-1b"], ["tr-3"])
+    sessions = ["gd-1", "gd-2", "gd-3", "gd-4", "gd-5"]                                       # 5 sessions
+    for session_id in sessions:
+        _game(db, session_id, "completed", "2029-10-01T00:00:00Z")
+    participants = [("gd-1", "s-1"), ("gd-1", "s-2")] + [(sid, "s-1") for sid in sessions[1:]]  # 6
+    for session_id, student_id in participants:
+        db.execute("INSERT INTO game_content_participants VALUES (?,?,?)", (session_id, student_id, T0))
+    progress = [("gd-1", "s-1", "q-1"), ("gd-1", "s-1", "q-2"), ("gd-1", "s-2", "q-1")] + [
+        (sid, "s-1", "q-1") for sid in sessions[1:]]                                         # 7
+    for session_id, student_id, problem_id in progress:
+        db.execute("INSERT INTO game_content_progress(session_id,set_id,class_id,teacher_id,student_id,"
+                   "problem_id,question_type,subject,attempts,solved,score,max_score,updated_at) "
+                   "VALUES (?,'gs-1','c-1','t-a',?,?,'short_answer','과학',1,1,1,1,?)",
+                   (session_id, student_id, problem_id, T0))
+    attempts = [("gd-1", "s-1", "q-1", 1), ("gd-1", "s-1", "q-1", 2), ("gd-1", "s-1", "q-2", 1),
+                ("gd-1", "s-2", "q-1", 1)] + [(sid, "s-1", "q-1", 1) for sid in sessions[1:]]   # 8
+    for number, (session_id, student_id, problem_id, attempt) in enumerate(attempts):
+        db.execute("INSERT INTO game_content_attempts(id,session_id,set_id,class_id,student_id,problem_id,"
+                   "request_id,fingerprint,score,max_score,is_correct,attempt_number,result_json,created_at) "
+                   "VALUES (?,?,'gs-1','c-1',?,?,?,'fp',1,1,1,?,'{}',?)",
+                   (f"atd-{number}", session_id, student_id, problem_id, f"req-{number}", attempt, T0))
+
+
 WORLDS = {
     "rich": _rich,
     "rich_legacy": lambda db: _rich(db, legacy=True),
@@ -595,6 +626,7 @@ WORLDS = {
     "nothing": _base,
     "pending": lambda db: _base(db, policy="pending_second_approval"),
     "inactive_approver": lambda db: _base(db, approver="t-d"),
+    "distinct_counts": _distinct_counts,
 }
 
 _TEMPLATES = {}
@@ -823,6 +855,7 @@ def CASES():
         _case("ok_approver_by_login", "rich", "t-a", _pay(approver="teacher-b")),
         _case("ok_approver_alias_key", "nothing", "t-a", _pay(approver_2_id=_DROP, approver_2="t-b")),
         _case("ok_class_id_padded", "nothing", "t-a", _pay(class_id="  c-1  ")),
+        _case("ok_distinct_counts", "distinct_counts", "t-a", _pay()),
         # input and permission checks
         _case("e_missing_class_id", "nothing", "t-a", {}),
         _case("e_class_id_not_text", "nothing", "t-a", _pay(class_id=101)),

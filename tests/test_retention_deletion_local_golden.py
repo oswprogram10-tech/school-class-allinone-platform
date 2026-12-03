@@ -36,7 +36,13 @@ class RetentionDeletionLocalGoldenTests(unittest.TestCase):
         self.assertEqual(outcomes["e_legacy_transcripts_other_error"]["error"]["type"], "DatabaseError")
         self.assertEqual([status for status, _ in statuses], [400, 400, 400, 400, 403, 403, 403, 403, 500])
         executed = [name for name, o in outcomes.items() if "result" in o]
-        self.assertEqual(len(executed), 9)
+        self.assertEqual(len(executed), 10)
+        # Each deletion step returns counts that all differ, so a swapped return order shows.
+        distinct = outcomes["ok_distinct_counts"]["result"]
+        self.assertEqual([distinct[key] for key in (
+            "deleted_answers_count", "deleted_gradings_count", "deleted_media_count", "deleted_transcripts_count",
+            "deleted_game_content_sessions_count", "deleted_game_content_participants_count",
+            "deleted_game_content_progress_count", "deleted_game_content_attempts_count")], [1, 2, 3, 4, 5, 6, 7, 8])
         for case in self.fixture["cases"]:
             record = self.expected(case)
             events = record["events"]
