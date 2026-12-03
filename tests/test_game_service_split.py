@@ -67,6 +67,7 @@ SPLIT_MODULES = (
     ("cloud/game_service_packages.py", "GamePackagesMixin"),
     ("cloud/game_service_shares.py", "GameSharesMixin"),
     ("cloud/game_service_submissions.py", "GameSubmissionsMixin"),
+    ("cloud/game_service_installs.py", "GameInstallsMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
@@ -132,7 +133,8 @@ SERVICE_METHOD_KINDS = {
 PATCHED_GLOBAL_READERS = {
     "check_rate_limit": ("join_room",),
     "_sdk_utcnow": ("check_sdk_pair", "save_sdk_progress", "save_sdk_result"),
-    "APPROVED_CATALOG": ("get_catalog", "inspect_package", "_approved_catalog_by_hash"),
+    "APPROVED_CATALOG": ("get_catalog", "inspect_package", "_approved_catalog_by_hash",
+                         "install_module"),
 }
 
 
@@ -268,6 +270,15 @@ class GameServicePatchHelperTests(unittest.TestCase):
             for method in readers:
                 with self.subTest(name=name, method=method, state="stopped"):
                     self.assertIs(getattr(GameService, method).__globals__[name], originals[method])
+
+    def test_patch_helper_rejects_a_name_no_module_binds(self):
+        # mock.patch.object(gs, "typo") raises; the helper must not turn a typo into a silent no-op.
+        try:
+            from game_service_patch import patch_game_global
+        except ImportError:
+            from tests.game_service_patch import patch_game_global
+        with self.assertRaises(AttributeError):
+            patch_game_global("no_such_game_service_name")
 
 
 if __name__ == "__main__":
