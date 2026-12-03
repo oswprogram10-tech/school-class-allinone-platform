@@ -699,7 +699,7 @@ class WellbeingSurfaceTests(unittest.TestCase):
 
     def test_ui_and_guardian_page_show_teacher_authored_summary_and_no_raw_records(self):
         ui = (ROOT / "cloud" / "site" / "cloud-wellbeing-ui.js").read_text(encoding="utf-8")
-        guardian = (ROOT / "cloud" / "site" / "guardian.js").read_text(encoding="utf-8")
+        guardian = "".join(path.read_text(encoding="utf-8") for path in sorted((ROOT / "cloud" / "site").glob("guardian*.js")))
         self.assertIn("자동 위험 감지", ui)
         self.assertIn("다음 웰빙 접속 때", ui)
         self.assertNotIn("자동으로 삭제", ui)

@@ -3336,13 +3336,12 @@ function weeklyCalendarDate(value) {
   const date = value instanceof Date ? new Date(value.getTime()) : new Date(value);
   return Number.isFinite(date.getTime()) ? date : null;
 }
+function weeklyCalendarPad(value) { return String(value).padStart(2, '0'); }
 function weeklyCalendarDayKey(date) {
-  const pad = value => String(value).padStart(2, '0');
-  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+  return date.getFullYear() + '-' + weeklyCalendarPad(date.getMonth() + 1) + '-' + weeklyCalendarPad(date.getDate());
 }
 function weeklyCalendarTime(date) {
-  const pad = value => String(value).padStart(2, '0');
-  return pad(date.getHours()) + ':' + pad(date.getMinutes());
+  return weeklyCalendarPad(date.getHours()) + ':' + weeklyCalendarPad(date.getMinutes());
 }
 function weeklyCalendarWeekStart(base) {
   const date = new Date(base.getFullYear(), base.getMonth(), base.getDate());

@@ -89,7 +89,9 @@ class GuardianAttendanceViewTests(SchoolLifeBase):
 class GuardianClassNotesTests(SchoolLifeBase):
     def setUp(self):
         super().setUp()
-        self.now = datetime.now(timezone.utc)
+        # Whole seconds: the tests below look for stray digits (a score such as "95") in repr(notes),
+        # and a microsecond part such as ".695147" in due_at would match by accident.
+        self.now = datetime.now(timezone.utc).replace(microsecond=0)
 
     def announce(self, ann_id, status="published", days_ago=1, class_id="class_1"):
         self.db.collection("announcements").document(ann_id).set({
