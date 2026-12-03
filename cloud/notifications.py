@@ -217,7 +217,7 @@ class NotificationService:
         lookup_error = IdentityError("계정 정보를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.",
                                      503, "ACCOUNT_LOOKUP_FAILED")
         try:
-            snap = self.db.collection("teachers").document(actor["id"]).get()
+            snap = core_store.teacher_doc(self.db, actor["id"]).get()
             profile = snap.to_dict() if snap.exists else None
             uid = profile.get("uid") if profile else None
             if not isinstance(uid, str) or not uid:
@@ -375,7 +375,7 @@ class NotificationService:
         if role == "student":
             return bool(user_id) and self._active_student_profile(user_id)
         if role == "teacher" and isinstance(user_id, str) and user_id:
-            snap = self.db.collection("teachers").document(user_id).get()
+            snap = core_store.teacher_doc(self.db, user_id).get()
             return snap.exists and (snap.to_dict() or {}).get("active") is True
         if role == "guardian" and isinstance(user_id, str) and user_id:
             snap = self.db.collection("uidMappings").document(user_id).get()

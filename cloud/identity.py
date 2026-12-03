@@ -221,7 +221,7 @@ class IdentityService:
         app_user_id = data.get("app_user_id")
         if not isinstance(app_user_id, str) or not app_user_id:
             raise IdentityError("교사 계정 연결을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-        user_ref = self.db.collection("teachers").document(app_user_id)
+        user_ref = core_store.teacher_doc(self.db, app_user_id)
         user = user_ref.get()
         profile = user.to_dict() if user.exists else None
         if not profile or profile.get("active") is not True or profile.get("uid") != uid:
@@ -431,7 +431,7 @@ class IdentityService:
         created_at = datetime.now(timezone.utc)
         try:
             mapping_ref = self.db.collection("uidMappings").document(uid)
-            teacher_ref = self.db.collection("teachers").document(app_user_id)
+            teacher_ref = core_store.teacher_doc(self.db, app_user_id)
             email_ref = self.db.collection("teacherEmails").document(_email_key(email))
             recovery_ref = self.db.collection("teacherRecovery").document(uid)
             # New teachers add built-in games from the marketplace (see game_service).
@@ -782,7 +782,7 @@ class IdentityService:
     def update_account(self, actor, payload):
         if actor.get("role") != "teacher":
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         if not teacher.exists:
             raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
         row = teacher.to_dict(); uid = row["uid"]

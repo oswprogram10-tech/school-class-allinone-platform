@@ -101,7 +101,7 @@ class OfflineDeviceService:
         if role == "student":
             actor, _ = self.identity._student_profile(subject)
         elif role == "teacher":
-            snap = self.db.collection("teachers").document(subject).get()
+            snap = core_store.teacher_doc(self.db, subject).get()
             row = snap.to_dict() if snap.exists else {}
             actor = self.identity._teacher_profile(row.get("uid", ""))
         elif role == "guardian":

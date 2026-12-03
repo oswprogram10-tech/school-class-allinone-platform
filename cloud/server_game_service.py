@@ -369,7 +369,7 @@ class ServerGameService:
 
     def _actor_uid(self, actor):
         if self.identity and actor.get("role") == "teacher":
-            profile = self.db.collection("teachers").document(actor["id"]).get()
+            profile = core_store.teacher_doc(self.db, actor["id"]).get()
             return (profile.to_dict() or {}).get("uid", "") if profile.exists else ""
         return actor.get("uid") or actor.get("id")
 

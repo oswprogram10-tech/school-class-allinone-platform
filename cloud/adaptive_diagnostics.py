@@ -151,7 +151,7 @@ class AdaptiveDiagnosticsService:
 
     def _teacher_uid(self, actor: Dict[str, Any]) -> str:
         tid = self._teacher_id(actor)
-        profile = self.db.collection("teachers").document(tid).get()
+        profile = core_store.teacher_doc(self.db, tid).get()
         uid = (profile.to_dict() or {}).get("uid") if profile.exists else None
         return uid or tid
 

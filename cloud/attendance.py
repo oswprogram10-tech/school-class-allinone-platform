@@ -69,7 +69,7 @@ class AttendanceService:
         teacher_id = self._teacher(actor)
         if not isinstance(class_id, str) or not 1 <= len(class_id) <= 128:
             raise IdentityError("학급을 확인해 주세요.", 400, "INVALID_REQUEST")
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         profile = snap.to_dict() if snap.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")

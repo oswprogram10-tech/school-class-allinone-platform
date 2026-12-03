@@ -94,7 +94,7 @@ class PeerReviewMixin:
         assignment = a_snap.to_dict() or {}
         class_id = assignment.get("class_id", "")
         core_store.class_doc(self.db, class_id).get(transaction=tx)
-        self.db.collection("teachers").document(teacher_id).get(transaction=tx)
+        core_store.teacher_doc(self.db, teacher_id).get(transaction=tx)
         self.db.collection("classTeacherGrants").document(f"{class_id}__{teacher_id}").get(transaction=tx)
         self.assessment._authorize_teacher_assignment(actor, assignment_id, "assign", tx=tx)
 
@@ -308,7 +308,7 @@ class PeerReviewMixin:
         review = snap.to_dict() or {}
         assignment, _ = self.assessment._authorize_teacher_assignment(
             actor, review.get("assignment_id"), "grade", tx=tx)
-        self.db.collection("teachers").document(teacher_id).get(transaction=tx)
+        core_store.teacher_doc(self.db, teacher_id).get(transaction=tx)
         self.db.collection("classTeacherGrants").document(
             f"{assignment['class_id']}__{teacher_id}").get(transaction=tx)
         pair = self._peer_review_pair(review, tx=tx)

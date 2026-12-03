@@ -54,7 +54,7 @@ class ClassroomDiagnosticsService:
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         row = teacher.to_dict() if teacher.exists else None
         uid = row.get("uid") if row else None
         if not isinstance(uid, str) or not uid:

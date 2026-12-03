@@ -119,7 +119,7 @@ class SchoolAdminTeacherService:
         membership = _exists(membership_ref.get())
         if not membership or membership.get("school_id") != school_id:
             raise IdentityError("이 학교의 교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         teacher = _exists(teacher_ref.get())
         if not teacher:
             raise IdentityError("이 학교의 교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
@@ -152,7 +152,7 @@ class SchoolAdminTeacherService:
             state = membership.get("state")
             if state not in ("active", "suspended") or not isinstance(teacher_id, str):
                 continue
-            teacher_snapshot = self.db.collection("teachers").document(teacher_id).get()
+            teacher_snapshot = core_store.teacher_doc(self.db, teacher_id).get()
             teacher = teacher_snapshot.to_dict() if getattr(teacher_snapshot, "exists", False) else None
             if not teacher:
                 continue

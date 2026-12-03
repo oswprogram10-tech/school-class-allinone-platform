@@ -155,7 +155,7 @@ class AssessmentDataService:
 
     def _teacher_uid(self, actor):
         teacher_id = self._teacher(actor)
-        teacher = self.db.collection("teachers").document(teacher_id).get()
+        teacher = core_store.teacher_doc(self.db, teacher_id).get()
         profile = teacher.to_dict() if teacher.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -219,7 +219,7 @@ class AssessmentDataService:
     # ---------------------------------------------------------------- Problem Bank
     def list_problems(self, actor):
         teacher_id = self._teacher(actor)
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         rows = []
@@ -318,7 +318,7 @@ class AssessmentDataService:
 
     def save_problem(self, actor, payload, *, validate_only=False):
         teacher_id = self._teacher(actor)
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         migration_key = payload.get("_migration_key")

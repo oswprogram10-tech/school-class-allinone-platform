@@ -139,7 +139,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     def _teacher_uid(self, actor: Dict[str, Any]) -> str:
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "ACCESS_DENIED")
-        teacher_doc = self.db.collection("teachers").document(actor["id"]).get()
+        teacher_doc = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = teacher_doc.to_dict() if teacher_doc.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:

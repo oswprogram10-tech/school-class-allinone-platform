@@ -129,7 +129,7 @@ class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = teacher.to_dict() if teacher.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -155,7 +155,7 @@ class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin
         if owner_id == actor["id"]:
             return True
         if isinstance(actor, AdminReviewer) and owner_id:
-            owner = self.db.collection("teachers").document(str(owner_id)).get()
+            owner = core_store.teacher_doc(self.db, str(owner_id)).get()
             owner_uid = (owner.to_dict() or {}).get("uid") if owner.exists else None
             return owner_uid == actor.admin_uid
         return False

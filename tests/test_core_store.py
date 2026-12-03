@@ -106,7 +106,7 @@ class CoreStoreTests(unittest.TestCase):
 
 # Collections whose inline ``.collection("<name>")`` calls have all been moved to core_store.
 # Add a name here when its last inline call is converted, so the names do not scatter again.
-CONVERTED_COLLECTIONS = ("auditLogs", "classes", "classMemberships")
+CONVERTED_COLLECTIONS = ("auditLogs", "classes", "classMemberships", "teachers")
 
 # Inline calls that stay on purpose: (file, collection) -> how many.
 # class_roster.py must import nothing (test_class_roster.py checks that it reads storage only through

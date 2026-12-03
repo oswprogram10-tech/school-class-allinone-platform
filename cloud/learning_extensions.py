@@ -906,7 +906,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
 
     def _teacher_uid(self, actor):
         teacher_id = self._teacher(actor)
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         teacher_snap = teacher_ref.get()
         profile = teacher_snap.to_dict() if teacher_snap.exists else None
         uid = profile.get("uid") if profile else None
@@ -918,7 +918,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
     def _require_class_owner(self, actor, class_id, tx=None):
         uid = self._teacher_uid(actor)
         if tx is not None:
-            self.db.collection("teachers").document(actor["id"]).get(transaction=tx)
+            core_store.teacher_doc(self.db, actor["id"]).get(transaction=tx)
             self.db.collection("uidMappings").document(uid).get(transaction=tx)
             room_snap = core_store.class_doc(self.db, class_id).get(transaction=tx)
             room_data = room_snap.to_dict() if room_snap.exists else {}
@@ -1028,7 +1028,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             membership = m_snap.to_dict() if m_snap.exists else None
             school_id = membership.get("school_id") if membership and membership.get("state") == "active" else None
             if not isinstance(school_id, str) or not school_id.strip():
-                t_snap = self.db.collection("teachers").document(teacher_id).get()
+                t_snap = core_store.teacher_doc(self.db, teacher_id).get()
                 school_id = (t_snap.to_dict() or {}).get("school_id") if t_snap.exists else None
             if not isinstance(school_id, str) or not school_id.strip():
                 return None, None
@@ -1050,7 +1050,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             name = "교사"
             login = ""
             if teacher_id:
-                t_snap = self.db.collection("teachers").document(teacher_id).get()
+                t_snap = core_store.teacher_doc(self.db, teacher_id).get()
                 if t_snap.exists:
                     t_doc = t_snap.to_dict() or {}
                     name = t_doc.get("name", name)
@@ -1122,13 +1122,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             email_doc = email_snap.to_dict() or {}
             if email_doc.get("active") is True:
                 uid = email_doc.get("uid")
-                for t_snap in self.db.collection("teachers").where("uid", "==", uid).stream():
+                for t_snap in core_store.teacher_collection(self.db).where("uid", "==", uid).stream():
                     t_doc = t_snap.to_dict() or {}
                     if t_doc.get("active") is True:
                         target_teacher_id = t_snap.id
                         break
         if not target_teacher_id:
-            for t_snap in self.db.collection("teachers").where("email", "==", login).stream():
+            for t_snap in core_store.teacher_collection(self.db).where("email", "==", login).stream():
                 t_doc = t_snap.to_dict() or {}
                 if t_doc.get("active") is True:
                     target_teacher_id = t_snap.id
@@ -1240,7 +1240,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             owner_id = room.get("owner_id")
             owner_name = ""
             if owner_id:
-                o_snap = self.db.collection("teachers").document(owner_id).get()
+                o_snap = core_store.teacher_doc(self.db, owner_id).get()
                 owner_name = (o_snap.to_dict() or {}).get("name", "") if o_snap.exists else ""
             _, owner_school_name = self._teacher_school(owner_id)
             results.append({
@@ -1886,7 +1886,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         def persist(t):
             assignment, _ = self.assessment._authorize_teacher_assignment(actor, assignment_id, "grade", tx=t)
             # Track authorization records so revocation competes with the commit.
-            self.db.collection("teachers").document(teacher_id).get(transaction=t)
+            core_store.teacher_doc(self.db, teacher_id).get(transaction=t)
             core_store.class_doc(self.db, assignment["class_id"]).get(transaction=t)
             self.db.collection("classTeacherGrants").document(f"{assignment['class_id']}__{teacher_id}").get(transaction=t)
             self.assessment._authorize_teacher_assignment(actor, assignment_id, "grade", tx=t)
@@ -2726,7 +2726,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             doc = snap.to_dict() or {}
             if not snap.id.startswith(prefix) or doc.get("active") is not True:
                 continue
-            teacher = self.db.collection("teachers").document(doc.get("teacher_id", "")).get()
+            teacher = core_store.teacher_doc(self.db, doc.get("teacher_id", "")).get()
             profile = teacher.to_dict() if teacher.exists else {}
             if profile.get("active") is True:
                 editors.append({"id": doc.get("teacher_id"), "name": profile.get("name", "교사"),
@@ -2778,7 +2778,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             flow = doc.get("flow") if isinstance(doc.get("flow"), dict) else {}
             owner_name = ""
             if role == "editor":
-                owner = self.db.collection("teachers").document(doc.get("created_by", "")).get()
+                owner = core_store.teacher_doc(self.db, doc.get("created_by", "")).get()
                 owner_name = (owner.to_dict() or {}).get("name", "") if owner.exists else ""
             results.append({
                 "id": template_id,
@@ -2963,13 +2963,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                     email_doc = email_snap.to_dict() or {}
                     if email_doc.get("active") is True:
                         uid = email_doc.get("uid")
-                        for t_snap in self.db.collection("teachers").where("uid", "==", uid).stream():
+                        for t_snap in core_store.teacher_collection(self.db).where("uid", "==", uid).stream():
                             t_doc = t_snap.to_dict() or {}
                             if t_doc.get("active") is True:
                                 target_id = t_snap.id
                                 break
                 if not target_id:
-                    for t_snap in self.db.collection("teachers").where("email", "==", login).stream():
+                    for t_snap in core_store.teacher_collection(self.db).where("email", "==", login).stream():
                         t_doc = t_snap.to_dict() or {}
                         if t_doc.get("active") is True:
                             target_id = t_snap.id
@@ -2993,7 +2993,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 continue
             if value in teacher_ids:
                 raise IdentityError("같은 교사를 두 번 선택했습니다.", 400, "INVALID_REQUEST")
-            profile_snap = self.db.collection("teachers").document(value).get()
+            profile_snap = core_store.teacher_doc(self.db, value).get()
             profile = profile_snap.to_dict() if profile_snap.exists else {}
             if profile.get("active") is not True:
                 raise IdentityError("활성 교사 계정만 공동 편집자로 지정할 수 있습니다.", 400, "INVALID_REQUEST")
@@ -3079,7 +3079,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         rows.sort(key=lambda pair: int(pair[1].get("revision") or 0)
                   if isinstance(pair[1].get("revision"), (int, float)) else 0, reverse=True)
         for snap, item in rows[:50]:
-            teacher = self.db.collection("teachers").document(item.get("edited_by", "")).get()
+            teacher = core_store.teacher_doc(self.db, item.get("edited_by", "")).get()
             item["editor_name"] = (teacher.to_dict() or {}).get("name", "") if teacher.exists else ""
             item["created_at"] = _iso(item.get("created_at"))
             item["current"] = item.get("revision") == current

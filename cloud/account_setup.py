@@ -110,7 +110,7 @@ class AccountSetupService:
     def _teacher(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher":
             raise IdentityError("교사 계정으로 설정해 주세요.", 403, "TEACHER_REQUIRED")
-        snap = self.db.collection("teachers").document(actor["id"]).get()
+        snap = core_store.teacher_doc(self.db, actor["id"]).get()
         if not snap.exists:
             raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
         self.identity._teacher_profile(snap.to_dict()["uid"])
