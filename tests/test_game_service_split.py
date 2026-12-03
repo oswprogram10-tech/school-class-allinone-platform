@@ -57,6 +57,70 @@ BASE_IMPORT_NAMES = (
 )
 
 
+# GameService is split into section mixins (one line per step). Every split module ships and
+# never imports cloud.game_service (that module imports them).
+SPLIT_MODULES = (
+    ("cloud/game_service_status.py", "GameStatusMixin"),
+)
+
+# The methods of GameService before the split (commit 2fb55218) and how each is defined.
+SERVICE_METHOD_KINDS = {
+    "__init__": "function", "_teacher_uid": "function", "_reviewer_uids": "function",
+    "_reviewer_uid": "function", "_is_self_review": "function", "_is_reviewer": "function",
+    "_configured_nonnegative_limit": "staticmethod", "_game_storage_used": "function",
+    "_enforce_game_storage_quota": "function", "_module_commit": "function",
+    "_require_module_stopped": "function", "_storage_commit_guard": "function",
+    "_record_game_download": "function", "get_game_usage": "function",
+    "_verify_class_access": "function", "_moderation_block": "function", "_open_room": "function",
+    "issue_content_grant": "function", "_store_content_grant": "function",
+    "_issue_builtin_content_grant": "function", "_version_entry_file": "function",
+    "_builtin_product_version": "function", "_builtin_student_path": "function",
+    "_assert_room_reopened": "function", "_room_content_version": "function",
+    "_generate_room_code": "function", "_owned_module": "function",
+    "builtin_library_ids": "function", "builtin_in_library": "function",
+    "_require_builtin_in_library": "function", "set_builtin_in_library": "function",
+    "builtin_catalog": "function", "get_status": "function", "get_participation": "function",
+    "_class_roster": "function", "get_class_game_report": "function",
+    "_start_content_set": "function", "_matching_items": "staticmethod", "start_game": "function",
+    "stop_game": "function", "release_game": "function", "join_room": "function",
+    "sync_room": "function", "get_room_status": "function", "_assert_room_not_revoked": "function",
+    "_sdk_info": "function", "_sdk_student_context": "function", "get_play_session": "function",
+    "_matching_secret": "function", "_room_content_set": "function", "get_sdk_content": "function",
+    "check_sdk_pair": "function", "save_sdk_progress": "function", "save_sdk_result": "function",
+    "get_sdk_results": "function", "get_room_state": "function", "leave_room": "function",
+    "get_catalog": "function", "inspect_package": "function",
+    "_approved_catalog_by_hash": "function", "_assess_package_source": "function",
+    "_stage_package_bytes": "function", "_write_game_artifact": "function",
+    "_enforce_artifact_quota": "function", "_manifest_runtime_fields": "staticmethod",
+    "_new_product_doc": "staticmethod", "_new_version_doc": "staticmethod",
+    "_share_public": "staticmethod", "_submission_share_binding_matches": "staticmethod",
+    "_share_submission_is_current": "function", "list_game_shares": "function",
+    "list_my_game_shares": "function", "get_game_share": "function",
+    "report_game_share": "function", "list_game_share_reports": "function",
+    "review_game_share_report": "function", "_share_file_index": "staticmethod",
+    "publish_game_share": "function", "withdraw_game_share": "function",
+    "install_game_share": "function", "_installed_archive_content_hash": "function",
+    "_record_game_scan": "function", "_scan_game_bytes": "function",
+    "_inspect_submission_bytes": "function", "_submission_package_view": "staticmethod",
+    "inspect_submission": "function", "_load_submission": "function",
+    "_submission_view": "staticmethod", "submit_game_package": "function",
+    "list_my_submissions": "function", "list_pending_submissions": "function",
+    "list_submissions_for_review": "function", "get_submission": "function",
+    "_read_submission_archive": "function", "_approved_submission_assessment": "function",
+    "_kind_int": "staticmethod", "_market_cert_key": "staticmethod",
+    "_publish_approved_game_share": "function", "approve_submission": "function",
+    "reject_submission": "function", "revoke_submission": "function",
+    "_select_install_ref": "function", "_submission_pointer_source": "function",
+    "_submission_still_approved": "staticmethod", "_install_submission_pointer": "function",
+    "_install_share_as_pointer": "function", "_install_pointer": "function",
+    "install_submission": "function", "install_module": "function",
+    "serve_module_content": "function", "rollback_module": "function",
+    "_owned_pointer_module": "function", "set_module_version": "function",
+    "list_module_versions": "function", "uninstall_module": "function",
+    "get_module_data": "function",
+}
+
+
 class GameServiceSharedTests(unittest.TestCase):
     def test_game_service_reexports_the_same_objects(self):
         from cloud import game_service, game_service_shared
@@ -83,6 +147,56 @@ class GameServiceSharedTests(unittest.TestCase):
         self.assertIn("!cloud/game_service_shared.py", docker_rules)
         deploy_source = (ROOT / "scripts" / "firebase_deploy.py").read_text(encoding="utf-8")
         self.assertIn('"cloud/game_service_shared.py"', deploy_source)
+
+
+class GameServiceSplitTests(unittest.TestCase):
+    def test_split_modules_are_deploy_listed(self):
+        docker_rules = (ROOT / ".dockerignore").read_text(encoding="utf-8-sig").splitlines()
+        deploy_source = (ROOT / "scripts" / "firebase_deploy.py").read_text(encoding="utf-8")
+        for path, _ in SPLIT_MODULES:
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path).is_file())
+                self.assertIn("!" + path, docker_rules)
+                self.assertIn(f'"{path}"', deploy_source)
+
+    def test_split_modules_do_not_import_game_service(self):
+        pattern = re.compile(r"from\s+(\.|cloud\.)game_service\s+import|import\s+cloud\.game_service\b(?!_)"
+                             r"|from\s+(\.|cloud)\s+import\s+.*\bgame_service\b(?!_)")
+        for path, _ in SPLIT_MODULES:
+            with self.subTest(path=path):
+                source = (ROOT / path).read_text(encoding="utf-8")
+                self.assertEqual(pattern.findall(source), [])
+
+    def test_service_methods_keep_their_names_and_kinds(self):
+        import inspect
+        import types
+        from cloud.game_service import GameService
+        self.assertEqual(len(SERVICE_METHOD_KINDS), 116)
+        kinds = {staticmethod: "staticmethod", classmethod: "classmethod", types.FunctionType: "function"}
+        for name, kind in SERVICE_METHOD_KINDS.items():
+            with self.subTest(name=name):
+                raw = inspect.getattr_static(GameService, name)
+                self.assertEqual(kinds.get(type(raw)), kind)
+
+    def test_mixins_follow_the_service_in_split_order(self):
+        from cloud.game_service import GameService
+        names = [cls.__name__ for cls in GameService.__mro__]
+        self.assertEqual(names, ["GameService"] + [mixin for _, mixin in SPLIT_MODULES] + ["object"])
+        for cls, (path, mixin) in zip(GameService.__mro__[1:], SPLIT_MODULES):
+            with self.subTest(mixin=mixin):
+                self.assertEqual(cls.__module__, "cloud." + Path(path).stem)
+
+    def test_no_attribute_is_defined_twice_across_the_split_classes(self):
+        from cloud.game_service import GameService
+        seen = {}
+        for cls in GameService.__mro__[:-1]:
+            for name in vars(cls):
+                if name in ("__module__", "__qualname__", "__doc__", "__dict__", "__weakref__",
+                            "__firstlineno__", "__static_attributes__"):
+                    continue
+                with self.subTest(name=name):
+                    self.assertNotIn(name, seen, f"{name} in {seen.get(name)} and {cls.__name__}")
+                seen[name] = cls.__name__
 
 
 if __name__ == "__main__":
