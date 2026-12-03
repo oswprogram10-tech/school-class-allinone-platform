@@ -66,6 +66,7 @@ SPLIT_MODULES = (
     ("cloud/game_service_sdk.py", "GameSdkMixin"),
     ("cloud/game_service_packages.py", "GamePackagesMixin"),
     ("cloud/game_service_shares.py", "GameSharesMixin"),
+    ("cloud/game_service_submissions.py", "GameSubmissionsMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
@@ -211,6 +212,12 @@ class GameServiceSplitTests(unittest.TestCase):
                 with self.subTest(name=name):
                     self.assertNotIn(name, seen, f"{name} in {seen.get(name)} and {cls.__name__}")
                 seen[name] = cls.__name__
+
+    def test_review_list_statuses_class_attribute(self):
+        from cloud.game_service import GameService
+        from cloud.game_service_submissions import GameSubmissionsMixin
+        self.assertEqual(GameService.REVIEW_LIST_STATUSES, ("pending_review", "approved", "rejected"))
+        self.assertIn("REVIEW_LIST_STATUSES", vars(GameSubmissionsMixin))
 
 
 class GameServicePatchHelperTests(unittest.TestCase):
