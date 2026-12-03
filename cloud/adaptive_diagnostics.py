@@ -506,7 +506,6 @@ class AdaptiveDiagnosticsService:
                             needs_help = True
 
                     # Check grading results
-                    c_ver = ans_doc.get("current_version", 1)
                     for g_snap in self.db.collection("gradingResults").where("answer_id", "==", a_snap.id).stream():
                         g_doc = g_snap.to_dict() or {}
                         # If teacher grade given

@@ -119,7 +119,6 @@ def dispatch(handler) -> bool:
         # -------------------------------------------------------------
         user = authenticate_actor(handler)
         actor = user["id"]
-        role = user.get("role")
 
         # --- Student Home: only activities assigned to this student ---
         if action == "student-activities" and handler.command == "GET":

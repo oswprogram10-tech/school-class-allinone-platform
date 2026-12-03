@@ -95,7 +95,6 @@ class InteractiveMaterialsService:
 
         node_ids = set()
         clean_nodes = []
-        has_terminal = False
 
         for n in nodes:
             if not isinstance(n, dict):
@@ -109,8 +108,6 @@ class InteractiveMaterialsService:
             body = _text(n.get("body") or "", "카드 본문/상황 설명", MAX_BODY_LENGTH, required=False)
             problem_id = _safe_id(n["problem_id"], "문제 ID") if n.get("problem_id") else None
             is_terminal = bool(n.get("is_terminal"))
-            if is_terminal:
-                has_terminal = True
 
             hint_nid = _safe_id(n["hint_node_id"], "힌트 카드 ID") if n.get("hint_node_id") else None
 
