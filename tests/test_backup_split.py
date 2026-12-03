@@ -59,6 +59,7 @@ SPLIT_MODULES = (
     "cloud/backup_run_engine.py",
     "cloud/backup_plan.py",
     "cloud/backup_media.py",
+    "cloud/backup_due_runs.py",
 )
 
 # The mixins in BackupService.__mro__ order (between BackupService and object).
@@ -67,6 +68,7 @@ SPLIT_MIXINS = (
     "BackupRunEngineMixin",
     "BackupPlanMixin",
     "BackupMediaMixin",
+    "BackupDueRunsMixin",
 )
 
 # The methods of BackupService before the split (b68c0495) with their kinds, written out so that a
