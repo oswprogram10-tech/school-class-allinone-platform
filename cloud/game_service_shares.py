@@ -324,34 +324,7 @@ class GameSharesMixin:
                                 400, "SHARE_REVIEW_REQUIRED")
         submission_id = payload.get("submission_id")
         if submission_id:
-            snap, sub_doc = self._load_submission(submission_id)
-            if sub_doc.get("owner_id") != actor["id"]:
-                raise IdentityError("본인의 게임 제출물만 공유할 수 있습니다.", 403, "SUBMISSION_OWNER_REQUIRED")
-            if sub_doc.get("status") != "approved":
-                raise IdentityError("승인된 제출물만 마켓플레이스에 공개할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
-            raw = self._read_submission_archive(snap.id, sub_doc)
-            assessment = self._approved_submission_assessment(snap.id, sub_doc, raw)
-            # Revoked while the package was being checked: write nothing.
-            _, latest_doc = self._load_submission(snap.id)
-            if (latest_doc.get("status") != "approved"
-                    or latest_doc.get("approval") != sub_doc.get("approval")):
-                raise IdentityError("승인이 철회되었거나 변경된 제출물은 공개할 수 없습니다.", 409,
-                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
-            share_record = self._publish_approved_game_share(
-                actor["id"], snap.id, sub_doc, raw, assessment, payload=payload)
-            now_iso = datetime.now(timezone.utc).isoformat()
-            snap.reference.update({
-                "visibility": "public",
-                "rights_confirmed": True,
-                "rights_confirmed_at": now_iso,
-                "marketplace_shared": True,
-                "marketplace_published_at": share_record["published_at"],
-                "marketplace_share_id": share_record["id"],
-                "withdrawn_at": None,
-                "updated_at": now_iso,
-            })
-            return {"id": share_record["id"], "status": "published", "title": share_record["title"],
-                    "version": share_record["version"], "source_type": share_record["source_type"]}
+            return self._publish_submission_share(actor, payload, submission_id)
         module_id = _safe_id(payload.get("module_id"), "모듈 ID")
         if module_id in BUILTIN_GAMES:
             raise IdentityError("기본 내장 게임은 공유할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_SHARED")
@@ -361,62 +334,8 @@ class GameSharesMixin:
         if module.get("runtime_type") != "static":
             raise IdentityError("정적 게임 모듈만 공유할 수 있습니다.", 400, "UNSUPPORTED_RUNTIME_TYPE")
         if _is_pointer(module):
-            # A pointer install has no files of its own: publish from the approved
-            # submission it came from, which must be this teacher's own.
-            origin_id = module.get("submission_id")
-            origin = None
-            if isinstance(origin_id, str) and origin_id:
-                origin_snap = self.db.collection("gameSubmissions").document(origin_id).get()
-                origin = origin_snap.to_dict() if origin_snap.exists else None
-            if not origin or origin.get("owner_id") != actor["id"]:
-                raise IdentityError("이 설치본은 본인의 승인된 제출물에서 온 것이 아니라 직접 공유할 수 없습니다.",
-                                    409, "SHARED_GAME_SOURCE_UNAVAILABLE")
-            return self.publish_game_share(actor, {**payload, "submission_id": origin_id})
-        shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}
-        source_module_id = module.get("source_module_id") or module_id
-        if shared_from.get("share_id"):
-            # A shared copy keeps its original manifest id; re-sharing must not
-            # pretend the recipient-scoped local document id is that manifest id.
-            source_module_id = shared_from.get("source_module_id") or source_module_id
-        source_module_id = _safe_id(source_module_id, "원본 모듈 ID")
-        if len(source_module_id) > 200:
-            raise IdentityError("모듈 ID가 공유 가능한 길이를 초과했습니다.", 400,
-                                "SHARED_GAME_INVALID")
-        version = str(module.get("version") or "").strip()
-        package_hash = str(module.get("package_hash") or "").strip()
-        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)
-                or not re.fullmatch(r"[0-9a-f]{64}", package_hash)):
-            raise IdentityError("설치된 모듈의 버전·해시 정보를 확인할 수 없습니다.", 409,
-                                "SHARED_GAME_SOURCE_INVALID")
-        if not self.bucket:
-            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
-
-        source_prefix = _module_storage_prefix(module_id, module)
-        source_blob = self.bucket.blob(source_prefix + "__package.zip")
-        if not source_blob.exists():
-            raise IdentityError(
-                "현재 설치본의 검증된 ZIP 원본이 없어 공유할 수 없습니다. 같은 검증 패키지를 다시 설치한 뒤 게시해 주세요.",
-                409, "SHARED_GAME_SOURCE_UNAVAILABLE")
-        try:
-            source_blob.reload()
-            source_size = int(source_blob.size)
-            source_generation = int(source_blob.generation)
-            if source_size < 1 or source_generation < 1:
-                raise ValueError("missing source metadata")
-            if source_size > SHARED_GAME_MAX_PACKAGE_BYTES:
-                raise IdentityError("공유할 ZIP 원본이 최대 허용치(50MB)를 초과했습니다.", 413,
-                                    "SHARED_GAME_PACKAGE_TOO_LARGE")
-            source_bytes = source_blob.download_as_bytes(if_generation_match=source_generation,
-                                                         raw_download=True)
-        except IdentityError:
-            raise
-        except Exception as exc:
-            raise IdentityError("설치본 ZIP 원본을 읽지 못했습니다.", 503,
-                                "SHARED_GAME_SOURCE_UNAVAILABLE") from exc
-        if (len(source_bytes) != source_size
-                or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
-            raise IdentityError("설치본 ZIP 원본이 기록된 해시와 다릅니다. 다시 설치한 뒤 시도해 주세요.",
-                                409, "SHARED_GAME_SOURCE_TAMPERED")
+            return self._publish_pointer_share(actor, payload, module)
+        source_module_id, version, package_hash, source_bytes = self._share_source_package(module_id, module)
 
         raw_tags = payload.get("tags") if isinstance(payload, dict) else None
         if raw_tags is None:
@@ -427,24 +346,7 @@ class GameSharesMixin:
         tag_fields = [_share_text(tag, 30, "") for tag in raw_tags]
         subject_field = _share_text(payload.get("subject") if isinstance(payload, dict) else None, 100, "")
         grade_field = _share_text(payload.get("grade_band") if isinstance(payload, dict) else None, 40, "")
-        source_submission = None
-        source_submission_id = None
-        if module.get("source_type") == "approved_submission":
-            submission_id = _safe_id(module.get("submission_id"), "제출 ID")
-            _, source_submission = self._load_submission(submission_id)
-            source_submission_id = submission_id
-            assessment = self._approved_submission_assessment(
-                submission_id, source_submission, source_bytes)
-            if (module.get("package_hash") != source_submission.get("package_hash")
-                    or module.get("content_hash") != source_submission.get("content_hash")
-                    or module.get("source_module_id") != source_submission.get("source_module_id")):
-                raise IdentityError("설치본과 승인된 제출물의 해시가 다릅니다.", 409,
-                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
-        else:
-            assessment = self._assess_package_source(source_bytes)
-            # No reviewer-approved submission backs this copy, so scan it here.
-            self._scan_game_bytes(actor, source_bytes, stage="upload",
-                                  target_type="game_module", target_id=module_id)
+        assessment, source_submission, source_submission_id = self._share_source_assessment(actor, module, module_id, source_bytes)
         inspection = assessment["inspection"]
         manifest = inspection.get("manifest") or {}
         runtime = _manifest_runtime(manifest)
@@ -456,82 +358,10 @@ class GameSharesMixin:
                                 "SHARED_GAME_SOURCE_MISMATCH")
         files, files_truncated, entry_preview, preview_truncated = self._share_file_index(
             source_bytes, entry_file)
-        name = _share_text(manifest.get("name"), 120, module.get("name") or module_id)
-        category = _share_text(manifest.get("category"), 60, module.get("category") or "학습 게임")
-        description = _share_text(manifest.get("description"), 1000,
-                                  module.get("description") or "")
-        description_override = _share_text(
-            payload.get("description") if isinstance(payload, dict) else None, 1000, "") or description
-        storage_meta = manifest.get("storage") if isinstance(manifest.get("storage"), dict) else {}
-        permissions = manifest.get("permissions") if isinstance(manifest.get("permissions"), dict) else {}
-        allowed_roles = [role for role in ("teacher", "student")
-                         if role in (permissions.get("allowed_roles") or [])]
-        manifest_summary = {
-            "schema_version": _share_text(manifest.get("schema_version"), 16, "1.0"),
-            "name": name,
-            "version": version,
-            "category": category,
-            "description": description,
-            "runtime_type": "static",
-            "entry_file": entry_file,
-            "persists_data": bool(storage_meta.get("persists_data")),
-            "allowed_roles": allowed_roles,
-        }
-        verification = {
-            "zip_inspection": "passed",
-            "manifest_identity": "matched",
-            "entry_file": "present",
-            "sha256": "pinned",
-            "content_hash": assessment["content_hash"],
-            "source": assessment["source_type"],
-            "catalog_id": assessment["catalog_id"],
-            "signature": assessment["signature_status"],
-            "signature_key_id": assessment["signature_key_id"],
-        }
-        share_id = _shared_game_id(actor["id"], source_module_id, package_hash)
-        archive_ref = f"game-shares/{share_id}/{package_hash}/"
-        archive_path = archive_ref + "package.zip"
-        archive_blob = self.bucket.blob(archive_path)
-        archive_created_generation = None
-        if archive_blob.exists():
-            try:
-                archive_blob.reload()
-                saved_size = int(archive_blob.size)
-                saved_generation = int(archive_blob.generation)
-                if saved_size < 1 or saved_generation < 1 or saved_size > SHARED_GAME_MAX_PACKAGE_BYTES:
-                    raise ValueError("invalid saved snapshot metadata")
-                saved = archive_blob.download_as_bytes(if_generation_match=saved_generation,
-                                                       raw_download=True)
-            except Exception as exc:
-                raise IdentityError("공유 스냅샷을 확인하지 못했습니다.", 503,
-                                    "SHARED_GAME_SNAPSHOT_UNAVAILABLE") from exc
-            if (len(saved) != saved_size or len(saved) != len(source_bytes)
-                    or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), package_hash)):
-                raise IdentityError("이미 저장된 공유 스냅샷이 원본과 다릅니다.", 409,
-                                    "SHARED_GAME_SNAPSHOT_TAMPERED")
-        else:
-            try:
-                archive_blob.upload_from_string(source_bytes, content_type="application/zip",
-                                                if_generation_match=0)
-                archive_created_generation = archive_blob.generation
-            except Exception:
-                # A concurrent publish may have created the exact immutable
-                # object; accept only the identical bytes.
-                if not archive_blob.exists():
-                    raise IdentityError("공유 스냅샷 저장에 실패했습니다.", 503,
-                                        "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
-                archive_blob.reload()
-                saved_size = int(archive_blob.size)
-                saved_generation = int(archive_blob.generation)
-                if saved_size < 1 or saved_generation < 1 or saved_size > SHARED_GAME_MAX_PACKAGE_BYTES:
-                    raise IdentityError("공유 스냅샷 저장 결과를 확인할 수 없습니다.", 409,
-                                        "SHARED_GAME_SNAPSHOT_TAMPERED")
-                saved = archive_blob.download_as_bytes(if_generation_match=saved_generation,
-                                                       raw_download=True)
-                if (len(saved) != saved_size or len(saved) != len(source_bytes)
-                        or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), package_hash)):
-                    raise IdentityError("공유 스냅샷 저장 결과가 원본과 다릅니다.", 409,
-                                        "SHARED_GAME_SNAPSHOT_TAMPERED")
+        name, category, description_override, manifest_summary, verification = self._share_manifest_fields(
+            payload, module, module_id, manifest, entry_file, version, assessment)
+        share_id, archive_ref, archive_path, archive_blob, archive_created_generation = self._share_store_archive(
+            actor, source_module_id, package_hash, source_bytes)
 
         now_iso = datetime.now(timezone.utc).isoformat()
         ref = self.db.collection("gameShares").document(share_id)
@@ -678,6 +508,206 @@ class GameSharesMixin:
                 except Exception:
                     pass
             raise
+
+    def _publish_submission_share(self, actor, payload, submission_id):
+        """Publish an approved submission of the calling teacher as a shared game."""
+        snap, sub_doc = self._load_submission(submission_id)
+        if sub_doc.get("owner_id") != actor["id"]:
+            raise IdentityError("본인의 게임 제출물만 공유할 수 있습니다.", 403, "SUBMISSION_OWNER_REQUIRED")
+        if sub_doc.get("status") != "approved":
+            raise IdentityError("승인된 제출물만 마켓플레이스에 공개할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
+        raw = self._read_submission_archive(snap.id, sub_doc)
+        assessment = self._approved_submission_assessment(snap.id, sub_doc, raw)
+        # Revoked while the package was being checked: write nothing.
+        _, latest_doc = self._load_submission(snap.id)
+        if (latest_doc.get("status") != "approved"
+                or latest_doc.get("approval") != sub_doc.get("approval")):
+            raise IdentityError("승인이 철회되었거나 변경된 제출물은 공개할 수 없습니다.", 409,
+                                "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+        share_record = self._publish_approved_game_share(
+            actor["id"], snap.id, sub_doc, raw, assessment, payload=payload)
+        now_iso = datetime.now(timezone.utc).isoformat()
+        snap.reference.update({
+            "visibility": "public",
+            "rights_confirmed": True,
+            "rights_confirmed_at": now_iso,
+            "marketplace_shared": True,
+            "marketplace_published_at": share_record["published_at"],
+            "marketplace_share_id": share_record["id"],
+            "withdrawn_at": None,
+            "updated_at": now_iso,
+        })
+        return {"id": share_record["id"], "status": "published", "title": share_record["title"],
+                "version": share_record["version"], "source_type": share_record["source_type"]}
+
+    def _publish_pointer_share(self, actor, payload, module):
+        """Publish a pointer install from the approved submission it came from."""
+        # A pointer install has no files of its own: publish from the approved
+        # submission it came from, which must be this teacher's own.
+        origin_id = module.get("submission_id")
+        origin = None
+        if isinstance(origin_id, str) and origin_id:
+            origin_snap = self.db.collection("gameSubmissions").document(origin_id).get()
+            origin = origin_snap.to_dict() if origin_snap.exists else None
+        if not origin or origin.get("owner_id") != actor["id"]:
+            raise IdentityError("이 설치본은 본인의 승인된 제출물에서 온 것이 아니라 직접 공유할 수 없습니다.",
+                                409, "SHARED_GAME_SOURCE_UNAVAILABLE")
+        return self.publish_game_share(actor, {**payload, "submission_id": origin_id})
+
+    def _share_source_package(self, module_id, module):
+        """Read and verify the installed ZIP that is about to be shared."""
+        shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}
+        source_module_id = module.get("source_module_id") or module_id
+        if shared_from.get("share_id"):
+            # A shared copy keeps its original manifest id; re-sharing must not
+            # pretend the recipient-scoped local document id is that manifest id.
+            source_module_id = shared_from.get("source_module_id") or source_module_id
+        source_module_id = _safe_id(source_module_id, "원본 모듈 ID")
+        if len(source_module_id) > 200:
+            raise IdentityError("모듈 ID가 공유 가능한 길이를 초과했습니다.", 400,
+                                "SHARED_GAME_INVALID")
+        version = str(module.get("version") or "").strip()
+        package_hash = str(module.get("package_hash") or "").strip()
+        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)
+                or not re.fullmatch(r"[0-9a-f]{64}", package_hash)):
+            raise IdentityError("설치된 모듈의 버전·해시 정보를 확인할 수 없습니다.", 409,
+                                "SHARED_GAME_SOURCE_INVALID")
+        if not self.bucket:
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+
+        source_prefix = _module_storage_prefix(module_id, module)
+        source_blob = self.bucket.blob(source_prefix + "__package.zip")
+        if not source_blob.exists():
+            raise IdentityError(
+                "현재 설치본의 검증된 ZIP 원본이 없어 공유할 수 없습니다. 같은 검증 패키지를 다시 설치한 뒤 게시해 주세요.",
+                409, "SHARED_GAME_SOURCE_UNAVAILABLE")
+        try:
+            source_blob.reload()
+            source_size = int(source_blob.size)
+            source_generation = int(source_blob.generation)
+            if source_size < 1 or source_generation < 1:
+                raise ValueError("missing source metadata")
+            if source_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                raise IdentityError("공유할 ZIP 원본이 최대 허용치(50MB)를 초과했습니다.", 413,
+                                    "SHARED_GAME_PACKAGE_TOO_LARGE")
+            source_bytes = source_blob.download_as_bytes(if_generation_match=source_generation,
+                                                         raw_download=True)
+        except IdentityError:
+            raise
+        except Exception as exc:
+            raise IdentityError("설치본 ZIP 원본을 읽지 못했습니다.", 503,
+                                "SHARED_GAME_SOURCE_UNAVAILABLE") from exc
+        if (len(source_bytes) != source_size
+                or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
+            raise IdentityError("설치본 ZIP 원본이 기록된 해시와 다릅니다. 다시 설치한 뒤 시도해 주세요.",
+                                409, "SHARED_GAME_SOURCE_TAMPERED")
+        return source_module_id, version, package_hash, source_bytes
+
+    def _share_source_assessment(self, actor, module, module_id, source_bytes):
+        """Assess the installed package against its approval or the source policy and scan."""
+        source_submission = None
+        source_submission_id = None
+        if module.get("source_type") == "approved_submission":
+            submission_id = _safe_id(module.get("submission_id"), "제출 ID")
+            _, source_submission = self._load_submission(submission_id)
+            source_submission_id = submission_id
+            assessment = self._approved_submission_assessment(
+                submission_id, source_submission, source_bytes)
+            if (module.get("package_hash") != source_submission.get("package_hash")
+                    or module.get("content_hash") != source_submission.get("content_hash")
+                    or module.get("source_module_id") != source_submission.get("source_module_id")):
+                raise IdentityError("설치본과 승인된 제출물의 해시가 다릅니다.", 409,
+                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+        else:
+            assessment = self._assess_package_source(source_bytes)
+            # No reviewer-approved submission backs this copy, so scan it here.
+            self._scan_game_bytes(actor, source_bytes, stage="upload",
+                                  target_type="game_module", target_id=module_id)
+        return assessment, source_submission, source_submission_id
+
+    def _share_manifest_fields(self, payload, module, module_id, manifest, entry_file, version, assessment):
+        """Build the manifest summary and verification fields of the share."""
+        name = _share_text(manifest.get("name"), 120, module.get("name") or module_id)
+        category = _share_text(manifest.get("category"), 60, module.get("category") or "학습 게임")
+        description = _share_text(manifest.get("description"), 1000,
+                                  module.get("description") or "")
+        description_override = _share_text(
+            payload.get("description") if isinstance(payload, dict) else None, 1000, "") or description
+        storage_meta = manifest.get("storage") if isinstance(manifest.get("storage"), dict) else {}
+        permissions = manifest.get("permissions") if isinstance(manifest.get("permissions"), dict) else {}
+        allowed_roles = [role for role in ("teacher", "student")
+                         if role in (permissions.get("allowed_roles") or [])]
+        manifest_summary = {
+            "schema_version": _share_text(manifest.get("schema_version"), 16, "1.0"),
+            "name": name,
+            "version": version,
+            "category": category,
+            "description": description,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "persists_data": bool(storage_meta.get("persists_data")),
+            "allowed_roles": allowed_roles,
+        }
+        verification = {
+            "zip_inspection": "passed",
+            "manifest_identity": "matched",
+            "entry_file": "present",
+            "sha256": "pinned",
+            "content_hash": assessment["content_hash"],
+            "source": assessment["source_type"],
+            "catalog_id": assessment["catalog_id"],
+            "signature": assessment["signature_status"],
+            "signature_key_id": assessment["signature_key_id"],
+        }
+        return name, category, description_override, manifest_summary, verification
+
+    def _share_store_archive(self, actor, source_module_id, package_hash, source_bytes):
+        """Save or verify the immutable share snapshot in the bucket."""
+        share_id = _shared_game_id(actor["id"], source_module_id, package_hash)
+        archive_ref = f"game-shares/{share_id}/{package_hash}/"
+        archive_path = archive_ref + "package.zip"
+        archive_blob = self.bucket.blob(archive_path)
+        archive_created_generation = None
+        if archive_blob.exists():
+            try:
+                archive_blob.reload()
+                saved_size = int(archive_blob.size)
+                saved_generation = int(archive_blob.generation)
+                if saved_size < 1 or saved_generation < 1 or saved_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                    raise ValueError("invalid saved snapshot metadata")
+                saved = archive_blob.download_as_bytes(if_generation_match=saved_generation,
+                                                       raw_download=True)
+            except Exception as exc:
+                raise IdentityError("공유 스냅샷을 확인하지 못했습니다.", 503,
+                                    "SHARED_GAME_SNAPSHOT_UNAVAILABLE") from exc
+            if (len(saved) != saved_size or len(saved) != len(source_bytes)
+                    or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), package_hash)):
+                raise IdentityError("이미 저장된 공유 스냅샷이 원본과 다릅니다.", 409,
+                                    "SHARED_GAME_SNAPSHOT_TAMPERED")
+        else:
+            try:
+                archive_blob.upload_from_string(source_bytes, content_type="application/zip",
+                                                if_generation_match=0)
+                archive_created_generation = archive_blob.generation
+            except Exception:
+                # A concurrent publish may have created the exact immutable
+                # object; accept only the identical bytes.
+                if not archive_blob.exists():
+                    raise IdentityError("공유 스냅샷 저장에 실패했습니다.", 503,
+                                        "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
+                archive_blob.reload()
+                saved_size = int(archive_blob.size)
+                saved_generation = int(archive_blob.generation)
+                if saved_size < 1 or saved_generation < 1 or saved_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                    raise IdentityError("공유 스냅샷 저장 결과를 확인할 수 없습니다.", 409,
+                                        "SHARED_GAME_SNAPSHOT_TAMPERED")
+                saved = archive_blob.download_as_bytes(if_generation_match=saved_generation,
+                                                       raw_download=True)
+                if (len(saved) != saved_size or len(saved) != len(source_bytes)
+                        or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), package_hash)):
+                    raise IdentityError("공유 스냅샷 저장 결과가 원본과 다릅니다.", 409,
+                                        "SHARED_GAME_SNAPSHOT_TAMPERED")
+        return share_id, archive_ref, archive_path, archive_blob, archive_created_generation
 
     def withdraw_game_share(self, actor, payload):
         self._teacher_uid(actor)
