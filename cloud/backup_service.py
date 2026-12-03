@@ -56,7 +56,6 @@ from .backup_schedule import (
     UTC_OFFSET_RE,
     WEEKDAY_INDEX,
     due_period as _schedule_due_period,
-    resolve_timezone as _resolve_schedule_timezone,
     safe_schedule as _safe_schedule,
     validate_schedule as _validate_schedule,
 )
@@ -366,11 +365,6 @@ class BackupService:
             and str(privacy.get("note", "")).strip()
             and confirmation.get("status") == "confirmed"
         )
-
-    @staticmethod
-    def _resolve_timezone(name):
-        """Resolve "UTC", an IANA zone when available, or an explicit UTC offset."""
-        return _resolve_schedule_timezone(name)
 
     def _safe_schedule(self, raw):
         """Operational schedule for a stored policy; corrupt/legacy data fails safe."""
@@ -1245,10 +1239,6 @@ class BackupService:
             records.append({"id": snap.id, "data": M.encode_document(snap.to_dict() or {})})
         records.sort(key=lambda item: item["id"])
         return records
-
-    @staticmethod
-    def _change_token(data):
-        return M.canonical_json(data.get("updated_at") or data.get("created_at") or "")
 
     def _fingerprint(self, records):
         return M.sha256_hex(M.canonical_bytes(sorted(records, key=lambda item: item["id"])))
