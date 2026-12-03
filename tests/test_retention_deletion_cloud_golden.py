@@ -32,8 +32,10 @@ class RetentionDeletionCloudGoldenTests(unittest.TestCase):
             with self.subTest(case=name):
                 actual = self.actual["cases"][name]
                 self.assertEqual(actual["outcome"], expected["outcome"])
-                self.assertEqual(actual["calls"], expected["calls"])
-                self.assertEqual(actual["diff"], expected["diff"])
+                self.assertEqual(actual.get("calls"), expected.get("calls"))
+                self.assertEqual(actual.get("diff"), expected.get("diff"))
+                self.assertEqual(actual.get("calls_summary"), expected.get("calls_summary"))
+                self.assertEqual(actual.get("diff_summary"), expected.get("diff_summary"))
                 self.assertEqual(actual.get("end"), expected.get("end"))
 
     def test_fault_sweep_matches_the_recording(self):

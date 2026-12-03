@@ -45,6 +45,13 @@ repository root, with one line:
 
     python -B -c "import sys; sys.path[:0] = ['.', 'tests']; from golden_retention_deletion_cloud import record; record()"
 
+Since the split (commit 6e26a919) the work tree holds the split code: load
+``git show 216a841f:cloud/evaluation_materials.py`` into the module in memory (compile and exec
+it into ``cloud.evaluation_materials.__dict__`` under its own file name, registered in linecache
+and TARGET_FILES) before calling ``record()``. The two passing limit cases (350 game content
+targets, 448 planned deletes) keep only call counts per kind and hashes of the full call list and
+end state difference, to keep the fixture small.
+
 ``record()`` is never called while the tests run; the tests only replay. Synthetic data only;
 no emulator, network or real account.
 """
@@ -678,7 +685,87 @@ def seed_journal_taken(db, media):
     _put(db, "retentionDeletionLogs", "5eed0000000000000000000000000001", {"status": "completed", "class_id": "c9"})
 
 
+HELD_BODY = "server-game-states/install-3/c1/0123456789abcdef0123456789abcdef.json"
+ENGAGEMENT_STAMPS = (
+    ("guardianMessages", "created_at"), ("guardianTranslationDrafts", "created_at"),
+    ("guardianNotices", "updated_at"), ("guardianNoticeVersions", "published_at"),
+    ("guardianNoticeReads", "first_read_at"), ("guardianNoticeReplies", "created_at"),
+    ("attendanceRecords", "updated_at"), ("attendanceChanges", "changed_at"),
+    ("guardianAbsenceNotices", "updated_at"),
+)
+
+
+def seed_distinct(db, media):
+    """Every count in the result and the journal is nonzero and differs from the others of its kind.
+
+    versions 9, answers 3, media 2, transcripts 6, gradings 7, deliberations 4, version media 8,
+    AI jobs 5, guardian reports 10; game content sessions 1, attempts 3, progress 2, rooms 4,
+    SDK progress 5; diagnostic sessions 1, submissions 2, events 3; guardian engagement 1..9 in
+    collection order; game saves: server 2 purged + 1 held, engine 4, leases 3, objects 15,
+    needs review 5. With HELD_BODY failing, one server save is held.
+    """
+    _put(db, "assignments", "a1", {"class_id": "c1"})
+    for ans in ("ans1", "ans2", "ans3", "ans4"):
+        _put(db, "answers", ans, {"assignment_id": "a1"})
+    owners = {"v1": "ans1", "v2": "ans1", "v3": "ans2", "v4": "ans3"}
+    for n in range(1, 10):
+        vid = f"v{n}"
+        _put(db, "answerVersions", vid, {"id": vid, "answer_id": owners.get(vid, "ans4"), "assignment_id": "a1",
+                                         "saved_at": OLD})
+    _put(db, "answerVersions", "v10", {"id": "v10", "answer_id": "ans4", "assignment_id": "a1", "saved_at": RECENT})
+    for n in range(1, 8):
+        _put(db, "gradingResults", f"g{n}", {"answer_version_id": f"v{n}"})
+    for n in range(1, 5):
+        _put(db, "aiVirtualDeliberations", f"d{n}", {"version_id": f"v{n}"})
+        _put(db, "answerTranscripts", f"tr{n}", {"version_id": f"v{n}", "media_id": None})
+    _put(db, "answerTranscripts", "tr5", {"version_id": None, "media_id": "ma"})
+    _put(db, "answerTranscripts", "tr6", {"version_id": None, "media_id": "mb"})
+    links = {1: "ma", 2: "mb", 3: "mc"}
+    for n in range(1, 9):
+        row = {"version_id": f"v{n}"}
+        if n in links:
+            row["media_id"] = links[n]
+        _put(db, "answerVersionMedia", f"avm{n}", row)
+    _put(db, "answerVersionMedia", "avm9", {"version_id": "v10", "media_id": "mc"})
+    for mid in ("ma", "mb", "mc"):
+        _put(db, "answerMedia", mid, {"kind": "audio"})
+        media.put("media/" + mid, mid.encode("ascii") + b"-bytes")
+    for n in range(1, 6):
+        _put(db, "aiAuthoringJobs", f"j{n}", {"class_id": "c1", "created_at": OLD})
+    for n in range(1, 11):
+        _put(db, "guardianReports", f"gr{n:02d}", {"class_id": "c1", "created_at": OLD})
+    _put(db, "gameContentSessions", "s1", {"class_id": "c1", "status": "ended", "ended_at": OLD})
+    for collection, prefix, count in (("gameContentAttempts", "at", 3), ("gameContentProgress", "pr", 2)):
+        for n in range(1, count + 1):
+            _put(db, collection, f"{prefix}{n}", {"session_id": "s1", "class_id": "c1"})
+    for n in range(1, 5):
+        _put(db, "gameRooms", f"r{n}", {"class_id": "c1", "content_session_id": "s1", "status": "ended"})
+    for n in range(1, 6):
+        _put(db, "gameSdkContentProgress", f"sp{n}", {"class_id": "c1", "game_id": "gz", "run_id": f"run{n}",
+                                                       "updated_at": OLD})
+    _put(db, "classroomDiagnosticSessions", "ds1", {"class_id": "c1", "status": "ended", "ended_at": OLD})
+    for n in range(1, 3):
+        _put(db, "classroomDiagnosticSubmissions", f"sub{n}", {"class_id": "c1", "session_id": "ds1"})
+    for n in range(1, 4):
+        _put(db, "classroomDiagnosticEvents", f"ev{n}", {"id": n, "class_id": "c1", "session_id": "ds1"})
+    for count, (collection, field) in enumerate(ENGAGEMENT_STAMPS, 1):
+        for n in range(1, count + 1):
+            _put(db, collection, f"{collection[:6]}{n}", {"class_id": "c1", field: OLD})
+    for install in ("install-1", "install-2", "install-3"):
+        _server_state(db, media, install, "c1", OLD_DT)
+    for game, lease in (("game-a", True), ("game-b", True), ("game-c", True), ("game-d", False)):
+        _engine_state(db, media, game, "c1", OLD_DT, lease=lease)
+    for n in range(1, 4):
+        _put(db, "serverGameStates", f"wrong-{n}", {"install_id": f"install-w{n}", "class_id": "c1",
+                                                    "updated_at": OLD_DT})
+    for n in range(1, 3):
+        _put(db, "engineStates", f"bad-{n}", {"game_id": f"game-w{n}", "class_id": "c1", "updated_at": OLD_DT})
+
+
 WORLDS = {
+    "distinct": seed_distinct,
+    "game_content_350": seed_game_content_big(350),
+    "reports_448": seed_reports_big(448),
     "full": seed_full,
     "single": seed_single,
     "nothing": seed_nothing,
@@ -797,6 +884,14 @@ CASES = {
                                          about="password before the days check"),
     "days_zero_and_hash_missing": dict(world="single", base=dict(days=0), payload=_payload(preview_hash=None),
                                        about="days before the hash check"),
+    "distinct_counts_executed": dict(world="distinct", fail_names=(HELD_BODY,),
+                                     about="all counts differ within their kind; one game save held"),
+    "distinct_counts_cleanup_pending": dict(world="distinct", fail_names=(HELD_BODY, "media/ma"),
+                                            about="same world, a media delete also fails: cleanup_pending with "
+                                                  "a held game save"),
+    "game_content_350_passes": dict(world="game_content_350", summary=True,
+                                    about="exactly 350 game content targets: allowed"),
+    "planned_448_passes": dict(world="reports_448", summary=True, about="planned deletes + 2 == 450: allowed"),
 }
 SWEEP_CASE = "full_executed"
 
@@ -957,12 +1052,37 @@ def run_sweep(values):
     return {"case": SWEEP_CASE, "n": len(calls), "entries": entries}
 
 
+def summarize(record):
+    """Short form for the two large limit cases: call counts per kind plus hashes of the full lists.
+
+    The kind is the call name and the collection or object folder (``~batch.delete guardianReports``);
+    the hashes cover the complete normalized call list (order included) and the end state difference,
+    so any change in order, content or count still fails the replay.
+    """
+    counts = {}
+    for entry in flatten(record["calls"]):
+        head, _, rest = entry.partition(" ")
+        kind = head + " " + rest.split(" ", 1)[0].split("/", 1)[0] if rest else head
+        counts[kind] = counts.get(kind, 0) + 1
+    diff = record["diff"]
+    return {
+        "outcome": record["outcome"],
+        "calls_summary": {"counts": counts, "total": sum(counts.values()),
+                          "sha256": _sha(_canon(record["calls"]).encode("utf-8"))},
+        "diff_summary": {"created": len(diff["created"]), "removed": len(diff["removed"]),
+                         "changed": len(diff["changed"]), "sha256": _sha(_canon(diff).encode("utf-8"))},
+    }
+
+
 def build_all():
     values = {}
     cases = {}
     for name, spec in CASES.items():
         record, rec = run_case(spec)
-        values.update(rec.values)
+        if spec.get("summary"):
+            record = summarize(record)
+        else:
+            values.update(rec.values)
         record["about"] = spec["about"]
         cases[name] = record
     sweep = run_sweep(values)
@@ -1024,8 +1144,11 @@ def pack(data):
     table = _Table()
     cases = {}
     for name, record in data["cases"].items():
-        packed = {"about": record["about"], "outcome": record["outcome"],
-                  "calls": _pack_items(record["calls"], table), "diff": _pack_diff(record["diff"], table)}
+        packed = {"about": record["about"], "outcome": record["outcome"]}
+        if "calls_summary" in record:
+            packed.update(calls_summary=record["calls_summary"], diff_summary=record["diff_summary"])
+        else:
+            packed.update(calls=_pack_items(record["calls"], table), diff=_pack_diff(record["diff"], table))
         if "end" in record:
             packed["end"] = [table.ref(k) for k in record["end"]]
         cases[name] = packed
@@ -1052,8 +1175,12 @@ def unpack(packed):
     strings = packed["strings"]
     cases = {}
     for name, record in packed["cases"].items():
-        unpacked = {"about": record["about"], "outcome": record["outcome"],
-                    "calls": _unpack_items(record["calls"], strings), "diff": _unpack_diff(record["diff"], strings)}
+        unpacked = {"about": record["about"], "outcome": record["outcome"]}
+        if "calls_summary" in record:
+            unpacked.update(calls_summary=record["calls_summary"], diff_summary=record["diff_summary"])
+        else:
+            unpacked.update(calls=_unpack_items(record["calls"], strings),
+                            diff=_unpack_diff(record["diff"], strings))
         if "end" in record:
             unpacked["end"] = [strings[k] for k in record["end"]]
         cases[name] = unpacked
