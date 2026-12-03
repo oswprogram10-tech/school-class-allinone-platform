@@ -65,6 +65,7 @@ SPLIT_MODULES = (
     ("cloud/game_service_rooms.py", "GameRoomsMixin"),
     ("cloud/game_service_sdk.py", "GameSdkMixin"),
     ("cloud/game_service_packages.py", "GamePackagesMixin"),
+    ("cloud/game_service_shares.py", "GameSharesMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
