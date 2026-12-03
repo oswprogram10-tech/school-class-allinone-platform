@@ -24,6 +24,8 @@ const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
 const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
 // studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
 const studentHomeScreen = read('학생용_프로그램/essay-student-home.js');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = read('학생용_프로그램/essay-student-courses.js');
 const lanFoundation = read('학생용_프로그램/essay-foundation.js');
 const cloudLearning = read('cloud/site/cloud-learning-ui.js');
 
@@ -151,10 +153,10 @@ test('menu: no 공동 교사 item; the screen name coteachers opens 학생 명�
   assert.ok(!context.layout.class.includes('coteachers'));
   assert.ok(!context.layout.class.includes('foundation'));
   assert.match(essay, /coteachers:\['우리 반','학생 명단·로그인'\]/);
-  assert.ok(!/foundation:\['우리 반'/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen));
+  assert.ok(!/foundation:\['우리 반'/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen));
   assert.match(essay, /coteachers:parent=>\{classManageRequest='coteachers';return classView\(parent\);\}/);
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen).includes('coteacherView'));
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen).includes('공동 교사·수업 기록'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('coteacherView'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('공동 교사·수업 기록'));
 });
 
 test('lesson section (LAN and online) no longer carries the grant form', async () => {

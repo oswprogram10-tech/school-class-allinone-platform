@@ -556,6 +556,8 @@ function loadUi() {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-answer.js'), 'utf8'), harness.context);
   // Then essay-student-home.js (studentHome()), as in the bundle (plan 5-3).
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-home.js'), 'utf8'), harness.context);
+  // Then essay-student-courses.js (studentCoursesView()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-courses.js'), 'utf8'), harness.context);
   return harness;
 }
 async function loadBootUi(setup) {
@@ -566,6 +568,8 @@ async function loadBootUi(setup) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-answer.js'), 'utf8'), harness.context);
   // Then essay-student-home.js (studentHome()), as in the bundle (plan 5-3).
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-home.js'), 'utf8'), harness.context);
+  // Then essay-student-courses.js (studentCoursesView()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-courses.js'), 'utf8'), harness.context);
   return harness;
 }
 

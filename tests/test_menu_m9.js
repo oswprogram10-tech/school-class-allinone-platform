@@ -23,6 +23,8 @@ const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
 const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
 // studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
 const studentHomeScreen = read('학생용_프로그램/essay-student-home.js');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = read('학생용_프로그램/essay-student-courses.js');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 class Element {
@@ -149,9 +151,9 @@ test('1. no 수업 운영 기록 in 우리 반, no foundation in the render tabl
   const raw = vm.runInContext('teacherNavGroups().find(group => group.id === "class").items.map(item => item.view || item.label)', context);
   assert.deepEqual(Array.from(raw), ['classes']);
   assert.deepEqual(Array.from(vm.runInContext('TEACHER_NAV_LAYOUT.class', context)), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase']);
-  assert.ok(!/foundation:/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen), 'no foundation entry in the render table or the screen names');
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen).includes('수업 운영 기록'));
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen).includes('foundationView'));
+  assert.ok(!/foundation:/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen), 'no foundation entry in the render table or the screen names');
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('수업 운영 기록'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('foundationView'));
   const cloudBackup = read('cloud/site/cloud-backup-ui.js');
   assert.ok(!cloudBackup.includes('수업 운영 기록에서'));
   assert.ok(cloudBackup.includes('수업별 상태는 오늘 화면의 \\\'수업 열고 마치기\\\'에서 확인할 수 있습니다.'));

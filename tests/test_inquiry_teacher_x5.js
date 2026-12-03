@@ -22,6 +22,8 @@ const aiAuthoringScreenSource = fs.readFileSync(path.join(root, '학생용_프�
 const studentAnswerScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-answer.js'), 'utf8');
 // studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
 const studentHomeScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-home.js'), 'utf8');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-courses.js'), 'utf8');
 
 test('inquiry.js has no auto start, own login, class select or fixed colors', () => {
   assert.doesNotMatch(inquirySource, /DOMContentLoaded/);
@@ -46,7 +48,7 @@ test('essay.js: team menu entry is a utility, student menu keeps the page link',
   const student = essaySource.slice(essaySource.indexOf('function studentNavGroups'));
   assert.match(student, /href:'inquiry\.html'/);
   assert.match(essaySource, /prepare:\[[^\]]*'u:inquiry'/);
-  assert.doesNotMatch(essaySource + dashboardSource + weeklyCalendarSource + problemScreenSource + aiAuthoringScreenSource + studentAnswerScreenSource + studentHomeScreenSource, /live:\[[^\]]*'u:inquiry'/);
+  assert.doesNotMatch(essaySource + dashboardSource + weeklyCalendarSource + problemScreenSource + aiAuthoringScreenSource + studentAnswerScreenSource + studentHomeScreenSource + studentCoursesScreenSource, /live:\[[^\]]*'u:inquiry'/);
 });
 
 function loadParser(location) {

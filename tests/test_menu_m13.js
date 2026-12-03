@@ -22,6 +22,8 @@ const aiAuthoringScreen = fs.readFileSync(path.join(root, '학생용_프로그�
 const studentAnswerScreen = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-answer.js'), 'utf8');
 // studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
 const studentHomeScreen = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-home.js'), 'utf8');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-courses.js'), 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const IDS = ['notice', 'push-state', 'email-state', 'push-toggle', 'request-code', 'email-consent', 'use-account-email',
   'account-email-help', 'email', 'change-email', 'email-disable', 'code-row', 'code', 'verify-code'];
@@ -108,5 +110,5 @@ test('4. html keeps the old ids and hides the new elements by default; account s
   assert.match(html, /id="account-email-help"[^>]*hidden/);
   ['request-code', 'email', 'email-consent', 'verify-code', 'change-email', 'email-disable'].forEach(id => assert.ok(html.includes(`id="${id}"`), id));
   assert.ok(essay.includes("'로그인 주소로 받기'를 눌러 인증번호 없이 요약 이메일을 켤 수 있습니다."));
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen).includes('같은 주소여도 한 번씩 필요합니다'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('같은 주소여도 한 번씩 필요합니다'));
 });
