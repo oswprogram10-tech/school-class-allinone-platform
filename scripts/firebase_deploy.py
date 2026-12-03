@@ -501,7 +501,7 @@ def deploy(client, activate=False, runtime_policy=None):
             "template": {"serviceAccount": RUNTIME, "maxInstanceRequestConcurrency": concurrency,
                 "timeout": "3600s", "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
                 "containers": [{"image": state["image"], "ports": [{"containerPort": 8080}], "env": env,
-                    "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": False},
+                    "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": True},
                     "startupProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 3, "failureThreshold": 20}}]}}
     if activate and (not state.get("live_auth_revocation_verified") or not state.get("live_hosting_verified")
                      or state.get("verified_image") != state["image"] or state.get("hosting_verified_image") != state["image"]):
