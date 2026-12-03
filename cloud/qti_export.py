@@ -39,7 +39,6 @@ CP_SCHEMA = (
     "https://purl.imsglobal.org/spec/qti/v3p0/schema/xsd/"
     "imsqtiv3p0_imscp_v1p2_v1p0.xsd"
 )
-MATCH_CORRECT = "https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct"
 MAP_RESPONSE = "https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/map_response"
 
 BLANK_TOKEN_RE = re.compile(r"\[\[blank:([A-Za-z0-9_-]{1,64})\]\]")

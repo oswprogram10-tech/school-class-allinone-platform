@@ -20,7 +20,11 @@ async function acknowledgeNotice(page,text){const dialog=page.locator('#app-noti
 async function waitForAsync(page,predicate,arg){await expect.poll(()=>page.evaluate(predicate,arg),{timeout:30000}).toBe(true);}
 async function openTeacherMenuItem(page,group,item){
   if(await page.locator('body').evaluate(body=>body.classList.contains('teacher-dock'))){
-    await page.keyboard.press('Home');
+    // A busy headless browser sometimes drops the scroll of one Home key press; press again until the page has gone up.
+    for(let press=0;press<10;press++){
+      await page.keyboard.press('Home');
+      if(await page.waitForFunction(()=>window.scrollY===0,null,{timeout:3000}).then(()=>true,()=>false))break;
+    }
     await page.waitForFunction(()=>window.scrollY===0&&!document.body.classList.contains('teacher-dock-hidden'));
   }
   const trigger=page.locator('button.nav-trigger').filter({hasText:new RegExp('^'+group+'$')});

@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 from cloud import learning_extensions as le
+from cloud import learning_ext_help as le_help
 from cloud.identity import IdentityError
 from cloud.learning_extensions import LearningExtensionsService
 
@@ -218,7 +219,7 @@ def _run_step(service, step):
 
 
 def run_case(case_args):
-    with mock.patch.object(le, "datetime", FixedDatetime):
+    with mock.patch.object(le, "datetime", FixedDatetime), mock.patch.object(le_help, "datetime", FixedDatetime):
         db, service, audits = new_service()
         seed(db)
         for collection, doc_id, data in case_args.get("setup", []):
