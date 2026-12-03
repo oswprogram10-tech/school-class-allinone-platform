@@ -41,6 +41,7 @@
 !cloud/game_service_packages.py
 !cloud/game_service_shares.py
 !cloud/game_service_submissions.py
+!cloud/game_service_installs.py
 !cloud/game_package.py
 !cloud/local_compat.py
 !cloud/market_certificate.py
