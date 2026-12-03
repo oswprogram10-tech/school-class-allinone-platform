@@ -20,6 +20,7 @@ SPLIT = (
     ("cloud/learning_ext_lesson_flow.py", "LessonFlowMixin"),
     ("cloud/learning_ext_schedule.py", "ClassScheduleMixin"),
     ("cloud/learning_ext_compare.py", "AnonymousCompareMixin"),
+    ("cloud/learning_ext_courses.py", "CourseCompositionMixin"),
 )
 
 MOVED_METHODS = {
@@ -49,6 +50,13 @@ MOVED_METHODS = {
         "_anonymous_display_session_row", "_anonymous_candidates", "get_anonymous_compare",
         "create_anonymous_display", "list_anonymous_displays", "revoke_anonymous_display",
         "public_anonymous_compare",
+    ),
+    "CourseCompositionMixin": (
+        "_course_item_signature", "_course_artifact_key", "_course_artifact_lookup", "_course_item_step",
+        "_course_problem", "_normalize_course_item", "_normalize_course_units", "create_course_plan",
+        "_course_artifact_ready", "_course_units_snapshot", "_course_publish_window",
+        "_course_offering_stored", "publish_course", "update_course_offering", "_offering_view",
+        "_student_course_offering", "list_course_offerings", "get_course_offering",
     ),
 }
 
@@ -90,6 +98,11 @@ MOVED_NAMES = (
     ("ANONYMOUS_RATE_MAX_REQUESTS", "cloud.learning_ext_compare", "ANONYMOUS_RATE_MAX_REQUESTS"),
     ("ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS", "cloud.learning_ext_compare", "ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS"),
     ("ANONYMOUS_RATE_MAX_FAILURES", "cloud.learning_ext_compare", "ANONYMOUS_RATE_MAX_FAILURES"),
+    ("COURSE_MAX_UNITS", "cloud.learning_ext_courses", "COURSE_MAX_UNITS"),
+    ("COURSE_MAX_SESSIONS_PER_UNIT", "cloud.learning_ext_courses", "COURSE_MAX_SESSIONS_PER_UNIT"),
+    ("COURSE_MAX_ITEMS_PER_SESSION", "cloud.learning_ext_courses", "COURSE_MAX_ITEMS_PER_SESSION"),
+    ("COURSE_ITEM_KINDS", "cloud.learning_ext_courses", "COURSE_ITEM_KINDS"),
+    ("COURSE_PROGRESS_NOTICE", "cloud.learning_ext_courses", "COURSE_PROGRESS_NOTICE"),
 )
 
 # LearningExtensionsService methods before the split (commit 51b55b56), in class order.

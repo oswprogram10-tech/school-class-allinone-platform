@@ -71,6 +71,7 @@
 !cloud/learning_ext_lesson_flow.py
 !cloud/learning_ext_schedule.py
 !cloud/learning_ext_compare.py
+!cloud/learning_ext_courses.py
 !cloud/picture_password.py
 !cloud/vote_routes.py
 !cloud/backup_service.py
