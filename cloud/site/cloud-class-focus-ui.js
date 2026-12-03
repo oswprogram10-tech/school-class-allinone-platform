@@ -28,12 +28,6 @@
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
 
-  function note(parent, message) {
-    const box = el('div', message, {className:'utility-notice'});
-    parent.append(box);
-    return box;
-  }
-
   const baseTeacherNav = teacherNavGroups;
   teacherNavGroups = function focusTeacherNavGroups() {
     const groups = baseTeacherNav();

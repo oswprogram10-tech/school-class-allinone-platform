@@ -841,7 +841,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                             "assignment_title": prob_title,
                             "saved_at": saved_at,
                         })
-                        distinct_answers.add(v.get("answer_id"))
+                        # Same rule as the deletion: a version without an answer id links no answer.
+                        if v.get("answer_id"):
+                            distinct_answers.add(v["answer_id"])
 
         # Find linked gradings and deliberations
         grading_ids = set()
@@ -884,7 +886,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             surviving_v = [v for v in self.db.collection("answerVersions").where("answer_id", "==", ans_id).stream()
                            if v.id not in v_ids]
             if not surviving_v:
-                orphaned_answers.add(ans_id)
+                # Same rule as the deletion: only an existing answer document is a target.
+                if self.db.collection("answers").document(ans_id).get().exists:
+                    orphaned_answers.add(ans_id)
 
         # AI authoring jobs explicitly linked to this class follow its approved
         # retention period. Unlinked teacher drafts remain owner-managed.
@@ -966,117 +970,13 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         if not c_snap.exists or c_snap.to_dict().get("owner_id") != teacher_id:
             raise IdentityError("본인의 학급에 대해서만 삭제를 실행할 수 있습니다.", 403, "ACCESS_DENIED")
 
-        pol_snap = self.db.collection("retentionPolicies").document(class_id).get()
-        if not pol_snap.exists or pol_snap.to_dict().get("status") != "approved":
-            raise IdentityError("보유·삭제 정책이 확정 및 2인 승인되지 않아 실제 삭제를 실행할 수 없습니다.", 400, "INVALID_REQUEST")
-        pol = pol_snap.to_dict()
-
-        if payload.get("dual_confirmed") is not True:
-            raise IdentityError("삭제 실행을 위해서는 관리자의 2차 승인 확인이 필수입니다.", 400, "INVALID_REQUEST")
-
-        app2_id = payload.get("approver_2_id") or payload.get("approver_2")
-        app2_pwd = payload.get("approver_2_password")
-        if not app2_id or not app2_pwd:
-            raise IdentityError("2차 승인자의 확인 계정과 비밀번호가 필요합니다.", 400, "INVALID_REQUEST")
-
-        if pol.get("approver_2") != app2_id:
-            raise IdentityError("지정된 2차 승인자와 일치하지 않습니다.", 403, "ACCESS_DENIED")
-
-        # Verify approver 2 password
-        t_snap = self.db.collection("teachers").document(app2_id).get()
-        email = (t_snap.to_dict() or {}).get("email")
-        try:
-            self.identity._auth_request("signInWithPassword", {"email": email, "password": app2_pwd, "returnSecureToken": True})
-        except Exception:
-            raise IdentityError("2차 승인자의 비밀번호가 일치하지 않아 삭제를 실행할 수 없습니다.", 403, "INVALID_CREDENTIALS")
-
-        days = pol.get("retention_days")
-        if not days or days < 1:
-            raise IdentityError("학급의 보존 기간이 설정되지 않아 삭제를 실행할 수 없습니다.", 400, "INVALID_REQUEST")
-        cutoff_sec = time.time() - (days * 86400)
-        cutoff_iso = datetime.fromtimestamp(cutoff_sec, timezone.utc).isoformat()
+        app2_id, days, cutoff_iso = self._retention_deletion_approval(payload, class_id)
 
         # Find target expired items
-        expired_versions = []
-        affected_answer_ids = set()
-        v_ids = set()
-        for asgn_snap in self.db.collection("assignments").where("class_id", "==", class_id).stream():
-            aid = asgn_snap.id
-            seen_vids = set()
-            v_snaps = list(self.db.collection("answerVersions").where("assignment_id", "==", aid).stream())
-            for a_snap in self.db.collection("answers").where("assignment_id", "==", aid).stream():
-                for v in self.db.collection("answerVersions").where("answer_id", "==", a_snap.id).stream():
-                    if v.id not in seen_vids:
-                        seen_vids.add(v.id)
-                        v_snaps.append(v)
-            for v_snap in v_snaps:
-                v = v_snap.to_dict()
-                if str(v.get("saved_at", "")) < cutoff_iso:
-                    vid = v["id"]
-                    if vid not in v_ids:
-                        expired_versions.append(v)
-                        v_ids.add(vid)
-                        if v.get("answer_id"):
-                            affected_answer_ids.add(v["answer_id"])
+        expired_versions, affected_answer_ids, v_ids = self._retention_expired_versions(class_id, cutoff_iso)
 
         # Gather related items for backup & deletion
-        gradings_to_delete = []
-        deliberations_to_delete = []
-        transcripts_to_delete = []
-        avm_to_delete = []
-        media_candidate_ids = set()
-
-        for vid in v_ids:
-            for g in self.db.collection("gradingResults").where("answer_version_id", "==", vid).stream():
-                g_dict = g.to_dict()
-                g_dict["id"] = g.id
-                gradings_to_delete.append(g_dict)
-            for d in self.db.collection("aiVirtualDeliberations").where("version_id", "==", vid).stream():
-                d_dict = d.to_dict()
-                d_dict["id"] = d.id
-                deliberations_to_delete.append(d_dict)
-            for tr in self.db.collection("answerTranscripts").where("version_id", "==", vid).stream():
-                tr_dict = tr.to_dict()
-                tr_dict["id"] = tr.id
-                transcripts_to_delete.append(tr_dict)
-            for avm in self.db.collection("answerVersionMedia").where("version_id", "==", vid).stream():
-                avm_dict = avm.to_dict()
-                avm_dict["id"] = avm.id
-                avm_to_delete.append(avm_dict)
-                if avm_dict.get("media_id"):
-                    media_candidate_ids.add(avm_dict["media_id"])
-
-        # Check orphaned media
-        truly_orphaned_media_ids = set()
-        for mid in media_candidate_ids:
-            surviving = [l for l in self.db.collection("answerVersionMedia").where("media_id", "==", mid).stream()
-                         if l.to_dict().get("version_id") not in v_ids]
-            if not surviving:
-                truly_orphaned_media_ids.add(mid)
-
-        media_docs_to_delete = []
-        for mid in truly_orphaned_media_ids:
-            m_snap = self.db.collection("answerMedia").document(mid).get()
-            if m_snap.exists:
-                m_dict = m_snap.to_dict()
-                m_dict["id"] = m_snap.id
-                media_docs_to_delete.append(m_dict)
-            for tr in self.db.collection("answerTranscripts").where("media_id", "==", mid).stream():
-                tr_dict = tr.to_dict()
-                tr_dict["id"] = tr.id
-                transcripts_to_delete.append(tr_dict)
-
-        # Check orphaned answers
-        answers_to_delete = []
-        for aid in affected_answer_ids:
-            surviving_v = [v for v in self.db.collection("answerVersions").where("answer_id", "==", aid).stream()
-                           if v.id not in v_ids]
-            if not surviving_v:
-                ans_snap = self.db.collection("answers").document(aid).get()
-                if ans_snap.exists:
-                    ans_dict = ans_snap.to_dict()
-                    ans_dict["id"] = ans_snap.id
-                    answers_to_delete.append(ans_dict)
+        gradings_to_delete, deliberations_to_delete, transcripts_to_delete, avm_to_delete, truly_orphaned_media_ids, media_docs_to_delete, answers_to_delete = self._retention_related_records(affected_answer_ids, v_ids)
 
         expired_ai_job_snaps = [
             snap for snap in self.db.collection("aiAuthoringJobs").where("class_id", "==", class_id).stream()
@@ -1146,50 +1046,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         # ======================================================================
         # VERIFIED, RETENTION-PROTECTED PRE-DELETION BACKUP
         # ======================================================================
-        backup_bucket = self._retention_backup_bucket()
-        media_backup_records = []
-        media_blobs = []
-        for m in media_docs_to_delete:
-            mid = m["id"]
-            m_rec = dict(m)
-            blob = self.bucket.blob(f"media/{mid}")
-            if blob.exists():
-                blob.reload()
-                m_rec["storage_generation"] = str(blob.generation) if blob.generation is not None else None
-                raw_media = blob.download_as_bytes()
-                m_rec["bytes_b64"] = base64.b64encode(raw_media).decode("ascii")
-                media_blobs.append({"id": mid, "storage_generation": m_rec["storage_generation"]})
-            media_backup_records.append(m_rec)
-
-        now = datetime.now(timezone.utc)
-        lid = uuid.uuid4().hex
-        backup_id = f"{now.strftime('%Y%m%dT%H%M%SZ')}-before-deletion-{lid}"
-        backup_path = f"backups/retention/{backup_id}.json"
-        backup_content = {
-            "class_id": class_id,
-            "executed_by": teacher_id,
-            "approver_2": app2_id,
-            "retention_days": days,
-            "cutoff_date": cutoff_iso,
-            "preview_hash": current_hash,
-            "created_at": now.isoformat(),
-            "versions": expired_versions,
-            "gradings": gradings_to_delete,
-            "deliberations": deliberations_to_delete,
-            "transcripts": transcripts_to_delete,
-            "version_media": avm_to_delete,
-            "media": media_backup_records,
-            "answers": answers_to_delete,
-            "ai_authoring_jobs": ai_jobs_to_delete,
-            "game_content": expired_game_content,
-            "classroom_diagnostics": expired_diagnostics,
-            "guardian_reports": expired_guardian_reports,
-            "guardian_engagement": expired_guardian_engagement,
-            # Ids and Storage prefixes only. Game save contents are deleted without a
-            # copy: they are runtime state and would otherwise outlive the retention period.
-            "game_states": expired_game_states,
-        }
-        self._store_retention_backup(backup_bucket, backup_path, backup_content)
+        media_blobs, now, lid, backup_path = self._retention_pre_deletion_backup(teacher_id, class_id, app2_id, days, cutoff_iso, expired_versions, gradings_to_delete, deliberations_to_delete, transcripts_to_delete, avm_to_delete, media_docs_to_delete, answers_to_delete, ai_jobs_to_delete, expired_game_content, expired_diagnostics, expired_guardian_reports, expired_guardian_engagement, expired_game_states, current_hash)
 
         # Objects first, documents later (in the batch below). A pointer whose objects
         # cannot all be deleted keeps its documents so the next run can retry it.
@@ -1259,6 +1116,181 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             ) from error
 
         # Firestore data and the durable cleanup journal transition atomically.
+        batch, pending_doc = self._retention_deletion_batch(teacher_id, class_id, expired_versions, gradings_to_delete, deliberations_to_delete, transcripts_to_delete, avm_to_delete, media_docs_to_delete, answers_to_delete, ai_jobs_to_delete, expired_game_content, expired_diagnostics, expired_guardian_reports, expired_guardian_engagement, now, lid, backup_path, purged_game_states, operation_ref, operation_doc)
+
+        self._retention_commit_or_abort(lid, operation_ref, batch)
+
+        return self._retention_deletion_result(expired_diagnostics, expired_guardian_reports, expired_game_states, deleted_game_content_counts, lid, backup_path, held_game_states, deleted_game_state_counts, deleted_versions_cnt, deleted_answers_cnt, deleted_media_cnt, deleted_transcripts_cnt, deleted_gradings_cnt, deleted_deliberations_cnt, deleted_version_media_cnt, deleted_ai_authoring_jobs_cnt, deleted_guardian_engagement_counts, operation_ref, pending_doc)
+
+    def _retention_deletion_approval(self, payload, class_id):
+        """Check the approved policy and the second approver; return the approver id, days and cutoff."""
+        pol_snap = self.db.collection("retentionPolicies").document(class_id).get()
+        if not pol_snap.exists or pol_snap.to_dict().get("status") != "approved":
+            raise IdentityError("보유·삭제 정책이 확정 및 2인 승인되지 않아 실제 삭제를 실행할 수 없습니다.", 400, "INVALID_REQUEST")
+        pol = pol_snap.to_dict()
+
+        if payload.get("dual_confirmed") is not True:
+            raise IdentityError("삭제 실행을 위해서는 관리자의 2차 승인 확인이 필수입니다.", 400, "INVALID_REQUEST")
+
+        app2_id = payload.get("approver_2_id") or payload.get("approver_2")
+        app2_pwd = payload.get("approver_2_password")
+        if not app2_id or not app2_pwd:
+            raise IdentityError("2차 승인자의 확인 계정과 비밀번호가 필요합니다.", 400, "INVALID_REQUEST")
+
+        if pol.get("approver_2") != app2_id:
+            raise IdentityError("지정된 2차 승인자와 일치하지 않습니다.", 403, "ACCESS_DENIED")
+
+        # Verify approver 2 password
+        t_snap = self.db.collection("teachers").document(app2_id).get()
+        email = (t_snap.to_dict() or {}).get("email")
+        try:
+            self.identity._auth_request("signInWithPassword", {"email": email, "password": app2_pwd, "returnSecureToken": True})
+        except Exception:
+            raise IdentityError("2차 승인자의 비밀번호가 일치하지 않아 삭제를 실행할 수 없습니다.", 403, "INVALID_CREDENTIALS")
+
+        days = pol.get("retention_days")
+        if not days or days < 1:
+            raise IdentityError("학급의 보존 기간이 설정되지 않아 삭제를 실행할 수 없습니다.", 400, "INVALID_REQUEST")
+        cutoff_sec = time.time() - (days * 86400)
+        cutoff_iso = datetime.fromtimestamp(cutoff_sec, timezone.utc).isoformat()
+        return app2_id, days, cutoff_iso
+
+    def _retention_expired_versions(self, class_id, cutoff_iso):
+        """Collect the answer versions of the class saved before the cutoff."""
+        expired_versions = []
+        affected_answer_ids = set()
+        v_ids = set()
+        for asgn_snap in self.db.collection("assignments").where("class_id", "==", class_id).stream():
+            aid = asgn_snap.id
+            seen_vids = set()
+            v_snaps = list(self.db.collection("answerVersions").where("assignment_id", "==", aid).stream())
+            for a_snap in self.db.collection("answers").where("assignment_id", "==", aid).stream():
+                for v in self.db.collection("answerVersions").where("answer_id", "==", a_snap.id).stream():
+                    if v.id not in seen_vids:
+                        seen_vids.add(v.id)
+                        v_snaps.append(v)
+            for v_snap in v_snaps:
+                v = v_snap.to_dict()
+                if str(v.get("saved_at", "")) < cutoff_iso:
+                    vid = v["id"]
+                    if vid not in v_ids:
+                        expired_versions.append(v)
+                        v_ids.add(vid)
+                        if v.get("answer_id"):
+                            affected_answer_ids.add(v["answer_id"])
+        return expired_versions, affected_answer_ids, v_ids
+
+    def _retention_related_records(self, affected_answer_ids, v_ids):
+        """Collect gradings, deliberations, transcripts, media links, orphaned media and answers of the expired versions."""
+        gradings_to_delete = []
+        deliberations_to_delete = []
+        transcripts_to_delete = []
+        avm_to_delete = []
+        media_candidate_ids = set()
+
+        for vid in v_ids:
+            for g in self.db.collection("gradingResults").where("answer_version_id", "==", vid).stream():
+                g_dict = g.to_dict()
+                g_dict["id"] = g.id
+                gradings_to_delete.append(g_dict)
+            for d in self.db.collection("aiVirtualDeliberations").where("version_id", "==", vid).stream():
+                d_dict = d.to_dict()
+                d_dict["id"] = d.id
+                deliberations_to_delete.append(d_dict)
+            for tr in self.db.collection("answerTranscripts").where("version_id", "==", vid).stream():
+                tr_dict = tr.to_dict()
+                tr_dict["id"] = tr.id
+                transcripts_to_delete.append(tr_dict)
+            for avm in self.db.collection("answerVersionMedia").where("version_id", "==", vid).stream():
+                avm_dict = avm.to_dict()
+                avm_dict["id"] = avm.id
+                avm_to_delete.append(avm_dict)
+                if avm_dict.get("media_id"):
+                    media_candidate_ids.add(avm_dict["media_id"])
+
+        # Check orphaned media
+        truly_orphaned_media_ids = set()
+        for mid in media_candidate_ids:
+            surviving = [l for l in self.db.collection("answerVersionMedia").where("media_id", "==", mid).stream()
+                         if l.to_dict().get("version_id") not in v_ids]
+            if not surviving:
+                truly_orphaned_media_ids.add(mid)
+
+        media_docs_to_delete = []
+        for mid in truly_orphaned_media_ids:
+            m_snap = self.db.collection("answerMedia").document(mid).get()
+            if m_snap.exists:
+                m_dict = m_snap.to_dict()
+                m_dict["id"] = m_snap.id
+                media_docs_to_delete.append(m_dict)
+            for tr in self.db.collection("answerTranscripts").where("media_id", "==", mid).stream():
+                tr_dict = tr.to_dict()
+                tr_dict["id"] = tr.id
+                transcripts_to_delete.append(tr_dict)
+
+        # Check orphaned answers
+        answers_to_delete = []
+        for aid in affected_answer_ids:
+            surviving_v = [v for v in self.db.collection("answerVersions").where("answer_id", "==", aid).stream()
+                           if v.id not in v_ids]
+            if not surviving_v:
+                ans_snap = self.db.collection("answers").document(aid).get()
+                if ans_snap.exists:
+                    ans_dict = ans_snap.to_dict()
+                    ans_dict["id"] = ans_snap.id
+                    answers_to_delete.append(ans_dict)
+        return gradings_to_delete, deliberations_to_delete, transcripts_to_delete, avm_to_delete, truly_orphaned_media_ids, media_docs_to_delete, answers_to_delete
+
+    def _retention_pre_deletion_backup(self, teacher_id, class_id, app2_id, days, cutoff_iso, expired_versions, gradings_to_delete, deliberations_to_delete, transcripts_to_delete, avm_to_delete, media_docs_to_delete, answers_to_delete, ai_jobs_to_delete, expired_game_content, expired_diagnostics, expired_guardian_reports, expired_guardian_engagement, expired_game_states, current_hash):
+        """Store and verify the protected pre-deletion backup; return media blobs, time, operation id and backup path."""
+        backup_bucket = self._retention_backup_bucket()
+        media_backup_records = []
+        media_blobs = []
+        for m in media_docs_to_delete:
+            mid = m["id"]
+            m_rec = dict(m)
+            blob = self.bucket.blob(f"media/{mid}")
+            if blob.exists():
+                blob.reload()
+                m_rec["storage_generation"] = str(blob.generation) if blob.generation is not None else None
+                raw_media = blob.download_as_bytes()
+                m_rec["bytes_b64"] = base64.b64encode(raw_media).decode("ascii")
+                media_blobs.append({"id": mid, "storage_generation": m_rec["storage_generation"]})
+            media_backup_records.append(m_rec)
+
+        now = datetime.now(timezone.utc)
+        lid = uuid.uuid4().hex
+        backup_id = f"{now.strftime('%Y%m%dT%H%M%SZ')}-before-deletion-{lid}"
+        backup_path = f"backups/retention/{backup_id}.json"
+        backup_content = {
+            "class_id": class_id,
+            "executed_by": teacher_id,
+            "approver_2": app2_id,
+            "retention_days": days,
+            "cutoff_date": cutoff_iso,
+            "preview_hash": current_hash,
+            "created_at": now.isoformat(),
+            "versions": expired_versions,
+            "gradings": gradings_to_delete,
+            "deliberations": deliberations_to_delete,
+            "transcripts": transcripts_to_delete,
+            "version_media": avm_to_delete,
+            "media": media_backup_records,
+            "answers": answers_to_delete,
+            "ai_authoring_jobs": ai_jobs_to_delete,
+            "game_content": expired_game_content,
+            "classroom_diagnostics": expired_diagnostics,
+            "guardian_reports": expired_guardian_reports,
+            "guardian_engagement": expired_guardian_engagement,
+            # Ids and Storage prefixes only. Game save contents are deleted without a
+            # copy: they are runtime state and would otherwise outlive the retention period.
+            "game_states": expired_game_states,
+        }
+        self._store_retention_backup(backup_bucket, backup_path, backup_content)
+        return media_blobs, now, lid, backup_path
+
+    def _retention_deletion_batch(self, teacher_id, class_id, expired_versions, gradings_to_delete, deliberations_to_delete, transcripts_to_delete, avm_to_delete, media_docs_to_delete, answers_to_delete, ai_jobs_to_delete, expired_game_content, expired_diagnostics, expired_guardian_reports, expired_guardian_engagement, now, lid, backup_path, purged_game_states, operation_ref, operation_doc):
+        """Fill the batch that deletes every target and moves the journal to pending cleanup."""
         batch = self.db.batch()
         for g in gradings_to_delete:
             batch.delete(self.db.collection("gradingResults").document(g["id"]))
@@ -1300,7 +1332,10 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "details": {"log_id": lid, "pre_deletion_backup": backup_path},
             "created_at": now,
         })
+        return batch, pending_doc
 
+    def _retention_commit_or_abort(self, lid, operation_ref, batch):
+        """Commit the deletion batch; on failure read the journal and mark it aborted if nothing was committed."""
         try:
             self._commit_retention_batch(batch)
         except Exception as error:
@@ -1331,6 +1366,8 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                     503, "FIRESTORE_COMMIT_FAILED"
                 ) from error
 
+    def _retention_deletion_result(self, expired_diagnostics, expired_guardian_reports, expired_game_states, deleted_game_content_counts, lid, backup_path, held_game_states, deleted_game_state_counts, deleted_versions_cnt, deleted_answers_cnt, deleted_media_cnt, deleted_transcripts_cnt, deleted_gradings_cnt, deleted_deliberations_cnt, deleted_version_media_cnt, deleted_ai_authoring_jobs_cnt, deleted_guardian_engagement_counts, operation_ref, pending_doc):
+        """Finish the Storage cleanup and return the deletion result."""
         current_operation = operation_ref.get().to_dict() or pending_doc
         if not self._complete_retention_storage_cleanup(operation_ref, current_operation):
             return {

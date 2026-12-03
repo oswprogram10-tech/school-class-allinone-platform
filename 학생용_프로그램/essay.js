@@ -1725,7 +1725,6 @@ function drawCoteacherForm(host,room,grants,grant){
   SUBJECT_OPTIONS.forEach(name=>{subjectChecks[name]=field(subjectBox,name,'coteacherSubject','','checkbox');subjectChecks[name].value=name;});
   form.append(subjectBox);
   const expires=field(form,'종료일 (선택)','coteacherExpires','','date');
-  const labelOf=key=>(bundles.find(b=>b.key===key)||{}).label;
   const syncBundle=()=>{
     const chosen=bundles.find(b=>b.key===bundle.value)||bundles[0];
     checkBox.hidden=chosen.key!=='custom';
@@ -3947,7 +3946,6 @@ async function problemView(parent) {
         return;
       }
       qtypeBox.hidden = false;
-      const typeLabel = fields.question_type.options?.[fields.question_type.selectedIndex]?.text || fields.question_type.value || type;
       const defaultScore = (type === 'matching' ? ((currentConfig.pairs?.length || 2) * (currentConfig.points_per_pair || 2)) : 5);
       const initialPoints = Number(currentConfig.max_score ?? currentConfig.points ?? defaultScore);
       currentConfig.max_score = initialPoints;
@@ -5775,13 +5773,12 @@ function weeklyCalendarDate(value) {
   const date = value instanceof Date ? new Date(value.getTime()) : new Date(value);
   return Number.isFinite(date.getTime()) ? date : null;
 }
+function weeklyCalendarPad(value) { return String(value).padStart(2, '0'); }
 function weeklyCalendarDayKey(date) {
-  const pad = value => String(value).padStart(2, '0');
-  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+  return date.getFullYear() + '-' + weeklyCalendarPad(date.getMonth() + 1) + '-' + weeklyCalendarPad(date.getDate());
 }
 function weeklyCalendarTime(date) {
-  const pad = value => String(value).padStart(2, '0');
-  return pad(date.getHours()) + ':' + pad(date.getMinutes());
+  return weeklyCalendarPad(date.getHours()) + ':' + weeklyCalendarPad(date.getMinutes());
 }
 function weeklyCalendarWeekStart(base) {
   const date = new Date(base.getFullYear(), base.getMonth(), base.getDate());
@@ -6382,11 +6379,15 @@ async function weeklyCalendarView(parent) {
     if (!teacherCal || next === calView) return;
     const now = new Date();
     if (calView === 'week') {
-      // Week to month or year: the month that holds the Monday of the week being viewed
-      // (for the year, that month sits in the school year being shown).
-      const monday = weeklyCalendarWeekStart(now);
-      monday.setDate(monday.getDate() + weekOffset * 7);
-      cursor = new Date(monday.getFullYear(),monday.getMonth(),1);
+      // Week to month or year: the month of today while this week is shown, otherwise the month that
+      // holds the Monday of the week being viewed (for the year, that month sits in the school year shown).
+      if (weekOffset === 0) {
+        cursor = new Date(now.getFullYear(),now.getMonth(),1);
+      } else {
+        const monday = weeklyCalendarWeekStart(now);
+        monday.setDate(monday.getDate() + weekOffset * 7);
+        cursor = new Date(monday.getFullYear(),monday.getMonth(),1);
+      }
       selectedDay = null;
       selectedBar = '';
     } else if (next === 'year') {

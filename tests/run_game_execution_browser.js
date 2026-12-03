@@ -29,15 +29,14 @@ const typeOf = name => /\.css$/i.test(name) ? 'text/css' : /\.js$/i.test(name) ?
   : /\.png$/i.test(name) ? 'image/png' : /\.(woff2?|ttf)$/i.test(name) ? 'font/woff2'
   : /\.(glb|gltf)$/i.test(name) ? 'model/gltf-binary' : 'application/octet-stream';
 
-const state = { engineConfigured: false, serverEnabled: false, statusCalls: 0, role: 'teacher', grantCalls: [] };
+const state = { serverEnabled: false, statusCalls: 0, role: 'teacher', grantCalls: [] };
 
 function statusPayload() {
   return {
     games: [
+      // The server lists a retired engine game only while its room is still open: a close-only card, no student path, no engine environment.
       { id: 'alley8', title: '8번 골목', runtime_type: 'bundled-engine', is_builtin: true,
-        studentPath: '/play/alley8/student/', engine_configured: state.engineConfigured, running: false },
-      { id: 'eduworld-3d', title: 'EduWorld 3D', runtime_type: 'bundled-engine', is_builtin: true,
-        studentPath: '/play/eduworld-3d/student.html', engine_configured: state.engineConfigured, running: false },
+        engine_configured: false, engine_retired: true, running: true, room_code: '1234' },
       { id: 'drawer-sort', title: '서랍 정리', runtime_type: 'static', is_builtin: true,
         studentPath: '/api/games/drawer-sort/content/index.html', running: false },
       { id: 'question-quiz', title: '공통 문항 퀴즈', runtime_type: 'content-game', is_builtin: true,
@@ -47,7 +46,7 @@ function statusPayload() {
         server_games_enabled: state.serverEnabled, running: false }
     ],
     scopeMode: 'multiple-classes-per-engine',
-    capabilities: { bundled_engine: state.engineConfigured, server_games: state.serverEnabled,
+    capabilities: { bundled_engine: false, server_games: state.serverEnabled,
       static_games: true, content_games: true }
   };
 }
@@ -223,13 +222,14 @@ async function verifyStudentHub(session, label) {
     record('PC teacher console renders the class game list');
 
     const alleyState = await session.evaluate("document.querySelector('#console-game-alley8 .room-state').textContent");
-    if (alleyState !== '실행 환경 미설정') fail('alley8 state was ' + alleyState);
-    record('unconfigured bundled engine is not advertised as ready');
-
+    if (alleyState !== '진행 중') fail('alley8 state was ' + alleyState);
     const alleyText = await session.evaluate("document.querySelector('#console-game-alley8').textContent");
-    if (!alleyText.includes('THINKGROW_ENGINE_ORIGIN')) fail('engine configuration reason missing');
-    if (await session.evaluate("[...document.querySelectorAll('#console-game-alley8 button')].some(b=>b.textContent.includes('교사용 게임 화면 열기'))")) fail('engine launch button shown while unconfigured');
-    record('engine failure reason is concrete and its launch button is withheld');
+    if (!alleyText.includes('이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.')) fail('retired notice missing');
+    record('retired engine card shows the market notice');
+
+    if (alleyText.includes('THINKGROW_ENGINE_ORIGIN') || alleyText.includes('실행할 수 없습니다')) fail('retired card still complains about the engine environment');
+    if (await session.evaluate("[...document.querySelectorAll('#console-game-alley8 button')].some(b=>b.textContent.includes('교사용 게임 화면 열기'))")) fail('engine launch button shown on a retired card');
+    record('retired engine card has no environment complaint and no launch button');
 
     const serverText = await session.evaluate("document.querySelector('#console-game-server-demo').textContent");
     if (!serverText.includes('THINKGROW_SERVER_GAMES_ENABLED')) fail('server game configuration reason missing');
@@ -259,9 +259,9 @@ async function verifyStudentHub(session, label) {
     if (await session.evaluate("[...document.querySelectorAll('#catalog button')].some(b=>b.textContent.includes('설치'))")) fail('placeholder install button is still offered');
     record('placeholder catalog entries show 미구현 reason and offer no install button');
 
-    state.engineConfigured = true;
-    await session.evaluate("[...document.querySelectorAll('#console-game-alley8 button')].find(b=>b.textContent.includes('실행 환경 다시 확인')).click()");
-    await session.waitFor("document.querySelector('#console-game-alley8 .room-state').textContent==='실행 준비'", 'engine retry refresh');
+    state.serverEnabled = true;
+    await session.evaluate("[...document.querySelectorAll('#console-game-server-demo button')].find(b=>b.textContent.includes('실행 환경 다시 확인')).click()");
+    await session.waitFor("document.querySelector('#console-game-server-demo .room-state').textContent==='실행 준비'", 'server game retry refresh');
     if (!state.statusCalls) fail('status was not re-fetched');
     record('retry re-reads the server capability and clears the blocked state');
 
