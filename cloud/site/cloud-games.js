@@ -189,9 +189,17 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function stopSubmissionPoll(){clearTimeout(submissionPollTimer);submissionPollTimer=null;submissionPollToken+=1;}
  window.addEventListener('pagehide',stopSubmissionPoll);
  let reportRequest=0;
- try{classes=await call('/api/essay/classes');}catch(e){note(e.message);}
+ // GMBOOT: only while the page opens, the questions are sent together (four at a time at most) and each refresh function takes its answer once; drawing and state changes keep their old order.
+ const earlyCalls=new Map(),earlyQueue=[];let earlyRunning=0;
+ function earlyPump(){while(earlyRunning<4&&earlyQueue.length){const job=earlyQueue.shift();earlyRunning++;call(job.path).then(value=>{earlyRunning--;job.resolve(value);Promise.resolve().then(earlyPump);},error=>{earlyRunning--;job.reject(error);Promise.resolve().then(earlyPump);});}}
+ function earlySend(path,front){const promise=new Promise((resolve,reject)=>{const job={path,resolve,reject};if(front)earlyQueue.unshift(job);else earlyQueue.push(job);earlyPump();});earlyCalls.set(path,promise);promise.catch(()=>{});}
+ function take(path){const promise=earlyCalls.get(path);if(!promise)return call(path);earlyCalls.delete(path);return promise;}
+ const statusPath=cls=>'/api/games/status'+(cls?'?class_id='+encodeURIComponent(cls):''),reportPath=cls=>'/api/games/report?class_id='+encodeURIComponent(cls);
+ for(const path of ['/api/essay/classes','/api/games/catalog','/api/games/shares','/api/games/shares/mine','/api/games/usage','/api/games/submissions','/api/games/server-submissions'])earlySend(path);
+ try{classes=await take('/api/essay/classes');}catch(e){note(e.message);}
  const select=node('select');select.id='game-class-select';select.setAttribute('aria-label','학급');select.append(new Option(classes.length?'학급 선택':'먼저 학급을 만들어 주세요',''));
  for(const cls of classes){const op=node('option',cls.name);op.value=cls.id;select.append(op);}const requestedClassId=new URLSearchParams(location.search).get('class_id');classId=classes.some(cls=>cls.id===requestedClassId)?requestedClassId:(classes[0]?.id||'');select.value=classId;controls.append(select);
+ earlySend(statusPath(classId),true);if(classId)earlySend(reportPath(classId),true);
  select.onchange=async()=>{classId=select.value;reportRequest++;const reportBox=document.getElementById('game-report');if(reportBox)reportBox.replaceChildren(node('p',classId?'학급을 바꾸어 게임별 리포트를 다시 불러옵니다.':'학급을 선택하면 게임별 리포트를 볼 수 있습니다.'));window.GameConsoleUI.closeRoom();const url=new URL(location.href);if(classId)url.searchParams.set('class_id',classId);else url.searchParams.delete('class_id');history.replaceState(null,'',url.pathname+url.search+url.hash);await refreshStatus();};
  const sourceFilter=document.getElementById('game-source-filter');
  const gradeFilter=document.getElementById('game-grade-filter'),subjectFilter=document.getElementById('game-subject-filter'),modeFilter=document.getElementById('game-mode-filter');
@@ -212,9 +220,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function renderDiscovery(){updateMetadataFilters();renderBuiltinDiscovery();renderCatalog();renderShares();document.getElementById('builtin-section').hidden=!['all','builtin'].includes(sourceFilter.value);document.getElementById('catalog-section').hidden=!['all','catalog'].includes(sourceFilter.value);document.getElementById('shared-section').hidden=!['all','shared'].includes(sourceFilter.value);}
  for(const filter of [sourceFilter,gradeFilter,subjectFilter,modeFilter])filter.onchange=renderDiscovery;
  if(searchBox){const searchLabel=node('label','게임 검색');searchLabel.htmlFor='gameShareSearch';searchInput=node('input');searchInput.type='search';searchInput.id='gameShareSearch';searchInput.placeholder='게임 이름, 설명, 과목, 태그로 검색';searchInput.setAttribute('aria-label','게임 검색');searchInput.oninput=renderDiscovery;searchBox.append(searchLabel,searchInput);}
- async function refreshUsage(){if(!usagePanel)return;try{const usage=await call('/api/games/usage');usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'));usagePanel.append(node('p','게임 저장: '+fmtBytes(usage.storage_bytes)+' / '+fmtBytes(usage.storage_limit_bytes)));usagePanel.append(node('p','오늘(UTC) 다운로드: '+fmtBytes(usage.daily_download_bytes)+' / '+fmtBytes(usage.daily_download_limit_bytes)));if(usage.storage_estimated_for_legacy_installs)usagePanel.append(node('p','기존 설치 일부는 패키지 크기 기록이 없어 안전을 위해 최대 패키지 크기로 추정했습니다.'));}catch(e){usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'),node('p',e.message));}}
+ async function refreshUsage(early){if(early!==true)earlyCalls.clear();if(!usagePanel)return;try{const usage=await (early===true?take:call)('/api/games/usage');usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'));usagePanel.append(node('p','게임 저장: '+fmtBytes(usage.storage_bytes)+' / '+fmtBytes(usage.storage_limit_bytes)));usagePanel.append(node('p','오늘(UTC) 다운로드: '+fmtBytes(usage.daily_download_bytes)+' / '+fmtBytes(usage.daily_download_limit_bytes)));if(usage.storage_estimated_for_legacy_installs)usagePanel.append(node('p','기존 설치 일부는 패키지 크기 기록이 없어 안전을 위해 최대 패키지 크기로 추정했습니다.'));}catch(e){usagePanel.replaceChildren(node('h2','내 게임 저장·다운로드 한도'),node('p',e.message));}}
  let statusRequest=0;
- async function refreshStatus(){
+ async function refreshStatus(early){
+  if(early!==true)earlyCalls.clear(); // a refresh the teacher caused: what was asked for before it must not be drawn over it
   const request=++statusRequest,requestedClass=classId;
   window.GameConsoleUI.closeRoom();
   document.getElementById('panel-operation').setAttribute('aria-busy','true');
@@ -222,13 +231,13 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   document.getElementById('active-games').replaceChildren(node('p','게임 방 상태를 불러오는 중입니다.'));
   document.getElementById('active-room-count').textContent='—';
   let next;
-  try{next=await call('/api/games/status'+(requestedClass?'?class_id='+encodeURIComponent(requestedClass):''));}
+  try{next=await (early===true?take:call)(statusPath(requestedClass));}
   catch(e){if(request!==statusRequest)return;note(e.message);next={games:[]};}
   if(request!==statusRequest)return;
   status=next;render();
   document.getElementById('panel-operation').setAttribute('aria-busy','false');
-  await refreshUsage();
-  await refreshGameReport();
+  await refreshUsage(early);
+  await refreshGameReport(early);
  }
  document.getElementById('game-status-refresh').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{await refreshStatus();}finally{button.disabled=false;}};
  const reportKindLabel={verified_results:'서버 확인 학습 기록',sdk_server_checked:'서버 확인 게임 결과(선생님 문항)',sdk_device_report:'게임 점수(학생 기기 보고)',server_checked_answers:'서버 확인 답안 연습 기록',activity_log:'활동 기록(자기 보고)',participation:'참여 기록만',no_records:'결과 자료 없음'};
@@ -307,28 +316,33 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    box.append(card);
   }
  }
- async function refreshGameReport(){
+ async function refreshGameReport(early){
+  if(early!==true)earlyCalls.clear();
   const box=document.getElementById('game-report');if(!box)return;
   if(!classId){reportRequest++;box.replaceChildren(node('p','학급을 선택하면 게임별 리포트를 볼 수 있습니다.'));return;}
   const request=++reportRequest,requestedClass=classId;
   box.replaceChildren(node('p','게임별 리포트를 불러오는 중입니다.'));
   let data;
-  try{data=await call('/api/games/report?class_id='+encodeURIComponent(requestedClass));}
+  try{data=await (early===true?take:call)(reportPath(requestedClass));}
   catch(e){if(request!==reportRequest||requestedClass!==classId)return;box.replaceChildren(node('p','게임별 리포트를 불러오지 못했습니다: '+e.message));return;}
   if(request!==reportRequest||requestedClass!==classId)return;
   renderGameReport(box,data);
  }
  document.getElementById('game-report-refresh').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{await refreshGameReport();}finally{button.disabled=false;}};
- async function refreshShares(){
-  try{shares=(await call('/api/games/shares')).shares||[];}catch(e){note(e.message);shares=[];}
-  try{myShares=(await call('/api/games/shares/mine')).shares||[];}catch(e){myShares=[];}
+ async function refreshShares(early){
+  if(early!==true)earlyCalls.clear();
+  const get=early===true?take:call;
+  try{shares=(await get('/api/games/shares')).shares||[];}catch(e){note(e.message);shares=[];}
+  try{myShares=(await get('/api/games/shares/mine')).shares||[];}catch(e){myShares=[];}
   updateMetadataFilters();renderDiscovery();renderShareLists();hallEmit();dataEmit();
  }
- async function refreshSubmissions(){
+ async function refreshSubmissions(early){
+  if(early!==true)earlyCalls.clear();
+  const get=early===true?take:call;
   try{
    const [staticRes, serverRes] = await Promise.all([
-    call('/api/games/submissions').catch(()=>({submissions:[],reviewer:false})),
-    call('/api/games/server-submissions').catch(()=>({submissions:[],reviewer:false}))
+    get('/api/games/submissions').catch(()=>({submissions:[],reviewer:false})),
+    get('/api/games/server-submissions').catch(()=>({submissions:[],reviewer:false}))
    ]);
    const staticSubs = staticRes.submissions || [];
    const serverSubs = serverRes.submissions || [];
@@ -337,6 +351,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    if(reviewSection)reviewSection.hidden=!isReviewer;
    if(reportSection)reportSection.hidden=!isReviewer;
    if(isReviewer){
+    const reportsCall=call('/api/games/reports');reportsCall.catch(()=>{});
     try{
      const [staticRev, serverRev] = await Promise.all([
       call('/api/games/submissions/review').catch(()=>({submissions:[]})),
@@ -344,7 +359,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      ]);
      reviewSubmissions = [...(serverRev.submissions||[]), ...(staticRev.submissions||[])];
     }catch(e){note(e.message);reviewSubmissions=[];}
-    try{shareReports=(await call('/api/games/reports')).reports||[];}catch(e){note(e.message);shareReports=[];}
+    try{shareReports=(await reportsCall).reports||[];}catch(e){note(e.message);shareReports=[];}
    }else {reviewSubmissions=[];shareReports=[];}
    renderSubmissions();renderReviewSubmissions();renderShareReports();
   }catch(e){note(e.message);submissions=[];reviewSubmissions=[];shareReports=[];if(reviewSection)reviewSection.hidden=true;if(reportSection)reportSection.hidden=true;renderSubmissions();renderReviewSubmissions();renderShareReports();}
@@ -1239,11 +1254,12 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   async restore(id){const game=hallFind(id);if(game&&game.has_rollback&&game.previous_version)await restoreGame(game);},
   async guard(fn){try{await fn();}catch(e){note(e.message);}},
  });
- try{catalog=(await call('/api/games/catalog')).catalog||[];}catch(e){note(e.message);}
+ try{catalog=(await take('/api/games/catalog')).catalog||[];}catch(e){note(e.message);}
  mountSubmissionForm();
- await refreshStatus();
- await refreshShares();
+ await refreshStatus(true);
+ await refreshShares(true);
  hallSettle(true);
- await refreshSubmissions();
+ await refreshSubmissions(true);
+ earlyCalls.clear();
  if(['#share','#server-submissions'].includes(location.hash))setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}),0);
 })().catch(e=>note(e.message));
