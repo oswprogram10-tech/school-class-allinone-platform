@@ -1,0 +1,1969 @@
+{
+ "cases": [
+  {
+   "name": "access_errors",
+   "args": [
+    [
+     "s1",
+     "c1"
+    ],
+    [
+     "s1",
+     "c-missing"
+    ],
+    [
+     "nobody",
+     "c1"
+    ],
+    [
+     "t-inactive",
+     "c1"
+    ],
+    [
+     "t2",
+     "c1"
+    ],
+    [
+     "t2",
+     "c-missing"
+    ],
+    [
+     "t1",
+     "c-missing"
+    ],
+    [
+     "t1",
+     "c-arch"
+    ],
+    [
+     "t-revoked",
+     "c1"
+    ],
+    [
+     "t-expired",
+     "c1"
+    ],
+    [
+     "t-noaction",
+     "c1"
+    ],
+    [
+     "t-subject",
+     "c1"
+    ],
+    [
+     "t-ok",
+     "c1"
+    ],
+    [
+     "t-future",
+     "c1"
+    ],
+    [
+     "t1",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='s1' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='s1' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='nobody' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-inactive' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "공동 학급 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t2' AND status='active'",
+      "SELECT * FROM users WHERE id='t2' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t2'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "활성 학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t2' AND status='active'",
+      "SELECT * FROM users WHERE id='t2' AND status='active'",
+      "SELECT * FROM classes WHERE id='c-missing' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "활성 학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c-missing' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "활성 학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c-arch' AND status='active'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "공동 학급 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-revoked' AND status='active'",
+      "SELECT * FROM users WHERE id='t-revoked' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-revoked'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "공동 학급 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-expired' AND status='active'",
+      "SELECT * FROM users WHERE id='t-expired' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-expired'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "이 교과 또는 작업의 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-noaction' AND status='active'",
+      "SELECT * FROM users WHERE id='t-noaction' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-noaction'"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "이 교과 또는 작업의 권한이 없습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-subject' AND status='active'",
+      "SELECT * FROM users WHERE id='t-subject' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-subject'"
+     ]
+    },
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [],
+      "student_evidence": [],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-ok' AND status='active'",
+      "SELECT * FROM users WHERE id='t-ok' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-ok'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t-ok' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'"
+     ]
+    },
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [],
+      "student_evidence": [],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-future' AND status='active'",
+      "SELECT * FROM users WHERE id='t-future' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-future'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t-future' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'"
+     ]
+    },
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [
+       {
+        "id": "std-1",
+        "code": "K-01",
+        "body": "본문 K-01",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       }
+      ],
+      "student_evidence": [
+       {
+        "standard_id": "std-1",
+        "student_id": "s1",
+        "student_name": "학생일",
+        "student_number": "1",
+        "assignment_id": "a1",
+        "assignment_title": "과제 하나",
+        "answer_version": 1,
+        "submitted_at": "2026-10-02T09:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       }
+      ],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'",
+      "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND a.status!='archived'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a1'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s1' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s1-1' AND confirmed=1 ORDER BY rowid DESC"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "empty_class",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [],
+      "student_evidence": [],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "release_not_object",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "error": {
+      "type": "AttributeError",
+      "message": "'list' object has no attribute 'get'"
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "co_teacher_own_standards",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ],
+    [
+     "t-co",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [
+       {
+        "id": "std-1",
+        "code": "K-01",
+        "body": "본문 K-01",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       }
+      ],
+      "student_evidence": [
+       {
+        "standard_id": "std-1",
+        "student_id": "s1",
+        "student_name": "학생일",
+        "student_number": "1",
+        "assignment_id": "a1",
+        "assignment_title": "공동 과제",
+        "answer_version": 1,
+        "submitted_at": "2026-10-02T09:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       }
+      ],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'",
+      "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND a.status!='archived'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a1'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s1' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s1-1' AND confirmed=1 ORDER BY rowid DESC"
+     ]
+    },
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [
+       {
+        "id": "std-co",
+        "code": "C-01",
+        "body": "본문 C-01",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       }
+      ],
+      "student_evidence": [
+       {
+        "standard_id": "std-co",
+        "student_id": "s1",
+        "student_name": "학생일",
+        "student_number": "1",
+        "assignment_id": "a1",
+        "assignment_title": "공동 과제",
+        "answer_version": 1,
+        "submitted_at": "2026-10-02T09:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       }
+      ],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t-co' AND status='active'",
+      "SELECT * FROM users WHERE id='t-co' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t-co'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t-co' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'",
+      "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND a.status!='archived'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a1'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s1' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s1-1' AND confirmed=1 ORDER BY rowid DESC"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "candidates",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ],
+    [
+     "t1",
+     "c2"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [
+       {
+        "student_id": "s4",
+        "student_name": "학생사",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": null
+       },
+       {
+        "student_id": "s2",
+        "student_name": "학생이",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 필요 둘"
+       },
+       {
+        "student_id": "s3",
+        "student_name": "학생삼",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "같은 시각 뒤"
+       },
+       {
+        "student_id": "s6",
+        "student_name": "학생육",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "둘 다"
+       },
+       {
+        "student_id": "s6",
+        "student_name": "학생육",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       },
+       {
+        "student_id": "s8",
+        "student_name": "",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a2",
+        "problem_title": "과제 둘",
+        "note": ""
+       },
+       {
+        "student_id": "s7",
+        "student_name": "학생칠",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       },
+       {
+        "student_id": "s9",
+        "student_name": "학생구",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a2",
+        "problem_title": "과제 둘",
+        "note": ""
+       }
+      ],
+      "standards_progress": [],
+      "student_evidence": [],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'"
+     ]
+    },
+    {
+     "result": {
+      "today_candidates": [
+       {
+        "student_id": "s1",
+        "student_name": "학생일",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a-other",
+        "problem_title": "과제 하나",
+        "note": ""
+       }
+      ],
+      "standards_progress": [],
+      "student_evidence": [],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c2' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c2' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c2' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c2' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c2' AND m.status='active'"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "candidates_limit",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [
+       {
+        "student_id": "s22",
+        "student_name": "학생22",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 22"
+       },
+       {
+        "student_id": "s21",
+        "student_name": "학생21",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 21"
+       },
+       {
+        "student_id": "s20",
+        "student_name": "학생20",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 20"
+       },
+       {
+        "student_id": "s19",
+        "student_name": "학생19",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 19"
+       },
+       {
+        "student_id": "s18",
+        "student_name": "학생18",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 18"
+       },
+       {
+        "student_id": "s17",
+        "student_name": "학생17",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 17"
+       },
+       {
+        "student_id": "s16",
+        "student_name": "학생16",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 16"
+       },
+       {
+        "student_id": "s15",
+        "student_name": "학생15",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 15"
+       },
+       {
+        "student_id": "s14",
+        "student_name": "학생14",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 14"
+       },
+       {
+        "student_id": "s13",
+        "student_name": "학생13",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 13"
+       },
+       {
+        "student_id": "s12",
+        "student_name": "학생12",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 12"
+       },
+       {
+        "student_id": "s11",
+        "student_name": "학생11",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 11"
+       },
+       {
+        "student_id": "s10",
+        "student_name": "학생10",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 10"
+       },
+       {
+        "student_id": "s09",
+        "student_name": "학생09",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 09"
+       },
+       {
+        "student_id": "s08",
+        "student_name": "학생08",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 08"
+       },
+       {
+        "student_id": "s07",
+        "student_name": "학생07",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 07"
+       },
+       {
+        "student_id": "s06",
+        "student_name": "학생06",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 06"
+       },
+       {
+        "student_id": "s05",
+        "student_name": "학생05",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 05"
+       },
+       {
+        "student_id": "s04",
+        "student_name": "학생04",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 04"
+       },
+       {
+        "student_id": "s03",
+        "student_name": "학생03",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": "도움 03"
+       },
+       {
+        "student_id": "s01",
+        "student_name": "학생01",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       },
+       {
+        "student_id": "s02",
+        "student_name": "학생02",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       },
+       {
+        "student_id": "s03",
+        "student_name": "학생03",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       },
+       {
+        "student_id": "s04",
+        "student_name": "학생04",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       },
+       {
+        "student_id": "s05",
+        "student_name": "학생05",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 하나",
+        "note": ""
+       }
+      ],
+      "standards_progress": [],
+      "student_evidence": [],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "standards_main",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ],
+    [
+     "t1",
+     "c2"
+    ],
+    [
+     "t2",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [
+       {
+        "student_id": "s02",
+        "student_name": "학생02",
+        "reason": "학생 도움 요청 (□)",
+        "assignment_id": "a1",
+        "problem_title": "과제 1",
+        "note": "도움 필요"
+       },
+       {
+        "student_id": "s03",
+        "student_name": "학생03",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 1",
+        "note": ""
+       },
+       {
+        "student_id": "s05",
+        "student_name": "학생05",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a1",
+        "problem_title": "과제 1",
+        "note": ""
+       },
+       {
+        "student_id": "s03",
+        "student_name": "학생03",
+        "reason": "고쳐 쓰기 진행 중 (▲)",
+        "assignment_id": "a2",
+        "problem_title": "과제 2",
+        "note": ""
+       }
+      ],
+      "standards_progress": [
+       {
+        "id": "std-d1",
+        "code": "D-01",
+        "body": "본문 D-01",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 5,
+        "evaluated_count": 4,
+        "published_count": 1,
+        "latest_submitted_at": "2026-10-03T09:00:00+00:00",
+        "latest_evaluated_at": "2026-10-05T09:00:00+00:00",
+        "status": "evaluated",
+        "status_label": "교사 평가 기록 있음"
+       },
+       {
+        "id": "std-0b1",
+        "code": "K-01",
+        "body": "라이브 본문 B1",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 3,
+        "evaluated_count": 2,
+        "published_count": 1,
+        "latest_submitted_at": "2026-10-07T09:00:00+00:00",
+        "latest_evaluated_at": "2026-10-07T09:00:00+00:00",
+        "status": "evaluated",
+        "status_label": "교사 평가 기록 있음"
+       },
+       {
+        "id": "std-a1",
+        "code": "SNAP-01",
+        "body": "스냅샷 본문",
+        "subject": "스냅과학",
+        "grade_band": "스냅 학년",
+        "content_area": "스냅영역",
+        "assignment_count": 3,
+        "submitted_count": 5,
+        "evaluated_count": 5,
+        "published_count": 2,
+        "latest_submitted_at": "2026-10-07T09:00:00+00:00",
+        "latest_evaluated_at": "2026-10-07T09:00:00+00:00",
+        "status": "evaluated",
+        "status_label": "교사 평가 기록 있음"
+       },
+       {
+        "id": "std-a2",
+        "code": "K-02",
+        "body": "라이브 본문 K-02",
+        "subject": "수학",
+        "grade_band": "5~6학년군",
+        "content_area": "수와 연산",
+        "assignment_count": 2,
+        "submitted_count": 5,
+        "evaluated_count": 4,
+        "published_count": 1,
+        "latest_submitted_at": "2026-10-09T09:00:00+00:00",
+        "latest_evaluated_at": "2026-10-05T09:00:00+00:00",
+        "status": "evaluated",
+        "status_label": "교사 평가 기록 있음"
+       },
+       {
+        "id": "std-a3",
+        "code": "K-03",
+        "body": "본문 K-03",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 0,
+        "submitted_count": 0,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": null,
+        "latest_evaluated_at": null,
+        "status": "unlinked",
+        "status_label": "미연결·미평가"
+       },
+       {
+        "id": "std-a4",
+        "code": "K-04",
+        "body": "본문 K-04",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-08T10:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       },
+       {
+        "id": "std-a5",
+        "code": "K-05",
+        "body": "본문 K-05",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 0,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": null,
+        "latest_evaluated_at": null,
+        "status": "awaiting_response",
+        "status_label": "과제 배정·응답 대기"
+       }
+      ],
+      "student_evidence": [
+       {
+        "standard_id": "std-a1",
+        "student_id": "s08",
+        "student_name": "학생",
+        "student_number": "",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T10:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-01T09:30:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s08",
+        "student_name": "학생",
+        "student_number": "",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T10:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-01T09:30:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-d1",
+        "student_id": "s08",
+        "student_name": "학생",
+        "student_number": "",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T10:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-01T09:30:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-0b1",
+        "student_id": "s01",
+        "student_name": "학생01",
+        "student_number": "1",
+        "assignment_id": "a2",
+        "assignment_title": "과제 2",
+        "answer_version": 1,
+        "submitted_at": "2026-10-06T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-07T09:00:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s01",
+        "student_name": "학생01",
+        "student_number": "1",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-02T09:00:00+00:00",
+        "published_at": "2026-10-02T09:00:00+00:00",
+        "status": "published",
+        "status_label": "공개된 평가"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s01",
+        "student_name": "학생01",
+        "student_number": "1",
+        "assignment_id": "a2",
+        "assignment_title": "과제 2",
+        "answer_version": 1,
+        "submitted_at": "2026-10-06T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-07T09:00:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s01",
+        "student_name": "학생01",
+        "student_number": "1",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-02T09:00:00+00:00",
+        "published_at": "2026-10-02T09:00:00+00:00",
+        "status": "published",
+        "status_label": "공개된 평가"
+       },
+       {
+        "standard_id": "std-a4",
+        "student_id": "s01",
+        "student_name": "학생01",
+        "student_number": "1",
+        "assignment_id": "a4",
+        "assignment_title": "과제 4",
+        "answer_version": 1,
+        "submitted_at": "2026-10-08T10:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-d1",
+        "student_id": "s01",
+        "student_name": "학생01",
+        "student_number": "1",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-02T09:00:00+00:00",
+        "published_at": "2026-10-02T09:00:00+00:00",
+        "status": "published",
+        "status_label": "공개된 평가"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s15",
+        "student_name": "학생15",
+        "student_number": "15",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T12:00:00+00:00",
+        "teacher_confirmed_at": "",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s15",
+        "student_name": "학생15",
+        "student_number": "15",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T12:00:00+00:00",
+        "teacher_confirmed_at": "",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-d1",
+        "student_id": "s15",
+        "student_name": "학생15",
+        "student_number": "15",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T12:00:00+00:00",
+        "teacher_confirmed_at": "",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-0b1",
+        "student_id": "s02",
+        "student_name": "학생02",
+        "student_number": "2",
+        "assignment_id": "a2",
+        "assignment_title": "과제 2",
+        "answer_version": 1,
+        "submitted_at": "2026-09-29T09:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s02",
+        "student_name": "학생02",
+        "student_number": "2",
+        "assignment_id": "a2",
+        "assignment_title": "과제 2",
+        "answer_version": 1,
+        "submitted_at": "2026-09-29T09:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s02",
+        "student_name": "학생02",
+        "student_number": "2",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 2,
+        "submitted_at": "2026-10-03T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-05T09:00:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s02",
+        "student_name": "학생02",
+        "student_number": "2",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 2,
+        "submitted_at": "2026-10-03T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-05T09:00:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s02",
+        "student_name": "학생02",
+        "student_number": "2",
+        "assignment_id": "a-ghost",
+        "assignment_title": "과제",
+        "answer_version": 1,
+        "submitted_at": "2026-10-09T09:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-d1",
+        "student_id": "s02",
+        "student_name": "학생02",
+        "student_number": "2",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 2,
+        "submitted_at": "2026-10-03T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-10-05T09:00:00+00:00",
+        "published_at": null,
+        "status": "teacher_confirmed",
+        "status_label": "교사 확인"
+       },
+       {
+        "standard_id": "std-0b1",
+        "student_id": "s03",
+        "student_name": "학생03",
+        "student_number": "3",
+        "assignment_id": "a2",
+        "assignment_title": "과제 2",
+        "answer_version": 1,
+        "submitted_at": "2026-10-07T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-09-01T09:00:00+00:00",
+        "published_at": "2026-09-01T09:00:00+00:00",
+        "status": "published",
+        "status_label": "공개된 평가"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s03",
+        "student_name": "학생03",
+        "student_number": "3",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T08:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-a1",
+        "student_id": "s03",
+        "student_name": "학생03",
+        "student_number": "3",
+        "assignment_id": "a2",
+        "assignment_title": "과제 2",
+        "answer_version": 1,
+        "submitted_at": "2026-10-07T09:00:00+00:00",
+        "teacher_confirmed_at": "2026-09-01T09:00:00+00:00",
+        "published_at": "2026-09-01T09:00:00+00:00",
+        "status": "published",
+        "status_label": "공개된 평가"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s03",
+        "student_name": "학생03",
+        "student_number": "3",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T08:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-d1",
+        "student_id": "s03",
+        "student_name": "학생03",
+        "student_number": "3",
+        "assignment_id": "a1",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-01T08:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       }
+      ],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'",
+      "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND a.status!='archived'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a1'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s01' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s01-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT public FROM feedback WHERE grading_id='g-s01'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s02' AND v.version=2",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s02-2' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT public FROM feedback WHERE grading_id='g-s02b'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s03' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s03-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s08' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s08-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT public FROM feedback WHERE grading_id='g-s08'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s10' AND v.version=1",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s11' AND v.version=1",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s15' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s15-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT public FROM feedback WHERE grading_id='g-s15'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p2'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a2'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a2' AND a.student_id='s01' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a2-s01-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT public FROM feedback WHERE grading_id='g2-s01'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a2' AND a.student_id='s02' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a2-s02-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a2' AND a.student_id='s03' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a2-s03-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT public FROM feedback WHERE grading_id='g2-s03'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p3'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p4'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a4' AND an.student_id='s01'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a4' AND a.student_id='s01' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a4-s01-1' AND confirmed=1 ORDER BY rowid DESC",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p5'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a5'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p6'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p7'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p8'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p9'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p10'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p11'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p-ghost'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a-ghost'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a-ghost' AND a.student_id='s02' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a-ghost-s02-1' AND confirmed=1 ORDER BY rowid DESC"
+     ]
+    },
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [
+       {
+        "id": "std-d1",
+        "code": "D-01",
+        "body": "본문 D-01",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-09T10:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       },
+       {
+        "id": "std-a1",
+        "code": "SNAP-01",
+        "body": "스냅샷 본문",
+        "subject": "스냅과학",
+        "grade_band": "스냅 학년",
+        "content_area": "스냅영역",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-09T10:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       },
+       {
+        "id": "std-a2",
+        "code": "K-02",
+        "body": "라이브 본문 K-02",
+        "subject": "수학",
+        "grade_band": "5~6학년군",
+        "content_area": "수와 연산",
+        "assignment_count": 1,
+        "submitted_count": 1,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-09T10:00:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       }
+      ],
+      "student_evidence": [
+       {
+        "standard_id": "std-a1",
+        "student_id": "s14",
+        "student_name": "학생14",
+        "student_number": "14",
+        "assignment_id": "a-c2",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-09T10:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-a2",
+        "student_id": "s14",
+        "student_name": "학생14",
+        "student_number": "14",
+        "assignment_id": "a-c2",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-09T10:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       },
+       {
+        "standard_id": "std-d1",
+        "student_id": "s14",
+        "student_name": "학생14",
+        "student_number": "14",
+        "assignment_id": "a-c2",
+        "assignment_title": "과제 1",
+        "answer_version": 1,
+        "submitted_at": "2026-10-09T10:00:00+00:00",
+        "teacher_confirmed_at": null,
+        "published_at": null,
+        "status": "submitted",
+        "status_label": "제출"
+       }
+      ],
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c2' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c2' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c2' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c2' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c2' AND m.status='active'",
+      "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c2' AND a.status!='archived'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c2' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a-c2'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a-c2' AND a.student_id='s14' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a-c2-s14-1' AND confirmed=1 ORDER BY rowid DESC"
+     ]
+    },
+    {
+     "error": {
+      "type": "EssayError",
+      "message": "공동 학급 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t2' AND status='active'",
+      "SELECT * FROM users WHERE id='t2' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT * FROM class_teacher_grants WHERE class_id='c1' AND teacher_id='t2'"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "truncate_evidence",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": [
+       {
+        "id": "std-a1",
+        "code": "K-01",
+        "body": "본문 K-01",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 301,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-02T09:59:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       },
+       {
+        "id": "std-a2",
+        "code": "K-02",
+        "body": "본문 K-02",
+        "subject": "과학",
+        "grade_band": "3~4학년군",
+        "content_area": "물질",
+        "assignment_count": 1,
+        "submitted_count": 301,
+        "evaluated_count": 0,
+        "published_count": 0,
+        "latest_submitted_at": "2026-10-02T09:59:00+00:00",
+        "latest_evaluated_at": null,
+        "status": "pending_review",
+        "status_label": "응답 제출·교사 확인 전"
+       }
+      ],
+      "student_evidence": {
+       "len": 600,
+       "sha256": "7f6ff4baa9342b9f77fe92f7dc73fd8c2180e85705fd3f46fd980c6441fd75be",
+       "head": [
+        {
+         "standard_id": "std-a1",
+         "student_id": "s000",
+         "student_name": "학생000",
+         "student_number": "0",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-a2",
+         "student_id": "s000",
+         "student_name": "학생000",
+         "student_number": "0",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-a1",
+         "student_id": "s001",
+         "student_name": "학생001",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:01:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        }
+       ],
+       "tail": [
+        {
+         "standard_id": "std-a2",
+         "student_id": "s097",
+         "student_name": "학생097",
+         "student_number": "97",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:37:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-a1",
+         "student_id": "s098",
+         "student_name": "학생098",
+         "student_number": "98",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:38:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-a2",
+         "student_id": "s098",
+         "student_name": "학생098",
+         "student_number": "98",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:38:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        }
+       ]
+      },
+      "student_evidence_truncated": true,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": {
+      "len": 613,
+      "sha256": "c52522d24487c609d6ce7b930548546477f9a762d66b126fd11abc4ae5e3a327",
+      "head": [
+       "OPEN read_connection",
+       "SELECT * FROM users WHERE id='t1' AND status='active'",
+       "SELECT * FROM users WHERE id='t1' AND status='active'",
+       "SELECT * FROM classes WHERE id='c1' AND status='active'",
+       "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+       "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+       "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+       "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'",
+       "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND a.status!='archived'",
+       "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+       "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a1'",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s000' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s000-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s001' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s001-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s002' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s002-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s003' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s003-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s004' AND v.version=1"
+      ],
+      "tail": [
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s296' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s296-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s297' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s297-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s298' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s298-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s299' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s299-1' AND confirmed=1 ORDER BY rowid DESC",
+       "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s300' AND v.version=1",
+       "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s300-1' AND confirmed=1 ORDER BY rowid DESC"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "truncate_standards",
+   "args": [
+    [
+     "t1",
+     "c1"
+    ]
+   ],
+   "expected": [
+    {
+     "result": {
+      "today_candidates": [],
+      "standards_progress": {
+       "len": 200,
+       "sha256": "b3f09162095700c29d76295fc420ee99ebd8a144a3be9b844ed93f87c659e4a1",
+       "head": [
+        {
+         "id": "std-200",
+         "code": "C-000",
+         "body": "본문 C-000",
+         "subject": "과학",
+         "grade_band": "3~4학년군",
+         "content_area": "물질",
+         "assignment_count": 1,
+         "submitted_count": 1,
+         "evaluated_count": 0,
+         "published_count": 0,
+         "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+         "latest_evaluated_at": null,
+         "status": "pending_review",
+         "status_label": "응답 제출·교사 확인 전"
+        },
+        {
+         "id": "std-199",
+         "code": "C-001",
+         "body": "본문 C-001",
+         "subject": "과학",
+         "grade_band": "3~4학년군",
+         "content_area": "물질",
+         "assignment_count": 1,
+         "submitted_count": 1,
+         "evaluated_count": 0,
+         "published_count": 0,
+         "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+         "latest_evaluated_at": null,
+         "status": "pending_review",
+         "status_label": "응답 제출·교사 확인 전"
+        },
+        {
+         "id": "std-198",
+         "code": "C-002",
+         "body": "본문 C-002",
+         "subject": "과학",
+         "grade_band": "3~4학년군",
+         "content_area": "물질",
+         "assignment_count": 1,
+         "submitted_count": 1,
+         "evaluated_count": 0,
+         "published_count": 0,
+         "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+         "latest_evaluated_at": null,
+         "status": "pending_review",
+         "status_label": "응답 제출·교사 확인 전"
+        }
+       ],
+       "tail": [
+        {
+         "id": "std-003",
+         "code": "C-197",
+         "body": "본문 C-197",
+         "subject": "과학",
+         "grade_band": "3~4학년군",
+         "content_area": "물질",
+         "assignment_count": 1,
+         "submitted_count": 1,
+         "evaluated_count": 0,
+         "published_count": 0,
+         "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+         "latest_evaluated_at": null,
+         "status": "pending_review",
+         "status_label": "응답 제출·교사 확인 전"
+        },
+        {
+         "id": "std-002",
+         "code": "C-198",
+         "body": "본문 C-198",
+         "subject": "과학",
+         "grade_band": "3~4학년군",
+         "content_area": "물질",
+         "assignment_count": 1,
+         "submitted_count": 1,
+         "evaluated_count": 0,
+         "published_count": 0,
+         "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+         "latest_evaluated_at": null,
+         "status": "pending_review",
+         "status_label": "응답 제출·교사 확인 전"
+        },
+        {
+         "id": "std-001",
+         "code": "C-199",
+         "body": "본문 C-199",
+         "subject": "과학",
+         "grade_band": "3~4학년군",
+         "content_area": "물질",
+         "assignment_count": 1,
+         "submitted_count": 1,
+         "evaluated_count": 0,
+         "published_count": 0,
+         "latest_submitted_at": "2026-10-02T09:00:00+00:00",
+         "latest_evaluated_at": null,
+         "status": "pending_review",
+         "status_label": "응답 제출·교사 확인 전"
+        }
+       ]
+      },
+      "student_evidence": {
+       "len": 201,
+       "sha256": "6cc4784acbd8d5eba9b50222bdfb3b022f50a425a2e88f9cb9965734c8a0c0d7",
+       "head": [
+        {
+         "standard_id": "std-000",
+         "student_id": "s1",
+         "student_name": "학생일",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-001",
+         "student_id": "s1",
+         "student_name": "학생일",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-002",
+         "student_id": "s1",
+         "student_name": "학생일",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        }
+       ],
+       "tail": [
+        {
+         "standard_id": "std-198",
+         "student_id": "s1",
+         "student_name": "학생일",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-199",
+         "student_id": "s1",
+         "student_name": "학생일",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        },
+        {
+         "standard_id": "std-200",
+         "student_id": "s1",
+         "student_name": "학생일",
+         "student_number": "1",
+         "assignment_id": "a1",
+         "assignment_title": "과제 하나",
+         "answer_version": 1,
+         "submitted_at": "2026-10-02T09:00:00+00:00",
+         "teacher_confirmed_at": null,
+         "published_at": null,
+         "status": "submitted",
+         "status_label": "제출"
+        }
+       ]
+      },
+      "student_evidence_truncated": false,
+      "student_evidence_scope_note": "학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.",
+      "standards_scope_note": "성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다."
+     },
+     "sql": [
+      "OPEN read_connection",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM users WHERE id='t1' AND status='active'",
+      "SELECT * FROM classes WHERE id='c1' AND status='active'",
+      "SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title FROM self_reflections r JOIN users u ON u.id=r.student_id JOIN class_members m ON m.student_id=r.student_id AND m.class_id='c1' AND m.status='active' JOIN assignments a ON a.id=r.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND r.id = ( SELECT r2.id FROM self_reflections r2 WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1 ) AND r.understanding='need_help' ORDER BY r.created_at DESC LIMIT 20",
+      "SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title FROM answers an JOIN users u ON u.id=an.student_id JOIN assignments a ON a.id=an.assignment_id JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20",
+      "SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id = s.release_id WHERE r.owner_id='t1' AND r.archived=0",
+      "SELECT m.student_id, m.number, u.display_name AS name FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id='c1' AND m.status='active'",
+      "SELECT a.id, a.problem_id, a.student_id, a.status, p.title FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id WHERE a.class_id='c1' AND a.status!='archived'",
+      "SELECT document FROM problem_learning_specs WHERE problem_id='p1'",
+      "SELECT an.student_id, an.current_version, an.submission_status FROM answers an JOIN class_members m ON m.class_id='c1' AND m.student_id=an.student_id AND m.status='active' WHERE an.assignment_id='a1'",
+      "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id='a1' AND a.student_id='s1' AND v.version=1",
+      "SELECT id, created_at FROM grading_results WHERE answer_version_id='ver-a1-s1-1' AND confirmed=1 ORDER BY rowid DESC"
+     ]
+    }
+   ]
+  }
+ ]
+}
