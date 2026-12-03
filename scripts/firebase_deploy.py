@@ -45,7 +45,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/secret_keys.py", "cloud/service_container.py", "cloud/network_diagnostics.py",
                 "cloud/tasks_announcements.py", "cloud/tasks_announcements_routes.py",
                 "cloud/classroom_toolkit.py", "cloud/classroom_toolkit_routes.py",
-                "cloud/learning_ext_worksheet.py", "cloud/learning_ext_video.py", "cloud/learning_ext_lesson_flow.py", "cloud/learning_ext_schedule.py", "cloud/learning_ext_compare.py", "cloud/learning_ext_courses.py",
+                "cloud/learning_ext_worksheet.py", "cloud/learning_ext_video.py", "cloud/learning_ext_lesson_flow.py", "cloud/learning_ext_schedule.py", "cloud/learning_ext_compare.py", "cloud/learning_ext_courses.py", "cloud/learning_ext_cardscan.py",
                 "cloud/classroom_diagnostics.py", "cloud/classroom_diagnostic_routes.py",
                 "cloud/site/cloud-classroom-diagnostics-ui.js",
                 "cloud/external_links.py", "cloud/external_link_routes.py",

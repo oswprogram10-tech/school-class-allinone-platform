@@ -21,6 +21,7 @@ SPLIT = (
     ("cloud/learning_ext_schedule.py", "ClassScheduleMixin"),
     ("cloud/learning_ext_compare.py", "AnonymousCompareMixin"),
     ("cloud/learning_ext_courses.py", "CourseCompositionMixin"),
+    ("cloud/learning_ext_cardscan.py", "PaperCardScanMixin"),
 )
 
 MOVED_METHODS = {
@@ -57,6 +58,10 @@ MOVED_METHODS = {
         "_course_artifact_ready", "_course_units_snapshot", "_course_publish_window",
         "_course_offering_stored", "publish_course", "update_course_offering", "_offering_view",
         "_student_course_offering", "list_course_offerings", "get_course_offering",
+    ),
+    "PaperCardScanMixin": (
+        "_paper_card_token_hash", "_paper_card_session_doc", "_paper_card_view", "_paper_card_roster",
+        "create_paper_card_session", "get_paper_card_session", "resolve_paper_card", "confirm_paper_card",
     ),
 }
 
@@ -103,6 +108,11 @@ MOVED_NAMES = (
     ("COURSE_MAX_ITEMS_PER_SESSION", "cloud.learning_ext_courses", "COURSE_MAX_ITEMS_PER_SESSION"),
     ("COURSE_ITEM_KINDS", "cloud.learning_ext_courses", "COURSE_ITEM_KINDS"),
     ("COURSE_PROGRESS_NOTICE", "cloud.learning_ext_courses", "COURSE_PROGRESS_NOTICE"),
+    ("PAPER_CARD_MAX_CARDS", "cloud.learning_ext_cardscan", "PAPER_CARD_MAX_CARDS"),
+    ("PAPER_CARD_MAX_ANSWER", "cloud.learning_ext_cardscan", "PAPER_CARD_MAX_ANSWER"),
+    ("PAPER_CARD_MAX_TITLE", "cloud.learning_ext_cardscan", "PAPER_CARD_MAX_TITLE"),
+    ("PAPER_CARD_TOKEN_BYTES", "cloud.learning_ext_cardscan", "PAPER_CARD_TOKEN_BYTES"),
+    ("PAPER_CARD_NOTICE", "cloud.learning_ext_cardscan", "PAPER_CARD_NOTICE"),
 )
 
 # LearningExtensionsService methods before the split (commit 51b55b56), in class order.
