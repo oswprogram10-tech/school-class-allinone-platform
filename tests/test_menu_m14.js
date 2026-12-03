@@ -7,7 +7,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const essay = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay.js'), 'utf8').split(String.fromCharCode(13, 10)).join('\n');
+// studentCoursesView(parent) (the student's courses screen, with itemCard inside) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCourses = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-courses.js'), 'utf8').split(String.fromCharCode(13, 10)).join('\n');
 
 class Node {
   constructor(tag) { this.tag = tag; this.children = []; this.className = ''; this._text = ''; this.action = null; }
@@ -22,13 +23,13 @@ const el = (tag, text, attrs) => { const node = new Node(tag); if (text !== unde
 const button = (label, action) => Object.assign(new Node('button'), { _text: label, action });
 
 function itemCardFn(opened, withOpener = true) {
-  const start = essay.indexOf('  function itemCard(item,offering,course){');
-  const end = essay.indexOf('  function offeringCard(', start);
+  const start = studentCourses.indexOf('  function itemCard(item,offering,course){');
+  const end = studentCourses.indexOf('  function offeringCard(', start);
   assert.ok(start > 0 && end > start);
   const context = vm.createContext({ el, button, console, parent: null, navigateTo() {}, studentAnswer() {}, stamp: value => String(value),
     inquiryStatusText: () => '', assignmentLine: () => '', attachmentRows() {},
     ...(withOpener ? { openStudentQuest: (classId, materialId) => opened.push([classId, materialId]) } : {}) });
-  vm.runInContext(essay.slice(start, end) + '\nthis.itemCard = itemCard;', context);
+  vm.runInContext(studentCourses.slice(start, end) + '\nthis.itemCard = itemCard;', context);
   return context.itemCard;
 }
 const offering = { id: 'o1', class_id: 'class_1' };

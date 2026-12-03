@@ -213,12 +213,8 @@ def build_problem_package(p, attachment_rows=None):
     return package
 
 
-def validate_problem_package(package, actor_id):
-    """Integrity and content checks behind the import preview.
-
-    The caller has already confirmed a teacher session; ``actor_id`` only
-    personalises ``preview_hash``.
-    """
+def _check_package_integrity(package):
+    """Format, manifest and sha256 integrity checks of a package or bundle."""
     if (not isinstance(package, dict)
             or package.get("format") not in {PROBLEM_PACKAGE_FORMAT, PROBLEM_BUNDLE_FORMAT}):
         raise IdentityError("올바른 생각쑥쑥 문제 공유 패키지가 아닙니다.", 400, "INVALID_REQUEST")
@@ -238,30 +234,31 @@ def validate_problem_package(package, actor_id):
     if expected_digest.lower() != str(manifest["sha256"]).lower():
         raise IdentityError("패키지 내용이 손상되었거나 위·변조되었습니다. 무결성 검증에 실패했습니다.", 400, "INVALID_REQUEST")
 
-    if package.get("format") == PROBLEM_BUNDLE_FORMAT:
-        title = _text(package.get("title"), "묶음 제목", 200)
-        items = package.get("problems")
-        if not isinstance(items, list) or not 2 <= len(items) <= PROBLEM_BUNDLE_MAX_ITEMS:
-            raise IdentityError("문제 묶음은 서로 다른 문제 2~30개여야 합니다.", 400, "INVALID_PROBLEM_BUNDLE")
-        previews = [validate_problem_package(item, actor_id) for item in items]
-        attachments_bytes = sum(
-            attachment.get("bytes", 0)
-            for item in items for attachment in item.get("problem", {}).get("attachments", [])
-        )
-        if attachments_bytes > 20 * 1024 * 1024:
-            raise IdentityError("문제 묶음의 첨부 자료는 전체 20MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
-        return {
-            "title": title, "subject": "문제 묶음", "question_count": len(items),
-            "attachment_count": sum(p.get("attachment_count", 0) for p in previews),
-            "has_learning_spec": any(p.get("has_learning_spec") for p in previews),
-            "preview_hash": hashlib.sha256((actor_id + canonical_json(package)).encode("utf-8")).hexdigest(),
-            "package": package, "problems": previews,
-        }
 
-    problem = package.get("problem")
-    rubrics = package.get("rubrics")
-    if not isinstance(problem, dict) or not isinstance(rubrics, list):
-        raise IdentityError("패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.", 400, "INVALID_REQUEST")
+def _validate_bundle_package(package, actor_id):
+    """Preview for a PROBLEM_BUNDLE_FORMAT package (recurses per problem)."""
+    title = _text(package.get("title"), "묶음 제목", 200)
+    items = package.get("problems")
+    if not isinstance(items, list) or not 2 <= len(items) <= PROBLEM_BUNDLE_MAX_ITEMS:
+        raise IdentityError("문제 묶음은 서로 다른 문제 2~30개여야 합니다.", 400, "INVALID_PROBLEM_BUNDLE")
+    previews = [validate_problem_package(item, actor_id) for item in items]
+    attachments_bytes = sum(
+        attachment.get("bytes", 0)
+        for item in items for attachment in item.get("problem", {}).get("attachments", [])
+    )
+    if attachments_bytes > 20 * 1024 * 1024:
+        raise IdentityError("문제 묶음의 첨부 자료는 전체 20MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
+    return {
+        "title": title, "subject": "문제 묶음", "question_count": len(items),
+        "attachment_count": sum(p.get("attachment_count", 0) for p in previews),
+        "has_learning_spec": any(p.get("has_learning_spec") for p in previews),
+        "preview_hash": hashlib.sha256((actor_id + canonical_json(package)).encode("utf-8")).hexdigest(),
+        "package": package, "problems": previews,
+    }
+
+
+def _check_package_attachments(problem):
+    """Validates problem attachments and returns the attachment list."""
     attachments = problem.get("attachments", [])
     if not isinstance(attachments, list) or len(attachments) > 5:
         raise IdentityError("문제 첨부 목록이 올바르지 않습니다.", 400, "PROBLEM_ATTACHMENT_INVALID")
@@ -279,15 +276,11 @@ def validate_problem_package(package, actor_id):
         attachment_total += attachment["bytes"]
     if attachment_total > PROBLEM_SHARE_MAX_ATTACHMENT_BYTES:
         raise IdentityError("공유 첨부 전체 용량은 10MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
+    return attachments
 
-    title = _text(problem.get("title"), "문제 제목", 200)
-    subject = _text(problem.get("subject"), "교과", 100)
-    body = _text(problem.get("body"), "문제 내용", 20000)
 
-    for t_val in (title, subject, body):
-        if "<script" in t_val.lower() or "javascript:" in t_val.lower():
-            raise IdentityError("패키지에 허용되지 않는 스크립트 코드가 포함되어 있습니다.", 400, "INVALID_REQUEST")
-
+def _check_package_question_config(problem, body):
+    """Validates question_type/question_config and returns (q_type, clean_q_config)."""
     # Validate question_type & question_config
     q_type = problem.get("question_type")
     if q_type is None or q_type == "":
@@ -306,6 +299,35 @@ def validate_problem_package(package, actor_id):
                 clean_q_config = validate_question_config(q_type, raw_cfg, body)
             except QuestionValidationError as e:
                 raise IdentityError(f"문항 설정 검증 실패: {e}", 400, "INVALID_QUESTION_CONFIG")
+    return q_type, clean_q_config
+
+
+def validate_problem_package(package, actor_id):
+    """Integrity and content checks behind the import preview.
+
+    The caller has already confirmed a teacher session; ``actor_id`` only
+    personalises ``preview_hash``.
+    """
+    _check_package_integrity(package)
+
+    if package.get("format") == PROBLEM_BUNDLE_FORMAT:
+        return _validate_bundle_package(package, actor_id)
+
+    problem = package.get("problem")
+    rubrics = package.get("rubrics")
+    if not isinstance(problem, dict) or not isinstance(rubrics, list):
+        raise IdentityError("패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.", 400, "INVALID_REQUEST")
+    attachments = _check_package_attachments(problem)
+
+    title = _text(problem.get("title"), "문제 제목", 200)
+    subject = _text(problem.get("subject"), "교과", 100)
+    body = _text(problem.get("body"), "문제 내용", 20000)
+
+    for t_val in (title, subject, body):
+        if "<script" in t_val.lower() or "javascript:" in t_val.lower():
+            raise IdentityError("패키지에 허용되지 않는 스크립트 코드가 포함되어 있습니다.", 400, "INVALID_REQUEST")
+
+    q_type, clean_q_config = _check_package_question_config(problem, body)
 
     if q_type == "essay" and not rubrics:
         raise IdentityError("패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.", 400, "INVALID_REQUEST")

@@ -790,15 +790,6 @@
     }
   }
 
-  async function syncMissionProgress(score, status, strategyNote) {
-    const scoreNum = (score !== null && score !== undefined && score !== '') ? parseInt(score, 10) : null;
-    return submitMissionData({
-      self_reported_score: scoreNum,
-      status: status || 'in_progress',
-      strategy_note: strategyNote || '',
-    });
-  }
-
   async function handleSaveMissionProgress(e) {
     e.preventDefault();
     const scoreVal = $('inputMissionScore')?.value.trim();

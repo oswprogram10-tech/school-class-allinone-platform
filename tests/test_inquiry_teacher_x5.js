@@ -10,6 +10,20 @@ const browserOptions = require('./browser_launch_options');
 const root = path.resolve(__dirname, '..');
 const inquirySource = fs.readFileSync(path.join(root, '교사용_프로그램', 'inquiry.js'), 'utf8');
 const essaySource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay.js'), 'utf8');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboardSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-dashboard.js'), 'utf8');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendarSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-weekly-calendar.js'), 'utf8');
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-problem.js'), 'utf8');
+// openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+const aiAuthoringScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-ai-authoring.js'), 'utf8');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-answer.js'), 'utf8');
+// studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+const studentHomeScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-home.js'), 'utf8');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreenSource = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-courses.js'), 'utf8');
 
 test('inquiry.js has no auto start, own login, class select or fixed colors', () => {
   assert.doesNotMatch(inquirySource, /DOMContentLoaded/);
@@ -34,7 +48,7 @@ test('essay.js: team menu entry is a utility, student menu keeps the page link',
   const student = essaySource.slice(essaySource.indexOf('function studentNavGroups'));
   assert.match(student, /href:'inquiry\.html'/);
   assert.match(essaySource, /prepare:\[[^\]]*'u:inquiry'/);
-  assert.doesNotMatch(essaySource, /live:\[[^\]]*'u:inquiry'/);
+  assert.doesNotMatch(essaySource + dashboardSource + weeklyCalendarSource + problemScreenSource + aiAuthoringScreenSource + studentAnswerScreenSource + studentHomeScreenSource + studentCoursesScreenSource, /live:\[[^\]]*'u:inquiry'/);
 });
 
 function loadParser(location) {

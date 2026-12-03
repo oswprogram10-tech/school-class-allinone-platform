@@ -23,6 +23,13 @@ TEACHER_FILES = [
     APP / 'essay-foundation.js',
     # X4b
     APP / 'essay.js',
+    APP / 'essay-dashboard.js',
+    APP / 'essay-weekly-calendar.js',
+    APP / 'essay-problem.js',
+    APP / 'essay-ai-authoring.js',
+    APP / 'essay-student-answer.js',
+    APP / 'essay-student-home.js',
+    APP / 'essay-student-courses.js',
     CLOUD / 'cloud-backup-ui.js',
     CLOUD / 'cloud-learning-ui.js',
     CLOUD / 'cloud-class-academic-ui.js',

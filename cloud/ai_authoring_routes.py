@@ -1,9 +1,7 @@
 """HTTP route dispatcher for AI Question Authoring in Cloud Firestore."""
 from __future__ import annotations
 
-import json
 from urllib.parse import parse_qs, urlsplit
-from typing import Any
 
 from .identity import IdentityError
 

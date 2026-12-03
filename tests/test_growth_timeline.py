@@ -745,6 +745,46 @@ class CloudGrowthTimelineTests(unittest.TestCase):
         self.assertEqual(h_t_rec.status, 200)
 
 
+    def test_cloud_malformed_game_records_skip_only_that_item(self):
+        """A game record with a non-numeric sequence/score must not break the whole timeline."""
+        for i, bad in enumerate((None, "abc", "", float("inf"))):
+            self.db.collection("gameActivityLogs").document(f"game_bad_{i}").set({
+                "id": f"game_bad_{i}", "class_id": self.class_id, "student_id": self.stu1_id,
+                "game_id": "fraction_blitz", "event_type": "play", "sequence": bad,
+                "details": {}, "created_at": "2026-10-14T15:00:00Z"
+            })
+        self.db.collection("gameContentSessions").document("sess_ok").set({
+            "id": "sess_ok", "class_id": self.class_id, "status": "completed",
+            "set_id": "set_ok", "game_id": "question-quiz", "mode": "solo",
+        })
+        self.db.collection("gameContentSets").document("set_ok").set({
+            "id": "set_ok", "class_id": self.class_id,
+            "items": [{"source_problem_id": "pr_ok", "title": "문항", "subject": "과학"}],
+        })
+        for i, bad in enumerate((None, "abc", "")):
+            self.db.collection("gameContentProgress").document(f"prog_bad_{i}").set({
+                "id": f"prog_bad_{i}", "class_id": self.class_id, "student_id": self.stu1_id,
+                "session_id": "sess_ok", "problem_id": "pr_ok", "score": bad, "max_score": 5,
+                "attempts": 1, "solved": False, "updated_at": "2026-10-14T16:00:00Z",
+            })
+        self.db.collection("gameContentProgress").document("prog_bad_attempts").set({
+            "id": "prog_bad_attempts", "class_id": self.class_id, "student_id": self.stu1_id,
+            "session_id": "sess_ok", "problem_id": "pr_ok", "score": 3, "max_score": 5,
+            "attempts": "abc", "solved": True, "updated_at": "2026-10-14T16:10:00Z",
+        })
+        self.db.collection("gameContentProgress").document("prog_good").set({
+            "id": "prog_good", "class_id": self.class_id, "student_id": self.stu1_id,
+            "session_id": "sess_ok", "problem_id": "pr_ok", "score": 3, "max_score": 5,
+            "attempts": 1, "solved": True, "updated_at": "2026-10-14T16:30:00Z",
+        })
+
+        res = self.svc.get_growth_timeline(self.actor_teacher, self.class_id, self.stu1_id)
+        sources = [it["source_id"] for it in res["items"] if it["source_type"] == "game_event"]
+        self.assertEqual(sources, ["game_log_1"])
+        verified = [it["source_id"] for it in res["items"] if it["source_type"] == "verified_game_content"]
+        self.assertEqual(verified, ["prog_good"])
+
+
 # ==============================================================================
 # Local SQLite Growth Timeline Test Cases
 # ==============================================================================

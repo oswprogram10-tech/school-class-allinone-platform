@@ -9,6 +9,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', '학생용_프로그램', 'essay.js'), 'utf8');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendar = fs.readFileSync(path.join(__dirname, '..', '학생용_프로그램', 'essay-weekly-calendar.js'), 'utf8');
 const match = source.match(/const withProblemTitles = [\s\S]*?: rows;/);
 
 test('assignment list: problem_title fills a missing title', () => {
@@ -27,5 +29,5 @@ test('assignment list: problem_title fills a missing title', () => {
 
 test('assignment list: both loaders apply it', () => {
   assert.match(source, /assignments = withProblemTitles\(await api\('assignments'\)\);/);
-  assert.match(source, /api\('assignments'\)\.then\(withProblemTitles\)/);
+  assert.match(weeklyCalendar, /api\('assignments'\)\.then\(withProblemTitles\)/);
 });

@@ -15,7 +15,6 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import json
-import secrets
 from typing import Any, Callable, Dict, List, Optional
 import uuid
 
@@ -168,61 +167,12 @@ class JigsawInquiryMixin:
     # --------------------------------------------------------------------------
     # Group Formation: Home Groups & Expert Groups
     # --------------------------------------------------------------------------
-    def assign_jigsaw_groups(
-        self, actor: Dict[str, Any], activity_id: str, payload: Dict[str, Any]
-    ) -> Dict[str, Any]:
-        """Form stable Home Groups and Expert Groups for Jigsaw collaborative inquiry."""
-        act = self._verify_activity_owner(actor, activity_id)
-        if act.get("mode") != "jigsaw":
-            raise IdentityError("직소 모드 활동에서만 직소 모둠을 편성할 수 있습니다.", 400, "NOT_JIGSAW_MODE")
+    def _build_jigsaw_group_writes(
+        self, topics, num_home_groups, existing_home, existing_expert, activity_id, now, GROUP_COLORS
+    ):
+        """Build expert/home group definitions and write plans (reusing existing groups).
 
-        config = dict(act.get("jigsaw_config") or {})
-        topics = config.get("topics") or []
-        if len(topics) < 2:
-            raise IdentityError("직소 모둠을 편성하기 전에 먼저 2개 이상의 소주제를 설정해 주세요.", 400, "TOPICS_REQUIRED")
-
-        current_rev = int(config.get("revision", 1))
-        expected_rev = payload.get("expected_revision")
-        if isinstance(expected_rev, bool) or not isinstance(expected_rev, int):
-            raise IdentityError("최신 활동 상태를 새로고침한 뒤 다시 시도해 주세요.", 400, "REVISION_REQUIRED")
-        if expected_rev != current_rev:
-            raise IdentityError("동시 변경이 감지되었습니다. 최신 상태를 확인한 후 다시 시도해 주세요.", 409, "REVISION_CONFLICT")
-
-        students = self.list_class_students(actor, act["class_id"])
-        if not students:
-            raise IdentityError("학급에 배정할 학생이 없습니다.", 400, "NO_STUDENTS")
-
-        # Snapshot existing groups to inquiryGroupHistory before modifying
-        existing_detail = self._fetch_activity_groups_detail(activity_id)
-        now = datetime.now(timezone.utc).isoformat()
-        history_id = uuid.uuid4().hex if existing_detail else None
-        history_data = None
-        if existing_detail:
-            history_data = {
-                "activity_id": activity_id,
-                "snapshot_type": "jigsaw_assign",
-                "data_json": json.dumps({"action": "jigsaw_assign", "timestamp": now, "groups": existing_detail}, ensure_ascii=False),
-                "created_at": now,
-            }
-
-        # Manual or automated distribution
-        manual_mapping = payload.get("manual_mapping")  # list of {student_id, home_group_name, topic_id}
-        num_topics = len(topics)
-
-        # 1. Prepare Home Groups & Expert Groups definitions
-        # Home groups count: based on total students / num_topics
-        num_students = len(students)
-        num_home_groups = max(1, (num_students + num_topics - 1) // num_topics)
-
-        from .inquiry_service import GROUP_COLORS, STANDARD_ROLES
-
-        # Look up existing groups in this activity to preserve stable IDs if already formed
-        existing_groups_ref = self.db.collection("inquiryGroups").where("activity_id", "==", activity_id).stream()
-        existing_groups = [g.to_dict() for g in existing_groups_ref]
-
-        existing_home = {g.get("order_index", 0): g for g in existing_groups if g.get("group_type") == "home"}
-        existing_expert = {g.get("topic_id"): g for g in existing_groups if g.get("group_type") == "expert"}
-
+        Returns (home_groups, expert_groups, group_writes, group_resources)."""
         home_groups: List[Dict[str, Any]] = []
         expert_groups: Dict[str, Dict[str, Any]] = {}
         group_writes = []
@@ -286,7 +236,12 @@ class JigsawInquiryMixin:
                 group_writes.append(("set", hg_id, hg_data))
                 group_resources.append(hg_id)
                 home_groups.append(hg_data)
+        return home_groups, expert_groups, group_writes, group_resources
 
+    def _build_jigsaw_student_assignments(
+        self, manual_mapping, students, topics, home_groups, expert_groups, num_home_groups, num_topics, STANDARD_ROLES
+    ):
+        """Distribute students across home groups and topics (manual mapping or round-robin)."""
         # Distribute students across home groups and topics
         student_assignments = []
         if manual_mapping and isinstance(manual_mapping, list):
@@ -295,6 +250,8 @@ class JigsawInquiryMixin:
                 s_id = m.get("student_id")
                 hg_id = m.get("home_group_id") or home_groups[0]["id"]
                 t_id = m.get("topic_id") or topics[0]["id"]
+                if not isinstance(t_id, str) or t_id not in expert_groups:
+                    raise IdentityError("선택한 소주제를 찾을 수 없습니다. 소주제를 확인한 뒤 다시 시도해 주세요.", 400, "INVALID_TOPIC_ID")
                 eg_id = expert_groups[t_id]["id"]
                 student_assignments.append({
                     "student_id": s_id,
@@ -319,11 +276,10 @@ class JigsawInquiryMixin:
                     "topic_id": t_id,
                     "role": role,
                 })
+        return student_assignments
 
-        # Prepare all writes first. The revision check and the complete group
-        # replacement are committed together so stale requests cannot partially
-        # overwrite another teacher's assignment.
-        old_mems = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
+    def _build_jigsaw_member_data(self, activity_id, student_assignments, now):
+        """Build inquiryGroupMembers documents. Returns (member_data, member_ids)."""
         member_data = []
         member_ids = set()
         for assign in student_assignments:
@@ -345,6 +301,77 @@ class JigsawInquiryMixin:
                 "created_at": now,
                 "updated_at": now,
             }))
+        return member_data, member_ids
+
+    def assign_jigsaw_groups(
+        self, actor: Dict[str, Any], activity_id: str, payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Form stable Home Groups and Expert Groups for Jigsaw collaborative inquiry."""
+        act = self._verify_activity_owner(actor, activity_id)
+        if act.get("mode") != "jigsaw":
+            raise IdentityError("직소 모드 활동에서만 직소 모둠을 편성할 수 있습니다.", 400, "NOT_JIGSAW_MODE")
+
+        config = dict(act.get("jigsaw_config") or {})
+        topics = config.get("topics") or []
+        if len(topics) < 2:
+            raise IdentityError("직소 모둠을 편성하기 전에 먼저 2개 이상의 소주제를 설정해 주세요.", 400, "TOPICS_REQUIRED")
+
+        current_rev = int(config.get("revision", 1))
+        expected_rev = payload.get("expected_revision")
+        if isinstance(expected_rev, bool) or not isinstance(expected_rev, int):
+            raise IdentityError("최신 활동 상태를 새로고침한 뒤 다시 시도해 주세요.", 400, "REVISION_REQUIRED")
+        if expected_rev != current_rev:
+            raise IdentityError("동시 변경이 감지되었습니다. 최신 상태를 확인한 후 다시 시도해 주세요.", 409, "REVISION_CONFLICT")
+
+        students = self.list_class_students(actor, act["class_id"])
+        if not students:
+            raise IdentityError("학급에 배정할 학생이 없습니다.", 400, "NO_STUDENTS")
+
+        # Snapshot existing groups to inquiryGroupHistory before modifying
+        existing_detail = self._fetch_activity_groups_detail(activity_id)
+        now = datetime.now(timezone.utc).isoformat()
+        history_id = uuid.uuid4().hex if existing_detail else None
+        history_data = None
+        if existing_detail:
+            history_data = {
+                "activity_id": activity_id,
+                "snapshot_type": "jigsaw_assign",
+                "data_json": json.dumps({"action": "jigsaw_assign", "timestamp": now, "groups": existing_detail}, ensure_ascii=False),
+                "created_at": now,
+            }
+
+        # Manual or automated distribution
+        manual_mapping = payload.get("manual_mapping")  # list of {student_id, home_group_name, topic_id}
+        num_topics = len(topics)
+
+        # 1. Prepare Home Groups & Expert Groups definitions
+        # Home groups count: based on total students / num_topics
+        num_students = len(students)
+        num_home_groups = max(1, (num_students + num_topics - 1) // num_topics)
+
+        from .inquiry_service import GROUP_COLORS, STANDARD_ROLES
+
+        # Look up existing groups in this activity to preserve stable IDs if already formed
+        existing_groups_ref = self.db.collection("inquiryGroups").where("activity_id", "==", activity_id).stream()
+        existing_groups = [g.to_dict() for g in existing_groups_ref]
+
+        existing_home = {g.get("order_index", 0): g for g in existing_groups if g.get("group_type") == "home"}
+        existing_expert = {g.get("topic_id"): g for g in existing_groups if g.get("group_type") == "expert"}
+
+        home_groups, expert_groups, group_writes, group_resources = self._build_jigsaw_group_writes(
+            topics, num_home_groups, existing_home, existing_expert, activity_id, now, GROUP_COLORS
+        )
+
+        # Distribute students across home groups and topics
+        student_assignments = self._build_jigsaw_student_assignments(
+            manual_mapping, students, topics, home_groups, expert_groups, num_home_groups, num_topics, STANDARD_ROLES
+        )
+
+        # Prepare all writes first. The revision check and the complete group
+        # replacement are committed together so stale requests cannot partially
+        # overwrite another teacher's assignment.
+        old_mems = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
+        member_data, member_ids = self._build_jigsaw_member_data(activity_id, student_assignments, now)
 
         event_id = f"evt_{uuid.uuid4().hex}"
         write_count = (
@@ -448,34 +475,6 @@ class JigsawInquiryMixin:
             "expert_groups": list(expert_groups.values()) if isinstance(expert_groups, dict) else expert_groups,
             "activity": act_updated,
         }
-
-    def _ensure_group_notes_and_reflection(self, group_id: str, activity_id: str, actor_id: str, now: str) -> None:
-        note_ref = self.db.collection("inquirySharedNotes").document(group_id)
-        if not note_ref.get().exists:
-            note_ref.set({
-                "id": group_id,
-                "group_id": group_id,
-                "activity_id": activity_id,
-                "version": 1,
-                "cards": [],
-                "conclusion": "",
-                "checklist": [],
-                "mission_progress": {},
-                "updated_by": actor_id,
-                "updated_at": now,
-            })
-        ref_ref = self.db.collection("inquiryGroupReflections").document(group_id)
-        if not ref_ref.get().exists:
-            ref_ref.set({
-                "id": group_id,
-                "group_id": group_id,
-                "activity_id": activity_id,
-                "collaboration_praise": "",
-                "evidence_used": "",
-                "next_improvements": "",
-                "updated_by": actor_id,
-                "updated_at": now,
-            })
 
     # --------------------------------------------------------------------------
     # Stage Transitions with Concurrency / Revision Lock
@@ -729,7 +728,7 @@ class JigsawInquiryMixin:
         self, actor: Dict[str, Any], activity_id: str, payload: Dict[str, Any]
     ) -> Dict[str, Any]:
         """Record teacher exemption / absence with explicit reason."""
-        act = self._verify_activity_owner(actor, activity_id)
+        self._verify_activity_owner(actor, activity_id)
         student_id = str(payload.get("student_id") or "").strip()
         if not student_id:
             raise IdentityError("student_id가 필요합니다.", 400, "STUDENT_ID_REQUIRED")

@@ -21,7 +21,8 @@ async function main() {
     await page.setContent('<!doctype html><html><body><main id="root"></main></body></html>');
     const helpers = section('function el(tag, value, props = {}) {', 'function notice(')
       + section('function field(parent, label, name, value =', 'function stamp(');
-    const classView = section('async function classView(parent) {', 'async function problemView(parent) {');
+    // End marker: the pointer comment essay.js keeps where problemView() was; the function moved to essay-problem.js (plan 5-3).
+    const classView = section('async function classView(parent) {', "// problemView(parent), the teacher's problem authoring screen, lives in essay-problem.js");
     await page.addScriptTag({content: `
       const classId = 'synthetic-class';
       const classes = [{id: classId, owner: true}];

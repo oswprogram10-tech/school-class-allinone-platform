@@ -10,6 +10,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import test_firebase_backup as F
+from backup_time_patch import patch_backup_now
 import test_firebase_learning_extensions as L
 from cloud import api_server
 from cloud.backup_snapshot import epoch_string
@@ -201,7 +202,7 @@ class RunDueIsolationTests(BackupBase):
 
         day = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
         with mock.patch.object(self.service, "_run_for_owner", side_effect=fake_run), \
-                mock.patch("cloud.backup_service._now", return_value=day), \
+                patch_backup_now(return_value=day), \
                 self.assertLogs("cloud.backup_service", level="ERROR"):
             result = self.service.run_due()
         self.assertEqual(calls, ["t1", "t2"])

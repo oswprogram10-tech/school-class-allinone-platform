@@ -252,7 +252,7 @@ class EvaluationGrowthMixin:
         return {"status": "saved", "portfolio_id": pid}
 
     def generate_school_record_draft(self, actor, class_id, student_id, subject):
-        teacher_id = self._teacher(actor)
+        self._teacher(actor)
         uid = self._teacher_uid(actor)
         self.identity.authorize_teacher_class(uid, class_id, action="read")
 

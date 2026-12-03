@@ -3,12 +3,10 @@
 Consolidates evidence from evaluations, observations, inquiry activities,
 game events, and general tasks into a unified, privacy-respecting timeline.
 """
-from datetime import datetime, timezone
-import re
 from typing import Any, Dict, List, Optional
 
 from .identity import IdentityError, grant_is_active
-from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from .learning_common import iso as _iso, safe_id as _safe_id
 
 KNOWN_GAMES = {
     "question-quiz": ("공통 문항 퀴즈", "학습활동"),
@@ -36,74 +34,8 @@ class GrowthTimelineService:
             raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
         return uid
 
-    def get_growth_timeline(
-        self,
-        actor: Dict[str, Any],
-        class_id: str,
-        student_id: Optional[str] = None,
-        filters: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
-        """Aggregate cross-domain student growth evidence into a unified timeline."""
-        if not isinstance(actor, dict) or not actor.get("id"):
-            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
-
-        role = actor.get("role")
-        actor_id = actor["id"]
-        class_id = _safe_id(class_id, "학급 ID")
-        filters = filters or {}
-
-        # 1. Access Authorization
-        allowed_subjects: Optional[set] = None
-        if role == "teacher":
-            uid = self._teacher_uid(actor)
-            room = self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
-            if not student_id:
-                raise IdentityError("조회할 학생 ID가 필요합니다.", 400, "STUDENT_ID_REQUIRED")
-
-            # Check co-teacher subject restriction
-            if room.get("owner_id") != actor_id:
-                grant_ref = self.db.collection("classTeacherGrants").document(f"{class_id}__{actor_id}")
-                grant_snap = grant_ref.get()
-                if grant_snap.exists:
-                    grant = grant_snap.to_dict() or {}
-                    if not grant_is_active(grant):
-                        raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
-                    subs = grant.get("subjects", [])
-                    if isinstance(subs, list) and subs:
-                        allowed_subjects = set(subs)
-
-            if allowed_subjects and filters.get("subject"):
-                req_sub = filters.get("subject")
-                if req_sub not in allowed_subjects:
-                    raise IdentityError("이 교과의 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-
-        elif role == "student":
-            if not student_id:
-                student_id = actor_id
-            elif student_id != actor_id:
-                raise IdentityError("다른 학생의 타임라인은 조회할 수 없습니다.", 403, "ACCESS_DENIED")
-            self.identity.authorize_student_class(student_id, class_id)
-        else:
-            raise IdentityError("접근 권한이 없습니다.", 403, "ACCESS_DENIED")
-
-        student_id = _safe_id(student_id, "학생 ID")
-
-        # 2. Student & Class Verification
-        mem_ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
-        mem_snap = mem_ref.get()
-        if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
-            raise IdentityError("해당 학급의 학생이 아닙니다.", 404, "NOT_FOUND")
-        mem_data = mem_snap.to_dict() or {}
-        stu_number = mem_data.get("number", "")
-
-        stu_ref = self.db.collection("students").document(student_id)
-        stu_snap = stu_ref.get()
-        stu_name = (stu_snap.to_dict() or {}).get("name", "학생") if stu_snap.exists else "학생"
-
-        items: List[Dict[str, Any]] = []
-
-        # 3. Source Adapters
-        # A. Essay Assessments (Answer Versions, Confirmed/Public Grading)
+    def _collect_essay_assessment_items(self, items, class_id, student_id, role, allowed_subjects):
+        """Source adapter A: essay answer versions with confirmed/public grading."""
         asgn_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
         for asgn_snap in asgn_stream:
             asgn = asgn_snap.to_dict() or {}
@@ -182,7 +114,8 @@ class GrowthTimelineService:
                     },
                 })
 
-        # B. Teacher Observations
+    def _collect_teacher_observation_items(self, items, class_id, student_id, role):
+        """Source adapter B: teacher observations."""
         obs_snaps = self.db.collection("observations").where("class_id", "==", class_id).where("student_id", "==", student_id).stream()
         for obs_snap in obs_snaps:
             obs = obs_snap.to_dict() or {}
@@ -213,7 +146,8 @@ class GrowthTimelineService:
                 },
             })
 
-        # C. Together Inquiry Room — Individual Exit Tickets / Reflections
+    def _collect_inquiry_reflection_items(self, items, class_id, student_id, allowed_subjects):
+        """Source adapter C: individual inquiry exit tickets / reflections."""
         ticket_snaps = self.db.collection("inquiryExitTickets").where("student_id", "==", student_id).stream()
         for t_snap in ticket_snaps:
             t = t_snap.to_dict() or {}
@@ -265,7 +199,8 @@ class GrowthTimelineService:
                 },
             })
 
-        # D. Together Inquiry Room — Team Deliverables / Products
+    def _collect_inquiry_product_items(self, items, class_id, student_id, allowed_subjects):
+        """Source adapter D: inquiry team deliverables / products."""
         gm_snaps = self.db.collection("inquiryGroupMembers").where("student_id", "==", student_id).stream()
         seen_file_ids = set()
         for gm_snap in gm_snaps:
@@ -334,7 +269,8 @@ class GrowthTimelineService:
                         },
                     })
 
-        # D-2. Jigsaw Inquiry — Personal Subtopic Summaries
+    def _collect_jigsaw_summary_items(self, items, class_id, student_id, allowed_subjects):
+        """Source adapter D-2: jigsaw personal subtopic summaries."""
         sum_snaps = self.db.collection("inquiryPersonalSummaries").where("student_id", "==", student_id).stream()
         for sum_snap in sum_snaps:
             s_data = sum_snap.to_dict() or {}
@@ -385,7 +321,8 @@ class GrowthTimelineService:
                 },
             })
 
-        # E. Game Activities (Self-Reported Logs)
+    def _collect_game_activity_items(self, items, class_id, student_id, role, allowed_subjects):
+        """Source adapter E: self-reported game logs and verified question-game evidence."""
         game_snaps = self.db.collection("gameActivityLogs").where("class_id", "==", class_id).where("student_id", "==", student_id).stream()
         for g_snap in game_snaps:
             g = g_snap.to_dict() or {}
@@ -397,7 +334,10 @@ class GrowthTimelineService:
                 continue
 
             event_type = g.get("event_type", "play")
-            seq = int(g.get("sequence", 0))
+            try:
+                seq = int(g.get("sequence", 0))
+            except (ValueError, TypeError, OverflowError):
+                continue
             details = g.get("details") or {}
             score = details.get("score")
             level = details.get("level")
@@ -457,14 +397,18 @@ class GrowthTimelineService:
             if session.get("mode") == "class_goal":
                 game_title = KNOWN_GAMES["class-goal"][0]
             solved = progress.get("solved") is True
-            score = int(progress.get("score", 0))
-            max_score = int(progress.get("max_score", 0))
+            try:
+                score = int(progress.get("score", 0))
+                max_score = int(progress.get("max_score", 0))
+                attempts = int(progress.get("attempts", 0))
+            except (ValueError, TypeError, OverflowError):
+                continue
             title = item.get("title") or "문항"
             items.append({
                 "id": f"game_content__{progress_snap.id}",
                 "source_type": "verified_game_content",
                 "source_id": progress_snap.id,
-                "version": int(progress.get("attempts", 0)),
+                "version": attempts,
                 "class_id": class_id,
                 "student_id": student_id,
                 "occurred_at": _iso(progress.get("updated_at")),
@@ -480,11 +424,12 @@ class GrowthTimelineService:
                     "mode": session.get("mode"), "game_id": game_id,
                     "question_id": progress.get("problem_id"), "question_title": title,
                     "solved": solved, "score": score, "max_score": max_score,
-                    "attempts": int(progress.get("attempts", 0)), "official_grade": False,
+                    "attempts": attempts, "official_grade": False,
                 },
             })
 
-        # F. General Tasks (1A Domain)
+    def _collect_general_task_items(self, items, class_id, student_id, role, allowed_subjects):
+        """Source adapter F: general tasks."""
         rec_snaps = self.db.collection("generalTaskRecords").where("class_id", "==", class_id).where("student_id", "==", student_id).stream()
         for rec_snap in rec_snaps:
             rec = rec_snap.to_dict() or {}
@@ -550,14 +495,16 @@ class GrowthTimelineService:
                 },
             })
 
-        # 4. De-duplication by Composite ID
+    def _dedupe_items(self, items):
+        """Step 4: de-duplicate by composite id, keeping the first occurrence."""
         deduped: Dict[str, Dict[str, Any]] = {}
         for it in items:
             if it["id"] not in deduped:
                 deduped[it["id"]] = it
-        items = list(deduped.values())
+        return list(deduped.values())
 
-        # 5. Filtering
+    def _filter_items(self, items, filters):
+        """Step 5: apply subject/source/evidence/date filters."""
         if filters:
             subj_filter = filters.get("subject")
             if subj_filter:
@@ -578,8 +525,10 @@ class GrowthTimelineService:
                 if len(d_to_str) == 10:
                     d_to_str += "T23:59:59Z"
                 items = [x for x in items if str(x.get("occurred_at") or "") <= d_to_str]
+        return items
 
-        # 6. Stable Multi-key Sort: occurred_at DESC, source_type ASC, id ASC
+    def _sort_items(self, items):
+        """Step 6: stable multi-key sort (occurred_at DESC, source_type, id), in place."""
         def _sort_key(it):
             return (
                 str(it.get("occurred_at") or ""),
@@ -589,7 +538,8 @@ class GrowthTimelineService:
 
         items.sort(key=_sort_key, reverse=True)
 
-        # 7. Pagination
+    def _paginate_items(self, items, filters):
+        """Step 7: clamp page/limit and slice. Returns (total_items, page, limit, total_pages, paginated_items)."""
         total_items = len(items)
         try:
             page = int(filters.get("page", 1))
@@ -610,8 +560,10 @@ class GrowthTimelineService:
         total_pages = (total_items + limit - 1) // limit if total_items > 0 else 1
         offset = (page - 1) * limit
         paginated_items = items[offset : offset + limit]
+        return total_items, page, limit, total_pages, paginated_items
 
-        # 8. Summary Statistics
+    def _summarize_items(self, items):
+        """Step 8: count items by source_type and evidence_type."""
         by_source: Dict[str, int] = {}
         by_evidence: Dict[str, int] = {}
         for it in items:
@@ -619,6 +571,97 @@ class GrowthTimelineService:
             et = it.get("evidence_type", "unknown")
             by_source[st] = by_source.get(st, 0) + 1
             by_evidence[et] = by_evidence.get(et, 0) + 1
+        return by_source, by_evidence
+
+    def get_growth_timeline(
+        self,
+        actor: Dict[str, Any],
+        class_id: str,
+        student_id: Optional[str] = None,
+        filters: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Aggregate cross-domain student growth evidence into a unified timeline."""
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+
+        role = actor.get("role")
+        actor_id = actor["id"]
+        class_id = _safe_id(class_id, "학급 ID")
+        filters = filters or {}
+
+        # 1. Access Authorization
+        allowed_subjects: Optional[set] = None
+        if role == "teacher":
+            uid = self._teacher_uid(actor)
+            room = self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
+            if not student_id:
+                raise IdentityError("조회할 학생 ID가 필요합니다.", 400, "STUDENT_ID_REQUIRED")
+
+            # Check co-teacher subject restriction
+            if room.get("owner_id") != actor_id:
+                grant_ref = self.db.collection("classTeacherGrants").document(f"{class_id}__{actor_id}")
+                grant_snap = grant_ref.get()
+                if grant_snap.exists:
+                    grant = grant_snap.to_dict() or {}
+                    if not grant_is_active(grant):
+                        raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
+                    subs = grant.get("subjects", [])
+                    if isinstance(subs, list) and subs:
+                        allowed_subjects = set(subs)
+
+            if allowed_subjects and filters.get("subject"):
+                req_sub = filters.get("subject")
+                if req_sub not in allowed_subjects:
+                    raise IdentityError("이 교과의 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
+
+        elif role == "student":
+            if not student_id:
+                student_id = actor_id
+            elif student_id != actor_id:
+                raise IdentityError("다른 학생의 타임라인은 조회할 수 없습니다.", 403, "ACCESS_DENIED")
+            self.identity.authorize_student_class(student_id, class_id)
+        else:
+            raise IdentityError("접근 권한이 없습니다.", 403, "ACCESS_DENIED")
+
+        student_id = _safe_id(student_id, "학생 ID")
+
+        # 2. Student & Class Verification
+        mem_ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
+        mem_snap = mem_ref.get()
+        if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
+            raise IdentityError("해당 학급의 학생이 아닙니다.", 404, "NOT_FOUND")
+        mem_data = mem_snap.to_dict() or {}
+        stu_number = mem_data.get("number", "")
+
+        stu_ref = self.db.collection("students").document(student_id)
+        stu_snap = stu_ref.get()
+        stu_name = (stu_snap.to_dict() or {}).get("name", "학생") if stu_snap.exists else "학생"
+
+        items: List[Dict[str, Any]] = []
+
+        # 3. Source Adapters (each appends to `items` in the original order)
+        self._collect_essay_assessment_items(items, class_id, student_id, role, allowed_subjects)
+        self._collect_teacher_observation_items(items, class_id, student_id, role)
+        self._collect_inquiry_reflection_items(items, class_id, student_id, allowed_subjects)
+        self._collect_inquiry_product_items(items, class_id, student_id, allowed_subjects)
+        self._collect_jigsaw_summary_items(items, class_id, student_id, allowed_subjects)
+        self._collect_game_activity_items(items, class_id, student_id, role, allowed_subjects)
+        self._collect_general_task_items(items, class_id, student_id, role, allowed_subjects)
+
+        # 4. De-duplication by Composite ID
+        items = self._dedupe_items(items)
+
+        # 5. Filtering
+        items = self._filter_items(items, filters)
+
+        # 6. Stable Multi-key Sort: occurred_at DESC, source_type ASC, id ASC
+        self._sort_items(items)
+
+        # 7. Pagination
+        total_items, page, limit, total_pages, paginated_items = self._paginate_items(items, filters)
+
+        # 8. Summary Statistics
+        by_source, by_evidence = self._summarize_items(items)
 
         return {
             "student": {
