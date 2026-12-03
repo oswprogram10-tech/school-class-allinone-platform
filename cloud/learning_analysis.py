@@ -185,6 +185,208 @@ def response_snapshot(problem, structured_answer, body=""):
     return {"state": "non_response"}
 
 
+def _choice_summary_choice(summary, options, active):
+    """Fills the choice-specific part of the choice summary."""
+    counts = {option["id"]: 0 for option in options}
+    records = []
+    for student_id, item in active.items():
+        if item.get("state") == "selected":
+            counts[item["choice_id"]] += 1
+            summary["response_count"] += 1
+            if item.get("graded"):
+                summary["graded_count"] += 1
+                if item.get("published"):
+                    summary["published_count"] += 1
+            else:
+                summary["ungraded_count"] += 1
+            records.append({
+                "student_id": student_id,
+                "student": item["student"],
+                "choice_id": item["choice_id"],
+                "at": item["at"],
+                "version": item["version"],
+            })
+        elif item.get("state") == "unrecognized":
+            summary["unrecognized_count"] += 1
+        else:
+            summary["non_response_count"] += 1
+    total = sum(counts.values())
+    summary["response_count"] = total
+    summary["options"] = [{
+        **option,
+        "selected_count": counts[option["id"]],
+        "share": (counts[option["id"]] / total) if total else 0,
+    } for option in options]
+    records.sort(key=lambda row: (str(row["student"]), row["student_id"]))
+    summary["records"] = records
+
+
+def _choice_summary_matching(summary, config, responded):
+    """Fills the matching-specific part of the choice summary."""
+    left_items = [item for item in config.get("left_items", [])
+                  if isinstance(item, dict) and isinstance(item.get("id"), str)]
+    right_items = [item for item in config.get("right_items", [])
+                   if isinstance(item, dict) and isinstance(item.get("id"), str)]
+    left_text = {item["id"]: str(item.get("text") or item["id"]) for item in left_items}
+    right_text = {item["id"]: str(item.get("text") or item["id"]) for item in right_items}
+    expected = {pair["left_id"]: pair["right_id"] for pair in config.get("pairs", [])
+                if isinstance(pair, dict) and pair.get("left_id") and pair.get("right_id")}
+    per_left = {lid: {"counts": {}, "answered": 0, "correct": 0} for lid in left_text}
+    exact = 0
+    for item in responded.values():
+        pairs = {pair["left_id"]: pair["right_id"] for pair in item.get("pairs", [])
+                 if isinstance(pair, dict)}
+        all_ok = bool(expected) and len(pairs) == len(left_text)
+        for lid in left_text:
+            rid = pairs.get(lid)
+            if not isinstance(rid, str):
+                all_ok = False
+                continue
+            per_left[lid]["answered"] += 1
+            per_left[lid]["counts"][rid] = per_left[lid]["counts"].get(rid, 0) + 1
+            if expected.get(lid) == rid:
+                per_left[lid]["correct"] += 1
+            else:
+                all_ok = False
+        if all_ok:
+            exact += 1
+    matching = []
+    for lid, text in left_text.items():
+        answered = per_left[lid]["answered"]
+        choices = [{
+            "right_id": rid,
+            "text": right_text.get(rid, rid),
+            "count": count,
+            "share": (count / answered) if answered else 0,
+            "correct": (expected.get(lid) == rid) if lid in expected else None,
+        } for rid, count in sorted(per_left[lid]["counts"].items(),
+                                   key=lambda pair: (-pair[1], right_text.get(pair[0], pair[0])))]
+        matching.append({
+            "left_id": lid,
+            "left_text": text,
+            "answered_count": answered,
+            "correct_count": per_left[lid]["correct"] if lid in expected else None,
+            "choices": choices,
+        })
+    summary["matching"] = matching
+    summary["exact_match_count"] = exact
+    summary["key_available"] = bool(expected)
+
+
+def _choice_summary_ordering(summary, config, responded):
+    """Fills the ordering-specific part of the choice summary."""
+    items = [item for item in config.get("items", [])
+             if isinstance(item, dict) and isinstance(item.get("id"), str)]
+    item_text = {item["id"]: str(item.get("text") or item["id"]) for item in items}
+    expected = [item["id"] for item in items]
+    sequences = {}
+    positions = [{} for _ in expected]
+    exact = 0
+    for item in responded.values():
+        ids = tuple(item.get("ordered_ids") or [])
+        if not ids:
+            continue
+        sequences[ids] = sequences.get(ids, 0) + 1
+        for index, item_id in enumerate(ids):
+            if index < len(positions) and item_id in item_text:
+                positions[index][item_id] = positions[index].get(item_id, 0) + 1
+        if list(ids) == expected:
+            exact += 1
+    total = sum(sequences.values())
+    rows = [{
+        "ids": list(ids),
+        "texts": [item_text.get(item_id, item_id) for item_id in ids],
+        "count": count,
+        "share": (count / total) if total else 0,
+        "correct": list(ids) == expected if expected else None,
+    } for ids, count in sequences.items()]
+    rows.sort(key=lambda row: (-row["count"], [str(value) for value in row["ids"]]))
+    summary["sequences"] = rows
+    summary["correct_sequence"] = [{"id": item_id, "text": item_text[item_id]} for item_id in expected]
+    summary["position_rows"] = [{
+        "position": index + 1,
+        "choices": [{
+            "item_id": item_id,
+            "text": item_text[item_id],
+            "count": count,
+            "share": (count / total) if total else 0,
+        } for item_id, count in sorted(values.items(),
+                                       key=lambda pair: (-pair[1], item_text.get(pair[0], pair[0])))]
+    } for index, values in enumerate(positions)]
+    summary["exact_match_count"] = exact
+    summary["key_available"] = bool(expected)
+
+
+def _choice_summary_short_answer(summary, config, responded):
+    """Fills the short_answer-specific part of the choice summary."""
+    case_sensitive = bool(config.get("case_sensitive", False))
+    canonical = str(config.get("canonical_answer") or "").strip()
+    acceptable = [canonical] + [str(value) for value in config.get("acceptable_answers", [])]
+    accepted_norm = {normalize_text(value, case_sensitive=case_sensitive)
+                     for value in acceptable if value.strip()}
+    groups = {}
+    for item in responded.values():
+        text = str(item.get("text") or "").strip()
+        norm = normalize_text(text, case_sensitive=case_sensitive)
+        group = groups.setdefault(norm, {"text": text, "count": 0,
+                                         "accepted": norm in accepted_norm})
+        group["count"] += 1
+    total = sum(group["count"] for group in groups.values())
+    answers = [{**group, "share": (group["count"] / total) if total else 0}
+               for group in groups.values()]
+    answers.sort(key=lambda row: (-row["count"], row["text"]))
+    summary["answers"] = answers
+    summary["accepted_count"] = sum(row["count"] for row in answers if row["accepted"])
+    summary["review_count"] = total - summary["accepted_count"]
+    summary["key_available"] = bool(accepted_norm)
+
+
+def _choice_summary_fill_in_blank(summary, config, responded):
+    """Fills the fill_in_blank-specific part of the choice summary."""
+    blanks = [blank for blank in config.get("blanks", [])
+              if isinstance(blank, dict) and isinstance(blank.get("id"), str)]
+    per_blank = {blank["id"]: {} for blank in blanks}
+    answered_students = {blank["id"]: 0 for blank in blanks}
+    review_students = set()
+    exact = 0
+    for student_id, item in responded.items():
+        supplied = item.get("blanks") or {}
+        all_ok = bool(blanks)
+        for blank in blanks:
+            blank_id = blank["id"]
+            value = str(supplied.get(blank_id) or "").strip()
+            if not value:
+                all_ok = False
+                continue
+            answered_students[blank_id] += 1
+            acceptable = [str(blank.get("canonical_answer") or "")] + [
+                str(entry) for entry in blank.get("acceptable_answers", [])]
+            accepted_norm = {normalize_text(entry) for entry in acceptable if entry.strip()}
+            norm = normalize_text(value)
+            matched = norm in accepted_norm
+            group = per_blank[blank_id].setdefault(
+                norm, {"text": value, "count": 0, "accepted": matched})
+            group["count"] += 1
+            if not matched:
+                all_ok = False
+                review_students.add(student_id)
+        if all_ok:
+            exact += 1
+    summary["blanks"] = [{
+        "id": blank["id"],
+        "answered_count": answered_students[blank["id"]],
+        "choices": [{
+            **group,
+            "share": (group["count"] / answered_students[blank["id"]])
+            if answered_students[blank["id"]] else 0,
+        } for group in sorted(per_blank[blank["id"]].values(),
+                              key=lambda row: (-row["count"], row["text"]))],
+    } for blank in blanks]
+    summary["exact_match_count"] = exact
+    summary["review_count"] = len(review_students)
+    summary["key_available"] = bool(blanks)
+
+
 def choice_summary(problem, raw, members):
     """Aggregate the latest submitted response for one question version.
 
@@ -248,202 +450,25 @@ def choice_summary(problem, raw, members):
         return True
 
     if q_type in ("multiple_choice", "true_false"):
-        counts = {option["id"]: 0 for option in options}
-        records = []
-        for student_id, item in active.items():
-            if item.get("state") == "selected":
-                counts[item["choice_id"]] += 1
-                summary["response_count"] += 1
-                if item.get("graded"):
-                    summary["graded_count"] += 1
-                    if item.get("published"):
-                        summary["published_count"] += 1
-                else:
-                    summary["ungraded_count"] += 1
-                records.append({
-                    "student_id": student_id,
-                    "student": item["student"],
-                    "choice_id": item["choice_id"],
-                    "at": item["at"],
-                    "version": item["version"],
-                })
-            elif item.get("state") == "unrecognized":
-                summary["unrecognized_count"] += 1
-            else:
-                summary["non_response_count"] += 1
-        total = sum(counts.values())
-        summary["response_count"] = total
-        summary["options"] = [{
-            **option,
-            "selected_count": counts[option["id"]],
-            "share": (counts[option["id"]] / total) if total else 0,
-        } for option in options]
-        records.sort(key=lambda row: (str(row["student"]), row["student_id"]))
-        summary["records"] = records
+        _choice_summary_choice(summary, options, active)
         return summary
 
     responded = {sid: item for sid, item in active.items() if count_state(item)}
 
     if q_type == "matching":
-        left_items = [item for item in config.get("left_items", [])
-                      if isinstance(item, dict) and isinstance(item.get("id"), str)]
-        right_items = [item for item in config.get("right_items", [])
-                       if isinstance(item, dict) and isinstance(item.get("id"), str)]
-        left_text = {item["id"]: str(item.get("text") or item["id"]) for item in left_items}
-        right_text = {item["id"]: str(item.get("text") or item["id"]) for item in right_items}
-        expected = {pair["left_id"]: pair["right_id"] for pair in config.get("pairs", [])
-                    if isinstance(pair, dict) and pair.get("left_id") and pair.get("right_id")}
-        per_left = {lid: {"counts": {}, "answered": 0, "correct": 0} for lid in left_text}
-        exact = 0
-        for item in responded.values():
-            pairs = {pair["left_id"]: pair["right_id"] for pair in item.get("pairs", [])
-                     if isinstance(pair, dict)}
-            all_ok = bool(expected) and len(pairs) == len(left_text)
-            for lid in left_text:
-                rid = pairs.get(lid)
-                if not isinstance(rid, str):
-                    all_ok = False
-                    continue
-                per_left[lid]["answered"] += 1
-                per_left[lid]["counts"][rid] = per_left[lid]["counts"].get(rid, 0) + 1
-                if expected.get(lid) == rid:
-                    per_left[lid]["correct"] += 1
-                else:
-                    all_ok = False
-            if all_ok:
-                exact += 1
-        matching = []
-        for lid, text in left_text.items():
-            answered = per_left[lid]["answered"]
-            choices = [{
-                "right_id": rid,
-                "text": right_text.get(rid, rid),
-                "count": count,
-                "share": (count / answered) if answered else 0,
-                "correct": (expected.get(lid) == rid) if lid in expected else None,
-            } for rid, count in sorted(per_left[lid]["counts"].items(),
-                                       key=lambda pair: (-pair[1], right_text.get(pair[0], pair[0])))]
-            matching.append({
-                "left_id": lid,
-                "left_text": text,
-                "answered_count": answered,
-                "correct_count": per_left[lid]["correct"] if lid in expected else None,
-                "choices": choices,
-            })
-        summary["matching"] = matching
-        summary["exact_match_count"] = exact
-        summary["key_available"] = bool(expected)
+        _choice_summary_matching(summary, config, responded)
         return summary
 
     if q_type == "ordering":
-        items = [item for item in config.get("items", [])
-                 if isinstance(item, dict) and isinstance(item.get("id"), str)]
-        item_text = {item["id"]: str(item.get("text") or item["id"]) for item in items}
-        expected = [item["id"] for item in items]
-        sequences = {}
-        positions = [{} for _ in expected]
-        exact = 0
-        for item in responded.values():
-            ids = tuple(item.get("ordered_ids") or [])
-            if not ids:
-                continue
-            sequences[ids] = sequences.get(ids, 0) + 1
-            for index, item_id in enumerate(ids):
-                if index < len(positions) and item_id in item_text:
-                    positions[index][item_id] = positions[index].get(item_id, 0) + 1
-            if list(ids) == expected:
-                exact += 1
-        total = sum(sequences.values())
-        rows = [{
-            "ids": list(ids),
-            "texts": [item_text.get(item_id, item_id) for item_id in ids],
-            "count": count,
-            "share": (count / total) if total else 0,
-            "correct": list(ids) == expected if expected else None,
-        } for ids, count in sequences.items()]
-        rows.sort(key=lambda row: (-row["count"], [str(value) for value in row["ids"]]))
-        summary["sequences"] = rows
-        summary["correct_sequence"] = [{"id": item_id, "text": item_text[item_id]} for item_id in expected]
-        summary["position_rows"] = [{
-            "position": index + 1,
-            "choices": [{
-                "item_id": item_id,
-                "text": item_text[item_id],
-                "count": count,
-                "share": (count / total) if total else 0,
-            } for item_id, count in sorted(values.items(),
-                                           key=lambda pair: (-pair[1], item_text.get(pair[0], pair[0])))]
-        } for index, values in enumerate(positions)]
-        summary["exact_match_count"] = exact
-        summary["key_available"] = bool(expected)
+        _choice_summary_ordering(summary, config, responded)
         return summary
 
     if q_type == "short_answer":
-        case_sensitive = bool(config.get("case_sensitive", False))
-        canonical = str(config.get("canonical_answer") or "").strip()
-        acceptable = [canonical] + [str(value) for value in config.get("acceptable_answers", [])]
-        accepted_norm = {normalize_text(value, case_sensitive=case_sensitive)
-                         for value in acceptable if value.strip()}
-        groups = {}
-        for item in responded.values():
-            text = str(item.get("text") or "").strip()
-            norm = normalize_text(text, case_sensitive=case_sensitive)
-            group = groups.setdefault(norm, {"text": text, "count": 0,
-                                             "accepted": norm in accepted_norm})
-            group["count"] += 1
-        total = sum(group["count"] for group in groups.values())
-        answers = [{**group, "share": (group["count"] / total) if total else 0}
-                   for group in groups.values()]
-        answers.sort(key=lambda row: (-row["count"], row["text"]))
-        summary["answers"] = answers
-        summary["accepted_count"] = sum(row["count"] for row in answers if row["accepted"])
-        summary["review_count"] = total - summary["accepted_count"]
-        summary["key_available"] = bool(accepted_norm)
+        _choice_summary_short_answer(summary, config, responded)
         return summary
 
     if q_type == "fill_in_blank":
-        blanks = [blank for blank in config.get("blanks", [])
-                  if isinstance(blank, dict) and isinstance(blank.get("id"), str)]
-        per_blank = {blank["id"]: {} for blank in blanks}
-        answered_students = {blank["id"]: 0 for blank in blanks}
-        review_students = set()
-        exact = 0
-        for student_id, item in responded.items():
-            supplied = item.get("blanks") or {}
-            all_ok = bool(blanks)
-            for blank in blanks:
-                blank_id = blank["id"]
-                value = str(supplied.get(blank_id) or "").strip()
-                if not value:
-                    all_ok = False
-                    continue
-                answered_students[blank_id] += 1
-                acceptable = [str(blank.get("canonical_answer") or "")] + [
-                    str(entry) for entry in blank.get("acceptable_answers", [])]
-                accepted_norm = {normalize_text(entry) for entry in acceptable if entry.strip()}
-                norm = normalize_text(value)
-                matched = norm in accepted_norm
-                group = per_blank[blank_id].setdefault(
-                    norm, {"text": value, "count": 0, "accepted": matched})
-                group["count"] += 1
-                if not matched:
-                    all_ok = False
-                    review_students.add(student_id)
-            if all_ok:
-                exact += 1
-        summary["blanks"] = [{
-            "id": blank["id"],
-            "answered_count": answered_students[blank["id"]],
-            "choices": [{
-                **group,
-                "share": (group["count"] / answered_students[blank["id"]])
-                if answered_students[blank["id"]] else 0,
-            } for group in sorted(per_blank[blank["id"]].values(),
-                                  key=lambda row: (-row["count"], row["text"]))],
-        } for blank in blanks]
-        summary["exact_match_count"] = exact
-        summary["review_count"] = len(review_students)
-        summary["key_available"] = bool(blanks)
+        _choice_summary_fill_in_blank(summary, config, responded)
         return summary
 
     # essay: only counts and review state, never the response text.
