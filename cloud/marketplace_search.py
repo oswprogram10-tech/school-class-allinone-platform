@@ -401,6 +401,17 @@ class MarketplaceSearchMixin:
 
             return self._search_popular(actor, teacher_id, q("cursor"), page_size, popular_accepts)
 
+        page, next_cursor = self._search_newest_page(
+            actor, query, q, kind, qtype, bundle, fit_filters, page_size, teacher_id, cursor,
+            want_problems, want_games, want_static_games, want_server_games, want_game_content,
+            problem_matches, game_matches, game_content_matches)
+        return {"items": page, "next_cursor": next_cursor, "page_size": page_size}
+
+    def _search_newest_page(self, actor, query, q, kind, qtype, bundle, fit_filters, page_size,
+                            teacher_id, cursor, want_problems, want_games, want_static_games,
+                            want_server_games, want_game_content, problem_matches, game_matches,
+                            game_content_matches):
+        """Newest-first merge of the active streams into one page and its cursor."""
         streams = {}
         if want_problems and "p" not in cursor["done"]:
             streams["p"] = self._problem_stream(cursor["p"])
@@ -520,4 +531,4 @@ class MarketplaceSearchMixin:
             if done:
                 payload["done"] = sorted(done)
             next_cursor = json.dumps(payload, ensure_ascii=False)
-        return {"items": page, "next_cursor": next_cursor, "page_size": page_size}
+        return page, next_cursor
