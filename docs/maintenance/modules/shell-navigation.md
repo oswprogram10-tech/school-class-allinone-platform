@@ -47,6 +47,6 @@ related_checks: [tests/test_essay_browser.js, tests/test_essay_assets.py, tests/
 | 교사 로그인 전환 | [teacher-meadow.js](../../../학생용_프로그램/teacher-meadow.js) `play`, [meadow-scene.js](../../../학생용_프로그램/meadow-scene.js) `playLanding` | 전환은 실제 시간 기준, 4초 안에 대시보드 표시(PR #13). [시험](../../../tests/test_teacher_meadow_reveal.js) |
 | 오프라인 자산 | [essay-offline.js](../../../학생용_프로그램/essay-offline.js) | 학생 번들·[service worker 시험](../../../tests/test_student_service_worker.js), HTTPS·재연결 조건 |
 
-현재 공통 순서: `app-dialog.js` → (학생만 `essay-offline.js`) → `essay.js`, `essay-dashboard.js`, `essay-weekly-calendar.js`, `essay-problem.js`, `essay-ai-authoring.js`, `essay-extra.js`, `essay-toolkit.js`, `essay-picture-password.js` → (교사만 `essay-setup.js`, `qrcode.min.js`) → `essay-foundation.js`, `essay-curriculum.js`, `essay-stage2.js`, `essay-stage3.js`, `essay-stage4.js`. 온라인은 그 뒤 cloud 전용 스크립트를 붙이고 일부 원본 문자열을 치환한다.
+현재 공통 순서: `app-dialog.js` → (학생만 `essay-offline.js`) → `essay.js`, `essay-dashboard.js`, `essay-weekly-calendar.js`, `essay-problem.js`, `essay-ai-authoring.js`, `essay-student-answer.js`, `essay-student-home.js`, `essay-student-courses.js`, `essay-extra.js`, `essay-toolkit.js`, `essay-picture-password.js` → (교사만 `essay-setup.js`, `qrcode.min.js`) → `essay-foundation.js`, `essay-curriculum.js`, `essay-stage2.js`, `essay-stage3.js`, `essay-stage4.js`. 온라인은 그 뒤 cloud 전용 스크립트를 붙이고 일부 원본 문자열을 치환한다.
 
 다음 화면 분리 후보는 `cloud-learning-ui.js`가 재할당하는 `coursesView`이며, 명시적 어댑터를 함께 도입한다.

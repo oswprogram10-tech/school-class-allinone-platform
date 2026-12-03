@@ -19,6 +19,12 @@ const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
 const problemScreen = read('학생용_프로그램/essay-problem.js');
 // openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
 const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
+// studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+const studentHomeScreen = read('학생용_프로그램/essay-student-home.js');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = read('학생용_프로그램/essay-student-courses.js');
 const questUi = read('cloud/site/cloud-interactive-materials-ui.js');
 
 function sliceFunction(name, source = essay) {
@@ -189,7 +195,7 @@ test('hub source: render() notes the same-screen redraw before currentView chang
 // ---- 2. menu ---------------------------------------------------------------------------
 test('menu: the teacher layout and rename tables no longer name the quest maker', () => {
   assert.match(essay, /prepare:\['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:external-links'\],/);
-  assert.doesNotMatch(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen, /u:interactive-materials/);
+  assert.doesNotMatch(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen, /u:interactive-materials/);
   assert.match(essay, /const TEACHER_NAV_RENAME = \{\n  'u:attendance':'출결 참고'\n\};/);
 });
 
@@ -498,6 +504,8 @@ function homeHarness({ cloud = true, withOpen = true, quests = [], questError = 
     }
   });
   vm.runInContext(fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8'), context);
+  // Then essay-student-home.js (studentHome()), as in the bundle (plan 5-3).
+  vm.runInContext(studentHomeScreen, context);
   if (cloud) context.window.THINK_GROW_CLOUD = true;
   if (withOpen) context.openStudentQuest = (cid, mid) => { opened.push([cid, mid]); };
   return { context, elements, requests, opened };

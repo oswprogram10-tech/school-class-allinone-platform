@@ -98,6 +98,8 @@ function homeHarness(options = {}) {
     },
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay.js'), 'utf8'), context);
+  // Then essay-student-home.js (studentHome()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-student-home.js'), 'utf8'), context);
   return { context, elements, assigned, requests };
 }
 

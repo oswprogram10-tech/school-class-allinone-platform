@@ -18,6 +18,12 @@ const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
 const problemScreen = read('학생용_프로그램/essay-problem.js');
 // openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
 const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
+// studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+const studentHomeScreen = read('학생용_프로그램/essay-student-home.js');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = read('학생용_프로그램/essay-student-courses.js');
 const extra = read('학생용_프로그램/essay-extra.js');
 const css = read('학생용_프로그램/essay.css');
 
@@ -367,7 +373,7 @@ test('calendar and action list: notices open 알림장, general task items open 
   assert.match(weeklyCalendar, /kind:'task-due'[\s\S]{0,400}open:role === 'teacher' \? \(\) => openAssignmentTab\('general'\)/);
   assert.match(weeklyCalendar, /kind:'announcement'[\s\S]{0,400}open:role === 'teacher' \? \(\) => render\('notices'\)/);
   assert.match(dashboard, /category==='general'\)\{[\s\S]{0,200}return openAssignmentTab\('general'\);/);
-  assert.ok(!/render\('tasks'\)/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen), 'no teacher path opens the old tasks screen by name');
+  assert.ok(!/render\('tasks'\)/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen), 'no teacher path opens the old tasks screen by name');
 });
 
 // ---- 10. students untouched ---------------------------------------------------------------
@@ -376,7 +382,7 @@ test('students: student menu and the tasks tool are unchanged', () => {
   assert.match(student, /\{utility:'tasks', label:'내 할 일·알림장', description:'할 일과 알림 확인'\}/);
   assert.doesNotMatch(student, /announcementsView|assignmentHubView|notices/);
   assert.match(essay, /kind === 'tasks' && typeof studentTasksView === 'function'\) await studentTasksView\(content\)/);
-  assert.match(essay, /openUtilityPanel\('tasks','내 기록·설정','내 할 일·알림장'\)/);
+  assert.match(studentHomeScreen, /openUtilityPanel\('tasks','내 기록·설정','내 할 일·알림장'\)/);
 });
 
 // ---- css ----------------------------------------------------------------------------------
