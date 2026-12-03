@@ -1874,16 +1874,28 @@ const withProblemTitles = rows => Array.isArray(rows)
   ? rows.map(a => a && !a.title && a.problem_title ? {...a, title:a.problem_title} : a)
   : rows;
 async function refresh() {
-  assignments = withProblemTitles(await api('assignments'));
-  if(role==='teacher') {
-    [classes,problems] = await Promise.all([api('classes'),api('problems')]);
-    if(!classes.some(c=>c.id===classId)) setClassId(classes[0]?.id || '', {silent:true});
-  }
+  if(role!=='teacher') { assignments = withProblemTitles(await api('assignments')); return; }
+  // The three lists do not depend on each other: ask together, assign only once all three answered.
+  const [assignmentRows,classRows,problemRows] = await Promise.all([api('assignments'),api('classes'),api('problems')]);
+  assignments = withProblemTitles(assignmentRows);
+  classes = classRows; problems = problemRows;
+  if(!classes.some(c=>c.id===classId)) setClassId(classes[0]?.id || '', {silent:true});
 }
 async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
   $('logout').hidden=false; $('identity').textContent=user.name;
   try{Object.keys(localStorage).filter(k=>k.startsWith('tg3_canvas_draft_')).forEach(k=>localStorage.removeItem(k));}catch{}
+  // The menu flags and the teacher setup do not depend on refresh(), so ask for them now and only
+  // wait for them below, where they were asked for before. loadTeacherReadiness() never rejects;
+  // a teacher-setup failure is still thrown by the await below, the empty catch only keeps it from
+  // being reported as unhandled when refresh() throws first. Online, the setup is not asked here:
+  // the online build (scripts/firebase_prepare.py) replaces the next statement, character for
+  // character, with a gate that asks teacher-setup first and calls refresh() only for an approved
+  // account. Do not edit the next statement; the build fails when it no longer finds it.
+  const readinessLoad=role==='teacher'?loadTeacherReadiness({repaint:false}):null;
+  const setupLoad=role==='teacher'&&typeof onboardingView==='function'&&!isCloudMode()?api('teacher-setup'):null;
+  if(setupLoad)setupLoad.catch(()=>{});
+  const setupBefore=role==='teacher'&&typeof onboardingView==='function'?teacherSetup:undefined;
   $('workspace').hidden=false; await refresh();
   if(role==='student'&&typeof EssayOffline!=='undefined'){
     try{const protectedKey=await api('offline-key');await EssayOffline.unlock(user,protectedKey.key);}
@@ -1894,10 +1906,11 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   if(role==='teacher'){
     // The menu needs these before its first paint; do not wait more than 2 seconds for them.
     let waitTimer;
-    await Promise.race([loadTeacherReadiness({repaint:false}), new Promise(resolve=>{waitTimer=setTimeout(resolve,2000);})]);
+    await Promise.race([readinessLoad, new Promise(resolve=>{waitTimer=setTimeout(resolve,2000);})]);
     clearTimeout(waitTimer);
   }
-  if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
+  // Online, a teacherSetup object other than the one from before the gate was just fetched by it: do not ask again.
+  if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=setupLoad?await setupLoad:teacherSetup!==setupBefore?teacherSetup:await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='student'&&currentView==='dashboard')currentView='student-start';
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof problemShareSections==='function'))currentView='problems';
   const requestedView=role==='teacher'&&currentView!=='setup'?consumeTeacherViewParam():null;
