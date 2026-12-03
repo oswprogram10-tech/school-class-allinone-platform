@@ -765,6 +765,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             return self.report_peer_review(actor, payload)
 
         # E. Classroom positive-behaviour point store (B11)
+        return self._write_classroom_actions(actor, action, payload)
+
+    def _write_classroom_actions(self, actor, action, payload):
+        """Route the write actions of the classroom sub-services and the compatibility delegation."""
         if action == "class-points-settings":
             return self.points.save_settings(actor, payload)
         if action == "class-points-behavior-save":
