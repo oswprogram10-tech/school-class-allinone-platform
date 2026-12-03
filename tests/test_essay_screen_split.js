@@ -27,6 +27,20 @@ const SCREENS = [
     pointer: "// weeklyCalendarView(parent), the weekly calendar screen, lives in essay-weekly-calendar.js (loaded after this file).",
     bundleWrite: false,
   },
+  {
+    name: 'problemView',
+    file: '학생용_프로그램/essay-problem.js',
+    declaration: 'async function problemView(parent) {',
+    pointer: "// problemView(parent), the teacher's problem authoring screen, lives in essay-problem.js (loaded after this file).",
+    bundleWrite: false,
+  },
+  {
+    name: 'openAIAuthoringModal',
+    file: '학생용_프로그램/essay-ai-authoring.js',
+    declaration: "async function openAIAuthoringModal(parent, editorCallback, current = () => ({grade: '', subject: ''})) {",
+    pointer: '// openAIAuthoringModal(parent, editorCallback, current), the AI authoring dialog, lives in essay-ai-authoring.js (loaded after this file).',
+    bundleWrite: false,
+  },
 ];
 for (const screen of SCREENS) screen.source = readIfAny(screen.file);
 
