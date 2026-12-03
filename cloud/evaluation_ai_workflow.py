@@ -520,7 +520,7 @@ class EvaluationAIWorkflowMixin:
         self.identity.authorize_teacher_class(uid, class_id, action="read")
 
         student_id = _text(payload.get("student_id"), "학생 ID", 64)
-        mem_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 학급 학생을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
 

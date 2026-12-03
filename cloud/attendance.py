@@ -80,7 +80,7 @@ class AttendanceService:
 
     def _students(self, class_id):
         students = []
-        for member in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for member in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             row = member.to_dict() or {}
             if row.get("active") is not True:
                 continue

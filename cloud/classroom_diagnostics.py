@@ -85,7 +85,7 @@ class ClassroomDiagnosticsService:
         if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
             raise IdentityError("학생 로그인이 필요합니다.", 403, "STUDENT_REQUIRED")
         profile = self.identity.authorize_student_class(actor["id"], class_id)
-        member = self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}").get()
+        member = core_store.class_membership_doc(self.db, f"{class_id}__{actor['id']}").get()
         return profile, (member.to_dict() or {}) if member.exists else {}
 
     @staticmethod
@@ -118,7 +118,7 @@ class ClassroomDiagnosticsService:
         if actor["role"] != "student":
             raise IdentityError("접근 권한이 없습니다.", 403, "ACCESS_DENIED")
         rows = []
-        memberships = self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream()
+        memberships = core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream()
         for membership in memberships:
             member = membership.to_dict() or {}
             class_id = member.get("class_id")

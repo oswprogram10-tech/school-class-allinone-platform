@@ -1305,7 +1305,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
 
         # Count active student memberships
         active_count = 0
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             m_doc = m_snap.to_dict() or {}
             if m_doc.get("active") is True:
                 active_count += 1
@@ -1417,7 +1417,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                     raise IdentityError("열린 수업을 종료한 뒤 새 수업을 시작해 주세요.", 409, "LESSON_ACTIVE")
             cards, tokens = [], []
             if issue_cards:
-                members = self.db.collection("classMemberships").where("class_id", "==", class_id)
+                members = core_store.class_membership_collection(self.db).where("class_id", "==", class_id)
                 for m_snap in members.stream(transaction=tx):
                     member = m_snap.to_dict() or {}
                     sid = member.get("student_id")
@@ -1560,7 +1560,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
     # ==========================================================================
     def get_memberships(self, actor):
         student_id = self._student(actor)
-        members_stream = self.db.collection("classMemberships").where("student_id", "==", student_id).stream()
+        members_stream = core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream()
         results = []
         for m_snap in members_stream:
             m_doc = m_snap.to_dict() or {}
@@ -1909,7 +1909,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 if assignment.get("student_id") and assignment["student_id"] != student_id:
                     continue
                 self.db.collection("students").document(student_id).get(transaction=t)
-                self.db.collection("classMemberships").document(f"{assignment['class_id']}__{student_id}").get(transaction=t)
+                core_store.class_membership_doc(self.db, f"{assignment['class_id']}__{student_id}").get(transaction=t)
                 self.identity.authorize_student_class(student_id, assignment["class_id"])
                 version = self._current_answer_version(answer, a_snap.id, tx=t)
                 if not version:
@@ -1978,7 +1978,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
     def _statistics_active_members(self, class_id):
         """Student ids with an active membership in the class (get_statistics)."""
         members = set()
-        for member_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for member_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             member = member_snap.to_dict() or {}
             if member.get("student_id") and (member.get("active") is True or member.get("status") == "active"):
                 members.add(member["student_id"])
@@ -3141,7 +3141,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         class_id = assignment.get("class_id", "")
 
         total_students = 0
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             m_doc = m_snap.to_dict() or {}
             if m_doc.get("active") is True:
                 total_students += 1
@@ -3215,7 +3215,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
     def _analysis_roster(self, class_id):
         """Active class roster name/number lookup (get_learning_analysis)."""
         roster = {}
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             m_doc = m_snap.to_dict() or {}
             if m_doc.get("active") is not True:
                 continue
@@ -3328,7 +3328,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
 
         def is_active_member(student_id):
             if student_id not in membership_cache:
-                m_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+                m_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
                 membership_cache[student_id] = bool(
                     m_snap.exists and (m_snap.to_dict() or {}).get("active") is True)
             return membership_cache[student_id]
@@ -3485,7 +3485,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         self.identity.authorize_teacher_class(uid, class_id, action="assign", subject=problem.get("subject"))
 
         for sid in deduped_sids:
-            m_snap = self.db.collection("classMemberships").document(f"{class_id}__{sid}").get()
+            m_snap = core_store.class_membership_doc(self.db, f"{class_id}__{sid}").get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("학급에 소속된 활성 학생만 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -3573,8 +3573,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             if not isinstance(student_id, str) or not student_id.strip():
                 raise IdentityError("학생 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
             student_id = student_id.strip()
-            m_snap = self.db.collection("classMemberships").document(
-                f"{class_id}__{student_id}").get()
+            m_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("담당 학급의 학생만 배정할 수 있습니다.", 403,
                                     "CLASS_ACCESS_DENIED")
@@ -3683,7 +3682,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             if isinstance(doc.get("student_id"), str):
                 acked[doc["student_id"]] = _iso(doc.get("acknowledged_at"))
         students = []
-        for member in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for member in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             membership = member.to_dict() or {}
             student_id = membership.get("student_id")
             if membership.get("active") is not True or not isinstance(student_id, str) or not student_id:

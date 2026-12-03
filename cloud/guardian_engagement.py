@@ -131,8 +131,7 @@ class GuardianEngagementService:
     def _live_student(self, class_id, student_id):
         snap = self.db.collection("students").document(student_id).get()
         student = snap.to_dict() if snap.exists else None
-        membership = self.db.collection("classMemberships").document(
-            f"{class_id}__{student_id}").get()
+        membership = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         member = membership.to_dict() if membership.exists else None
         if (not student or student.get("active") is not True
                 or not member or member.get("active") is not True):

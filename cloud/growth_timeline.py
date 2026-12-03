@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 
 from .identity import IdentityError, grant_is_active
 from .learning_common import iso as _iso, safe_id as _safe_id
+from . import core_store
 
 KNOWN_GAMES = {
     "question-quiz": ("공통 문항 퀴즈", "학습활동"),
@@ -626,7 +627,7 @@ class GrowthTimelineService:
         student_id = _safe_id(student_id, "학생 ID")
 
         # 2. Student & Class Verification
-        mem_ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
+        mem_ref = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}")
         mem_snap = mem_ref.get()
         if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("해당 학급의 학생이 아닙니다.", 404, "NOT_FOUND")

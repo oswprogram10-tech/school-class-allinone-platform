@@ -257,7 +257,7 @@ class AccountSetupService:
             raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
         fields = ("purpose", "items", "retention", "contact", "deletion_procedure", "backup_retention", "consent_procedure")
         result = {key: [] for key in fields}; approved = True; count = 0
-        for member in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+        for member in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
             data = member.to_dict()
             if data.get("active") is not True:
                 continue
@@ -279,7 +279,7 @@ class AccountSetupService:
         if actor.get("role") == "teacher":
             owners = [actor["id"]]
         elif actor.get("role") == "student":
-            for member in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+            for member in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
                 row = member.to_dict()
                 if row.get("active") is True:
                     room = core_store.class_doc(self.db, row["class_id"]).get()

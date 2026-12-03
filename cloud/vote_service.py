@@ -85,7 +85,7 @@ class VoteService:
                 raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
             # Verify student membership
             student_id = actor.get("id")
-            mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active"):
                 raise IdentityError("해당 학급의 학생 멤버십이 확인되지 않았습니다.", 403, "CLASS_ACCESS_DENIED")
             return "student"

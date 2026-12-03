@@ -517,7 +517,7 @@ class AssessmentDataService:
                         "due_at": document.get("due_at"), "status": document.get("status", "draft")}
 
         if student_id:
-            m_snap = self.db.collection("classMemberships").document(class_id + "__" + student_id).get()
+            m_snap = core_store.class_membership_doc(self.db, class_id + "__" + student_id).get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("학급에 소속된 학생을 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -648,7 +648,7 @@ class AssessmentDataService:
         student_id = payload.get("student_id") or None
         if student_id is not None:
             student_id = _text(student_id, "학생 ID", 128)
-            m_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+            m_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("담당 학급의 학생만 배정할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
 
@@ -794,7 +794,7 @@ class AssessmentDataService:
         elif role == "student":
             student_id = self._student(actor)
             class_map = {}
-            for member_snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+            for member_snap in core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream():
                 md = member_snap.to_dict() or {}
                 if md.get("active") is not True:
                     continue
@@ -939,7 +939,7 @@ class AssessmentDataService:
         class_id = assignment["class_id"]
 
         students = []
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).where("active", "==", True).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).where("active", "==", True).stream():
             m = m_snap.to_dict() or {}
             sid = m.get("student_id")
             if not sid:
@@ -1336,7 +1336,7 @@ class AssessmentDataService:
 
         assignment, problem = self._authorize_teacher_assignment(actor, assignment_id, action="grade")
 
-        m_snap = self.db.collection("classMemberships").document(f"{assignment['class_id']}__{student_id}").get()
+        m_snap = core_store.class_membership_doc(self.db, f"{assignment['class_id']}__{student_id}").get()
         if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("학급에 소속된 학생을 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -1704,7 +1704,7 @@ class AssessmentDataService:
 
         assignment, _ = self._authorize_teacher_assignment(actor, assignment_id, action="assign")
 
-        m_snap = self.db.collection("classMemberships").document(f"{assignment['class_id']}__{student_id}").get()
+        m_snap = core_store.class_membership_doc(self.db, f"{assignment['class_id']}__{student_id}").get()
         if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("학급에 소속된 학생을 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -1762,7 +1762,7 @@ class AssessmentDataService:
         else:
             targets = [
                 m.to_dict()["student_id"]
-                for m in self.db.collection("classMemberships")
+                for m in core_store.class_membership_collection(self.db)
                 .where("class_id", "==", assignment["class_id"])
                 .where("active", "==", True).stream()
                 if m.to_dict().get("student_id")

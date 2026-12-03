@@ -1827,7 +1827,7 @@ class ServerGameService:
                 if not grant_is_active(grant) or "game" not in grant.get("actions", []):
                     raise IdentityError("학급 교사 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
         elif role == "student":
-            member_snap = self.db.collection("classMemberships").document(f"{class_id}__{actor_id}").get()
+            member_snap = core_store.class_membership_doc(self.db, f"{class_id}__{actor_id}").get()
             if not member_snap.exists or not (member_snap.to_dict() or {}).get("active"):
                 raise IdentityError("해당 학급에 소속된 학생이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
         else:

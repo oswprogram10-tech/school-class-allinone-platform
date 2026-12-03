@@ -68,7 +68,7 @@ class ClassMemberGuardMixin(ServiceAuditMixin):
         return class_id
 
     def _member_ok(self, class_id, student_id, tx=None):
-        ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
+        ref = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}")
         snap = ref.get(transaction=tx) if tx is not None else ref.get()
         return snap.exists and (snap.to_dict() or {}).get("active") is True
 

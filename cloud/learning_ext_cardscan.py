@@ -83,7 +83,7 @@ class PaperCardScanMixin:
 
     def _paper_card_roster(self, class_id):
         roster = []
-        for snap in self.db.collection("classMemberships").where(
+        for snap in core_store.class_membership_collection(self.db).where(
                 "class_id", "==", class_id).stream():
             member = snap.to_dict() or {}
             if member.get("active") is not True:
@@ -186,8 +186,7 @@ class PaperCardScanMixin:
         if not card:
             raise IdentityError("이 수업의 학생 카드가 아닙니다.", 409,
                                 "PAPER_CARD_TOKEN_UNKNOWN")
-        member = self.db.collection("classMemberships").document(
-            f"{doc.get('class_id')}__{card.get('student_id')}").get()
+        member = core_store.class_membership_doc(self.db, f"{doc.get('class_id')}__{card.get('student_id')}").get()
         if not member.exists or (member.to_dict() or {}).get("active") is not True:
             raise IdentityError("이 학급 학생이 아닌 카드입니다.", 409,
                                 "PAPER_CARD_OTHER_CLASS")
@@ -253,8 +252,7 @@ class PaperCardScanMixin:
                 raise IdentityError(
                     "이미 사용한 학생 카드입니다. 같은 카드로 다시 답할 수 없습니다.",
                     409, "PAPER_CARD_TOKEN_USED")
-            member_snap = self.db.collection("classMemberships").document(
-                f"{current.get('class_id')}__{card.get('student_id')}").get(transaction=t)
+            member_snap = core_store.class_membership_doc(self.db, f"{current.get('class_id')}__{card.get('student_id')}").get(transaction=t)
             if not member_snap.exists or (member_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("이 학급 학생이 아닌 카드입니다.", 409,
                                     "PAPER_CARD_OTHER_CLASS")

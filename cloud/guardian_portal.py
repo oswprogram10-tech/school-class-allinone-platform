@@ -120,7 +120,7 @@ class GuardianPortalService:
         link_ref = self.db.collection("guardianLinks").document(_link_id(uid, class_id, student_id))
         class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
-        membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         teacher_ref = self.db.collection("teachers").document(teacher_id)
         transaction = self.db.transaction()
         created_at = _now()
@@ -275,7 +275,7 @@ class GuardianPortalService:
         link_ref = self.db.collection("guardianLinks").document(_link_id(guardian["id"], class_id, student_id))
         class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
-        member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         teacher_ref = self.db.collection("teachers").document(teacher_id)
         mapping_ref = self.db.collection("uidMappings").document(guardian["id"])
         now = _now()
@@ -435,7 +435,7 @@ class GuardianPortalService:
         transaction = self.db.transaction()
         class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
-        membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
 
         @self.identity._transactional
@@ -785,8 +785,7 @@ class GuardianPortalService:
                 continue
             class_snap = core_store.class_doc(self.db, row.get("class_id", "")).get()
             student_snap = self.db.collection("students").document(row.get("student_id", "")).get()
-            membership = self.db.collection("classMemberships").document(
-                str(row.get("class_id", "")) + "__" + str(row.get("student_id", ""))).get()
+            membership = core_store.class_membership_doc(self.db, str(row.get("class_id", "")) + "__" + str(row.get("student_id", ""))).get()
             class_row = class_snap.to_dict() if class_snap.exists else None
             student = student_snap.to_dict() if student_snap.exists else None
             member = membership.to_dict() if membership.exists else None

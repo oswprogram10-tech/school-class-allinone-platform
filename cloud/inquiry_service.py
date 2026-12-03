@@ -161,7 +161,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         elif role == "student":
             if required_role == "teacher":
                 raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-            mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{actor['id']}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active", True):
                 raise IdentityError("해당 학급의 학생 멤버십이 확인되지 않았습니다.", 403, "CLASS_ACCESS_DENIED")
             return "student"
@@ -188,7 +188,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         return grp
 
     def _verify_student_in_class(self, student_id: str, class_id: str) -> Dict[str, Any]:
-        mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active", True):
             raise IdentityError("해당 학급 학생만 모둠에 배정할 수 있습니다.", 403, "STUDENT_NOT_IN_CLASS")
         return mem_doc.to_dict()
@@ -206,7 +206,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             c = c_snap.to_dict()
             if c.get("active", True) is not False and c.get("status", "active") != "inactive":
                 # count active members
-                mems = self.db.collection("classMemberships").where("class_id", "==", c_snap.id).where("active", "==", True).stream()
+                mems = core_store.class_membership_collection(self.db).where("class_id", "==", c_snap.id).where("active", "==", True).stream()
                 m_count = sum(1 for _ in mems)
                 results.append({
                     "id": c_snap.id,
@@ -219,7 +219,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
     def list_class_students(self, actor: Dict[str, Any], class_id: str) -> List[Dict[str, Any]]:
         self._verify_class_access(actor, class_id, required_role="teacher")
-        mems = self.db.collection("classMemberships").where("class_id", "==", class_id).where("active", "==", True).stream()
+        mems = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).where("active", "==", True).stream()
         students = []
         for m_snap in mems:
             m = m_snap.to_dict()
@@ -406,9 +406,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             if class_data.get("active") is False or class_data.get("status") == "inactive":
                 continue
 
-            class_mem_doc = self.db.collection("classMemberships").document(
-                f"{class_id}__{student_id}"
-            ).get()
+            class_mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not class_mem_doc.exists:
                 continue
             class_mem = class_mem_doc.to_dict() or {}
@@ -674,7 +672,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 s_doc = self.db.collection("students").document(s_id).get() if s_id else None
                 s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
                 # number
-                mem_rec = self.db.collection("classMemberships").where("student_id", "==", s_id).limit(1).get()
+                mem_rec = core_store.class_membership_collection(self.db).where("student_id", "==", s_id).limit(1).get()
                 s_num = mem_rec[0].to_dict().get("number", "") if mem_rec else ""
                 members.append({
                     "id": m_data.get("id", f"{activity_id}__{s_id}"),
@@ -1091,7 +1089,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
         if student_id:
             # Verify student membership
-            mem_doc = self.db.collection("classMemberships").document(f"{act['class_id']}__{student_id}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{act['class_id']}__{student_id}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active", True):
                 raise IdentityError("해당 학급 학생만 참여할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
 
@@ -1669,7 +1667,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             s_id = t.get("student_id")
             s_doc = self.db.collection("students").document(s_id).get() if s_id else None
             s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
-            mem_rec = self.db.collection("classMemberships").where("student_id", "==", s_id).limit(1).get()
+            mem_rec = core_store.class_membership_collection(self.db).where("student_id", "==", s_id).limit(1).get()
             s_num = mem_rec[0].to_dict().get("number", "") if mem_rec else ""
 
             # group name

@@ -300,7 +300,7 @@ class WellbeingService(ClassMemberGuardMixin):
     # -- views ----------------------------------------------------------------
     def _roster(self, class_id):
         members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             data = snap.to_dict() or {}
             if data.get("active") is not True:
                 continue
@@ -421,8 +421,7 @@ class WellbeingService(ClassMemberGuardMixin):
             for student_id in sorted(ids):
                 _, student = self._student_row(student_id)
                 if student:
-                    member = self.db.collection("classMemberships").document(
-                        f"{class_id}__{student_id}").get()
+                    member = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
                     number = (member.to_dict() or {}).get("number", "") if member.exists else ""
                     members.append({"student_id": student_id, "name": student.get("name", "학생"),
                                     "number": number})
@@ -534,8 +533,7 @@ class WellbeingService(ClassMemberGuardMixin):
         if not student or (not member and not case and not recent):
             raise IdentityError("이 학급에서 확인할 지원 기록을 찾을 수 없습니다.",
                                 404, "NOT_FOUND")
-        membership = self.db.collection("classMemberships").document(
-            f"{class_id}__{student_id}").get()
+        membership = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         number = (membership.to_dict() or {}).get("number", "") if membership.exists else ""
         cutoff = _today() - timedelta(days=MAX_RECENT_DAYS)
         rows = self._recent_checkins(class_id, cutoff, student_id=student_id)

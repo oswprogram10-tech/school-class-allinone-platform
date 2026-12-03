@@ -98,7 +98,7 @@ class TasksAnnouncementsService:
             return [class_id]
         # Find active class memberships
         class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+        for snap in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
             data = snap.to_dict() or {}
             if data.get("active") is True:
                 cid = data.get("class_id")
@@ -144,7 +144,7 @@ class TasksAnnouncementsService:
                 raise IdentityError("선택 배정할 학생을 지정해 주세요.", 400, "INVALID_REQUEST")
             target_student_ids = [str(sid).strip() for sid in raw_targets if str(sid).strip()]
             for sid in target_student_ids:
-                mem = self.db.collection("classMemberships").document(f"{class_id}__{sid}").get()
+                mem = core_store.class_membership_doc(self.db, f"{class_id}__{sid}").get()
                 if not mem.exists or (mem.to_dict() or {}).get("active") is not True:
                     raise IdentityError("해당 학급에 소속된 학생만 선택할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
         else:
@@ -219,7 +219,7 @@ class TasksAnnouncementsService:
             student_ids = target_student_ids
         else:
             student_ids = []
-            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
                 data = snap.to_dict() or {}
                 if data.get("active") is True and data.get("student_id"):
                     student_ids.append(data["student_id"])
@@ -397,7 +397,7 @@ class TasksAnnouncementsService:
             rec = self._format_record(r_snap.to_dict() or {})
             sid = rec.get("student_id")
             # Enhance with student info
-            mem_snap = self.db.collection("classMemberships").document(f"{task.get('class_id')}__{sid}").get()
+            mem_snap = core_store.class_membership_doc(self.db, f"{task.get('class_id')}__{sid}").get()
             mem_data = mem_snap.to_dict() or {} if mem_snap.exists else {}
             rec["student_name"] = mem_data.get("name") or mem_data.get("display_name") or sid
             rec["student_number"] = mem_data.get("number", "")
@@ -896,7 +896,7 @@ class TasksAnnouncementsService:
 
             # Count total active students in class
             total_students = 0
-            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
                 if (snap.to_dict() or {}).get("active") is True:
                     total_students += 1
 
@@ -971,7 +971,7 @@ class TasksAnnouncementsService:
                 reads_map[sid] = r_data
 
         reads = []
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", ann.get("class_id")).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", ann.get("class_id")).stream():
             m_data = m_snap.to_dict() or {}
             if m_data.get("active") is not True:
                 continue

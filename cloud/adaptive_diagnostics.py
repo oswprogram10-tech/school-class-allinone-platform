@@ -359,7 +359,7 @@ class AdaptiveDiagnosticsService:
 
         # Active students in the class
         active_students = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             m_doc = snap.to_dict() or {}
             if m_doc.get("active") is True and m_doc.get("student_id"):
                 active_students.append(str(m_doc["student_id"]))
@@ -670,7 +670,7 @@ class AdaptiveDiagnosticsService:
         self._require_teacher_class(actor, class_id, action="analyze")
         # Build teacher view with all students
         roster = {}
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             m_doc = m_snap.to_dict() or {}
             if m_doc.get("active") is not True:
                 continue

@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError, _digest, _timestamp
 from .learning_common import iso as _iso, safe_id as _safe_id
+from . import core_store
 
 
 ANONYMOUS_DISPLAY_MIN_MINUTES = 5
@@ -148,7 +149,7 @@ class AnonymousCompareMixin:
             actor, assignment_id, "analyze")
         class_id = assignment.get("class_id")
         members = {}
-        for member_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for member_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             member = member_snap.to_dict() or {}
             if member.get("student_id") and (member.get("active") is True or member.get("status") == "active"):
                 members[member["student_id"]] = member.get("number") or ""
