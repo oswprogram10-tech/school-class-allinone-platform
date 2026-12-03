@@ -9,6 +9,7 @@ BACKUP_NOW_MODULES = (
     "cloud.backup_retention",
     "cloud.backup_run_engine",
     "cloud.backup_due_runs",
+    "cloud.backup_restore",
 )
 
 
