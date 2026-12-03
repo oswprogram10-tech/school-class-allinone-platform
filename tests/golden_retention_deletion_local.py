@@ -617,6 +617,28 @@ def _distinct_counts(db):
                    (f"atd-{number}", session_id, student_id, problem_id, f"req-{number}", attempt, T0))
 
 
+def _many_answers(db):
+    """Three answers lose every version and are deleted, one keeps a live version.
+
+    With more than one deleted answer, the per-answer grouping of the clean-up loop
+    differs from any reordering that runs the counts and the deletes apart, whatever
+    order the set of answer ids is iterated in."""
+    _base(db)
+    _answer(db, "an-1", "a-1", "s-1", [("v-1a", EXPIRED_1)])
+    _answer(db, "an-2", "a-1", "s-2", [("v-2a", EXPIRED_1), ("v-2b", EXPIRED_2)])
+    _answer(db, "an-3", "a-2", "s-1", [("v-3a", EXPIRED_1), ("v-3b", "2029-03-01T00:00:00Z"), ("v-3c", EXPIRED_2)])
+    _answer(db, "an-4", "a-2", "s-2", [("v-4a", EXPIRED_1), ("v-4b", LIVE)])
+    _media(db, "m-1", "a-1", "s-1", "v-1a", ["v-1a"], ["tr-1"])                           # an-1: 1 media, 1 transcript
+    _grading(db, "g-2", "v-2b", [("r-1", 2)], "fb-2")                                      # an-2: 1 grading
+    _grading(db, "g-3a", "v-3a", [("r-1", 1), ("r-2", 1)])                                 # an-3: 2 gradings,
+    _grading(db, "g-3c", "v-3c", [("r-2", 2)], "fb-3c")                                    # 2 media, 3 transcripts,
+    _media(db, "m-3a", "a-2", "s-1", "v-3a", ["v-3a"], ["tr-3a", "tr-3b"])                 # 1 deliberation
+    _media(db, "m-3c", "a-2", "s-1", "v-3c", ["v-3c", "v-3b"], ["tr-3c"])
+    _delib(db, "dl-3", "a-2", "s-1", "v-3b")
+    _grading(db, "g-4b", "v-4b", [("r-1", 3)])                                             # an-4 keeps v-4b
+    _media(db, "m-4", "a-2", "s-2", "v-4a", ["v-4a", "v-4b"], ["tr-4"])
+
+
 WORLDS = {
     "rich": _rich,
     "rich_legacy": lambda db: _rich(db, legacy=True),
@@ -627,6 +649,7 @@ WORLDS = {
     "pending": lambda db: _base(db, policy="pending_second_approval"),
     "inactive_approver": lambda db: _base(db, approver="t-d"),
     "distinct_counts": _distinct_counts,
+    "many_answers": _many_answers,
 }
 
 _TEMPLATES = {}
@@ -856,6 +879,7 @@ def CASES():
         _case("ok_approver_alias_key", "nothing", "t-a", _pay(approver_2_id=_DROP, approver_2="t-b")),
         _case("ok_class_id_padded", "nothing", "t-a", _pay(class_id="  c-1  ")),
         _case("ok_distinct_counts", "distinct_counts", "t-a", _pay()),
+        _case("ok_many_answers_deleted", "many_answers", "t-a", _pay()),
         # input and permission checks
         _case("e_missing_class_id", "nothing", "t-a", {}),
         _case("e_class_id_not_text", "nothing", "t-a", _pay(class_id=101)),
