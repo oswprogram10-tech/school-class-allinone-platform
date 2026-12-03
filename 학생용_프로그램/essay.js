@@ -1914,6 +1914,7 @@ async function refresh() {
 async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
   $('logout').hidden=false; $('identity').textContent=user.name;
+  try{if(role==='student')window.EssayToolkit?.refreshReceiver?.();}catch{}
   try{Object.keys(localStorage).filter(k=>k.startsWith('tg3_canvas_draft_')).forEach(k=>localStorage.removeItem(k));}catch{}
   // The menu flags and the teacher setup do not depend on refresh(), so ask for them now and only
   // wait for them below, where they were asked for before. loadTeacherReadiness() never rejects;
@@ -3368,7 +3369,8 @@ async function acceptLogin(authenticated,begun){
   if(resumeSession&&user&&user.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}
   user=authenticated;notice();
   if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');const safeNext=safeLoginNext(nextParam);if(safeNext){location.assign(safeNext);return;}}
-  if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}
+  if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');
+    try{if(role==='student')window.EssayToolkit?.refreshReceiver?.();}catch{}}
   else await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});
 }
 // 교사 로그인: 로그인 카드가 그 자리에서 "로그인 중" 화면으로 바뀌고(login-leaf.js), 성공하면 3D 들판 전환(teacher-meadow.js).
