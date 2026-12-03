@@ -42,7 +42,7 @@ jobs:
           python -B -m unittest discover -s tests -p test_firebase_runtime_config.py -v
           python -B -m unittest discover -s tests -p test_prepare_online_release.py -v
       - name: Cloud UI and mini-game adapter contracts
-        run: node --test tests/test_firebase_cloud_ui.js tests/test_firebase_game_sharing_ui.js
+        run: node --test tests/test_firebase_cloud_ui.js tests/test_firebase_game_sharing_ui.js tests/test_student_home_rooms_request.js
       - name: Real demo Auth Firestore Storage Hosting checks
         run: python -B scripts/firebase_local.py test
       - name: Game gateway security
