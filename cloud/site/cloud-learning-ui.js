@@ -4,13 +4,13 @@
 // One request for the student's classes, shared by the home cards drawn in the same turn.
 // Only an in-flight request is shared; nothing is kept once it has settled.
 // A top-level function declaration of this classic script, so cloud-external-links-ui.js can call it too.
-let homeRoomsRequest=null;
 function studentHomeRooms() {
-  if(!homeRoomsRequest) {
-    const request=api('memberships'), clear=()=>{ if(homeRoomsRequest===request) homeRoomsRequest=null; };
-    homeRoomsRequest=request; request.then(clear,clear);
+  const shared=studentHomeRooms; // the pending request is kept on the function, so this adds one global name only
+  if(!shared.pending) {
+    const request=api('memberships'), clear=()=>{ if(shared.pending===request) shared.pending=null; };
+    shared.pending=request; request.then(clear,clear);
   }
-  return homeRoomsRequest;
+  return shared.pending;
 }
 const CloudLearningUI = (() => {
   const rawApi = api;
