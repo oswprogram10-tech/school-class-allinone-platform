@@ -777,36 +777,7 @@ class GameSharesMixin:
                 actor, share_id, share, share_ref, source_module_id)
             if pointer_result is not None:
                 return pointer_result
-        if not self.bucket:
-            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
-        archive_path = _shared_game_storage_prefix(share_id, package_hash) + "package.zip"
-        if share.get("archive_object") not in (None, archive_path):
-            raise IdentityError("공유 게임 스냅샷 경로가 기록과 다릅니다.", 409,
-                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
-        blob = self.bucket.blob(archive_path)
-        if not blob.exists():
-            raise IdentityError("공유 게임 스냅샷을 찾을 수 없습니다.", 409,
-                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
-        try:
-            blob.reload()
-            source_size = int(blob.size)
-            source_generation = int(blob.generation)
-            if source_size < 1 or source_generation < 1:
-                raise ValueError("missing snapshot metadata")
-            if source_size > SHARED_GAME_MAX_PACKAGE_BYTES:
-                raise IdentityError("공유 게임 스냅샷이 최대 허용치(50MB)를 초과했습니다.", 413,
-                                    "SHARED_GAME_PACKAGE_TOO_LARGE")
-            source_bytes = blob.download_as_bytes(if_generation_match=source_generation,
-                                                  raw_download=True)
-        except IdentityError:
-            raise
-        except Exception as exc:
-            raise IdentityError("공유 게임 스냅샷을 읽지 못했습니다.", 503,
-                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE") from exc
-        if (len(source_bytes) != source_size
-                or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
-            raise IdentityError("공유 게임 스냅샷이 게시 당시 해시와 다릅니다.", 409,
-                                "SHARED_GAME_PACKAGE_TAMPERED")
+        source_bytes = self._shared_archive_bytes(share, share_id, package_hash)
         source_submission = None
         if share.get("source_submission_id"):
             submission_id = _safe_id(share.get("source_submission_id"), "제출 ID")
@@ -822,21 +793,7 @@ class GameSharesMixin:
                                     "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
         else:
             assessment = self._assess_package_source(source_bytes)
-        inspection = assessment["inspection"]
-        manifest = inspection.get("manifest") or {}
-        runtime = _manifest_runtime(manifest)
-        entry_file = _share_path(runtime["entry_file"], "index.html")
-        if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
-                or runtime["type"] != "static"
-                or entry_file != share.get("entry_file")
-                or share.get("package_bytes") not in (None, len(source_bytes))
-                or share.get("file_count") not in (None, inspection.get("file_count"))
-                or share.get("unpacked_bytes") not in (None, inspection.get("unpacked_size"))
-                or share.get("content_hash") not in (None, assessment["content_hash"])
-                or (share.get("signature_status") == "verified"
-                    and assessment["signature_status"] != "verified")):
-            raise IdentityError("공유 게임 패키지가 게시 정보와 다릅니다.", 409,
-                                "SHARED_GAME_PACKAGE_MISMATCH")
+        manifest, entry_file = self._shared_install_manifest(share, assessment, source_bytes, source_module_id, version)
 
         publisher_id = _safe_id(share.get("owner_id"), "게시자 ID")
         local_id = _shared_install_id(actor["id"], publisher_id, source_module_id)
@@ -965,6 +922,59 @@ class GameSharesMixin:
             "status": "installed",
             "already_installed": bool(outcome.get("already_installed")),
         }
+
+    def _shared_archive_bytes(self, share, share_id, package_hash):
+        """Read the saved snapshot of a share and verify its size and hash."""
+        if not self.bucket:
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+        archive_path = _shared_game_storage_prefix(share_id, package_hash) + "package.zip"
+        if share.get("archive_object") not in (None, archive_path):
+            raise IdentityError("공유 게임 스냅샷 경로가 기록과 다릅니다.", 409,
+                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
+        blob = self.bucket.blob(archive_path)
+        if not blob.exists():
+            raise IdentityError("공유 게임 스냅샷을 찾을 수 없습니다.", 409,
+                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
+        try:
+            blob.reload()
+            source_size = int(blob.size)
+            source_generation = int(blob.generation)
+            if source_size < 1 or source_generation < 1:
+                raise ValueError("missing snapshot metadata")
+            if source_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                raise IdentityError("공유 게임 스냅샷이 최대 허용치(50MB)를 초과했습니다.", 413,
+                                    "SHARED_GAME_PACKAGE_TOO_LARGE")
+            source_bytes = blob.download_as_bytes(if_generation_match=source_generation,
+                                                  raw_download=True)
+        except IdentityError:
+            raise
+        except Exception as exc:
+            raise IdentityError("공유 게임 스냅샷을 읽지 못했습니다.", 503,
+                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE") from exc
+        if (len(source_bytes) != source_size
+                or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
+            raise IdentityError("공유 게임 스냅샷이 게시 당시 해시와 다릅니다.", 409,
+                                "SHARED_GAME_PACKAGE_TAMPERED")
+        return source_bytes
+
+    def _shared_install_manifest(self, share, assessment, source_bytes, source_module_id, version):
+        """Check the snapshot manifest against the share record."""
+        inspection = assessment["inspection"]
+        manifest = inspection.get("manifest") or {}
+        runtime = _manifest_runtime(manifest)
+        entry_file = _share_path(runtime["entry_file"], "index.html")
+        if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
+                or runtime["type"] != "static"
+                or entry_file != share.get("entry_file")
+                or share.get("package_bytes") not in (None, len(source_bytes))
+                or share.get("file_count") not in (None, inspection.get("file_count"))
+                or share.get("unpacked_bytes") not in (None, inspection.get("unpacked_size"))
+                or share.get("content_hash") not in (None, assessment["content_hash"])
+                or (share.get("signature_status") == "verified"
+                    and assessment["signature_status"] != "verified")):
+            raise IdentityError("공유 게임 패키지가 게시 정보와 다릅니다.", 409,
+                                "SHARED_GAME_PACKAGE_MISMATCH")
+        return manifest, entry_file
 
     def _installed_archive_content_hash(self, install_id, module_doc):
         """Read an existing immutable archive to compare legacy rows stably."""
