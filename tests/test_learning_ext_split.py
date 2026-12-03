@@ -16,12 +16,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SPLIT = (
     ("cloud/learning_ext_worksheet.py", "WorksheetAnnotationsMixin"),
+    ("cloud/learning_ext_video.py", "VideoActivitiesMixin"),
 )
 
 MOVED_METHODS = {
     "WorksheetAnnotationsMixin": (
         "_worksheet_context", "_annotation_row", "list_worksheet_annotations", "save_worksheet_annotation",
         "delete_worksheet_annotation",
+    ),
+    "VideoActivitiesMixin": (
+        "_video_link", "_video_seconds", "_normalize_video_prompts", "_video_prompts", "_video_class_role",
+        "_video_activity", "_video_summary", "_video_responses", "save_video_activity",
+        "list_video_activities", "get_video_activity_detail", "save_video_response",
     ),
 }
 
@@ -31,6 +37,14 @@ MOVED_NAMES = (
     ("WORKSHEET_VISIBILITIES", "cloud.learning_ext_worksheet", "WORKSHEET_VISIBILITIES"),
     ("WORKSHEET_ANNOTATION_MAX_BODY", "cloud.learning_ext_worksheet", "WORKSHEET_ANNOTATION_MAX_BODY"),
     ("WORKSHEET_ANNOTATION_MAX_PAGE", "cloud.learning_ext_worksheet", "WORKSHEET_ANNOTATION_MAX_PAGE"),
+    ("VIDEO_ACTIVITY_MAX_PROMPTS", "cloud.learning_ext_video", "VIDEO_ACTIVITY_MAX_PROMPTS"),
+    ("VIDEO_ACTIVITY_MAX_TITLE", "cloud.learning_ext_video", "VIDEO_ACTIVITY_MAX_TITLE"),
+    ("VIDEO_ACTIVITY_MAX_PROMPT", "cloud.learning_ext_video", "VIDEO_ACTIVITY_MAX_PROMPT"),
+    ("VIDEO_ACTIVITY_MAX_RESPONSE", "cloud.learning_ext_video", "VIDEO_ACTIVITY_MAX_RESPONSE"),
+    ("VIDEO_ACTIVITY_MAX_SECONDS", "cloud.learning_ext_video", "VIDEO_ACTIVITY_MAX_SECONDS"),
+    ("VIDEO_PROMPT_PREFIX", "cloud.learning_ext_video", "VIDEO_PROMPT_PREFIX"),
+    ("VIDEO_NOTICE", "cloud.learning_ext_video", "VIDEO_NOTICE"),
+    ("_created_at_sort_key", "cloud.learning_common", "created_at_sort_key"),
 )
 
 # LearningExtensionsService methods before the split (commit 51b55b56), in class order.
