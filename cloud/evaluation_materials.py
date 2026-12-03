@@ -674,7 +674,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
 
     def save_retention_policy(self, actor, payload):
         teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
+        self._teacher_uid(actor)
         class_id = _text(payload.get("class_id"), "학급 ID", 64)
         c_snap = self.db.collection("classes").document(class_id).get()
         if not c_snap.exists or c_snap.to_dict().get("owner_id") != teacher_id:
