@@ -72,8 +72,11 @@
 
   async function checkExistingSession() {
     try {
-      const session = await api('/api/session').catch(() => ({ valid: false }));
-      if (session && session.valid) {
+      // Ask the essay session: it is the one this page logs in and out with, and both the classroom-PC
+      // server and the online server answer it. (/api/session exists on the classroom PC only, and there it
+      // reports the class-code cookie, not this login.)
+      const session = await api('/api/essay/session').catch(() => null);
+      if (session && session.role === 'student') {
         // User logged in as student; show name if known
         $('identity').textContent = '학생';
         $('logout').hidden = false;
