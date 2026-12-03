@@ -7,6 +7,7 @@ from unittest import mock
 BACKUP_NOW_MODULES = (
     "cloud.backup_service",
     "cloud.backup_retention",
+    "cloud.backup_run_engine",
 )
 
 

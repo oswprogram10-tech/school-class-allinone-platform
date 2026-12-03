@@ -56,11 +56,13 @@ MOVED_NAMES = (
 # cloud.backup_service (that module imports them).
 SPLIT_MODULES = (
     "cloud/backup_retention.py",
+    "cloud/backup_run_engine.py",
 )
 
 # The mixins in BackupService.__mro__ order (between BackupService and object).
 SPLIT_MIXINS = (
     "BackupRetentionMixin",
+    "BackupRunEngineMixin",
 )
 
 # The methods of BackupService before the split (b68c0495) with their kinds, written out so that a
