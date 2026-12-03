@@ -465,7 +465,11 @@ class ClientCsvEncodingTests(unittest.TestCase):
         dashboard = (ROOT / "학생용_프로그램" / "essay-dashboard.js").read_text(encoding="utf-8")
         # weeklyCalendarView(parent) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
         weekly_calendar = (ROOT / "학생용_프로그램" / "essay-weekly-calendar.js").read_text(encoding="utf-8")
-        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar)
+        # problemView(parent) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+        problem_screen = (ROOT / "학생용_프로그램" / "essay-problem.js").read_text(encoding="utf-8")
+        # openAIAuthoringModal(...) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+        ai_authoring_screen = (ROOT / "학생용_프로그램" / "essay-ai-authoring.js").read_text(encoding="utf-8")
+        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar + problem_screen + ai_authoring_screen)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)

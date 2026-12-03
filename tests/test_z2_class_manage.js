@@ -27,7 +27,8 @@ class Node {
 
 function classViewSource() {
   const start = essay.indexOf('async function classView(parent) {');
-  const end = essay.indexOf('async function problemView(parent) {');
+  // End marker: the pointer comment essay.js keeps where problemView() was; the function moved to essay-problem.js (plan 5-3).
+  const end = essay.indexOf("// problemView(parent), the teacher's problem authoring screen, lives in essay-problem.js");
   assert.ok(start > 0 && end > start, 'classView source found');
   return essay.slice(start, end);
 }

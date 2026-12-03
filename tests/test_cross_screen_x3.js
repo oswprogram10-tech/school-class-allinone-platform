@@ -11,6 +11,10 @@ const essay = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay.j
 const dashboard = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-dashboard.js'), 'utf8').split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
 // weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
 const weeklyCalendar = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-weekly-calendar.js'), 'utf8').split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreen = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-problem.js'), 'utf8').split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
+// openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+const aiAuthoringScreen = fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-ai-authoring.js'), 'utf8').split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
 const launcher = fs.readFileSync(path.join(root, 'cloud', 'site', 'cloud-app-launcher-ui.js'), 'utf8');
 
 // Cut one top-level function out of essay.js by its start and the next line that closes it at column 0.
@@ -75,7 +79,7 @@ test('readiness card drops measurements and explains in plain words', () => {
   for (const bad of ['로그인 측정', '35명 동시 접속', 'p95', 'is-mono', '자가 보고', '자동 인증']) assert.ok(!body.includes(bad), bad);
   assert.ok(body.includes('처음 설정을 모두 마쳤습니다.'));
   assert.ok(dashboard.includes("card(parent,'처음 설정 남은 일','04 · 설정')"));
-  assert.ok(!(essay + dashboard + weeklyCalendar).includes("'운영 준비 상태'"));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen).includes("'운영 준비 상태'"));
   const note = dashboard.slice(dashboard.indexOf('dashboardNote(readinessCard'), dashboard.indexOf('const readinessBody'));
   assert.doesNotMatch(note, /35명|p95|동시 접속/);
 });
