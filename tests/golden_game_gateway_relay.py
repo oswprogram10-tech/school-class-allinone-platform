@@ -562,6 +562,11 @@ def run_step(runtime, step):
 
 def run_case(case_args):
     real_mime = real_mimetypes.MimeTypes(filenames=())
+    # The built-in table answers differently for ".js" across Python versions
+    # ("application/javascript" up to 3.11, "text/javascript" from 3.12), and
+    # the fixture was recorded with the newer answer. Pin it so the recorded
+    # values do not depend on the interpreter running the test.
+    real_mime.add_type("text/javascript", ".js")
     counter = {"token": 0, "mono": 5000.0}
 
     def token_urlsafe(size):
