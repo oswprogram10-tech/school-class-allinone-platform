@@ -26,6 +26,7 @@ TEACHER_FILES = [
     APP / 'essay-dashboard.js',
     APP / 'essay-weekly-calendar.js',
     APP / 'essay-problem.js',
+    APP / 'essay-ai-authoring.js',
     CLOUD / 'cloud-backup-ui.js',
     CLOUD / 'cloud-learning-ui.js',
     CLOUD / 'cloud-class-academic-ui.js',
