@@ -92,7 +92,7 @@ class SdkBridgeBase(ProductTestBase):
         patch.start()
         self.addCleanup(patch.stop)
         self.clock = {"now": T0}
-        clock = mock.patch.object(gs, "_sdk_utcnow", lambda: self.clock["now"])
+        clock = patch_game_global("_sdk_utcnow", lambda: self.clock["now"])
         clock.start()
         self.addCleanup(clock.stop)
         self.db.collection("classMemberships").document(f"{CLASS_B}__s_other").set({"active": True})
