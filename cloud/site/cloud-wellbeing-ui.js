@@ -41,7 +41,6 @@
   const emotionOptions = () => Object.entries(EMOJI_OK);
   const safeList = value => Array.isArray(value) ? value : [];
   const when = value => value ? new Date(value).toLocaleString('ko-KR') : '—';
-  const dateText = value => value || '—';
   const studentRooms = async () => {
     const rows = await api('memberships');
     return Array.isArray(rows) ? rows.filter(row => row && row.id) : [];

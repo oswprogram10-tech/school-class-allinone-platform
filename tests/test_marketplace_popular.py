@@ -547,7 +547,7 @@ class PopularSearchTests(PopularBase):
             self.assertRegex(cursor, r"^p:[0-9]+$")
         self.assertEqual(seen, ids)
         # A page size of 10 holds all five; check real paging with a 2-item window.
-        with mock.patch("cloud.marketplace.PAGE_SIZES", (2, 10)):
+        with mock.patch("cloud.marketplace_search.PAGE_SIZES", (2, 10)):
             first = self.market.search(TEACHER_B, {"sort": ["popular"], "page_size": ["2"]})
             self.assertEqual([i["id"] for i in first["items"]], ids[:2])
             self.assertEqual(first["next_cursor"], "p:2")

@@ -6,7 +6,6 @@ import re
 import urllib.error
 import urllib.request
 import uuid
-from pathlib import Path
 try:
     from .essay_features import stamp
     from .essay_secrets import SecretStore

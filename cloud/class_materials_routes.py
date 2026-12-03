@@ -3,7 +3,6 @@
 Provides authenticated chunked upload/download, search, detail, review and withdrawal.
 Never exposes internal storage buckets or paths to clients.
 """
-import json
 import base64
 import logging
 from urllib.parse import parse_qs, quote as _header_quote, urlsplit
@@ -18,7 +17,6 @@ def dispatch_class_materials_route(handler, path, *, settings, identity_provider
         return False
 
     action = path.removeprefix("/api/class-materials/").strip("/")
-    parts = action.split("/") if action else []
 
     is_get = handler.command in {"GET", "HEAD"}
     is_post = handler.command == "POST"
