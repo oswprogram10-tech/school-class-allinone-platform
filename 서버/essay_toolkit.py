@@ -20,7 +20,6 @@ Lifetime / retention:
 - Picker state (excluded ids + last pick) is ephemeral convenience state.
 """
 import json
-import uuid
 from datetime import datetime, timezone, timedelta
 
 try:
