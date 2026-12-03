@@ -79,6 +79,34 @@ class GameReportMixin:
             return entry
 
         # 1. Participation / connection record (never a play or result claim).
+        self._report_participation(class_id, roster, game_entry)
+
+        # 2. Server-validated answers for the built-in static question mini-games.
+        # Older/device-reported score events remain in the self-report section below.
+        self._report_activity_logs(class_id, roster, game_entry)
+
+        # 3. Server-graded question-game results, only from finished sessions.
+        self._report_content_results(class_id, roster, game_entry)
+
+        # 4. Classification, provenance notes, and stable ordering.
+        self._report_classify(games)
+
+        return {
+            "class_id": class_id,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "games": sorted(games.values(), key=lambda entry: (entry["title"], entry["game_id"])),
+            "scope_note": (
+                "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 "
+                "반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 "
+                "별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 "
+                "학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 "
+                "합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. "
+                "게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+            ),
+        }
+
+    def _report_participation(self, class_id, roster, game_entry):
+        """Fill participation and SDK result sections from the class's game rooms."""
         rooms = self.db.collection("gameRooms").where("class_id", "==", class_id).stream()
         for snap in rooms:
             data = snap.to_dict() or {}
@@ -134,8 +162,8 @@ class GameReportMixin:
                     "students": sdk_rows,
                 }
 
-        # 2. Server-validated answers for the built-in static question mini-games.
-        # Older/device-reported score events remain in the self-report section below.
+    def _report_activity_logs(self, class_id, roster, game_entry):
+        """Fill activity and server-checked mini-game answer sections from activity logs."""
         verified_minigame = {}
         activity = {}
         logs = self.db.collection("gameActivityLogs").where("class_id", "==", class_id).stream()
@@ -214,7 +242,8 @@ class GameReportMixin:
                 "students": record["students"],
             }
 
-        # 3. Server-graded question-game results, only from finished sessions.
+    def _report_content_results(self, class_id, roster, game_entry):
+        """Fill server-graded question-game results from finished content sessions."""
         sessions = {}
         session_docs = self.db.collection("gameContentSessions").where("class_id", "==", class_id).stream()
         for snap in session_docs:
@@ -311,7 +340,8 @@ class GameReportMixin:
                     "students": rows,
                 }
 
-        # 4. Classification, provenance notes, and stable ordering.
+    def _report_classify(self, games):
+        """Set sources, record kind and provenance notes on each collected game entry."""
         for entry in games.values():
             sources = []
             if entry["content_results"]:
@@ -360,17 +390,3 @@ class GameReportMixin:
                     "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다.")
             if entry["participation"] and not entry["content_results"] and not entry["activity"] and not entry["sdk_results"]:
                 entry["notes"].append("게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다.")
-
-        return {
-            "class_id": class_id,
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "games": sorted(games.values(), key=lambda entry: (entry["title"], entry["game_id"])),
-            "scope_note": (
-                "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 "
-                "반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 "
-                "별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 "
-                "학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 "
-                "합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. "
-                "게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
-            ),
-        }
