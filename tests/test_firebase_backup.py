@@ -24,6 +24,7 @@ from cloud.backup_oidc import verify_scheduler_request  # noqa: E402
 from cloud.backup_routes import dispatch_backup_route  # noqa: E402
 from cloud.backup_service import BackupService, validate_restore_target  # noqa: E402
 from cloud import backup_service as BS  # noqa: E402
+from cloud import backup_plan as BP  # noqa: E402
 from cloud.identity import IdentityError, _email_key  # noqa: E402
 
 NOW = datetime(2026, 10, 17, 12, 0, 0, tzinfo=timezone.utc)
@@ -1101,12 +1102,12 @@ class EngineTests(unittest.TestCase):
                 {"app_user_id": student_id, "role": "student", "active": True})
             self.db.collection("classMemberships").document("c1__%s" % student_id).set(
                 {"class_id": "c1", "student_id": student_id})
-        with mock.patch.object(BS, "MAX_IDS_PER_SET", 3):
+        with mock.patch.object(BP, "MAX_IDS_PER_SET", 3):
             with self.assertRaises(IdentityError) as ctx:
                 self.service.create_backup(self.actor, {"idempotency_key": "boundary-too-many",
                                                          "deadline_seconds": 55})
             self.assertEqual(ctx.exception.code, "BACKUP_TOO_LARGE")
-        with mock.patch.object(BS, "MAX_IDS_PER_SET", 4):
+        with mock.patch.object(BP, "MAX_IDS_PER_SET", 4):
             result = self.service.create_backup(self.actor, {"idempotency_key": "boundary-ok",
                                                               "deadline_seconds": 55})
         self.assertEqual(result["status"], "complete")
