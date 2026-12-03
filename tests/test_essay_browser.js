@@ -80,6 +80,8 @@ function harness(saveRequest,readRequest,role='student',leadingButton=false) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-problem.js'),'utf8'),context);
   // Then essay-ai-authoring.js (openAIAuthoringModal()), as in the bundle (plan 5-3).
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-ai-authoring.js'),'utf8'),context);
+  // Then essay-student-answer.js (studentAnswer()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-student-answer.js'),'utf8'),context);
   return {context,elements,intervals,timeouts,durations};
 }
 

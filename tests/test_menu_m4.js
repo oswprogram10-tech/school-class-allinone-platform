@@ -18,6 +18,8 @@ const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
 const problemScreen = read('학생용_프로그램/essay-problem.js');
 // openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
 const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
 const extra = read('학생용_프로그램/essay-extra.js');
 const css = read('학생용_프로그램/essay.css');
 
@@ -367,7 +369,7 @@ test('calendar and action list: notices open 알림장, general task items open 
   assert.match(weeklyCalendar, /kind:'task-due'[\s\S]{0,400}open:role === 'teacher' \? \(\) => openAssignmentTab\('general'\)/);
   assert.match(weeklyCalendar, /kind:'announcement'[\s\S]{0,400}open:role === 'teacher' \? \(\) => render\('notices'\)/);
   assert.match(dashboard, /category==='general'\)\{[\s\S]{0,200}return openAssignmentTab\('general'\);/);
-  assert.ok(!/render\('tasks'\)/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen), 'no teacher path opens the old tasks screen by name');
+  assert.ok(!/render\('tasks'\)/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen), 'no teacher path opens the old tasks screen by name');
 });
 
 // ---- 10. students untouched ---------------------------------------------------------------

@@ -20,6 +20,8 @@ const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
 const problemScreen = read('학생용_프로그램/essay-problem.js');
 // openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
 const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
 const lanFoundation = read('학생용_프로그램/essay-foundation.js');
 const cloudLearning = read('cloud/site/cloud-learning-ui.js');
 
@@ -147,10 +149,10 @@ test('menu: no 공동 교사 item; the screen name coteachers opens 학생 명�
   assert.ok(!context.layout.class.includes('coteachers'));
   assert.ok(!context.layout.class.includes('foundation'));
   assert.match(essay, /coteachers:\['우리 반','학생 명단·로그인'\]/);
-  assert.ok(!/foundation:\['우리 반'/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen));
+  assert.ok(!/foundation:\['우리 반'/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen));
   assert.match(essay, /coteachers:parent=>\{classManageRequest='coteachers';return classView\(parent\);\}/);
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen).includes('coteacherView'));
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen).includes('공동 교사·수업 기록'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen).includes('coteacherView'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen).includes('공동 교사·수업 기록'));
 });
 
 test('lesson section (LAN and online) no longer carries the grant form', async () => {

@@ -469,7 +469,9 @@ class ClientCsvEncodingTests(unittest.TestCase):
         problem_screen = (ROOT / "학생용_프로그램" / "essay-problem.js").read_text(encoding="utf-8")
         # openAIAuthoringModal(...) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
         ai_authoring_screen = (ROOT / "학생용_프로그램" / "essay-ai-authoring.js").read_text(encoding="utf-8")
-        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar + problem_screen + ai_authoring_screen)
+        # studentAnswer(parent, id, options) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+        student_answer_screen = (ROOT / "학생용_프로그램" / "essay-student-answer.js").read_text(encoding="utf-8")
+        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar + problem_screen + ai_authoring_screen + student_answer_screen)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)

@@ -103,6 +103,8 @@ function harness(role='teacher',opts=false) {
   run(fs.readFileSync(path.join(root,'학생용_프로그램/essay-weekly-calendar.js'),'utf8'));
   // Then essay-problem.js (problemView()), as in the bundle (plan 5-3).
   run(fs.readFileSync(path.join(root,'학생용_프로그램/essay-problem.js'),'utf8'));
+  // Then essay-student-answer.js (studentAnswer()), as in the bundle (plan 5-3).
+  run(fs.readFileSync(path.join(root,'학생용_프로그램/essay-student-answer.js'),'utf8'));
   for(const name of ['essay-extra.js','essay-foundation.js','essay-curriculum.js','essay-stage2.js','essay-stage3.js','essay-stage4.js']) {
     let source=fs.readFileSync(path.join(root,'학생용_프로그램',name),'utf8');
     // The prepare script already applies these two substitutions in its bundle.
