@@ -9,12 +9,10 @@ Implements Step 1A requirements with separate collections:
 Provides strict class and student isolation, idempotency on student actions,
 optimistic concurrency revision checks, and full audit logging.
 """
-import copy
-import json
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError
 
 
 def _task_uuid():
@@ -55,6 +53,15 @@ def _parse_iso_date(value):
         raise IdentityError("시간대가 포함된 날짜가 필요합니다.", 400, "INVALID_REQUEST")
 
 
+def _student_sort_key(x):
+    """학생 번호, 이름 순 정렬 키."""
+    try:
+        num = int(x.get("student_number") or 9999)
+    except ValueError:
+        num = 9999
+    return (num, str(x.get("student_name") or ""))
+
+
 class TasksAnnouncementsService:
     """Manages General Tasks (일반 과제) and Announcements (알림장) in Cloud Firestore."""
 
@@ -72,6 +79,15 @@ class TasksAnnouncementsService:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         uid = (teacher_doc.to_dict() or {}).get("uid") or actor["id"]
         return self.identity.authorize_teacher_class(uid, class_id, action=action)
+
+    def _check_task_teacher(self, actor, task_id, action):
+        """Load a general task (404 if missing) and require teacher access to its class."""
+        task_ref = self.db.collection("generalTasks").document(task_id)
+        task_snap = task_ref.get()
+        if not task_snap.exists:
+            raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
+        task = task_snap.to_dict() or {}
+        self._teacher_check(actor, task.get("class_id"), action)
 
     def _student_check(self, actor, class_id=None):
         if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
@@ -386,14 +402,7 @@ class TasksAnnouncementsService:
             rec["student_number"] = mem_data.get("number", "")
             records.append(rec)
 
-        def sort_key(x):
-            try:
-                num = int(x.get("student_number") or 9999)
-            except ValueError:
-                num = 9999
-            return (num, str(x.get("student_name") or ""))
-
-        records.sort(key=sort_key)
+        records.sort(key=_student_sort_key)
         return {
             "task": {
                 "id": task["id"],
@@ -527,12 +536,7 @@ class TasksAnnouncementsService:
         if not task_id or not student_id:
             raise IdentityError("과제 및 학생 식별자를 확인해 주세요.", 400, "INVALID_REQUEST")
 
-        task_ref = self.db.collection("generalTasks").document(task_id)
-        task_snap = task_ref.get()
-        if not task_snap.exists:
-            raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
-        task = task_snap.to_dict() or {}
-        self._teacher_check(actor, task.get("class_id"), "grade")
+        self._check_task_teacher(actor, task_id, "grade")
 
         record_id = f"{task_id}__{student_id}"
         rec_ref = self.db.collection("generalTaskRecords").document(record_id)
@@ -590,12 +594,7 @@ class TasksAnnouncementsService:
         if not task_id or not student_id:
             raise IdentityError("과제 및 학생 식별자를 확인해 주세요.", 400, "INVALID_REQUEST")
 
-        task_ref = self.db.collection("generalTasks").document(task_id)
-        task_snap = task_ref.get()
-        if not task_snap.exists:
-            raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
-        task = task_snap.to_dict() or {}
-        self._teacher_check(actor, task.get("class_id"), "grade")
+        self._check_task_teacher(actor, task_id, "grade")
 
         record_id = f"{task_id}__{student_id}"
         rec_ref = self.db.collection("generalTaskRecords").document(record_id)
@@ -656,12 +655,7 @@ class TasksAnnouncementsService:
         if target_status not in {"exempted", "cancelled"}:
             raise IdentityError("면제 또는 취소 상태를 지정해 주세요.", 400, "INVALID_REQUEST")
 
-        task_ref = self.db.collection("generalTasks").document(task_id)
-        task_snap = task_ref.get()
-        if not task_snap.exists:
-            raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
-        task = task_snap.to_dict() or {}
-        self._teacher_check(actor, task.get("class_id"), "assign")
+        self._check_task_teacher(actor, task_id, "assign")
 
         record_id = f"{task_id}__{student_id}"
         rec_ref = self.db.collection("generalTaskRecords").document(record_id)
@@ -713,12 +707,7 @@ class TasksAnnouncementsService:
         if target_status not in {"completed", "needs_revision", "assigned"}:
             raise IdentityError("재개할 상태를 확인해 주세요.", 400, "INVALID_REQUEST")
 
-        task_ref = self.db.collection("generalTasks").document(task_id)
-        task_snap = task_ref.get()
-        if not task_snap.exists:
-            raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
-        task = task_snap.to_dict() or {}
-        self._teacher_check(actor, task.get("class_id"), "grade")
+        self._check_task_teacher(actor, task_id, "grade")
 
         record_id = f"{task_id}__{student_id}"
         rec_ref = self.db.collection("generalTaskRecords").document(record_id)
@@ -998,14 +987,7 @@ class TasksAnnouncementsService:
                 "is_current_version": ack_v == ann.get("version", 1),
             })
 
-        def sort_key(x):
-            try:
-                num = int(x.get("student_number") or 9999)
-            except ValueError:
-                num = 9999
-            return (num, str(x.get("student_name") or ""))
-
-        reads.sort(key=sort_key)
+        reads.sort(key=_student_sort_key)
         return {
             "announcement": {
                 "id": ann["id"],
