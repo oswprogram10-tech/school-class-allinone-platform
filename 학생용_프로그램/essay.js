@@ -1903,8 +1903,18 @@ function localDate(value) { return value?new Date(value).toISOString():null; }
 const withProblemTitles = rows => Array.isArray(rows)
   ? rows.map(a => a && !a.title && a.problem_title ? {...a, title:a.problem_title} : a)
   : rows;
+// Assignment list asked for at page load, in parallel with the session check; start() uses it once.
+let bootAssignments=null;
 async function refresh() {
-  if(role!=='teacher') { assignments = withProblemTitles(await api('assignments')); return; }
+  if(role!=='teacher') {
+    // Use the list asked for at page load once; if that request failed, ask again as before.
+    const early=bootAssignments; bootAssignments=null;
+    const got=early?await early:null;
+    if(got&&!got.error) { assignments = withProblemTitles(got.rows); return; }
+    // api() already handled that failure as "signed out" (login screen shown), as the one request did before.
+    if(got&&got.error.noticeShown) throw got.error;
+    assignments = withProblemTitles(await api('assignments')); return;
+  }
   // The three lists do not depend on each other: ask together, assign only once all three answered.
   const [assignmentRows,classRows,problemRows] = await Promise.all([api('assignments'),api('classes'),api('problems')]);
   assignments = withProblemTitles(assignmentRows);
@@ -3366,6 +3376,7 @@ function safeLoginNext(value){
   return /^\/marketplace\.html([?#].*)?$/.test(value)||/^\/api\/oidc\/authorize\?[^#]*$/.test(value)?value:null;
 }
 async function acceptLogin(authenticated,begun){
+  bootAssignments=null; // a list asked for before this login may belong to whoever was signed in then
   if(resumeSession&&user&&user.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}
   user=authenticated;notice();
   if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');const safeNext=safeLoginNext(nextParam);if(safeNext){location.assign(safeNext);return;}}
@@ -3431,7 +3442,11 @@ for(const id of ['login-form','register-form','recovery-form']){
 }
 initPictureLogin();
 try{initStudentLoginHelpers();}catch{}
-api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeadow!=='undefined')TeacherMeadow.prepareBackground?.();await start();}).catch(async e=>{
+// Ask for the student assignment list now, in parallel with the session check; both are cookie-authenticated reads.
+if(role==='student')bootAssignments=api('assignments').then(rows=>({rows}),error=>({error}));
+api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeadow!=='undefined')TeacherMeadow.prepareBackground?.();try{await start();}finally{bootAssignments=null;}}).catch(async e=>{
+  // Drop the early list so a later login (maybe another account) never sees it.
+  bootAssignments=null;
   if(role==='student'&&typeof EssayOffline!=='undefined'&&e.status!==401){
     try{
       const resumed=await EssayOffline.resumeOffline();
