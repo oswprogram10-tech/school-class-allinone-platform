@@ -3,7 +3,6 @@
 Provides authenticated chunked upload/download, search, detail, review and withdrawal.
 Never exposes internal storage buckets or paths to clients.
 """
-import json
 import base64
 import logging
 from urllib.parse import parse_qs, quote as _header_quote, urlsplit

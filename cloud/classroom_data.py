@@ -13,7 +13,7 @@ import re
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _timestamp, grant_is_active
+from .identity import IdentityError, grant_is_active
 
 
 CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game", "vote"]
