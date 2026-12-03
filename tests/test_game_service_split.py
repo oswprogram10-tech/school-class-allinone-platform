@@ -63,6 +63,7 @@ SPLIT_MODULES = (
     ("cloud/game_service_status.py", "GameStatusMixin"),
     ("cloud/game_service_report.py", "GameReportMixin"),
     ("cloud/game_service_rooms.py", "GameRoomsMixin"),
+    ("cloud/game_service_sdk.py", "GameSdkMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
@@ -127,6 +128,7 @@ SERVICE_METHOD_KINDS = {
 # methods that read them.
 PATCHED_GLOBAL_READERS = {
     "check_rate_limit": ("join_room",),
+    "_sdk_utcnow": ("check_sdk_pair", "save_sdk_progress", "save_sdk_result"),
 }
 
 
@@ -234,6 +236,28 @@ class GameServicePatchHelperTests(unittest.TestCase):
                 for method in readers:
                     with self.subTest(name=name, method=method):
                         self.assertIs(getattr(GameService, method).__globals__[name], fake)
+
+    def test_patch_helper_start_and_stop(self):
+        try:
+            from game_service_patch import patch_game_global
+        except ImportError:
+            from tests.game_service_patch import patch_game_global
+        from cloud.game_service import GameService
+        for name, readers in PATCHED_GLOBAL_READERS.items():
+            originals = {method: getattr(GameService, method).__globals__[name] for method in readers}
+            fake = object()
+            patcher = patch_game_global(name, fake)
+            self.assertIs(patcher.start(), fake)
+            try:
+                for method in readers:
+                    with self.subTest(name=name, method=method, state="started"):
+                        self.assertIs(getattr(GameService, method).__globals__[name], fake)
+            finally:
+                patcher.stop()
+            patcher.stop()  # a second stop is harmless
+            for method in readers:
+                with self.subTest(name=name, method=method, state="stopped"):
+                    self.assertIs(getattr(GameService, method).__globals__[name], originals[method])
 
 
 if __name__ == "__main__":
