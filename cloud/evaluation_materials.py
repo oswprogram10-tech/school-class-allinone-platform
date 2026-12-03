@@ -844,7 +844,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                             "assignment_title": prob_title,
                             "saved_at": saved_at,
                         })
-                        distinct_answers.add(v.get("answer_id"))
+                        # Same rule as the deletion: a version without an answer id links no answer.
+                        if v.get("answer_id"):
+                            distinct_answers.add(v["answer_id"])
 
         # Find linked gradings and deliberations
         grading_ids = set()
@@ -887,7 +889,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             surviving_v = [v for v in self.db.collection("answerVersions").where("answer_id", "==", ans_id).stream()
                            if v.id not in v_ids]
             if not surviving_v:
-                orphaned_answers.add(ans_id)
+                # Same rule as the deletion: only an existing answer document is a target.
+                if self.db.collection("answers").document(ans_id).get().exists:
+                    orphaned_answers.add(ans_id)
 
         # AI authoring jobs explicitly linked to this class follow its approved
         # retention period. Unlinked teacher drafts remain owner-managed.
