@@ -1,0 +1,7965 @@
+{
+"note": "Recorded from dispatch_inquiry_route before the 4-5 split. Do not regenerate from split code.",
+"args_sha256": "16f8b7900cd109f78aa3ff4ddcaa1b4369af73652b57aceddcbf6742ade653bc",
+"bodies": [
+"{\"from\": \"join_activity_by_code\"}",
+"{\"activities\": [{\"from\": \"list_student_activities\"}]}",
+"{\"from\": \"list_teacher_classes\"}",
+"{\"from\": \"list_class_students\"}",
+"{\"from\": \"get_available_resources\"}",
+"{\"from\": \"list_activities\"}",
+"{\"from\": \"get_activity\"}",
+"{\"from\": \"get_group_workspace\"}",
+"{\"from\": \"get_activity_summary\"}",
+"{\"from\": \"get_group_history\"}",
+"{\"from\": \"verify_game_launch\"}",
+"{\"files\": [{\"from\": \"list_group_files\"}]}",
+"{\"from\": \"get_group_file_slides\"}",
+"{\"from\": \"get_personal_summary\"}",
+"{\"from\": \"save_personal_summary\"}",
+"{\"from\": \"check_final_submission_gate\"}",
+"{\"events\": [{\"from\": \"list_process_events\"}]}",
+"{\"from\": \"upload_group_file\"}",
+"{\"from\": \"delete_group_file\"}",
+"{\"from\": \"create_activity\"}",
+"{\"from\": \"update_activity\"}",
+"{\"from\": \"set_activity_status\"}",
+"{\"from\": \"set_activity_stage\"}",
+"{\"from\": \"clone_activity\"}",
+"{\"from\": \"delete_activity\"}",
+"{\"from\": \"auto_assign_groups\"}",
+"{\"from\": \"manual_assign_groups\"}",
+"{\"from\": \"rotate_group_roles\"}",
+"{\"from\": \"restore_group_snapshot\"}",
+"{\"from\": \"sync_shared_notes\"}",
+"{\"from\": \"add_idea_card\"}",
+"{\"from\": \"update_group_reflection\"}",
+"{\"from\": \"submit_exit_ticket\"}",
+"{\"from\": \"save_teacher_note\"}",
+"{\"from\": \"configure_jigsaw_topics\"}",
+"{\"from\": \"assign_jigsaw_groups\"}",
+"{\"from\": \"set_jigsaw_stage\"}",
+"{\"from\": \"report_jigsaw_explanation\"}",
+"{\"from\": \"confirm_jigsaw_explanation\"}",
+"{\"from\": \"set_student_jigsaw_exemption\"}",
+"{\"from\": \"submit_final_jigsaw\"}",
+"{\"conflict\": true, \"from\": \"sync_shared_notes\"}",
+"{\"code\": \"ORIGIN_REJECTED\", \"error\": \"허용된 웹 주소에서만 요청할 수 있습니다.\"}",
+"{\"code\": \"REQUEST_TOO_LARGE\", \"error\": \"파일 크기가 허용 범위(20MB)를 초과했습니다.\"}"
+],
+"outcomes": [
+[
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C')",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> ''",
+"identity.session('')",
+"identity_error IdentityError status=401 code='AUTH_REQUIRED' message='로그인이 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"return False"
+],
+[
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.list_student_activities(actor:s_syn_1)",
+"send_json 200 body#1 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_student_activities(actor:t_syn_1)",
+"send_json 200 body#1 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.list_student_activities(actor:t_syn_2)",
+"send_json 200 body#1 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.list_student_activities(actor:a_syn_1)",
+"send_json 200 body#1 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.list_teacher_classes(actor:s_syn_1)",
+"send_json 200 body#2 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_teacher_classes(actor:t_syn_1)",
+"send_json 200 body#2 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.list_teacher_classes(actor:t_syn_2)",
+"send_json 200 body#2 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.list_teacher_classes(actor:a_syn_1)",
+"send_json 200 body#2 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.list_class_students(actor:s_syn_1, 'c_syn_1')",
+"send_json 200 body#3 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_class_students(actor:t_syn_1, 'c_syn_1')",
+"send_json 200 body#3 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.list_class_students(actor:t_syn_2, 'c_syn_1')",
+"send_json 200 body#3 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.list_class_students(actor:a_syn_1, 'c_syn_1')",
+"send_json 200 body#3 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_available_resources(actor:s_syn_1)",
+"send_json 200 body#4 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_available_resources(actor:t_syn_1)",
+"send_json 200 body#4 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_available_resources(actor:t_syn_2)",
+"send_json 200 body#4 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_available_resources(actor:a_syn_1)",
+"send_json 200 body#4 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.list_activities(actor:s_syn_1, 'c_syn_1')",
+"send_json 200 body#5 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_activities(actor:t_syn_1, 'c_syn_1')",
+"send_json 200 body#5 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.list_activities(actor:t_syn_2, 'c_syn_1')",
+"send_json 200 body#5 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.list_activities(actor:a_syn_1, 'c_syn_1')",
+"send_json 200 body#5 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_activity(actor:s_syn_1, 'act_syn_1')",
+"send_json 200 body#6 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_activity(actor:t_syn_1, 'act_syn_1')",
+"send_json 200 body#6 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_activity(actor:t_syn_2, 'act_syn_1')",
+"send_json 200 body#6 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_activity(actor:a_syn_1, 'act_syn_1')",
+"send_json 200 body#6 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_group_workspace(actor:s_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#7 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_workspace(actor:t_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#7 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_group_workspace(actor:t_syn_2, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#7 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_group_workspace(actor:a_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#7 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_activity_summary(actor:s_syn_1, 'act_syn_1')",
+"send_json 200 body#8 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_activity_summary(actor:t_syn_1, 'act_syn_1')",
+"send_json 200 body#8 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_activity_summary(actor:t_syn_2, 'act_syn_1')",
+"send_json 200 body#8 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_activity_summary(actor:a_syn_1, 'act_syn_1')",
+"send_json 200 body#8 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_group_history(actor:s_syn_1, 'act_syn_1')",
+"send_json 200 body#9 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_history(actor:t_syn_1, 'act_syn_1')",
+"send_json 200 body#9 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_group_history(actor:t_syn_2, 'act_syn_1')",
+"send_json 200 body#9 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_group_history(actor:a_syn_1, 'act_syn_1')",
+"send_json 200 body#9 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.verify_game_launch(actor:s_syn_1, 'act_syn_1', 'game_syn_1')",
+"send_json 200 body#10 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.verify_game_launch(actor:t_syn_1, 'act_syn_1', 'game_syn_1')",
+"send_json 200 body#10 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.verify_game_launch(actor:t_syn_2, 'act_syn_1', 'game_syn_1')",
+"send_json 200 body#10 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.verify_game_launch(actor:a_syn_1, 'act_syn_1', 'game_syn_1')",
+"send_json 200 body#10 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.list_group_files(actor:s_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#11 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_group_files(actor:t_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#11 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.list_group_files(actor:t_syn_2, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#11 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.list_group_files(actor:a_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#11 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_group_file_slides(actor:s_syn_1, 'f_syn_1')",
+"send_json 200 body#12 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_file_slides(actor:t_syn_1, 'f_syn_1')",
+"send_json 200 body#12 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_group_file_slides(actor:t_syn_2, 'f_syn_1')",
+"send_json 200 body#12 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_group_file_slides(actor:a_syn_1, 'f_syn_1')",
+"send_json 200 body#12 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_group_file(actor:s_syn_1, 'f_syn_1')",
+"reply 200 bytes:23:02ac631188289f21 type='application/pdf' headers=[['Content-Disposition', \"attachment; filename*=UTF-8''%ED%83%90%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20%28%EC%B5%9C%EC%A2%85%29.pdf\"], ['Content-Security-Policy', \"default-src 'none'; sandbox\"], ['Cache-Control', 'private, no-store'], ['X-Content-Type-Options', 'nosniff']]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_file(actor:t_syn_1, 'f_syn_1')",
+"reply 200 bytes:23:02ac631188289f21 type='application/pdf' headers=[['Content-Disposition', \"attachment; filename*=UTF-8''%ED%83%90%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20%28%EC%B5%9C%EC%A2%85%29.pdf\"], ['Content-Security-Policy', \"default-src 'none'; sandbox\"], ['Cache-Control', 'private, no-store'], ['X-Content-Type-Options', 'nosniff']]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_group_file(actor:t_syn_2, 'f_syn_1')",
+"reply 200 bytes:23:02ac631188289f21 type='application/pdf' headers=[['Content-Disposition', \"attachment; filename*=UTF-8''%ED%83%90%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20%28%EC%B5%9C%EC%A2%85%29.pdf\"], ['Content-Security-Policy', \"default-src 'none'; sandbox\"], ['Cache-Control', 'private, no-store'], ['X-Content-Type-Options', 'nosniff']]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_group_file(actor:a_syn_1, 'f_syn_1')",
+"reply 200 bytes:23:02ac631188289f21 type='application/pdf' headers=[['Content-Disposition', \"attachment; filename*=UTF-8''%ED%83%90%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20%28%EC%B5%9C%EC%A2%85%29.pdf\"], ['Content-Security-Policy', \"default-src 'none'; sandbox\"], ['Cache-Control', 'private, no-store'], ['X-Content-Type-Options', 'nosniff']]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_personal_summary(actor:s_syn_1, 'act_syn_1', 's_syn_9')",
+"send_json 200 body#13 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_personal_summary(actor:t_syn_1, 'act_syn_1', 's_syn_9')",
+"send_json 200 body#13 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.get_personal_summary(actor:t_syn_2, 'act_syn_1', 's_syn_9')",
+"send_json 200 body#13 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.get_personal_summary(actor:a_syn_1, 'act_syn_1', 's_syn_9')",
+"send_json 200 body#13 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_personal_summary(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#14 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_personal_summary(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#14 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_personal_summary(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#14 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_personal_summary(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#14 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.check_final_submission_gate(actor:s_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#15 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.check_final_submission_gate(actor:t_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#15 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.check_final_submission_gate(actor:t_syn_2, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#15 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.check_final_submission_gate(actor:a_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#15 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.list_process_events(actor:s_syn_1, 'act_syn_1', 'g_syn_1', 's_syn_9')",
+"send_json 200 body#16 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_process_events(actor:t_syn_1, 'act_syn_1', 'g_syn_1', 's_syn_9')",
+"send_json 200 body#16 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.list_process_events(actor:t_syn_2, 'act_syn_1', 'g_syn_1', 's_syn_9')",
+"send_json 200 body#16 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.list_process_events(actor:a_syn_1, 'act_syn_1', 'g_syn_1', 's_syn_9')",
+"send_json 200 body#16 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"return False"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"return False"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-student'",
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', 's_syn_1')",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-teacher'",
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-other_teacher'",
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-admin'",
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='512'",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='512'",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:t_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='512'",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:t_syn_2, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='512'",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:a_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"svc.delete_group_file(actor:s_syn_1, 'f_syn_1')",
+"send_json 200 body#18 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"svc.delete_group_file(actor:t_syn_1, 'f_syn_1')",
+"send_json 200 body#18 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"svc.delete_group_file(actor:t_syn_2, 'f_syn_1')",
+"send_json 200 body#18 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"svc.delete_group_file(actor:a_syn_1, 'f_syn_1')",
+"send_json 200 body#18 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:s_syn_1, PAYLOAD)",
+"send_json 201 body#19 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:t_syn_1, PAYLOAD)",
+"send_json 201 body#19 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:t_syn_2, PAYLOAD)",
+"send_json 201 body#19 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:a_syn_1, PAYLOAD)",
+"send_json 201 body#19 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_activity(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#20 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_activity(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#20 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_activity(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#20 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_activity(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#20 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_status(actor:s_syn_1, 'act_syn_1', 'running')",
+"send_json 200 body#21 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_status(actor:t_syn_1, 'act_syn_1', 'running')",
+"send_json 200 body#21 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_status(actor:t_syn_2, 'act_syn_1', 'running')",
+"send_json 200 body#21 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_status(actor:a_syn_1, 'act_syn_1', 'running')",
+"send_json 200 body#21 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_stage(actor:s_syn_1, 'act_syn_1', 2)",
+"send_json 200 body#22 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_stage(actor:t_syn_1, 'act_syn_1', 2)",
+"send_json 200 body#22 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_stage(actor:t_syn_2, 'act_syn_1', 2)",
+"send_json 200 body#22 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_stage(actor:a_syn_1, 'act_syn_1', 2)",
+"send_json 200 body#22 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.clone_activity(actor:s_syn_1, 'act_syn_1')",
+"send_json 201 body#23 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.clone_activity(actor:t_syn_1, 'act_syn_1')",
+"send_json 201 body#23 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.clone_activity(actor:t_syn_2, 'act_syn_1')",
+"send_json 201 body#23 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.clone_activity(actor:a_syn_1, 'act_syn_1')",
+"send_json 201 body#23 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.delete_activity(actor:s_syn_1, 'act_syn_1')",
+"send_json 200 body#24 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.delete_activity(actor:t_syn_1, 'act_syn_1')",
+"send_json 200 body#24 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.delete_activity(actor:t_syn_2, 'act_syn_1')",
+"send_json 200 body#24 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.delete_activity(actor:a_syn_1, 'act_syn_1')",
+"send_json 200 body#24 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.auto_assign_groups(actor:s_syn_1, 'act_syn_1', 3, 'balanced')",
+"send_json 200 body#25 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.auto_assign_groups(actor:t_syn_1, 'act_syn_1', 3, 'balanced')",
+"send_json 200 body#25 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.auto_assign_groups(actor:t_syn_2, 'act_syn_1', 3, 'balanced')",
+"send_json 200 body#25 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.auto_assign_groups(actor:a_syn_1, 'act_syn_1', 3, 'balanced')",
+"send_json 200 body#25 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.manual_assign_groups(actor:s_syn_1, 'act_syn_1', [['s_syn_1', 's_syn_2']])",
+"send_json 200 body#26 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.manual_assign_groups(actor:t_syn_1, 'act_syn_1', [['s_syn_1', 's_syn_2']])",
+"send_json 200 body#26 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.manual_assign_groups(actor:t_syn_2, 'act_syn_1', [['s_syn_1', 's_syn_2']])",
+"send_json 200 body#26 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.manual_assign_groups(actor:a_syn_1, 'act_syn_1', [['s_syn_1', 's_syn_2']])",
+"send_json 200 body#26 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.rotate_group_roles(actor:s_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#27 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.rotate_group_roles(actor:t_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#27 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.rotate_group_roles(actor:t_syn_2, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#27 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.rotate_group_roles(actor:a_syn_1, 'act_syn_1', 'g_syn_1')",
+"send_json 200 body#27 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.restore_group_snapshot(actor:s_syn_1, 'act_syn_1', 'h_syn_1')",
+"send_json 200 body#28 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.restore_group_snapshot(actor:t_syn_1, 'act_syn_1', 'h_syn_1')",
+"send_json 200 body#28 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.restore_group_snapshot(actor:t_syn_2, 'act_syn_1', 'h_syn_1')",
+"send_json 200 body#28 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.restore_group_snapshot(actor:a_syn_1, 'act_syn_1', 'h_syn_1')",
+"send_json 200 body#28 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:s_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#29 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#29 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:t_syn_2, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#29 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:a_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#29 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.add_idea_card(actor:s_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 201 body#30 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.add_idea_card(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 201 body#30 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.add_idea_card(actor:t_syn_2, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 201 body#30 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.add_idea_card(actor:a_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 201 body#30 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_group_reflection(actor:s_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#31 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_group_reflection(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#31 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_group_reflection(actor:t_syn_2, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#31 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.update_group_reflection(actor:a_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#31 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_exit_ticket(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#32 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_exit_ticket(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#32 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_exit_ticket(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#32 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_exit_ticket(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#32 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_teacher_note(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '합성 메모')",
+"send_json 200 body#33 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_teacher_note(actor:t_syn_1, 'act_syn_1', 'g_syn_1', '합성 메모')",
+"send_json 200 body#33 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_teacher_note(actor:t_syn_2, 'act_syn_1', 'g_syn_1', '합성 메모')",
+"send_json 200 body#33 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_teacher_note(actor:a_syn_1, 'act_syn_1', 'g_syn_1', '합성 메모')",
+"send_json 200 body#33 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.configure_jigsaw_topics(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#34 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.configure_jigsaw_topics(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#34 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.configure_jigsaw_topics(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#34 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.configure_jigsaw_topics(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#34 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.assign_jigsaw_groups(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#35 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.assign_jigsaw_groups(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#35 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.assign_jigsaw_groups(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#35 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.assign_jigsaw_groups(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#35 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_jigsaw_stage(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#36 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_jigsaw_stage(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#36 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_jigsaw_stage(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#36 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_jigsaw_stage(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#36 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.report_jigsaw_explanation(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#37 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.report_jigsaw_explanation(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#37 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.report_jigsaw_explanation(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#37 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.report_jigsaw_explanation(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#37 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.confirm_jigsaw_explanation(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#38 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.confirm_jigsaw_explanation(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#38 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.confirm_jigsaw_explanation(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#38 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.confirm_jigsaw_explanation(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#38 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_student_jigsaw_exemption(actor:s_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#39 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_student_jigsaw_exemption(actor:t_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#39 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_student_jigsaw_exemption(actor:t_syn_2, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#39 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_student_jigsaw_exemption(actor:a_syn_1, 'act_syn_1', PAYLOAD)",
+"send_json 200 body#39 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_final_jigsaw(actor:s_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#40 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_final_jigsaw(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#40 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_final_jigsaw(actor:t_syn_2, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#40 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_final_jigsaw(actor:a_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 200 body#40 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='class_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='활동 ID(id)가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='file_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id와 group_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_activities(actor:t_syn_1, None)",
+"send_json 200 body#5 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_workspace(actor:t_syn_1, 'act_syn_1', None)",
+"send_json 200 body#7 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.verify_game_launch(actor:t_syn_1, 'act_syn_1', None)",
+"send_json 200 body#10 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_group_files(actor:t_syn_1, 'act_syn_1', None)",
+"send_json 200 body#11 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_file(actor:t_syn_1, 'f_syn_1')",
+"reply 200 bytes:23:02ac631188289f21 type='application/pdf' headers=[['Content-Disposition', \"inline; filename*=UTF-8''%ED%83%90%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20%28%EC%B5%9C%EC%A2%85%29.pdf\"], ['Content-Security-Policy', \"default-src 'none'; sandbox\"], ['Cache-Control', 'private, no-store'], ['X-Content-Type-Options', 'nosniff']]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_personal_summary(actor:t_syn_1, 'act_syn_1', None)",
+"send_json 200 body#13 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_process_events(actor:t_syn_1, 'act_syn_1', None, None)",
+"send_json 200 body#16 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.get_group_file(actor:s_syn_1, 'f_syn_1')",
+"reply 200 bytes:23:02ac631188289f21 type='application/pdf' headers=[['Content-Disposition', \"inline; filename*=UTF-8''%ED%83%90%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20%28%EC%B5%9C%EC%A2%85%29.pdf\"], ['Content-Security-Policy', \"default-src 'none'; sandbox\"], ['Cache-Control', 'private, no-store'], ['X-Content-Type-Options', 'nosniff']]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id와 status가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id와 groups 정보가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id와 history_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id와 group_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='file_id가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.set_activity_stage(actor:t_syn_1, 'act_syn_1', 0)",
+"send_json 200 body#22 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.auto_assign_groups(actor:t_syn_1, 'act_syn_1', 4, 'random')",
+"send_json 200 body#25 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.rotate_group_roles(actor:t_syn_1, 'act_syn_1', None)",
+"send_json 200 body#27 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.save_teacher_note(actor:t_syn_1, 'act_syn_1', 'g_syn_1', '')",
+"send_json 200 body#33 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error ValueError status=None code=None message=\"invalid literal for int() with base 10: 'x'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"identity_error TypeError status=None code=None message=\"int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:s_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"send_json 409 body#41 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> None",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> None",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> None",
+"return True"
+],
+[
+"header Origin='https://evil.example.test'",
+"header Origin='https://evil.example.test'",
+"send_json 403 body#42 headers=[]",
+"return True"
+],
+[
+"header Origin='https://class.example.test'",
+"header Origin='https://class.example.test'",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-teacher'",
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin='https://evil.example.test'",
+"header Origin='https://evil.example.test'",
+"send_json 403 body#42 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin='https://class.example.test'",
+"header Origin='https://class.example.test'",
+"header Content-Length=0",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:t_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length=0",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:t_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin='https://class.example.test'",
+"header Origin='https://class.example.test'",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:t_syn_1, PAYLOAD)",
+"send_json 201 body#19 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin='https://class.example.test'",
+"header Origin='https://class.example.test'",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"return False"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity()",
+"identity.cookie_header({'session': 'sess-student'}, True)",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', 's_syn_1')",
+"send_json 200 body#0 headers=[['Set-Cookie', '__session=sess-student; Path=/; HttpOnly']]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity_error IdentityError status=401 code='LOGIN_FAILED' message='아이디 또는 비밀번호를 확인해 주세요.'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-student'",
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', 's_syn_1')",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-teacher'",
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity()",
+"identity.cookie_header({'session': 'sess-student'}, True)",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', 's_syn_1')",
+"send_json 200 body#0 headers=[['Set-Cookie', '__session=sess-student; Path=/; HttpOnly']]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-teacher'",
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-teacher'",
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity_error IdentityError status=401 code='LOGIN_FAILED' message='아이디 또는 비밀번호를 확인해 주세요.'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-other_teacher'",
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity()",
+"identity.cookie_header({'session': 'sess-student'}, True)",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', 's_syn_1')",
+"send_json 200 body#0 headers=[['Set-Cookie', '__session=sess-student; Path=/; HttpOnly']]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-other_teacher'",
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-other_teacher'",
+"identity()",
+"cookie_value -> 'c-other_teacher'",
+"identity.session('c-other_teacher')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity_error IdentityError status=401 code='LOGIN_FAILED' message='아이디 또는 비밀번호를 확인해 주세요.'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-admin'",
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity()",
+"identity.cookie_header({'session': 'sess-student'}, True)",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', 's_syn_1')",
+"send_json 200 body#0 headers=[['Set-Cookie', '__session=sess-student; Path=/; HttpOnly']]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-admin'",
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB1', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-admin'",
+"identity()",
+"cookie_value -> 'c-admin'",
+"identity.session('c-admin')",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity_error IdentityError status=401 code='LOGIN_FAILED' message='아이디 또는 비밀번호를 확인해 주세요.'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-boom'",
+"identity()",
+"cookie_value -> 'c-boom'",
+"identity.session('c-boom')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"inquiry_service()",
+"svc.join_activity_by_code('X', None)",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"identity()",
+"identity.login(dict:a66a56b71650b18c, '203.0.113.7')",
+"identity()",
+"identity.cookie_header({'session': 'sess-student'}, True)",
+"inquiry_service()",
+"svc.join_activity_by_code('', 's_syn_1')",
+"send_json 200 body#0 headers=[['Set-Cookie', '__session=sess-student; Path=/; HttpOnly']]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-student'",
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.join_activity_by_code('', 's_syn_1')",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-student'",
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', 's_syn_1')",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> ''",
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C', None)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"inquiry_service()",
+"svc.join_activity_by_code('')",
+"send_json 200 body#0 headers=[]",
+"return True"
+],
+[
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C')",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"inquiry_service()",
+"svc.join_activity_by_code('AB12C')",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', 'a.txt', bytes:2:8f434346648f6b96)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:5:2cf24dba5fb0a30e)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id, group_id, file_name, base64 데이터가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='Base64 인코딩 형식이 올바르지 않습니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> None",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='4096'",
+"header Content-Type='application/json; charset=utf-8'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='29360128'",
+"header Content-Type='application/json'",
+"read_json(max_bytes=29360128) -> PAYLOAD",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서.pdf', bytes:18:105156e58646c527)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='29360129'",
+"send_json 413 body#43 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='26'",
+"header Content-Type='application/octet-stream'",
+"rfile.read(26)",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서 v1.pdf', bytes:26:42c93a45444b8a16)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='26'",
+"header Content-Type='Application/JSON'",
+"rfile.read(26)",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서 v1.pdf', bytes:26:42c93a45444b8a16)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='26'",
+"header Content-Type=''",
+"rfile.read(26)",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서 v1.pdf', bytes:26:42c93a45444b8a16)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='26'",
+"header Content-Type='application/octet-stream'",
+"rfile.read(26)",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '파일.txt', bytes:26:42c93a45444b8a16)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='26'",
+"header Content-Type='application/octet-stream'",
+"identity_error IdentityError status=400 code='INVALID_REQUEST' message='activity_id, group_id, filename 쿼리 매개변수가 필요합니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='0'",
+"header Content-Type='application/octet-stream'",
+"identity_error IdentityError status=400 code='EMPTY_FILE' message='업로드할 파일 내용이 비어 있습니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='-5'",
+"header Content-Type='application/octet-stream'",
+"identity_error IdentityError status=400 code='EMPTY_FILE' message='업로드할 파일 내용이 비어 있습니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length=0",
+"header Content-Type='application/octet-stream'",
+"identity_error IdentityError status=400 code='EMPTY_FILE' message='업로드할 파일 내용이 비어 있습니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='12abc'",
+"header Content-Type='application/octet-stream'",
+"identity_error IdentityError status=400 code='EMPTY_FILE' message='업로드할 파일 내용이 비어 있습니다.'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='20971520'",
+"header Content-Type='application/octet-stream'",
+"rfile.read(20971520)",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서 v1.pdf', bytes:26:42c93a45444b8a16)",
+"send_json 201 body#17 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='20971521'",
+"header Content-Type='application/octet-stream'",
+"send_json 413 body#43 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='29360128'",
+"header Content-Type='application/octet-stream'",
+"send_json 413 body#43 headers=[]",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"header Origin=''",
+"header Content-Length='26'",
+"header Content-Type='application/octet-stream'",
+"rfile.read(26)",
+"svc.upload_group_file(actor:s_syn_1, 'act_syn_1', 'g_syn_1', '보고서 v1.pdf', bytes:26:42c93a45444b8a16)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_student_activities(actor:t_syn_1)",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_teacher_classes(actor:t_syn_1)",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_group_files(actor:t_syn_1, 'act_syn_1', 'g_syn_1')",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_file(actor:t_syn_1, 'f_syn_1')",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_process_events(actor:t_syn_1, 'act_syn_1', 'g_syn_1', 's_syn_9')",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"svc.delete_group_file(actor:t_syn_1, 'f_syn_1')",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:t_syn_1, PAYLOAD)",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_final_jigsaw(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"identity_error IdentityError status=403 code='INQUIRY_FORBIDDEN' message='합성 서비스 거절'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error IdentityError status=503 code='INQUIRY_UNAVAILABLE' message='합성 서비스 준비 안 됨'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-student'",
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"identity_error IdentityError status=503 code='INQUIRY_UNAVAILABLE' message='합성 서비스 준비 안 됨'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_student_activities(actor:t_syn_1)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_teacher_classes(actor:t_syn_1)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_group_files(actor:t_syn_1, 'act_syn_1', 'g_syn_1')",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.get_group_file(actor:t_syn_1, 'f_syn_1')",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"svc.list_process_events(actor:t_syn_1, 'act_syn_1', 'g_syn_1', 's_syn_9')",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"svc.delete_group_file(actor:t_syn_1, 'f_syn_1')",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:t_syn_1, PAYLOAD)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.sync_shared_notes(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.submit_final_jigsaw(actor:t_syn_1, 'act_syn_1', 'g_syn_1', PAYLOAD)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"identity_error RuntimeError status=None code=None message='synthetic provider failure'",
+"return True"
+],
+[
+"header Origin=''",
+"read_json(max_bytes=65536) -> PAYLOAD",
+"cookie_value -> 'c-student'",
+"identity()",
+"cookie_value -> 'c-student'",
+"identity.session('c-student')",
+"inquiry_service()",
+"identity_error RuntimeError status=None code=None message='synthetic provider failure'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> 'c-boom'",
+"identity.session('c-boom')",
+"identity_error RuntimeError status=None code=None message='synthetic session store failure'",
+"return True"
+],
+[
+"identity()",
+"cookie_value -> ''",
+"identity.session('')",
+"identity_error IdentityError status=401 code='AUTH_REQUIRED' message='로그인이 필요합니다.'",
+"exception RuntimeError: synthetic identity_error failure"
+],
+[
+"identity()",
+"cookie_value -> 'c-teacher'",
+"identity.session('c-teacher')",
+"inquiry_service()",
+"header Origin=''",
+"read_json(max_bytes=262144) -> PAYLOAD",
+"svc.create_activity(actor:t_syn_1, PAYLOAD)",
+"identity_error KeyError status=None code=None message=\"'synthetic service failure'\"",
+"exception RuntimeError: synthetic identity_error failure"
+]
+],
+"cases": [
+[
+"GET /api/inquiry/code-info as none",
+0
+],
+[
+"GET /api/inquiry/code-info as student",
+0
+],
+[
+"GET /api/inquiry/code-info as teacher",
+0
+],
+[
+"GET /api/inquiry/code-info as other_teacher",
+0
+],
+[
+"GET /api/inquiry/code-info as admin",
+0
+],
+[
+"HEAD /api/inquiry/code-info as none",
+0
+],
+[
+"HEAD /api/inquiry/code-info as student",
+0
+],
+[
+"HEAD /api/inquiry/code-info as teacher",
+0
+],
+[
+"HEAD /api/inquiry/code-info as other_teacher",
+0
+],
+[
+"HEAD /api/inquiry/code-info as admin",
+0
+],
+[
+"POST /api/inquiry/code-info as none",
+1
+],
+[
+"POST /api/inquiry/code-info as student",
+2
+],
+[
+"POST /api/inquiry/code-info as teacher",
+3
+],
+[
+"POST /api/inquiry/code-info as other_teacher",
+4
+],
+[
+"POST /api/inquiry/code-info as admin",
+5
+],
+[
+"PUT /api/inquiry/code-info as none",
+6
+],
+[
+"PUT /api/inquiry/code-info as student",
+6
+],
+[
+"PUT /api/inquiry/code-info as teacher",
+6
+],
+[
+"PUT /api/inquiry/code-info as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/code-info as admin",
+6
+],
+[
+"GET /api/inquiry/student-activities as none",
+1
+],
+[
+"GET /api/inquiry/student-activities as student",
+7
+],
+[
+"GET /api/inquiry/student-activities as teacher",
+8
+],
+[
+"GET /api/inquiry/student-activities as other_teacher",
+9
+],
+[
+"GET /api/inquiry/student-activities as admin",
+10
+],
+[
+"HEAD /api/inquiry/student-activities as none",
+1
+],
+[
+"HEAD /api/inquiry/student-activities as student",
+7
+],
+[
+"HEAD /api/inquiry/student-activities as teacher",
+8
+],
+[
+"HEAD /api/inquiry/student-activities as other_teacher",
+9
+],
+[
+"HEAD /api/inquiry/student-activities as admin",
+10
+],
+[
+"POST /api/inquiry/student-activities as none",
+1
+],
+[
+"POST /api/inquiry/student-activities as student",
+2
+],
+[
+"POST /api/inquiry/student-activities as teacher",
+3
+],
+[
+"POST /api/inquiry/student-activities as other_teacher",
+4
+],
+[
+"POST /api/inquiry/student-activities as admin",
+5
+],
+[
+"PUT /api/inquiry/student-activities as none",
+6
+],
+[
+"PUT /api/inquiry/student-activities as student",
+6
+],
+[
+"PUT /api/inquiry/student-activities as teacher",
+6
+],
+[
+"PUT /api/inquiry/student-activities as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/student-activities as admin",
+6
+],
+[
+"GET /api/inquiry/classes as none",
+1
+],
+[
+"GET /api/inquiry/classes as student",
+11
+],
+[
+"GET /api/inquiry/classes as teacher",
+12
+],
+[
+"GET /api/inquiry/classes as other_teacher",
+13
+],
+[
+"GET /api/inquiry/classes as admin",
+14
+],
+[
+"HEAD /api/inquiry/classes as none",
+1
+],
+[
+"HEAD /api/inquiry/classes as student",
+11
+],
+[
+"HEAD /api/inquiry/classes as teacher",
+12
+],
+[
+"HEAD /api/inquiry/classes as other_teacher",
+13
+],
+[
+"HEAD /api/inquiry/classes as admin",
+14
+],
+[
+"POST /api/inquiry/classes as none",
+1
+],
+[
+"POST /api/inquiry/classes as student",
+2
+],
+[
+"POST /api/inquiry/classes as teacher",
+3
+],
+[
+"POST /api/inquiry/classes as other_teacher",
+4
+],
+[
+"POST /api/inquiry/classes as admin",
+5
+],
+[
+"PUT /api/inquiry/classes as none",
+6
+],
+[
+"PUT /api/inquiry/classes as student",
+6
+],
+[
+"PUT /api/inquiry/classes as teacher",
+6
+],
+[
+"PUT /api/inquiry/classes as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/classes as admin",
+6
+],
+[
+"GET /api/inquiry/class-students as none",
+1
+],
+[
+"GET /api/inquiry/class-students as student",
+15
+],
+[
+"GET /api/inquiry/class-students as teacher",
+16
+],
+[
+"GET /api/inquiry/class-students as other_teacher",
+17
+],
+[
+"GET /api/inquiry/class-students as admin",
+18
+],
+[
+"HEAD /api/inquiry/class-students as none",
+1
+],
+[
+"HEAD /api/inquiry/class-students as student",
+15
+],
+[
+"HEAD /api/inquiry/class-students as teacher",
+16
+],
+[
+"HEAD /api/inquiry/class-students as other_teacher",
+17
+],
+[
+"HEAD /api/inquiry/class-students as admin",
+18
+],
+[
+"POST /api/inquiry/class-students as none",
+1
+],
+[
+"POST /api/inquiry/class-students as student",
+2
+],
+[
+"POST /api/inquiry/class-students as teacher",
+3
+],
+[
+"POST /api/inquiry/class-students as other_teacher",
+4
+],
+[
+"POST /api/inquiry/class-students as admin",
+5
+],
+[
+"PUT /api/inquiry/class-students as none",
+6
+],
+[
+"PUT /api/inquiry/class-students as student",
+6
+],
+[
+"PUT /api/inquiry/class-students as teacher",
+6
+],
+[
+"PUT /api/inquiry/class-students as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/class-students as admin",
+6
+],
+[
+"GET /api/inquiry/available-resources as none",
+1
+],
+[
+"GET /api/inquiry/available-resources as student",
+19
+],
+[
+"GET /api/inquiry/available-resources as teacher",
+20
+],
+[
+"GET /api/inquiry/available-resources as other_teacher",
+21
+],
+[
+"GET /api/inquiry/available-resources as admin",
+22
+],
+[
+"HEAD /api/inquiry/available-resources as none",
+1
+],
+[
+"HEAD /api/inquiry/available-resources as student",
+19
+],
+[
+"HEAD /api/inquiry/available-resources as teacher",
+20
+],
+[
+"HEAD /api/inquiry/available-resources as other_teacher",
+21
+],
+[
+"HEAD /api/inquiry/available-resources as admin",
+22
+],
+[
+"POST /api/inquiry/available-resources as none",
+1
+],
+[
+"POST /api/inquiry/available-resources as student",
+2
+],
+[
+"POST /api/inquiry/available-resources as teacher",
+3
+],
+[
+"POST /api/inquiry/available-resources as other_teacher",
+4
+],
+[
+"POST /api/inquiry/available-resources as admin",
+5
+],
+[
+"PUT /api/inquiry/available-resources as none",
+6
+],
+[
+"PUT /api/inquiry/available-resources as student",
+6
+],
+[
+"PUT /api/inquiry/available-resources as teacher",
+6
+],
+[
+"PUT /api/inquiry/available-resources as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/available-resources as admin",
+6
+],
+[
+"GET /api/inquiry/activities as none",
+1
+],
+[
+"GET /api/inquiry/activities as student",
+23
+],
+[
+"GET /api/inquiry/activities as teacher",
+24
+],
+[
+"GET /api/inquiry/activities as other_teacher",
+25
+],
+[
+"GET /api/inquiry/activities as admin",
+26
+],
+[
+"HEAD /api/inquiry/activities as none",
+1
+],
+[
+"HEAD /api/inquiry/activities as student",
+23
+],
+[
+"HEAD /api/inquiry/activities as teacher",
+24
+],
+[
+"HEAD /api/inquiry/activities as other_teacher",
+25
+],
+[
+"HEAD /api/inquiry/activities as admin",
+26
+],
+[
+"POST /api/inquiry/activities as none",
+1
+],
+[
+"POST /api/inquiry/activities as student",
+2
+],
+[
+"POST /api/inquiry/activities as teacher",
+3
+],
+[
+"POST /api/inquiry/activities as other_teacher",
+4
+],
+[
+"POST /api/inquiry/activities as admin",
+5
+],
+[
+"PUT /api/inquiry/activities as none",
+6
+],
+[
+"PUT /api/inquiry/activities as student",
+6
+],
+[
+"PUT /api/inquiry/activities as teacher",
+6
+],
+[
+"PUT /api/inquiry/activities as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activities as admin",
+6
+],
+[
+"GET /api/inquiry/activity as none",
+1
+],
+[
+"GET /api/inquiry/activity as student",
+27
+],
+[
+"GET /api/inquiry/activity as teacher",
+28
+],
+[
+"GET /api/inquiry/activity as other_teacher",
+29
+],
+[
+"GET /api/inquiry/activity as admin",
+30
+],
+[
+"HEAD /api/inquiry/activity as none",
+1
+],
+[
+"HEAD /api/inquiry/activity as student",
+27
+],
+[
+"HEAD /api/inquiry/activity as teacher",
+28
+],
+[
+"HEAD /api/inquiry/activity as other_teacher",
+29
+],
+[
+"HEAD /api/inquiry/activity as admin",
+30
+],
+[
+"POST /api/inquiry/activity as none",
+1
+],
+[
+"POST /api/inquiry/activity as student",
+2
+],
+[
+"POST /api/inquiry/activity as teacher",
+3
+],
+[
+"POST /api/inquiry/activity as other_teacher",
+4
+],
+[
+"POST /api/inquiry/activity as admin",
+5
+],
+[
+"PUT /api/inquiry/activity as none",
+6
+],
+[
+"PUT /api/inquiry/activity as student",
+6
+],
+[
+"PUT /api/inquiry/activity as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity as admin",
+6
+],
+[
+"GET /api/inquiry/workspace as none",
+1
+],
+[
+"GET /api/inquiry/workspace as student",
+31
+],
+[
+"GET /api/inquiry/workspace as teacher",
+32
+],
+[
+"GET /api/inquiry/workspace as other_teacher",
+33
+],
+[
+"GET /api/inquiry/workspace as admin",
+34
+],
+[
+"HEAD /api/inquiry/workspace as none",
+1
+],
+[
+"HEAD /api/inquiry/workspace as student",
+31
+],
+[
+"HEAD /api/inquiry/workspace as teacher",
+32
+],
+[
+"HEAD /api/inquiry/workspace as other_teacher",
+33
+],
+[
+"HEAD /api/inquiry/workspace as admin",
+34
+],
+[
+"POST /api/inquiry/workspace as none",
+1
+],
+[
+"POST /api/inquiry/workspace as student",
+2
+],
+[
+"POST /api/inquiry/workspace as teacher",
+3
+],
+[
+"POST /api/inquiry/workspace as other_teacher",
+4
+],
+[
+"POST /api/inquiry/workspace as admin",
+5
+],
+[
+"PUT /api/inquiry/workspace as none",
+6
+],
+[
+"PUT /api/inquiry/workspace as student",
+6
+],
+[
+"PUT /api/inquiry/workspace as teacher",
+6
+],
+[
+"PUT /api/inquiry/workspace as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/workspace as admin",
+6
+],
+[
+"GET /api/inquiry/summary as none",
+1
+],
+[
+"GET /api/inquiry/summary as student",
+35
+],
+[
+"GET /api/inquiry/summary as teacher",
+36
+],
+[
+"GET /api/inquiry/summary as other_teacher",
+37
+],
+[
+"GET /api/inquiry/summary as admin",
+38
+],
+[
+"HEAD /api/inquiry/summary as none",
+1
+],
+[
+"HEAD /api/inquiry/summary as student",
+35
+],
+[
+"HEAD /api/inquiry/summary as teacher",
+36
+],
+[
+"HEAD /api/inquiry/summary as other_teacher",
+37
+],
+[
+"HEAD /api/inquiry/summary as admin",
+38
+],
+[
+"POST /api/inquiry/summary as none",
+1
+],
+[
+"POST /api/inquiry/summary as student",
+2
+],
+[
+"POST /api/inquiry/summary as teacher",
+3
+],
+[
+"POST /api/inquiry/summary as other_teacher",
+4
+],
+[
+"POST /api/inquiry/summary as admin",
+5
+],
+[
+"PUT /api/inquiry/summary as none",
+6
+],
+[
+"PUT /api/inquiry/summary as student",
+6
+],
+[
+"PUT /api/inquiry/summary as teacher",
+6
+],
+[
+"PUT /api/inquiry/summary as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/summary as admin",
+6
+],
+[
+"GET /api/inquiry/groups-history as none",
+1
+],
+[
+"GET /api/inquiry/groups-history as student",
+39
+],
+[
+"GET /api/inquiry/groups-history as teacher",
+40
+],
+[
+"GET /api/inquiry/groups-history as other_teacher",
+41
+],
+[
+"GET /api/inquiry/groups-history as admin",
+42
+],
+[
+"HEAD /api/inquiry/groups-history as none",
+1
+],
+[
+"HEAD /api/inquiry/groups-history as student",
+39
+],
+[
+"HEAD /api/inquiry/groups-history as teacher",
+40
+],
+[
+"HEAD /api/inquiry/groups-history as other_teacher",
+41
+],
+[
+"HEAD /api/inquiry/groups-history as admin",
+42
+],
+[
+"POST /api/inquiry/groups-history as none",
+1
+],
+[
+"POST /api/inquiry/groups-history as student",
+2
+],
+[
+"POST /api/inquiry/groups-history as teacher",
+3
+],
+[
+"POST /api/inquiry/groups-history as other_teacher",
+4
+],
+[
+"POST /api/inquiry/groups-history as admin",
+5
+],
+[
+"PUT /api/inquiry/groups-history as none",
+6
+],
+[
+"PUT /api/inquiry/groups-history as student",
+6
+],
+[
+"PUT /api/inquiry/groups-history as teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-history as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-history as admin",
+6
+],
+[
+"GET /api/inquiry/game-launch as none",
+1
+],
+[
+"GET /api/inquiry/game-launch as student",
+43
+],
+[
+"GET /api/inquiry/game-launch as teacher",
+44
+],
+[
+"GET /api/inquiry/game-launch as other_teacher",
+45
+],
+[
+"GET /api/inquiry/game-launch as admin",
+46
+],
+[
+"HEAD /api/inquiry/game-launch as none",
+1
+],
+[
+"HEAD /api/inquiry/game-launch as student",
+43
+],
+[
+"HEAD /api/inquiry/game-launch as teacher",
+44
+],
+[
+"HEAD /api/inquiry/game-launch as other_teacher",
+45
+],
+[
+"HEAD /api/inquiry/game-launch as admin",
+46
+],
+[
+"POST /api/inquiry/game-launch as none",
+1
+],
+[
+"POST /api/inquiry/game-launch as student",
+2
+],
+[
+"POST /api/inquiry/game-launch as teacher",
+3
+],
+[
+"POST /api/inquiry/game-launch as other_teacher",
+4
+],
+[
+"POST /api/inquiry/game-launch as admin",
+5
+],
+[
+"PUT /api/inquiry/game-launch as none",
+6
+],
+[
+"PUT /api/inquiry/game-launch as student",
+6
+],
+[
+"PUT /api/inquiry/game-launch as teacher",
+6
+],
+[
+"PUT /api/inquiry/game-launch as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/game-launch as admin",
+6
+],
+[
+"GET /api/inquiry/files as none",
+1
+],
+[
+"GET /api/inquiry/files as student",
+47
+],
+[
+"GET /api/inquiry/files as teacher",
+48
+],
+[
+"GET /api/inquiry/files as other_teacher",
+49
+],
+[
+"GET /api/inquiry/files as admin",
+50
+],
+[
+"HEAD /api/inquiry/files as none",
+1
+],
+[
+"HEAD /api/inquiry/files as student",
+47
+],
+[
+"HEAD /api/inquiry/files as teacher",
+48
+],
+[
+"HEAD /api/inquiry/files as other_teacher",
+49
+],
+[
+"HEAD /api/inquiry/files as admin",
+50
+],
+[
+"POST /api/inquiry/files as none",
+1
+],
+[
+"POST /api/inquiry/files as student",
+2
+],
+[
+"POST /api/inquiry/files as teacher",
+3
+],
+[
+"POST /api/inquiry/files as other_teacher",
+4
+],
+[
+"POST /api/inquiry/files as admin",
+5
+],
+[
+"PUT /api/inquiry/files as none",
+6
+],
+[
+"PUT /api/inquiry/files as student",
+6
+],
+[
+"PUT /api/inquiry/files as teacher",
+6
+],
+[
+"PUT /api/inquiry/files as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/files as admin",
+6
+],
+[
+"GET /api/inquiry/file-slides as none",
+1
+],
+[
+"GET /api/inquiry/file-slides as student",
+51
+],
+[
+"GET /api/inquiry/file-slides as teacher",
+52
+],
+[
+"GET /api/inquiry/file-slides as other_teacher",
+53
+],
+[
+"GET /api/inquiry/file-slides as admin",
+54
+],
+[
+"HEAD /api/inquiry/file-slides as none",
+1
+],
+[
+"HEAD /api/inquiry/file-slides as student",
+51
+],
+[
+"HEAD /api/inquiry/file-slides as teacher",
+52
+],
+[
+"HEAD /api/inquiry/file-slides as other_teacher",
+53
+],
+[
+"HEAD /api/inquiry/file-slides as admin",
+54
+],
+[
+"POST /api/inquiry/file-slides as none",
+1
+],
+[
+"POST /api/inquiry/file-slides as student",
+2
+],
+[
+"POST /api/inquiry/file-slides as teacher",
+3
+],
+[
+"POST /api/inquiry/file-slides as other_teacher",
+4
+],
+[
+"POST /api/inquiry/file-slides as admin",
+5
+],
+[
+"PUT /api/inquiry/file-slides as none",
+6
+],
+[
+"PUT /api/inquiry/file-slides as student",
+6
+],
+[
+"PUT /api/inquiry/file-slides as teacher",
+6
+],
+[
+"PUT /api/inquiry/file-slides as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/file-slides as admin",
+6
+],
+[
+"GET /api/inquiry/file-download as none",
+1
+],
+[
+"GET /api/inquiry/file-download as student",
+55
+],
+[
+"GET /api/inquiry/file-download as teacher",
+56
+],
+[
+"GET /api/inquiry/file-download as other_teacher",
+57
+],
+[
+"GET /api/inquiry/file-download as admin",
+58
+],
+[
+"HEAD /api/inquiry/file-download as none",
+1
+],
+[
+"HEAD /api/inquiry/file-download as student",
+55
+],
+[
+"HEAD /api/inquiry/file-download as teacher",
+56
+],
+[
+"HEAD /api/inquiry/file-download as other_teacher",
+57
+],
+[
+"HEAD /api/inquiry/file-download as admin",
+58
+],
+[
+"POST /api/inquiry/file-download as none",
+1
+],
+[
+"POST /api/inquiry/file-download as student",
+2
+],
+[
+"POST /api/inquiry/file-download as teacher",
+3
+],
+[
+"POST /api/inquiry/file-download as other_teacher",
+4
+],
+[
+"POST /api/inquiry/file-download as admin",
+5
+],
+[
+"PUT /api/inquiry/file-download as none",
+6
+],
+[
+"PUT /api/inquiry/file-download as student",
+6
+],
+[
+"PUT /api/inquiry/file-download as teacher",
+6
+],
+[
+"PUT /api/inquiry/file-download as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/file-download as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-personal-summary as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-personal-summary as student",
+59
+],
+[
+"GET /api/inquiry/jigsaw-personal-summary as teacher",
+60
+],
+[
+"GET /api/inquiry/jigsaw-personal-summary as other_teacher",
+61
+],
+[
+"GET /api/inquiry/jigsaw-personal-summary as admin",
+62
+],
+[
+"HEAD /api/inquiry/jigsaw-personal-summary as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-personal-summary as student",
+59
+],
+[
+"HEAD /api/inquiry/jigsaw-personal-summary as teacher",
+60
+],
+[
+"HEAD /api/inquiry/jigsaw-personal-summary as other_teacher",
+61
+],
+[
+"HEAD /api/inquiry/jigsaw-personal-summary as admin",
+62
+],
+[
+"POST /api/inquiry/jigsaw-personal-summary as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-personal-summary as student",
+63
+],
+[
+"POST /api/inquiry/jigsaw-personal-summary as teacher",
+64
+],
+[
+"POST /api/inquiry/jigsaw-personal-summary as other_teacher",
+65
+],
+[
+"POST /api/inquiry/jigsaw-personal-summary as admin",
+66
+],
+[
+"PUT /api/inquiry/jigsaw-personal-summary as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-personal-summary as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-personal-summary as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-personal-summary as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-personal-summary as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-gate as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-gate as student",
+67
+],
+[
+"GET /api/inquiry/jigsaw-gate as teacher",
+68
+],
+[
+"GET /api/inquiry/jigsaw-gate as other_teacher",
+69
+],
+[
+"GET /api/inquiry/jigsaw-gate as admin",
+70
+],
+[
+"HEAD /api/inquiry/jigsaw-gate as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-gate as student",
+67
+],
+[
+"HEAD /api/inquiry/jigsaw-gate as teacher",
+68
+],
+[
+"HEAD /api/inquiry/jigsaw-gate as other_teacher",
+69
+],
+[
+"HEAD /api/inquiry/jigsaw-gate as admin",
+70
+],
+[
+"POST /api/inquiry/jigsaw-gate as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-gate as student",
+2
+],
+[
+"POST /api/inquiry/jigsaw-gate as teacher",
+3
+],
+[
+"POST /api/inquiry/jigsaw-gate as other_teacher",
+4
+],
+[
+"POST /api/inquiry/jigsaw-gate as admin",
+5
+],
+[
+"PUT /api/inquiry/jigsaw-gate as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-gate as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-gate as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-gate as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-gate as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-events as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-events as student",
+71
+],
+[
+"GET /api/inquiry/jigsaw-events as teacher",
+72
+],
+[
+"GET /api/inquiry/jigsaw-events as other_teacher",
+73
+],
+[
+"GET /api/inquiry/jigsaw-events as admin",
+74
+],
+[
+"HEAD /api/inquiry/jigsaw-events as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-events as student",
+71
+],
+[
+"HEAD /api/inquiry/jigsaw-events as teacher",
+72
+],
+[
+"HEAD /api/inquiry/jigsaw-events as other_teacher",
+73
+],
+[
+"HEAD /api/inquiry/jigsaw-events as admin",
+74
+],
+[
+"POST /api/inquiry/jigsaw-events as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-events as student",
+2
+],
+[
+"POST /api/inquiry/jigsaw-events as teacher",
+3
+],
+[
+"POST /api/inquiry/jigsaw-events as other_teacher",
+4
+],
+[
+"POST /api/inquiry/jigsaw-events as admin",
+5
+],
+[
+"PUT /api/inquiry/jigsaw-events as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-events as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-events as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-events as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-events as admin",
+6
+],
+[
+"GET /api/inquiry/join as none",
+1
+],
+[
+"GET /api/inquiry/join as student",
+75
+],
+[
+"GET /api/inquiry/join as teacher",
+76
+],
+[
+"GET /api/inquiry/join as other_teacher",
+77
+],
+[
+"GET /api/inquiry/join as admin",
+78
+],
+[
+"HEAD /api/inquiry/join as none",
+1
+],
+[
+"HEAD /api/inquiry/join as student",
+75
+],
+[
+"HEAD /api/inquiry/join as teacher",
+76
+],
+[
+"HEAD /api/inquiry/join as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/join as admin",
+78
+],
+[
+"POST /api/inquiry/join as none",
+79
+],
+[
+"POST /api/inquiry/join as student",
+80
+],
+[
+"POST /api/inquiry/join as teacher",
+81
+],
+[
+"POST /api/inquiry/join as other_teacher",
+82
+],
+[
+"POST /api/inquiry/join as admin",
+83
+],
+[
+"PUT /api/inquiry/join as none",
+6
+],
+[
+"PUT /api/inquiry/join as student",
+6
+],
+[
+"PUT /api/inquiry/join as teacher",
+6
+],
+[
+"PUT /api/inquiry/join as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/join as admin",
+6
+],
+[
+"GET /api/inquiry/file-upload as none",
+1
+],
+[
+"GET /api/inquiry/file-upload as student",
+75
+],
+[
+"GET /api/inquiry/file-upload as teacher",
+76
+],
+[
+"GET /api/inquiry/file-upload as other_teacher",
+77
+],
+[
+"GET /api/inquiry/file-upload as admin",
+78
+],
+[
+"HEAD /api/inquiry/file-upload as none",
+1
+],
+[
+"HEAD /api/inquiry/file-upload as student",
+75
+],
+[
+"HEAD /api/inquiry/file-upload as teacher",
+76
+],
+[
+"HEAD /api/inquiry/file-upload as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/file-upload as admin",
+78
+],
+[
+"POST /api/inquiry/file-upload as none",
+1
+],
+[
+"POST /api/inquiry/file-upload as student",
+84
+],
+[
+"POST /api/inquiry/file-upload as teacher",
+85
+],
+[
+"POST /api/inquiry/file-upload as other_teacher",
+86
+],
+[
+"POST /api/inquiry/file-upload as admin",
+87
+],
+[
+"PUT /api/inquiry/file-upload as none",
+6
+],
+[
+"PUT /api/inquiry/file-upload as student",
+6
+],
+[
+"PUT /api/inquiry/file-upload as teacher",
+6
+],
+[
+"PUT /api/inquiry/file-upload as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/file-upload as admin",
+6
+],
+[
+"GET /api/inquiry/file-delete as none",
+1
+],
+[
+"GET /api/inquiry/file-delete as student",
+75
+],
+[
+"GET /api/inquiry/file-delete as teacher",
+76
+],
+[
+"GET /api/inquiry/file-delete as other_teacher",
+77
+],
+[
+"GET /api/inquiry/file-delete as admin",
+78
+],
+[
+"HEAD /api/inquiry/file-delete as none",
+1
+],
+[
+"HEAD /api/inquiry/file-delete as student",
+75
+],
+[
+"HEAD /api/inquiry/file-delete as teacher",
+76
+],
+[
+"HEAD /api/inquiry/file-delete as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/file-delete as admin",
+78
+],
+[
+"POST /api/inquiry/file-delete as none",
+1
+],
+[
+"POST /api/inquiry/file-delete as student",
+88
+],
+[
+"POST /api/inquiry/file-delete as teacher",
+89
+],
+[
+"POST /api/inquiry/file-delete as other_teacher",
+90
+],
+[
+"POST /api/inquiry/file-delete as admin",
+91
+],
+[
+"PUT /api/inquiry/file-delete as none",
+6
+],
+[
+"PUT /api/inquiry/file-delete as student",
+6
+],
+[
+"PUT /api/inquiry/file-delete as teacher",
+6
+],
+[
+"PUT /api/inquiry/file-delete as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/file-delete as admin",
+6
+],
+[
+"GET /api/inquiry/activity-create as none",
+1
+],
+[
+"GET /api/inquiry/activity-create as student",
+75
+],
+[
+"GET /api/inquiry/activity-create as teacher",
+76
+],
+[
+"GET /api/inquiry/activity-create as other_teacher",
+77
+],
+[
+"GET /api/inquiry/activity-create as admin",
+78
+],
+[
+"HEAD /api/inquiry/activity-create as none",
+1
+],
+[
+"HEAD /api/inquiry/activity-create as student",
+75
+],
+[
+"HEAD /api/inquiry/activity-create as teacher",
+76
+],
+[
+"HEAD /api/inquiry/activity-create as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/activity-create as admin",
+78
+],
+[
+"POST /api/inquiry/activity-create as none",
+1
+],
+[
+"POST /api/inquiry/activity-create as student",
+92
+],
+[
+"POST /api/inquiry/activity-create as teacher",
+93
+],
+[
+"POST /api/inquiry/activity-create as other_teacher",
+94
+],
+[
+"POST /api/inquiry/activity-create as admin",
+95
+],
+[
+"PUT /api/inquiry/activity-create as none",
+6
+],
+[
+"PUT /api/inquiry/activity-create as student",
+6
+],
+[
+"PUT /api/inquiry/activity-create as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-create as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-create as admin",
+6
+],
+[
+"GET /api/inquiry/activity-update as none",
+1
+],
+[
+"GET /api/inquiry/activity-update as student",
+75
+],
+[
+"GET /api/inquiry/activity-update as teacher",
+76
+],
+[
+"GET /api/inquiry/activity-update as other_teacher",
+77
+],
+[
+"GET /api/inquiry/activity-update as admin",
+78
+],
+[
+"HEAD /api/inquiry/activity-update as none",
+1
+],
+[
+"HEAD /api/inquiry/activity-update as student",
+75
+],
+[
+"HEAD /api/inquiry/activity-update as teacher",
+76
+],
+[
+"HEAD /api/inquiry/activity-update as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/activity-update as admin",
+78
+],
+[
+"POST /api/inquiry/activity-update as none",
+1
+],
+[
+"POST /api/inquiry/activity-update as student",
+96
+],
+[
+"POST /api/inquiry/activity-update as teacher",
+97
+],
+[
+"POST /api/inquiry/activity-update as other_teacher",
+98
+],
+[
+"POST /api/inquiry/activity-update as admin",
+99
+],
+[
+"PUT /api/inquiry/activity-update as none",
+6
+],
+[
+"PUT /api/inquiry/activity-update as student",
+6
+],
+[
+"PUT /api/inquiry/activity-update as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-update as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-update as admin",
+6
+],
+[
+"GET /api/inquiry/activity-status as none",
+1
+],
+[
+"GET /api/inquiry/activity-status as student",
+75
+],
+[
+"GET /api/inquiry/activity-status as teacher",
+76
+],
+[
+"GET /api/inquiry/activity-status as other_teacher",
+77
+],
+[
+"GET /api/inquiry/activity-status as admin",
+78
+],
+[
+"HEAD /api/inquiry/activity-status as none",
+1
+],
+[
+"HEAD /api/inquiry/activity-status as student",
+75
+],
+[
+"HEAD /api/inquiry/activity-status as teacher",
+76
+],
+[
+"HEAD /api/inquiry/activity-status as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/activity-status as admin",
+78
+],
+[
+"POST /api/inquiry/activity-status as none",
+1
+],
+[
+"POST /api/inquiry/activity-status as student",
+100
+],
+[
+"POST /api/inquiry/activity-status as teacher",
+101
+],
+[
+"POST /api/inquiry/activity-status as other_teacher",
+102
+],
+[
+"POST /api/inquiry/activity-status as admin",
+103
+],
+[
+"PUT /api/inquiry/activity-status as none",
+6
+],
+[
+"PUT /api/inquiry/activity-status as student",
+6
+],
+[
+"PUT /api/inquiry/activity-status as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-status as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-status as admin",
+6
+],
+[
+"GET /api/inquiry/activity-stage as none",
+1
+],
+[
+"GET /api/inquiry/activity-stage as student",
+75
+],
+[
+"GET /api/inquiry/activity-stage as teacher",
+76
+],
+[
+"GET /api/inquiry/activity-stage as other_teacher",
+77
+],
+[
+"GET /api/inquiry/activity-stage as admin",
+78
+],
+[
+"HEAD /api/inquiry/activity-stage as none",
+1
+],
+[
+"HEAD /api/inquiry/activity-stage as student",
+75
+],
+[
+"HEAD /api/inquiry/activity-stage as teacher",
+76
+],
+[
+"HEAD /api/inquiry/activity-stage as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/activity-stage as admin",
+78
+],
+[
+"POST /api/inquiry/activity-stage as none",
+1
+],
+[
+"POST /api/inquiry/activity-stage as student",
+104
+],
+[
+"POST /api/inquiry/activity-stage as teacher",
+105
+],
+[
+"POST /api/inquiry/activity-stage as other_teacher",
+106
+],
+[
+"POST /api/inquiry/activity-stage as admin",
+107
+],
+[
+"PUT /api/inquiry/activity-stage as none",
+6
+],
+[
+"PUT /api/inquiry/activity-stage as student",
+6
+],
+[
+"PUT /api/inquiry/activity-stage as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-stage as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-stage as admin",
+6
+],
+[
+"GET /api/inquiry/activity-clone as none",
+1
+],
+[
+"GET /api/inquiry/activity-clone as student",
+75
+],
+[
+"GET /api/inquiry/activity-clone as teacher",
+76
+],
+[
+"GET /api/inquiry/activity-clone as other_teacher",
+77
+],
+[
+"GET /api/inquiry/activity-clone as admin",
+78
+],
+[
+"HEAD /api/inquiry/activity-clone as none",
+1
+],
+[
+"HEAD /api/inquiry/activity-clone as student",
+75
+],
+[
+"HEAD /api/inquiry/activity-clone as teacher",
+76
+],
+[
+"HEAD /api/inquiry/activity-clone as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/activity-clone as admin",
+78
+],
+[
+"POST /api/inquiry/activity-clone as none",
+1
+],
+[
+"POST /api/inquiry/activity-clone as student",
+108
+],
+[
+"POST /api/inquiry/activity-clone as teacher",
+109
+],
+[
+"POST /api/inquiry/activity-clone as other_teacher",
+110
+],
+[
+"POST /api/inquiry/activity-clone as admin",
+111
+],
+[
+"PUT /api/inquiry/activity-clone as none",
+6
+],
+[
+"PUT /api/inquiry/activity-clone as student",
+6
+],
+[
+"PUT /api/inquiry/activity-clone as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-clone as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-clone as admin",
+6
+],
+[
+"GET /api/inquiry/activity-delete as none",
+1
+],
+[
+"GET /api/inquiry/activity-delete as student",
+75
+],
+[
+"GET /api/inquiry/activity-delete as teacher",
+76
+],
+[
+"GET /api/inquiry/activity-delete as other_teacher",
+77
+],
+[
+"GET /api/inquiry/activity-delete as admin",
+78
+],
+[
+"HEAD /api/inquiry/activity-delete as none",
+1
+],
+[
+"HEAD /api/inquiry/activity-delete as student",
+75
+],
+[
+"HEAD /api/inquiry/activity-delete as teacher",
+76
+],
+[
+"HEAD /api/inquiry/activity-delete as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/activity-delete as admin",
+78
+],
+[
+"POST /api/inquiry/activity-delete as none",
+1
+],
+[
+"POST /api/inquiry/activity-delete as student",
+112
+],
+[
+"POST /api/inquiry/activity-delete as teacher",
+113
+],
+[
+"POST /api/inquiry/activity-delete as other_teacher",
+114
+],
+[
+"POST /api/inquiry/activity-delete as admin",
+115
+],
+[
+"PUT /api/inquiry/activity-delete as none",
+6
+],
+[
+"PUT /api/inquiry/activity-delete as student",
+6
+],
+[
+"PUT /api/inquiry/activity-delete as teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-delete as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/activity-delete as admin",
+6
+],
+[
+"GET /api/inquiry/groups-auto as none",
+1
+],
+[
+"GET /api/inquiry/groups-auto as student",
+75
+],
+[
+"GET /api/inquiry/groups-auto as teacher",
+76
+],
+[
+"GET /api/inquiry/groups-auto as other_teacher",
+77
+],
+[
+"GET /api/inquiry/groups-auto as admin",
+78
+],
+[
+"HEAD /api/inquiry/groups-auto as none",
+1
+],
+[
+"HEAD /api/inquiry/groups-auto as student",
+75
+],
+[
+"HEAD /api/inquiry/groups-auto as teacher",
+76
+],
+[
+"HEAD /api/inquiry/groups-auto as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/groups-auto as admin",
+78
+],
+[
+"POST /api/inquiry/groups-auto as none",
+1
+],
+[
+"POST /api/inquiry/groups-auto as student",
+116
+],
+[
+"POST /api/inquiry/groups-auto as teacher",
+117
+],
+[
+"POST /api/inquiry/groups-auto as other_teacher",
+118
+],
+[
+"POST /api/inquiry/groups-auto as admin",
+119
+],
+[
+"PUT /api/inquiry/groups-auto as none",
+6
+],
+[
+"PUT /api/inquiry/groups-auto as student",
+6
+],
+[
+"PUT /api/inquiry/groups-auto as teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-auto as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-auto as admin",
+6
+],
+[
+"GET /api/inquiry/groups-manual as none",
+1
+],
+[
+"GET /api/inquiry/groups-manual as student",
+75
+],
+[
+"GET /api/inquiry/groups-manual as teacher",
+76
+],
+[
+"GET /api/inquiry/groups-manual as other_teacher",
+77
+],
+[
+"GET /api/inquiry/groups-manual as admin",
+78
+],
+[
+"HEAD /api/inquiry/groups-manual as none",
+1
+],
+[
+"HEAD /api/inquiry/groups-manual as student",
+75
+],
+[
+"HEAD /api/inquiry/groups-manual as teacher",
+76
+],
+[
+"HEAD /api/inquiry/groups-manual as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/groups-manual as admin",
+78
+],
+[
+"POST /api/inquiry/groups-manual as none",
+1
+],
+[
+"POST /api/inquiry/groups-manual as student",
+120
+],
+[
+"POST /api/inquiry/groups-manual as teacher",
+121
+],
+[
+"POST /api/inquiry/groups-manual as other_teacher",
+122
+],
+[
+"POST /api/inquiry/groups-manual as admin",
+123
+],
+[
+"PUT /api/inquiry/groups-manual as none",
+6
+],
+[
+"PUT /api/inquiry/groups-manual as student",
+6
+],
+[
+"PUT /api/inquiry/groups-manual as teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-manual as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-manual as admin",
+6
+],
+[
+"GET /api/inquiry/roles-rotate as none",
+1
+],
+[
+"GET /api/inquiry/roles-rotate as student",
+75
+],
+[
+"GET /api/inquiry/roles-rotate as teacher",
+76
+],
+[
+"GET /api/inquiry/roles-rotate as other_teacher",
+77
+],
+[
+"GET /api/inquiry/roles-rotate as admin",
+78
+],
+[
+"HEAD /api/inquiry/roles-rotate as none",
+1
+],
+[
+"HEAD /api/inquiry/roles-rotate as student",
+75
+],
+[
+"HEAD /api/inquiry/roles-rotate as teacher",
+76
+],
+[
+"HEAD /api/inquiry/roles-rotate as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/roles-rotate as admin",
+78
+],
+[
+"POST /api/inquiry/roles-rotate as none",
+1
+],
+[
+"POST /api/inquiry/roles-rotate as student",
+124
+],
+[
+"POST /api/inquiry/roles-rotate as teacher",
+125
+],
+[
+"POST /api/inquiry/roles-rotate as other_teacher",
+126
+],
+[
+"POST /api/inquiry/roles-rotate as admin",
+127
+],
+[
+"PUT /api/inquiry/roles-rotate as none",
+6
+],
+[
+"PUT /api/inquiry/roles-rotate as student",
+6
+],
+[
+"PUT /api/inquiry/roles-rotate as teacher",
+6
+],
+[
+"PUT /api/inquiry/roles-rotate as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/roles-rotate as admin",
+6
+],
+[
+"GET /api/inquiry/groups-restore as none",
+1
+],
+[
+"GET /api/inquiry/groups-restore as student",
+75
+],
+[
+"GET /api/inquiry/groups-restore as teacher",
+76
+],
+[
+"GET /api/inquiry/groups-restore as other_teacher",
+77
+],
+[
+"GET /api/inquiry/groups-restore as admin",
+78
+],
+[
+"HEAD /api/inquiry/groups-restore as none",
+1
+],
+[
+"HEAD /api/inquiry/groups-restore as student",
+75
+],
+[
+"HEAD /api/inquiry/groups-restore as teacher",
+76
+],
+[
+"HEAD /api/inquiry/groups-restore as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/groups-restore as admin",
+78
+],
+[
+"POST /api/inquiry/groups-restore as none",
+1
+],
+[
+"POST /api/inquiry/groups-restore as student",
+128
+],
+[
+"POST /api/inquiry/groups-restore as teacher",
+129
+],
+[
+"POST /api/inquiry/groups-restore as other_teacher",
+130
+],
+[
+"POST /api/inquiry/groups-restore as admin",
+131
+],
+[
+"PUT /api/inquiry/groups-restore as none",
+6
+],
+[
+"PUT /api/inquiry/groups-restore as student",
+6
+],
+[
+"PUT /api/inquiry/groups-restore as teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-restore as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/groups-restore as admin",
+6
+],
+[
+"GET /api/inquiry/notes-sync as none",
+1
+],
+[
+"GET /api/inquiry/notes-sync as student",
+75
+],
+[
+"GET /api/inquiry/notes-sync as teacher",
+76
+],
+[
+"GET /api/inquiry/notes-sync as other_teacher",
+77
+],
+[
+"GET /api/inquiry/notes-sync as admin",
+78
+],
+[
+"HEAD /api/inquiry/notes-sync as none",
+1
+],
+[
+"HEAD /api/inquiry/notes-sync as student",
+75
+],
+[
+"HEAD /api/inquiry/notes-sync as teacher",
+76
+],
+[
+"HEAD /api/inquiry/notes-sync as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/notes-sync as admin",
+78
+],
+[
+"POST /api/inquiry/notes-sync as none",
+1
+],
+[
+"POST /api/inquiry/notes-sync as student",
+132
+],
+[
+"POST /api/inquiry/notes-sync as teacher",
+133
+],
+[
+"POST /api/inquiry/notes-sync as other_teacher",
+134
+],
+[
+"POST /api/inquiry/notes-sync as admin",
+135
+],
+[
+"PUT /api/inquiry/notes-sync as none",
+6
+],
+[
+"PUT /api/inquiry/notes-sync as student",
+6
+],
+[
+"PUT /api/inquiry/notes-sync as teacher",
+6
+],
+[
+"PUT /api/inquiry/notes-sync as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/notes-sync as admin",
+6
+],
+[
+"GET /api/inquiry/card-add as none",
+1
+],
+[
+"GET /api/inquiry/card-add as student",
+75
+],
+[
+"GET /api/inquiry/card-add as teacher",
+76
+],
+[
+"GET /api/inquiry/card-add as other_teacher",
+77
+],
+[
+"GET /api/inquiry/card-add as admin",
+78
+],
+[
+"HEAD /api/inquiry/card-add as none",
+1
+],
+[
+"HEAD /api/inquiry/card-add as student",
+75
+],
+[
+"HEAD /api/inquiry/card-add as teacher",
+76
+],
+[
+"HEAD /api/inquiry/card-add as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/card-add as admin",
+78
+],
+[
+"POST /api/inquiry/card-add as none",
+1
+],
+[
+"POST /api/inquiry/card-add as student",
+136
+],
+[
+"POST /api/inquiry/card-add as teacher",
+137
+],
+[
+"POST /api/inquiry/card-add as other_teacher",
+138
+],
+[
+"POST /api/inquiry/card-add as admin",
+139
+],
+[
+"PUT /api/inquiry/card-add as none",
+6
+],
+[
+"PUT /api/inquiry/card-add as student",
+6
+],
+[
+"PUT /api/inquiry/card-add as teacher",
+6
+],
+[
+"PUT /api/inquiry/card-add as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/card-add as admin",
+6
+],
+[
+"GET /api/inquiry/reflection-update as none",
+1
+],
+[
+"GET /api/inquiry/reflection-update as student",
+75
+],
+[
+"GET /api/inquiry/reflection-update as teacher",
+76
+],
+[
+"GET /api/inquiry/reflection-update as other_teacher",
+77
+],
+[
+"GET /api/inquiry/reflection-update as admin",
+78
+],
+[
+"HEAD /api/inquiry/reflection-update as none",
+1
+],
+[
+"HEAD /api/inquiry/reflection-update as student",
+75
+],
+[
+"HEAD /api/inquiry/reflection-update as teacher",
+76
+],
+[
+"HEAD /api/inquiry/reflection-update as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/reflection-update as admin",
+78
+],
+[
+"POST /api/inquiry/reflection-update as none",
+1
+],
+[
+"POST /api/inquiry/reflection-update as student",
+140
+],
+[
+"POST /api/inquiry/reflection-update as teacher",
+141
+],
+[
+"POST /api/inquiry/reflection-update as other_teacher",
+142
+],
+[
+"POST /api/inquiry/reflection-update as admin",
+143
+],
+[
+"PUT /api/inquiry/reflection-update as none",
+6
+],
+[
+"PUT /api/inquiry/reflection-update as student",
+6
+],
+[
+"PUT /api/inquiry/reflection-update as teacher",
+6
+],
+[
+"PUT /api/inquiry/reflection-update as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/reflection-update as admin",
+6
+],
+[
+"GET /api/inquiry/exit-ticket-submit as none",
+1
+],
+[
+"GET /api/inquiry/exit-ticket-submit as student",
+75
+],
+[
+"GET /api/inquiry/exit-ticket-submit as teacher",
+76
+],
+[
+"GET /api/inquiry/exit-ticket-submit as other_teacher",
+77
+],
+[
+"GET /api/inquiry/exit-ticket-submit as admin",
+78
+],
+[
+"HEAD /api/inquiry/exit-ticket-submit as none",
+1
+],
+[
+"HEAD /api/inquiry/exit-ticket-submit as student",
+75
+],
+[
+"HEAD /api/inquiry/exit-ticket-submit as teacher",
+76
+],
+[
+"HEAD /api/inquiry/exit-ticket-submit as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/exit-ticket-submit as admin",
+78
+],
+[
+"POST /api/inquiry/exit-ticket-submit as none",
+1
+],
+[
+"POST /api/inquiry/exit-ticket-submit as student",
+144
+],
+[
+"POST /api/inquiry/exit-ticket-submit as teacher",
+145
+],
+[
+"POST /api/inquiry/exit-ticket-submit as other_teacher",
+146
+],
+[
+"POST /api/inquiry/exit-ticket-submit as admin",
+147
+],
+[
+"PUT /api/inquiry/exit-ticket-submit as none",
+6
+],
+[
+"PUT /api/inquiry/exit-ticket-submit as student",
+6
+],
+[
+"PUT /api/inquiry/exit-ticket-submit as teacher",
+6
+],
+[
+"PUT /api/inquiry/exit-ticket-submit as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/exit-ticket-submit as admin",
+6
+],
+[
+"GET /api/inquiry/teacher-note-save as none",
+1
+],
+[
+"GET /api/inquiry/teacher-note-save as student",
+75
+],
+[
+"GET /api/inquiry/teacher-note-save as teacher",
+76
+],
+[
+"GET /api/inquiry/teacher-note-save as other_teacher",
+77
+],
+[
+"GET /api/inquiry/teacher-note-save as admin",
+78
+],
+[
+"HEAD /api/inquiry/teacher-note-save as none",
+1
+],
+[
+"HEAD /api/inquiry/teacher-note-save as student",
+75
+],
+[
+"HEAD /api/inquiry/teacher-note-save as teacher",
+76
+],
+[
+"HEAD /api/inquiry/teacher-note-save as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/teacher-note-save as admin",
+78
+],
+[
+"POST /api/inquiry/teacher-note-save as none",
+1
+],
+[
+"POST /api/inquiry/teacher-note-save as student",
+148
+],
+[
+"POST /api/inquiry/teacher-note-save as teacher",
+149
+],
+[
+"POST /api/inquiry/teacher-note-save as other_teacher",
+150
+],
+[
+"POST /api/inquiry/teacher-note-save as admin",
+151
+],
+[
+"PUT /api/inquiry/teacher-note-save as none",
+6
+],
+[
+"PUT /api/inquiry/teacher-note-save as student",
+6
+],
+[
+"PUT /api/inquiry/teacher-note-save as teacher",
+6
+],
+[
+"PUT /api/inquiry/teacher-note-save as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/teacher-note-save as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-topics as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-topics as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-topics as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-topics as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-topics as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-topics as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-topics as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-topics as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-topics as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-topics as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-topics as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-topics as student",
+152
+],
+[
+"POST /api/inquiry/jigsaw-topics as teacher",
+153
+],
+[
+"POST /api/inquiry/jigsaw-topics as other_teacher",
+154
+],
+[
+"POST /api/inquiry/jigsaw-topics as admin",
+155
+],
+[
+"PUT /api/inquiry/jigsaw-topics as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-topics as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-topics as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-topics as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-topics as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-assign as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-assign as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-assign as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-assign as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-assign as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-assign as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-assign as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-assign as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-assign as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-assign as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-assign as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-assign as student",
+156
+],
+[
+"POST /api/inquiry/jigsaw-assign as teacher",
+157
+],
+[
+"POST /api/inquiry/jigsaw-assign as other_teacher",
+158
+],
+[
+"POST /api/inquiry/jigsaw-assign as admin",
+159
+],
+[
+"PUT /api/inquiry/jigsaw-assign as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-assign as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-assign as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-assign as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-assign as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-stage as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-stage as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-stage as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-stage as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-stage as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-stage as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-stage as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-stage as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-stage as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-stage as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-stage as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-stage as student",
+160
+],
+[
+"POST /api/inquiry/jigsaw-stage as teacher",
+161
+],
+[
+"POST /api/inquiry/jigsaw-stage as other_teacher",
+162
+],
+[
+"POST /api/inquiry/jigsaw-stage as admin",
+163
+],
+[
+"PUT /api/inquiry/jigsaw-stage as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-stage as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-stage as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-stage as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-stage as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-explain-report as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-explain-report as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-explain-report as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-explain-report as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-explain-report as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-report as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-report as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-report as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-report as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-report as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-explain-report as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-explain-report as student",
+164
+],
+[
+"POST /api/inquiry/jigsaw-explain-report as teacher",
+165
+],
+[
+"POST /api/inquiry/jigsaw-explain-report as other_teacher",
+166
+],
+[
+"POST /api/inquiry/jigsaw-explain-report as admin",
+167
+],
+[
+"PUT /api/inquiry/jigsaw-explain-report as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-report as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-report as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-report as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-report as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-explain-confirm as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-explain-confirm as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-explain-confirm as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-explain-confirm as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-explain-confirm as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-confirm as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-confirm as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-confirm as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-confirm as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-explain-confirm as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-explain-confirm as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-explain-confirm as student",
+168
+],
+[
+"POST /api/inquiry/jigsaw-explain-confirm as teacher",
+169
+],
+[
+"POST /api/inquiry/jigsaw-explain-confirm as other_teacher",
+170
+],
+[
+"POST /api/inquiry/jigsaw-explain-confirm as admin",
+171
+],
+[
+"PUT /api/inquiry/jigsaw-explain-confirm as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-confirm as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-confirm as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-confirm as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-explain-confirm as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-exemption as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-exemption as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-exemption as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-exemption as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-exemption as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-exemption as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-exemption as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-exemption as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-exemption as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-exemption as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-exemption as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-exemption as student",
+172
+],
+[
+"POST /api/inquiry/jigsaw-exemption as teacher",
+173
+],
+[
+"POST /api/inquiry/jigsaw-exemption as other_teacher",
+174
+],
+[
+"POST /api/inquiry/jigsaw-exemption as admin",
+175
+],
+[
+"PUT /api/inquiry/jigsaw-exemption as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-exemption as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-exemption as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-exemption as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-exemption as admin",
+6
+],
+[
+"GET /api/inquiry/jigsaw-final-submit as none",
+1
+],
+[
+"GET /api/inquiry/jigsaw-final-submit as student",
+75
+],
+[
+"GET /api/inquiry/jigsaw-final-submit as teacher",
+76
+],
+[
+"GET /api/inquiry/jigsaw-final-submit as other_teacher",
+77
+],
+[
+"GET /api/inquiry/jigsaw-final-submit as admin",
+78
+],
+[
+"HEAD /api/inquiry/jigsaw-final-submit as none",
+1
+],
+[
+"HEAD /api/inquiry/jigsaw-final-submit as student",
+75
+],
+[
+"HEAD /api/inquiry/jigsaw-final-submit as teacher",
+76
+],
+[
+"HEAD /api/inquiry/jigsaw-final-submit as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/jigsaw-final-submit as admin",
+78
+],
+[
+"POST /api/inquiry/jigsaw-final-submit as none",
+1
+],
+[
+"POST /api/inquiry/jigsaw-final-submit as student",
+176
+],
+[
+"POST /api/inquiry/jigsaw-final-submit as teacher",
+177
+],
+[
+"POST /api/inquiry/jigsaw-final-submit as other_teacher",
+178
+],
+[
+"POST /api/inquiry/jigsaw-final-submit as admin",
+179
+],
+[
+"PUT /api/inquiry/jigsaw-final-submit as none",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-final-submit as student",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-final-submit as teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-final-submit as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/jigsaw-final-submit as admin",
+6
+],
+[
+"GET /api/inquiry/unknown-action as none",
+1
+],
+[
+"GET /api/inquiry/unknown-action as student",
+75
+],
+[
+"GET /api/inquiry/unknown-action as teacher",
+76
+],
+[
+"GET /api/inquiry/unknown-action as other_teacher",
+77
+],
+[
+"GET /api/inquiry/unknown-action as admin",
+78
+],
+[
+"HEAD /api/inquiry/unknown-action as none",
+1
+],
+[
+"HEAD /api/inquiry/unknown-action as student",
+75
+],
+[
+"HEAD /api/inquiry/unknown-action as teacher",
+76
+],
+[
+"HEAD /api/inquiry/unknown-action as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/unknown-action as admin",
+78
+],
+[
+"POST /api/inquiry/unknown-action as none",
+1
+],
+[
+"POST /api/inquiry/unknown-action as student",
+2
+],
+[
+"POST /api/inquiry/unknown-action as teacher",
+3
+],
+[
+"POST /api/inquiry/unknown-action as other_teacher",
+4
+],
+[
+"POST /api/inquiry/unknown-action as admin",
+5
+],
+[
+"PUT /api/inquiry/unknown-action as none",
+6
+],
+[
+"PUT /api/inquiry/unknown-action as student",
+6
+],
+[
+"PUT /api/inquiry/unknown-action as teacher",
+6
+],
+[
+"PUT /api/inquiry/unknown-action as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/unknown-action as admin",
+6
+],
+[
+"GET /api/inquiry/ as none",
+1
+],
+[
+"GET /api/inquiry/ as student",
+75
+],
+[
+"GET /api/inquiry/ as teacher",
+76
+],
+[
+"GET /api/inquiry/ as other_teacher",
+77
+],
+[
+"GET /api/inquiry/ as admin",
+78
+],
+[
+"HEAD /api/inquiry/ as none",
+1
+],
+[
+"HEAD /api/inquiry/ as student",
+75
+],
+[
+"HEAD /api/inquiry/ as teacher",
+76
+],
+[
+"HEAD /api/inquiry/ as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/ as admin",
+78
+],
+[
+"POST /api/inquiry/ as none",
+1
+],
+[
+"POST /api/inquiry/ as student",
+2
+],
+[
+"POST /api/inquiry/ as teacher",
+3
+],
+[
+"POST /api/inquiry/ as other_teacher",
+4
+],
+[
+"POST /api/inquiry/ as admin",
+5
+],
+[
+"PUT /api/inquiry/ as none",
+6
+],
+[
+"PUT /api/inquiry/ as student",
+6
+],
+[
+"PUT /api/inquiry/ as teacher",
+6
+],
+[
+"PUT /api/inquiry/ as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/ as admin",
+6
+],
+[
+"GET /api/inquiry/classes/ as none",
+1
+],
+[
+"GET /api/inquiry/classes/ as student",
+75
+],
+[
+"GET /api/inquiry/classes/ as teacher",
+76
+],
+[
+"GET /api/inquiry/classes/ as other_teacher",
+77
+],
+[
+"GET /api/inquiry/classes/ as admin",
+78
+],
+[
+"HEAD /api/inquiry/classes/ as none",
+1
+],
+[
+"HEAD /api/inquiry/classes/ as student",
+75
+],
+[
+"HEAD /api/inquiry/classes/ as teacher",
+76
+],
+[
+"HEAD /api/inquiry/classes/ as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/classes/ as admin",
+78
+],
+[
+"POST /api/inquiry/classes/ as none",
+1
+],
+[
+"POST /api/inquiry/classes/ as student",
+2
+],
+[
+"POST /api/inquiry/classes/ as teacher",
+3
+],
+[
+"POST /api/inquiry/classes/ as other_teacher",
+4
+],
+[
+"POST /api/inquiry/classes/ as admin",
+5
+],
+[
+"PUT /api/inquiry/classes/ as none",
+6
+],
+[
+"PUT /api/inquiry/classes/ as student",
+6
+],
+[
+"PUT /api/inquiry/classes/ as teacher",
+6
+],
+[
+"PUT /api/inquiry/classes/ as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/classes/ as admin",
+6
+],
+[
+"GET /api/inquiry/classes/extra as none",
+1
+],
+[
+"GET /api/inquiry/classes/extra as student",
+75
+],
+[
+"GET /api/inquiry/classes/extra as teacher",
+76
+],
+[
+"GET /api/inquiry/classes/extra as other_teacher",
+77
+],
+[
+"GET /api/inquiry/classes/extra as admin",
+78
+],
+[
+"HEAD /api/inquiry/classes/extra as none",
+1
+],
+[
+"HEAD /api/inquiry/classes/extra as student",
+75
+],
+[
+"HEAD /api/inquiry/classes/extra as teacher",
+76
+],
+[
+"HEAD /api/inquiry/classes/extra as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/classes/extra as admin",
+78
+],
+[
+"POST /api/inquiry/classes/extra as none",
+1
+],
+[
+"POST /api/inquiry/classes/extra as student",
+2
+],
+[
+"POST /api/inquiry/classes/extra as teacher",
+3
+],
+[
+"POST /api/inquiry/classes/extra as other_teacher",
+4
+],
+[
+"POST /api/inquiry/classes/extra as admin",
+5
+],
+[
+"PUT /api/inquiry/classes/extra as none",
+6
+],
+[
+"PUT /api/inquiry/classes/extra as student",
+6
+],
+[
+"PUT /api/inquiry/classes/extra as teacher",
+6
+],
+[
+"PUT /api/inquiry/classes/extra as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/classes/extra as admin",
+6
+],
+[
+"GET /api/inquiry/CLASSES as none",
+1
+],
+[
+"GET /api/inquiry/CLASSES as student",
+75
+],
+[
+"GET /api/inquiry/CLASSES as teacher",
+76
+],
+[
+"GET /api/inquiry/CLASSES as other_teacher",
+77
+],
+[
+"GET /api/inquiry/CLASSES as admin",
+78
+],
+[
+"HEAD /api/inquiry/CLASSES as none",
+1
+],
+[
+"HEAD /api/inquiry/CLASSES as student",
+75
+],
+[
+"HEAD /api/inquiry/CLASSES as teacher",
+76
+],
+[
+"HEAD /api/inquiry/CLASSES as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/CLASSES as admin",
+78
+],
+[
+"POST /api/inquiry/CLASSES as none",
+1
+],
+[
+"POST /api/inquiry/CLASSES as student",
+2
+],
+[
+"POST /api/inquiry/CLASSES as teacher",
+3
+],
+[
+"POST /api/inquiry/CLASSES as other_teacher",
+4
+],
+[
+"POST /api/inquiry/CLASSES as admin",
+5
+],
+[
+"PUT /api/inquiry/CLASSES as none",
+6
+],
+[
+"PUT /api/inquiry/CLASSES as student",
+6
+],
+[
+"PUT /api/inquiry/CLASSES as teacher",
+6
+],
+[
+"PUT /api/inquiry/CLASSES as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/CLASSES as admin",
+6
+],
+[
+"GET /api/inquiry/Join as none",
+1
+],
+[
+"GET /api/inquiry/Join as student",
+75
+],
+[
+"GET /api/inquiry/Join as teacher",
+76
+],
+[
+"GET /api/inquiry/Join as other_teacher",
+77
+],
+[
+"GET /api/inquiry/Join as admin",
+78
+],
+[
+"HEAD /api/inquiry/Join as none",
+1
+],
+[
+"HEAD /api/inquiry/Join as student",
+75
+],
+[
+"HEAD /api/inquiry/Join as teacher",
+76
+],
+[
+"HEAD /api/inquiry/Join as other_teacher",
+77
+],
+[
+"HEAD /api/inquiry/Join as admin",
+78
+],
+[
+"POST /api/inquiry/Join as none",
+1
+],
+[
+"POST /api/inquiry/Join as student",
+2
+],
+[
+"POST /api/inquiry/Join as teacher",
+3
+],
+[
+"POST /api/inquiry/Join as other_teacher",
+4
+],
+[
+"POST /api/inquiry/Join as admin",
+5
+],
+[
+"PUT /api/inquiry/Join as none",
+6
+],
+[
+"PUT /api/inquiry/Join as student",
+6
+],
+[
+"PUT /api/inquiry/Join as teacher",
+6
+],
+[
+"PUT /api/inquiry/Join as other_teacher",
+6
+],
+[
+"PUT /api/inquiry/Join as admin",
+6
+],
+[
+"GET /api/inquiry as none",
+6
+],
+[
+"GET /api/inquiry as student",
+6
+],
+[
+"GET /api/inquiry as teacher",
+6
+],
+[
+"GET /api/inquiry as other_teacher",
+6
+],
+[
+"GET /api/inquiry as admin",
+6
+],
+[
+"HEAD /api/inquiry as none",
+6
+],
+[
+"HEAD /api/inquiry as student",
+6
+],
+[
+"HEAD /api/inquiry as teacher",
+6
+],
+[
+"HEAD /api/inquiry as other_teacher",
+6
+],
+[
+"HEAD /api/inquiry as admin",
+6
+],
+[
+"POST /api/inquiry as none",
+6
+],
+[
+"POST /api/inquiry as student",
+6
+],
+[
+"POST /api/inquiry as teacher",
+6
+],
+[
+"POST /api/inquiry as other_teacher",
+6
+],
+[
+"POST /api/inquiry as admin",
+6
+],
+[
+"PUT /api/inquiry as none",
+6
+],
+[
+"PUT /api/inquiry as student",
+6
+],
+[
+"PUT /api/inquiry as teacher",
+6
+],
+[
+"PUT /api/inquiry as other_teacher",
+6
+],
+[
+"PUT /api/inquiry as admin",
+6
+],
+[
+"GET /api/inquiryx/classes as none",
+6
+],
+[
+"GET /api/inquiryx/classes as student",
+6
+],
+[
+"GET /api/inquiryx/classes as teacher",
+6
+],
+[
+"GET /api/inquiryx/classes as other_teacher",
+6
+],
+[
+"GET /api/inquiryx/classes as admin",
+6
+],
+[
+"HEAD /api/inquiryx/classes as none",
+6
+],
+[
+"HEAD /api/inquiryx/classes as student",
+6
+],
+[
+"HEAD /api/inquiryx/classes as teacher",
+6
+],
+[
+"HEAD /api/inquiryx/classes as other_teacher",
+6
+],
+[
+"HEAD /api/inquiryx/classes as admin",
+6
+],
+[
+"POST /api/inquiryx/classes as none",
+6
+],
+[
+"POST /api/inquiryx/classes as student",
+6
+],
+[
+"POST /api/inquiryx/classes as teacher",
+6
+],
+[
+"POST /api/inquiryx/classes as other_teacher",
+6
+],
+[
+"POST /api/inquiryx/classes as admin",
+6
+],
+[
+"PUT /api/inquiryx/classes as none",
+6
+],
+[
+"PUT /api/inquiryx/classes as student",
+6
+],
+[
+"PUT /api/inquiryx/classes as teacher",
+6
+],
+[
+"PUT /api/inquiryx/classes as other_teacher",
+6
+],
+[
+"PUT /api/inquiryx/classes as admin",
+6
+],
+[
+"GET /API/inquiry/classes as none",
+6
+],
+[
+"GET /API/inquiry/classes as student",
+6
+],
+[
+"GET /API/inquiry/classes as teacher",
+6
+],
+[
+"GET /API/inquiry/classes as other_teacher",
+6
+],
+[
+"GET /API/inquiry/classes as admin",
+6
+],
+[
+"HEAD /API/inquiry/classes as none",
+6
+],
+[
+"HEAD /API/inquiry/classes as student",
+6
+],
+[
+"HEAD /API/inquiry/classes as teacher",
+6
+],
+[
+"HEAD /API/inquiry/classes as other_teacher",
+6
+],
+[
+"HEAD /API/inquiry/classes as admin",
+6
+],
+[
+"POST /API/inquiry/classes as none",
+6
+],
+[
+"POST /API/inquiry/classes as student",
+6
+],
+[
+"POST /API/inquiry/classes as teacher",
+6
+],
+[
+"POST /API/inquiry/classes as other_teacher",
+6
+],
+[
+"POST /API/inquiry/classes as admin",
+6
+],
+[
+"PUT /API/inquiry/classes as none",
+6
+],
+[
+"PUT /API/inquiry/classes as student",
+6
+],
+[
+"PUT /API/inquiry/classes as teacher",
+6
+],
+[
+"PUT /API/inquiry/classes as other_teacher",
+6
+],
+[
+"PUT /API/inquiry/classes as admin",
+6
+],
+[
+"GET /api/games/classes as none",
+6
+],
+[
+"GET /api/games/classes as student",
+6
+],
+[
+"GET /api/games/classes as teacher",
+6
+],
+[
+"GET /api/games/classes as other_teacher",
+6
+],
+[
+"GET /api/games/classes as admin",
+6
+],
+[
+"HEAD /api/games/classes as none",
+6
+],
+[
+"HEAD /api/games/classes as student",
+6
+],
+[
+"HEAD /api/games/classes as teacher",
+6
+],
+[
+"HEAD /api/games/classes as other_teacher",
+6
+],
+[
+"HEAD /api/games/classes as admin",
+6
+],
+[
+"POST /api/games/classes as none",
+6
+],
+[
+"POST /api/games/classes as student",
+6
+],
+[
+"POST /api/games/classes as teacher",
+6
+],
+[
+"POST /api/games/classes as other_teacher",
+6
+],
+[
+"POST /api/games/classes as admin",
+6
+],
+[
+"PUT /api/games/classes as none",
+6
+],
+[
+"PUT /api/games/classes as student",
+6
+],
+[
+"PUT /api/games/classes as teacher",
+6
+],
+[
+"PUT /api/games/classes as other_teacher",
+6
+],
+[
+"PUT /api/games/classes as admin",
+6
+],
+[
+"GET class-students without class_id",
+180
+],
+[
+"GET class-students empty class_id",
+180
+],
+[
+"GET activity without id",
+181
+],
+[
+"GET activity empty id",
+181
+],
+[
+"GET workspace without activity_id",
+182
+],
+[
+"GET workspace empty activity_id",
+182
+],
+[
+"GET summary without activity_id",
+182
+],
+[
+"GET summary empty activity_id",
+182
+],
+[
+"GET groups-history without activity_id",
+182
+],
+[
+"GET groups-history empty activity_id",
+182
+],
+[
+"GET game-launch without activity_id",
+182
+],
+[
+"GET game-launch empty activity_id",
+182
+],
+[
+"GET files without activity_id",
+182
+],
+[
+"GET files empty activity_id",
+182
+],
+[
+"GET file-slides without file_id",
+183
+],
+[
+"GET file-slides empty file_id",
+183
+],
+[
+"GET file-download without file_id",
+183
+],
+[
+"GET file-download empty file_id",
+183
+],
+[
+"GET jigsaw-personal-summary without activity_id",
+182
+],
+[
+"GET jigsaw-personal-summary empty activity_id",
+182
+],
+[
+"GET jigsaw-gate without activity_id",
+184
+],
+[
+"GET jigsaw-gate empty activity_id",
+184
+],
+[
+"GET jigsaw-gate without group_id",
+184
+],
+[
+"GET jigsaw-gate empty group_id",
+184
+],
+[
+"GET jigsaw-events without activity_id",
+182
+],
+[
+"GET jigsaw-events empty activity_id",
+182
+],
+[
+"GET activities without optional",
+185
+],
+[
+"GET workspace without optional",
+186
+],
+[
+"GET game-launch without optional",
+187
+],
+[
+"GET files without optional",
+188
+],
+[
+"GET file-download without optional",
+189
+],
+[
+"GET jigsaw-personal-summary without optional",
+190
+],
+[
+"GET jigsaw-events without optional",
+191
+],
+[
+"GET file-download download=0",
+192
+],
+[
+"POST activity-update without activity_id",
+193
+],
+[
+"POST activity-update empty activity_id",
+193
+],
+[
+"POST activity-status without activity_id",
+194
+],
+[
+"POST activity-status empty activity_id",
+194
+],
+[
+"POST activity-status without status",
+194
+],
+[
+"POST activity-status empty status",
+194
+],
+[
+"POST activity-stage without activity_id",
+193
+],
+[
+"POST activity-stage empty activity_id",
+193
+],
+[
+"POST activity-clone without activity_id",
+193
+],
+[
+"POST activity-clone empty activity_id",
+193
+],
+[
+"POST activity-delete without activity_id",
+193
+],
+[
+"POST activity-delete empty activity_id",
+193
+],
+[
+"POST groups-auto without activity_id",
+193
+],
+[
+"POST groups-auto empty activity_id",
+193
+],
+[
+"POST groups-manual without activity_id",
+195
+],
+[
+"POST groups-manual empty activity_id",
+195
+],
+[
+"POST groups-manual without groups",
+195
+],
+[
+"POST groups-manual empty groups",
+195
+],
+[
+"POST roles-rotate without activity_id",
+193
+],
+[
+"POST roles-rotate empty activity_id",
+193
+],
+[
+"POST groups-restore without activity_id",
+196
+],
+[
+"POST groups-restore empty activity_id",
+196
+],
+[
+"POST groups-restore without history_id",
+196
+],
+[
+"POST groups-restore empty history_id",
+196
+],
+[
+"POST notes-sync without activity_id",
+197
+],
+[
+"POST notes-sync empty activity_id",
+197
+],
+[
+"POST notes-sync without group_id",
+197
+],
+[
+"POST notes-sync empty group_id",
+197
+],
+[
+"POST card-add without activity_id",
+197
+],
+[
+"POST card-add empty activity_id",
+197
+],
+[
+"POST card-add without group_id",
+197
+],
+[
+"POST card-add empty group_id",
+197
+],
+[
+"POST reflection-update without activity_id",
+197
+],
+[
+"POST reflection-update empty activity_id",
+197
+],
+[
+"POST reflection-update without group_id",
+197
+],
+[
+"POST reflection-update empty group_id",
+197
+],
+[
+"POST exit-ticket-submit without activity_id",
+193
+],
+[
+"POST exit-ticket-submit empty activity_id",
+193
+],
+[
+"POST teacher-note-save without activity_id",
+197
+],
+[
+"POST teacher-note-save empty activity_id",
+197
+],
+[
+"POST teacher-note-save without group_id",
+197
+],
+[
+"POST teacher-note-save empty group_id",
+197
+],
+[
+"POST file-delete without file_id",
+198
+],
+[
+"POST file-delete empty file_id",
+198
+],
+[
+"POST jigsaw-topics without activity_id",
+193
+],
+[
+"POST jigsaw-topics empty activity_id",
+193
+],
+[
+"POST jigsaw-assign without activity_id",
+193
+],
+[
+"POST jigsaw-assign empty activity_id",
+193
+],
+[
+"POST jigsaw-stage without activity_id",
+193
+],
+[
+"POST jigsaw-stage empty activity_id",
+193
+],
+[
+"POST jigsaw-personal-summary without activity_id",
+193
+],
+[
+"POST jigsaw-personal-summary empty activity_id",
+193
+],
+[
+"POST jigsaw-explain-report without activity_id",
+193
+],
+[
+"POST jigsaw-explain-report empty activity_id",
+193
+],
+[
+"POST jigsaw-explain-confirm without activity_id",
+193
+],
+[
+"POST jigsaw-explain-confirm empty activity_id",
+193
+],
+[
+"POST jigsaw-exemption without activity_id",
+193
+],
+[
+"POST jigsaw-exemption empty activity_id",
+193
+],
+[
+"POST jigsaw-final-submit without activity_id",
+197
+],
+[
+"POST jigsaw-final-submit empty activity_id",
+197
+],
+[
+"POST jigsaw-final-submit without group_id",
+197
+],
+[
+"POST jigsaw-final-submit empty group_id",
+197
+],
+[
+"POST activity-stage without optional",
+199
+],
+[
+"POST groups-auto without optional",
+200
+],
+[
+"POST roles-rotate without optional",
+201
+],
+[
+"POST teacher-note-save without optional",
+202
+],
+[
+"POST activity-stage bad stage_index",
+203
+],
+[
+"POST groups-auto bad group_size",
+204
+],
+[
+"POST notes-sync conflict",
+205
+],
+[
+"POST join body unreadable",
+206
+],
+[
+"POST file-delete body unreadable",
+207
+],
+[
+"POST activity-create body unreadable",
+208
+],
+[
+"POST jigsaw-final-submit body unreadable",
+208
+],
+[
+"POST unknown-action body unreadable",
+208
+],
+[
+"POST join foreign origin",
+209
+],
+[
+"POST join same origin",
+210
+],
+[
+"POST join empty origin",
+81
+],
+[
+"POST file-upload foreign origin",
+211
+],
+[
+"POST file-upload same origin",
+212
+],
+[
+"POST file-upload empty origin",
+213
+],
+[
+"POST activity-create foreign origin",
+211
+],
+[
+"POST activity-create same origin",
+214
+],
+[
+"POST activity-create empty origin",
+93
+],
+[
+"POST unknown-action foreign origin",
+211
+],
+[
+"POST unknown-action same origin",
+215
+],
+[
+"POST unknown-action empty origin",
+3
+],
+[
+"GET classes foreign origin",
+12
+],
+[
+"POST join cookie=none login=student",
+216
+],
+[
+"POST join cookie=none login=teacher",
+217
+],
+[
+"POST join cookie=none login=fail",
+218
+],
+[
+"POST join cookie=student login=student",
+219
+],
+[
+"POST join cookie=student login=teacher",
+219
+],
+[
+"POST join cookie=student login=fail",
+219
+],
+[
+"POST join cookie=teacher login=student",
+220
+],
+[
+"POST join cookie=teacher login=teacher",
+221
+],
+[
+"POST join cookie=teacher login=fail",
+222
+],
+[
+"POST join cookie=other_teacher login=student",
+223
+],
+[
+"POST join cookie=other_teacher login=teacher",
+224
+],
+[
+"POST join cookie=other_teacher login=fail",
+225
+],
+[
+"POST join cookie=admin login=student",
+226
+],
+[
+"POST join cookie=admin login=teacher",
+227
+],
+[
+"POST join cookie=admin login=fail",
+228
+],
+[
+"POST join session store failure",
+229
+],
+[
+"POST join login only",
+230
+],
+[
+"POST join password only",
+230
+],
+[
+"POST join no code",
+231
+],
+[
+"POST join code None",
+232
+],
+[
+"POST join local mode",
+79
+],
+[
+"POST join no client address",
+79
+],
+[
+"POST join service refuses",
+233
+],
+[
+"POST join service fails",
+234
+],
+[
+"GET code-info no code",
+235
+],
+[
+"GET code-info service refuses",
+236
+],
+[
+"GET code-info service fails",
+237
+],
+[
+"POST file-upload json",
+238
+],
+[
+"POST file-upload json filename+file_base64",
+239
+],
+[
+"POST file-upload json content_base64",
+240
+],
+[
+"POST file-upload json without activity_id",
+241
+],
+[
+"POST file-upload json without group_id",
+241
+],
+[
+"POST file-upload json without file_name",
+241
+],
+[
+"POST file-upload json without base64",
+241
+],
+[
+"POST file-upload json bad base64",
+242
+],
+[
+"POST file-upload json body unreadable",
+243
+],
+[
+"POST file-upload json service refuses",
+244
+],
+[
+"POST file-upload json at 28MB",
+245
+],
+[
+"POST file-upload json over 28MB",
+246
+],
+[
+"POST file-upload raw",
+247
+],
+[
+"POST file-upload raw upper-case json type",
+248
+],
+[
+"POST file-upload raw no content type",
+249
+],
+[
+"POST file-upload raw file_name query",
+250
+],
+[
+"POST file-upload raw without activity_id",
+251
+],
+[
+"POST file-upload raw without group_id",
+251
+],
+[
+"POST file-upload raw without filename",
+251
+],
+[
+"POST file-upload raw length zero",
+252
+],
+[
+"POST file-upload raw length negative",
+253
+],
+[
+"POST file-upload raw length missing",
+254
+],
+[
+"POST file-upload raw length not a number",
+255
+],
+[
+"POST file-upload raw length at 20MB",
+256
+],
+[
+"POST file-upload raw length over 20MB",
+257
+],
+[
+"POST file-upload raw length at 28MB",
+258
+],
+[
+"POST file-upload raw length over 28MB",
+246
+],
+[
+"POST file-upload raw service fails",
+259
+],
+[
+"POST file-upload raw no login",
+1
+],
+[
+"GET student-activities service identity",
+260
+],
+[
+"GET classes service identity",
+261
+],
+[
+"GET files service identity",
+262
+],
+[
+"GET file-download service identity",
+263
+],
+[
+"GET jigsaw-events service identity",
+264
+],
+[
+"POST file-delete service identity",
+265
+],
+[
+"POST activity-create service identity",
+266
+],
+[
+"POST notes-sync service identity",
+267
+],
+[
+"POST jigsaw-final-submit service identity",
+268
+],
+[
+"GET classes provider identity",
+269
+],
+[
+"POST join provider identity",
+270
+],
+[
+"GET student-activities service other",
+271
+],
+[
+"GET classes service other",
+272
+],
+[
+"GET files service other",
+273
+],
+[
+"GET file-download service other",
+274
+],
+[
+"GET jigsaw-events service other",
+275
+],
+[
+"POST file-delete service other",
+276
+],
+[
+"POST activity-create service other",
+277
+],
+[
+"POST notes-sync service other",
+278
+],
+[
+"POST jigsaw-final-submit service other",
+279
+],
+[
+"GET classes provider other",
+280
+],
+[
+"POST join provider other",
+281
+],
+[
+"GET classes session store failure",
+282
+],
+[
+"GET classes identity_error fails",
+283
+],
+[
+"POST activity-create identity_error fails",
+284
+],
+[
+"GET classes account setup refuses",
+12
+],
+[
+"POST activity-create account setup refuses",
+93
+],
+[
+"POST join account setup refuses",
+81
+]
+]
+}

@@ -3,8 +3,11 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
+import os
 import re
 import secrets
+import sys
 import threading
 import time
 import urllib.error
@@ -33,6 +36,33 @@ SESSION_COOKIE = "__session"
 SESSION_SECONDS = 8 * 60 * 60
 MAX_SECRET_LENGTH = 200
 PBKDF2_ROUNDS = 210_000  # Matches the existing SQLite credential format.
+
+# 3-c-1 measurement: how long the per-request session check takes.
+# One line per call, and only on Cloud Run (K_SERVICE is set there); silent in tests and on the classroom PC.
+_SESSION_TIMING = logging.getLogger("thinkgrow.session_timing")
+if os.environ.get("K_SERVICE") and not _SESSION_TIMING.handlers:
+    _timing_handler = logging.StreamHandler(sys.stdout)
+    _timing_handler.setFormatter(logging.Formatter("%(message)s"))
+    _SESSION_TIMING.addHandler(_timing_handler)
+    _SESSION_TIMING.setLevel(logging.INFO)
+    _SESSION_TIMING.propagate = False
+
+
+def _log_session_timing(started, marks, profile):
+    """Durations and the role only: no cookie, uid, name or error text."""
+    try:
+        ended = time.monotonic()
+        verified = marks.get("verified")
+        role = profile.get("role") if isinstance(profile, dict) else None
+        _SESSION_TIMING.info(
+            "session_check total_ms=%d verify_ms=%d lookup_ms=%d role=%s ok=%d",
+            round((ended - started) * 1000),
+            round(((verified if verified is not None else ended) - started) * 1000),
+            round((ended - verified) * 1000) if verified is not None else 0,
+            role if role in ("teacher", "student", "school_admin") else "none",
+            1 if profile is not None else 0)
+    except Exception:
+        pass
 
 
 def _field(value, name, limit, required=True):
@@ -998,8 +1028,22 @@ class IdentityService:
     def session(self, cookie):
         if not cookie:
             raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        if not _SESSION_TIMING.isEnabledFor(logging.INFO):
+            return self._session_profile(cookie, None)
+        marks = {}
+        started = time.monotonic()
+        profile = None
+        try:
+            profile = self._session_profile(cookie, marks)
+            return profile
+        finally:
+            _log_session_timing(started, marks, profile)
+
+    def _session_profile(self, cookie, marks):
         try:
             claims = self.auth.verify_session_cookie(cookie, check_revoked=True, app=self.app)
+            if marks is not None:
+                marks["verified"] = time.monotonic()
             uid = claims.get("uid")
             if not isinstance(uid, str) or not uid:
                 raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")

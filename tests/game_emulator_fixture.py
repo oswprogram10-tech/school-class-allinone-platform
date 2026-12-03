@@ -25,6 +25,11 @@ from cloud.config import Settings
 from cloud.identity import _email_key
 from 서버.game_crypto import create_package_signature, ed25519_publickey
 
+try:
+    from game_service_patch import patch_game_global
+except ImportError:
+    from tests.game_service_patch import patch_game_global
+
 TEST_KEY_ID = "synthetic-cloud-game-sharing"
 TEST_SEED = bytes.fromhex("6c" * 32)
 TEST_PUBLIC_KEY = ed25519_publickey(TEST_SEED).hex()
@@ -341,7 +346,7 @@ class GameEmulatorFixture:
         item = next(row for row in fixture if row["id"] == catalog_id)
         item["can_install"] = True
         item.pop("unavailable_reason", None)
-        with mock.patch.object(game_service, "APPROVED_CATALOG", fixture):
+        with patch_game_global("APPROVED_CATALOG", fixture):
             payload = ({"package_base64": self._approved_catalog_package_b64(catalog_id)}
                        if package_bytes else {"catalog_id": catalog_id})
             return self.call("/api/games/install", "POST", payload,

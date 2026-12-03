@@ -1,5 +1,4 @@
 """Teacher-reviewed immutable catalogs and version-bound student criteria."""
-import copy
 import hashlib
 import json
 import re
@@ -236,10 +235,8 @@ class EssayCurriculumMixin:
     def student_problem(self, problem, student_id: str = "", assignment_id: str = ""):
         try:
             from .essay_questions import sanitize_question_for_student
-            from .essay_secrets import SecretStore
         except ImportError:
             from essay_questions import sanitize_question_for_student
-            from essay_secrets import SecretStore
         result = sanitize_question_for_student(
             problem, student_id, assignment_id,
             matching_id_secret=(self.matching_id_secret()
