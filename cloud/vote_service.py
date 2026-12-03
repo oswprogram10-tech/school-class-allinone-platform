@@ -14,6 +14,7 @@ import uuid
 
 from .identity import IdentityError
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
+from . import core_store
 
 _VOTE_LOCK = threading.Lock()
 _VOTE_FAILED_ATTEMPTS = {}
@@ -149,7 +150,7 @@ class VoteService:
         self.db.collection("polls").document(poll_id).set(doc_data)
 
         # Audit log
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "action": "vote_poll_create",
             "target_type": "poll",

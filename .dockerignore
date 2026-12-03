@@ -64,6 +64,7 @@
 !cloud/authoring_items.py
 !cloud/class_roster.py
 !cloud/service_guards.py
+!cloud/core_store.py
 !cloud/learning_analysis.py
 !cloud/problem_packages.py
 !cloud/lesson_flows.py

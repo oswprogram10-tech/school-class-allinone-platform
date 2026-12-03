@@ -23,6 +23,7 @@ from .question_types import (
 )
 # Shared with the local server since W4 (golden: tests/test_authoring_items.py).
 from .authoring_items import normalize_authoring_item as _normalize_authoring_item
+from . import core_store
 
 AUTHORING_PROMPT_VERSION = "ai-authoring-v1"
 MAX_SOURCE_TEXT_CHARS = 20000
@@ -628,7 +629,7 @@ class AIAuthoringService:
             raise
 
         # Audit log entry without leaking source text or API keys
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id,
             "action": "ai_authoring_generate",
             "target_type": "ai_authoring_job",
@@ -746,7 +747,7 @@ class AIAuthoringService:
                 409, "RETENTION_APPROVAL_REQUIRED",
             )
         job_ref.delete()
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id,
             "action": "ai_authoring_delete",
             "target_type": "ai_authoring_job",

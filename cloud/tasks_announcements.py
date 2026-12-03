@@ -13,6 +13,7 @@ import uuid
 from datetime import datetime, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 def _task_uuid():
@@ -107,7 +108,7 @@ class TasksAnnouncementsService:
 
     def _audit(self, actor_id, action, target_type, target_id, details=None):
         log_id = uuid.uuid4().hex
-        self.db.collection("auditLogs").document(log_id).set({
+        core_store.audit_log_doc(self.db, log_id).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 
 from .evaluation_common import _iso, _text
 from .identity import IdentityError
+from . import core_store
 
 
 class EvaluationOCRMixin:
@@ -142,7 +143,7 @@ class EvaluationOCRMixin:
         }
         self.db.collection("answerTranscripts").document(tid).set(doc)
 
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id, "action": "ocr_recognition", "target_type": "answer_media",
             "target_id": media_id, "details": {"assignment_id": assignment_id, "transcript_id": tid, "text_length": len(raw_text)},
             "created_at": now

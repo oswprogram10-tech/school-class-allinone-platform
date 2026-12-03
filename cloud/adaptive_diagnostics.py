@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional
 
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 ADAPTIVE_PATHS = "adaptiveDiagnosticPaths"
 ADAPTIVE_RUNS = "adaptivePathRuns"
@@ -168,7 +169,7 @@ class AdaptiveDiagnosticsService:
         return class_id
 
     def _audit(self, actor_id: str, action: str, target_type: str, target_id: str, details: Optional[Dict[str, Any]] = None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,

@@ -13,6 +13,7 @@ import uuid
 from .identity import IdentityError, grant_is_active
 from .secret_keys import master_key
 from .evaluation_common import _text
+from . import core_store
 
 try:
     from .question_types import (
@@ -390,7 +391,7 @@ class AssessmentDataService:
 
         new_id = migration_key[:32] if migration_key else uuid.uuid4().hex
         new_ref = self.db.collection("problems").document(new_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         now = datetime.now(timezone.utc)
         document = {
             **clean, "evaluation_mode": mode, "show_hint": show_hint,
@@ -554,7 +555,7 @@ class AssessmentDataService:
         @self.identity._transactional
         def persist(tx):
             tx.set(self.db.collection("assignments").document(assignment_id), doc)
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "assignment_create", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"class_id": class_id, "problem_id": problem_id},
                 "created_at": now,
@@ -714,7 +715,7 @@ class AssessmentDataService:
             for adoc in assignment_docs:
                 t.set(self.db.collection("assignments").document(adoc["id"]), adoc)
             audit_id = uuid.uuid4().hex
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id,
                 "action": "create_bundle",
                 "target_type": "bundle",
@@ -1230,7 +1231,7 @@ class AssessmentDataService:
                     tx.set(self.db.collection("gradingResults").document(gid), g_doc)
                     a_doc["grading_status"] = "grading"
 
-                tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                     "actor_id": student_id, "action": "submit", "target_type": "answer",
                     "target_id": ans_id, "details": {"version": new_ver}, "created_at": now,
                 })
@@ -1387,7 +1388,7 @@ class AssessmentDataService:
                 a_doc["created_at"] = now
             tx.set(ans_ref, a_doc, merge=True)
 
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "proxy_answer_submit", "target_type": "answer",
                 "target_id": ans_id,
                 "details": {"student_id": student_id, "version": new_ver, "input_mode": input_mode, "submit": submit},
@@ -1506,7 +1507,7 @@ class AssessmentDataService:
                 tx.update(self.db.collection("answers").document(answer["id"]), {
                     "grading_status": "graded", "updated_at": now
                 })
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "grade", "target_type": "grading",
                 "target_id": gid, "details": {"confirmed": confirm}, "created_at": now,
             })
@@ -1547,7 +1548,7 @@ class AssessmentDataService:
         def persist(tx):
             tx.update(self.db.collection("gradingResults").document(gid), {"public": True, "updated_at": now})
             tx.update(self.db.collection("answers").document(answer["id"]), {"grading_status": "published", "grading_revision": uuid.uuid4().hex, "updated_at": now})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "publish", "target_type": "grading",
                 "target_id": gid, "details": {"answer_id": answer["id"]}, "created_at": now,
             })
@@ -1673,7 +1674,7 @@ class AssessmentDataService:
             if bundle_id:
                 b_ref = self.db.collection("assignmentBundles").document(bundle_id)
                 t.update(b_ref, {"status": state, "updated_at": now})
-            t.create(self.db.collection("auditLogs").document(audit_id), {
+            t.create(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "assignment_state", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"status": state, "bundle_id": bundle_id, "count": len(target_ids)},
                 "created_at": now,
@@ -1736,7 +1737,7 @@ class AssessmentDataService:
                 ans_data = ans_snap.to_dict()
                 if ans_data.get("submission_status") in {"submitted", "resubmission_complete"}:
                     t.update(ans_ref, {"submission_status": "revision_allowed", "updated_at": now})
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "exception", "target_type": "assignment",
                 "target_id": assignment_id,
                 "details": {"student_id": student_id, "allow_resubmission": allow_resubmission, "due_at": due_at},
@@ -1794,7 +1795,7 @@ class AssessmentDataService:
                         revert_status = "resubmission_complete" if ans_data.get("current_version", 1) > 1 else "submitted"
                         t.update(ans_ref, {"submission_status": revert_status, "updated_at": now})
 
-            t.create(self.db.collection("auditLogs").document(audit_id), {
+            t.create(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "retake_permission", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"student_id": target_student, "allowed": allowed},
                 "created_at": now,
@@ -1833,7 +1834,7 @@ class AssessmentDataService:
             if ans_snap.exists:
                 t.update(ans_ref, {"submission_status": "revision_allowed", "updated_at": now})
 
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "revision_guidance_saved", "target_type": "assignment",
                 "target_id": assignment_id,
                 "details": {"student_id": student_id, "points": clean_points, "next_action": next_action},
@@ -1966,7 +1967,7 @@ class AssessmentDataService:
         @self.identity._transactional
         def persist(t):
             t.set(self.db.collection("selfReflections").document(ref_id), doc)
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": student_id, "action": "self_reflection_submit", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"understanding": understanding, "version": ver_str},
                 "created_at": now,

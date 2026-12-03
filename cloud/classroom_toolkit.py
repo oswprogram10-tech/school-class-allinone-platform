@@ -14,6 +14,7 @@ state, inside an atomic transaction that enforces optimistic concurrency on
 import copy
 
 from .identity import IdentityError, _timestamp
+from . import core_store
 
 FOCUS_ACTIONS = {"publish", "clear"}
 BOARD_ACTIONS = {"save", "clear"}
@@ -81,7 +82,7 @@ class ClassroomToolkitService:
 
     def _audit(self, actor_id, action, target_type, target_id, details=None):
         import uuid
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,

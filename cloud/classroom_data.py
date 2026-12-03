@@ -14,6 +14,7 @@ import uuid
 from datetime import datetime, timezone
 
 from .identity import IdentityError, grant_is_active
+from . import core_store
 
 
 CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game", "vote"]
@@ -124,7 +125,7 @@ class ClassroomDataService:
             document["school_id"] = verified_school_id
         batch = self.db.batch()
         batch.create(self.db.collection("classes").document(class_id), document)
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": actor["id"], "action": "create", "target_type": "class",
             "target_id": class_id, "details": {}, "created_at": created,
         })
@@ -227,7 +228,7 @@ class ClassroomDataService:
                           academic_revision=revision + 1, academic_updated_by=actor["id"],
                           academic_updated_at=datetime.now(timezone.utc).isoformat())
             tx.update(ref, values)
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "academic-profile-update", "target_type": "class",
                 "target_id": class_id, "details": values, "created_at": datetime.now(timezone.utc)})
             return values
@@ -274,7 +275,7 @@ class ClassroomDataService:
                 return result
             now = datetime.now(timezone.utc)
             tx.update(ref, {**wanted, **academic, "updated_at": now, "updated_by": actor["id"]})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "class-update", "target_type": "class",
                 "target_id": class_id, "details": {"before": before, "after": after, "academic_synced": synced},
                 "created_at": now})
@@ -350,7 +351,7 @@ class ClassroomDataService:
                     raise IdentityError("담당 학급의 학생만 수정할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
                 tx.update(student_ref, {"name": name, "updated_at": datetime.now(timezone.utc)})
                 tx.update(member_ref, {"number": number, "updated_at": datetime.now(timezone.utc)})
-                tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                     "actor_id": actor["id"], "action": "update_student", "target_type": "user",
                     "target_id": student_id, "details": {}, "created_at": datetime.now(timezone.utc),
                 })
@@ -387,7 +388,7 @@ class ClassroomDataService:
             tx.create(login_ref, {"student_id": student_id, "created_at": created})
             tx.create(membership_ref, {"student_id": student_id, "class_id": class_id,
                                        "active": True, "number": number, "joined_at": created})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "add_student", "target_type": "class",
                 "target_id": class_id, "details": {"student_id": student_id}, "created_at": created,
             })
@@ -653,7 +654,7 @@ class ClassroomDataService:
                 "student": {"uid": student_id, "login": login, **credential_fields,
                             "name": row["name"], "active": True, "created_at": now},
             })
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional

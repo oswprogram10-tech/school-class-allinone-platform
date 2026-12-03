@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .evaluation_common import _iso, _text
 from .identity import IdentityError
+from . import core_store
 
 MOE_2026_GUIDELINE_URL = "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&boardSeq=105372&lev=0&m=0302&opType=N&page=1&s=moe"
 
@@ -94,7 +95,7 @@ class EvaluationGrowthMixin:
             "is_public": is_public, "observed_at": observed_at, "created_at": now
         }
         self.db.collection("observations").document(oid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "create_observation", "target_type": "observation",
             "target_id": oid, "details": {"is_public": is_public}, "created_at": now
         })
@@ -245,7 +246,7 @@ class EvaluationGrowthMixin:
             "created_by": teacher_id, "created_at": now, "updated_at": now,
         }
         self.db.collection("studentPortfolios").document(pid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "save_portfolio", "target_type": "student_portfolio",
             "target_id": pid, "created_at": now
         })
@@ -377,7 +378,7 @@ class EvaluationGrowthMixin:
             "status": status, "teacher_id": teacher_id, "created_at": now, "updated_at": now
         }
         self.db.collection("schoolRecordDrafts").document(rid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "save_school_record", "target_type": "school_record",
             "target_id": rid, "details": {"subject": subject, "status": status, "is_approved": is_approved, "warnings_count": len(warnings)},
             "created_at": now

@@ -10,6 +10,7 @@ from datetime import timezone
 
 from .evaluation_common import _canonical, _iso, _text
 from .identity import IdentityError
+from . import core_store
 
 
 class EvaluationAIWorkflowMixin:
@@ -81,7 +82,7 @@ class EvaluationAIWorkflowMixin:
         all_evidence = p_a['evidence'] + p_b['evidence']
         for quote in all_evidence:
             if quote not in student_text:
-                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                     "actor_id": teacher_id, "action": "ai_evidence_mismatch", "target_type": "answer_version",
                     "target_id": ver["id"], "details": {"mismatched_quote": quote},
                     "created_at": datetime.datetime.now(timezone.utc)
@@ -156,7 +157,7 @@ class EvaluationAIWorkflowMixin:
             "final_feedback": final_fb,
             "updated_at": now,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_deliberation_confirmed", "target_type": "ai_deliberation",
             "target_id": delib_id, "details": {"choice": choice}, "created_at": now
         })
@@ -442,7 +443,7 @@ class EvaluationAIWorkflowMixin:
             "created_at": now,
         }
         self.db.collection("aiProposals").document(key).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_ready", "target_type": "ai_proposal",
             "target_id": key, "details": {"model": doc["model"], "kind": payload["kind"]},
             "created_at": now
@@ -466,7 +467,7 @@ class EvaluationAIWorkflowMixin:
 
         now = datetime.datetime.now(timezone.utc)
         doc_ref.update({"state": "reviewed", "reviewed_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_reviewed", "target_type": "ai_proposal",
             "target_id": pid, "details": {"action": action}, "created_at": now
         })
@@ -554,7 +555,7 @@ class EvaluationAIWorkflowMixin:
             "revision": new_rev, "updated_by": teacher_id, "updated_at": now
         }
         doc_ref.set(new_doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "processing_permission", "target_type": "class",
             "target_id": class_id, "details": {"student_id": student_id, "purpose": purpose, "state": state},
             "created_at": now

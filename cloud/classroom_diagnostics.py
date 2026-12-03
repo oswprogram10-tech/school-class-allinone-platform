@@ -10,6 +10,7 @@ import uuid
 from datetime import datetime, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -177,7 +178,7 @@ class ClassroomDiagnosticsService:
                "started_at": now, "ended_at": None, "updated_at": now}
         pointer_ref = self.db.collection("classroomDiagnosticClassState").document(class_id)
         session_ref = self.db.collection("classroomDiagnosticSessions").document(session_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -210,7 +211,7 @@ class ClassroomDiagnosticsService:
         if not initial or initial.get("class_id") != class_id:
             raise IdentityError("수업 진단을 찾을 수 없습니다.", 404, "DIAGNOSTIC_NOT_FOUND")
         self._authorize_teacher_session(actor, class_id, initial, "assign")
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -247,7 +248,7 @@ class ClassroomDiagnosticsService:
             raise IdentityError("진행 중인 수업 진단을 찾을 수 없습니다.", 409, "DIAGNOSTIC_NOT_ACTIVE")
         self._authorize_teacher_session(actor, class_id, initial, "assign")
         self._authorize_teacher(actor, class_id, "assign", subject=subject_code)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
         result = {"event_id": None}
 
@@ -285,7 +286,7 @@ class ClassroomDiagnosticsService:
         pointer_ref = self.db.collection("classroomDiagnosticClassState").document(class_id)
         submission_id = f"{session_id}__{actor['id']}"
         submission_ref = self.db.collection("classroomDiagnosticSubmissions").document(submission_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction(); result = {}
 
         @self.identity._transactional
@@ -334,7 +335,7 @@ class ClassroomDiagnosticsService:
         session_ref = self.db.collection("classroomDiagnosticSessions").document(session_id)
         pointer_ref = self.db.collection("classroomDiagnosticClassState").document(class_id)
         submission_ref = self.db.collection("classroomDiagnosticSubmissions").document(f"{session_id}__{student_id}")
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         initial_snap = session_ref.get(); initial = initial_snap.to_dict() if initial_snap.exists else None
         if not initial or initial.get("class_id") != class_id:
             raise IdentityError("수업 진단을 찾을 수 없습니다.", 404, "DIAGNOSTIC_NOT_FOUND")
