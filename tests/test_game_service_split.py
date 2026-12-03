@@ -123,6 +123,13 @@ SERVICE_METHOD_KINDS = {
 }
 
 
+# Module-level names that tests replace through tests/game_service_patch.py, and the GameService
+# methods that read them.
+PATCHED_GLOBAL_READERS = {
+    "check_rate_limit": ("join_room",),
+}
+
+
 class GameServiceSharedTests(unittest.TestCase):
     def test_game_service_reexports_the_same_objects(self):
         from cloud import game_service, game_service_shared
@@ -212,6 +219,21 @@ class GameServicePatchHelperTests(unittest.TestCase):
         self.assertEqual(set(GAME_SERVICE_MODULES),
                          {"cloud.game_service", "cloud.game_service_shared"}
                          | {"cloud." + Path(path).stem for path, _ in SPLIT_MODULES})
+
+    def test_patched_names_reach_the_moved_methods(self):
+        # Tests replace these module-level names with patch_game_global; the methods that read them
+        # must see the replacement wherever they live now.
+        try:
+            from game_service_patch import patch_game_global
+        except ImportError:
+            from tests.game_service_patch import patch_game_global
+        from cloud.game_service import GameService
+        for name, readers in PATCHED_GLOBAL_READERS.items():
+            fake = object()
+            with patch_game_global(name, fake):
+                for method in readers:
+                    with self.subTest(name=name, method=method):
+                        self.assertIs(getattr(GameService, method).__globals__[name], fake)
 
 
 if __name__ == "__main__":

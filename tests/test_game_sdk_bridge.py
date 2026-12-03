@@ -36,6 +36,10 @@ except ImportError:
     from tests.game_emulator_fixture import (
         EMULATOR_REASON, EMULATOR_SETTINGS, TEST_KEY_ID, TEST_SEED, GameEmulatorFixture,
     )
+try:
+    from game_service_patch import patch_game_global
+except ImportError:
+    from tests.game_service_patch import patch_game_global
 from 서버.game_crypto import create_package_signature
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -283,7 +287,7 @@ class SdkResultTests(SdkBridgeBase):
 
     def test_rejoining_the_same_run_keeps_the_result_so_it_cannot_be_sent_twice(self):
         self.games.save_sdk_result(STUDENT, self.install_id, self.result_payload())
-        with mock.patch.object(gs, "check_rate_limit"):
+        with patch_game_global("check_rate_limit"):
             self.games.join_room(STUDENT, self.install_id, {
                 "class_id": CLASS_B, "room_code": self.room_ref().get().to_dict()["room_code"]})
         self.assertIn("sdk_result", self.participant())
