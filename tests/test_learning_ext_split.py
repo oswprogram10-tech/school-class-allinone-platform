@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPLIT = (
     ("cloud/learning_ext_worksheet.py", "WorksheetAnnotationsMixin"),
     ("cloud/learning_ext_video.py", "VideoActivitiesMixin"),
+    ("cloud/learning_ext_lesson_flow.py", "LessonFlowMixin"),
 )
 
 MOVED_METHODS = {
@@ -28,6 +29,11 @@ MOVED_METHODS = {
         "_video_link", "_video_seconds", "_normalize_video_prompts", "_video_prompts", "_video_class_role",
         "_video_activity", "_video_summary", "_video_responses", "save_video_activity",
         "list_video_activities", "get_video_activity_detail", "save_video_response",
+    ),
+    "LessonFlowMixin": (
+        "_normalize_lesson_flow", "save_lesson_flow", "list_lesson_flow_runs", "_lesson_flow_stale",
+        "_lesson_flow_step_key", "_lesson_flow_run_response", "_lesson_flow_launch_room",
+        "_lesson_flow_execute", "_run_lesson_flow_step", "run_lesson_flow", "resume_lesson_flow",
     ),
 }
 
