@@ -47,6 +47,21 @@ STANDARD_ROLES = [
     "시간 관리자",  # Timekeeper
 ]
 
+# O8: an activity's subject. Same elementary list and order as essay.js SUBJECT_OPTIONS.
+INQUIRY_SUBJECTS = (
+    "국어", "수학", "사회", "과학", "영어", "도덕", "실과", "체육", "음악", "미술",
+    "바른 생활", "슬기로운 생활", "즐거운 생활",
+)
+DEFAULT_INQUIRY_SUBJECT = "과학"
+
+
+def _inquiry_subject(value: Any) -> Optional[str]:
+    """The subject when ``value`` names one in the list (spaces trimmed), otherwise None."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    return value if value in INQUIRY_SUBJECTS else None
+
 
 # GAME-V15: the five engine games left the API image. They are now marketplace server games a
 # teacher installs and opens from the game console, so an inquiry mission cannot link or launch them.
@@ -312,6 +327,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "mission_config": mission_config,
             "mode": mode,
             "jigsaw_config": jigsaw_config,
+            "subject": _inquiry_subject(payload.get("subject")) or DEFAULT_INQUIRY_SUBJECT,
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -520,7 +536,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 raise IdentityError(ENGINE_GAME_MISSION_TEACHER_MESSAGE, 400, "ENGINE_GAME_RETIRED")
 
         now = _utc_now()
-        self.db.collection("inquiryActivities").document(activity_id).update({
+        update_data = {
             "title": title,
             "learning_goal": learning_goal,
             "guide": guide,
@@ -528,7 +544,12 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "stages": stages,
             "mission_config": mission_config,
             "updated_at": now,
-        })
+        }
+        # A request without a known subject (e.g. from an older screen) keeps the stored one.
+        subject = _inquiry_subject(payload.get("subject"))
+        if subject:
+            update_data["subject"] = subject
+        self.db.collection("inquiryActivities").document(activity_id).update(update_data)
         return self.get_activity(actor, activity_id)
 
     def set_activity_status(self, actor: Dict[str, Any], activity_id: str, status: str) -> Dict[str, Any]:
@@ -600,6 +621,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "mission_config": original.get("mission_config", {}),
             "mode": original.get("mode", "standard"),
             "jigsaw_config": dict(original.get("jigsaw_config") or {}),
+            "subject": _inquiry_subject(original.get("subject")) or DEFAULT_INQUIRY_SUBJECT,
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
