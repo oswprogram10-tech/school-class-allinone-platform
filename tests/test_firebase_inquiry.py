@@ -229,12 +229,22 @@ class FakeCollection(FakeQuery):
         return FakeDocRef(self.db, f"{self.collection}/{doc_id}")
 
 
+class FakeTransaction:
+    """Applies each write at once. Overlapping saves are covered in test_inquiry_shared_notes_concurrency."""
+
+    def update(self, ref, data):
+        ref.update(data)
+
+
 class FakeFirestore:
     def __init__(self):
         self.data = {}
 
     def collection(self, name):
         return FakeCollection(self, name)
+
+    def transaction(self):
+        return FakeTransaction()
 
 
 class FakeStorageBlob:
@@ -292,6 +302,10 @@ class FakeIdentityService:
         self.sessions = {}
         self.auth = FakeAuth(self)
         self.app = None
+
+    @property
+    def _transactional(self):
+        return lambda function: function
 
     def session(self, cookie_value):
         if not cookie_value or cookie_value not in self.sessions:

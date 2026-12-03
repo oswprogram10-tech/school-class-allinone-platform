@@ -2418,7 +2418,7 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         self.assertIn("만료", self.service.read(
             self.t_alice, "anonymous-displays", {"assignment_id": ["assign_1"]})["expiry_notice"])
 
-        import cloud.learning_extensions as learning_module
+        import cloud.learning_ext_compare as learning_module
         from cloud import rate_limiter
 
         rate_limiter.reset_all_rate_limits()

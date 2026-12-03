@@ -1,7 +1,6 @@
 """Live, teacher-confirmed multi-provider workflows for online AI proposals."""
 import datetime
 import hashlib
-import json
 import os
 import uuid
 from datetime import timezone
@@ -103,7 +102,7 @@ class EvaluationAILiveWorkflowMixin:
         return preview
 
     def ai_batch_preview(self, actor, payload):
-        teacher_id = self._teacher(actor)
+        self._teacher(actor)
         assignment_id = _text(payload.get("assignment_id"), "과제 ID", 64)
         if not self.assessment:
             raise IdentityError("평가 서비스를 사용할 수 없습니다.", 503, "ASSESSMENT_UNAVAILABLE")
