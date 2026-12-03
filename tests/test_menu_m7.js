@@ -20,6 +20,8 @@ const problemScreen = nl(fs.readFileSync(path.join(root, '학생용_프로그램
 const aiAuthoringScreen = nl(fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-ai-authoring.js'), 'utf8'));
 // studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
 const studentAnswerScreen = nl(fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-answer.js'), 'utf8'));
+// studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+const studentHomeScreen = nl(fs.readFileSync(path.join(root, '학생용_프로그램', 'essay-student-home.js'), 'utf8'));
 
 class Node {
   constructor(tag) { this.tag = tag; this.children = []; this.className = ''; this.title = ''; this._text = ''; this.parent = null; this.id = ''; this.attrs = {}; }
@@ -114,7 +116,7 @@ test('3b. layout, labels and hero copy', () => {
   assert.match(essay, /setup:\['설정','처음 설정'\]/);
   assert.ok(essay.includes("settings:'계정과 알림, AI 연결, 백업을 한곳에서 정해요.'"));
   assert.ok(essay.includes("settings:[['처음 설정', stats.setupDone"));
-  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen).includes('운영 준비·학교 확인'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen).includes('운영 준비·학교 확인'));
   const nav = vm.createContext({});
   vm.runInContext('var teacherSetup={completed:true};var navContext={};function setNavContext(g,l){navContext={g,l};}\n'
     + 'const teacherViewMeta={setup:["설정","처음 설정"],records:["설정","계정·데이터·백업"],dashboard:["오늘","오늘"]};'
@@ -128,7 +130,8 @@ test('3b. layout, labels and hero copy', () => {
 });
 
 // ------------------------------------------------------------------ recordsView harness
-const recordsSource = essay.slice(essay.indexOf('async function recordsView(parent) {'), essay.indexOf('function studentHome(parent) {'));
+// End marker: the pointer comment essay.js keeps where studentHome() was; the function moved to essay-student-home.js (plan 5-3).
+const recordsSource = essay.slice(essay.indexOf('async function recordsView(parent) {'), essay.indexOf("// studentHome(parent), the student's home screen, lives in essay-student-home.js"));
 
 function harness({ cloud = true, setupDecl = '{completed:true}', notifications, view = 'records' } = {}) {
   const calls = [], renders = [], navigations = [];

@@ -10,6 +10,8 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const ESSAY = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay.js'), 'utf8');
+// studentHome(parent) lives in essay-student-home.js, which the page runs after essay.js (plan 5-3).
+const STUDENT_HOME = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay-student-home.js'), 'utf8');
 const PREPARE = fs.readFileSync(path.join(ROOT, 'scripts/firebase_prepare.py'), 'utf8');
 
 const NAMES = [
@@ -109,6 +111,7 @@ function harness({role = 'teacher', cloud = false, source = ESSAY} = {}) {
     },
   });
   vm.runInContext(source, context);
+  vm.runInContext(STUDENT_HOME, context);
   return {context, run: code => vm.runInContext(code, context)};
 }
 

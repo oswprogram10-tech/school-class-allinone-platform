@@ -16,6 +16,7 @@ const CONVERTED = [
   '학생용_프로그램/essay-problem.js',
   '학생용_프로그램/essay-ai-authoring.js',
   '학생용_프로그램/essay-student-answer.js',
+  '학생용_프로그램/essay-student-home.js',
   '학생용_프로그램/essay-extra.js',
   '학생용_프로그램/essay-stage2.js',
   '학생용_프로그램/essay-stage3.js',

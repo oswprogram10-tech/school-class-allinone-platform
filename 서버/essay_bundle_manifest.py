@@ -8,7 +8,7 @@ only. Online-only scripts are appended by firebase_prepare after this list.
 essay-dashboard.js (the teacher's first screen) uses essay.js top-level names,
 so it comes right after essay.js. The other essay-<screen>.js files moved out of
 essay.js (essay-weekly-calendar.js, essay-problem.js, essay-ai-authoring.js,
-essay-student-answer.js) follow it for the same reason.
+essay-student-answer.js, essay-student-home.js) follow it for the same reason.
 
 inquiry.js (the teacher "together inquiry lab" screen) is a mount()/unmount() module
 that uses essay.js globals, so it comes after COMMON and after qrcode.min.js.
@@ -19,7 +19,8 @@ DIALOG = (STUDENT_DIR + "app-dialog.js",)
 STUDENT_ONLY = (STUDENT_DIR + "essay-offline.js", STUDENT_DIR + "class-game-signal.js")
 COMMON = tuple(STUDENT_DIR + name for name in (
     "essay.js", "essay-dashboard.js", "essay-weekly-calendar.js", "essay-problem.js", "essay-ai-authoring.js",
-    "essay-student-answer.js", "essay-extra.js", "essay-toolkit.js", "essay-picture-password.js"))
+    "essay-student-answer.js", "essay-student-home.js", "essay-extra.js", "essay-toolkit.js",
+    "essay-picture-password.js"))
 TEACHER_ONLY = (STUDENT_DIR + "essay-setup.js", "교사용_프로그램/qrcode.min.js",
                 "교사용_프로그램/inquiry.js")
 TAIL = tuple(STUDENT_DIR + name for name in (

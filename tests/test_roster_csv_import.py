@@ -471,7 +471,9 @@ class ClientCsvEncodingTests(unittest.TestCase):
         ai_authoring_screen = (ROOT / "학생용_프로그램" / "essay-ai-authoring.js").read_text(encoding="utf-8")
         # studentAnswer(parent, id, options) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
         student_answer_screen = (ROOT / "학생용_프로그램" / "essay-student-answer.js").read_text(encoding="utf-8")
-        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar + problem_screen + ai_authoring_screen + student_answer_screen)
+        # studentHome(parent) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+        student_home_screen = (ROOT / "학생용_프로그램" / "essay-student-home.js").read_text(encoding="utf-8")
+        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar + problem_screen + ai_authoring_screen + student_answer_screen + student_home_screen)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)
