@@ -18,6 +18,7 @@ SPLIT = (
     ("cloud/learning_ext_worksheet.py", "WorksheetAnnotationsMixin"),
     ("cloud/learning_ext_video.py", "VideoActivitiesMixin"),
     ("cloud/learning_ext_lesson_flow.py", "LessonFlowMixin"),
+    ("cloud/learning_ext_schedule.py", "ClassScheduleMixin"),
 )
 
 MOVED_METHODS = {
@@ -35,6 +36,12 @@ MOVED_METHODS = {
         "_lesson_flow_step_key", "_lesson_flow_run_response", "_lesson_flow_launch_room",
         "_lesson_flow_execute", "_run_lesson_flow_step", "run_lesson_flow", "resume_lesson_flow",
     ),
+    "ClassScheduleMixin": (
+        "_schedule_clock", "_schedule_timestamp", "_schedule_view", "_schedule_day",
+        "_schedule_teacher_classes", "_schedule_student_classes", "list_class_schedules",
+        "_schedule_academic_fields", "_schedule_timetable_fields", "_schedule_event_fields",
+        "_check_schedule_duplicate", "save_class_schedule", "delete_class_schedule",
+    ),
 }
 
 # (name in cloud.learning_extensions, defining module, name there)
@@ -51,6 +58,16 @@ MOVED_NAMES = (
     ("VIDEO_PROMPT_PREFIX", "cloud.learning_ext_video", "VIDEO_PROMPT_PREFIX"),
     ("VIDEO_NOTICE", "cloud.learning_ext_video", "VIDEO_NOTICE"),
     ("_created_at_sort_key", "cloud.learning_common", "created_at_sort_key"),
+    ("SCHEDULE_KINDS", "cloud.learning_ext_schedule", "SCHEDULE_KINDS"),
+    ("SCHEDULE_DATED_KINDS", "cloud.learning_ext_schedule", "SCHEDULE_DATED_KINDS"),
+    ("SCHEDULE_ALLDAY_KINDS", "cloud.learning_ext_schedule", "SCHEDULE_ALLDAY_KINDS"),
+    ("ACADEMIC_TYPES", "cloud.learning_ext_schedule", "ACADEMIC_TYPES"),
+    ("SCHEDULE_ACADEMIC_MAX_DAYS", "cloud.learning_ext_schedule", "SCHEDULE_ACADEMIC_MAX_DAYS"),
+    ("SCHEDULE_DATE_PATTERN", "cloud.learning_ext_schedule", "SCHEDULE_DATE_PATTERN"),
+    ("SCHEDULE_MAX_PERIOD", "cloud.learning_ext_schedule", "SCHEDULE_MAX_PERIOD"),
+    ("SCHEDULE_TITLE_LIMIT", "cloud.learning_ext_schedule", "SCHEDULE_TITLE_LIMIT"),
+    ("SCHEDULE_NOTE_LIMIT", "cloud.learning_ext_schedule", "SCHEDULE_NOTE_LIMIT"),
+    ("SCHEDULE_TIME_PATTERN", "cloud.learning_ext_schedule", "SCHEDULE_TIME_PATTERN"),
 )
 
 # LearningExtensionsService methods before the split (commit 51b55b56), in class order.
