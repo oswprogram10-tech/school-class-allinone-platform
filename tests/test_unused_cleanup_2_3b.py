@@ -93,6 +93,13 @@ class UnusedCleanup23bTests(unittest.TestCase):
         self.assertEqual(fake.calls.count(("_teacher_uid", "actor-1")), 1)
         self.assertEqual(fake.calls[:2], [("_teacher", "actor-1"), ("_teacher_uid", "actor-1")])
 
+    def test_save_retention_policy_checks_teacher_uid_before_reading_the_payload(self):
+        # A payload without a class id is refused only after the uid check: the check's error wins.
+        fake = FakeRetentionService(uid_raises=True)
+        with self.assertRaises(Sentinel):
+            EvaluationMaterialsService.save_retention_policy(fake, "actor-1", {})
+        self.assertEqual(fake.calls, [("_teacher", "actor-1"), ("_teacher_uid", "actor-1")])
+
     def test_exemption_propagates_owner_check_error_before_other_work(self):
         fake = FakeJigsawService(owner_raises=True)
         with self.assertRaises(Sentinel):
