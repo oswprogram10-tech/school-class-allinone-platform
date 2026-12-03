@@ -17,10 +17,10 @@ Design Principles & Invariants:
 """
 from datetime import datetime, timezone
 import copy
-import re
 import uuid
 from typing import Any, Dict, List, Optional
 
+from .service_guards import TeacherStudentGuardMixin
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 
@@ -45,7 +45,7 @@ def _revision(value: Any) -> int:
     return value
 
 
-class InteractiveMaterialsService:
+class InteractiveMaterialsService(TeacherStudentGuardMixin):
     """Service managing visual interactive branching materials and classroom quests."""
 
     def __init__(self, identity_service):
@@ -53,40 +53,6 @@ class InteractiveMaterialsService:
         self.db = identity_service.db
 
     # -- Guards ---------------------------------------------------------------
-
-    def _teacher_id(self, actor: Dict[str, Any]) -> str:
-        if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
-            raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        return str(actor["id"])
-
-    def _teacher_uid(self, actor: Dict[str, Any]) -> str:
-        tid = self._teacher_id(actor)
-        profile = self.db.collection("teachers").document(tid).get()
-        uid = (profile.to_dict() or {}).get("uid") if profile.exists else None
-        return uid or tid
-
-    def _require_teacher_class(self, actor: Dict[str, Any], class_id: str, action: str = "assign") -> str:
-        class_id = _safe_id(class_id, "학급 ID")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action=action)
-        return class_id
-
-    def _require_student_class(self, actor: Dict[str, Any], class_id: str) -> str:
-        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
-            raise IdentityError("학생 권한이 필요합니다.", 403, "STUDENT_REQUIRED")
-        class_id = _safe_id(class_id, "학급 ID")
-        self.identity.authorize_student_class(actor["id"], class_id)
-        return class_id
-
-    def _audit(self, actor_id: str, action: str, target_type: str, target_id: str, details: Optional[Dict[str, Any]] = None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
-            "actor_id": actor_id,
-            "action": action,
-            "target_type": target_type,
-            "target_id": target_id,
-            "details": details or {},
-            "created_at": _now(),
-        })
 
     # -- Validation -----------------------------------------------------------
 
@@ -96,7 +62,6 @@ class InteractiveMaterialsService:
 
         node_ids = set()
         clean_nodes = []
-        has_terminal = False
 
         for n in nodes:
             if not isinstance(n, dict):
@@ -110,8 +75,6 @@ class InteractiveMaterialsService:
             body = _text(n.get("body") or "", "카드 본문/상황 설명", MAX_BODY_LENGTH, required=False)
             problem_id = _safe_id(n["problem_id"], "문제 ID") if n.get("problem_id") else None
             is_terminal = bool(n.get("is_terminal"))
-            if is_terminal:
-                has_terminal = True
 
             hint_nid = _safe_id(n["hint_node_id"], "힌트 카드 ID") if n.get("hint_node_id") else None
 

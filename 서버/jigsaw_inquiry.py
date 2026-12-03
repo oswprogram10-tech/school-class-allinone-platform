@@ -14,8 +14,6 @@ from __future__ import annotations
 
 import json
 import sqlite3
-import uuid
-from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 try:
@@ -247,35 +245,9 @@ class JigsawInquiryLocalMixin:
                     home_groups.append({"id": hg_id})
 
             # Distribute students
-            student_assignments = []
-            if manual_mapping and isinstance(manual_mapping, list):
-                for m in manual_mapping:
-                    s_id = m.get("student_id")
-                    hg_id = m.get("home_group_id") or home_groups[0]["id"]
-                    t_id = m.get("topic_id") or topics[0]["id"]
-                    eg_id = expert_groups[t_id]["id"]
-                    student_assignments.append({
-                        "student_id": s_id,
-                        "home_group_id": hg_id,
-                        "expert_group_id": eg_id,
-                        "topic_id": t_id,
-                        "role": m.get("role", "진행자"),
-                    })
-            else:
-                for s_idx, st in enumerate(students):
-                    h_idx = s_idx % num_home_groups
-                    t_idx = (s_idx // num_home_groups) % num_topics
-                    t_id = topics[t_idx]["id"]
-                    hg_id = home_groups[h_idx]["id"]
-                    eg_id = expert_groups[t_id]["id"]
-                    role = STANDARD_ROLES[t_idx % len(STANDARD_ROLES)]
-                    student_assignments.append({
-                        "student_id": st["id"],
-                        "home_group_id": hg_id,
-                        "expert_group_id": eg_id,
-                        "topic_id": t_id,
-                        "role": role,
-                    })
+            student_assignments = self._build_jigsaw_student_assignments(
+                students, topics, home_groups, expert_groups, manual_mapping, num_home_groups, num_topics
+            )
 
             # Clear old members for this activity
             db.execute("DELETE FROM inquiry_group_members WHERE activity_id=?", (activity_id,))
@@ -320,6 +292,42 @@ class JigsawInquiryLocalMixin:
             "expert_groups": list(expert_groups.values()) if isinstance(expert_groups, dict) else expert_groups,
             "activity": act_updated,
         }
+
+    @staticmethod
+    def _build_jigsaw_student_assignments(
+        students, topics, home_groups, expert_groups, manual_mapping, num_home_groups, num_topics
+    ):
+        """학생별 (모집단, 전문가 집단, 소주제, 역할) 배정 목록을 계산한다. DB 접근 없음."""
+        student_assignments = []
+        if manual_mapping and isinstance(manual_mapping, list):
+            for m in manual_mapping:
+                s_id = m.get("student_id")
+                hg_id = m.get("home_group_id") or home_groups[0]["id"]
+                t_id = m.get("topic_id") or topics[0]["id"]
+                eg_id = expert_groups[t_id]["id"]
+                student_assignments.append({
+                    "student_id": s_id,
+                    "home_group_id": hg_id,
+                    "expert_group_id": eg_id,
+                    "topic_id": t_id,
+                    "role": m.get("role", "진행자"),
+                })
+        else:
+            for s_idx, st in enumerate(students):
+                h_idx = s_idx % num_home_groups
+                t_idx = (s_idx // num_home_groups) % num_topics
+                t_id = topics[t_idx]["id"]
+                hg_id = home_groups[h_idx]["id"]
+                eg_id = expert_groups[t_id]["id"]
+                role = STANDARD_ROLES[t_idx % len(STANDARD_ROLES)]
+                student_assignments.append({
+                    "student_id": st["id"],
+                    "home_group_id": hg_id,
+                    "expert_group_id": eg_id,
+                    "topic_id": t_id,
+                    "role": role,
+                })
+        return student_assignments
 
     def _ensure_local_group_notes_and_reflection(
         self, db: sqlite3.Connection, group_id: str, activity_id: str, actor_id: str, now: str

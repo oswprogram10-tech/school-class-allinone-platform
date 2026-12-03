@@ -110,7 +110,9 @@ function start(state = syntheticState()) {
         const body = raw ? JSON.parse(raw) : null;
         const name = pathname.replace('/api/essay/guardian/', '');
         state.requests.push({ method: req.method, name, query: url.search, body });
-        const [status, payload] = answer(state, name, req.method, url.searchParams, body);
+        // optional hook: a test may answer first; it returns [status, payload], or undefined to fall through to answer()
+        const hooked = typeof state.answer === 'function' ? state.answer(name, req.method, url.searchParams, body) : undefined;
+        const [status, payload] = hooked || answer(state, name, req.method, url.searchParams, body);
         res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify(payload));
       });

@@ -489,52 +489,60 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if self.backup_route(path):
                 return
             if self.command not in {"GET", "HEAD"}:
-                if path.startswith("/api/"):
-                    if self.game_content_share_route(path):
-                        return
-                    if self.classroom_route(path):
-                        return
-                    if self.external_link_route(path):
-                        return
-                    if self.attendance_route(path):
-                        return
-                    if self.notifications_route(path):
-                        return
-                    if self.assessment_route(path):
-                        return
-                    if self.curriculum_route(path):
-                        return
-                    if self.evaluation_materials_route(path):
-                        return
-                    if self.extension_route(path):
-                        return
-                    if self.identity_route(path):
-                        return
-                    if self.vote_route(path):
-                        return
-                    if self.game_content_route(path):
-                        return
-                    if self.game_route(path):
-                        return
-                    if self.inquiry_route(path):
-                        return
-                    if self.tasks_announcements_route(path):
-                        return
-                    if self.classroom_toolkit_route(path):
-                        return
-                    if self.classroom_diagnostic_route(path):
-                        return
-                    if self.class_materials_route(path):
-                        return
-                    if self.marketplace_route(path):
-                        return
-                    if self.ai_authoring_route(path):
-                        return
-                    code = "CLOUD_DATA_MIGRATION_PENDING" if path.startswith("/api/essay/") else "CLOUD_MIGRATION_PENDING"
-                    self.send_json(503, {"error": "온라인 기능을 준비하고 있습니다. 이 API는 아직 사용할 수 없습니다.", "code": code})
-                else:
-                    self.send_json(405, {"error": "Method not allowed"})
-                return
+                return self._dispatch_write(path)
+            return self._dispatch_read(path)
+
+        def _dispatch_write(self, path):
+            """Route a request that is not GET or HEAD to the write sub-dispatchers."""
+            if path.startswith("/api/"):
+                if self.game_content_share_route(path):
+                    return
+                if self.classroom_route(path):
+                    return
+                if self.external_link_route(path):
+                    return
+                if self.attendance_route(path):
+                    return
+                if self.notifications_route(path):
+                    return
+                if self.assessment_route(path):
+                    return
+                if self.curriculum_route(path):
+                    return
+                if self.evaluation_materials_route(path):
+                    return
+                if self.extension_route(path):
+                    return
+                if self.identity_route(path):
+                    return
+                if self.vote_route(path):
+                    return
+                if self.game_content_route(path):
+                    return
+                if self.game_route(path):
+                    return
+                if self.inquiry_route(path):
+                    return
+                if self.tasks_announcements_route(path):
+                    return
+                if self.classroom_toolkit_route(path):
+                    return
+                if self.classroom_diagnostic_route(path):
+                    return
+                if self.class_materials_route(path):
+                    return
+                if self.marketplace_route(path):
+                    return
+                if self.ai_authoring_route(path):
+                    return
+                code = "CLOUD_DATA_MIGRATION_PENDING" if path.startswith("/api/essay/") else "CLOUD_MIGRATION_PENDING"
+                self.send_json(503, {"error": "온라인 기능을 준비하고 있습니다. 이 API는 아직 사용할 수 없습니다.", "code": code})
+            else:
+                self.send_json(405, {"error": "Method not allowed"})
+            return
+
+        def _dispatch_read(self, path):
+            """Route a GET or HEAD request to health, status, the read sub-dispatchers or the preview."""
             if path in {"/health", "/healthz"}:
                 self.send_json(200, {"status": "ok"})
             elif path in {"/ready", "/readyz"}:

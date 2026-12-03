@@ -11,7 +11,6 @@ import copy
 import difflib
 import hashlib
 import hmac
-import json
 import random
 import re
 import secrets
@@ -24,9 +23,39 @@ from .identity import IdentityError, _digest, _email_key, _timestamp, grant_is_a
 from .marketplace import search_blob_from_fields
 from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
-from .assessment_data import REVIEW_KEYS, _compute_state, _date
+from .assessment_data import _compute_state, _date
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from .learning_common import created_at_sort_key as _created_at_sort_key
 from .learning_peer_review import DEFAULT_PEER_ALIASES, PeerReviewMixin
+from .learning_ext_worksheet import (WORKSHEET_ANNOTATION_KINDS, WORKSHEET_VISIBILITIES,
+                                     WORKSHEET_ANNOTATION_MAX_BODY, WORKSHEET_ANNOTATION_MAX_PAGE,
+                                     WorksheetAnnotationsMixin)
+from .learning_ext_video import (VIDEO_ACTIVITY_MAX_PROMPTS, VIDEO_ACTIVITY_MAX_TITLE,
+                                 VIDEO_ACTIVITY_MAX_PROMPT, VIDEO_ACTIVITY_MAX_RESPONSE,
+                                 VIDEO_ACTIVITY_MAX_SECONDS, VIDEO_PROMPT_PREFIX, VIDEO_NOTICE,
+                                 VideoActivitiesMixin)
+from .learning_ext_lesson_flow import LessonFlowMixin
+from .learning_ext_schedule import (SCHEDULE_KINDS, SCHEDULE_DATED_KINDS, SCHEDULE_ALLDAY_KINDS,
+                                    ACADEMIC_TYPES, SCHEDULE_ACADEMIC_MAX_DAYS,
+                                    SCHEDULE_DATE_PATTERN, SCHEDULE_MAX_PERIOD,
+                                    SCHEDULE_TITLE_LIMIT, SCHEDULE_NOTE_LIMIT,
+                                    SCHEDULE_TIME_PATTERN, ClassScheduleMixin)
+from .learning_ext_compare import (ANONYMOUS_DISPLAY_MIN_MINUTES, ANONYMOUS_DISPLAY_MAX_MINUTES,
+                                   ANONYMOUS_DISPLAY_DEFAULT_MINUTES, ANONYMOUS_DISPLAY_MAX_CARDS,
+                                   ANONYMOUS_DISPLAY_BODY_LIMIT, ANONYMOUS_DISPLAY_NOTICE,
+                                   ANONYMOUS_DISPLAY_EXPIRY_NOTICE, ANONYMOUS_DISPLAY_WARNINGS,
+                                   ANONYMOUS_DISPLAY_MAX_REDACT_TERMS,
+                                   ANONYMOUS_DISPLAY_REDACT_TERM_LIMIT,
+                                   ANONYMOUS_RATE_WINDOW_SECONDS, ANONYMOUS_RATE_MAX_REQUESTS,
+                                   ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS,
+                                   ANONYMOUS_RATE_MAX_FAILURES, AnonymousCompareMixin)
+from .learning_ext_courses import (COURSE_MAX_UNITS, COURSE_MAX_SESSIONS_PER_UNIT,
+                                   COURSE_MAX_ITEMS_PER_SESSION, COURSE_ITEM_KINDS,
+                                   COURSE_PROGRESS_NOTICE, CourseCompositionMixin)
+from .learning_ext_cardscan import (PAPER_CARD_MAX_CARDS, PAPER_CARD_MAX_ANSWER,
+                                    PAPER_CARD_MAX_TITLE, PAPER_CARD_TOKEN_BYTES, PAPER_CARD_NOTICE,
+                                    PaperCardScanMixin)
+from .learning_ext_help import HelpRequestsMixin
 from .class_point_store import ClassPointStoreService
 from .seating_chart import SeatingChartService
 from .wellbeing import WellbeingService
@@ -52,7 +81,6 @@ except ImportError:
     from class_focus_mode import ClassFocusModeService
 
 try:
-    from .question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from .qti_export import build_qti3_package
     from .migration import MigrationMixin
     from . import help_requests
@@ -66,7 +94,6 @@ try:
         PROBLEM_SHARE_MAX_ATTACHMENT_BYTES, canonical_json as _canonical_json,
     )
 except ImportError:
-    from question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from qti_export import build_qti3_package
     from migration import MigrationMixin
     import help_requests
@@ -323,79 +350,6 @@ ALLOWED_RESPONSE_MODES = student_support.ALLOWED_RESPONSE_MODES
 # is limited here.
 MAX_VOICE_MEDIA_BYTES = 8 * 1024 * 1024
 PROBLEM_SHARE_REUSE_TERMS_VERSION = "teacher-classroom-reuse-v1"
-# B08 course composition: 수업(lessonTemplates) -> 단원 -> 차시 -> linked items.
-COURSE_MAX_UNITS = 20
-COURSE_MAX_SESSIONS_PER_UNIT = 20
-COURSE_MAX_ITEMS_PER_SESSION = 30
-COURSE_ITEM_KINDS = frozenset({"assignment", "inquiry", "game", "material", "quest"})
-COURSE_PUBLISH_STALE_SECONDS = 600
-COURSE_PROGRESS_NOTICE = (
-    "과제 제출 기록만 진도로 계산합니다. 탐구 활동·게임 화면을 열어 본 것은 "
-    "완료나 성취로 계산하지 않습니다."
-)
-ANONYMOUS_DISPLAY_MIN_MINUTES = 5
-ANONYMOUS_DISPLAY_MAX_MINUTES = 120
-ANONYMOUS_DISPLAY_DEFAULT_MINUTES = 45
-ANONYMOUS_DISPLAY_MAX_CARDS = 40
-ANONYMOUS_DISPLAY_BODY_LIMIT = 4000
-ANONYMOUS_DISPLAY_NOTICE = (
-    "학생 이름·ID·점수·수준·피드백은 표시하지 않습니다. "
-    "답안 내용 자체에 이름이 드러날 수 있으므로 큰 화면에 내보내기 전에 확인해 주세요."
-)
-ANONYMOUS_DISPLAY_EXPIRY_NOTICE = (
-    "만료는 삭제가 아닙니다. 만료·종료는 큰 화면 링크의 공개 접근만 막고, 저장된 익명 답안 "
-    "사본은 자동으로 삭제되지 않습니다. 세션이 끝나면 종료하고, 기기에 남은 링크·화면 캡처를 "
-    "직접 정리해 주세요."
-)
-ANONYMOUS_DISPLAY_WARNINGS = (
-    "답안 본문에 학생 이름·학급·학교·연락처 등 개인정보가 없는지 내보내기 전에 직접 확인해 주세요.",
-    "링크를 아는 사람은 만료 전까지 답안을 볼 수 있습니다. 큰 화면 밖으로 링크를 공유하지 마세요.",
-    "만료는 삭제가 아닙니다. 수업이 끝나면 세션을 종료해 주세요.",
-)
-ANONYMOUS_DISPLAY_MAX_REDACT_TERMS = 20
-ANONYMOUS_DISPLAY_REDACT_TERM_LIMIT = 50
-ANONYMOUS_RATE_WINDOW_SECONDS = 300
-ANONYMOUS_RATE_MAX_REQUESTS = 180
-ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS = 600
-ANONYMOUS_RATE_MAX_FAILURES = 40
-VIDEO_ACTIVITY_MAX_PROMPTS = 20
-VIDEO_ACTIVITY_MAX_TITLE = 120
-VIDEO_ACTIVITY_MAX_PROMPT = 500
-VIDEO_ACTIVITY_MAX_RESPONSE = 2000
-VIDEO_ACTIVITY_MAX_SECONDS = 24 * 60 * 60
-VIDEO_PROMPT_PREFIX = "vp_"
-VIDEO_NOTICE = ("시청 시간은 이해도로 판정하지 않습니다. 학생이 직접 입력한 답변과 "
-                "스스로 적은 영상 위치만 기록합니다.")
-WORKSHEET_ANNOTATION_KINDS = frozenset({"text", "drawing", "teacher_feedback"})
-WORKSHEET_VISIBILITIES = frozenset({"student", "teacher"})
-WORKSHEET_ANNOTATION_MAX_BODY = 2000
-WORKSHEET_ANNOTATION_MAX_PAGE = 500
-
-# A03 weekly timetable and dated activity schedules.
-SCHEDULE_KINDS = frozenset({"timetable", "activity", "game", "inquiry", "academic"})
-SCHEDULE_DATED_KINDS = frozenset({"activity", "game", "inquiry"})
-# CALHOLI: school-calendar days (vacation, closure, ...). Date-only, teacher-only.
-SCHEDULE_ALLDAY_KINDS = frozenset({"academic"})
-ACADEMIC_TYPES = frozenset({"vacation", "closure", "anniversary", "term_start", "term_end", "other"})
-SCHEDULE_ACADEMIC_MAX_DAYS = 120
-SCHEDULE_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-SCHEDULE_MAX_PERIOD = 12
-SCHEDULE_TITLE_LIMIT = 120
-SCHEDULE_NOTE_LIMIT = 1000
-SCHEDULE_TIME_PATTERN = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
-
-# A13 paper-card scan. The QR carries only an opaque, single-use student token.
-# The session document stores SHA-256 digests; the token index detects a card
-# from another class without revealing that class or student to the teacher.
-PAPER_CARD_MAX_CARDS = 60
-PAPER_CARD_MAX_ANSWER = 40
-PAPER_CARD_MAX_TITLE = 120
-PAPER_CARD_TOKEN_BYTES = 18
-PAPER_CARD_NOTICE = (
-    "학생 카드의 QR에는 이름·학번 대신 일회용 불투명 토큰만 들어갑니다. "
-    "스캔 결과는 교사가 확인하기 전까지 서버에 저장되지 않으며, 확인 시 토큰이 사용 처리됩니다. "
-    "잘못 읽음·중복·다른 학급 카드는 결과에 반영하지 말고 원본 카드와 대조해 주세요."
-)
 
 LESSON_TEMPLATE_MAX_EDITORS = 20
 PROBLEM_SHARE_MAX_SNAPSHOT_BYTES = 512 * 1024
@@ -485,20 +439,10 @@ BUILTIN_W32_TEMPLATE = {
 }
 
 
-def _created_at_sort_key(row):
-    """Sort key for newest-first lists: documents without a usable created_at sort last."""
-    value = row.get("created_at")
-    try:
-        if hasattr(value, "timestamp"):
-            return (1, float(value.timestamp()))
-        if isinstance(value, str) and value:
-            return (1, datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp())
-    except (TypeError, ValueError, OverflowError, OSError):
-        pass
-    return (0, 0.0)
-
-
-class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
+class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnotationsMixin,
+                                VideoActivitiesMixin, LessonFlowMixin, ClassScheduleMixin,
+                                AnonymousCompareMixin, CourseCompositionMixin, PaperCardScanMixin,
+                                HelpRequestsMixin):
     """Manages Phase 4 educational extensions, classroom operations, and student feedback."""
 
     def __init__(self, identity, assessment, materials, curriculum, classroom, backups=None,
@@ -1132,14 +1076,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         results.sort(key=lambda item: str(item.get("updated_at") or ""))
         return results
 
-    def save_class_grant(self, actor, payload):
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self._require_class_owner(actor, class_id)
-
-        login = _text(payload.get("login"), "공동 교사 로그인 ID", 254).casefold()
-        actions = payload.get("actions")
-        subjects = payload.get("subjects", [])
-
+    @staticmethod
+    def _validate_grant_scope(actions, subjects):
+        """Validate the grant actions/subjects and return the cleaned subject list (save_class_grant)."""
         if (not isinstance(actions, list) or not actions
                 or any(not isinstance(x, str) or x not in CLASS_ACTIONS for x in actions)
                 or "read" not in actions
@@ -1150,7 +1089,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         clean_subjects = sorted(set(x.strip() for x in subjects))
         if clean_subjects and "game" in actions:
             raise IdentityError("게임 관리 권한은 교과 한정 권한과 함께 부여할 수 없습니다.", 400, "INVALID_REQUEST")
+        return clean_subjects
 
+    @staticmethod
+    def _parse_grant_expires(payload):
+        """Parse the optional grant end date; it must lie in the future (save_class_grant)."""
         expires_val = payload.get("expires")
         expires_dt = None
         if expires_val:
@@ -1163,8 +1106,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     raise IdentityError("권한 종료일 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
             if expires_dt and expires_dt.timestamp() <= time.time():
                 raise IdentityError("권한 종료일은 현재 이후여야 합니다.", 400, "INVALID_REQUEST")
+        return expires_dt
 
-        # Resolve target teacher by login
+    def _resolve_grant_teacher(self, login):
+        """Find the active teacher id for a login or e-mail, or None (save_class_grant)."""
         target_teacher_id = None
         email_key = _email_key(login)
         email_snap = self.db.collection("teacherEmails").document(email_key).get()
@@ -1183,6 +1128,22 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if t_doc.get("active") is True:
                     target_teacher_id = t_snap.id
                     break
+        return target_teacher_id
+
+    def save_class_grant(self, actor, payload):
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self._require_class_owner(actor, class_id)
+
+        login = _text(payload.get("login"), "공동 교사 로그인 ID", 254).casefold()
+        actions = payload.get("actions")
+        subjects = payload.get("subjects", [])
+
+        clean_subjects = self._validate_grant_scope(actions, subjects)
+
+        expires_dt = self._parse_grant_expires(payload)
+
+        # Resolve target teacher by login
+        target_teacher_id = self._resolve_grant_teacher(login)
 
         if not target_teacher_id or target_teacher_id == actor["id"]:
             raise IdentityError("다른 활성 교사 계정을 지정해 주세요.", 400, "INVALID_REQUEST")
@@ -1611,288 +1572,6 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         results.sort(key=lambda item: item["name"])
         return results
 
-    # ------------------------------------------------------------------
-    # A03 weekly timetable and dated activity schedules
-    # ------------------------------------------------------------------
-    def _schedule_clock(self, value, label):
-        if value in (None, ""):
-            return None
-        if not isinstance(value, str) or not SCHEDULE_TIME_PATTERN.match(value):
-            raise IdentityError(f"{label}을 HH:MM 형식으로 입력해 주세요.", 400, "INVALID_REQUEST")
-        return value
-
-    def _schedule_timestamp(self, value, label, required=False):
-        if value in (None, ""):
-            if required:
-                raise IdentityError(f"{label}을 입력해 주세요.", 400, "INVALID_REQUEST")
-            return None
-        if isinstance(value, datetime):
-            parsed = value
-        elif isinstance(value, str) and len(value) <= 40:
-            try:
-                parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-            except ValueError:
-                raise IdentityError(f"{label}을 ISO 8601 형식으로 입력해 주세요.", 400, "INVALID_REQUEST")
-        else:
-            raise IdentityError(f"{label}을 확인해 주세요.", 400, "INVALID_REQUEST")
-        if parsed.tzinfo is None:
-            raise IdentityError(f"{label}에는 시간대를 포함해 주세요.", 400, "INVALID_REQUEST")
-        return parsed.astimezone(timezone.utc)
-
-    def _schedule_view(self, doc_id, data, class_name=""):
-        return {
-            "id": doc_id,
-            "class_id": data.get("class_id", ""),
-            "class_name": class_name,
-            "kind": data.get("kind", ""),
-            "title": data.get("title", ""),
-            "weekday": data.get("weekday"),
-            "period": data.get("period"),
-            "start_time": data.get("start_time"),
-            "end_time": data.get("end_time"),
-            "starts_at": _iso(data.get("starts_at")),
-            "ends_at": _iso(data.get("ends_at")),
-            "academic_type": data.get("academic_type"),
-            "starts_on": data.get("starts_on"),
-            "ends_on": data.get("ends_on"),
-            "activity_id": data.get("activity_id"),
-            "notes": data.get("notes", ""),
-            "created_at": _iso(data.get("created_at")),
-            "updated_at": _iso(data.get("updated_at")),
-        }
-
-    def _schedule_day(self, value, label, required=False):
-        if value in (None, ""):
-            if required:
-                raise IdentityError(f"{label}을 입력해 주세요.", 400, "INVALID_REQUEST")
-            return None
-        if not isinstance(value, str) or not SCHEDULE_DATE_PATTERN.match(value.strip()):
-            raise IdentityError(f"{label}을 YYYY-MM-DD 형식으로 입력해 주세요.", 400, "INVALID_REQUEST")
-        try:
-            return date.fromisoformat(value.strip())
-        except ValueError:
-            raise IdentityError(f"{label}을 확인해 주세요.", 400, "INVALID_REQUEST")
-
-    def _schedule_teacher_classes(self, actor):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        found = {}
-        for snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
-            room = snap.to_dict() or {}
-            if room.get("active") is True and room.get("status") != "archived":
-                found[snap.id] = room
-        for snap in (self.db.collection("classTeacherGrants")
-                     .where("teacher_id", "==", teacher_id).stream()):
-            grant = snap.to_dict() or {}
-            class_id = grant.get("class_id")
-            if not class_id or class_id in found or not grant_is_active(grant):
-                continue
-            try:
-                found[class_id] = self.identity.authorize_teacher_class(
-                    uid, class_id, action="read")
-            except IdentityError:
-                continue
-        return found
-
-    def _schedule_student_classes(self, actor):
-        student_id = self._student(actor)
-        found = {}
-        for snap in (self.db.collection("classMemberships")
-                     .where("student_id", "==", student_id).stream()):
-            member = snap.to_dict() or {}
-            if member.get("active") is not True:
-                continue
-            class_id = member.get("class_id")
-            if not class_id or class_id in found:
-                continue
-            room_snap = self.db.collection("classes").document(class_id).get()
-            room = room_snap.to_dict() if room_snap.exists else None
-            if room and room.get("active") is True and room.get("status") == "active":
-                self.identity.authorize_student_class(student_id, class_id)
-                found[class_id] = room
-        return found
-
-    def list_class_schedules(self, actor, class_id=None):
-        class_id = (class_id or "").strip() or None
-        if class_id:
-            class_id = _safe_id(class_id, "학급")
-        role = actor.get("role") if isinstance(actor, dict) else None
-        if role == "teacher":
-            rooms = self._schedule_teacher_classes(actor)
-            if class_id:
-                if class_id not in rooms:
-                    self._teacher(actor)
-                    self.identity.authorize_teacher_class(
-                        self._teacher_uid(actor), class_id, action="read")
-                rooms = {class_id: rooms.get(class_id) or self.db.collection("classes").document(class_id).get().to_dict()}
-        elif role == "student":
-            rooms = self._schedule_student_classes(actor)
-            if class_id:
-                if class_id not in rooms:
-                    raise IdentityError("이 학급의 일정을 볼 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-                rooms = {class_id: rooms[class_id]}
-        else:
-            raise IdentityError("로그인이 필요합니다.", 401, "UNAUTHENTICATED")
-
-        entries = []
-        for cid, room in rooms.items():
-            for snap in (self.db.collection("classScheduleEntries")
-                         .where("class_id", "==", cid).stream()):
-                data = snap.to_dict() or {}
-                if role == "student" and data.get("kind") in SCHEDULE_ALLDAY_KINDS:
-                    continue  # school-calendar days are a teacher-only view
-                entries.append(self._schedule_view(
-                    snap.id, data, (room or {}).get("name", "")))
-        entries.sort(key=lambda item: (
-            item.get("kind") or "", item.get("weekday") or 0, item.get("period") or 0,
-            str(item.get("starts_at") or ""), str(item.get("starts_on") or ""),
-            str(item.get("created_at") or "")))
-        kinds = SCHEDULE_KINDS if role == "teacher" else SCHEDULE_KINDS - SCHEDULE_ALLDAY_KINDS
-        limits = {
-            "max_period": SCHEDULE_MAX_PERIOD,
-            "title_limit": SCHEDULE_TITLE_LIMIT,
-            "note_limit": SCHEDULE_NOTE_LIMIT,
-            "kinds": sorted(kinds),
-            "dated_kinds": sorted(SCHEDULE_DATED_KINDS),
-        }
-        if role == "teacher":
-            limits["allday_kinds"] = sorted(SCHEDULE_ALLDAY_KINDS)
-            limits["academic_types"] = sorted(ACADEMIC_TYPES)
-            limits["academic_max_days"] = SCHEDULE_ACADEMIC_MAX_DAYS
-        return {
-            "entries": entries,
-            "classes": [{"id": cid, "name": (room or {}).get("name", "")}
-                        for cid, room in rooms.items()],
-            "limits": limits,
-        }
-
-    def save_class_schedule(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-        kind = payload.get("kind")
-        if kind not in SCHEDULE_KINDS:
-            raise IdentityError("일정 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-        title = _text(payload.get("title"), "일정 제목", SCHEDULE_TITLE_LIMIT)
-        notes = payload.get("notes") or ""
-        if not isinstance(notes, str) or len(notes) > SCHEDULE_NOTE_LIMIT:
-            raise IdentityError("일정 메모를 확인해 주세요.", 400, "INVALID_REQUEST")
-        entry_id = (payload.get("id") or "").strip() or None
-        if entry_id is not None:
-            entry_id = _safe_id(entry_id, "일정")
-
-        weekday = period = None
-        start_time = end_time = starts_at = ends_at = activity_id = None
-        academic_type = starts_on = ends_on = None
-        if kind == "academic":
-            academic_type = payload.get("academic_type")
-            if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
-                raise IdentityError("학사 일정의 세부 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-            first_day = self._schedule_day(payload.get("starts_on"), "시작 날짜", True)
-            last_day = self._schedule_day(payload.get("ends_on"), "끝 날짜") or first_day
-            if last_day < first_day:
-                raise IdentityError("끝 날짜는 시작 날짜와 같거나 이후여야 합니다.", 400, "INVALID_REQUEST")
-            if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
-                raise IdentityError(f"학사 일정은 최대 {SCHEDULE_ACADEMIC_MAX_DAYS}일까지 넣을 수 있습니다.", 400, "INVALID_REQUEST")
-            starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
-        elif kind == "timetable":
-            if type(payload.get("weekday")) is not int or not 1 <= payload["weekday"] <= 7:
-                raise IdentityError("요일을 월요일부터 일요일 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-            if type(payload.get("period")) is not int or not 1 <= payload["period"] <= SCHEDULE_MAX_PERIOD:
-                raise IdentityError(f"교시를 1~{SCHEDULE_MAX_PERIOD} 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-            weekday, period = payload["weekday"], payload["period"]
-            start_time = self._schedule_clock(payload.get("start_time"), "시작 시각")
-            end_time = self._schedule_clock(payload.get("end_time"), "종료 시각")
-            if (start_time is None) != (end_time is None):
-                raise IdentityError("시간표 시작과 종료 시각을 함께 입력해 주세요.", 400, "INVALID_REQUEST")
-            if start_time and end_time <= start_time:
-                raise IdentityError("종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
-            activity_id = (payload.get("activity_id") or "").strip()[:128] or None
-        else:
-            starts_at = self._schedule_timestamp(payload.get("starts_at"), "일정 시작 시각", True)
-            ends_at = self._schedule_timestamp(payload.get("ends_at"), "일정 종료 시각")
-            if ends_at and ends_at <= starts_at:
-                raise IdentityError("일정 종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
-            raw_activity = payload.get("activity_id")
-            if raw_activity is not None and not isinstance(raw_activity, str):
-                raise IdentityError("연결 활동 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
-            activity_id = (raw_activity or "").strip()[:128] or None
-
-        now = datetime.now(timezone.utc)
-        collection = self.db.collection("classScheduleEntries")
-        existing = collection.document(entry_id).get() if entry_id else None
-        existing_data = existing.to_dict() if existing and existing.exists else None
-        if entry_id and not existing_data:
-            raise IdentityError("수정할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
-        if existing_data and existing_data.get("class_id") != class_id:
-            raise IdentityError("일정의 학급을 변경할 수 없습니다.", 409, "CONFLICT")
-        if kind == "academic":
-            for snap in (collection.where("class_id", "==", class_id)
-                         .where("kind", "==", "academic").stream()):
-                data = snap.to_dict() or {}
-                if (snap.id != entry_id and data.get("academic_type") == academic_type
-                        and data.get("starts_on") == starts_on and data.get("title") == title):
-                    raise IdentityError("같은 날짜에 동일한 학사 일정이 이미 있습니다.", 409, "CONFLICT")
-        elif kind == "timetable":
-            for snap in (collection.where("class_id", "==", class_id)
-                         .where("kind", "==", "timetable").stream()):
-                data = snap.to_dict() or {}
-                if snap.id != entry_id and data.get("weekday") == weekday and data.get("period") == period:
-                    raise IdentityError("같은 요일·교시에 이미 일정이 있습니다.", 409, "CONFLICT")
-        else:
-            for snap in (collection.where("class_id", "==", class_id)
-                         .where("kind", "==", kind).stream()):
-                data = snap.to_dict() or {}
-                if snap.id == entry_id:
-                    continue
-                if _iso(data.get("starts_at")) != starts_at.isoformat():
-                    continue
-                if (activity_id and data.get("activity_id") == activity_id) or (
-                        not activity_id and data.get("title") == title):
-                    raise IdentityError("같은 시각에 동일한 일정이 이미 있습니다.", 409, "CONFLICT")
-        saved_id = entry_id or uuid.uuid4().hex
-        record = {
-            "class_id": class_id,
-            "owner_id": (existing_data or {}).get("owner_id") or teacher_id,
-            "created_by": (existing_data or {}).get("created_by") or teacher_id,
-            "kind": kind,
-            "title": title,
-            "weekday": weekday,
-            "period": period,
-            "start_time": start_time,
-            "end_time": end_time,
-            "starts_at": starts_at,
-            "ends_at": ends_at,
-            "academic_type": academic_type,
-            "starts_on": starts_on,
-            "ends_on": ends_on,
-            "activity_id": activity_id,
-            "notes": notes,
-            "created_at": (existing_data or {}).get("created_at") or now,
-            "updated_at": now,
-        }
-        collection.document(saved_id).set(record)
-        self._create_audit(teacher_id, "schedule_save", "class", class_id,
-                           {"schedule_id": saved_id, "kind": kind})
-        room = self.identity.authorize_teacher_class(uid, class_id, action="read")
-        return {"id": saved_id, "entry": self._schedule_view(saved_id, record, room.get("name", ""))}
-
-    def delete_class_schedule(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-        entry_id = _safe_id(payload.get("id"), "일정")
-        snap = self.db.collection("classScheduleEntries").document(entry_id).get()
-        data = snap.to_dict() if snap.exists else None
-        if not data or data.get("class_id") != class_id:
-            raise IdentityError("삭제할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
-        snap.reference.delete()
-        self._create_audit(teacher_id, "schedule_delete", "class", class_id,
-                           {"schedule_id": entry_id, "kind": data.get("kind")})
-        return {"id": entry_id, "status": "deleted"}
-
     def get_archived_classes(self, actor):
         teacher_id = self._teacher(actor)
         query = self.db.collection("classes").where("owner_id", "==", teacher_id).stream()
@@ -2185,327 +1864,6 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         ]
         return {"versions": rows, "diff": changes}
 
-    # ------------------------------------------------------------------
-    # A10 anonymous answer comparison and read-only big-screen view
-    # ------------------------------------------------------------------
-    def _anonymous_display_card(self, body):
-        text = body if isinstance(body, str) else ""
-        text = text.strip()
-        truncated = len(text) > ANONYMOUS_DISPLAY_BODY_LIMIT
-        if truncated:
-            text = text[:ANONYMOUS_DISPLAY_BODY_LIMIT].rstrip() + "…"
-        return {"body": text, "word_count": len(text.split()), "truncated": truncated}
-
-    @staticmethod
-    def _anonymous_client_key(client_ip):
-        value = client_ip if isinstance(client_ip, str) else ""
-        return value.strip()[:64] or "unknown"
-
-    def _anonymous_rate(self, key, window_seconds, max_attempts):
-        """Persistent Firestore-backed request/failure counting.
-
-        ``rate_limiter`` keeps a process cache for speed but also writes the
-        shared Firestore document, so a Cloud Run restart does not reset it.
-        """
-        try:
-            from .rate_limiter import check_rate_limit, record_failed_attempt
-        except ImportError:
-            from rate_limiter import check_rate_limit, record_failed_attempt
-        message = "익명 화면 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
-        check_rate_limit(self.db, key, window_seconds=window_seconds,
-                         max_attempts=max_attempts, error_message=message)
-        record_failed_attempt(self.db, key, window_seconds=window_seconds,
-                              max_attempts=max_attempts)
-
-    def _anonymous_redact_terms(self, value):
-        if value is None:
-            return []
-        if not isinstance(value, list) or len(value) > ANONYMOUS_DISPLAY_MAX_REDACT_TERMS:
-            raise IdentityError("가릴 낱말은 20개까지 입력할 수 있습니다.", 400, "INVALID_REQUEST")
-        terms, seen = [], set()
-        for raw in value:
-            if not isinstance(raw, str):
-                raise IdentityError("가릴 낱말을 확인해 주세요.", 400, "INVALID_REQUEST")
-            term = " ".join(raw.split()).strip()
-            if not term:
-                continue
-            if len(term) > ANONYMOUS_DISPLAY_REDACT_TERM_LIMIT:
-                raise IdentityError("가릴 낱말은 하나당 50자 이내로 입력해 주세요.",
-                                    400, "INVALID_REQUEST")
-            key = term.casefold()
-            if key in seen:
-                continue
-            seen.add(key)
-            terms.append(term)
-        return sorted(terms, key=len, reverse=True)
-
-    @staticmethod
-    def _anonymous_redact(text, terms):
-        result = text if isinstance(text, str) else ""
-        count = 0
-        for term in terms:
-            result, replaced = re.subn(re.escape(term), "○○", result, flags=re.IGNORECASE)
-            count += replaced
-        return result, count
-
-    @staticmethod
-    def _anonymous_display_public_cards(cards):
-        safe = []
-        for card in cards if isinstance(cards, list) else []:
-            if not isinstance(card, dict):
-                continue
-            body = card.get("body") if isinstance(card.get("body"), str) else ""
-            label = card.get("label") if isinstance(card.get("label"), str) else "답안"
-            count = card.get("word_count")
-            safe.append({
-                "label": label,
-                "body": body,
-                "word_count": count if type(count) is int else len(body.split()),
-                "truncated": card.get("truncated") is True,
-            })
-        return safe
-
-    def _anonymous_display_status(self, row):
-        if row.get("revoked_at"):
-            return "revoked"
-        expires = _timestamp(row.get("expires_at"))
-        return "expired" if expires is None or expires <= time.time() else "active"
-
-    def _anonymous_display_session_row(self, row):
-        return {
-            "id": row.get("id"),
-            "assignment_id": row.get("assignment_id"),
-            "title": row.get("title"),
-            "status": self._anonymous_display_status(row),
-            "card_count": len(row.get("cards") or []),
-            "created_at": _iso(row.get("created_at")),
-            "expires_at": _iso(row.get("expires_at")),
-            "revoked_at": _iso(row.get("revoked_at")),
-        }
-
-    def _anonymous_candidates(self, actor, assignment_id):
-        assignment, problem = self.assessment._authorize_teacher_assignment(
-            actor, assignment_id, "analyze")
-        class_id = assignment.get("class_id")
-        members = {}
-        for member_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-            member = member_snap.to_dict() or {}
-            if member.get("student_id") and (member.get("active") is True or member.get("status") == "active"):
-                members[member["student_id"]] = member.get("number") or ""
-        candidates = {}
-        for answer_snap in self.db.collection("answers").where("assignment_id", "==", assignment_id).stream():
-            answer = answer_snap.to_dict() or {}
-            sid = answer.get("student_id")
-            if sid not in members:
-                continue
-            if assignment.get("student_id") and assignment["student_id"] != sid:
-                continue
-            if answer.get("submission_status") not in {"submitted", "resubmission_complete"}:
-                continue
-            version = self._current_answer_version(answer, answer_snap.id)
-            if not version or version.get("submitted_at") is None:
-                continue
-            body = version.get("body") if isinstance(version.get("body"), str) else ""
-            if not body.strip():
-                continue
-            card = self._anonymous_display_card(body)
-            candidates[sid] = {
-                "student_id": sid,
-                "name": "학생",
-                "number": members[sid],
-                "version": version.get("version"),
-                "submitted_at": _iso(version.get("submitted_at")),
-                "body": body,
-                "word_count": card["word_count"],
-                "truncated": card["truncated"],
-            }
-        for sid, item in candidates.items():
-            student_snap = self.db.collection("students").document(sid).get()
-            student = student_snap.to_dict() if student_snap.exists else {}
-            item["name"] = (student or {}).get("name") or "학생"
-        return assignment, problem, candidates
-
-    def get_anonymous_compare(self, actor, assignment_id):
-        """Teacher-only candidate and session list; answer bodies are not returned."""
-        assignment_id = _safe_id(assignment_id, "과제 ID")
-        assignment, problem, candidates = self._anonymous_candidates(actor, assignment_id)
-        sessions = []
-        for snap in (self.db.collection("anonymousDisplaySessions")
-                     .where("teacher_id", "==", actor.get("id")).stream()):
-            row = snap.to_dict() or {}
-            if row.get("assignment_id") != assignment_id:
-                continue
-            row["id"] = snap.id
-            sessions.append(self._anonymous_display_session_row(row))
-        sessions.sort(key=lambda item: str(item.get("created_at") or ""), reverse=True)
-        ordered = sorted(candidates.values(),
-                         key=lambda item: (int(item["number"]) if str(item["number"]).isdigit() else 9999,
-                                           item["name"]))
-        return {
-            "assignment": {"id": assignment_id},
-            "problem": {"title": problem.get("title") or "과제",
-                        "question_type": problem.get("question_type", "essay") or "essay"},
-            "candidates": ordered,
-            "sessions": sessions[:20],
-            "limits": {
-                "min_minutes": ANONYMOUS_DISPLAY_MIN_MINUTES,
-                "max_minutes": ANONYMOUS_DISPLAY_MAX_MINUTES,
-                "default_minutes": ANONYMOUS_DISPLAY_DEFAULT_MINUTES,
-                "max_cards": ANONYMOUS_DISPLAY_MAX_CARDS,
-            },
-            "notice": ANONYMOUS_DISPLAY_NOTICE,
-            "expiry_notice": ANONYMOUS_DISPLAY_EXPIRY_NOTICE,
-            "warnings": list(ANONYMOUS_DISPLAY_WARNINGS),
-            "redaction_note": ("선택한 답안에서 가릴 낱말을 지정하면 저장·표시되는 사본에서 "
-                               "○○로 바꿉니다. 원본 답안은 바뀌지 않습니다."),
-        }
-
-    def create_anonymous_display(self, actor, payload):
-        actor_id = self._teacher(actor)
-        assignment_id = _safe_id(payload.get("assignment_id"), "과제 ID")
-        raw_ids = payload.get("student_ids")
-        if not isinstance(raw_ids, list) or not 1 <= len(raw_ids) <= ANONYMOUS_DISPLAY_MAX_CARDS:
-            raise IdentityError("표시할 답안을 1~40개 선택해 주세요.", 400, "INVALID_REQUEST")
-        student_ids = []
-        for value in raw_ids:
-            if not isinstance(value, str) or not value.strip() or value.strip() in student_ids:
-                raise IdentityError("표시할 학생 선택을 확인해 주세요.", 400, "INVALID_REQUEST")
-            student_ids.append(value.strip())
-        title = payload.get("title") or ""
-        if not isinstance(title, str) or len(title) > 120:
-            raise IdentityError("표시 제목을 120자 이내로 입력해 주세요.", 400, "INVALID_REQUEST")
-        raw_minutes = payload.get("expires_minutes", ANONYMOUS_DISPLAY_DEFAULT_MINUTES)
-        if isinstance(raw_minutes, bool):
-            raw_minutes = -1
-        try:
-            minutes = int(raw_minutes)
-        except (TypeError, ValueError):
-            minutes = -1
-        if not ANONYMOUS_DISPLAY_MIN_MINUTES <= minutes <= ANONYMOUS_DISPLAY_MAX_MINUTES:
-            raise IdentityError("공개 시간은 5~120분 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-        redact_terms = self._anonymous_redact_terms(payload.get("redact_terms"))
-
-        assignment, problem, candidates = self._anonymous_candidates(actor, assignment_id)
-        if any(sid not in candidates for sid in student_ids):
-            raise IdentityError("선택한 학생 중 제출한 답안이 없는 학생이 있습니다.", 400, "INVALID_REQUEST")
-        cards, redacted_count = [], 0
-        for sid in student_ids:
-            body, replaced = self._anonymous_redact(candidates[sid]["body"], redact_terms)
-            redacted_count += replaced
-            cards.append(self._anonymous_display_card(body))
-        random.SystemRandom().shuffle(cards)
-        for index, card in enumerate(cards, 1):
-            card["label"] = f"답안 {index}"
-        title = title.strip() or f"{problem.get('title') or '과제'} 익명 답안"
-        token = secrets.token_urlsafe(32)
-        now = datetime.now(timezone.utc)
-        expires_at = now + timedelta(minutes=minutes)
-        display_id = "ads_" + uuid.uuid4().hex
-        self.db.collection("anonymousDisplaySessions").document(display_id).set({
-            "id": display_id,
-            "teacher_id": actor_id,
-            "class_id": assignment.get("class_id"),
-            "assignment_id": assignment_id,
-            "title": title[:120],
-            "token_hash": _digest(token),
-            "cards": cards,
-            "created_at": now,
-            "expires_at": expires_at,
-            "revoked_at": None,
-        })
-        self._create_audit(actor_id, "anonymous_display_create", "assignment", assignment_id,
-                           {"display_id": display_id, "card_count": len(cards),
-                            "expires_at": expires_at.isoformat(),
-                            "redacted_count": redacted_count})
-        return {
-            "id": display_id,
-            "token": token,
-            "title": title[:120],
-            "expires_at": expires_at.isoformat(),
-            "card_count": len(cards),
-            "cards": self._anonymous_display_public_cards(cards),
-            "notice": ANONYMOUS_DISPLAY_NOTICE,
-            "expiry_notice": ANONYMOUS_DISPLAY_EXPIRY_NOTICE,
-            "warnings": list(ANONYMOUS_DISPLAY_WARNINGS),
-            "redacted_count": redacted_count,
-            "redaction_applied": bool(redact_terms),
-        }
-
-    def list_anonymous_displays(self, actor, assignment_id=None):
-        actor_id = self._teacher(actor)
-        if assignment_id:
-            assignment_id = _safe_id(assignment_id, "과제 ID")
-            self.assessment._authorize_teacher_assignment(actor, assignment_id, "analyze")
-        items = []
-        for snap in (self.db.collection("anonymousDisplaySessions")
-                     .where("teacher_id", "==", actor_id).stream()):
-            row = snap.to_dict() or {}
-            if assignment_id and row.get("assignment_id") != assignment_id:
-                continue
-            row["id"] = snap.id
-            items.append(self._anonymous_display_session_row(row))
-        items.sort(key=lambda item: str(item.get("created_at") or ""), reverse=True)
-        return {"items": items[:20],
-                "expiry_notice": ANONYMOUS_DISPLAY_EXPIRY_NOTICE,
-                "notice": "세션 토큰은 만든 직후 한 번만 표시되며 이 목록에는 다시 나오지 않습니다."}
-
-    def revoke_anonymous_display(self, actor, payload):
-        actor_id = self._teacher(actor)
-        display_id = _safe_id(payload.get("id"), "표시 ID")
-        snap = self.db.collection("anonymousDisplaySessions").document(display_id).get()
-        row = snap.to_dict() if snap.exists else None
-        if not row:
-            raise IdentityError("익명 표시 세션을 찾을 수 없거나 만료되었습니다.", 404,
-                                "ANONYMOUS_DISPLAY_NOT_FOUND")
-        if row.get("teacher_id") != actor_id:
-            raise IdentityError("이 익명 표시 세션을 종료할 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-        revoked_at = row.get("revoked_at")
-        if not revoked_at:
-            revoked_at = datetime.now(timezone.utc)
-            snap.reference.update({"revoked_at": revoked_at})
-            self._create_audit(actor_id, "anonymous_display_revoke", "assignment",
-                               row.get("assignment_id"), {"display_id": display_id})
-        return {"id": display_id, "status": "revoked", "revoked_at": _iso(revoked_at)}
-
-    def public_anonymous_compare(self, token, client_ip=None):
-        """Unauthenticated, read-only presentation payload with no identity fields.
-
-        Request volume and invalid-token failures are counted per client in the
-        shared Firestore limiter, so a restart or a second Cloud Run instance
-        keeps the same limit.
-        """
-        client = self._anonymous_client_key(client_ip)
-        failure_key = "anonymous-fail:" + client
-        self._anonymous_rate("anonymous-request:" + client,
-                             ANONYMOUS_RATE_WINDOW_SECONDS,
-                             ANONYMOUS_RATE_MAX_REQUESTS)
-        if not isinstance(token, str) or not 5 <= len(token) <= 200:
-            self._anonymous_rate(failure_key, ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS,
-                                 ANONYMOUS_RATE_MAX_FAILURES)
-            raise IdentityError("익명 표시 세션을 찾을 수 없거나 만료되었습니다.", 404,
-                                "ANONYMOUS_DISPLAY_NOT_FOUND")
-        matches = list(self.db.collection("anonymousDisplaySessions")
-                       .where("token_hash", "==", _digest(token)).limit(2).stream())
-        if len(matches) != 1:
-            self._anonymous_rate(failure_key, ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS,
-                                 ANONYMOUS_RATE_MAX_FAILURES)
-            raise IdentityError("익명 표시 세션을 찾을 수 없거나 만료되었습니다.", 404,
-                                "ANONYMOUS_DISPLAY_NOT_FOUND")
-        snap = matches[0] if hasattr(matches[0], "to_dict") else matches[0][1]
-        row = snap.to_dict() if hasattr(snap, "to_dict") else snap
-        if self._anonymous_display_status(row or {}) != "active":
-            self._anonymous_rate(failure_key, ANONYMOUS_RATE_FAILURE_WINDOW_SECONDS,
-                                 ANONYMOUS_RATE_MAX_FAILURES)
-            raise IdentityError("익명 표시 세션을 찾을 수 없거나 만료되었습니다.", 404,
-                                "ANONYMOUS_DISPLAY_NOT_FOUND")
-        return {
-            "title": row.get("title"),
-            "created_at": _iso(row.get("created_at")),
-            "expires_at": _iso(row.get("expires_at")),
-            "cards": self._anonymous_display_public_cards(row.get("cards")),
-            "notice": ANONYMOUS_DISPLAY_NOTICE,
-        }
-
     def save_common_feedback(self, actor, payload):
         teacher_id = self._teacher(actor)
         assignment_id = _safe_id(payload.get("assignment_id"), "과제 ID")
@@ -2599,11 +1957,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     def choice_summary(self, problem, raw, members):
         return learning_analysis.choice_summary(problem, raw, members)
 
-    def get_statistics(self, actor, class_id, since=None, until=None):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
-
+    @staticmethod
+    def _validate_statistics_range(since, until):
+        """Reject malformed or reversed since/until dates (get_statistics)."""
         for val in (since, until):
             if val:
                 try:
@@ -2614,13 +1970,45 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         if since and until and since > until:
             raise IdentityError("통계 시작일과 종료일을 확인해 주세요.", 400, "INVALID_REQUEST")
 
-        groups = {}
-        students = {}
+    def _statistics_active_members(self, class_id):
+        """Student ids with an active membership in the class (get_statistics)."""
         members = set()
         for member_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
             member = member_snap.to_dict() or {}
             if member.get("student_id") and (member.get("active") is True or member.get("status") == "active"):
                 members.add(member["student_id"])
+        return members
+
+    def _finalize_statistics_group(self, g, members):
+        """Fill one comparison group's aggregates in place; pops the private keys (get_statistics)."""
+        latest = {}
+        for r in sorted(g["records"], key=lambda item: (item["at"], item["version"])):
+            latest[r["student_id"]] = r
+        samples = list(latest.values())
+        g["sample_students"] = len(samples)
+        totals = [r["total"] for r in samples if r.get("total") is not None]
+        g["mean"] = sum(totals) / len(totals) if totals else None
+        g["levels"] = {lvl: sum(r.get("level") == lvl for r in samples)
+                      for lvl in ["매우 잘함", "잘함", "보통", "노력 필요"]}
+        g["criterion_means"] = {
+            r.get("id"): sum(x.get("scores", {}).get(r.get("id"), 0) for x in samples) / len(samples)
+            for r in g["rubrics"]
+        } if g["mode"] == "score" and samples else {}
+        problem = g.pop("_problem")
+        raw = g.pop("_choices")
+        g["choices"] = self.choice_summary(problem, raw, members)
+        g["choices"]["version_key"] = g["version_key"]
+
+    def get_statistics(self, actor, class_id, since=None, until=None):
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
+
+        self._validate_statistics_range(since, until)
+
+        groups = {}
+        students = {}
+        members = self._statistics_active_members(class_id)
         assignments_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
 
         for a_snap in assignments_stream:
@@ -2737,23 +2125,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     })
 
         for g in groups.values():
-            latest = {}
-            for r in sorted(g["records"], key=lambda item: (item["at"], item["version"])):
-                latest[r["student_id"]] = r
-            samples = list(latest.values())
-            g["sample_students"] = len(samples)
-            totals = [r["total"] for r in samples if r.get("total") is not None]
-            g["mean"] = sum(totals) / len(totals) if totals else None
-            g["levels"] = {lvl: sum(r.get("level") == lvl for r in samples)
-                          for lvl in ["매우 잘함", "잘함", "보통", "노력 필요"]}
-            g["criterion_means"] = {
-                r.get("id"): sum(x.get("scores", {}).get(r.get("id"), 0) for x in samples) / len(samples)
-                for r in g["rubrics"]
-            } if g["mode"] == "score" and samples else {}
-            problem = g.pop("_problem")
-            raw = g.pop("_choices")
-            g["choices"] = self.choice_summary(problem, raw, members)
-            g["choices"]["version_key"] = g["version_key"]
+            self._finalize_statistics_group(g, members)
 
         return {
             "groups": list(groups.values()),
@@ -2955,16 +2327,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     def _publish_author_metadata(self, payload, teacher_id, now):
         return problem_packages.publish_author_metadata(payload, teacher_id, now)
 
-    def publish_problem_share(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
-            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
-
-        if any(payload.get(key) is not None for key in
-               ("confirmed_metadata", "reviewer_id", "reviewed_by")):
-            raise IdentityError("검토자 확인 정보는 게시자가 입력할 수 없습니다.",
-                                403, "REVIEWER_METADATA_FORBIDDEN")
-
+    @staticmethod
+    def _share_problem_ids(payload):
+        """Validate and normalise the problem id list of a share request (publish_problem_share)."""
         raw_ids = payload.get("problem_ids")
         if raw_ids is None:
             raw_ids = [payload.get("problem_id")]
@@ -2973,30 +2338,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 or len(set(raw_ids)) != len(raw_ids)):
             raise IdentityError("서로 다른 문제를 1~30개 선택해 주세요.", 400, "INVALID_PROBLEM_BUNDLE")
         problem_ids = [_safe_id(value, "문제 ID") for value in raw_ids]
-        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
-                    for problem_id in problem_ids]
-        if len(packages) == 1:
-            package = packages[0]
-        else:
-            package = problem_packages.build_problem_bundle(payload.get("title"), packages)
-        preview = self.preview_problem_package(actor, package)
-        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
-            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+        return problem_ids
 
-        content_hash = package["manifest"]["sha256"]
-        source_key = ":".join(problem_ids)
-        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
-        ref = self.db.collection("problemShares").document(share_id)
-        existing_snap = ref.get()
-        existing = existing_snap.to_dict() if existing_snap.exists else {}
-        if existing and existing.get("owner_id") != teacher_id:
-            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
-        if existing and existing.get("content_sha256") != content_hash:
-            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
-        if existing and existing.get("status") not in {"published", "withdrawn"}:
-            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
-
-        share_description = _text(payload.get("description"), "공유 설명", 500) if payload.get("description") else ""
+    @staticmethod
+    def _share_tags(payload):
+        """Validate and normalise the share tags (publish_problem_share)."""
         raw_tags = payload.get("tags")
         if raw_tags is None:
             raw_tags = []
@@ -3004,35 +2350,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 or any(not isinstance(tag, str) or not tag.strip() or len(tag.strip()) > 30 for tag in raw_tags)):
             raise IdentityError("태그는 30자 이하 문자열 10개까지 입력할 수 있습니다.", 400, "INVALID_REQUEST")
         share_tags = [_text(tag, "태그", 30) for tag in raw_tags]
-        author_metadata = self._publish_author_metadata(payload, teacher_id, datetime.now(timezone.utc))
-        problem_data = [item["problem"] for item in packages]
-        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
-        created_snapshot_ids = []
-        if not existing:
-            refs_by_problem = []
-            try:
-                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
-                    refs = self._snapshot_problem_attachments(
-                        teacher_id, problem_id, share_id, item.get("attachments", []))
-                    # Firestore rejects arrays directly containing arrays,
-                    # including [[]] for a problem without attachments.
-                    refs_by_problem.append({"attachments": [
-                        {"id": row["id"], "owner_id": teacher_id,
-                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
-                    created_snapshot_ids.extend(row["id"] for row in refs)
-            except Exception:
-                for attachment_id in created_snapshot_ids:
-                    self.db.collection("attachments").document(attachment_id).delete()
-                    bucket = getattr(self.materials, "bucket", None)
-                    if bucket is not None:
-                        bucket.blob(f"attachments/{attachment_id}").delete()
-                    else:
-                        getattr(self.materials, "blobs", {}).pop(attachment_id, None)
-                raise
-        elif len(refs_by_problem) != len(problem_ids):
-            refs_by_problem = [{"attachments": []} for _ in problem_ids]
-        now = datetime.now(timezone.utc)
-        first_problem = problem_data[0]
+        return share_tags
+
+    @staticmethod
+    def _problem_share_record(share_id, teacher_id, problem_ids, first_problem, preview, content_hash,
+                              package, refs_by_problem, now, share_description, share_tags,
+                              author_metadata, existing):
+        """Build the new problemShares document (publish_problem_share)."""
         record = {
             "id": share_id,
             "owner_id": teacher_id,
@@ -3072,6 +2396,81 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 preview.get("subject", ""), first_problem.get("grade_band", first_problem.get("grade", "")),
                 first_problem.get("unit", ""), share_tags),
         }
+        return record
+
+    def _discard_share_snapshot_attachments(self, created_snapshot_ids):
+        """Delete attachment snapshots created for a share that was not stored (publish_problem_share)."""
+        for attachment_id in created_snapshot_ids:
+            self.db.collection("attachments").document(attachment_id).delete()
+            bucket = getattr(self.materials, "bucket", None)
+            if bucket is not None:
+                bucket.blob(f"attachments/{attachment_id}").delete()
+            else:
+                getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+
+    def publish_problem_share(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
+            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
+
+        if any(payload.get(key) is not None for key in
+               ("confirmed_metadata", "reviewer_id", "reviewed_by")):
+            raise IdentityError("검토자 확인 정보는 게시자가 입력할 수 없습니다.",
+                                403, "REVIEWER_METADATA_FORBIDDEN")
+
+        problem_ids = self._share_problem_ids(payload)
+        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
+                    for problem_id in problem_ids]
+        if len(packages) == 1:
+            package = packages[0]
+        else:
+            package = problem_packages.build_problem_bundle(payload.get("title"), packages)
+        preview = self.preview_problem_package(actor, package)
+        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
+            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+
+        content_hash = package["manifest"]["sha256"]
+        source_key = ":".join(problem_ids)
+        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
+        ref = self.db.collection("problemShares").document(share_id)
+        existing_snap = ref.get()
+        existing = existing_snap.to_dict() if existing_snap.exists else {}
+        if existing and existing.get("owner_id") != teacher_id:
+            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
+        if existing and existing.get("content_sha256") != content_hash:
+            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
+        if existing and existing.get("status") not in {"published", "withdrawn"}:
+            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
+
+        share_description = _text(payload.get("description"), "공유 설명", 500) if payload.get("description") else ""
+        share_tags = self._share_tags(payload)
+        author_metadata = self._publish_author_metadata(payload, teacher_id, datetime.now(timezone.utc))
+        problem_data = [item["problem"] for item in packages]
+        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
+        created_snapshot_ids = []
+        if not existing:
+            refs_by_problem = []
+            try:
+                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
+                    refs = self._snapshot_problem_attachments(
+                        teacher_id, problem_id, share_id, item.get("attachments", []))
+                    # Firestore rejects arrays directly containing arrays,
+                    # including [[]] for a problem without attachments.
+                    refs_by_problem.append({"attachments": [
+                        {"id": row["id"], "owner_id": teacher_id,
+                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
+                    created_snapshot_ids.extend(row["id"] for row in refs)
+            except Exception:
+                self._discard_share_snapshot_attachments(created_snapshot_ids)
+                raise
+        elif len(refs_by_problem) != len(problem_ids):
+            refs_by_problem = [{"attachments": []} for _ in problem_ids]
+        now = datetime.now(timezone.utc)
+        first_problem = problem_data[0]
+        record = self._problem_share_record(
+            share_id, teacher_id, problem_ids, first_problem, preview, content_hash,
+            package, refs_by_problem, now, share_description, share_tags,
+            author_metadata, existing)
         if existing:
             # Re-publication refreshes availability and the share metadata the
             # publisher just confirmed; the package snapshot and content hash
@@ -3104,13 +2503,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if (concurrent and concurrent.get("owner_id") == teacher_id
                         and concurrent.get("content_sha256") == content_hash
                         and concurrent.get("status") == "published"):
-                    for attachment_id in created_snapshot_ids:
-                        self.db.collection("attachments").document(attachment_id).delete()
-                        bucket = getattr(self.materials, "bucket", None)
-                        if bucket is not None:
-                            bucket.blob(f"attachments/{attachment_id}").delete()
-                        else:
-                            getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+                    self._discard_share_snapshot_attachments(created_snapshot_ids)
                     return {"id": share_id, "status": "published", "title": concurrent.get("title", preview["title"]), "already_published": True}
                 raise
         self._create_audit(teacher_id, "problem_share_publish", "problem_share", share_id,
@@ -3297,637 +2690,6 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "created_at": now,
         })
         return {"status": "recorded", "step": step}
-
-    # ------------------------------------------------------------------
-    # A11 Video timestamp prompts and per-student responses
-    # ------------------------------------------------------------------
-    @staticmethod
-    def _video_link(value):
-        if not isinstance(value, str) or len(value) > 2000 or any(ch in value for ch in " \t\r\n"):
-            raise IdentityError("영상 주소를 확인해 주세요.", 400, "INVALID_VIDEO_URL")
-        value = value.strip()
-        parts = urlsplit(value)
-        if (parts.scheme.lower() != "https" or not parts.hostname
-                or parts.username is not None or parts.password is not None):
-            raise IdentityError("HTTPS 영상 주소만 사용할 수 있습니다.", 400, "INVALID_VIDEO_URL")
-        return value
-
-    @staticmethod
-    def _video_seconds(value, label, required=False):
-        if value in (None, "") and not required:
-            return None
-        if isinstance(value, bool):
-            raise IdentityError(f"{label}을 0~86400초 사이로 입력해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-        try:
-            seconds = int(value)
-        except (TypeError, ValueError):
-            raise IdentityError(f"{label}을 0~86400초 사이로 입력해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-        if not 0 <= seconds <= VIDEO_ACTIVITY_MAX_SECONDS:
-            raise IdentityError(f"{label}을 0~86400초 사이로 입력해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-        return seconds
-
-    def _normalize_video_prompts(self, raw):
-        if not isinstance(raw, list) or not 1 <= len(raw) <= VIDEO_ACTIVITY_MAX_PROMPTS:
-            raise IdentityError("영상 질문을 1~20개 입력해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-        prompts, seen = [], set()
-        for index, item in enumerate(raw, 1):
-            if not isinstance(item, dict):
-                raise IdentityError(f"{index}번째 질문 형식을 확인해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-            prompt = _text(item.get("prompt"), f"{index}번째 질문", VIDEO_ACTIVITY_MAX_PROMPT)
-            position = self._video_seconds(item.get("position_seconds"), f"{index}번째 질문 위치", True)
-            prompt_id = item.get("id")
-            if prompt_id is not None:
-                if (not isinstance(prompt_id, str) or not re.fullmatch(r"vp_[0-9a-f]{32}", prompt_id)
-                        or prompt_id in seen):
-                    raise IdentityError(f"{index}번째 질문 ID를 확인해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-            else:
-                prompt_id = VIDEO_PROMPT_PREFIX + uuid.uuid4().hex
-            seen.add(prompt_id)
-            prompts.append({"id": prompt_id, "position_seconds": position, "prompt": prompt})
-        prompts.sort(key=lambda item: item["position_seconds"])
-        return prompts
-
-    @staticmethod
-    def _video_prompts(doc):
-        raw = doc.get("prompts") if isinstance(doc.get("prompts"), list) else []
-        return [{"id": item.get("id"), "position_seconds": item.get("position_seconds"),
-                 "prompt": item.get("prompt")} for item in raw if isinstance(item, dict)]
-
-    def _video_class_role(self, actor, class_id):
-        if actor.get("role") == "teacher":
-            self.identity.authorize_teacher_class(self._teacher_uid(actor), class_id, action="read")
-            return "teacher"
-        student_id = self._student(actor)
-        found = None
-        for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
-            doc = snap.to_dict() or {}
-            if doc.get("class_id") == class_id and doc.get("active") is True:
-                found = doc
-                break
-        if not found:
-            raise IdentityError("이 학급의 활동을 열람할 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-        room = self.db.collection("classes").document(class_id).get()
-        room_doc = room.to_dict() if room.exists else {}
-        if room_doc.get("active") is not True or room_doc.get("status") == "archived":
-            raise IdentityError("이 학급의 활동을 열람할 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-        return "student"
-
-    def _video_activity(self, activity_id):
-        activity_id = _text(activity_id, "영상 활동 ID", 128)
-        snap = self.db.collection("videoActivities").document(activity_id).get()
-        if not snap.exists:
-            raise IdentityError("영상 활동을 찾을 수 없습니다.", 404, "VIDEO_ACTIVITY_NOT_FOUND")
-        doc = snap.to_dict() or {}
-        doc["id"] = snap.id
-        return doc
-
-    def _video_summary(self, doc, role, response_count=None, answered=None):
-        prompts = self._video_prompts(doc)
-        item = {"id": doc["id"], "class_id": doc.get("class_id"), "title": doc.get("title", ""),
-                "created_at": _iso(doc.get("created_at")), "updated_at": _iso(doc.get("updated_at")),
-                "prompt_version": doc.get("prompt_version", 1), "prompt_count": len(prompts)}
-        if role == "teacher":
-            item["video_url"] = doc.get("video_url")
-        if response_count is not None:
-            item["response_count"] = response_count
-        if answered is not None:
-            item["answered_prompts"] = answered
-        return item
-
-    def _video_responses(self, activity_id, student_id=None):
-        responses = []
-        for snap in self.db.collection("videoResponses").where("activity_id", "==", activity_id).stream():
-            doc = snap.to_dict() or {}
-            if student_id and doc.get("student_id") != student_id:
-                continue
-            student = self.db.collection("students").document(doc.get("student_id", "")).get()
-            student_doc = student.to_dict() if student.exists else {}
-            doc["student_name"] = student_doc.get("name", "")
-            doc["submitted_at"] = _iso(doc.get("submitted_at"))
-            doc["updated_at"] = _iso(doc.get("updated_at"))
-            responses.append(doc)
-        responses.sort(key=lambda item: (item.get("position_seconds", 0), item.get("student_name", ""),
-                                        str(item.get("submitted_at", ""))))
-        return responses
-
-    def save_video_activity(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        title = _text(payload.get("title"), "활동 제목", VIDEO_ACTIVITY_MAX_TITLE)
-        class_id = _text(payload.get("class_id"), "학급 ID", 128)
-        video_url = self._video_link(payload.get("video_url"))
-        if payload.get("rights_confirmed") is not True:
-            raise IdentityError("영상 사용 권한을 확인해 주세요.", 400, "VIDEO_RIGHTS_REQUIRED")
-        prompts = self._normalize_video_prompts(payload.get("prompts"))
-        self.identity.authorize_teacher_class(self._teacher_uid(actor), class_id, action="assign")
-        activity_id = str(payload.get("id") or "").strip()
-        now = datetime.now(timezone.utc)
-        if activity_id:
-            doc = self._video_activity(activity_id)
-            if doc.get("owner_id") != teacher_id:
-                raise IdentityError("내가 만든 영상 활동만 편집할 수 있습니다.", 403, "VIDEO_ACTIVITY_DENIED")
-            if doc.get("class_id") != class_id:
-                raise IdentityError("활동의 학급은 바꿀 수 없습니다.", 400, "INVALID_REQUEST")
-            version = int(doc.get("prompt_version", 1)) + 1
-            self.db.collection("videoActivities").document(activity_id).update({
-                "title": title, "video_url": video_url, "rights_confirmed": True,
-                "prompts": prompts, "prompt_version": version, "updated_at": now})
-            self._create_audit(teacher_id, "video_activity_update", "video_activity", activity_id,
-                               {"prompt_version": version, "prompt_count": len(prompts)})
-        else:
-            activity_id = uuid.uuid4().hex
-            version = 1
-            self.db.collection("videoActivities").document(activity_id).set({
-                "id": activity_id, "owner_id": teacher_id, "class_id": class_id, "title": title,
-                "video_url": video_url, "rights_confirmed": True, "prompts": prompts,
-                "prompt_version": version, "created_at": now, "updated_at": now})
-            self._create_audit(teacher_id, "video_activity_create", "video_activity", activity_id,
-                               {"prompt_count": len(prompts), "class_id": class_id})
-        doc = self._video_activity(activity_id)
-        return {"activity": self._video_summary(doc, "teacher"), "prompts": prompts,
-                "notice": VIDEO_NOTICE}
-
-    def list_video_activities(self, actor):
-        if actor.get("role") == "teacher":
-            teacher_id = self._teacher(actor)
-            activities = []
-            # Single-field filter only: a composite owner_id+created_at index is not
-            # deployed, so sort newest-first in Python. Missing or odd created_at last.
-            rows = []
-            for snap in self.db.collection("videoActivities").where("owner_id", "==", teacher_id).stream():
-                doc = snap.to_dict() or {}
-                doc["id"] = snap.id
-                rows.append(doc)
-            rows.sort(key=_created_at_sort_key, reverse=True)
-            for doc in rows[:50]:
-                count = sum(1 for _ in self.db.collection("videoResponses")
-                            .where("activity_id", "==", doc["id"]).stream())
-                activities.append(self._video_summary(doc, "teacher", response_count=count))
-            return {"role": "teacher", "activities": activities}
-        student_id = self._student(actor)
-        class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
-            doc = snap.to_dict() or {}
-            if doc.get("active") is True and doc.get("class_id"):
-                room = self.db.collection("classes").document(doc["class_id"]).get()
-                room_doc = room.to_dict() if room.exists else {}
-                if room_doc.get("active") is True and room_doc.get("status") == "active":
-                    class_ids.append(doc["class_id"])
-        activities = []
-        for snap in self.db.collection("videoActivities").stream():
-            doc = snap.to_dict() or {}
-            if doc.get("class_id") not in class_ids:
-                continue
-            doc["id"] = snap.id
-            answered = len({item.get("prompt_id") for item in self._video_responses(snap.id, student_id)
-                            if item.get("prompt_version") == doc.get("prompt_version")})
-            activities.append(self._video_summary(doc, "student", answered=answered))
-        activities.sort(key=lambda item: str(item.get("created_at") or ""), reverse=True)
-        return {"role": "student", "activities": activities[:50]}
-
-    def get_video_activity_detail(self, actor, activity_id):
-        doc = self._video_activity(activity_id)
-        role = self._video_class_role(actor, doc.get("class_id"))
-        if role == "teacher":
-            return {"role": "teacher", "activity": self._video_summary(doc, "teacher"),
-                    "prompts": self._video_prompts(doc), "responses": self._video_responses(doc["id"]),
-                    "notice": VIDEO_NOTICE}
-        student_id = self._student(actor)
-        student_activity = self._video_summary(doc, "student")
-        # The class needs the teacher-supplied link to open the video; the list
-        # endpoint still omits it so browsing does not leak it.
-        student_activity["video_url"] = doc.get("video_url")
-        return {"role": "student", "activity": student_activity,
-                "prompts": self._video_prompts(doc),
-                "responses": self._video_responses(doc["id"], student_id),
-                "notice": ("영상은 새 창에서 열립니다. 질문 위치로 이동한 뒤 직접 답을 적어 주세요. "
-                           "영상 시청 시간은 이해도 평가에 사용하지 않습니다.")}
-
-    def save_video_response(self, actor, payload):
-        student_id = self._student(actor)
-        activity_id = _text(payload.get("activity_id"), "영상 활동 ID", 128)
-        prompt_id = _text(payload.get("prompt_id"), "질문 ID", 64)
-        response = _text(payload.get("response"), "답변", VIDEO_ACTIVITY_MAX_RESPONSE)
-        try:
-            prompt_version = int(payload.get("prompt_version"))
-        except (TypeError, ValueError):
-            raise IdentityError("질문 버전을 확인해 주세요.", 400, "INVALID_VIDEO_PROMPT")
-        video_position = self._video_seconds(payload.get("video_position_seconds"), "영상 위치")
-        doc = self._video_activity(activity_id)
-        if self._video_class_role(actor, doc.get("class_id")) != "student":
-            raise IdentityError("학생만 답변을 저장할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
-        if prompt_version != doc.get("prompt_version", 1):
-            raise IdentityError("질문이 수정되었습니다. 새 질문을 확인한 뒤 다시 답해 주세요.", 409,
-                                "VIDEO_PROMPT_CHANGED")
-        prompt = next((item for item in self._video_prompts(doc) if item["id"] == prompt_id), None)
-        if not prompt:
-            raise IdentityError("영상 질문을 찾을 수 없습니다.", 404, "VIDEO_PROMPT_NOT_FOUND")
-        response_id = "vr_" + _digest(f"{activity_id}|{prompt_id}|{student_id}|{prompt_version}")[:40]
-        now = datetime.now(timezone.utc)
-        self.db.collection("videoResponses").document(response_id).set({
-            "id": response_id, "activity_id": activity_id, "prompt_id": prompt_id,
-            "student_id": student_id, "prompt_version": prompt_version,
-            "position_seconds": prompt["position_seconds"], "prompt_text": prompt["prompt"],
-            "response": response, "video_position_seconds": video_position,
-            "submitted_at": now, "updated_at": now})
-        self._create_audit(student_id, "video_response_save", "video_activity", activity_id,
-                           {"prompt_id": prompt_id, "prompt_version": prompt_version})
-        return {"response": {"id": response_id, "activity_id": activity_id, "prompt_id": prompt_id,
-                             "student_id": student_id, "prompt_version": prompt_version,
-                             "position_seconds": prompt["position_seconds"], "prompt_text": prompt["prompt"],
-                             "response": response, "video_position_seconds": video_position,
-                             "submitted_at": _iso(now), "updated_at": _iso(now)},
-                "notice": "답변을 저장했습니다. 시청 시간은 이해도 판정에 사용하지 않습니다."}
-
-    # ------------------------------------------------------------------
-    # A12 Worksheet annotations
-    # ------------------------------------------------------------------
-    def _worksheet_context(self, actor, attachment_id, assignment_id=None):
-        attachment_id = _text(attachment_id, "활동지 파일 ID", 128)
-        att_snap = self.db.collection("attachments").document(attachment_id).get()
-        if not att_snap.exists:
-            raise IdentityError("활동지 파일을 찾을 수 없습니다.", 404, "NOT_FOUND")
-        att = att_snap.to_dict() or {}
-        problem_snap = self.db.collection("problems").document(att.get("problem_id", "")).get()
-        if not problem_snap.exists:
-            raise IdentityError("활동지의 문제를 찾을 수 없습니다.", 404, "NOT_FOUND")
-        problem = problem_snap.to_dict() or {}
-        problem["id"] = problem_snap.id
-        if actor.get("role") == "teacher":
-            authorized = att.get("owner_id") == actor.get("id")
-            if not authorized and assignment_id and self.assessment:
-                assignment, _ = self.assessment._authorize_teacher_assignment(
-                    actor, assignment_id, action="read")
-                ids = {item.get("id") for item in assignment.get("snapshot", {}).get("attachments", [])}
-                authorized = attachment_id in ids
-            if not authorized:
-                raise IdentityError("이 활동지에 주석을 달 권한이 없습니다.", 403, "ACCESS_DENIED")
-        else:
-            if not assignment_id or not self.assessment:
-                raise IdentityError("과제 ID가 필요합니다.", 400, "INVALID_REQUEST")
-            assignment, _ = self.assessment._authorize_student_assignment(actor, assignment_id)
-            ids = {item.get("id") for item in assignment.get("snapshot", {}).get("attachments", [])}
-            if attachment_id not in ids:
-                raise IdentityError("이 과제의 활동지가 아닙니다.", 403, "ACCESS_DENIED")
-        return attachment_id, att, problem
-
-    @staticmethod
-    def _annotation_row(doc, actor_id):
-        return {"id": doc.get("id"), "attachment_id": doc.get("attachment_id"),
-                "problem_id": doc.get("problem_id"), "page": doc.get("page"),
-                "x": doc.get("x"), "y": doc.get("y"), "width": doc.get("width"),
-                "height": doc.get("height"), "kind": doc.get("kind"), "body": doc.get("body"),
-                "visibility": doc.get("visibility"), "created_at": _iso(doc.get("created_at")),
-                "updated_at": _iso(doc.get("updated_at")),
-                "author_role": doc.get("author_role", "student"),
-                "mine": doc.get("author_id") == actor_id}
-
-    def list_worksheet_annotations(self, actor, attachment_id, problem_id=None, assignment_id=None):
-        attachment_id, att, problem = self._worksheet_context(actor, attachment_id, assignment_id)
-        if problem_id and problem_id != problem.get("id"):
-            raise IdentityError("활동지와 문제가 일치하지 않습니다.", 400, "INVALID_REQUEST")
-        anns = []
-        for snap in (self.db.collection("worksheetAnnotations")
-                     .where("attachment_id", "==", attachment_id).stream()):
-            doc = snap.to_dict() or {}
-            doc["id"] = snap.id
-            if actor.get("role") == "student":
-                if doc.get("author_id") != actor.get("id"):
-                    if doc.get("visibility") != "student" or doc.get("author_role") != "teacher":
-                        continue
-            anns.append(doc)
-        anns.sort(key=lambda item: (item.get("page", 1), str(item.get("created_at", ""))))
-        return {"role": actor.get("role"), "attachment": {"id": attachment_id, "name": att.get("name", ""),
-                "mime": att.get("mime", "")}, "problem": {"id": problem.get("id"),
-                "title": problem.get("title", "")},
-                "annotations": [self._annotation_row(doc, actor.get("id")) for doc in anns],
-                "notice": ("좌표는 페이지 기준 0~1 비율입니다. 학생 공개 주석과 교사 전용 주석을 구분합니다."
-                           if actor.get("role") == "teacher" else
-                           "선생님이 공개한 주석과 내가 남긴 주석만 보입니다. 다른 학생의 주석은 보이지 않습니다.")}
-
-    def save_worksheet_annotation(self, actor, payload):
-        attachment_id, att, problem = self._worksheet_context(
-            actor, payload.get("attachment_id"), payload.get("assignment_id"))
-        kind = payload.get("kind") or "text"
-        if kind not in WORKSHEET_ANNOTATION_KINDS:
-            raise IdentityError("주석 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-        visibility = payload.get("visibility") or "teacher"
-        if visibility not in WORKSHEET_VISIBILITIES:
-            raise IdentityError("공개 범위를 확인해 주세요.", 400, "INVALID_REQUEST")
-        if actor.get("role") == "student" and kind == "teacher_feedback":
-            raise IdentityError("교사 피드백 종류는 교사만 만들 수 있습니다.", 403, "ACCESS_DENIED")
-        body = _text(payload.get("body"), "주석 내용", WORKSHEET_ANNOTATION_MAX_BODY)
-        try:
-            page = int(payload.get("page", 1))
-            x, y = float(payload.get("x")), float(payload.get("y"))
-        except (TypeError, ValueError):
-            raise IdentityError("주석 위치를 확인해 주세요.", 400, "INVALID_REQUEST")
-        if not 1 <= page <= WORKSHEET_ANNOTATION_MAX_PAGE or not (0 <= x <= 1 and 0 <= y <= 1):
-            raise IdentityError("주석 위치를 확인해 주세요.", 400, "INVALID_REQUEST")
-        try:
-            width = None if payload.get("width") in (None, "") else float(payload.get("width"))
-            height = None if payload.get("height") in (None, "") else float(payload.get("height"))
-        except (TypeError, ValueError):
-            raise IdentityError("주석 크기를 확인해 주세요.", 400, "INVALID_REQUEST")
-        if width is not None and not 0 < width <= 1:
-            raise IdentityError("주석 크기를 확인해 주세요.", 400, "INVALID_REQUEST")
-        if height is not None and not 0 < height <= 1:
-            raise IdentityError("주석 크기를 확인해 주세요.", 400, "INVALID_REQUEST")
-        annotation_id = str(payload.get("id") or "").strip()
-        now = datetime.now(timezone.utc)
-        data = {"attachment_id": attachment_id, "problem_id": problem["id"], "page": page,
-                "x": x, "y": y, "width": width, "height": height, "kind": kind, "body": body,
-                "visibility": visibility, "author_id": actor.get("id"),
-                "author_role": actor.get("role"), "updated_at": now}
-        if annotation_id:
-            snap = self.db.collection("worksheetAnnotations").document(annotation_id).get()
-            if not snap.exists:
-                raise IdentityError("주석을 찾을 수 없습니다.", 404, "NOT_FOUND")
-            existing = snap.to_dict() or {}
-            if existing.get("author_id") != actor.get("id") and actor.get("role") != "teacher":
-                raise IdentityError("내 주석만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
-            if existing.get("attachment_id") != attachment_id:
-                raise IdentityError("주석의 활동지를 바꿀 수 없습니다.", 400, "INVALID_REQUEST")
-            self.db.collection("worksheetAnnotations").document(annotation_id).update(data)
-        else:
-            annotation_id = uuid.uuid4().hex
-            data.update({"id": annotation_id, "created_at": now})
-            self.db.collection("worksheetAnnotations").document(annotation_id).set(data)
-        self._create_audit(actor.get("id"), "worksheet_annotation_save", "problem", problem["id"],
-                           {"annotation_id": annotation_id, "kind": kind, "visibility": visibility})
-        saved = self.db.collection("worksheetAnnotations").document(annotation_id).get().to_dict() or {}
-        saved["id"] = annotation_id
-        return {"annotation": self._annotation_row(saved, actor.get("id"))}
-
-    def delete_worksheet_annotation(self, actor, payload):
-        annotation_id = _text(payload.get("id"), "주석 ID", 128)
-        snap = self.db.collection("worksheetAnnotations").document(annotation_id).get()
-        if not snap.exists:
-            raise IdentityError("주석을 찾을 수 없습니다.", 404, "NOT_FOUND")
-        doc = snap.to_dict() or {}
-        if doc.get("author_id") != actor.get("id") and actor.get("role") != "teacher":
-            raise IdentityError("내 주석만 삭제할 수 있습니다.", 403, "ACCESS_DENIED")
-        if actor.get("role") == "teacher" and doc.get("author_id") != actor.get("id"):
-            self._worksheet_context(actor, doc.get("attachment_id"), payload.get("assignment_id"))
-        self.db.collection("worksheetAnnotations").document(annotation_id).delete()
-        self._create_audit(actor.get("id"), "worksheet_annotation_delete", "problem",
-                           doc.get("problem_id", ""), {"annotation_id": annotation_id})
-        return {"id": annotation_id, "status": "deleted"}
-
-    # ------------------------------------------------------------------
-    # A13 paper-card scan: opaque tokens, class authorization, confirmation
-    # ------------------------------------------------------------------
-    @staticmethod
-    def _paper_card_token_hash(token):
-        return hashlib.sha256(str(token).encode("utf-8")).hexdigest()
-
-    def _paper_card_session_doc(self, actor, session_id):
-        self._teacher(actor)
-        session_id = _text(session_id, "수업 세션 ID", 128)
-        snap = self.db.collection("paperCardSessions").document(session_id).get()
-        if not snap.exists:
-            raise IdentityError("종이 카드 수업 세션을 찾을 수 없습니다.", 404,
-                                "PAPER_CARD_SESSION_NOT_FOUND")
-        doc = snap.to_dict() or {}
-        doc["id"] = snap.id
-        self.identity.authorize_teacher_class(
-            self._teacher_uid(actor), doc.get("class_id"), action="grade")
-        return snap.reference, doc
-
-    @staticmethod
-    def _paper_card_view(doc, include_cards=False):
-        cards = doc.get("cards") if isinstance(doc.get("cards"), list) else []
-        responses = doc.get("responses") if isinstance(doc.get("responses"), list) else []
-        safe_responses = [{
-            "id": row.get("id"), "student_id": row.get("student_id"),
-            "student_name": row.get("student_name"), "answer": row.get("answer"),
-            "confirmed_at": _iso(row.get("confirmed_at")),
-        } for row in responses]
-        counts = {}
-        for row in safe_responses:
-            answer = row.get("answer")
-            if isinstance(answer, str) and answer:
-                counts[answer] = counts.get(answer, 0) + 1
-        view = {
-            "id": doc.get("id"), "class_id": doc.get("class_id"),
-            "assignment_id": doc.get("assignment_id"), "title": doc.get("title"),
-            "created_at": _iso(doc.get("created_at")), "updated_at": _iso(doc.get("updated_at")),
-            "card_count": len(cards),
-            "used_count": sum(1 for card in cards if card.get("used_at")),
-            "confirmed_count": len(safe_responses), "responses": safe_responses,
-            "counts": counts, "notice": PAPER_CARD_NOTICE,
-        }
-        if include_cards:
-            view["cards"] = [{
-                "student_id": card.get("student_id"), "student_name": card.get("student_name"),
-                "used": bool(card.get("used_at")),
-            } for card in cards]
-        return view
-
-    def _paper_card_roster(self, class_id):
-        roster = []
-        for snap in self.db.collection("classMemberships").where(
-                "class_id", "==", class_id).stream():
-            member = snap.to_dict() or {}
-            if member.get("active") is not True:
-                continue
-            student_id = member.get("student_id")
-            if not isinstance(student_id, str) or not student_id:
-                continue
-            student_snap = self.db.collection("students").document(student_id).get()
-            student = student_snap.to_dict() if student_snap.exists else {}
-            if student.get("active") is not True:
-                continue
-            roster.append({"student_id": student_id,
-                           "student_name": student.get("name") or "학생"})
-        roster.sort(key=lambda row: (row["student_name"], row["student_id"]))
-        return roster
-
-    def create_paper_card_session(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        room = self.identity.authorize_teacher_class(uid, class_id, action="grade", roster=True)
-        assignment_id = payload.get("assignment_id")
-        title = ""
-        if assignment_id:
-            assignment_id = _text(assignment_id, "활동 ID", 128)
-            a_snap = self.db.collection("assignments").document(assignment_id).get()
-            assignment = a_snap.to_dict() if a_snap.exists else {}
-            if not a_snap.exists or assignment.get("class_id") != class_id:
-                raise IdentityError("선택한 학급의 활동만 연결할 수 있습니다.", 404,
-                                    "PAPER_CARD_ACTIVITY_NOT_FOUND")
-            snapshot = assignment.get("snapshot") or {}
-            title = ((snapshot.get("problem") or {}).get("title")
-                     or assignment.get("title") or "")
-        else:
-            assignment_id = None
-        title = _text(payload.get("title") or title or "종이 카드 응답",
-                      "수업 이름", PAPER_CARD_MAX_TITLE)
-        roster = self._paper_card_roster(class_id)
-        if not roster:
-            raise IdentityError("이 학급에 활성 학생이 없습니다.", 409, "PAPER_CARD_EMPTY_ROSTER")
-        if len(roster) > PAPER_CARD_MAX_CARDS:
-            raise IdentityError(
-                f"학생 카드는 한 수업에 {PAPER_CARD_MAX_CARDS}장까지 만들 수 있습니다.",
-                409, "PAPER_CARD_TOO_MANY_CARDS")
-        session_id = "pcs_" + uuid.uuid4().hex
-        now = datetime.now(timezone.utc)
-        cards, printable = [], []
-        for student in roster:
-            while True:
-                token = secrets.token_urlsafe(PAPER_CARD_TOKEN_BYTES)
-                token_hash = self._paper_card_token_hash(token)
-                if not self.db.collection("paperCardTokens").document(token_hash).get().exists:
-                    break
-            cards.append({"token_hash": token_hash, "student_id": student["student_id"],
-                          "student_name": student["student_name"], "used_at": None,
-                          "response_id": None})
-            printable.append({"student_id": student["student_id"],
-                              "student_name": student["student_name"], "token": token,
-                              "payload": {"v": 2, "kind": "student", "t": token}})
-        doc = {
-            "id": session_id, "teacher_id": teacher_id, "class_id": class_id,
-            "assignment_id": assignment_id, "title": title,
-            "cards": cards, "responses": [], "created_at": now, "updated_at": now,
-        }
-        self.db.collection("paperCardSessions").document(session_id).set(doc)
-        for card in cards:
-            self.db.collection("paperCardTokens").document(card["token_hash"]).set({
-                "session_id": session_id, "class_id": class_id,
-                "student_id": card["student_id"], "used_at": None,
-                "created_at": now,
-            })
-        self._create_audit(teacher_id, "paper_card_session_create", "class", class_id,
-                           {"session_id": session_id, "card_count": len(cards)})
-        view = self._paper_card_view(doc)
-        return {"session": view, "class_name": room.get("name") or "학급",
-                "cards": printable, "notice": PAPER_CARD_NOTICE,
-                "token_notice": ("토큰은 이 응답에서 한 번만 표시됩니다. "
-                                 "카드를 인쇄하거나 저장한 뒤 창을 닫으세요.")}
-
-    def get_paper_card_session(self, actor, session_id):
-        _, doc = self._paper_card_session_doc(actor, session_id)
-        return self._paper_card_view(doc, include_cards=True)
-
-    def resolve_paper_card(self, actor, payload):
-        _, doc = self._paper_card_session_doc(actor, payload.get("session_id"))
-        token = _text(payload.get("token"), "카드 토큰", 200)
-        token_hash = self._paper_card_token_hash(token)
-        index_snap = self.db.collection("paperCardTokens").document(token_hash).get()
-        if not index_snap.exists:
-            raise IdentityError(
-                "카드를 다시 읽거나 수동 입력을 확인해 주세요. 알 수 없는 카드입니다.",
-                409, "PAPER_CARD_TOKEN_UNKNOWN")
-        index = index_snap.to_dict() or {}
-        if index.get("session_id") != doc.get("id"):
-            raise IdentityError(
-                "다른 학급·수업의 카드입니다. 이 수업 카드인지 확인해 주세요.",
-                409, "PAPER_CARD_OTHER_CLASS")
-        card = next((row for row in (doc.get("cards") or [])
-                     if row.get("token_hash") == token_hash), None)
-        if not card:
-            raise IdentityError("이 수업의 학생 카드가 아닙니다.", 409,
-                                "PAPER_CARD_TOKEN_UNKNOWN")
-        member = self.db.collection("classMemberships").document(
-            f"{doc.get('class_id')}__{card.get('student_id')}").get()
-        if not member.exists or (member.to_dict() or {}).get("active") is not True:
-            raise IdentityError("이 학급 학생이 아닌 카드입니다.", 409,
-                                "PAPER_CARD_OTHER_CLASS")
-        if card.get("used_at"):
-            raise IdentityError(
-                "이미 사용한 학생 카드입니다. 같은 카드로 다시 답할 수 없습니다.",
-                409, "PAPER_CARD_TOKEN_USED")
-        return {"session_id": doc.get("id"), "student_id": card.get("student_id"),
-                "student_name": card.get("student_name"), "used": False,
-                "notice": ("학생 카드를 읽었습니다. 답 카드를 읽은 뒤 "
-                           "교사 확인을 눌러 주세요.")}
-
-    def confirm_paper_card(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        _, session = self._paper_card_session_doc(actor, payload.get("session_id"))
-        session_ref = self.db.collection("paperCardSessions").document(session["id"])
-        token = _text(payload.get("token"), "카드 토큰", 200)
-        answer = _text(payload.get("answer"), "답", PAPER_CARD_MAX_ANSWER)
-        key = payload.get("idempotency_key")
-        key = _text(key, "요청 키", 128) if key is not None else uuid.uuid4().hex
-        token_hash = self._paper_card_token_hash(token)
-        index_ref = self.db.collection("paperCardTokens").document(token_hash)
-        now = datetime.now(timezone.utc)
-        holder = {}
-
-        @self.identity._transactional
-        def commit(t):
-            session_snap = session_ref.get(transaction=t)
-            if not session_snap.exists:
-                raise IdentityError("종이 카드 수업 세션을 찾을 수 없습니다.", 404,
-                                    "PAPER_CARD_SESSION_NOT_FOUND")
-            current = session_snap.to_dict() or {}
-            if current.get("id") != session["id"]:
-                raise IdentityError("종이 카드 수업 세션을 찾을 수 없습니다.", 404,
-                                    "PAPER_CARD_SESSION_NOT_FOUND")
-            self.db.collection("classes").document(current.get("class_id")).get(transaction=t)
-            index_snap = index_ref.get(transaction=t)
-            index = index_snap.to_dict() if index_snap.exists else {}
-            if not index:
-                raise IdentityError("알 수 없는 카드입니다. 다시 읽어 주세요.", 409,
-                                    "PAPER_CARD_TOKEN_UNKNOWN")
-            if index.get("session_id") != session["id"]:
-                raise IdentityError(
-                    "다른 학급·수업의 카드입니다. 이 수업 카드인지 확인해 주세요.",
-                    409, "PAPER_CARD_OTHER_CLASS")
-            cards = list(current.get("cards") or [])
-            responses = list(current.get("responses") or [])
-            card = next((row for row in cards if row.get("token_hash") == token_hash), None)
-            if not card:
-                raise IdentityError("이 수업의 학생 카드가 아닙니다.", 409,
-                                    "PAPER_CARD_TOKEN_UNKNOWN")
-            if card.get("used_at"):
-                existing = next((row for row in responses
-                                 if row.get("token_hash") == token_hash), None)
-                if (existing and existing.get("idempotency_key") == key
-                        and existing.get("answer") == answer):
-                    holder["result"] = {"duplicate": True, "response": {
-                        "id": existing.get("id"), "student_id": existing.get("student_id"),
-                        "student_name": existing.get("student_name"),
-                        "answer": existing.get("answer"),
-                        "confirmed_at": _iso(existing.get("confirmed_at"))}}
-                    return
-                raise IdentityError(
-                    "이미 사용한 학생 카드입니다. 같은 카드로 다시 답할 수 없습니다.",
-                    409, "PAPER_CARD_TOKEN_USED")
-            member_snap = self.db.collection("classMemberships").document(
-                f"{current.get('class_id')}__{card.get('student_id')}").get(transaction=t)
-            if not member_snap.exists or (member_snap.to_dict() or {}).get("active") is not True:
-                raise IdentityError("이 학급 학생이 아닌 카드입니다.", 409,
-                                    "PAPER_CARD_OTHER_CLASS")
-            response = {"id": "pcr_" + uuid.uuid4().hex,
-                        "student_id": card.get("student_id"),
-                        "student_name": card.get("student_name"), "answer": answer,
-                        "idempotency_key": key, "token_hash": token_hash,
-                        "confirmed_at": now}
-            for row in cards:
-                if row.get("token_hash") == token_hash:
-                    row["used_at"] = now
-                    row["response_id"] = response["id"]
-            responses.append(response)
-            t.update(session_ref, {"cards": cards, "responses": responses,
-                                   "updated_at": now})
-            t.update(index_ref, {"used_at": now, "response_id": response["id"]})
-            holder["result"] = {
-                "duplicate": False,
-                "response": {"id": response["id"], "student_id": response["student_id"],
-                             "student_name": response["student_name"],
-                             "answer": response["answer"], "confirmed_at": _iso(now)},
-                "session": self._paper_card_view({**current, "cards": cards,
-                                                  "responses": responses,
-                                                  "updated_at": now}),
-            }
-
-        tx = self.db.transaction()
-        commit(tx)
-        self._create_audit(teacher_id, "paper_card_confirm", "class", session.get("class_id"),
-                           {"session_id": session["id"]})
-        return holder["result"]
 
     def _lesson_template_access(self, actor, template_id, edit=False):
         teacher_id = self._teacher(actor)
@@ -4362,990 +3124,6 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         return {"status": "restored", "id": template_id, "revision": revision,
                 "restored_from": snapshot.get("revision")}
 
-    # ------------------------------------------------------------------
-    # A04 Multi-Activity Lesson Flow (save + re-run in another class)
-    # ------------------------------------------------------------------
-    def _normalize_lesson_flow(self, teacher_id, raw, owner_id=None):
-        """Validates teacher-owned references without modifying any source."""
-        def stored(collection, doc_id):
-            snap = self.db.collection(collection).document(doc_id).get()
-            return snap.to_dict() if snap.exists else None
-        return lesson_flows.normalize_lesson_flow(
-            teacher_id, raw, owner_id,
-            lambda problem_id: stored("problems", problem_id),
-            lambda activity_id: stored("inquiryActivities", activity_id))
-
-    def save_lesson_flow(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        template_id = _text(payload.get("id"), "수업 템플릿 ID", 128)
-        template, role, _ = self._lesson_template_access(actor, template_id, edit=True)
-        flow = self._normalize_lesson_flow(teacher_id, payload.get("flow"),
-                                           owner_id=template.get("created_by"))
-        revision = int(template.get("revision") or 1) + 1
-        now = datetime.now(timezone.utc)
-        update = {"flow": flow, "revision": revision, "updated_at": now, "updated_by": teacher_id}
-        self.db.collection("lessonTemplates").document(template_id).update(update)
-        merged = copy.deepcopy(template)
-        merged.update(update)
-        self._lesson_template_snapshot(template_id, revision, merged, teacher_id, now)
-        self._create_audit(teacher_id, "lesson_flow_save", "lesson_template", template_id,
-                           {"steps": len(flow["steps"]), "revision": revision, "role": role})
-        return {"status": "saved", "id": template_id, "flow": flow, "revision": revision}
-
-    def list_lesson_flow_runs(self, actor, template_id=None):
-        teacher_id = self._teacher(actor)
-        query = self.db.collection("lessonFlowRuns").where("teacher_id", "==", teacher_id)
-        if template_id:
-            template_id = _text(template_id, "수업 템플릿 ID", 128)
-            query = query.where("template_id", "==", template_id)
-        runs = []
-        # Equality filters only (no composite index); newest 20 chosen in Python.
-        rows = [(snap.id, snap.to_dict() or {}) for snap in query.stream()]
-        rows.sort(key=lambda pair: _created_at_sort_key(pair[1]), reverse=True)
-        for run_id, row in rows[:20]:
-            runs.append(lesson_flows.run_list_entry(row, run_id, datetime.now(timezone.utc)))
-        return {"runs": runs}
-
-    def _lesson_flow_stale(self, value):
-        return lesson_flows.is_stale(value, datetime.now(timezone.utc))
-
-    def _lesson_flow_step_key(self, run_id, position):
-        return lesson_flows.step_key(run_id, position)
-
-    def _lesson_flow_run_response(self, run, replayed):
-        return lesson_flows.run_response(run, replayed, datetime.now(timezone.utc))
-
-    def _lesson_flow_launch_room(self, actor, class_id, step):
-        """A04: opens a room only through the approved/installed game contract."""
-        if not self.game_service_provider:
-            raise IdentityError("게임 실행 서비스를 사용할 수 없습니다.", 503,
-                                "GAME_SERVICE_UNAVAILABLE")
-        started = self.game_service_provider().start_game(
-            actor, step["game_id"], {"class_id": class_id})
-        room_code = (started or {}).get("room_code") or (started or {}).get("code")
-        if not room_code:
-            raise IdentityError("게임 방 코드를 확인하지 못했습니다.", 502,
-                                "GAME_ROOM_UNAVAILABLE")
-        return {
-            "game_id": step["game_id"],
-            "room_code": room_code,
-            "game_run_id": (started or {}).get("run_id"),
-        }
-
-    def _lesson_flow_execute(self, actor, run_ref, run_id, class_id, steps, context, prior=()):
-        """Executes only steps that were not already created; persists each step."""
-        by_position = lesson_flows.prior_by_position(prior)
-        draft = bool(context.get("draft"))
-        starts_at = context.get("starts_at")
-        due_at = context.get("due_at")
-        results = []
-        for position, step in enumerate(steps):
-            previous = by_position.get(position) or {}
-            if previous.get("status") == "created":
-                previous["step_key"] = (previous.get("step_key")
-                                        or self._lesson_flow_step_key(run_id, position))
-                results.append(previous)
-                continue
-            step_key = self._lesson_flow_step_key(run_id, position)
-            step_result = None
-            room = {}
-            if previous.get("room_code"):
-                room = {"game_id": previous.get("game_id"),
-                        "room_code": previous.get("room_code"),
-                        "game_run_id": previous.get("game_run_id")}
-            blocked = None
-            if step.get("launch_room") and step.get("kind") == "game" and not room:
-                try:
-                    room = self._lesson_flow_launch_room(actor, class_id, step)
-                except IdentityError as error:
-                    blocked = str(error) or "승인·설치된 게임 방을 열 수 없습니다."
-                    step_result = {
-                        "kind": step.get("kind", ""),
-                        "status": "blocked",
-                        "error": blocked,
-                    }
-                except Exception as error:
-                    step_result = {
-                        "kind": step.get("kind", ""),
-                        "status": "failed",
-                        "error": str(error) or "게임 방을 열지 못했습니다.",
-                    }
-                else:
-                    # Persist the room immediately so a retry cannot open a second room
-                    # merely because the reflection assignment failed afterwards.
-                    interim = {
-                        "kind": step.get("kind", ""),
-                        "status": "partial",
-                        "position": position,
-                        "step_key": step_key,
-                        **room,
-                    }
-                    if step.get("label"):
-                        interim["label"] = step["label"]
-                    results.append(interim)
-                    run_ref.update({"steps": results, "status": "running",
-                                    "updated_at": datetime.now(timezone.utc)})
-                    step_result = None
-                if step_result is not None:
-                    step_result["position"] = position
-                    step_result["step_key"] = step_key
-                    if step.get("label"):
-                        step_result["label"] = step["label"]
-                    results.append(step_result)
-                    run_ref.update({"steps": results, "status": "running",
-                                    "updated_at": datetime.now(timezone.utc)})
-                    continue
-            if step_result is None:
-                try:
-                    step_result = self._run_lesson_flow_step(
-                        actor, class_id, step, draft, starts_at, due_at)
-                    step_result["status"] = "created"
-                except Exception as error:  # Record per-step failure, do not hide it.
-                    step_result = {
-                        "kind": step.get("kind", ""),
-                        "status": "failed",
-                        "error": str(error) or "단계를 실행하지 못했습니다.",
-                    }
-                step_result.update(room)
-                step_result["position"] = position
-                step_result["step_key"] = step_key
-                if step.get("label"):
-                    step_result["label"] = step["label"]
-                if (results and results[-1].get("position") == position
-                        and results[-1].get("status") == "partial"):
-                    results[-1] = step_result
-                else:
-                    results.append(step_result)
-                run_ref.update({"steps": results, "status": "running",
-                                "updated_at": datetime.now(timezone.utc)})
-        status = lesson_flows.final_status(results)
-        run_ref.update({"status": status, "steps": results,
-                        "updated_at": datetime.now(timezone.utc)})
-        return status, results
-
-    def _run_lesson_flow_step(self, actor, class_id, step, draft, starts_at, due_at):
-        kind = step["kind"]
-        if kind == "quest":
-            created = self.interactive.assign_to_class(actor, {
-                "class_id": class_id, "material_id": step["material_id"]})
-            return {"kind": kind, "material_id": step["material_id"],
-                    "run_id": created["run_id"]}
-        if kind == "assignment":
-            created = self.assessment.create_assignment(actor, {
-                "problem_id": step["problem_id"],
-                "class_id": class_id,
-                "starts_at": starts_at,
-                "due_at": due_at,
-                "draft": draft,
-            })
-            return {"kind": kind, "assignment_id": created["id"],
-                    "problem_id": step["problem_id"]}
-        if kind == "inquiry":
-            if not self.inquiry_service_provider:
-                raise IdentityError("탐구 활동 복제 서비스를 사용할 수 없습니다.", 503,
-                                    "INQUIRY_SERVICE_UNAVAILABLE")
-            cloned = self.inquiry_service_provider().clone_activity(
-                actor, step["activity_id"], target_class_id=class_id)
-            return {
-                "kind": kind,
-                "activity_id": cloned.get("id"),
-                "source_activity_id": step["activity_id"],
-                "entry_code": cloned.get("entry_code"),
-                "class_id": cloned.get("class_id", class_id),
-            }
-        if step.get("reflection_problem_id"):
-            created = self.assessment.create_assignment(actor, {
-                "problem_id": step["reflection_problem_id"],
-                "class_id": class_id,
-                "starts_at": starts_at,
-                "due_at": due_at,
-                "draft": draft,
-            })
-            return {
-                "kind": kind,
-                "game_id": step["game_id"],
-                "assignment_id": created["id"],
-                "problem_id": step["reflection_problem_id"],
-            }
-        created = self.assign_game_reflection(actor, {
-            "class_id": class_id,
-            "game_id": step["game_id"],
-            "starts_at": starts_at,
-            "due_at": due_at,
-            "draft": draft,
-        })
-        return {
-            "kind": kind,
-            "game_id": step["game_id"],
-            "assignment_id": created["assignment_id"],
-            "problem_id": created["problem_id"],
-        }
-
-    def run_lesson_flow(self, actor, payload):
-        """Run a saved flow in a target class; a repeated run key is idempotent."""
-        teacher_id = self._teacher(actor)
-        template_id = _text(payload.get("id"), "수업 템플릿 ID", 128)
-        class_id = _text(payload.get("class_id"), "학급 ID", 128)
-        run_key = lesson_flows.run_key_from(payload.get("run_key"))
-        starts_at = _date(payload.get("starts_at"), "시작 시간")
-        due_at = _date(payload.get("due_at"), "마감 시간")
-        if starts_at and due_at and starts_at >= due_at:
-            raise IdentityError("마감은 시작 시간 이후여야 합니다.", 400, "INVALID_REQUEST")
-        draft = payload.get("draft") is True
-
-        template = self.get_lesson_template(actor, template_id)
-        steps = copy.deepcopy((template.get("flow") or {}).get("steps") or [])
-        if not steps:
-            raise IdentityError("저장된 수업 흐름이 없습니다. 먼저 흐름을 저장해 주세요.",
-                                400, "LESSON_FLOW_EMPTY")
-
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-
-        run_id = lesson_flows.run_id_for(teacher_id, run_key)
-        run_ref = self.db.collection("lessonFlowRuns").document(run_id)
-        now = datetime.now(timezone.utc)
-        run_doc = lesson_flows.new_run_document(
-            run_id, teacher_id, run_key, template_id, class_id, draft, steps,
-            starts_at, due_at, now)
-        try:
-            run_ref.create(run_doc)
-        except Exception:
-            existing = run_ref.get()
-            if existing.exists:
-                return self._lesson_flow_run_response(existing.to_dict() or {}, True)
-            raise
-
-        context = {"draft": draft, "starts_at": starts_at, "due_at": due_at}
-        try:
-            status, results = self._lesson_flow_execute(
-                actor, run_ref, run_id, class_id, steps, context)
-        except Exception as error:
-            run_ref.update({"status": "failed", "error": str(error) or "수업 흐름을 실행하지 못했습니다.",
-                            "updated_at": datetime.now(timezone.utc)})
-            raise
-
-        self._create_audit(teacher_id, "lesson_flow_run", "lesson_template", template_id,
-                           {"run_id": run_id, "class_id": class_id, "status": status,
-                            "steps": len(results)})
-        final = run_ref.get().to_dict() or {}
-        final["id"] = run_id
-        return self._lesson_flow_run_response(final, False)
-
-    def resume_lesson_flow(self, actor, payload):
-        """Retries only failed/interrupted steps; concurrent resumes cannot both execute."""
-        teacher_id = self._teacher(actor)
-        run_id = _text(payload.get("run_id"), "실행 ID", 128)
-        run_ref = self.db.collection("lessonFlowRuns").document(run_id)
-        snap = run_ref.get()
-        if not snap.exists:
-            raise IdentityError("실행 기록을 찾을 수 없습니다.", 404, "LESSON_FLOW_RUN_NOT_FOUND")
-        run = snap.to_dict() or {}
-        if run.get("teacher_id") != teacher_id:
-            raise IdentityError("실행 기록을 찾을 수 없습니다.", 404, "LESSON_FLOW_RUN_NOT_FOUND")
-        class_id = run.get("class_id")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-
-        claimed = {}
-
-        @self.identity._transactional
-        def claim(t):
-            current_snap = run_ref.get(transaction=t)
-            if not current_snap.exists:
-                raise IdentityError("실행 기록을 찾을 수 없습니다.", 404,
-                                    "LESSON_FLOW_RUN_NOT_FOUND")
-            current = current_snap.to_dict() or {}
-            if current.get("teacher_id") != teacher_id:
-                raise IdentityError("실행 기록을 찾을 수 없습니다.", 404,
-                                    "LESSON_FLOW_RUN_NOT_FOUND")
-            self.db.collection("classes").document(class_id).get(transaction=t)
-            status = current.get("status")
-            if status == "completed":
-                claimed["run"] = current
-                return
-            if status == "running" and not self._lesson_flow_stale(current.get("updated_at")):
-                claimed["run"] = current
-                return
-            claimed["run"] = current
-            claimed["owned"] = True
-            t.update(run_ref, {"status": "running", "updated_at": datetime.now(timezone.utc),
-                               "error": None})
-
-        tx = self.db.transaction()
-        claim(tx)
-        current = claimed.get("run") or {}
-        if not claimed.get("owned"):
-            current["id"] = run_id
-            return self._lesson_flow_run_response(current, False)
-
-        steps = (current.get("flow") or {}).get("steps") or []
-        if not steps:
-            message = lesson_flows.LEGACY_RUN_MESSAGE
-            run_ref.update({"status": "failed", "error": message,
-                            "updated_at": datetime.now(timezone.utc)})
-            failed = run_ref.get().to_dict() or {}
-            failed["id"] = run_id
-            response = self._lesson_flow_run_response(failed, False)
-            response["error"] = message
-            return response
-
-        context = lesson_flows.run_context(current)
-        prior = current.get("steps") or []
-        try:
-            status, results = self._lesson_flow_execute(
-                actor, run_ref, run_id, class_id, steps, context, prior)
-        except Exception as error:
-            run_ref.update({"status": "failed", "error": str(error) or "수업 흐름을 이어서 실행하지 못했습니다.",
-                            "updated_at": datetime.now(timezone.utc)})
-            raise
-
-        self._create_audit(teacher_id, "lesson_flow_resume", "lesson_template",
-                           current.get("template_id", ""),
-                           {"run_id": run_id, "class_id": class_id, "status": status,
-                            "steps": len(results)})
-        final = run_ref.get().to_dict() or {}
-        final["id"] = run_id
-        return self._lesson_flow_run_response(final, False)
-
-    # ------------------------------------------------------------------
-    # B08 Course composition and class publication
-    # 수업(lessonTemplates) -> 단원 -> 차시 -> 기존 문제·탐구·게임·교육과정 기준
-    # ------------------------------------------------------------------
-    def _course_item_signature(self, item):
-        kind = item.get("kind")
-        if kind == "assignment":
-            return "assignment|" + str(item.get("problem_id") or "")
-        if kind == "inquiry":
-            return "inquiry|" + str(item.get("activity_id") or "")
-        if kind == "game":
-            return "game|" + str(item.get("game_id") or "") + "|" + str(
-                item.get("reflection_problem_id") or "")
-        if kind == "quest":
-            return "quest|" + str(item.get("material_id") or "")
-        return "material|" + str(item.get("standard_id") or "")
-
-    def _course_artifact_key(self, signature, unit_id, session_id):
-        """Order-independent key for one referenced source inside a session.
-
-        The same source may be used by several sessions, so the unit and session
-        remain part of the key. Reordering items within a session must not create
-        a second class assignment or inquiry.
-        """
-        return f"{signature}@{unit_id}/{session_id}"
-
-    def _course_artifact_lookup(self, artifacts, signature, unit_id, session_id, index):
-        """Find an artifact by the current key, then by a legacy indexed key.
-
-        Older publications stored ``.../<index>``. This fallback keeps those
-        assignments and submitted answers attached when an item is reordered.
-        """
-        key = self._course_artifact_key(signature, unit_id, session_id)
-        if key in artifacts:
-            return key, artifacts[key]
-        legacy_exact = f"{key}/{index}"
-        if legacy_exact in artifacts:
-            return legacy_exact, artifacts[legacy_exact]
-        legacy_prefix = key + "/"
-        for candidate in sorted(artifacts):
-            if candidate.startswith(legacy_prefix):
-                return candidate, artifacts[candidate]
-        return key, None
-
-    def _course_item_step(self, item):
-        if item.get("kind") == "assignment":
-            return {"kind": "assignment", "problem_id": item["problem_id"]}
-        if item.get("kind") == "inquiry":
-            return {"kind": "inquiry", "activity_id": item["activity_id"]}
-        if item.get("kind") == "game":
-            step = {"kind": "game", "game_id": item["game_id"]}
-            if item.get("reflection_problem_id"):
-                step["reflection_problem_id"] = item["reflection_problem_id"]
-            return step
-        if item.get("kind") == "quest":
-            return {"kind": "quest", "material_id": item["material_id"]}
-        raise IdentityError("공개할 수 없는 자료 종류입니다.", 400, "INVALID_COURSE_ITEM")
-
-    def _course_problem(self, problem_id, allowed_authors, position):
-        problem_snap = self.db.collection("problems").document(problem_id).get()
-        problem = problem_snap.to_dict() if problem_snap.exists else None
-        if (not problem or problem.get("author_id") not in allowed_authors
-                or problem.get("status") == "archived"):
-            raise IdentityError(
-                f"{position}의 문제는 이 수업을 만든 교사의 문제만 사용할 수 있습니다.",
-                403, "COURSE_SOURCE_DENIED")
-        return problem
-
-    def _normalize_course_item(self, teacher_id, raw, allowed_authors, position):
-        if not isinstance(raw, dict):
-            raise IdentityError(f"{position}의 자료 형식을 확인해 주세요.",
-                                400, "INVALID_COURSE_ITEM")
-        kind = str(raw.get("kind") or "").strip()
-        if kind not in COURSE_ITEM_KINDS:
-            raise IdentityError(f"{position}의 자료 종류를 확인해 주세요.",
-                                400, "INVALID_COURSE_ITEM")
-        label = str(raw.get("label") or "").strip()
-        if len(label) > 100:
-            raise IdentityError("자료 이름은 100자 이내로 입력해 주세요.",
-                                400, "INVALID_COURSE_ITEM")
-        item = {"kind": kind}
-        if label:
-            item["label"] = label
-
-        if kind == "assignment":
-            problem_id = _text(raw.get("problem_id"), "문제 ID", 128)
-            self._course_problem(problem_id, allowed_authors, position)
-            item["problem_id"] = problem_id
-            return item, self._course_item_signature(item)
-
-        if kind == "inquiry":
-            activity_id = _text(raw.get("activity_id"), "탐구 활동 ID", 128)
-            activity_snap = self.db.collection("inquiryActivities").document(activity_id).get()
-            activity = activity_snap.to_dict() if activity_snap.exists else None
-            if not activity or activity.get("teacher_id") not in allowed_authors:
-                raise IdentityError(
-                    f"{position}의 탐구 활동은 이 수업을 만든 교사의 활동만 사용할 수 있습니다.",
-                    403, "COURSE_SOURCE_DENIED")
-            item["activity_id"] = activity_id
-            return item, self._course_item_signature(item)
-
-        if kind == "game":
-            game_id = _text(raw.get("game_id"), "게임 ID", 128)
-            reflection_problem_id = str(raw.get("reflection_problem_id") or "").strip() or None
-            if reflection_problem_id:
-                self._course_problem(reflection_problem_id, allowed_authors, position)
-                item["reflection_problem_id"] = reflection_problem_id
-            item["game_id"] = game_id
-            return item, self._course_item_signature(item)
-
-        if kind == "quest":
-            material_id = _safe_id(raw.get("material_id"), "퀘스트 ID")
-            snap = self.db.collection("interactiveMaterials").document(material_id).get()
-            material = snap.to_dict() if snap.exists else None
-            if not material or material.get("archived") is True:
-                raise IdentityError("퀘스트를 찾을 수 없습니다.", 400, "INVALID_COURSE_ITEM")
-            if material.get("owner_id") not in allowed_authors:
-                raise IdentityError(
-                    "내 퀘스트만 연결할 수 있습니다. 자료실의 퀘스트는 먼저 복제해 주세요.",
-                    403, "COURSE_SOURCE_DENIED")
-            item["material_id"] = material_id
-            item["title"] = str(material.get("title") or "")[:200]
-            return item, self._course_item_signature(item)
-
-        standard_id = _text(raw.get("standard_id"), "교육과정 기준 ID", 128)
-        standard_snap = self.db.collection("curriculumStandards").document(standard_id).get()
-        standard = standard_snap.to_dict() if standard_snap.exists else None
-        if not standard or standard.get("owner_id") != teacher_id:
-            raise IdentityError(
-                f"{position}의 교육과정 기준은 내가 가져온 자료만 연결할 수 있습니다.",
-                403, "COURSE_SOURCE_DENIED")
-        item.update({
-            "standard_id": standard_id,
-            "code": str(standard.get("code") or ""),
-            "title": str(standard.get("code") or standard.get("body") or "")[:200],
-            "body": str(standard.get("body") or "")[:2000],
-            "subject": str(standard.get("subject") or ""),
-            "grade_band": str(standard.get("grade_band") or ""),
-        })
-        return item, self._course_item_signature(item)
-
-    def _normalize_course_units(self, teacher_id, raw, owner_id=None):
-        """Validate the ordered 수업 -> 단원 -> 차시 -> 자료 structure.
-
-        Only references are stored. Problems, inquiry activities, games and
-        curriculum standards remain owned by their existing collections.
-        """
-        allowed_authors = {teacher_id, owner_id or teacher_id}
-        if raw is None:
-            raw = []
-        if not isinstance(raw, list):
-            raise IdentityError("단원 목록을 확인해 주세요.", 400, "INVALID_COURSE")
-        if len(raw) > COURSE_MAX_UNITS:
-            raise IdentityError(f"단원은 {COURSE_MAX_UNITS}개까지 만들 수 있습니다.",
-                                400, "INVALID_COURSE")
-
-        units = []
-        unit_ids = set()
-        for unit_index, raw_unit in enumerate(raw):
-            if not isinstance(raw_unit, dict):
-                raise IdentityError(f"{unit_index + 1}번째 단원 형식을 확인해 주세요.",
-                                    400, "INVALID_COURSE")
-            unit_id = str(raw_unit.get("id") or "").strip()
-            if not unit_id:
-                unit_id = "u_" + uuid.uuid4().hex[:12]
-            if (not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", unit_id)
-                    or unit_id in unit_ids):
-                raise IdentityError("단원 ID를 확인해 주세요.", 400, "INVALID_COURSE")
-            unit_ids.add(unit_id)
-            title = _text(raw_unit.get("title"), f"{unit_index + 1}번째 단원 이름", 200)
-
-            raw_sessions = raw_unit.get("sessions")
-            if raw_sessions is None:
-                raw_sessions = []
-            if (not isinstance(raw_sessions, list)
-                    or len(raw_sessions) > COURSE_MAX_SESSIONS_PER_UNIT):
-                raise IdentityError(
-                    f"단원마다 차시는 {COURSE_MAX_SESSIONS_PER_UNIT}개까지 만들 수 있습니다.",
-                    400, "INVALID_COURSE")
-            sessions = []
-            session_ids = set()
-            for session_index, raw_session in enumerate(raw_sessions):
-                if not isinstance(raw_session, dict):
-                    raise IdentityError(
-                        f"{unit_index + 1}단원 {session_index + 1}번째 차시 형식을 확인해 주세요.",
-                        400, "INVALID_COURSE")
-                session_id = str(raw_session.get("id") or "").strip()
-                if not session_id:
-                    session_id = "s_" + uuid.uuid4().hex[:12]
-                if (not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session_id)
-                        or session_id in session_ids):
-                    raise IdentityError("차시 ID를 확인해 주세요.", 400, "INVALID_COURSE")
-                session_ids.add(session_id)
-                session_title = _text(
-                    raw_session.get("title"),
-                    f"{unit_index + 1}단원 {session_index + 1}번째 차시 이름", 200)
-                goal = str(raw_session.get("goal") or "").strip()
-                if len(goal) > 2000:
-                    raise IdentityError("차시 목표는 2000자 이내로 입력해 주세요.",
-                                        400, "INVALID_COURSE")
-
-                raw_items = raw_session.get("items")
-                if raw_items is None:
-                    raw_items = []
-                if (not isinstance(raw_items, list)
-                        or len(raw_items) > COURSE_MAX_ITEMS_PER_SESSION):
-                    raise IdentityError(
-                        f"차시마다 자료는 {COURSE_MAX_ITEMS_PER_SESSION}개까지 연결할 수 있습니다.",
-                        400, "INVALID_COURSE")
-                items = []
-                signatures = set()
-                for item_index, raw_item in enumerate(raw_items):
-                    position = (f"{unit_index + 1}단원 {session_index + 1}차시 "
-                                f"{item_index + 1}번째 자료")
-                    item, signature = self._normalize_course_item(
-                        teacher_id, raw_item, allowed_authors, position)
-                    if signature in signatures:
-                        raise IdentityError("같은 자료를 한 차시에 두 번 연결했습니다.",
-                                            400, "INVALID_COURSE")
-                    signatures.add(signature)
-                    items.append(item)
-                session = {"id": session_id, "title": session_title, "items": items}
-                if goal:
-                    session["goal"] = goal
-                sessions.append(session)
-            units.append({"id": unit_id, "title": title, "sessions": sessions})
-        return units
-
-    def create_course_plan(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        title = _text(payload.get("title"), "수업 이름", 200)
-        subject = _text(payload.get("subject") or "", "교과", 100, False)
-        grade_band = _text(payload.get("grade_band") or "", "학년군", 100, False)
-        overview = str(payload.get("overview") or "").strip()
-        if len(overview) > 5000:
-            raise IdentityError("수업 개요를 5000자 이내로 입력해 주세요.",
-                                400, "INVALID_REQUEST")
-        now = datetime.now(timezone.utc)
-        plan_id = uuid.uuid4().hex
-        doc = {
-            "id": plan_id,
-            "title": title,
-            "grade_band": grade_band,
-            "subject": subject,
-            "overview": overview,
-            "sessions": [],
-            "units": [],
-            "flow": {"version": 1, "steps": []},
-            "created_by": teacher_id,
-            "is_builtin": False,
-            "created_at": now,
-            "revision": 1,
-            "updated_at": now,
-            "updated_by": teacher_id,
-        }
-        self.db.collection("lessonTemplates").document(plan_id).set(doc)
-        self._lesson_template_snapshot(plan_id, 1, doc, teacher_id, now)
-        self._create_audit(teacher_id, "course_plan_create", "lesson_template", plan_id,
-                           {"title": title})
-        return {"status": "created", "id": plan_id,
-                "template": self.get_lesson_template(actor, plan_id)}
-
-    def _course_artifact_ready(self, artifact, class_id, kind):
-        if not isinstance(artifact, dict):
-            return False
-        if kind in {"assignment", "game"} and artifact.get("assignment_id"):
-            snap = self.db.collection("assignments").document(
-                artifact["assignment_id"]).get()
-            assignment = snap.to_dict() if snap.exists else None
-            if (not assignment or assignment.get("class_id") != class_id
-                    or assignment.get("status") == "archived"):
-                return False
-        if kind == "quest":
-            run_id = artifact.get("run_id")
-            if not isinstance(run_id, str) or not run_id:
-                return False
-            snap = self.db.collection("interactiveMaterialRuns").document(run_id).get()
-            run = snap.to_dict() if snap.exists else None
-            return bool(run and run.get("class_id") == class_id
-                        and run.get("status") == "active")
-        if kind == "inquiry":
-            snap = self.db.collection("inquiryActivities").document(
-                artifact.get("activity_id") or "").get()
-            activity = snap.to_dict() if snap.exists else None
-            if not activity or activity.get("class_id") != class_id:
-                return False
-        return True
-
-    def _course_units_snapshot(self, actor, template, class_id, artifacts,
-                               starts_at=None, due_at=None):
-        """Materialize only missing class artifacts and build the student snapshot."""
-        units = []
-        errors = []
-        for unit in template.get("units") or []:
-            out_unit = {"id": unit.get("id", ""), "title": unit.get("title", ""),
-                        "sessions": []}
-            for session in unit.get("sessions") or []:
-                out_session = {"id": session.get("id", ""),
-                               "title": session.get("title", ""), "items": []}
-                if session.get("goal"):
-                    out_session["goal"] = session["goal"]
-                for item_index, item in enumerate(session.get("items") or []):
-                    resolved = copy.deepcopy(item)
-                    signature = self._course_item_signature(item)
-                    artifact_key = self._course_artifact_key(
-                        signature, unit.get("id", ""), session.get("id", ""))
-                    if item.get("kind") == "material":
-                        resolved["artifact_status"] = "ready"
-                        out_session["items"].append(resolved)
-                        continue
-                    found_key, artifact = self._course_artifact_lookup(
-                        artifacts, signature, unit.get("id", ""), session.get("id", ""),
-                        item_index)
-                    if self._course_artifact_ready(artifact, class_id, item.get("kind")):
-                        resolved.update({key: artifact[key] for key in artifact
-                                         if key not in {"kind", "class_id"}})
-                        resolved["artifact_status"] = "ready"
-                        if found_key != artifact_key:
-                            artifacts[artifact_key] = artifacts.pop(found_key, artifact)
-                    else:
-                        try:
-                            result = self._run_lesson_flow_step(
-                                actor, class_id, self._course_item_step(item),
-                                False, starts_at, due_at)
-                            result["class_id"] = class_id
-                            if found_key != artifact_key:
-                                artifacts.pop(found_key, None)
-                            artifacts[artifact_key] = result
-                            resolved.update({key: result[key] for key in result
-                                             if key not in {"kind", "class_id"}})
-                            resolved["artifact_status"] = "ready"
-                        except Exception as error:
-                            message = str(error) or "자료를 학급에 준비하지 못했습니다."
-                            resolved["artifact_status"] = "error"
-                            resolved["error"] = message
-                            errors.append({
-                                "unit_id": unit.get("id", ""),
-                                "session_id": session.get("id", ""),
-                                "kind": item.get("kind", ""),
-                                "error": message,
-                            })
-                    out_session["items"].append(resolved)
-                out_unit["sessions"].append(out_session)
-            units.append(out_unit)
-        return units, errors
-
-    def publish_course(self, actor, payload):
-        """Publish a lesson plan to one class, reusing already-created artifacts.
-
-        The offering keeps references only. Assignments, inquiry clones and game
-        reflections are created through the existing services, and a repeated
-        request with the same ``run_key`` returns the stored result.
-        """
-        teacher_id = self._teacher(actor)
-        template_id = _text(payload.get("id"), "수업 ID", 128)
-        class_id = _text(payload.get("class_id"), "학급 ID", 128)
-        run_key = str(payload.get("run_key") or "").strip()
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", run_key):
-            raise IdentityError("공개 요청 키를 확인해 주세요.", 400, "INVALID_RUN_KEY")
-        starts_at = _date(payload.get("starts_at"), "시작 시간")
-        due_at = _date(payload.get("due_at"), "마감 시간")
-        if starts_at and due_at:
-            def _instant(value):
-                parsed = datetime.fromisoformat(value)
-                return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
-            if _instant(starts_at) >= _instant(due_at):
-                raise IdentityError("마감은 시작 시간 이후여야 합니다.", 400, "INVALID_REQUEST")
-
-        template = self.get_lesson_template(actor, template_id)
-        if not template.get("units"):
-            raise IdentityError("단원과 차시를 먼저 구성한 뒤 공개해 주세요.",
-                                400, "COURSE_EMPTY")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-
-        offering_id = "co_" + hashlib.sha256(
-            f"{teacher_id}|{template_id}|{class_id}".encode("utf-8")).hexdigest()[:40]
-        offering_ref = self.db.collection("courseOfferings").document(offering_id)
-        now = datetime.now(timezone.utc)
-        claimed = {}
-
-        @self.identity._transactional
-        def claim(tx):
-            snap = offering_ref.get(transaction=tx)
-            current = snap.to_dict() if snap.exists else {}
-            if (current.get("last_run_key") == run_key
-                    and current.get("status") in {"published", "partial"}):
-                claimed["replay"] = current
-                return
-            if (current.get("status") == "publishing"
-                    and not self._lesson_flow_stale(current.get("updated_at"))):
-                claimed["busy"] = True
-                return
-            claimed["artifacts"] = copy.deepcopy(current.get("artifacts") or {})
-            claimed["publish_revision"] = int(current.get("publish_revision") or 0) + 1
-            claimed["created_at"] = current.get("created_at") or now
-            self.db.collection("classes").document(class_id).get(transaction=tx)
-            tx.set(offering_ref, {
-                "id": offering_id,
-                "teacher_id": teacher_id,
-                "template_id": template_id,
-                "class_id": class_id,
-                "status": "publishing",
-                "last_run_key": run_key,
-                "publish_revision": claimed["publish_revision"],
-                "created_at": claimed["created_at"],
-                "updated_at": now,
-            }, merge=True)
-
-        tx = self.db.transaction()
-        claim(tx)
-        if claimed.get("replay"):
-            return {"status": claimed["replay"].get("status", "published"),
-                    "offering": self.get_course_offering(actor, offering_id),
-                    "replayed": True}
-        if claimed.get("busy"):
-            raise IdentityError("이 수업을 다른 요청이 공개하고 있습니다. 잠시 후 다시 확인해 주세요.",
-                                409, "COURSE_PUBLISH_BUSY")
-
-        artifacts = claimed.get("artifacts") or {}
-        try:
-            units, errors = self._course_units_snapshot(
-                actor, template, class_id, artifacts, starts_at, due_at)
-        except Exception as error:
-            offering_ref.update({
-                "status": "failed",
-                "error": str(error) or "수업을 공개하지 못했습니다.",
-                "updated_at": datetime.now(timezone.utc),
-            })
-            raise
-
-        status = "published" if not errors else "partial"
-        stored = {
-            "title": template.get("title", ""),
-            "subject": template.get("subject", ""),
-            "grade_band": template.get("grade_band", ""),
-            "overview": template.get("overview", ""),
-            "template_revision": int(template.get("revision") or 1),
-            "units": units,
-            "artifacts": artifacts,
-            "status": status,
-            "errors": errors,
-            "starts_at": starts_at,
-            "due_at": due_at,
-            "published_at": now,
-            "updated_at": datetime.now(timezone.utc),
-        }
-        offering_ref.update(stored)
-        self._create_audit(teacher_id, "course_publish", "lesson_template", template_id,
-                           {"offering_id": offering_id, "class_id": class_id,
-                            "status": status, "publish_revision": claimed["publish_revision"],
-                            "errors": len(errors)})
-        return {"status": status, "offering": self.get_course_offering(actor, offering_id),
-                "replayed": False}
-
-    def update_course_offering(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        offering_id = _text(payload.get("id"), "공개 ID", 128)
-        action = str(payload.get("action") or "").strip()
-        if action not in {"archive", "restore"}:
-            raise IdentityError("공개 상태 변경을 확인해 주세요.",
-                                400, "INVALID_COURSE_ACTION")
-        snap = self.db.collection("courseOfferings").document(offering_id).get()
-        offering = snap.to_dict() if snap.exists else None
-        if not offering or offering.get("teacher_id") != teacher_id:
-            raise IdentityError("공개한 수업을 찾을 수 없습니다.",
-                                404, "COURSE_OFFERING_NOT_FOUND")
-        self.identity.authorize_teacher_class(
-            self._teacher_uid(actor), offering.get("class_id", ""), action="assign")
-        status = "archived" if action == "archive" else (
-            "partial" if offering.get("errors") else "published")
-        now = datetime.now(timezone.utc)
-        self.db.collection("courseOfferings").document(offering_id).update({
-            "status": status, "updated_at": now,
-        })
-        self._create_audit(teacher_id, "course_offering_" + action,
-                           "course_offering", offering_id,
-                           {"class_id": offering.get("class_id", ""), "status": status})
-        return {"id": offering_id, "status": status}
-
-    def _offering_view(self, offering):
-        view = copy.deepcopy(offering)
-        view["published_at"] = _iso(view.get("published_at"))
-        view["updated_at"] = _iso(view.get("updated_at"))
-        view["created_at"] = _iso(view.get("created_at"))
-        return view
-
-    def _student_course_offering(self, offering, student_id):
-        units = []
-        assignment_total = 0
-        assignment_submitted = 0
-        for unit in offering.get("units") or []:
-            out_unit = {"id": unit.get("id", ""), "title": unit.get("title", ""),
-                        "sessions": []}
-            for session in unit.get("sessions") or []:
-                out_session = {"id": session.get("id", ""),
-                               "title": session.get("title", ""), "items": []}
-                if session.get("goal"):
-                    out_session["goal"] = session["goal"]
-                for item in session.get("items") or []:
-                    if item.get("artifact_status") != "ready":
-                        continue
-                    resolved = copy.deepcopy(item)
-                    kind = item.get("kind")
-                    if kind == "assignment":
-                        assignment_id = item.get("assignment_id")
-                        a_snap = self.db.collection("assignments").document(
-                            assignment_id or "").get()
-                        assignment = a_snap.to_dict() if a_snap.exists else None
-                        if (not assignment
-                                or assignment.get("status") in {"draft", "archived"}
-                                or (assignment.get("student_id")
-                                    and assignment["student_id"] != student_id)):
-                            continue
-                        answer_snap = self.db.collection("answers").document(
-                            f"{assignment_id}__{student_id}").get()
-                        answer = answer_snap.to_dict() if answer_snap.exists else None
-                        submission = (answer or {}).get("submission_status") or "not_started"
-                        resolved["assignment_status"] = {
-                            "state": _compute_state(assignment),
-                            "submission_status": submission,
-                            "grading_status": (answer or {}).get("grading_status") or "ungraded",
-                            "due_at": _iso(assignment.get("due_at")),
-                            "title": (assignment.get("snapshot") or {}).get("title", ""),
-                        }
-                        assignment_total += 1
-                        if submission in {"submitted", "resubmission_complete"}:
-                            assignment_submitted += 1
-                    elif kind == "inquiry":
-                        a_snap = self.db.collection("inquiryActivities").document(
-                            item.get("activity_id") or "").get()
-                        activity = a_snap.to_dict() if a_snap.exists else None
-                        if not activity or activity.get("class_id") != offering.get("class_id"):
-                            continue
-                        resolved["inquiry_status"] = activity.get("status", "")
-                        resolved["title"] = activity.get("title", item.get("label", ""))
-                    elif kind == "game":
-                        resolved["game_status"] = "linked"
-                    elif kind == "quest":
-                        material_id = item.get("material_id") or ""
-                        run_snap = self.db.collection("interactiveMaterialRuns").document(
-                            item.get("run_id") or "").get()
-                        run = run_snap.to_dict() if run_snap.exists else None
-                        if (not run or run.get("status") != "active"
-                                or run.get("class_id") != offering.get("class_id")
-                                or run.get("material_id") != material_id):
-                            continue
-                        prog_snap = self.db.collection("interactiveStudentProgress").document(
-                            f"{offering.get('class_id')}__{material_id}__{student_id}").get()
-                        prog = prog_snap.to_dict() if prog_snap.exists else None
-                        resolved = {key: resolved[key] for key in
-                                    ("kind", "label", "title", "material_id", "artifact_status")
-                                    if key in resolved}
-                        resolved["quest_status"] = (
-                            (prog or {}).get("status") or "in_progress") if prog else "not_started"
-                    out_session["items"].append(resolved)
-                out_unit["sessions"].append(out_session)
-            units.append(out_unit)
-        return {
-            "id": offering.get("id", ""),
-            "title": offering.get("title", ""),
-            "subject": offering.get("subject", ""),
-            "grade_band": offering.get("grade_band", ""),
-            "overview": offering.get("overview", ""),
-            "class_id": offering.get("class_id", ""),
-            "template_revision": offering.get("template_revision"),
-            "published_at": _iso(offering.get("published_at")),
-            "units": units,
-            "progress": {
-                "assignment_total": assignment_total,
-                "assignment_submitted": assignment_submitted,
-                "notice": COURSE_PROGRESS_NOTICE,
-            },
-        }
-
-    def list_course_offerings(self, actor, class_id=None):
-        role = actor.get("role") if isinstance(actor, dict) else None
-        result = []
-        if role == "teacher":
-            teacher_id = self._teacher(actor)
-            query = self.db.collection("courseOfferings").where(
-                "teacher_id", "==", teacher_id)
-            if class_id:
-                query = query.where("class_id", "==", class_id)
-            for snap in query.stream():
-                offering = snap.to_dict() or {}
-                offering["id"] = snap.id
-                result.append(self._offering_view(offering))
-            result.sort(key=lambda item: str(item.get("updated_at") or ""), reverse=True)
-            return {"offerings": result}
-
-        student_id = self._student(actor)
-        class_ids = []
-        for member_snap in self.db.collection("classMemberships").where(
-                "student_id", "==", student_id).stream():
-            member = member_snap.to_dict() or {}
-            if member.get("active") is not True:
-                continue
-            cid = member.get("class_id")
-            if not cid or cid in class_ids:
-                continue
-            room_snap = self.db.collection("classes").document(cid).get()
-            room = room_snap.to_dict() if room_snap.exists else None
-            if room and room.get("active") is True:
-                class_ids.append(cid)
-        for cid in class_ids:
-            for snap in self.db.collection("courseOfferings").where(
-                    "class_id", "==", cid).stream():
-                offering = snap.to_dict() or {}
-                if offering.get("status") not in {"published", "partial"}:
-                    continue
-                offering["id"] = snap.id
-                result.append(self._student_course_offering(offering, student_id))
-        result.sort(key=lambda item: str(item.get("published_at") or ""), reverse=True)
-        return {"offerings": result}
-
-    def get_course_offering(self, actor, offering_id):
-        offering_id = _text(offering_id, "공개 ID", 128)
-        snap = self.db.collection("courseOfferings").document(offering_id).get()
-        offering = snap.to_dict() if snap.exists else None
-        if not offering:
-            raise IdentityError("공개한 수업을 찾을 수 없습니다.",
-                                404, "COURSE_OFFERING_NOT_FOUND")
-        role = actor.get("role") if isinstance(actor, dict) else None
-        if role == "teacher":
-            self._teacher(actor)
-            if offering.get("teacher_id") != actor.get("id"):
-                self.identity.authorize_teacher_class(
-                    self._teacher_uid(actor), offering.get("class_id", ""), action="read")
-            offering["id"] = snap.id
-            return self._offering_view(offering)
-        student_id = self._student(actor)
-        self.identity.authorize_student_class(student_id, offering.get("class_id", ""))
-        if offering.get("status") not in {"published", "partial"}:
-            raise IdentityError("공개한 수업을 찾을 수 없습니다.",
-                                404, "COURSE_OFFERING_NOT_FOUND")
-        return self._student_course_offering(offering, student_id)
-
     def get_rubric_templates(self):
         return problem_packages.rubric_templates()
 
@@ -5372,360 +3150,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             student_names[sid] = (st_snap.to_dict() or {}).get("name", "학생") if st_snap.exists else "학생"
         return student_support.reflection_summary(total_students, student_refs, student_names)
 
-    # --------------------------------------------------------------------------
-    # A09 Help-request queue (rules in help_requests.py; reads, writes,
-    # authorization, transactions and audit stay here)
-    # --------------------------------------------------------------------------
-    @staticmethod
-    def _help_request_id(context_type, context_id, student_id):
-        return help_requests.request_id(context_type, context_id, student_id)
-
-    @staticmethod
-    def _help_request_key(request_id):
-        return help_requests.request_key(request_id)
-
-    @staticmethod
-    def _help_request_identity(doc):
-        return help_requests.request_identity(doc)
-
-    @staticmethod
-    def _help_request_ref(value):
-        return help_requests.request_ref(value)
-
-    def _help_stored_request_id(self, student_id, context_type, context_id, class_id):
-        """Exact stored document id for a logical request, whatever its id format."""
-        found = []
-        for snap in self.db.collection("helpRequests").where("student_id", "==", student_id).stream():
-            doc = snap.to_dict() or {}
-            if (doc.get("class_id") == class_id
-                    and doc.get("context_type") == context_type
-                    and doc.get("context_id") == context_id):
-                found.append(snap.id)
-        return sorted(found)[0] if found else None
-
-    @staticmethod
-    def _help_status_label(status):
-        return help_requests.status_label(status)
-
-    def _help_context_title(self, context_type, context_id, class_id=None):
-        if context_type == "assignment":
-            snap = self.db.collection("assignments").document(context_id).get()
-            doc = snap.to_dict() if snap.exists else {}
-            return ((doc.get("snapshot") or {}).get("title") or "과제")
-        if context_type == "inquiry":
-            snap = self.db.collection("inquiryActivities").document(context_id).get()
-            doc = snap.to_dict() if snap.exists else {}
-            return doc.get("title") or "탐구 활동"
-        if context_type == "game":
-            try:
-                from .game_service import _game_report_label
-                return _game_report_label(context_id)[0]
-            except Exception:
-                return context_id
-        return context_id
-
-    def _help_public(self, doc, *, class_name=None, student_name=None):
-        return help_requests.public_view(doc, class_name=class_name, student_name=student_name)
-
-    def _help_active_memberships(self, student_id):
-        class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
-            doc = snap.to_dict() or {}
-            if doc.get("active") is not True or not isinstance(doc.get("class_id"), str):
-                continue
-            room = self.db.collection("classes").document(doc["class_id"]).get()
-            if room.exists and (room.to_dict() or {}).get("active") is True:
-                class_ids.append(doc["class_id"])
-        return class_ids
-
-    def _help_latest_reflections(self, assignment_id):
-        """Latest reflection per student, retained only when that latest choice is need_help."""
-        stream = self.db.collection("selfReflections").where("assignment_id", "==", assignment_id).stream()
-        return help_requests.latest_need_help((snap.id, snap.to_dict() or {}) for snap in stream)
-
-    def _help_legacy_doc(self, assignment_id, student_id, class_id):
-        """Synthesize a read-only request from an explicit legacy need_help reflection.
-
-        Nothing is written while reading. The stable document is materialized only
-        when a teacher changes status, and the reflection record is never modified.
-        """
-        a_snap = self.db.collection("assignments").document(assignment_id).get()
-        assignment = a_snap.to_dict() if a_snap.exists else None
-        if not help_requests.legacy_assignment_usable(assignment, class_id):
-            return None
-        reflection = self._help_latest_reflections(assignment_id).get(student_id)
-        if not reflection:
-            return None
-        return help_requests.legacy_request(
-            assignment_id, student_id, class_id, assignment, reflection,
-            self._help_student_name(student_id), datetime.now(timezone.utc))
-
-    def _help_student_name(self, student_id):
-        snap = self.db.collection("students").document(student_id).get()
-        return (snap.to_dict() or {}).get("name", "학생") if snap.exists else "학생"
-
-    def _help_context_for_student(self, actor, payload):
-        student_id = self._student(actor)
-        context_type = help_requests.context_type_from(payload.get("context_type"))
-        context_id = _safe_id(payload.get("context_id"), "활동 ID")
-        requested_class = payload.get("class_id")
-        requested_class = _safe_id(requested_class, "학급 ID") if requested_class else None
-
-        if context_type == "assignment":
-            assignment, problem = self.assessment._authorize_student_assignment(actor, context_id)
-            class_id = assignment.get("class_id", "")
-            title = problem.get("title") or "과제"
-        elif context_type == "inquiry":
-            snap = self.db.collection("inquiryActivities").document(context_id).get()
-            activity = snap.to_dict() if snap.exists else None
-            if not activity or activity.get("status") in {"deleted", "archived"}:
-                raise IdentityError("탐구 활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
-            class_id = activity.get("class_id", "")
-            self.identity.authorize_student_class(student_id, class_id)
-            title = activity.get("title") or "탐구 활동"
-        else:
-            if not requested_class:
-                raise IdentityError("게임 도움 요청에는 학급 정보가 필요합니다.", 400, "INVALID_REQUEST")
-            class_id = requested_class
-            self.identity.authorize_student_class(student_id, class_id)
-            running = False
-            for snap in (self.db.collection("gameRooms")
-                         .where("class_id", "==", class_id)
-                         .where("status", "==", "running")
-                         .stream()):
-                if (snap.to_dict() or {}).get("game_id") == context_id:
-                    running = True
-                    break
-            if not running:
-                raise IdentityError("이 학급에서 진행 중인 게임이 아닙니다.", 409, "GAME_NOT_RUNNING")
-            title = self._help_context_title("game", context_id, class_id)
-
-        if requested_class and requested_class != class_id:
-            raise IdentityError("활동의 학급 정보가 일치하지 않습니다.", 403, "CLASS_ACCESS_DENIED")
-        return {
-            "student_id": student_id,
-            "class_id": class_id,
-            "context_type": context_type,
-            "context_id": context_id,
-            "context_title": title,
-        }
-
-    def get_help_requests(self, actor, class_id):
-        """Teacher view of one class's help queue; never a class-wide public list."""
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        room = self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
-        class_name = room.get("name") or "학급"
-
-        student_names = {}
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-            doc = snap.to_dict() or {}
-            if doc.get("active") is not True:
-                continue
-            sid = doc.get("student_id")
-            if sid:
-                student_names[sid] = self._help_student_name(sid)
-
-        docs = {}
-        identities = set()
-        for snap in self.db.collection("helpRequests").where("class_id", "==", class_id).stream():
-            doc = snap.to_dict() or {}
-            if doc.get("class_id") != class_id:
-                continue
-            doc["id"] = snap.id
-            identity = self._help_request_identity(doc)
-            if identity:
-                if identity in identities:
-                    continue
-                identities.add(identity)
-            docs[doc["id"]] = doc
-
-        for a_snap in self.db.collection("assignments").where("class_id", "==", class_id).stream():
-            assignment_id = a_snap.id
-            for student_id in self._help_latest_reflections(assignment_id):
-                identity = ("assignment", assignment_id, student_id)
-                if identity in identities:
-                    continue
-                legacy = self._help_legacy_doc(assignment_id, student_id, class_id)
-                if legacy:
-                    legacy["student_name"] = student_names.get(student_id) or legacy["student_name"]
-                    docs[legacy["id"]] = legacy
-                    identities.add(identity)
-
-        items = [
-            self._help_public(doc, class_name=class_name, student_name=student_names.get(doc.get("student_id")))
-            for doc in docs.values()
-        ]
-        return {"class_id": class_id, "class_name": class_name, **help_requests.queue_view(items)}
-
-    def get_my_help_requests(self, actor, class_id=None, context_type=None, context_id=None):
-        """Student view of only that student's own requests."""
-        student_id = self._student(actor)
-        if class_id:
-            class_id = _safe_id(class_id, "학급")
-            self.identity.authorize_student_class(student_id, class_id)
-            allowed = [class_id]
-        else:
-            allowed = self._help_active_memberships(student_id)
-        allowed_set = set(allowed)
-
-        if context_type:
-            context_type = help_requests.context_type_from(context_type)
-        if context_id:
-            context_id = _safe_id(context_id, "활동 ID")
-
-        docs = {}
-        identities = set()
-        for snap in self.db.collection("helpRequests").where("student_id", "==", student_id).stream():
-            doc = snap.to_dict() or {}
-            if doc.get("class_id") not in allowed_set:
-                continue
-            if context_type and doc.get("context_type") != context_type:
-                continue
-            if context_id and doc.get("context_id") != context_id:
-                continue
-            doc["id"] = snap.id
-            identity = self._help_request_identity(doc)
-            if identity:
-                if identity in identities:
-                    continue
-                identities.add(identity)
-            docs[doc["id"]] = doc
-
-        for cid in allowed:
-            for a_snap in self.db.collection("assignments").where("class_id", "==", cid).stream():
-                if a_snap.to_dict().get("status") == "draft":
-                    continue
-                assignment_id = a_snap.id
-                if context_type and context_type != "assignment":
-                    continue
-                if context_id and context_id != assignment_id:
-                    continue
-                if not self._help_latest_reflections(assignment_id).get(student_id):
-                    continue
-                identity = ("assignment", assignment_id, student_id)
-                if identity in identities:
-                    continue
-                legacy = self._help_legacy_doc(assignment_id, student_id, cid)
-                if legacy:
-                    docs[legacy["id"]] = legacy
-                    identities.add(identity)
-
-        return help_requests.queue_view([self._help_public(doc) for doc in docs.values()])
-
-    def create_student_help_request(self, actor, payload):
-        context = self._help_context_for_student(actor, payload)
-        student_id = context["student_id"]
-        request_id = (
-            self._help_stored_request_id(
-                student_id, context["context_type"], context["context_id"], context["class_id"]
-            )
-            or self._help_request_id(context["context_type"], context["context_id"], student_id)
-        )
-        now = datetime.now(timezone.utc)
-        student_name = self._help_student_name(student_id)
-        holder = {}
-
-        tx = self.db.transaction()
-
-        @self.identity._transactional
-        def persist(t):
-            ref = self.db.collection("helpRequests").document(request_id)
-            snap = ref.get(transaction=t)
-            existing = snap.to_dict() if snap.exists else None
-            doc, holder["response"] = help_requests.student_request(
-                existing, request_id, context, student_name, now)
-            if doc is not None:
-                t.set(ref, doc)
-
-        persist(tx)
-        response = holder["response"]
-        if response["created"] or response["reopened"]:
-            self._create_audit(
-                student_id,
-                "help_request_reopen" if response["reopened"] else "help_request_create",
-                "help_request",
-                request_id,
-                {
-                    "class_id": context["class_id"],
-                    "context_type": context["context_type"],
-                    "context_id": context["context_id"],
-                    "created": response["created"],
-                    "reopened": response["reopened"],
-                },
-            )
-        return response
-
-    def update_help_request_status(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        class_id = _safe_id(payload.get("class_id"), "학급 ID")
-        request_id = self._help_request_ref(payload.get("request_id"))
-        target = help_requests.status_target_from(payload.get("status"))
-        room = self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
-        teacher_name = self.identity._teacher_profile(uid).get("name") or "교사"
-
-        legacy = None
-        snap = self.db.collection("helpRequests").document(request_id).get()
-        if not snap.exists:
-            identity = self._help_request_key(request_id)
-            if identity:
-                context_type, context_id, student_id = identity
-                stored_id = self._help_stored_request_id(
-                    student_id, context_type, context_id, class_id
-                )
-                if stored_id and stored_id != request_id:
-                    request_id = stored_id
-                    snap = self.db.collection("helpRequests").document(request_id).get()
-                if not snap.exists and context_type == "assignment":
-                    legacy = self._help_legacy_doc(context_id, student_id, class_id)
-            if not snap.exists and legacy is None:
-                raise IdentityError("도움 요청을 찾을 수 없습니다.", 404, "HELP_REQUEST_NOT_FOUND")
-        now = datetime.now(timezone.utc)
-        holder = {}
-
-        tx = self.db.transaction()
-
-        @self.identity._transactional
-        def persist(t):
-            ref = self.db.collection("helpRequests").document(request_id)
-            current_snap = ref.get(transaction=t)
-            if current_snap.exists:
-                doc = current_snap.to_dict()
-            elif legacy is not None:
-                doc = dict(legacy)
-            else:
-                raise IdentityError("도움 요청을 찾을 수 없습니다.", 404, "HELP_REQUEST_NOT_FOUND")
-            new_doc, holder["response"] = help_requests.status_change(
-                doc, request_id, class_id, target, teacher_id, teacher_name,
-                room.get("name") or "학급", now)
-            holder["changed"] = new_doc is not None
-            if new_doc is not None:
-                t.set(ref, new_doc)
-
-        persist(tx)
-        response = holder["response"]
-        if holder.get("changed"):
-            self._create_audit(
-                teacher_id,
-                "help_request_acknowledged" if target == "acknowledged" else "help_request_resolved",
-                "help_request",
-                request_id,
-                {
-                    "class_id": class_id,
-                    "student_id": response.get("student_id"),
-                    "context_type": response.get("context_type"),
-                    "context_id": response.get("context_id"),
-                    "status": target,
-                },
-            )
-        return response
-
-    def get_learning_analysis(self, actor, class_id):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
-
+    def _analysis_today_candidates(self, class_id):
+        """Students needing help or mid-revision, in assignment/stream order (get_learning_analysis)."""
         candidates = []
         assignments_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
         for a_snap in assignments_stream:
@@ -5766,12 +3192,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                         "problem_title": ptitle,
                         "note": "",
                     })
+        return candidates
 
-        # Achievement-standard evidence. Linkage comes from each assignment's saved
-        # standard snapshot (never the live catalog by guesswork), and only the
-        # analyzing teacher's own non-archived standards/releases are counted.
-        # Draft and archived assignments are not evidence. Class-level aggregates
-        # never include answer bodies, student names, or self-reflection notes.
+    def _analysis_own_standards(self, actor):
+        """The analyzing teacher's own non-archived standards that have a release (get_learning_analysis)."""
         own_standards = {}
         for s_snap in self.db.collection("curriculumStandards").where("owner_id", "==", actor["id"]).stream():
             s_doc = s_snap.to_dict() or {}
@@ -5781,6 +3205,108 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             if not release_id:
                 continue
             own_standards[s_snap.id] = (release_id, s_doc)
+        return own_standards
+
+    def _analysis_roster(self, class_id):
+        """Active class roster name/number lookup (get_learning_analysis)."""
+        roster = {}
+        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            m_doc = m_snap.to_dict() or {}
+            if m_doc.get("active") is not True:
+                continue
+            sid = m_doc.get("student_id")
+            if not sid:
+                continue
+            st_snap = self.db.collection("students").document(sid).get()
+            st_doc = (st_snap.to_dict() or {}) if st_snap.exists else {}
+            roster[sid] = {
+                "name": st_doc.get("name") or "학생",
+                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
+            }
+        return roster
+
+    @staticmethod
+    def _analysis_student_evidence_row(standard_id, student_id, person, assignment_id, a_doc,
+                                       current_version, submitted_at, latest_confirmed):
+        """One per-student standard evidence row (get_learning_analysis)."""
+        confirmed_at = _iso(latest_confirmed.get("created_at")) if latest_confirmed is not None else None
+        is_published = bool(latest_confirmed is not None and latest_confirmed.get("public") is True)
+        if is_published:
+            row_status, row_label = "published", "공개된 평가"
+        elif latest_confirmed is not None:
+            row_status, row_label = "teacher_confirmed", "교사 확인"
+        else:
+            row_status, row_label = "submitted", "제출"
+        return {
+            "standard_id": standard_id,
+            "student_id": student_id,
+            "student_name": person["name"],
+            "student_number": person["number"],
+            "assignment_id": assignment_id,
+            "assignment_title": (a_doc.get("snapshot") or {}).get("title") or "과제",
+            "answer_version": current_version,
+            "submitted_at": submitted_at,
+            "teacher_confirmed_at": confirmed_at,
+            "published_at": confirmed_at if is_published else None,
+            "status": row_status,
+            "status_label": row_label,
+        }
+
+    @staticmethod
+    def _analysis_standards_progress(referenced, own_standards, snapshot_meta, evidence):
+        """Per-standard progress rows in `referenced` iteration order (get_learning_analysis)."""
+        standards_progress = []
+        for standard_id in referenced:
+            _release_id, live = own_standards[standard_id]
+            meta = snapshot_meta.get(standard_id) or {}
+            item = evidence.get(standard_id) or {
+                "assignment_count": 0, "submitted_students": set(),
+                "evaluated_students": set(), "published_students": set(),
+                "latest_submitted_at": None, "latest_evaluated_at": None,
+            }
+            assignment_count = item["assignment_count"]
+            submitted_count = len(item["submitted_students"])
+            evaluated_count = len(item["evaluated_students"])
+            published_count = len(item["published_students"])
+            if assignment_count <= 0:
+                progress_status, status_label = "unlinked", "미연결·미평가"
+            elif submitted_count <= 0:
+                progress_status, status_label = "awaiting_response", "과제 배정·응답 대기"
+            elif evaluated_count <= 0:
+                progress_status, status_label = "pending_review", "응답 제출·교사 확인 전"
+            else:
+                progress_status, status_label = "evaluated", "교사 평가 기록 있음"
+            standards_progress.append({
+                "id": standard_id,
+                "code": meta.get("code") or live.get("code", ""),
+                "body": meta.get("body") or live.get("body", ""),
+                "subject": meta.get("subject") or live.get("subject", ""),
+                "grade_band": meta.get("grade_band") or live.get("grade_band", ""),
+                "content_area": meta.get("content_area") or live.get("content_area", ""),
+                "assignment_count": assignment_count,
+                "submitted_count": submitted_count,
+                "evaluated_count": evaluated_count,
+                "published_count": published_count,
+                "latest_submitted_at": item["latest_submitted_at"],
+                "latest_evaluated_at": item["latest_evaluated_at"],
+                "status": progress_status,
+                "status_label": status_label,
+            })
+        return standards_progress
+
+    def get_learning_analysis(self, actor, class_id):
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
+
+        candidates = self._analysis_today_candidates(class_id)
+
+        # Achievement-standard evidence. Linkage comes from each assignment's saved
+        # standard snapshot (never the live catalog by guesswork), and only the
+        # analyzing teacher's own non-archived standards/releases are counted.
+        # Draft and archived assignments are not evidence. Class-level aggregates
+        # never include answer bodies, student names, or self-reflection notes.
+        own_standards = self._analysis_own_standards(actor)
 
         release_cache = {}
 
@@ -5805,20 +3331,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         # Per-student evidence is only returned to a teacher who passed the
         # analyze+roster gate above. Names/numbers stay inside this payload and
         # are never added to the class aggregate fields.
-        roster = {}
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-            m_doc = m_snap.to_dict() or {}
-            if m_doc.get("active") is not True:
-                continue
-            sid = m_doc.get("student_id")
-            if not sid:
-                continue
-            st_snap = self.db.collection("students").document(sid).get()
-            st_doc = (st_snap.to_dict() or {}) if st_snap.exists else {}
-            roster[sid] = {
-                "name": st_doc.get("name") or "학생",
-                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
-            }
+        roster = self._analysis_roster(class_id)
 
         evidence = {}
         referenced = set()
@@ -5921,67 +3434,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     if row_key in student_evidence_seen:
                         continue
                     student_evidence_seen.add(row_key)
-                    confirmed_at = _iso(latest_confirmed.get("created_at")) if latest_confirmed is not None else None
-                    is_published = bool(latest_confirmed is not None and latest_confirmed.get("public") is True)
-                    if is_published:
-                        row_status, row_label = "published", "공개된 평가"
-                    elif latest_confirmed is not None:
-                        row_status, row_label = "teacher_confirmed", "교사 확인"
-                    else:
-                        row_status, row_label = "submitted", "제출"
                     person = roster.get(student_id) or {"name": "학생", "number": ""}
-                    student_evidence.append({
-                        "standard_id": standard_id,
-                        "student_id": student_id,
-                        "student_name": person["name"],
-                        "student_number": person["number"],
-                        "assignment_id": a_snap.id,
-                        "assignment_title": (a_doc.get("snapshot") or {}).get("title") or "과제",
-                        "answer_version": current_version,
-                        "submitted_at": submitted_at,
-                        "teacher_confirmed_at": confirmed_at,
-                        "published_at": confirmed_at if is_published else None,
-                        "status": row_status,
-                        "status_label": row_label,
-                    })
+                    student_evidence.append(self._analysis_student_evidence_row(
+                        standard_id, student_id, person, a_snap.id, a_doc,
+                        current_version, submitted_at, latest_confirmed))
 
-        standards_progress = []
-        for standard_id in referenced:
-            _release_id, live = own_standards[standard_id]
-            meta = snapshot_meta.get(standard_id) or {}
-            item = evidence.get(standard_id) or {
-                "assignment_count": 0, "submitted_students": set(),
-                "evaluated_students": set(), "published_students": set(),
-                "latest_submitted_at": None, "latest_evaluated_at": None,
-            }
-            assignment_count = item["assignment_count"]
-            submitted_count = len(item["submitted_students"])
-            evaluated_count = len(item["evaluated_students"])
-            published_count = len(item["published_students"])
-            if assignment_count <= 0:
-                progress_status, status_label = "unlinked", "미연결·미평가"
-            elif submitted_count <= 0:
-                progress_status, status_label = "awaiting_response", "과제 배정·응답 대기"
-            elif evaluated_count <= 0:
-                progress_status, status_label = "pending_review", "응답 제출·교사 확인 전"
-            else:
-                progress_status, status_label = "evaluated", "교사 평가 기록 있음"
-            standards_progress.append({
-                "id": standard_id,
-                "code": meta.get("code") or live.get("code", ""),
-                "body": meta.get("body") or live.get("body", ""),
-                "subject": meta.get("subject") or live.get("subject", ""),
-                "grade_band": meta.get("grade_band") or live.get("grade_band", ""),
-                "content_area": meta.get("content_area") or live.get("content_area", ""),
-                "assignment_count": assignment_count,
-                "submitted_count": submitted_count,
-                "evaluated_count": evaluated_count,
-                "published_count": published_count,
-                "latest_submitted_at": item["latest_submitted_at"],
-                "latest_evaluated_at": item["latest_evaluated_at"],
-                "status": progress_status,
-                "status_label": status_label,
-            })
+        standards_progress = self._analysis_standards_progress(
+            referenced, own_standards, snapshot_meta, evidence)
         standards_progress.sort(key=lambda s: (s["code"], s["id"]))
         student_evidence.sort(key=lambda r: (
             str(r.get("student_number") or ""), str(r.get("student_name") or ""),

@@ -455,7 +455,6 @@ function renderChoiceDistribution(parent,group) {
   const data=group.choices||{};
   const format=data.format||((data.question_type==='multiple_choice'||data.question_type==='true_false')?'single_choice':'unsupported');
   const box=el('section',null,{className:'choice-distribution'});
-  const version=data.version_key||group.version_key||'';
   box.append(el('h3',format==='single_choice'?'문항 선택 분포 · 같은 문항(수정본 포함)':'문항 응답 요약 · 같은 문항(수정본 포함)'));
   const unrecognizedLabel=format==='single_choice'?'선택지 밖 응답':'저장 형식과 맞지 않는 응답';
   box.append(el('p','응답 '+Number(data.response_count||0)+'명 · 응답 없음 '+Number(data.non_response_count||0)+'명'+(data.unrecognized_count?(' · '+unrecognizedLabel+' '+Number(data.unrecognized_count)+'명'):''),{className:'choice-summary'}));

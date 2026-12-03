@@ -402,3 +402,159 @@ test('debugLanding returns false when the 3D scene cannot be used', async () => 
   const { meadow } = await load({ search: '?meadow-debug=1', store: { 'thinkgrow-meadow': 'off' } });
   assert.equal(await meadow.debugLanding(1), false);
 });
+
+// 착륙 연출 도중 장면이 걷히면(essay.js의 10초 상한이 cancel()을 부른다) 타이머와 리스너가 남지 않아야 한다.
+test('cancel during the landing: the 8s deadline does not throw and reveal/done are released', async () => {
+  const { meadow, world, run } = await load({});
+  const handle = meadow.play();
+  const reveal = track(handle.reveal), done = track(handle.done);
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  meadow.cancel();
+  assert.doesNotThrow(() => run(8000));
+  await settle();
+  assert.equal(reveal.settled, true);
+  assert.equal(done.settled, true);
+});
+
+test('cancel during the landing: the keydown and visibilitychange listeners on document are removed', async () => {
+  const { meadow, world, run, context } = await load({});
+  const added = [], removed = [];
+  context.document.addEventListener = (type, fn, opt) => added.push({ type, fn, opt });
+  context.document.removeEventListener = (type, fn, opt) => removed.push({ type, fn, opt });
+  meadow.play();
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  for (const type of ['keydown', 'visibilitychange']) {
+    assert.ok(added.some(a => a.type === type), type + ' listener added');
+  }
+  meadow.cancel();
+  for (const type of ['keydown', 'visibilitychange']) {
+    const a = added.find(x => x.type === type);
+    assert.ok(removed.some(r => r.type === type && r.fn === a.fn && r.opt === a.opt), type + ' listener removed');
+  }
+});
+
+test('cancel during the landing: handle.skip() afterwards does not call skip() of the removed scene', async () => {
+  const { meadow, world, run } = await load({});
+  const handle = meadow.play();
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  meadow.cancel();
+  handle.skip();
+  assert.equal(world.skipped, 0);
+});
+
+test('cancel during the landing: the click listener on the canvas is removed from that same canvas', async () => {
+  const { meadow, world, run, context } = await load({});
+  const made = context.document.createElement, clicks = { added: [], removed: [] };
+  context.document.createElement = (tag) => {
+    const node = made(tag);
+    if (tag === 'canvas') {
+      node.addEventListener = (type, fn) => clicks.added.push({ node, type, fn });
+      node.removeEventListener = (type, fn) => clicks.removed.push({ node, type, fn });
+    }
+    return node;
+  };
+  meadow.play();
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'landing started');
+  const click = clicks.added.find(a => a.type === 'click');
+  assert.ok(click, 'click listener added to the canvas');
+  meadow.cancel();
+  assert.ok(clicks.removed.some(r => r.type === 'click' && r.fn === click.fn && r.node === click.node), 'click listener removed');
+});
+
+test('a second play() during the landing first clears the timers and listeners of the earlier one', async () => {
+  const { meadow, world, run, context } = await load({});
+  const added = [], removed = [];
+  context.document.addEventListener = (type, fn, opt) => added.push({ type, fn, opt });
+  context.document.removeEventListener = (type, fn, opt) => removed.push({ type, fn, opt });
+  const first = meadow.play();
+  const reveal = track(first.reveal), done = track(first.done);
+  await settle();
+  run(1000); await settle();
+  assert.ok(world.landing, 'first landing started');
+  const firstKey = added.find(a => a.type === 'keydown');
+  const second = meadow.play();
+  await settle();
+  run(1000); await settle();
+  assert.equal(reveal.settled, true, 'the earlier reveal is released');
+  assert.equal(done.settled, true, 'the earlier done is released');
+  assert.ok(removed.some(r => r.type === 'keydown' && r.fn === firstKey.fn), 'the earlier keydown listener is removed');
+  assert.equal(added.filter(a => a.type === 'keydown').length, 2, 'the second landing has its own listener');
+  // the second landing is still cleaned up when the scene is removed
+  const secondKey = added.filter(a => a.type === 'keydown').at(-1);
+  meadow.cancel();
+  assert.ok(removed.some(r => r.type === 'keydown' && r.fn === secondKey.fn), 'the later keydown listener is removed on cancel');
+  assert.doesNotThrow(() => run(8000));
+  void second;
+});
+
+// ---- the 10s limit must not outlive a login whose post-login step failed (plan 1-4b) ----
+// onsubmit's catch (after the teacher login itself succeeded) does: introState.cancelled=true; TeacherMeadow.cancel(); loginIntro=null.
+test('login intro limit: after a failed post-login step the 10s timer must not cancel the meadow again', async () => {
+  const { limitTeacherIntro, timers, run, meadowCalls } = loadIntroLimit();
+  const state = { cancelled: false };
+  const intro = limitTeacherIntro(new Promise(() => {}), state, {});
+  assert.equal(timers.filter(t => !t.done).length, 1, 'the limit timer is armed');
+  // what the catch path does
+  state.cancelled = true;
+  meadowCalls.push('cancel');
+  intro.stop?.();
+  run();
+  await settle();
+  assert.deepEqual(meadowCalls, ['cancel'], 'only the failure handling cancelled; the stale timer stays quiet');
+  assert.equal(timers.filter(t => !t.done).length, 0, 'no live timer is left');
+});
+
+test('login intro limit: a stale timer of a failed login must not tear down the next login scene (real teacher-meadow.js)', async () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  const limit = /const TEACHER_LOGIN_INTRO_LIMIT_MS=(\d+);/.exec(essay);
+  const fn = /function limitTeacherIntro\([\s\S]*?\r?\n\}\r?\n/.exec(essay);
+  const { meadow, world, timers: meadowTimers, run: runMeadow, body } = await load({ asyncScene: true });
+  const limitTimers = [];
+  const context = {
+    Promise,
+    setTimeout: (f, ms) => { const t = { f, ms, done: false }; limitTimers.push(t); return t; },
+    clearTimeout: t => { if (t) t.done = true; },
+    TeacherMeadow: meadow,
+  };
+  vm.runInNewContext(`const TEACHER_LOGIN_INTRO_LIMIT_MS=${limit[1]};${fn[0]};this.limitTeacherIntro=limitTeacherIntro;`, context);
+  // first login: intro starts, the post-login step then fails (catch path)
+  const state1 = { cancelled: false };
+  meadow.prepare();
+  await settle();
+  const intro1 = context.limitTeacherIntro(new Promise(() => {}), state1, {});
+  state1.cancelled = true;
+  meadow.cancel();
+  intro1.stop?.();
+  await settle();
+  // second login: a new scene is prepared and played
+  meadow.prepare();
+  await settle();
+  const handle = meadow.play();
+  const reveal = track(handle.reveal);
+  await settle();
+  runMeadow(1000);
+  await settle();
+  assert.ok(world.landing, 'second landing started');
+  const canvas = body.children[body.children.length - 1];
+  const before = { mode: meadow.mode, scene: meadow.world !== null, intro: canvas.classList.contains('is-intro') };
+  // the old 10s timer fires (if it was left alive)
+  for (const t of limitTimers.filter(t => !t.done)) { t.done = true; t.f(); }
+  await settle();
+  assert.deepEqual({ mode: meadow.mode, scene: meadow.world !== null, intro: canvas.classList.contains('is-intro') }, before, 'the second login scene is untouched');
+  assert.equal(world.landing !== null, true, 'the second landing is still running');
+  assert.equal(reveal.settled, false, 'the second reveal was not released by the stale timer');
+});
+
+test('essay.js login: the failure path stops the 10s limit before dropping the intro', () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  assert.match(essay, /TeacherMeadow\.cancel\(\);loginIntro\?\.stop\?\.\(\);loginIntro=null;leaf\?\.close\(\);showError\(error\);\}\};/);
+  assert.match(essay, /leaf,stop:\(\)=>clearTimeout\(timer\)\};/);
+});

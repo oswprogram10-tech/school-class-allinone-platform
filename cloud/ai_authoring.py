@@ -20,7 +20,6 @@ from .ai_provider_client import PROVIDERS, generate_json
 from .question_types import (
     QUESTION_TYPES,
     validate_question_config,
-    QuestionValidationError,
 )
 # Shared with the local server since W4 (golden: tests/test_authoring_items.py).
 from .authoring_items import normalize_authoring_item as _normalize_authoring_item

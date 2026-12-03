@@ -1,0 +1,1053 @@
+{
+ "cases": [
+  {
+   "name": "access_and_body_errors",
+   "args_sha256": "c86529fa25e43e6b22329009a32066958cb499a0555e6fb02b0a346e02730cfc",
+   "expected": [
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"학생 권한이 필요합니다."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"학생 권한이 필요합니다."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"학생 권한이 필요합니다."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"과제 ID을(를) 확인해 주세요."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"과제 ID을(를) 확인해 주세요."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"과제 ID을(를) 확인해 주세요."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"과제 ID을(를) 확인해 주세요."},"db_calls":[],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"배정된 과제만 열람할 수 있습니다."},"db_calls":["get assignments/a_missing"],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"배정된 과제만 열람할 수 있습니다."},"db_calls":["get assignments/a_draft"],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"배정된 과제만 열람할 수 있습니다."},"db_calls":["get assignments/a_other"],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"학급 접근 권한이 없습니다."},"db_calls":["get assignments/a_ok","get students/s9","get classMemberships/c1__s9"],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"학급 접근 권한이 없습니다."},"db_calls":["get assignments/a_ok","get students/s3"],"docs_changed":{}},
+    {"error":{"status":403,"code":"CLASS_ACCESS_DENIED","message":"학급 접근 권한이 없습니다."},"db_calls":["get assignments/a_c2","get students/s1","get classMemberships/c2__s1"],"docs_changed":{}},
+    {"error":{"status":403,"code":"MIGRATION_REVIEW_REQUIRED","message":"선생님의 이관 자료 확인이 필요합니다."},"db_calls":["get assignments/a_mig_unrev","get migrationV3Jobs/j1"],"docs_changed":{}},
+    {"error":{"status":403,"code":"MIGRATION_REVIEW_REQUIRED","message":"선생님의 이관 자료 확인이 필요합니다."},"db_calls":["get assignments/a_mig_running","get migrationV3Jobs/j2"],"docs_changed":{}},
+    {"error":{"status":403,"code":"MIGRATION_REVIEW_REQUIRED","message":"선생님의 이관 자료 확인이 필요합니다."},"db_calls":["get assignments/a_mig_nojob","get migrationV3Jobs/j_missing"],"docs_changed":{}},
+    {"error":{"status":409,"code":"MIGRATION_HISTORY_READ_ONLY","message":"과거 이관 기록은 읽기 전용입니다. 새 과제로 재배정해 주세요."},"db_calls":["get assignments/a_mig_ok","get migrationV3Jobs/j3","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"답안을(를) 확인해 주세요."},"db_calls":["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"답안을(를) 확인해 주세요."},"db_calls":["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"구조화 답안 형식이 올바르지 않습니다."},"db_calls":["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"연결형 답안의 연결 목록 형식이 올바르지 않습니다."},"db_calls":["get assignments/a_match","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"연결형 답안의 연결 항목 형식이 올바르지 않습니다."},"db_calls":["get assignments/a_match","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"연결형 답안에 현재 문항에 없는 항목이 포함되어 있습니다."},"db_calls":["get assignments/a_match","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"답안을 작성해 주세요."},"db_calls":["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"답안을 작성해 주세요."},"db_calls":["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":400,"code":"INVALID_REQUEST","message":"문제에 설정된 글자 수 제한을 초과했습니다."},"db_calls":["get assignments/a_char","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_char__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_char","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_char__s1","transaction","get answers/a_char__s1 tx","tx.set answerVersions/u0001","tx.set answers/a_char__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"a_char__s1","assignment_id":"a_char","version":1,"body":"다섯글자임","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_char__s1": {"id":"a_char__s1","assignment_id":"a_char","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_match__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_match","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_match__s1","transaction","get answers/a_match__s1 tx","tx.set answerVersions/u0002","tx.set answers/a_match__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0002": {"id":"u0002","answer_id":"a_match__s1","assignment_id":"a_match","version":1,"body":"","structured_answer":{"pairs":[]},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_match__s1": {"id":"a_match__s1","assignment_id":"a_match","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_ok__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_ok__s1","transaction","get answers/a_ok__s1 tx","tx.set answerVersions/u0003","tx.set answers/a_ok__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0003": {"id":"u0003","answer_id":"a_ok__s1","assignment_id":"a_ok","version":1,"body":"임시","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_ok__s1": {"id":"a_ok__s1","assignment_id":"a_ok","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_ok__s1","version":2,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_ok","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_ok__s1","transaction","get answers/a_ok__s1 tx","tx.set answerVersions/u0004","tx.set answers/a_ok__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0004": {"id":"u0004","answer_id":"a_ok__s1","assignment_id":"a_ok","version":2,"body":"","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_ok__s1": {"id":"a_ok__s1","assignment_id":"a_ok","student_id":"s1","current_version":2,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    }
+   ]
+  },
+  {
+   "name": "web_status_window_exceptions",
+   "args_sha256": "95b249854f9df5e0c4042c9dbc83b03e7a963cc65c3cfda6a0a512142ea279da",
+   "expected": [
+    {"error":{"status":403,"code":"ASSIGNMENT_NOT_ACTIVE","message":"마감되었거나 비활성 상태인 과제입니다."},"db_calls":["get assignments/w_ended","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":403,"code":"ASSIGNMENT_NOT_ACTIVE","message":"마감되었거나 비활성 상태인 과제입니다."},"db_calls":["get assignments/w_scheduled","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"w_active__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_active","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_active__s1","transaction","get answers/w_active__s1 tx","tx.set answerVersions/u0001","tx.set answers/w_active__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"w_active__s1","assignment_id":"w_active","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_active__s1": {"id":"w_active__s1","assignment_id":"w_active","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"NOT_STARTED","message":"아직 제출 기간이 아닙니다."},"db_calls":["get assignments/w_start_future","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {"error":{"status":409,"code":"NOT_STARTED","message":"아직 제출 기간이 아닙니다."},"db_calls":["get assignments/w_start_future_naive_dt","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"w_start_past__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_start_past","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_start_past__s1","transaction","get answers/w_start_past__s1 tx","tx.set answerVersions/u0002","tx.create auditLogs/u0003","tx.set answers/w_start_past__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0002": {"id":"u0002","answer_id":"w_start_past__s1","assignment_id":"w_start_past","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_start_past__s1": {"id":"w_start_past__s1","assignment_id":"w_start_past","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0003": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_start_past__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_start_past_naive__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_start_past_naive","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_start_past_naive__s1","transaction","get answers/w_start_past_naive__s1 tx","tx.set answerVersions/u0004","tx.set answers/w_start_past_naive__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0004": {"id":"u0004","answer_id":"w_start_past_naive__s1","assignment_id":"w_start_past_naive","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_start_past_naive__s1": {"id":"w_start_past_naive__s1","assignment_id":"w_start_past_naive","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_start_past_dt__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_start_past_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_start_past_dt__s1","transaction","get answers/w_start_past_dt__s1 tx","tx.set answerVersions/u0005","tx.create auditLogs/u0006","tx.set answers/w_start_past_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0005": {"id":"u0005","answer_id":"w_start_past_dt__s1","assignment_id":"w_start_past_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_start_past_dt__s1": {"id":"w_start_past_dt__s1","assignment_id":"w_start_past_dt","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0006": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_start_past_dt__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_start_past_naive_dt__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_start_past_naive_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_start_past_naive_dt__s1","transaction","get answers/w_start_past_naive_dt__s1 tx","tx.set answerVersions/u0007","tx.set answers/w_start_past_naive_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0007": {"id":"u0007","answer_id":"w_start_past_naive_dt__s1","assignment_id":"w_start_past_naive_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_start_past_naive_dt__s1": {"id":"w_start_past_naive_dt__s1","assignment_id":"w_start_past_naive_dt","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요."},"db_calls":["get assignments/w_due_past","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_past__s1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"w_due_past_late__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_due_past_late","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_past_late__s1","transaction","get answers/w_due_past_late__s1 tx","tx.set answerVersions/u0008","tx.set answers/w_due_past_late__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0008": {"id":"u0008","answer_id":"w_due_past_late__s1","assignment_id":"w_due_past_late","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_due_past_late__s1": {"id":"w_due_past_late__s1","assignment_id":"w_due_past_late","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_due_future__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_due_future","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_future__s1","transaction","get answers/w_due_future__s1 tx","tx.set answerVersions/u0009","tx.create auditLogs/u0010","tx.set answers/w_due_future__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0009": {"id":"u0009","answer_id":"w_due_future__s1","assignment_id":"w_due_future","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_due_future__s1": {"id":"w_due_future__s1","assignment_id":"w_due_future","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0010": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_due_future__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_due_future_naive__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_due_future_naive","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_future_naive__s1","transaction","get answers/w_due_future_naive__s1 tx","tx.set answerVersions/u0011","tx.set answers/w_due_future_naive__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0011": {"id":"u0011","answer_id":"w_due_future_naive__s1","assignment_id":"w_due_future_naive","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_due_future_naive__s1": {"id":"w_due_future_naive__s1","assignment_id":"w_due_future_naive","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_due_future_dt__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_due_future_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_future_dt__s1","transaction","get answers/w_due_future_dt__s1 tx","tx.set answerVersions/u0012","tx.create auditLogs/u0013","tx.set answers/w_due_future_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0012": {"id":"u0012","answer_id":"w_due_future_dt__s1","assignment_id":"w_due_future_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_due_future_dt__s1": {"id":"w_due_future_dt__s1","assignment_id":"w_due_future_dt","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0013": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_due_future_dt__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_due_future_naive_dt__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_due_future_naive_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_future_naive_dt__s1","transaction","get answers/w_due_future_naive_dt__s1 tx","tx.set answerVersions/u0014","tx.set answers/w_due_future_naive_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0014": {"id":"u0014","answer_id":"w_due_future_naive_dt__s1","assignment_id":"w_due_future_naive_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_due_future_naive_dt__s1": {"id":"w_due_future_naive_dt__s1","assignment_id":"w_due_future_naive_dt","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요."},"db_calls":["get assignments/w_due_past_naive_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_past_naive_dt__s1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"w_due_now__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_due_now","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_due_now__s1","transaction","get answers/w_due_now__s1 tx","tx.set answerVersions/u0015","tx.set answers/w_due_now__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0015": {"id":"u0015","answer_id":"w_due_now__s1","assignment_id":"w_due_now","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_due_now__s1": {"id":"w_due_now__s1","assignment_id":"w_due_now","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_ex_extend__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_ex_extend","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_extend__s1","transaction","get answers/w_ex_extend__s1 tx","tx.set answerVersions/u0016","tx.create auditLogs/u0017","tx.set answers/w_ex_extend__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0016": {"id":"u0016","answer_id":"w_ex_extend__s1","assignment_id":"w_ex_extend","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_ex_extend__s1": {"id":"w_ex_extend__s1","assignment_id":"w_ex_extend","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0017": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_ex_extend__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_ex_extend_dt__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_ex_extend_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_extend_dt__s1","transaction","get answers/w_ex_extend_dt__s1 tx","tx.set answerVersions/u0018","tx.set answers/w_ex_extend_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0018": {"id":"u0018","answer_id":"w_ex_extend_dt__s1","assignment_id":"w_ex_extend_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_ex_extend_dt__s1": {"id":"w_ex_extend_dt__s1","assignment_id":"w_ex_extend_dt","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_ex_resub__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_ex_resub","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_resub__s1","transaction","get answers/w_ex_resub__s1 tx","tx.set answerVersions/u0019","tx.create auditLogs/u0020","tx.set answers/w_ex_resub__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0019": {"id":"u0019","answer_id":"w_ex_resub__s1","assignment_id":"w_ex_resub","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_ex_resub__s1": {"id":"w_ex_resub__s1","assignment_id":"w_ex_resub","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0020": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_ex_resub__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_ex_resub_past__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_ex_resub_past","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_resub_past__s1","transaction","get answers/w_ex_resub_past__s1 tx","tx.set answerVersions/u0021","tx.set answers/w_ex_resub_past__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0021": {"id":"u0021","answer_id":"w_ex_resub_past__s1","assignment_id":"w_ex_resub_past","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_ex_resub_past__s1": {"id":"w_ex_resub_past__s1","assignment_id":"w_ex_resub_past","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_ex_nodue__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_ex_nodue","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_nodue__s1","transaction","get answers/w_ex_nodue__s1 tx","tx.set answerVersions/u0022","tx.create auditLogs/u0023","tx.set answers/w_ex_nodue__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0022": {"id":"u0022","answer_id":"w_ex_nodue__s1","assignment_id":"w_ex_nodue","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_ex_nodue__s1": {"id":"w_ex_nodue__s1","assignment_id":"w_ex_nodue","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0023": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_ex_nodue__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요."},"db_calls":["get assignments/w_ex_past","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_past__s1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"w_ex_past_late__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_ex_past_late","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_ex_past_late__s1","transaction","get answers/w_ex_past_late__s1 tx","tx.set answerVersions/u0024","tx.create auditLogs/u0025","tx.set answers/w_ex_past_late__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0024": {"id":"u0024","answer_id":"w_ex_past_late__s1","assignment_id":"w_ex_past_late","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_ex_past_late__s1": {"id":"w_ex_past_late__s1","assignment_id":"w_ex_past_late","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0025": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_ex_past_late__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다."},"db_calls":["get assignments/w_closed","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_closed__s1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"w_closed_ex__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_closed_ex","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_closed_ex__s1","transaction","get answers/w_closed_ex__s1 tx","tx.set answerVersions/u0026","tx.create auditLogs/u0027","tx.set answers/w_closed_ex__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0026": {"id":"u0026","answer_id":"w_closed_ex__s1","assignment_id":"w_closed_ex","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_closed_ex__s1": {"id":"w_closed_ex__s1","assignment_id":"w_closed_ex","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0027": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_closed_ex__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_closed_ex_naive_dt__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_closed_ex_naive_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_closed_ex_naive_dt__s1","transaction","get answers/w_closed_ex_naive_dt__s1 tx","tx.set answerVersions/u0028","tx.set answers/w_closed_ex_naive_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0028": {"id":"u0028","answer_id":"w_closed_ex_naive_dt__s1","assignment_id":"w_closed_ex_naive_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_closed_ex_naive_dt__s1": {"id":"w_closed_ex_naive_dt__s1","assignment_id":"w_closed_ex_naive_dt","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"w_closed_ex_dt__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/w_closed_ex_dt","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_closed_ex_dt__s1","transaction","get answers/w_closed_ex_dt__s1 tx","tx.set answerVersions/u0029","tx.create auditLogs/u0030","tx.set answers/w_closed_ex_dt__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0029": {"id":"u0029","answer_id":"w_closed_ex_dt__s1","assignment_id":"w_closed_ex_dt","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/w_closed_ex_dt__s1": {"id":"w_closed_ex_dt__s1","assignment_id":"w_closed_ex_dt","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0030": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"w_closed_ex_dt__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다."},"db_calls":["get assignments/w_closed_ex_past","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_closed_ex_past__s1"],"docs_changed":{}},
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다."},"db_calls":["get assignments/w_closed_ex_nodue","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/w_closed_ex_nodue__s1"],"docs_changed":{}}
+   ]
+  },
+  {
+   "name": "offline_window_and_device",
+   "args_sha256": "70d9376812fe4337a00a0f911d50700e5412ed02ed6ae7815691b83c2d519433",
+   "expected": [
+    {
+     "result": {"answer_id":"o_active__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_active","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_active","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_active__s1","transaction","get offlineSubmissionOperations/dev1__op_o_active tx",
+      "get offlineDevices/dev1 tx","get answers/o_active__s1 tx","tx.set answerVersions/u0001",
+      "tx.create auditLogs/u0002","tx.set answers/o_active__s1 merge",
+      "tx.create offlineSubmissionOperations/dev1__op_o_active","tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"o_active__s1","assignment_id":"o_active","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_active__s1": {"id":"o_active__s1","assignment_id":"o_active","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0002": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_active__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_active": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_active","ms":1795136400000},"answer_id":"o_active__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"NOT_STARTED","message":"아직 제출 기간이 아닙니다."},"db_calls":["get assignments/o_start","get students/s1","get classMemberships/c1__s1","get classes/c1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"o_start_ok__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_start_ok","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_start_ok","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_start_ok__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_start_ok tx","get offlineDevices/dev1 tx",
+      "get answers/o_start_ok__s1 tx","tx.set answerVersions/u0003","tx.create auditLogs/u0004",
+      "tx.set answers/o_start_ok__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_start_ok","tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0003": {"id":"u0003","answer_id":"o_start_ok__s1","assignment_id":"o_start_ok","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_start_ok__s1": {"id":"o_start_ok__s1","assignment_id":"o_start_ok","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0004": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_start_ok__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_start_ok": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_start_ok","ms":1795136400000},"answer_id":"o_start_ok__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"o_due__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_due","ms":1795136400000}},
+     "db_calls": ["get assignments/o_due","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_due__s1","transaction","get offlineSubmissionOperations/dev1__op_o_due tx","get offlineDevices/dev1 tx","get answers/o_due__s1 tx","tx.set answerVersions/u0005","tx.create auditLogs/u0006","tx.set answers/o_due__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_due","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0005": {"id":"u0005","answer_id":"o_due__s1","assignment_id":"o_due","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_due__s1": {"id":"o_due__s1","assignment_id":"o_due","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":true},
+      "auditLogs/u0006": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_due__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_due": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_due","ms":1795136400000},"answer_id":"o_due__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요."},"db_calls":["get assignments/o_due_late","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_due_late__s1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"o_due_allow__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_due_allow","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_due_allow","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_due_allow__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_due_allow tx","get offlineDevices/dev1 tx",
+      "get answers/o_due_allow__s1 tx","tx.set answerVersions/u0007","tx.create auditLogs/u0008",
+      "tx.set answers/o_due_allow__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_due_allow",
+      "tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0007": {"id":"u0007","answer_id":"o_due_allow__s1","assignment_id":"o_due_allow","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_due_allow__s1": {"id":"o_due_allow__s1","assignment_id":"o_due_allow","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":true},
+      "auditLogs/u0008": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_due_allow__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_due_allow": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_due_allow","ms":1795136400000},"answer_id":"o_due_allow__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"o_ex__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_ex","ms":1795136400000}},
+     "db_calls": ["get assignments/o_ex","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_ex__s1","transaction","get offlineSubmissionOperations/dev1__op_o_ex tx","get offlineDevices/dev1 tx","get answers/o_ex__s1 tx","tx.set answerVersions/u0009","tx.create auditLogs/u0010","tx.set answers/o_ex__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_ex","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0009": {"id":"u0009","answer_id":"o_ex__s1","assignment_id":"o_ex","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_ex__s1": {"id":"o_ex__s1","assignment_id":"o_ex","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":true},
+      "auditLogs/u0010": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_ex__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_ex": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_ex","ms":1795136400000},"answer_id":"o_ex__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"o_closed_ok__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_closed_ok","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_closed_ok","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_closed_ok__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_closed_ok tx","get offlineDevices/dev1 tx",
+      "get answers/o_closed_ok__s1 tx","tx.set answerVersions/u0011","tx.create auditLogs/u0012",
+      "tx.set answers/o_closed_ok__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_closed_ok",
+      "tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0011": {"id":"u0011","answer_id":"o_closed_ok__s1","assignment_id":"o_closed_ok","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_closed_ok__s1": {"id":"o_closed_ok__s1","assignment_id":"o_closed_ok","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0012": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_closed_ok__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_closed_ok": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_closed_ok","ms":1795136400000},"answer_id":"o_closed_ok__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"o_closed_naive_dt__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_closed_naive_dt","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_closed_naive_dt","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_closed_naive_dt__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_closed_naive_dt tx","get offlineDevices/dev1 tx",
+      "get answers/o_closed_naive_dt__s1 tx","tx.set answerVersions/u0013","tx.create auditLogs/u0014",
+      "tx.set answers/o_closed_naive_dt__s1 merge",
+      "tx.create offlineSubmissionOperations/dev1__op_o_closed_naive_dt","tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0013": {"id":"u0013","answer_id":"o_closed_naive_dt__s1","assignment_id":"o_closed_naive_dt","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_closed_naive_dt__s1": {"id":"o_closed_naive_dt__s1","assignment_id":"o_closed_naive_dt","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0014": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_closed_naive_dt__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_closed_naive_dt": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_closed_naive_dt","ms":1795136400000},"answer_id":"o_closed_naive_dt__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"o_closed_ex__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_closed_ex","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_closed_ex","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_closed_ex__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_closed_ex tx","get offlineDevices/dev1 tx",
+      "get answers/o_closed_ex__s1 tx","tx.set answerVersions/u0015","tx.create auditLogs/u0016",
+      "tx.set answers/o_closed_ex__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_closed_ex",
+      "tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0015": {"id":"u0015","answer_id":"o_closed_ex__s1","assignment_id":"o_closed_ex","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_closed_ex__s1": {"id":"o_closed_ex__s1","assignment_id":"o_closed_ex","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0016": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_closed_ex__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_closed_ex": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_closed_ex","ms":1795136400000},"answer_id":"o_closed_ex__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"o_closed_ex_dt__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_closed_ex_dt","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_closed_ex_dt","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_closed_ex_dt__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_closed_ex_dt tx","get offlineDevices/dev1 tx",
+      "get answers/o_closed_ex_dt__s1 tx","tx.set answerVersions/u0017","tx.create auditLogs/u0018",
+      "tx.set answers/o_closed_ex_dt__s1 merge","tx.create offlineSubmissionOperations/dev1__op_o_closed_ex_dt",
+      "tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0017": {"id":"u0017","answer_id":"o_closed_ex_dt__s1","assignment_id":"o_closed_ex_dt","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_closed_ex_dt__s1": {"id":"o_closed_ex_dt__s1","assignment_id":"o_closed_ex_dt","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0018": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_closed_ex_dt__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_closed_ex_dt": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_closed_ex_dt","ms":1795136400000},"answer_id":"o_closed_ex_dt__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다."},"db_calls":["get assignments/o_closed_nodue","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_closed_nodue__s1"],"docs_changed":{}},
+    {"error":{"status":409,"code":"DEADLINE_EXCEEDED","message":"마감된 과제입니다."},"db_calls":["get assignments/o_closed_past","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_closed_past__s1"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"o_closed_ex_nodue__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_o_closed_ex_nodue","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/o_closed_ex_nodue","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/o_closed_ex_nodue__s1","transaction",
+      "get offlineSubmissionOperations/dev1__op_o_closed_ex_nodue tx","get offlineDevices/dev1 tx",
+      "get answers/o_closed_ex_nodue__s1 tx","tx.set answerVersions/u0019","tx.create auditLogs/u0020",
+      "tx.set answers/o_closed_ex_nodue__s1 merge",
+      "tx.create offlineSubmissionOperations/dev1__op_o_closed_ex_nodue","tx.commit"
+     ],
+     "docs_changed": {
+      "answerVersions/u0019": {"id":"u0019","answer_id":"o_closed_ex_nodue__s1","assignment_id":"o_closed_ex_nodue","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_closed_ex_nodue__s1": {"id":"o_closed_ex_nodue__s1","assignment_id":"o_closed_ex_nodue","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0020": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_closed_ex_nodue__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_o_closed_ex_nodue": {"payload_hash":"h1","receipt":{"receipt_for":"op_o_closed_ex_nodue","ms":1795136400000},"answer_id":"o_closed_ex_nodue__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":403,"code":"OFFLINE_DEVICE_REVOKED","message":"기기 등록을 갱신해 주세요."},"db_calls":["get assignments/o_dev","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_dev__s1","transaction","get offlineSubmissionOperations/dev_missing__op_o_dev tx","get offlineDevices/dev_missing tx"],"docs_changed":{}},
+    {"error":{"status":403,"code":"OFFLINE_DEVICE_REVOKED","message":"기기 등록을 갱신해 주세요."},"db_calls":["get assignments/o_dev","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_dev__s1","transaction","get offlineSubmissionOperations/dev_rev__op_o_dev tx","get offlineDevices/dev_rev tx"],"docs_changed":{}},
+    {"error":{"status":403,"code":"OFFLINE_DEVICE_REVOKED","message":"기기 등록을 갱신해 주세요."},"db_calls":["get assignments/o_dev","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_dev__s1","transaction","get offlineSubmissionOperations/dev1__op_o_dev tx","get offlineDevices/dev1 tx"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"o_dev__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_dev_ok","ms":1795136400000}},
+     "db_calls": ["get assignments/o_dev","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/o_dev__s1","transaction","get offlineSubmissionOperations/dev1__op_dev_ok tx","get offlineDevices/dev1 tx","get answers/o_dev__s1 tx","tx.set answerVersions/u0021","tx.create auditLogs/u0022","tx.set answers/o_dev__s1 merge","tx.create offlineSubmissionOperations/dev1__op_dev_ok","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0021": {"id":"u0021","answer_id":"o_dev__s1","assignment_id":"o_dev","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/o_dev__s1": {"id":"o_dev__s1","assignment_id":"o_dev","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":null,"offline_arrived_late":false},
+      "auditLogs/u0022": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"o_dev__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_dev_ok": {"payload_hash":"h1","receipt":{"receipt_for":"op_dev_ok","ms":1795136400000},"answer_id":"o_dev__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    }
+   ]
+  },
+  {
+   "name": "offline_ledger_and_state",
+   "args_sha256": "f1bec2801722c041de8c47dc9d82ebef9912fc06fff70b19ac07d71f6b6c2170",
+   "expected": [
+    {
+     "result": {"answer_id":"a_off__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op1","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off__s1","transaction","get offlineSubmissionOperations/dev1__op1 tx","get offlineDevices/dev1 tx","get answers/a_off__s1 tx","tx.set answerVersions/u0001","tx.create auditLogs/u0002","tx.set answers/a_off__s1 merge","tx.create offlineSubmissionOperations/dev1__op1","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"a_off__s1","assignment_id":"a_off","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off__s1": {"id":"a_off__s1","assignment_id":"a_off","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":true},
+      "auditLogs/u0002": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_off__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op1": {"payload_hash":"h1","receipt":{"receipt_for":"op1","ms":1795136400000},"answer_id":"a_off__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"result":{"answer_id":"a_off__s1","version":1,"status":"submitted","receipt":{"receipt_for":"op1","ms":1795136400000}},"db_calls":["get assignments/a_off","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off__s1","transaction","get offlineSubmissionOperations/dev1__op1 tx","tx.commit"],"docs_changed":{}},
+    {"error":{"status":409,"code":"OFFLINE_CONFLICT","message":"같은 제출 ID로 다른 내용이 도착했습니다.","remote_snapshot":"{\"code\":\"OFFLINE_CONFLICT\",\"status\":409}"},"db_calls":["get assignments/a_off","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off__s1","transaction","get offlineSubmissionOperations/dev1__op1 tx"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_off__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op2","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off__s1","transaction","get offlineSubmissionOperations/dev1__op2 tx","get offlineDevices/dev1 tx","get answers/a_off__s1 tx","stream answerVersions answer_id=='a_off__s1' version==1","row u0001","tx.create offlineSubmissionOperations/dev1__op2","tx.commit"],
+     "docs_changed": {"offlineSubmissionOperations/dev1__op2":{"payload_hash":"h3","receipt":{"receipt_for":"op2","ms":1795136400000},"answer_id":"a_off__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}}
+    },
+    {
+     "error": {"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다.","remote_snapshot":"{\"code\":\"ALREADY_SUBMITTED\",\"status\":409,\"version\":1}"},
+     "db_calls": ["get assignments/a_off","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off__s1","transaction","get offlineSubmissionOperations/dev1__op3 tx","get offlineDevices/dev1 tx","get answers/a_off__s1 tx","stream answerVersions answer_id=='a_off__s1' version==1","row u0001"],
+     "docs_changed": {}
+    },
+    {"error":{"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다."},"db_calls":["get assignments/a_off","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off__s1","transaction","get answers/a_off__s1 tx","stream answerVersions answer_id=='a_off__s1' version==1","row u0001"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_off2__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op4","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off2__s1","transaction","get offlineSubmissionOperations/dev1__op4 tx","get offlineDevices/dev1 tx","get answers/a_off2__s1 tx","tx.set answerVersions/u0003","tx.set answers/a_off2__s1 merge","tx.create offlineSubmissionOperations/dev1__op4","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0003": {"id":"u0003","answer_id":"a_off2__s1","assignment_id":"a_off2","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off2__s1": {"id":"a_off2__s1","assignment_id":"a_off2","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":null,"offline_arrived_late":false},
+      "offlineSubmissionOperations/dev1__op4": {"payload_hash":"h1","receipt":{"receipt_for":"op4","ms":1795136400000},"answer_id":"a_off2__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off2__s1","version":2,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op5","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off2__s1","transaction","get offlineSubmissionOperations/dev1__op5 tx","get offlineDevices/dev1 tx","get answers/a_off2__s1 tx","tx.set answerVersions/u0004","tx.set answers/a_off2__s1 merge","tx.create offlineSubmissionOperations/dev1__op5","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0004": {"id":"u0004","answer_id":"a_off2__s1","assignment_id":"a_off2","version":2,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off2__s1": {"id":"a_off2__s1","assignment_id":"a_off2","student_id":"s1","current_version":2,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "offlineSubmissionOperations/dev1__op5": {"payload_hash":"h5","receipt":{"receipt_for":"op5","ms":1795136400000},"answer_id":"a_off2__s1","version":2,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off2__s1","version":3,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_off2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off2__s1","transaction","get answers/a_off2__s1 tx","tx.set answerVersions/u0005","tx.set answers/a_off2__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0005": {"id":"u0005","answer_id":"a_off2__s1","assignment_id":"a_off2","version":3,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off2__s1": {"id":"a_off2__s1","assignment_id":"a_off2","student_id":"s1","current_version":3,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":null,"offline_arrived_late":false}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off2__s1","version":4,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_off2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off2__s1","transaction","get answers/a_off2__s1 tx","tx.set answerVersions/u0006","tx.set answers/a_off2__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0006": {"id":"u0006","answer_id":"a_off2__s1","assignment_id":"a_off2","version":4,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off2__s1": {"id":"a_off2__s1","assignment_id":"a_off2","student_id":"s1","current_version":4,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":null,"offline_arrived_late":false}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off3__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op6","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off3","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off3__s1","transaction","get offlineSubmissionOperations/dev1__op6 tx","get offlineDevices/dev1 tx","get answers/a_off3__s1 tx","tx.set answerVersions/u0007","tx.create auditLogs/u0008","tx.set answers/a_off3__s1 merge","tx.create offlineSubmissionOperations/dev1__op6","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0007": {"id":"u0007","answer_id":"a_off3__s1","assignment_id":"a_off3","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off3__s1": {"id":"a_off3__s1","assignment_id":"a_off3","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0008": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_off3__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op6": {"payload_hash":"h6","receipt":{"receipt_for":"op6","ms":1795136400000},"answer_id":"a_off3__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off4__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op7","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off4","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off4__s1","transaction","get offlineSubmissionOperations/dev1__op7 tx","get offlineDevices/dev1 tx","get answers/a_off4__s1 tx","tx.set answerVersions/u0009","tx.create auditLogs/u0010","tx.set answers/a_off4__s1 merge","tx.create offlineSubmissionOperations/dev1__op7","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0009": {"id":"u0009","answer_id":"a_off4__s1","assignment_id":"a_off4","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off4__s1": {"id":"a_off4__s1","assignment_id":"a_off4","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-16T00:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0010": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_off4__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op7": {"payload_hash":"h7","receipt":{"receipt_for":"op7","ms":1795136400000},"answer_id":"a_off4__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off5__s1","version":3,"status":"resubmission_complete","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op8","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off5","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off5__s1","transaction","get offlineSubmissionOperations/dev1__op8 tx","get offlineDevices/dev1 tx","get answers/a_off5__s1 tx","tx.set answerVersions/u0011","tx.create auditLogs/u0012","tx.set answers/a_off5__s1 merge","tx.create offlineSubmissionOperations/dev1__op8","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0011": {"id":"u0011","answer_id":"a_off5__s1","assignment_id":"a_off5","version":3,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_off5__s1": {"id":"a_off5__s1","assignment_id":"a_off5","student_id":"s1","current_version":3,"submission_status":"resubmission_complete","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0012": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_off5__s1","details":{"version":3},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op8": {"payload_hash":"h8","receipt":{"receipt_for":"op8","ms":1795136400000},"answer_id":"a_off5__s1","version":3,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_off6__s1","version":1,"status":"resubmission_complete","saved_at":"2026-11-18T00:00:00+00:00","receipt":{"receipt_for":"op9","ms":1795136400000}},
+     "db_calls": ["get assignments/a_off6","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off6__s1","transaction","get offlineSubmissionOperations/dev1__op9 tx","get offlineDevices/dev1 tx","get answers/a_off6__s1 tx","stream answerVersions answer_id=='a_off6__s1' version==1","row v_a_off6_1","tx.create offlineSubmissionOperations/dev1__op9","tx.commit"],
+     "docs_changed": {"offlineSubmissionOperations/dev1__op9":{"payload_hash":"h9","receipt":{"receipt_for":"op9","ms":1795136400000},"answer_id":"a_off6__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}}
+    },
+    {
+     "error": {"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다.","remote_snapshot":"{\"code\":\"ALREADY_SUBMITTED\",\"status\":409,\"version\":1}"},
+     "db_calls": ["get assignments/a_off7","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off7__s1","transaction","get offlineSubmissionOperations/dev1__op10 tx","get offlineDevices/dev1 tx","get answers/a_off7__s1 tx","stream answerVersions answer_id=='a_off7__s1' version==1"],
+     "docs_changed": {}
+    },
+    {"error":{"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다."},"db_calls":["get assignments/a_off7","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off7__s1","transaction","get answers/a_off7__s1 tx","stream answerVersions answer_id=='a_off7__s1' version==1"],"docs_changed":{}},
+    {"result":{"answer_id":"a_off8__s1","version":1,"status":"submitted","saved_at":"2026-11-18T00:00:00+00:00"},"db_calls":["get assignments/a_off8","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off8__s1","transaction","get answers/a_off8__s1 tx","stream answerVersions answer_id=='a_off8__s1' version==1","row v_a_off8_1","tx.commit"],"docs_changed":{}},
+    {"result":{"answer_id":"a_off8__s1","version":1,"status":"resubmission_complete","saved_at":"2026-11-18T00:00:00+00:00"},"db_calls":["get assignments/a_off8","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_off8__s1","transaction","get answers/a_off8__s1 tx","stream answerVersions answer_id=='a_off8__s1' version==1","row v_a_off8_1","tx.commit"],"docs_changed":{}}
+   ]
+  },
+  {
+   "name": "web_versions_and_lock",
+   "args_sha256": "49d45f67c5c12eb14fb14346076c401f368c622f6e02c6d6f892f49b706613f4",
+   "expected": [
+    {"error":{"status":409,"code":"CONCURRENT_MODIFICATION","message":"다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx"],"docs_changed":{}},
+    {"error":{"status":409,"code":"CONCURRENT_MODIFICATION","message":"다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx"],"docs_changed":{}},
+    {"error":{"status":409,"code":"CONCURRENT_MODIFICATION","message":"다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx"],"docs_changed":{}},
+    {"error":{"status":409,"code":"CONCURRENT_MODIFICATION","message":"다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_web__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx","tx.set answerVersions/u0001","tx.set answers/a_web__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"a_web__s1","assignment_id":"a_web","version":1,"body":"초안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_web__s1": {"id":"a_web__s1","assignment_id":"a_web","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_web__s1","version":2,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx","tx.set answerVersions/u0002","tx.set answers/a_web__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0002": {"id":"u0002","answer_id":"a_web__s1","assignment_id":"a_web","version":2,"body":"초안 수정","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_web__s1": {"id":"a_web__s1","assignment_id":"a_web","student_id":"s1","current_version":2,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_web__s1","version":3,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx","tx.set answerVersions/u0003","tx.create auditLogs/u0004","tx.set answers/a_web__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0003": {"id":"u0003","answer_id":"a_web__s1","assignment_id":"a_web","version":3,"body":"최종 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_web__s1": {"id":"a_web__s1","assignment_id":"a_web","student_id":"s1","current_version":3,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0004": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_web__s1","details":{"version":3},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"result":{"answer_id":"a_web__s1","version":3,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx","stream answerVersions answer_id=='a_web__s1' version==3","row u0003","tx.commit"],"docs_changed":{}},
+    {"error":{"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx","stream answerVersions answer_id=='a_web__s1' version==3","row u0003"],"docs_changed":{}},
+    {"error":{"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx","stream answerVersions answer_id=='a_web__s1' version==3","row u0003"],"docs_changed":{}},
+    {"error":{"status":409,"code":"CONCURRENT_MODIFICATION","message":"다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요."},"db_calls":["get assignments/a_web","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web__s1","transaction","get answers/a_web__s1 tx"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_web2__s1","version":4,"status":"resubmission_complete","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_web2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web2__s1","transaction","get answers/a_web2__s1 tx","tx.set answerVersions/u0005","tx.create auditLogs/u0006","tx.set answers/a_web2__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0005": {"id":"u0005","answer_id":"a_web2__s1","assignment_id":"a_web2","version":4,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_web2__s1": {"id":"a_web2__s1","assignment_id":"a_web2","student_id":"s1","current_version":4,"submission_status":"resubmission_complete","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0006": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_web2__s1","details":{"version":4},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"result":{"answer_id":"a_web2__s1","version":4,"status":"resubmission_complete","saved_at":"2026-11-20T01:00:00+00:00"},"db_calls":["get assignments/a_web2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web2__s1","transaction","get answers/a_web2__s1 tx","stream answerVersions answer_id=='a_web2__s1' version==4","row u0005","tx.commit"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_web3__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_web3","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web3__s1","transaction","get answers/a_web3__s1 tx","tx.set answerVersions/u0007","tx.create auditLogs/u0008","tx.set answers/a_web3__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0007": {"id":"u0007","answer_id":"a_web3__s1","assignment_id":"a_web3","version":1,"body":"구조화","structured_answer":{"k":1},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_web3__s1": {"id":"a_web3__s1","assignment_id":"a_web3","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0008": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_web3__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"result":{"answer_id":"a_web3__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},"db_calls":["get assignments/a_web3","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web3__s1","transaction","get answers/a_web3__s1 tx","stream answerVersions answer_id=='a_web3__s1' version==1","row u0007","tx.commit"],"docs_changed":{}},
+    {"error":{"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다."},"db_calls":["get assignments/a_web3","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web3__s1","transaction","get answers/a_web3__s1 tx","stream answerVersions answer_id=='a_web3__s1' version==1","row u0007"],"docs_changed":{}},
+    {"error":{"status":409,"code":"ALREADY_SUBMITTED","message":"제출된 답안은 수정할 수 없습니다."},"db_calls":["get assignments/a_web3","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_web3__s1","transaction","get answers/a_web3__s1 tx","stream answerVersions answer_id=='a_web3__s1' version==1","row u0007"],"docs_changed":{}}
+   ]
+  },
+  {
+   "name": "grading_by_question_type",
+   "args_sha256": "bd561f8145329062ce4457f16e38fbbd593863564d05496dfca18d1c20857c53",
+   "expected": [
+    {
+     "result": {"answer_id":"g_tf__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_tf","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_tf__s1","transaction","get answers/g_tf__s1 tx","tx.set answerVersions/u0001","tx.set gradingResults/u0002","tx.create auditLogs/u0003","tx.set answers/g_tf__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"g_tf__s1","assignment_id":"g_tf","version":1,"body":"참 (True)","structured_answer":{"selected":true},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_tf__s1": {"id":"g_tf__s1","assignment_id":"g_tf","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0003": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_tf__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0002": {"id":"u0002","answer_version_id":"u0001","answer_id":"g_tf__s1","grader_id":null,"scores":{},"total_score":2,"feedback":"자동 채점 결과: 정답입니다. (2/2점)","confirmed":false,"public":false,"auto_graded":true,"grading_details":{"question_type":"true_false","is_correct":true,"student_answer":true,"correct_answer":true},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"g_tf_body__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_tf_body","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_tf_body__s1","transaction","get answers/g_tf_body__s1 tx","tx.set answerVersions/u0004","tx.set gradingResults/u0005","tx.create auditLogs/u0006","tx.set answers/g_tf_body__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0004": {"id":"u0004","answer_id":"g_tf_body__s1","assignment_id":"g_tf_body","version":1,"body":"거짓","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_tf_body__s1": {"id":"g_tf_body__s1","assignment_id":"g_tf_body","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0006": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_tf_body__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0005": {
+       "id": "u0005",
+       "answer_version_id": "u0004",
+       "answer_id": "g_tf_body__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 0,
+       "feedback": "자동 채점 결과: 오답입니다. (0/2점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"true_false","is_correct":false,"student_answer":false,"correct_answer":true},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_mc__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_mc","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_mc__s1","transaction","get answers/g_mc__s1 tx","tx.set answerVersions/u0007","tx.set gradingResults/u0008","tx.create auditLogs/u0009","tx.set answers/g_mc__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0007": {"id":"u0007","answer_id":"g_mc__s1","assignment_id":"g_mc","version":1,"body":"정답 보기","structured_answer":{"selected_option_id":"o1"},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_mc__s1": {"id":"g_mc__s1","assignment_id":"g_mc","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0009": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_mc__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0008": {
+       "id": "u0008",
+       "answer_version_id": "u0007",
+       "answer_id": "g_mc__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 6,
+       "feedback": "자동 채점 결과: 정답입니다. (6/6점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"multiple_choice","is_correct":true,"selected_option_id":"o1","correct_option_id":"o1"},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_mc_wrong__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_mc_wrong","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_mc_wrong__s1","transaction","get answers/g_mc_wrong__s1 tx","tx.set answerVersions/u0010","tx.set gradingResults/u0011","tx.create auditLogs/u0012","tx.set answers/g_mc_wrong__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0010": {"id":"u0010","answer_id":"g_mc_wrong__s1","assignment_id":"g_mc_wrong","version":1,"body":"오답 보기","structured_answer":{"selected_option_id":"o2"},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_mc_wrong__s1": {"id":"g_mc_wrong__s1","assignment_id":"g_mc_wrong","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0012": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_mc_wrong__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0011": {
+       "id": "u0011",
+       "answer_version_id": "u0010",
+       "answer_id": "g_mc_wrong__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 0,
+       "feedback": "자동 채점 결과: 오답입니다. (0/6점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"multiple_choice","is_correct":false,"selected_option_id":"o2","correct_option_id":"o1"},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_mc_draft__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_mc_draft","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_mc_draft__s1","transaction","get answers/g_mc_draft__s1 tx","tx.set answerVersions/u0013","tx.set answers/g_mc_draft__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0013": {"id":"u0013","answer_id":"g_mc_draft__s1","assignment_id":"g_mc_draft","version":1,"body":"정답 보기","structured_answer":{"selected_option_id":"o1"},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_mc_draft__s1": {"id":"g_mc_draft__s1","assignment_id":"g_mc_draft","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"g_mc_rubric__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_mc_rubric","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_mc_rubric__s1","transaction","get answers/g_mc_rubric__s1 tx","tx.set answerVersions/u0014","tx.set gradingResults/u0015","tx.create auditLogs/u0016","tx.set answers/g_mc_rubric__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0014": {"id":"u0014","answer_id":"g_mc_rubric__s1","assignment_id":"g_mc_rubric","version":1,"body":"정답 보기","structured_answer":{"selected_option_id":"o1"},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_mc_rubric__s1": {"id":"g_mc_rubric__s1","assignment_id":"g_mc_rubric","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0016": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_mc_rubric__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0015": {
+       "id": "u0015",
+       "answer_version_id": "u0014",
+       "answer_id": "g_mc_rubric__s1",
+       "grader_id": null,
+       "scores": {"r1":6},
+       "total_score": 6,
+       "feedback": "자동 채점 결과: 정답입니다. (6/6점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"multiple_choice","is_correct":true,"selected_option_id":"o1","correct_option_id":"o1"},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_ord__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_ord","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_ord__s1","transaction","get answers/g_ord__s1 tx","tx.set answerVersions/u0017","tx.set gradingResults/u0018","tx.create auditLogs/u0019","tx.set answers/g_ord__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0017": {"id":"u0017","answer_id":"g_ord__s1","assignment_id":"g_ord","version":1,"body":"씨앗 ➔ 싹 ➔ 꽃","structured_answer":{"ordered_ids":["i1","i2","i3"]},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_ord__s1": {"id":"g_ord__s1","assignment_id":"g_ord","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0019": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_ord__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0018": {
+       "id": "u0018",
+       "answer_version_id": "u0017",
+       "answer_id": "g_ord__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 8,
+       "feedback": "자동 채점 결과: 순서가 일치합니다. (8/8점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"ordering","is_correct":true,"student_order":["i1","i2","i3"],"expected_order":["i1","i2","i3"]},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_ord_wrong__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_ord_wrong","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_ord_wrong__s1","transaction","get answers/g_ord_wrong__s1 tx","tx.set answerVersions/u0020","tx.set gradingResults/u0021","tx.create auditLogs/u0022","tx.set answers/g_ord_wrong__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0020": {"id":"u0020","answer_id":"g_ord_wrong__s1","assignment_id":"g_ord_wrong","version":1,"body":"싹 ➔ 씨앗 ➔ 꽃","structured_answer":{"ordered_ids":["i2","i1","i3"]},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_ord_wrong__s1": {"id":"g_ord_wrong__s1","assignment_id":"g_ord_wrong","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0022": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_ord_wrong__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0021": {
+       "id": "u0021",
+       "answer_version_id": "u0020",
+       "answer_id": "g_ord_wrong__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 0,
+       "feedback": "자동 채점 결과: 순서가 일치하지 않습니다. (0/8점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"ordering","is_correct":false,"student_order":["i2","i1","i3"],"expected_order":["i1","i2","i3"]},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_sa__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_sa","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_sa__s1","transaction","get answers/g_sa__s1 tx","tx.set answerVersions/u0023","tx.set gradingResults/u0024","tx.create auditLogs/u0025","tx.set answers/g_sa__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0023": {"id":"u0023","answer_id":"g_sa__s1","assignment_id":"g_sa","version":1,"body":"광합성","structured_answer":{"text":"광합성"},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_sa__s1": {"id":"g_sa__s1","assignment_id":"g_sa","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0025": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_sa__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0024": {
+       "id": "u0024",
+       "answer_version_id": "u0023",
+       "answer_id": "g_sa__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 4,
+       "feedback": "자동 채점: 일치 확인 (4/4점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"short_answer","is_correct":true,"student_answer":"광합성","canonical_answer":"광합성","review_needed":false},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_sa_wrong__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_sa_wrong","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_sa_wrong__s1","transaction","get answers/g_sa_wrong__s1 tx","tx.set answerVersions/u0026","tx.set gradingResults/u0027","tx.create auditLogs/u0028","tx.set answers/g_sa_wrong__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0026": {"id":"u0026","answer_id":"g_sa_wrong__s1","assignment_id":"g_sa_wrong","version":1,"body":"모름","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_sa_wrong__s1": {"id":"g_sa_wrong__s1","assignment_id":"g_sa_wrong","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0028": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_sa_wrong__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0027": {
+       "id": "u0027",
+       "answer_version_id": "u0026",
+       "answer_id": "g_sa_wrong__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 0,
+       "feedback": "자동 채점: 기준 답안 불일치 (교사 확인 대기, 현재 0/4점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"short_answer","is_correct":false,"student_answer":"모름","canonical_answer":"광합성","review_needed":true},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_fib__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_fib","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_fib__s1","transaction","get answers/g_fib__s1 tx","tx.set answerVersions/u0029","tx.set gradingResults/u0030","tx.create auditLogs/u0031","tx.set answers/g_fib__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0029": {"id":"u0029","answer_id":"g_fib__s1","assignment_id":"g_fib","version":1,"body":"(b1: 이산화탄소), (b2: 질소)","structured_answer":{"blanks":{"b1":"이산화탄소","b2":"질소"}},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_fib__s1": {"id":"g_fib__s1","assignment_id":"g_fib","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0031": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_fib__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0030": {
+       "id": "u0030",
+       "answer_version_id": "u0029",
+       "answer_id": "g_fib__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 2,
+       "feedback": "자동 채점 결과: 빈칸 채점 2/5점",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"fill_in_blank","is_correct":false,"total_score":2,"blank_results":{"b1":{"expected":"이산화탄소","student":"이산화탄소","matched":true,"awarded":2,"max":2},"b2":{"expected":"산소","student":"질소","matched":false,"awarded":0,"max":3}}},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_match__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_match","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_match__s1","transaction","get answers/g_match__s1 tx","tx.set answerVersions/u0032","tx.set gradingResults/u0033","tx.create auditLogs/u0034","tx.set answers/g_match__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0032": {"id":"u0032","answer_id":"g_match__s1","assignment_id":"g_match","version":1,"body":"사자 ➔ 육지\n고래 ➔ 바다","structured_answer":{"pairs":[{"left_id":"L1","right_id":"R1"},{"left_id":"L2","right_id":"R2"}]},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_match__s1": {"id":"g_match__s1","assignment_id":"g_match","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0034": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_match__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0033": {
+       "id": "u0033",
+       "answer_version_id": "u0032",
+       "answer_id": "g_match__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 6,
+       "feedback": "자동 채점 결과: 2/2개 일치 (6/6점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"matching","is_correct":true,"matched_count":2,"total_pairs":2,"pair_results":{"L1":{"expected":"R1","actual":"R1","correct":true},"L2":{"expected":"R2","actual":"R2","correct":true}}},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_match_part__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_match_part","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_match_part__s1","transaction","get answers/g_match_part__s1 tx","tx.set answerVersions/u0035","tx.set gradingResults/u0036","tx.create auditLogs/u0037","tx.set answers/g_match_part__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0035": {"id":"u0035","answer_id":"g_match_part__s1","assignment_id":"g_match_part","version":1,"body":"사자 ➔ 육지\n고래 ➔ 육지","structured_answer":{"pairs":[{"left_id":"L1","right_id":"R1"},{"left_id":"L2","right_id":"R1"}]},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_match_part__s1": {"id":"g_match_part__s1","assignment_id":"g_match_part","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0037": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_match_part__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0036": {
+       "id": "u0036",
+       "answer_version_id": "u0035",
+       "answer_id": "g_match_part__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 3,
+       "feedback": "자동 채점 결과: 1/2개 일치 (3/6점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"matching","is_correct":false,"matched_count":1,"total_pairs":2,"pair_results":{"L1":{"expected":"R1","actual":"R1","correct":true},"L2":{"expected":"R2","actual":"R1","correct":false}}},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_essay__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_essay","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_essay__s1","transaction","get answers/g_essay__s1 tx","tx.set answerVersions/u0038","tx.create auditLogs/u0039","tx.set answers/g_essay__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0038": {"id":"u0038","answer_id":"g_essay__s1","assignment_id":"g_essay","version":1,"body":"서술형 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_essay__s1": {"id":"g_essay__s1","assignment_id":"g_essay","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0039": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_essay__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"g_essay_rubric__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_essay_rubric","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_essay_rubric__s1","transaction","get answers/g_essay_rubric__s1 tx","tx.set answerVersions/u0040","tx.create auditLogs/u0041","tx.set answers/g_essay_rubric__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0040": {"id":"u0040","answer_id":"g_essay_rubric__s1","assignment_id":"g_essay_rubric","version":1,"body":"서술형 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_essay_rubric__s1": {"id":"g_essay_rubric__s1","assignment_id":"g_essay_rubric","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0041": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_essay_rubric__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"g_noconfig__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_noconfig","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_noconfig__s1","transaction","get answers/g_noconfig__s1 tx","tx.set answerVersions/u0042","tx.set gradingResults/u0043","tx.create auditLogs/u0044","tx.set answers/g_noconfig__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0042": {"id":"u0042","answer_id":"g_noconfig__s1","assignment_id":"g_noconfig","version":1,"body":"답","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_noconfig__s1": {"id":"g_noconfig__s1","assignment_id":"g_noconfig","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0044": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_noconfig__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0043": {"id":"u0043","answer_version_id":"u0042","answer_id":"g_noconfig__s1","grader_id":null,"scores":{},"total_score":0,"feedback":"","confirmed":false,"public":false,"auto_graded":true,"grading_details":{},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"g_notype__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_notype","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_notype__s1","transaction","get answers/g_notype__s1 tx","tx.set answerVersions/u0045","tx.create auditLogs/u0046","tx.set answers/g_notype__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0045": {"id":"u0045","answer_id":"g_notype__s1","assignment_id":"g_notype","version":1,"body":"답","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_notype__s1": {"id":"g_notype__s1","assignment_id":"g_notype","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0046": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_notype__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"g_noid__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_noid","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_noid__s1","transaction","get answers/g_noid__s1 tx","tx.set answerVersions/u0047","tx.set gradingResults/u0048","tx.create auditLogs/u0049","tx.set answers/g_noid__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0047": {"id":"u0047","answer_id":"g_noid__s1","assignment_id":"g_noid","version":1,"body":"정답 보기","structured_answer":{"selected_option_id":"o1"},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_noid__s1": {"id":"g_noid__s1","assignment_id":"g_noid","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"grading","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0049": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_noid__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "gradingResults/u0048": {
+       "id": "u0048",
+       "answer_version_id": "u0047",
+       "answer_id": "g_noid__s1",
+       "grader_id": null,
+       "scores": {},
+       "total_score": 6,
+       "feedback": "자동 채점 결과: 정답입니다. (6/6점)",
+       "confirmed": false,
+       "public": false,
+       "auto_graded": true,
+       "grading_details": {"question_type":"multiple_choice","is_correct":true,"selected_option_id":"o1","correct_option_id":"o1"},
+       "created_at": {"$datetime":"2026-11-20T01:00:00+00:00"},
+       "updated_at": {"$datetime":"2026-11-20T01:00:00+00:00"}
+      }
+     }
+    },
+    {
+     "result": {"answer_id":"g_empty_snapshot__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/g_empty_snapshot","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/g_empty_snapshot__s1","transaction","get answers/g_empty_snapshot__s1 tx","tx.set answerVersions/u0050","tx.create auditLogs/u0051","tx.set answers/g_empty_snapshot__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0050": {"id":"u0050","answer_id":"g_empty_snapshot__s1","assignment_id":"g_empty_snapshot","version":1,"body":"답","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/g_empty_snapshot__s1": {"id":"g_empty_snapshot__s1","assignment_id":"g_empty_snapshot","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0051": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"g_empty_snapshot__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    }
+   ]
+  },
+  {
+   "name": "media_attachment",
+   "args_sha256": "f315b7a9c69f9dec8f54d0b0efa042474337a860756077032b991f96e5f9285f",
+   "expected": [
+    {
+     "result": {"answer_id":"a_media__s1","version":1,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx","tx.set answerVersions/u0001","tx.set answers/a_media__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0001": {"id":"u0001","answer_id":"a_media__s1","assignment_id":"a_media","version":1,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media__s1": {"id":"a_media__s1","assignment_id":"a_media","student_id":"s1","current_version":1,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_media__s1","version":2,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx","tx.set answerVersions/u0002","tx.set answers/a_media__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0002": {"id":"u0002","answer_id":"a_media__s1","assignment_id":"a_media","version":2,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media__s1": {"id":"a_media__s1","assignment_id":"a_media","student_id":"s1","current_version":2,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_media__s1","version":3,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx","tx.set answerVersions/u0003","tx.set answers/a_media__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0003": {"id":"u0003","answer_id":"a_media__s1","assignment_id":"a_media","version":3,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media__s1": {"id":"a_media__s1","assignment_id":"a_media","student_id":"s1","current_version":3,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_media__s1","version":4,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx","tx.set answerVersions/u0004","tx.set answers/a_media__s1 merge","tx.commit"],
+     "docs_changed": {
+      "answerVersions/u0004": {"id":"u0004","answer_id":"a_media__s1","assignment_id":"a_media","version":4,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media__s1": {"id":"a_media__s1","assignment_id":"a_media","student_id":"s1","current_version":4,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {"error":{"status":409,"code":"CONCURRENT_MODIFICATION","message":"다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요."},"db_calls":["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx"],"docs_changed":{}},
+    {
+     "result": {"answer_id":"a_media__s1","version":5,"status":"draft","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": [
+      "get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx",
+      "tx.set answerVersions/u0005","tx.set answers/a_media__s1 merge","tx.commit","get answerMedia/m_missing",
+      "get answerMedia/m_other_student","get answerMedia/m_other_assignment","get answerMedia/m_linked",
+      "set answerVersionMedia/u0005__m_linked","get answerMedia/m_ok","set answerVersionMedia/u0005__m_ok",
+      "update answerMedia/m_ok"
+     ],
+     "docs_changed": {
+      "answerMedia/m_ok": {"student_id":"s1","assignment_id":"a_media","answer_version_id":"u0005"},
+      "answerVersionMedia/u0005__m_linked": {"version_id":"u0005","media_id":"m_linked"},
+      "answerVersionMedia/u0005__m_ok": {"version_id":"u0005","media_id":"m_ok"},
+      "answerVersions/u0005": {"id":"u0005","answer_id":"a_media__s1","assignment_id":"a_media","version":5,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":null,"input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media__s1": {"id":"a_media__s1","assignment_id":"a_media","student_id":"s1","current_version":5,"submission_status":"draft","grading_status":"ungraded","submitted_at":null,"updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_media__s1","version":6,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx","tx.set answerVersions/u0006","tx.create auditLogs/u0007","tx.set answers/a_media__s1 merge","tx.commit","get answerMedia/m_ok2","set answerVersionMedia/u0006__m_ok2","update answerMedia/m_ok2"],
+     "docs_changed": {
+      "answerMedia/m_ok2": {"student_id":"s1","assignment_id":"a_media","answer_version_id":"u0006"},
+      "answerVersionMedia/u0006__m_ok2": {"version_id":"u0006","media_id":"m_ok2"},
+      "answerVersions/u0006": {"id":"u0006","answer_id":"a_media__s1","assignment_id":"a_media","version":6,"body":"학생 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_web","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media__s1": {"id":"a_media__s1","assignment_id":"a_media","student_id":"s1","current_version":6,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "auditLogs/u0007": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_media__s1","details":{"version":6},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_media__s1","version":6,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00"},
+     "db_calls": ["get assignments/a_media","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media__s1","transaction","get answers/a_media__s1 tx","stream answerVersions answer_id=='a_media__s1' version==6","row u0006","tx.commit","get answerMedia/m_ok2","set answerVersionMedia/None__m_ok2"],
+     "docs_changed": {"answerVersionMedia/None__m_ok2":{"version_id":null,"media_id":"m_ok2"}}
+    },
+    {
+     "result": {"answer_id":"a_media_2__s1","version":1,"status":"submitted","saved_at":"2026-11-20T01:00:00+00:00","receipt":{"receipt_for":"op_m1","ms":1795136400000}},
+     "db_calls": [
+      "get assignments/a_media_2","get students/s1","get classMemberships/c1__s1","get classes/c1",
+      "get assignmentExceptions/a_media_2__s1","transaction","get offlineSubmissionOperations/dev1__op_m1 tx",
+      "get offlineDevices/dev1 tx","get answers/a_media_2__s1 tx","tx.set answerVersions/u0008",
+      "tx.create auditLogs/u0009","tx.set answers/a_media_2__s1 merge",
+      "tx.create offlineSubmissionOperations/dev1__op_m1","tx.commit","get answerMedia/m_ok3",
+      "set answerVersionMedia/u0008__m_ok3","update answerMedia/m_ok3"
+     ],
+     "docs_changed": {
+      "answerMedia/m_ok3": {"student_id":"s1","assignment_id":"a_media_2","answer_version_id":"u0008"},
+      "answerVersionMedia/u0008__m_ok3": {"version_id":"u0008","media_id":"m_ok3"},
+      "answerVersions/u0008": {"id":"u0008","answer_id":"a_media_2__s1","assignment_id":"a_media_2","version":1,"body":"기기 답안","structured_answer":{},"saved_at":"2026-11-20T01:00:00+00:00","submitted_at":"2026-11-20T01:00:00+00:00","input_mode":"student_offline","recorder_id":"s1","transcribed_at":"2026-11-20T01:00:00+00:00"},
+      "answers/a_media_2__s1": {"id":"a_media_2__s1","assignment_id":"a_media_2","student_id":"s1","current_version":1,"submission_status":"submitted","grading_status":"ungraded","submitted_at":"2026-11-20T01:00:00+00:00","updated_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"},"offline_submitted_at":"2026-11-14T12:00:00+00:00","offline_arrived_late":false},
+      "auditLogs/u0009": {"actor_id":"s1","action":"submit","target_type":"answer","target_id":"a_media_2__s1","details":{"version":1},"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}},
+      "offlineSubmissionOperations/dev1__op_m1": {"payload_hash":"h1","receipt":{"receipt_for":"op_m1","ms":1795136400000},"answer_id":"a_media_2__s1","version":1,"created_at":{"$datetime":"2026-11-20T01:00:00+00:00"}}
+     }
+    },
+    {
+     "result": {"answer_id":"a_media_2__s1","version":1,"status":"submitted","receipt":{"receipt_for":"op_m1","ms":1795136400000}},
+     "db_calls": ["get assignments/a_media_2","get students/s1","get classMemberships/c1__s1","get classes/c1","get assignmentExceptions/a_media_2__s1","transaction","get offlineSubmissionOperations/dev1__op_m1 tx","tx.commit","get answerMedia/m_replay","set answerVersionMedia/None__m_replay","update answerMedia/m_replay"],
+     "docs_changed": {"answerMedia/m_replay":{"student_id":"s1","assignment_id":"a_media_2","answer_version_id":null},"answerVersionMedia/None__m_replay":{"version_id":null,"media_id":"m_replay"}}
+    }
+   ]
+  }
+ ]
+}

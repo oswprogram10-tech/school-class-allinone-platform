@@ -192,114 +192,7 @@ def relay(handler, runtime, authorize):
     is_sse_req = "text/event-stream" in handler.headers.get("Accept", "").lower()
 
     if desc is not None and desc.runtime_type == "static":
-        try:
-            check_transport_allowed(desc, key, is_ws=is_ws_req, is_sse=is_sse_req)
-            if handler.command not in {"GET", "HEAD"}:
-                raise RuntimeErrorResponse("지원하지 않는 요청입니다.", 405)
-            original_headers = handler.headers
-            try:
-                if asset: handler.headers = asset[1]
-                role = authorize(key)
-            finally:
-                handler.headers = original_headers
-            if is_teacher_only_path(key, path, desc) and role != "teacher":
-                raise RuntimeErrorResponse("교사 전용 경로에는 학생이 접근할 수 없습니다.", 403)
-            if role != "teacher":
-                allowed_roles = desc.permissions.get("allowed_roles", ["teacher", "student"])
-                if role not in allowed_roles:
-                    raise RuntimeErrorResponse("이 게임 모듈에 접근할 권한이 없습니다.", 403)
-            establish_teacher_session = role == 'teacher' and handler.local_teacher() and not runtime.states[key]['scope']
-            rel = path.split("?", 1)[0].lstrip("/")
-            if not rel or rel.endswith("/"):
-                rel = (rel + (desc.entry_file or "index.html")).lstrip("/")
-            rel_parts = [p for p in rel.replace("\\", "/").split("/") if p]
-            if any(p.startswith(".") or p in PROHIBITED_STATIC_NAMES for p in rel_parts):
-                raise RuntimeErrorResponse("접근이 금지된 모듈 파일입니다.", 403)
-            module_dir = desc.module_dir
-            if not module_dir or not Path(module_dir).is_dir():
-                raise RuntimeErrorResponse("모듈 디렉터리를 찾을 수 없습니다.", 404)
-            module_dir_path = Path(module_dir)
-            if module_dir_path.is_symlink():
-                raise RuntimeErrorResponse("심볼릭 링크 경로는 허용하지 않습니다.", 403)
-            raw_target = module_dir_path / rel
-            cur = raw_target
-            while cur != module_dir_path and cur != cur.parent:
-                if cur.is_symlink():
-                    raise RuntimeErrorResponse("심볼릭 링크 파일 접근은 허용하지 않습니다.", 403)
-                cur = cur.parent
-            resolved_root = module_dir_path.resolve()
-            target_file = raw_target.resolve()
-            try:
-                target_file.relative_to(resolved_root)
-            except ValueError:
-                raise RuntimeErrorResponse("잘못된 파일 경로입니다.", 403)
-            if not target_file.is_file():
-                raise RuntimeErrorResponse("에셋을 찾을 수 없습니다.", 404)
-            ext = target_file.suffix.lower()
-            allowed_exts = {
-                '.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg',
-                '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg',
-                '.woff', '.woff2', '.ttf', '.glb', '.gltf', '.map'
-            }
-            if ext not in allowed_exts:
-                raise RuntimeErrorResponse("허용되지 않은 파일 형식입니다.", 403)
-            content_type = mimetypes.guess_type(str(target_file))[0] or 'application/octet-stream'
-            if ext in {'.html', '.js', '.css', '.json'}:
-                content_type += '; charset=utf-8'
-
-            handler._game_response_started = True
-            handler.send_response(200)
-            if establish_teacher_session:
-                handler.set_session('teacher')
-            handler.send_header("Content-Type", content_type)
-            handler.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'")
-            handler.send_header("X-Content-Type-Options", "nosniff")
-            handler.send_header("Cross-Origin-Resource-Policy", "cross-origin")
-            handler.send_header("Access-Control-Allow-Origin", "null")
-            handler.send_header("Cache-Control", "private, no-store")
-            handler.send_header("Vary", "Origin")
-            handler.send_header("Referrer-Policy", "no-referrer")
-            handler.send_header("Connection", "close")
-            handler.close_connection = True
-
-            data = target_file.read_bytes()
-            if ext == '.html' and handler.command != "HEAD":
-                public_origin = runtime.public_origin() if hasattr(runtime, 'public_origin') else None
-                config = json.dumps(public_origin).replace('<', '\\u003c')
-                script = '<script>window.ClassroomGamePublicOrigin=' + config + '; </script>'
-                if not desc.storage.get("persists_data", False):
-                    # Static modules run in an opaque-origin sandbox. Supply a frame-local,
-                    # non-persistent Storage-compatible shim so games using localStorage
-                    # continue to work without granting same-origin access or retaining data.
-                    script += ('<script>(function(){const values=new Map();const storage={'
-                               'getItem:k=>values.has(String(k))?values.get(String(k)):null,'
-                               'setItem:(k,v)=>values.set(String(k),String(v)),'
-                               'removeItem:k=>values.delete(String(k)),clear:()=>values.clear(),'
-                               'key:i=>Array.from(values.keys())[i]??null};'
-                               'Object.defineProperty(storage,"length",{get:()=>values.size});'
-                               'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
-                               '})();</script>')
-
-                script = script.encode('utf-8')
-                data = data.replace(b"<head>", b"<head>" + script, 1)
-
-            if ext == '.html' and handler.command != 'HEAD':
-                token = static_capability(handler, runtime, key)
-                prefix = '/play/' + key + '/__assets/' + token + '/'
-                # Relative assets/imports keep this capability prefix as their base.
-                data = re.sub(rb'((?:src|href)=["\'])(?!https?:|data:|blob:|//|#)([^"\']+)',
-                    lambda m: m[1] + (prefix + m[2].decode('utf-8').removeprefix('./').lstrip('/')).encode('utf-8'), data)
-            handler.send_header("Content-Length", str(len(data)))
-            handler.end_headers()
-            if handler.command != "HEAD":
-                handler.wfile.write(data)
-            return True
-        except RuntimeErrorResponse as error:
-            if not getattr(handler, "_game_response_started", False):
-                handler.json_response(error.status, {"error": str(error)})
-            return True
-        finally:
-            RELAY_SLOTS.release()
+        return _relay_static_asset(handler, runtime, authorize, key, path, desc, asset, is_ws_req, is_sse_req)
 
     # Hold the lifecycle lock through authorization + opening the upstream connection.
     # Do not hold it across a long-lived WS/SSE session.
@@ -321,41 +214,7 @@ def relay(handler, runtime, authorize):
                 raise RuntimeErrorResponse("게임 서버가 중지되어 있습니다.", 503)
             raw_port = GAMES[key].port if key in GAMES else (desc.port if desc else None)
             port = validate_upstream_port(key, raw_port, registry)
-            headers = {k: v for k, v in handler.headers.items()
-                       if k.lower() not in STRIP_HEADERS
-                       and not k.lower().startswith("x-classroom-")}
-            if key == 'edu-runner-3d':
-                from http.cookies import SimpleCookie, CookieError
-                try:
-                    incoming = SimpleCookie(handler.headers.get('Cookie', ''))
-                    if 'tg_edu_session' in incoming:
-                        headers['Cookie'] = 'er_session=' + incoming['tg_edu_session'].coded_value
-                except CookieError:
-                    pass
-            headers["Host"] = handler.headers.get("Host", "")
-            headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path)
-            if key == "eduworld-3d":
-                # The existing authorization above has checked current class membership.
-                # Bind the individual actor into a short-lived, instance-specific claim.
-                from .game_access import actor
-                import base64, hashlib, hmac
-                user = actor(handler)
-                token = state.get("instance_token")
-                if not user or user.get("role") != role or not token or not state.get("scope"):
-                    raise RuntimeErrorResponse("EduWorld는 담당 학급 계정 입장이 필요합니다.", 403)
-                claim = {"game": key, "instance": state["instance"], "scope": state["scope"],
-                         "role": role, "actor_id": str(user["id"]),
-                         "display_name": str(user.get("display_name") or user.get("name") or role),
-                         "method": handler.command, "path": path, "expires": int(time.time()) + 30}
-                encoded = base64.urlsafe_b64encode(json.dumps(claim, separators=(",", ":")).encode()).decode().rstrip("=")
-                headers["X-Classroom-Proxy"] = encoded + "." + hmac.new(token.encode(), encoded.encode(), hashlib.sha256).hexdigest()
-            headers["X-Classroom-Role"] = role
-            if state.get("scope") and isinstance(state["scope"], dict) and state["scope"].get("class_id"):
-                headers["X-Classroom-Scope-Class"] = state["scope"]["class_id"]
-            if state.get("instance_token"):
-                headers["X-Classroom-Internal-Token"] = state["instance_token"]
-            if handler.headers.get("Origin"):
-                headers["Origin"] = handler.headers["Origin"]
+            headers = _upstream_request_headers(handler, runtime, key, path, role, state)
             is_ws = is_ws_req
             if is_ws:
                 if handler.command != "GET":
@@ -420,26 +279,7 @@ def relay(handler, runtime, authorize):
         for name, value in response.getheaders():
             if name.lower() not in HOP | {"content-length", "set-cookie", "access-control-allow-origin"}:
                 handler.send_header(name, value)
-        if key == 'edu-runner-3d':
-            from http.cookies import SimpleCookie, CookieError
-            for name, value in response.getheaders():
-                if name.lower() != 'set-cookie':
-                    continue
-                try:
-                    native = SimpleCookie(value)
-                    if 'er_session' not in native:
-                        continue
-                    item = native['er_session']
-                    scoped = SimpleCookie()
-                    scoped['tg_edu_session'] = item.value
-                    scoped['tg_edu_session']['path'] = '/play/edu-runner-3d/'
-                    scoped['tg_edu_session']['httponly'] = True
-                    scoped['tg_edu_session']['samesite'] = 'Lax'
-                    if runtime.protocol() == 'https': scoped['tg_edu_session']['secure'] = True
-                    if item['max-age']: scoped['tg_edu_session']['max-age'] = item['max-age']
-                    handler.send_header('Set-Cookie', scoped['tg_edu_session'].OutputString())
-                except CookieError:
-                    pass
+        _forward_edu_runner_cookie(handler, runtime, key, response)
         handler.send_header("Connection", "close")
         handler.close_connection = True
         if html and handler.command != "HEAD":
@@ -490,4 +330,180 @@ def relay(handler, runtime, authorize):
         if "conn" in locals():
             conn.close()
     return True
+
+
+def _relay_static_asset(handler, runtime, authorize, key, path, desc, asset, is_ws_req, is_sse_req):
+    """Serve a static module file for relay and release the relay slot."""
+    try:
+        check_transport_allowed(desc, key, is_ws=is_ws_req, is_sse=is_sse_req)
+        if handler.command not in {"GET", "HEAD"}:
+            raise RuntimeErrorResponse("지원하지 않는 요청입니다.", 405)
+        original_headers = handler.headers
+        try:
+            if asset: handler.headers = asset[1]
+            role = authorize(key)
+        finally:
+            handler.headers = original_headers
+        if is_teacher_only_path(key, path, desc) and role != "teacher":
+            raise RuntimeErrorResponse("교사 전용 경로에는 학생이 접근할 수 없습니다.", 403)
+        if role != "teacher":
+            allowed_roles = desc.permissions.get("allowed_roles", ["teacher", "student"])
+            if role not in allowed_roles:
+                raise RuntimeErrorResponse("이 게임 모듈에 접근할 권한이 없습니다.", 403)
+        establish_teacher_session = role == 'teacher' and handler.local_teacher() and not runtime.states[key]['scope']
+        rel = path.split("?", 1)[0].lstrip("/")
+        if not rel or rel.endswith("/"):
+            rel = (rel + (desc.entry_file or "index.html")).lstrip("/")
+        rel_parts = [p for p in rel.replace("\\", "/").split("/") if p]
+        if any(p.startswith(".") or p in PROHIBITED_STATIC_NAMES for p in rel_parts):
+            raise RuntimeErrorResponse("접근이 금지된 모듈 파일입니다.", 403)
+        module_dir = desc.module_dir
+        if not module_dir or not Path(module_dir).is_dir():
+            raise RuntimeErrorResponse("모듈 디렉터리를 찾을 수 없습니다.", 404)
+        module_dir_path = Path(module_dir)
+        if module_dir_path.is_symlink():
+            raise RuntimeErrorResponse("심볼릭 링크 경로는 허용하지 않습니다.", 403)
+        raw_target = module_dir_path / rel
+        cur = raw_target
+        while cur != module_dir_path and cur != cur.parent:
+            if cur.is_symlink():
+                raise RuntimeErrorResponse("심볼릭 링크 파일 접근은 허용하지 않습니다.", 403)
+            cur = cur.parent
+        resolved_root = module_dir_path.resolve()
+        target_file = raw_target.resolve()
+        try:
+            target_file.relative_to(resolved_root)
+        except ValueError:
+            raise RuntimeErrorResponse("잘못된 파일 경로입니다.", 403)
+        if not target_file.is_file():
+            raise RuntimeErrorResponse("에셋을 찾을 수 없습니다.", 404)
+        ext = target_file.suffix.lower()
+        allowed_exts = {
+            '.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg',
+            '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg',
+            '.woff', '.woff2', '.ttf', '.glb', '.gltf', '.map'
+        }
+        if ext not in allowed_exts:
+            raise RuntimeErrorResponse("허용되지 않은 파일 형식입니다.", 403)
+        content_type = mimetypes.guess_type(str(target_file))[0] or 'application/octet-stream'
+        if ext in {'.html', '.js', '.css', '.json'}:
+            content_type += '; charset=utf-8'
+
+        handler._game_response_started = True
+        handler.send_response(200)
+        if establish_teacher_session:
+            handler.set_session('teacher')
+        handler.send_header("Content-Type", content_type)
+        handler.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'")
+        handler.send_header("X-Content-Type-Options", "nosniff")
+        handler.send_header("Cross-Origin-Resource-Policy", "cross-origin")
+        handler.send_header("Access-Control-Allow-Origin", "null")
+        handler.send_header("Cache-Control", "private, no-store")
+        handler.send_header("Vary", "Origin")
+        handler.send_header("Referrer-Policy", "no-referrer")
+        handler.send_header("Connection", "close")
+        handler.close_connection = True
+
+        data = target_file.read_bytes()
+        if ext == '.html' and handler.command != "HEAD":
+            public_origin = runtime.public_origin() if hasattr(runtime, 'public_origin') else None
+            config = json.dumps(public_origin).replace('<', '\\u003c')
+            script = '<script>window.ClassroomGamePublicOrigin=' + config + '; </script>'
+            if not desc.storage.get("persists_data", False):
+                # Static modules run in an opaque-origin sandbox. Supply a frame-local,
+                # non-persistent Storage-compatible shim so games using localStorage
+                # continue to work without granting same-origin access or retaining data.
+                script += ('<script>(function(){const values=new Map();const storage={'
+                           'getItem:k=>values.has(String(k))?values.get(String(k)):null,'
+                           'setItem:(k,v)=>values.set(String(k),String(v)),'
+                           'removeItem:k=>values.delete(String(k)),clear:()=>values.clear(),'
+                           'key:i=>Array.from(values.keys())[i]??null};'
+                           'Object.defineProperty(storage,"length",{get:()=>values.size});'
+                           'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
+                           '})();</script>')
+
+            script = script.encode('utf-8')
+            data = data.replace(b"<head>", b"<head>" + script, 1)
+
+        if ext == '.html' and handler.command != 'HEAD':
+            token = static_capability(handler, runtime, key)
+            prefix = '/play/' + key + '/__assets/' + token + '/'
+            # Relative assets/imports keep this capability prefix as their base.
+            data = re.sub(rb'((?:src|href)=["\'])(?!https?:|data:|blob:|//|#)([^"\']+)',
+                lambda m: m[1] + (prefix + m[2].decode('utf-8').removeprefix('./').lstrip('/')).encode('utf-8'), data)
+        handler.send_header("Content-Length", str(len(data)))
+        handler.end_headers()
+        if handler.command != "HEAD":
+            handler.wfile.write(data)
+        return True
+    except RuntimeErrorResponse as error:
+        if not getattr(handler, "_game_response_started", False):
+            handler.json_response(error.status, {"error": str(error)})
+        return True
+    finally:
+        RELAY_SLOTS.release()
+
+
+def _upstream_request_headers(handler, runtime, key, path, role, state):
+    """Build the headers relay sends to a process module upstream."""
+    headers = {k: v for k, v in handler.headers.items()
+               if k.lower() not in STRIP_HEADERS
+               and not k.lower().startswith("x-classroom-")}
+    if key == 'edu-runner-3d':
+        from http.cookies import SimpleCookie, CookieError
+        try:
+            incoming = SimpleCookie(handler.headers.get('Cookie', ''))
+            if 'tg_edu_session' in incoming:
+                headers['Cookie'] = 'er_session=' + incoming['tg_edu_session'].coded_value
+        except CookieError:
+            pass
+    headers["Host"] = handler.headers.get("Host", "")
+    headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path)
+    if key == "eduworld-3d":
+        # The existing authorization above has checked current class membership.
+        # Bind the individual actor into a short-lived, instance-specific claim.
+        from .game_access import actor
+        import base64, hashlib, hmac
+        user = actor(handler)
+        token = state.get("instance_token")
+        if not user or user.get("role") != role or not token or not state.get("scope"):
+            raise RuntimeErrorResponse("EduWorld는 담당 학급 계정 입장이 필요합니다.", 403)
+        claim = {"game": key, "instance": state["instance"], "scope": state["scope"],
+                 "role": role, "actor_id": str(user["id"]),
+                 "display_name": str(user.get("display_name") or user.get("name") or role),
+                 "method": handler.command, "path": path, "expires": int(time.time()) + 30}
+        encoded = base64.urlsafe_b64encode(json.dumps(claim, separators=(",", ":")).encode()).decode().rstrip("=")
+        headers["X-Classroom-Proxy"] = encoded + "." + hmac.new(token.encode(), encoded.encode(), hashlib.sha256).hexdigest()
+    headers["X-Classroom-Role"] = role
+    if state.get("scope") and isinstance(state["scope"], dict) and state["scope"].get("class_id"):
+        headers["X-Classroom-Scope-Class"] = state["scope"]["class_id"]
+    if state.get("instance_token"):
+        headers["X-Classroom-Internal-Token"] = state["instance_token"]
+    if handler.headers.get("Origin"):
+        headers["Origin"] = handler.headers["Origin"]
+    return headers
+
+
+def _forward_edu_runner_cookie(handler, runtime, key, response):
+    """Re-scope the edu-runner-3d session cookie from an upstream response."""
+    if key == 'edu-runner-3d':
+        from http.cookies import SimpleCookie, CookieError
+        for name, value in response.getheaders():
+            if name.lower() != 'set-cookie':
+                continue
+            try:
+                native = SimpleCookie(value)
+                if 'er_session' not in native:
+                    continue
+                item = native['er_session']
+                scoped = SimpleCookie()
+                scoped['tg_edu_session'] = item.value
+                scoped['tg_edu_session']['path'] = '/play/edu-runner-3d/'
+                scoped['tg_edu_session']['httponly'] = True
+                scoped['tg_edu_session']['samesite'] = 'Lax'
+                if runtime.protocol() == 'https': scoped['tg_edu_session']['secure'] = True
+                if item['max-age']: scoped['tg_edu_session']['max-age'] = item['max-age']
+                handler.send_header('Set-Cookie', scoped['tg_edu_session'].OutputString())
+            except CookieError:
+                pass
 

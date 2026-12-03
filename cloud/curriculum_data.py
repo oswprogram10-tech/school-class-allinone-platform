@@ -9,16 +9,11 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from .identity import IdentityError
+from .evaluation_common import _text
 
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
-
-
-def _text(value, label, limit, required=True):
-    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
-        raise IdentityError(f"{label}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    return value.strip()
 
 
 def _iso(value):
