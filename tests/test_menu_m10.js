@@ -11,6 +11,8 @@ const root = path.resolve(__dirname, '..');
 const nl = text => text.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
 const read = file => nl(fs.readFileSync(path.join(root, file), 'utf8'));
 const essay = read('학생용_프로그램/essay.js');
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreen = read('학생용_프로그램/essay-problem.js');
 const inquiry = read('교사용_프로그램/inquiry.js');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -90,7 +92,8 @@ function stripHarness({ cloud, value }) {
   const context = vm.createContext({ el, add: (p, ...n) => { p.append(...n); return p; }, button, isCloudMode: () => cloud, Array, RegExp, encodeURIComponent });
   context.navigateTo = async href => { gone.push(href); };
   vm.runInContext('let gameContentReturn = ' + JSON.stringify(value) + ';\n'
-    + between(essay, 'function gameContentReturnUrl(){', 'async function problemView(parent) {'), context);
+    // End marker: the pointer comment essay.js keeps where problemView() was; the function moved to essay-problem.js (plan 5-3).
+    + between(essay, 'function gameContentReturnUrl(){', "// problemView(parent), the teacher's problem authoring screen, lives in essay-problem.js"), context);
   return { context, gone };
 }
 
@@ -118,7 +121,7 @@ test('3. return strip: online and classroom addresses are built by the code, clo
   assert.equal(empty.children.length, 0);
   const odd = stripHarness({ cloud: true, value: { classId: '../x' } });
   assert.equal(odd.context.gameContentReturnUrl(), '/game-content-teacher.html');
-  assert.ok(essay.includes('drawGameContentReturnBanner(parent);\n  const drafts=await api'));
+  assert.ok(problemScreen.includes('drawGameContentReturnBanner(parent);\n  const drafts=await api'));
 });
 
 // ------------------------------------------------------------------ 4. game content screens

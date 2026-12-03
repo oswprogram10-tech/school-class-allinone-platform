@@ -1,0 +1,1121 @@
+{
+ "source": "e4b9cb3b:cloud/evaluation_materials.py",
+ "worlds": {
+  "days_absent": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists"
+   ],
+   "result": {
+    "can_execute": false,
+    "class_id": "c1",
+    "details": [],
+    "expired_items_count": 0,
+    "reason": "보존 기간이 올바르게 설정되지 않았습니다."
+   },
+   "spec": {
+    "base": {
+     "days": "absent"
+    },
+    "world": "single"
+   }
+  },
+  "days_negative": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists"
+   ],
+   "result": {
+    "can_execute": false,
+    "class_id": "c1",
+    "details": [],
+    "expired_items_count": 0,
+    "reason": "보존 기간이 올바르게 설정되지 않았습니다."
+   },
+   "spec": {
+    "base": {
+     "days": -5
+    },
+    "world": "single"
+   }
+  },
+  "days_zero": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists"
+   ],
+   "result": {
+    "can_execute": false,
+    "class_id": "c1",
+    "details": [],
+    "expired_items_count": 0,
+    "reason": "보존 기간이 올바르게 설정되지 않았습니다."
+   },
+   "spec": {
+    "base": {
+     "days": 0
+    },
+    "world": "single"
+   }
+  },
+  "distinct": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists",
+    "fs.stream assignments [class_id=='c1'] -> [a1]",
+    "fs.stream answerVersions [assignment_id=='a1'] -> [v1,v2,v3,v4,v5,v6,v7,v8,v9,v10]",
+    "fs.stream answers [assignment_id=='a1'] -> [ans1,ans2,ans3,ans4]",
+    "fs.stream answerVersions [answer_id=='ans1'] -> [v1,v2]",
+    "fs.stream answerVersions [answer_id=='ans2'] -> [v3]",
+    "fs.stream answerVersions [answer_id=='ans3'] -> [v4]",
+    "fs.stream answerVersions [answer_id=='ans4'] -> [v5,v6,v7,v8,v9,v10]",
+    {
+     "iterations": [
+      [
+       "fs.stream gradingResults [answer_version_id=='v1'] -> [g1]",
+       "fs.stream aiVirtualDeliberations [version_id=='v1'] -> [d1]"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v2'] -> [g2]",
+       "fs.stream aiVirtualDeliberations [version_id=='v2'] -> [d2]"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v3'] -> [g3]",
+       "fs.stream aiVirtualDeliberations [version_id=='v3'] -> [d3]"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v4'] -> [g4]",
+       "fs.stream aiVirtualDeliberations [version_id=='v4'] -> [d4]"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v5'] -> [g5]",
+       "fs.stream aiVirtualDeliberations [version_id=='v5'] -> []"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v6'] -> [g6]",
+       "fs.stream aiVirtualDeliberations [version_id=='v6'] -> []"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v7'] -> [g7]",
+       "fs.stream aiVirtualDeliberations [version_id=='v7'] -> []"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v8'] -> []",
+       "fs.stream aiVirtualDeliberations [version_id=='v8'] -> []"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v9'] -> []",
+       "fs.stream aiVirtualDeliberations [version_id=='v9'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [version_id=='v1'] -> [avm1]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v2'] -> [avm2]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v3'] -> [avm3]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v4'] -> [avm4]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v5'] -> [avm5]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v6'] -> [avm6]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v7'] -> [avm7]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v8'] -> [avm8]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v9'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [media_id=='ma'] -> [avm1]"
+      ],
+      [
+       "fs.stream answerVersionMedia [media_id=='mb'] -> [avm2]"
+      ],
+      [
+       "fs.stream answerVersionMedia [media_id=='mc'] -> [avm3,avm9]"
+      ]
+     ],
+     "loop": "for mid in expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [version_id=='v1'] -> [tr1]"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v2'] -> [tr2]"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v3'] -> [tr3]"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v4'] -> [tr4]"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v5'] -> []"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v6'] -> []"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v7'] -> []"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v8'] -> []"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v9'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [media_id=='ma'] -> [tr5]"
+      ],
+      [
+       "fs.stream answerTranscripts [media_id=='mb'] -> [tr6]"
+      ]
+     ],
+     "loop": "for mid in truly_expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersions [answer_id=='ans1'] -> [v1,v2]"
+      ],
+      [
+       "fs.stream answerVersions [answer_id=='ans2'] -> [v3]"
+      ],
+      [
+       "fs.stream answerVersions [answer_id=='ans3'] -> [v4]"
+      ],
+      [
+       "fs.stream answerVersions [answer_id=='ans4'] -> [v5,v6,v7,v8,v9,v10]"
+      ]
+     ],
+     "loop": "for ans_id in distinct_answers:"
+    },
+    "fs.stream aiAuthoringJobs [class_id=='c1'] -> [j1,j2,j3,j4,j5]",
+    "fs.stream gameContentSessions [class_id=='c1'] -> [s1]",
+    "fs.stream gameContentAttempts [session_id=='s1'] -> [at1,at2,at3]",
+    "fs.stream gameContentProgress [session_id=='s1'] -> [pr1,pr2]",
+    "fs.stream gameRooms [class_id=='c1'] -> [r1,r2,r3,r4]",
+    "fs.stream gameSdkContentProgress [class_id=='c1'] -> [sp1,sp2,sp3,sp4,sp5]",
+    "fs.stream gameRooms [class_id=='c1'] -> [r1,r2,r3,r4]",
+    "fs.stream classroomDiagnosticSessions [class_id=='c1'] -> [ds1]",
+    "fs.stream classroomDiagnosticSubmissions [session_id=='ds1'] -> [sub1,sub2]",
+    "fs.stream classroomDiagnosticEvents [session_id=='ds1'] -> [ev1,ev2,ev3]",
+    "fs.stream guardianReports [class_id=='c1'] -> [gr01,gr02,gr03,gr04,gr05,gr06,gr07,gr08,gr09,gr10]",
+    "fs.stream guardianNotices [class_id=='c1'] -> [guardi1,guardi2,guardi3]",
+    "fs.stream guardianMessages [class_id=='c1'] -> [guardi1]",
+    "fs.stream guardianTranslationDrafts [class_id=='c1'] -> [guardi1,guardi2]",
+    "fs.stream guardianNoticeVersions [class_id=='c1'] -> [guardi1,guardi2,guardi3,guardi4]",
+    "fs.stream guardianNoticeReads [class_id=='c1'] -> [guardi1,guardi2,guardi3,guardi4,guardi5]",
+    "fs.stream guardianNoticeReplies [class_id=='c1'] -> [guardi1,guardi2,guardi3,guardi4,guardi5,guardi6]",
+    "fs.stream attendanceRecords [class_id=='c1'] -> [attend1,attend2,attend3,attend4,attend5,attend6,attend7]",
+    "fs.stream attendanceChanges [class_id=='c1'] -> [attend1,attend2,attend3,attend4,attend5,attend6,attend7,attend8]",
+    "fs.stream guardianAbsenceNotices [class_id=='c1'] -> [guardi1,guardi2,guardi3,guardi4,guardi5,guardi6,guardi7,guardi8,guardi9]",
+    "fs.stream serverGameStates [class_id=='c1'] -> [install-1__c1,install-2__c1,install-3__c1,wrong-1,wrong-2,wrong-3]",
+    "fs.stream engineStates [class_id=='c1'] -> [game-a__c1,game-b__c1,game-c__c1,game-d__c1,bad-1,bad-2]",
+    "fs.get engineLeases/game-a__c1 -> exists",
+    "fs.get engineLeases/game-b__c1 -> exists",
+    "fs.get engineLeases/game-c__c1 -> exists",
+    "fs.get engineLeases/game-d__c1 -> missing"
+   ],
+   "result": {
+    "can_execute": true,
+    "class_id": "c1",
+    "cutoff_date": "2026-10-21T01:00:00+00:00",
+    "details": [
+     {
+      "answer_id": "ans1",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v1",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans1",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v2",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans2",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v3",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans3",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v4",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans4",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v5",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans4",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v6",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans4",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v7",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans4",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v8",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans4",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v9",
+      "version_number": 1
+     }
+    ],
+    "expired_ai_authoring_jobs": [
+     {
+      "count": null,
+      "created_at": "2026-09-01T00:00:00+00:00",
+      "job_id": "j1",
+      "question_type": null
+     },
+     {
+      "count": null,
+      "created_at": "2026-09-01T00:00:00+00:00",
+      "job_id": "j2",
+      "question_type": null
+     },
+     {
+      "count": null,
+      "created_at": "2026-09-01T00:00:00+00:00",
+      "job_id": "j3",
+      "question_type": null
+     },
+     {
+      "count": null,
+      "created_at": "2026-09-01T00:00:00+00:00",
+      "job_id": "j4",
+      "question_type": null
+     },
+     {
+      "count": null,
+      "created_at": "2026-09-01T00:00:00+00:00",
+      "job_id": "j5",
+      "question_type": null
+     }
+    ],
+    "expired_ai_authoring_jobs_count": 5,
+    "expired_answers_count": 3,
+    "expired_attendance_changes_count": 8,
+    "expired_attendance_records_count": 7,
+    "expired_classroom_diagnostic_events_count": 3,
+    "expired_classroom_diagnostic_sessions_count": 1,
+    "expired_classroom_diagnostic_submissions_count": 2,
+    "expired_deliberations_count": 4,
+    "expired_engine_game_states_count": 4,
+    "expired_game_content_attempts_count": 3,
+    "expired_game_content_progress_count": 2,
+    "expired_game_content_rooms_count": 4,
+    "expired_game_content_sessions_count": 1,
+    "expired_game_sdk_content_progress_count": 5,
+    "expired_gradings_count": 7,
+    "expired_guardian_absence_notices_count": 9,
+    "expired_guardian_messages_count": 1,
+    "expired_guardian_notice_reads_count": 5,
+    "expired_guardian_notice_replies_count": 6,
+    "expired_guardian_notice_versions_count": 4,
+    "expired_guardian_notices_count": 3,
+    "expired_guardian_reports_count": 10,
+    "expired_guardian_translation_drafts_count": 2,
+    "expired_media_count": 2,
+    "expired_server_game_states_count": 3,
+    "expired_transcripts_count": 6,
+    "expired_version_media_count": 8,
+    "expired_versions_count": 9,
+    "game_state_needs_review_count": 5,
+    "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약·메시지·가정통신문·구조화 회신·읽음, 교사 입력 출결 참고 기록, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다.",
+    "preserved_media_count": 1,
+    "preview_hash": "c4add509e4d658f33fdbdd97c259375d2342e383932003e3ea9e81de69cc4901",
+    "retention_days": 30
+   },
+   "spec": {
+    "world": "distinct"
+   }
+  },
+  "full_without_orphans": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists",
+    "fs.stream assignments [class_id=='c1'] -> [a1,a2]",
+    "fs.stream answerVersions [assignment_id=='a1'] -> [v1,v2,v3,v4]",
+    "fs.stream answers [assignment_id=='a1'] -> [ans1,ans2]",
+    "fs.stream answerVersions [answer_id=='ans1'] -> [v1]",
+    "fs.stream answerVersions [answer_id=='ans2'] -> [v2,v3]",
+    "fs.stream answerVersions [assignment_id=='a2'] -> []",
+    "fs.stream answers [assignment_id=='a2'] -> [ans3]",
+    "fs.stream answerVersions [answer_id=='ans3'] -> [v4]",
+    {
+     "iterations": [
+      [
+       "fs.stream gradingResults [answer_version_id=='v1'] -> [g1]",
+       "fs.stream aiVirtualDeliberations [version_id=='v1'] -> [d1]"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v2'] -> [g2]",
+       "fs.stream aiVirtualDeliberations [version_id=='v2'] -> []"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v4'] -> []",
+       "fs.stream aiVirtualDeliberations [version_id=='v4'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [version_id=='v1'] -> [avm1]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v2'] -> [avm2]"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v4'] -> [avm4]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [media_id=='m1'] -> [avm1]"
+      ],
+      [
+       "fs.stream answerVersionMedia [media_id=='m2'] -> [avm2,avm3]"
+      ],
+      [
+       "fs.stream answerVersionMedia [media_id=='m3'] -> [avm4]"
+      ]
+     ],
+     "loop": "for mid in expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [version_id=='v1'] -> [tr1]"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v2'] -> [tr2]"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v4'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [media_id=='m1'] -> [tr1,tr3]"
+      ],
+      [
+       "fs.stream answerTranscripts [media_id=='m3'] -> []"
+      ]
+     ],
+     "loop": "for mid in truly_expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersions [answer_id=='ans1'] -> [v1]"
+      ],
+      [
+       "fs.stream answerVersions [answer_id=='ans2'] -> [v2,v3]"
+      ],
+      [
+       "fs.stream answerVersions [answer_id=='ans3'] -> [v4]"
+      ]
+     ],
+     "loop": "for ans_id in distinct_answers:"
+    },
+    "fs.stream aiAuthoringJobs [class_id=='c1'] -> [j1,j2,j3]",
+    "fs.stream gameContentSessions [class_id=='c1'] -> [s1,s2,s3]",
+    "fs.stream gameContentAttempts [session_id=='s1'] -> [at1,at2]",
+    "fs.stream gameContentProgress [session_id=='s1'] -> [pr1]",
+    "fs.stream gameRooms [class_id=='c1'] -> [r1,r2]",
+    "fs.stream gameSdkContentProgress [class_id=='c1'] -> [sp1,sp2,sp3]",
+    "fs.stream gameRooms [class_id=='c1'] -> [r1,r2]",
+    "fs.stream classroomDiagnosticSessions [class_id=='c1'] -> [ds1,ds2]",
+    "fs.stream classroomDiagnosticSubmissions [session_id=='ds1'] -> [sub1]",
+    "fs.stream classroomDiagnosticEvents [session_id=='ds1'] -> [ev1]",
+    "fs.stream guardianReports [class_id=='c1'] -> [gr1,gr2]",
+    "fs.stream guardianNotices [class_id=='c1'] -> [n1]",
+    "fs.stream guardianMessages [class_id=='c1'] -> [gm1,gm2]",
+    "fs.stream guardianTranslationDrafts [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeVersions [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReads [class_id=='c1'] -> [rd1]",
+    "fs.stream guardianNoticeReplies [class_id=='c1'] -> []",
+    "fs.stream attendanceRecords [class_id=='c1'] -> [ar1]",
+    "fs.stream attendanceChanges [class_id=='c1'] -> []",
+    "fs.stream guardianAbsenceNotices [class_id=='c1'] -> []",
+    "fs.stream serverGameStates [class_id=='c1'] -> [install-1__c1,wrong-id]",
+    "fs.stream engineStates [class_id=='c1'] -> [game-a__c1,game-b__c1]",
+    "fs.get engineLeases/game-a__c1 -> exists"
+   ],
+   "result": {
+    "can_execute": true,
+    "class_id": "c1",
+    "cutoff_date": "2026-10-21T01:00:00+00:00",
+    "details": [
+     {
+      "answer_id": "ans1",
+      "assignment_id": "a1",
+      "assignment_title": "합성 과제 a1",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v1",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans2",
+      "assignment_id": "a1",
+      "assignment_title": "합성 과제 a1",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v2",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans3",
+      "assignment_id": "a1",
+      "assignment_title": "합성 과제 a1",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v4",
+      "version_number": 1
+     }
+    ],
+    "expired_ai_authoring_jobs": [
+     {
+      "count": 2,
+      "created_at": "2026-09-01T00:00:00+00:00",
+      "job_id": "j1",
+      "question_type": "essay"
+     }
+    ],
+    "expired_ai_authoring_jobs_count": 1,
+    "expired_answers_count": 2,
+    "expired_attendance_changes_count": 0,
+    "expired_attendance_records_count": 1,
+    "expired_classroom_diagnostic_events_count": 1,
+    "expired_classroom_diagnostic_sessions_count": 1,
+    "expired_classroom_diagnostic_submissions_count": 1,
+    "expired_deliberations_count": 1,
+    "expired_engine_game_states_count": 1,
+    "expired_game_content_attempts_count": 1,
+    "expired_game_content_progress_count": 1,
+    "expired_game_content_rooms_count": 1,
+    "expired_game_content_sessions_count": 1,
+    "expired_game_sdk_content_progress_count": 1,
+    "expired_gradings_count": 2,
+    "expired_guardian_absence_notices_count": 0,
+    "expired_guardian_messages_count": 1,
+    "expired_guardian_notice_reads_count": 1,
+    "expired_guardian_notice_replies_count": 0,
+    "expired_guardian_notice_versions_count": 0,
+    "expired_guardian_notices_count": 1,
+    "expired_guardian_reports_count": 1,
+    "expired_guardian_translation_drafts_count": 0,
+    "expired_media_count": 2,
+    "expired_server_game_states_count": 1,
+    "expired_transcripts_count": 3,
+    "expired_version_media_count": 3,
+    "expired_versions_count": 3,
+    "game_state_needs_review_count": 1,
+    "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약·메시지·가정통신문·구조화 회신·읽음, 교사 입력 출결 참고 기록, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다.",
+    "preserved_media_count": 1,
+    "preview_hash": "2aa03eca5bf9ab845867b08ae671d1871205733b8ba62138e17cef8b5cfcff45",
+    "retention_days": 30
+   },
+   "spec": {
+    "world": "o10_full_without_orphans"
+   }
+  },
+  "held": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists",
+    "fs.stream assignments [class_id=='c1'] -> [a1]",
+    "fs.stream answerVersions [assignment_id=='a1'] -> [v1]",
+    "fs.stream answers [assignment_id=='a1'] -> [ans1]",
+    "fs.stream answerVersions [answer_id=='ans1'] -> [v1]",
+    {
+     "iterations": [
+      [
+       "fs.stream gradingResults [answer_version_id=='v1'] -> [g1]",
+       "fs.stream aiVirtualDeliberations [version_id=='v1'] -> [d1]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [version_id=='v1'] -> [avm1]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [media_id=='m1'] -> [avm1]"
+      ]
+     ],
+     "loop": "for mid in expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [version_id=='v1'] -> [tr1]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [media_id=='m1'] -> [tr1]"
+      ]
+     ],
+     "loop": "for mid in truly_expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersions [answer_id=='ans1'] -> [v1]"
+      ]
+     ],
+     "loop": "for ans_id in distinct_answers:"
+    },
+    "fs.stream aiAuthoringJobs [class_id=='c1'] -> []",
+    "fs.stream gameContentSessions [class_id=='c1'] -> []",
+    "fs.stream gameRooms [class_id=='c1'] -> []",
+    "fs.stream gameSdkContentProgress [class_id=='c1'] -> []",
+    "fs.stream classroomDiagnosticSessions [class_id=='c1'] -> []",
+    "fs.stream guardianReports [class_id=='c1'] -> []",
+    "fs.stream guardianNotices [class_id=='c1'] -> []",
+    "fs.stream guardianMessages [class_id=='c1'] -> []",
+    "fs.stream guardianTranslationDrafts [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeVersions [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReads [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReplies [class_id=='c1'] -> []",
+    "fs.stream attendanceRecords [class_id=='c1'] -> []",
+    "fs.stream attendanceChanges [class_id=='c1'] -> []",
+    "fs.stream guardianAbsenceNotices [class_id=='c1'] -> []",
+    "fs.stream serverGameStates [class_id=='c1'] -> [install-1__c1]",
+    "fs.stream engineStates [class_id=='c1'] -> [game-a__c1]",
+    "fs.get engineLeases/game-a__c1 -> exists"
+   ],
+   "result": {
+    "can_execute": true,
+    "class_id": "c1",
+    "cutoff_date": "2026-10-21T01:00:00+00:00",
+    "details": [
+     {
+      "answer_id": "ans1",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v1",
+      "version_number": 1
+     }
+    ],
+    "expired_ai_authoring_jobs": [],
+    "expired_ai_authoring_jobs_count": 0,
+    "expired_answers_count": 1,
+    "expired_attendance_changes_count": 0,
+    "expired_attendance_records_count": 0,
+    "expired_classroom_diagnostic_events_count": 0,
+    "expired_classroom_diagnostic_sessions_count": 0,
+    "expired_classroom_diagnostic_submissions_count": 0,
+    "expired_deliberations_count": 1,
+    "expired_engine_game_states_count": 1,
+    "expired_game_content_attempts_count": 0,
+    "expired_game_content_progress_count": 0,
+    "expired_game_content_rooms_count": 0,
+    "expired_game_content_sessions_count": 0,
+    "expired_game_sdk_content_progress_count": 0,
+    "expired_gradings_count": 1,
+    "expired_guardian_absence_notices_count": 0,
+    "expired_guardian_messages_count": 0,
+    "expired_guardian_notice_reads_count": 0,
+    "expired_guardian_notice_replies_count": 0,
+    "expired_guardian_notice_versions_count": 0,
+    "expired_guardian_notices_count": 0,
+    "expired_guardian_reports_count": 0,
+    "expired_guardian_translation_drafts_count": 0,
+    "expired_media_count": 1,
+    "expired_server_game_states_count": 1,
+    "expired_transcripts_count": 1,
+    "expired_version_media_count": 1,
+    "expired_versions_count": 1,
+    "game_state_needs_review_count": 0,
+    "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약·메시지·가정통신문·구조화 회신·읽음, 교사 입력 출결 참고 기록, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다.",
+    "preserved_media_count": 0,
+    "preview_hash": "0a201f9ee40dd1481db040c4edb7cce91e93c8616a21f37f9cd666ccb744f23e",
+    "retention_days": 30
+   },
+   "spec": {
+    "world": "held"
+   }
+  },
+  "nothing": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists",
+    "fs.stream assignments [class_id=='c1'] -> [a1]",
+    "fs.stream answerVersions [assignment_id=='a1'] -> [v1]",
+    "fs.stream answers [assignment_id=='a1'] -> [ans1]",
+    "fs.stream answerVersions [answer_id=='ans1'] -> [v1]",
+    {
+     "iterations": [],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [],
+     "loop": "for mid in expired_media:"
+    },
+    {
+     "iterations": [],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [],
+     "loop": "for mid in truly_expired_media:"
+    },
+    {
+     "iterations": [],
+     "loop": "for ans_id in distinct_answers:"
+    },
+    "fs.stream aiAuthoringJobs [class_id=='c1'] -> []",
+    "fs.stream gameContentSessions [class_id=='c1'] -> [s2]",
+    "fs.stream gameRooms [class_id=='c1'] -> []",
+    "fs.stream gameSdkContentProgress [class_id=='c1'] -> []",
+    "fs.stream classroomDiagnosticSessions [class_id=='c1'] -> []",
+    "fs.stream guardianReports [class_id=='c1'] -> []",
+    "fs.stream guardianNotices [class_id=='c1'] -> []",
+    "fs.stream guardianMessages [class_id=='c1'] -> []",
+    "fs.stream guardianTranslationDrafts [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeVersions [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReads [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReplies [class_id=='c1'] -> []",
+    "fs.stream attendanceRecords [class_id=='c1'] -> []",
+    "fs.stream attendanceChanges [class_id=='c1'] -> []",
+    "fs.stream guardianAbsenceNotices [class_id=='c1'] -> []",
+    "fs.stream serverGameStates [class_id=='c1'] -> []",
+    "fs.stream engineStates [class_id=='c1'] -> [game-b__c1]"
+   ],
+   "result": {
+    "can_execute": true,
+    "class_id": "c1",
+    "cutoff_date": "2026-10-21T01:00:00+00:00",
+    "details": [],
+    "expired_ai_authoring_jobs": [],
+    "expired_ai_authoring_jobs_count": 0,
+    "expired_answers_count": 0,
+    "expired_attendance_changes_count": 0,
+    "expired_attendance_records_count": 0,
+    "expired_classroom_diagnostic_events_count": 0,
+    "expired_classroom_diagnostic_sessions_count": 0,
+    "expired_classroom_diagnostic_submissions_count": 0,
+    "expired_deliberations_count": 0,
+    "expired_engine_game_states_count": 0,
+    "expired_game_content_attempts_count": 0,
+    "expired_game_content_progress_count": 0,
+    "expired_game_content_rooms_count": 0,
+    "expired_game_content_sessions_count": 0,
+    "expired_game_sdk_content_progress_count": 0,
+    "expired_gradings_count": 0,
+    "expired_guardian_absence_notices_count": 0,
+    "expired_guardian_messages_count": 0,
+    "expired_guardian_notice_reads_count": 0,
+    "expired_guardian_notice_replies_count": 0,
+    "expired_guardian_notice_versions_count": 0,
+    "expired_guardian_notices_count": 0,
+    "expired_guardian_reports_count": 0,
+    "expired_guardian_translation_drafts_count": 0,
+    "expired_media_count": 0,
+    "expired_server_game_states_count": 0,
+    "expired_transcripts_count": 0,
+    "expired_version_media_count": 0,
+    "expired_versions_count": 0,
+    "game_state_needs_review_count": 0,
+    "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약·메시지·가정통신문·구조화 회신·읽음, 교사 입력 출결 참고 기록, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다.",
+    "preserved_media_count": 0,
+    "preview_hash": "9461e49503b79a7fee7ee6a569b7d87fd2ab58dec3e86dc6d68356a5cd5e79f9",
+    "retention_days": 30
+   },
+   "spec": {
+    "world": "nothing"
+   }
+  },
+  "orphan_with_surviving_version": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists",
+    "fs.stream assignments [class_id=='c1'] -> [a1]",
+    "fs.stream answerVersions [assignment_id=='a1'] -> [v1,v4,v2,v3]",
+    "fs.stream answers [assignment_id=='a1'] -> [ans1]",
+    "fs.stream answerVersions [answer_id=='ans1'] -> [v1,v4]",
+    {
+     "iterations": [
+      [
+       "fs.stream gradingResults [answer_version_id=='v1'] -> []",
+       "fs.stream aiVirtualDeliberations [version_id=='v1'] -> []"
+      ],
+      [
+       "fs.stream gradingResults [answer_version_id=='v2'] -> []",
+       "fs.stream aiVirtualDeliberations [version_id=='v2'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [version_id=='v1'] -> []"
+      ],
+      [
+       "fs.stream answerVersionMedia [version_id=='v2'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [],
+     "loop": "for mid in expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [version_id=='v1'] -> []"
+      ],
+      [
+       "fs.stream answerTranscripts [version_id=='v2'] -> []"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [],
+     "loop": "for mid in truly_expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersions [answer_id=='ans-gone'] -> [v2,v3]"
+      ],
+      [
+       "fs.stream answerVersions [answer_id=='ans1'] -> [v1,v4]"
+      ]
+     ],
+     "loop": "for ans_id in distinct_answers:"
+    },
+    "fs.stream aiAuthoringJobs [class_id=='c1'] -> []",
+    "fs.stream gameContentSessions [class_id=='c1'] -> []",
+    "fs.stream gameRooms [class_id=='c1'] -> []",
+    "fs.stream gameSdkContentProgress [class_id=='c1'] -> []",
+    "fs.stream classroomDiagnosticSessions [class_id=='c1'] -> []",
+    "fs.stream guardianReports [class_id=='c1'] -> []",
+    "fs.stream guardianNotices [class_id=='c1'] -> []",
+    "fs.stream guardianMessages [class_id=='c1'] -> []",
+    "fs.stream guardianTranslationDrafts [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeVersions [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReads [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReplies [class_id=='c1'] -> []",
+    "fs.stream attendanceRecords [class_id=='c1'] -> []",
+    "fs.stream attendanceChanges [class_id=='c1'] -> []",
+    "fs.stream guardianAbsenceNotices [class_id=='c1'] -> []",
+    "fs.stream serverGameStates [class_id=='c1'] -> []",
+    "fs.stream engineStates [class_id=='c1'] -> []"
+   ],
+   "result": {
+    "can_execute": true,
+    "class_id": "c1",
+    "cutoff_date": "2026-10-21T01:00:00+00:00",
+    "details": [
+     {
+      "answer_id": "ans1",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v1",
+      "version_number": 1
+     },
+     {
+      "answer_id": "ans-gone",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v2",
+      "version_number": 1
+     }
+    ],
+    "expired_ai_authoring_jobs": [],
+    "expired_ai_authoring_jobs_count": 0,
+    "expired_answers_count": 0,
+    "expired_attendance_changes_count": 0,
+    "expired_attendance_records_count": 0,
+    "expired_classroom_diagnostic_events_count": 0,
+    "expired_classroom_diagnostic_sessions_count": 0,
+    "expired_classroom_diagnostic_submissions_count": 0,
+    "expired_deliberations_count": 0,
+    "expired_engine_game_states_count": 0,
+    "expired_game_content_attempts_count": 0,
+    "expired_game_content_progress_count": 0,
+    "expired_game_content_rooms_count": 0,
+    "expired_game_content_sessions_count": 0,
+    "expired_game_sdk_content_progress_count": 0,
+    "expired_gradings_count": 0,
+    "expired_guardian_absence_notices_count": 0,
+    "expired_guardian_messages_count": 0,
+    "expired_guardian_notice_reads_count": 0,
+    "expired_guardian_notice_replies_count": 0,
+    "expired_guardian_notice_versions_count": 0,
+    "expired_guardian_notices_count": 0,
+    "expired_guardian_reports_count": 0,
+    "expired_guardian_translation_drafts_count": 0,
+    "expired_media_count": 0,
+    "expired_server_game_states_count": 0,
+    "expired_transcripts_count": 0,
+    "expired_version_media_count": 0,
+    "expired_versions_count": 2,
+    "game_state_needs_review_count": 0,
+    "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약·메시지·가정통신문·구조화 회신·읽음, 교사 입력 출결 참고 기록, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다.",
+    "preserved_media_count": 0,
+    "preview_hash": "21e72af7a4d7fc2e501014f37bf44aea74e1c9c23607d47ca6e8242787f5d28e",
+    "retention_days": 30
+   },
+   "spec": {
+    "world": "o10_orphan_surviving"
+   }
+  },
+  "policy_missing": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> missing"
+   ],
+   "result": {
+    "can_execute": false,
+    "class_id": "c1",
+    "details": [],
+    "expired_items_count": 0,
+    "reason": "보유·삭제 정책이 확정 및 2인 승인되지 않아 삭제 대상을 계산할 수 없습니다."
+   },
+   "spec": {
+    "base": {
+     "policy_status": null
+    },
+    "world": "single"
+   }
+  },
+  "policy_not_approved": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists"
+   ],
+   "result": {
+    "can_execute": false,
+    "class_id": "c1",
+    "details": [],
+    "expired_items_count": 0,
+    "reason": "보유·삭제 정책이 확정 및 2인 승인되지 않아 삭제 대상을 계산할 수 없습니다."
+   },
+   "spec": {
+    "base": {
+     "policy_status": "confirmed"
+    },
+    "world": "single"
+   }
+  },
+  "single": {
+   "calls": [
+    "fs.get teachers/t1 -> exists",
+    "fs.get retentionPolicies/c1 -> exists",
+    "fs.stream assignments [class_id=='c1'] -> [a1]",
+    "fs.stream answerVersions [assignment_id=='a1'] -> [v1]",
+    "fs.stream answers [assignment_id=='a1'] -> [ans1]",
+    "fs.stream answerVersions [answer_id=='ans1'] -> [v1]",
+    {
+     "iterations": [
+      [
+       "fs.stream gradingResults [answer_version_id=='v1'] -> [g1]",
+       "fs.stream aiVirtualDeliberations [version_id=='v1'] -> [d1]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [version_id=='v1'] -> [avm1]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersionMedia [media_id=='m1'] -> [avm1]"
+      ]
+     ],
+     "loop": "for mid in expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [version_id=='v1'] -> [tr1]"
+      ]
+     ],
+     "loop": "for vid in v_ids:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerTranscripts [media_id=='m1'] -> [tr1]"
+      ]
+     ],
+     "loop": "for mid in truly_expired_media:"
+    },
+    {
+     "iterations": [
+      [
+       "fs.stream answerVersions [answer_id=='ans1'] -> [v1]"
+      ]
+     ],
+     "loop": "for ans_id in distinct_answers:"
+    },
+    "fs.stream aiAuthoringJobs [class_id=='c1'] -> []",
+    "fs.stream gameContentSessions [class_id=='c1'] -> []",
+    "fs.stream gameRooms [class_id=='c1'] -> []",
+    "fs.stream gameSdkContentProgress [class_id=='c1'] -> []",
+    "fs.stream classroomDiagnosticSessions [class_id=='c1'] -> []",
+    "fs.stream guardianReports [class_id=='c1'] -> []",
+    "fs.stream guardianNotices [class_id=='c1'] -> []",
+    "fs.stream guardianMessages [class_id=='c1'] -> []",
+    "fs.stream guardianTranslationDrafts [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeVersions [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReads [class_id=='c1'] -> []",
+    "fs.stream guardianNoticeReplies [class_id=='c1'] -> []",
+    "fs.stream attendanceRecords [class_id=='c1'] -> []",
+    "fs.stream attendanceChanges [class_id=='c1'] -> []",
+    "fs.stream guardianAbsenceNotices [class_id=='c1'] -> []",
+    "fs.stream serverGameStates [class_id=='c1'] -> []",
+    "fs.stream engineStates [class_id=='c1'] -> []"
+   ],
+   "result": {
+    "can_execute": true,
+    "class_id": "c1",
+    "cutoff_date": "2026-10-21T01:00:00+00:00",
+    "details": [
+     {
+      "answer_id": "ans1",
+      "assignment_id": "a1",
+      "assignment_title": "",
+      "saved_at": "2026-09-01T00:00:00+00:00",
+      "version_id": "v1",
+      "version_number": 1
+     }
+    ],
+    "expired_ai_authoring_jobs": [],
+    "expired_ai_authoring_jobs_count": 0,
+    "expired_answers_count": 1,
+    "expired_attendance_changes_count": 0,
+    "expired_attendance_records_count": 0,
+    "expired_classroom_diagnostic_events_count": 0,
+    "expired_classroom_diagnostic_sessions_count": 0,
+    "expired_classroom_diagnostic_submissions_count": 0,
+    "expired_deliberations_count": 1,
+    "expired_engine_game_states_count": 0,
+    "expired_game_content_attempts_count": 0,
+    "expired_game_content_progress_count": 0,
+    "expired_game_content_rooms_count": 0,
+    "expired_game_content_sessions_count": 0,
+    "expired_game_sdk_content_progress_count": 0,
+    "expired_gradings_count": 1,
+    "expired_guardian_absence_notices_count": 0,
+    "expired_guardian_messages_count": 0,
+    "expired_guardian_notice_reads_count": 0,
+    "expired_guardian_notice_replies_count": 0,
+    "expired_guardian_notice_versions_count": 0,
+    "expired_guardian_notices_count": 0,
+    "expired_guardian_reports_count": 0,
+    "expired_guardian_translation_drafts_count": 0,
+    "expired_media_count": 1,
+    "expired_server_game_states_count": 0,
+    "expired_transcripts_count": 1,
+    "expired_version_media_count": 1,
+    "expired_versions_count": 1,
+    "game_state_needs_review_count": 0,
+    "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약·메시지·가정통신문·구조화 회신·읽음, 교사 입력 출결 참고 기록, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다.",
+    "preserved_media_count": 0,
+    "preview_hash": "3a900f13f22adbdd9f63b8546d0545124a799be85118f58735cd91529dedfa7c",
+    "retention_days": 30
+   },
+   "spec": {
+    "world": "single"
+   }
+  }
+ }
+}

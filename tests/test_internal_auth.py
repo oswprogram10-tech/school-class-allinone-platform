@@ -36,6 +36,19 @@ class InternalAuthTests(unittest.TestCase):
             with self.subTest(header=header):
                 self.assertEqual(self.check(env, header), (401, "ENGINE_BRIDGE_AUTH_REQUIRED"))
 
+    def test_non_ascii_header_is_401_not_a_server_error(self):
+        env = {"THINKGROW_ENGINE_BRIDGE_SECRET": SECRET}
+        for header in ("Bearer " + "\u00e9" * 32, "Bearer " + SECRET + "\ud55c", "B\u00ebarer " + SECRET):
+            with self.subTest(header=header):
+                self.assertEqual(self.check(env, header), (401, "ENGINE_BRIDGE_AUTH_REQUIRED"))
+
+    def test_unpaired_surrogate_header_is_401_not_a_server_error(self):
+        # str.encode("utf-8") refuses a lone surrogate; the check must still answer 401.
+        env = {"THINKGROW_ENGINE_BRIDGE_SECRET": SECRET}
+        for header in ("Bearer " + "\ud800" * 32, "Bearer " + SECRET + "\udfff"):
+            with self.subTest(header=ascii(header)):
+                self.assertEqual(self.check(env, header), (401, "ENGINE_BRIDGE_AUTH_REQUIRED"))
+
     def test_the_right_bearer_passes(self):
         self.assertIsNone(self.check({"THINKGROW_ENGINE_BRIDGE_SECRET": SECRET}, "Bearer " + SECRET))
 

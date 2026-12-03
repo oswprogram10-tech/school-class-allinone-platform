@@ -1,6 +1,4 @@
 """Local, read-only snapshot and outbound transfer bridge; credentials stay in RAM."""
-import base64
-import copy
 import hashlib
 import json
 import os

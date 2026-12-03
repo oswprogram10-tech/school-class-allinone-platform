@@ -8,11 +8,8 @@ and W19 (Teacher-Approved Peer Feedback).
 """
 import base64
 import binascii
-import copy
 import hashlib
 import json
-import re
-import sqlite3
 import uuid
 from datetime import datetime, timezone
 

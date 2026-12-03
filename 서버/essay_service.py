@@ -112,8 +112,8 @@ try:
     from .essay_setup import EssaySetupMixin
     from .essay_foundation import EssayFoundationMixin
     from .essay_curriculum import EssayCurriculumMixin
-    from .essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
-    from .essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
+    from .essay_stage2 import EssayStage2Mixin
+    from .essay_stage3 import EssayStage3Mixin
     from .essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
     from .essay_tasks import EssayTasksMixin
     from .essay_toolkit import EssayToolkitMixin
@@ -133,8 +133,8 @@ except ImportError:
     from essay_setup import EssaySetupMixin
     from essay_foundation import EssayFoundationMixin
     from essay_curriculum import EssayCurriculumMixin
-    from essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
-    from essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
+    from essay_stage2 import EssayStage2Mixin
+    from essay_stage3 import EssayStage3Mixin
     from essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
     from essay_tasks import EssayTasksMixin
     from essay_toolkit import EssayToolkitMixin
@@ -1315,7 +1315,7 @@ class _EssayCore(EssayStore):
 
     def account(self,actor,payload):
         with self.connection() as db:
-            teacher=self.role(db,actor,'teacher')
+            self.role(db,actor,'teacher')
             target=payload.get('student_id') or actor
             if target!=actor:self.own_class(db,actor,payload.get('class_id'))
             if target!=actor and not db.execute('SELECT 1 FROM class_members WHERE class_id=? AND student_id=?',(payload.get('class_id'),target)).fetchone():raise EssayError('담당 학생만 변경할 수 있습니다.',403)

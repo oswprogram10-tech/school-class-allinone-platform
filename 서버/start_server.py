@@ -565,84 +565,88 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
         # 4) 게임 점수 제출 (/api/game/score)
         if parsed.path == '/api/game/score':
-            user = game_access.actor(self)
-            has_student_session = self.has_session('student')
-            if not user and not has_student_session:
-                self.json_response(403, {'error': '학생 로그인이 필요합니다.'})
-                return
-
-            try:
-                score = int(payload.get('score', 0))
-            except (TypeError, ValueError, OverflowError):
-                self.json_response(400, {'error': '점수는 정수여야 합니다.'})
-                return
-
-            if user:
-                if user.get('role') != 'student':
-                    self.json_response(403, {'error': '학생만 게임 점수를 제출할 수 있습니다.'})
-                    return
-                st_id = user['id']
-                st_name = user['name']
-                # Determine student's active class_id
-                target_class_id = None
-                with essay_api.store().read_connection() as db:
-                    membership = db.execute(
-                        "SELECT class_id FROM class_members WHERE student_id=? AND status='active' LIMIT 1",
-                        (st_id,)
-                    ).fetchone()
-                    if membership:
-                        target_class_id = membership['class_id']
-                if not target_class_id:
-                    self.json_response(403, {'error': '참여 중인 학급이 없습니다.'})
-                    return
-            else:
-                candidate_id = payload.get('student_id')
-                if not candidate_id or not isinstance(candidate_id, str) or candidate_id not in connected_students:
-                    self.json_response(400, {'error': '인증되지 않은 학생 식별 정보입니다.'})
-                    return
-                st_id = candidate_id
-                st_name = connected_students[st_id].get('name', '학생')
-                target_class_id = None
-
-            details = payload.get('details', {})
-
-            with message_lock:
-                game_state["leaderboard"][st_id] = {
-                    "student_id": st_id,
-                    "student_name": st_name,
-                    "score": score,
-                    "details": details,
-                    "updated_at": time.strftime('%H:%M:%S')
-                }
-                event_payload = {
-                    "type": "GAME_SCORE_SUBMIT",
-                    "student_id": st_id,
-                    "student_name": st_name,
-                    "score": score,
-                    "details": details,
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            # Log to verified server game activity logs (W30) for authenticated essay students
-            if user and target_class_id:
-                essay_api.store().log_game_event(st_id, {
-                    'game_id': game_state['active_game_id'],
-                    'class_id': target_class_id,
-                    'student_id': st_id,
-                    'event_type': 'score_submit',
-                    'details': {'score': score, 'details': details},
-                    'sequence': int(time.time() * 1000) % 2147483647
-                })
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"status": "recorded", "score": score}, ensure_ascii=False).encode('utf-8'))
-            return
+            return self._post_game_score(payload)
 
         self.send_response(404)
         self.end_headers()
+
+    def _post_game_score(self, payload):
+        """Handle POST /api/game/score once do_POST has routed it."""
+        user = game_access.actor(self)
+        has_student_session = self.has_session('student')
+        if not user and not has_student_session:
+            self.json_response(403, {'error': '학생 로그인이 필요합니다.'})
+            return
+
+        try:
+            score = int(payload.get('score', 0))
+        except (TypeError, ValueError, OverflowError):
+            self.json_response(400, {'error': '점수는 정수여야 합니다.'})
+            return
+
+        if user:
+            if user.get('role') != 'student':
+                self.json_response(403, {'error': '학생만 게임 점수를 제출할 수 있습니다.'})
+                return
+            st_id = user['id']
+            st_name = user['name']
+            # Determine student's active class_id
+            target_class_id = None
+            with essay_api.store().read_connection() as db:
+                membership = db.execute(
+                    "SELECT class_id FROM class_members WHERE student_id=? AND status='active' LIMIT 1",
+                    (st_id,)
+                ).fetchone()
+                if membership:
+                    target_class_id = membership['class_id']
+            if not target_class_id:
+                self.json_response(403, {'error': '참여 중인 학급이 없습니다.'})
+                return
+        else:
+            candidate_id = payload.get('student_id')
+            if not candidate_id or not isinstance(candidate_id, str) or candidate_id not in connected_students:
+                self.json_response(400, {'error': '인증되지 않은 학생 식별 정보입니다.'})
+                return
+            st_id = candidate_id
+            st_name = connected_students[st_id].get('name', '학생')
+            target_class_id = None
+
+        details = payload.get('details', {})
+
+        with message_lock:
+            game_state["leaderboard"][st_id] = {
+                "student_id": st_id,
+                "student_name": st_name,
+                "score": score,
+                "details": details,
+                "updated_at": time.strftime('%H:%M:%S')
+            }
+            event_payload = {
+                "type": "GAME_SCORE_SUBMIT",
+                "student_id": st_id,
+                "student_name": st_name,
+                "score": score,
+                "details": details,
+                "server_ts": time.time()
+            }
+            append_message(event_payload)
+
+        # Log to verified server game activity logs (W30) for authenticated essay students
+        if user and target_class_id:
+            essay_api.store().log_game_event(st_id, {
+                'game_id': game_state['active_game_id'],
+                'class_id': target_class_id,
+                'student_id': st_id,
+                'event_type': 'score_submit',
+                'details': {'score': score, 'details': details},
+                'sequence': int(time.time() * 1000) % 2147483647
+            })
+
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps({"status": "recorded", "score": score}, ensure_ascii=False).encode('utf-8'))
+        return
 
 def cleanup_subprocesses():
     GAME_RUNTIME.close()
