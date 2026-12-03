@@ -376,14 +376,6 @@
     return container;
   }
 
-  function cardThumb(item, cId) {
-    if (!item.cover || !item.cover.id) return null;
-    const image = el('img', null, {className:'showcase-thumb', alt:'', loading:'lazy',
-      src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id)});
-    image.onerror = () => image.remove();
-    return image;
-  }
-
   // Browser-measured length (display only): a video/audio element on an object URL, 5 seconds at most.
   function measureDuration(file, kind) {
     if (kind !== 'video' && kind !== 'audio') return Promise.resolve(0);

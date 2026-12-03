@@ -12,7 +12,7 @@ spec:
         autoscaling.knative.dev/minScale: '0'
         autoscaling.knative.dev/maxScale: '1'
         run.googleapis.com/cpu-throttling: 'true'
-        run.googleapis.com/startup-cpu-boost: 'false'
+        run.googleapis.com/startup-cpu-boost: 'true'
     spec:
       serviceAccountName: REPLACE_WITH_RUNTIME_SERVICE_ACCOUNT
       containerConcurrency: 80

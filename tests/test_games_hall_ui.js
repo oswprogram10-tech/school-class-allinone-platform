@@ -490,9 +490,11 @@ browserTest('contrast: text and buttons on the dark corridor and on the cream li
     const doorOnBlack = ratio(door, black);
     lines.push('cream door on black'.padEnd(30) + doorOnBlack.toFixed(2) + ':1'); assert.ok(doorOnBlack >= 3);
   });
-  await withPage(playwright, { games: makeGames(5, [1]).map(game => (game.id === 'game-3' ? { ...game, engine_configured: false } : game)), flags: { __GM_CORRIDOR_OFF__: true } }, async (page) => {
+  await withPage(playwright, { games: makeGames(5, [1]).map(game => (game.id === 'game-3' ? { ...game, runtime_type: 'server', server_games_enabled: false } : game)), flags: { __GM_CORRIDOR_OFF__: true } }, async (page) => {
     await ready(page);
     await page.locator('#games .card').first().waitFor();
+    // the warning badge is the one of a server game whose runtime is switched off (engine games no longer raise it)
+    assert.match(await page.locator('#console-game-game-3 .game-badge').getAttribute('class'), /is-blocked/);
     await page.evaluate(() => window.CloudGamesOps.say('합성 알림 문장'));
     const cream = await varColor(page, '--hall-door');
     for (const [label, selector] of [['list: bar title', '.hall-title'], ['list: pill', '#hall-explore'], ['list: section title', '#panel-operation h2'], ['list: card title', '#console-game-game-0 .game-title'],

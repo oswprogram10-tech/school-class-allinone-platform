@@ -576,7 +576,6 @@
   const body = document.body;
   const mq = query => (root.matchMedia ? root.matchMedia(query) : { matches: false, addEventListener() {} });
   const reducedNow = () => mq('(prefers-reduced-motion: reduce)').matches;
-  const phoneNow = () => mq('(max-width: 700px)').matches;
 
   async function boot() {
     const ops = root.CloudGamesOps, ui = root.GameConsoleUI;
@@ -586,7 +585,7 @@
 
     const host = $('gm-stage'), lb = $('gm-lb');
     let collage = null, model = { items: [], className: '', total: 0 }, signature = '', dirty = true;
-    let modeChoice = null, lbKey = null, lbTrigger = null, leaving = false, clockTimer = 0;
+    let modeChoice = null, lbKey = null, leaving = false, clockTimer = 0;
     const inCollage = () => (ui.current() === 'explore' || ui.current() === 'library') && !ui.listMode();
     const startMode = () => (modeChoice || (reducedNow() || root.__GM_CORRIDOR_OFF__ ? 'linear' : 'scatter'));
 
@@ -761,7 +760,7 @@
       $('gm-lb-next').disabled = at < 0 || at >= list.length - 1;
     }
     function openLightbox(key, trigger) {
-      lbKey = key; lbTrigger = trigger || null;
+      lbKey = key;
       lb.hidden = false;
       for (const id of ['gm-stage', 'gm-foot', 'gm-bar']) { const node = $(id); if (node) node.inert = true; }
       body.classList.add('gm-lb-open');
@@ -772,7 +771,7 @@
     function closeLightbox(restore = true) {
       if (lb.hidden) return;
       const key = lbKey;
-      lb.hidden = true; lbKey = null; lbTrigger = null;
+      lb.hidden = true; lbKey = null;
       for (const id of ['gm-stage', 'gm-foot', 'gm-bar']) { const node = $(id); if (node) node.inert = false; }
       body.classList.remove('gm-lb-open');
       if (ops.closeDetail) ops.closeDetail();
@@ -783,7 +782,7 @@
       const list = navList(), at = list.findIndex(r => r.item.key === lbKey), next = list[at + delta];
       if (!next) return;
       if (ops.closeDetail) ops.closeDetail();
-      lbKey = next.item.key; lbTrigger = lbTriggerFor(next.item.key);
+      lbKey = next.item.key;
       renderLightbox();
     }
     const lbTriggerFor = key => host.querySelector('.gm-item[data-key="' + (root.CSS && CSS.escape ? CSS.escape(key) : key) + '"]');

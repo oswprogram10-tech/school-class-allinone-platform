@@ -907,12 +907,7 @@ class InquiryService(JigsawInquiryLocalMixin):
                 random.shuffle(student_list)
 
             # Divide into chunks
-            num_students = len(student_list)
-            num_groups = max(1, (num_students + group_size - 1) // group_size)
-            # Rebalance so groups are relatively even
-            chunks: List[List[Dict[str, Any]]] = [[] for _ in range(num_groups)]
-            for i, st in enumerate(student_list):
-                chunks[i % num_groups].append(st)
+            chunks = self._split_into_group_chunks(student_list, group_size)
 
             # Snapshot existing state before modifying
             existing_detail = self._fetch_activity_groups_detail(db, activity_id)
@@ -1003,6 +998,17 @@ class InquiryService(JigsawInquiryLocalMixin):
             )
 
         return self._fetch_activity_groups_detail_public(activity_id)
+
+    @staticmethod
+    def _split_into_group_chunks(student_list, group_size):
+        """학생 목록을 모둠 수에 맞춰 고르게 나눈다(순서대로 돌아가며 배분)."""
+        num_students = len(student_list)
+        num_groups = max(1, (num_students + group_size - 1) // group_size)
+        # Rebalance so groups are relatively even
+        chunks: List[List[Dict[str, Any]]] = [[] for _ in range(num_groups)]
+        for i, st in enumerate(student_list):
+            chunks[i % num_groups].append(st)
+        return chunks
 
     def manual_assign_groups(
         self, actor: str, activity_id: str, groups_data: List[Dict[str, Any]]
@@ -1423,47 +1429,57 @@ class InquiryService(JigsawInquiryLocalMixin):
                     "topics": j_cfg.get("topics", []),
                 }
 
-            return {
-                "activity": {
-                    "id": act["id"],
-                    "class_id": act["class_id"],
-                    "title": act["title"],
-                    "learning_goal": act["learning_goal"],
-                    "guide": act["guide"],
-                    "expected_duration": act["expected_duration"],
-                    "stages": json.loads(act["stages"]),
-                    "current_stage_index": act["current_stage_index"],
-                    "status": act["status"],
-                    "mission_config": mission_config,
-                    "mission_status": mission_status,
-                },
-                "group": {
-                    "id": grp["id"],
-                    "name": grp["name"],
-                    "color": grp["color"],
-                    "members": [dict(m) for m in members],
-                },
-                "shared_notes": {
-                    "version": note["version"],
-                    "cards": json.loads(note["cards_json"]),
-                    "conclusion": note["conclusion"],
-                    "checklist": json.loads(note["checklist_json"]),
-                    "mission_progress": json.loads(note["mission_progress_json"]),
-                    "updated_by": note["updated_by"],
-                    "updated_at": note["updated_at"],
-                },
-                "reflection": {
-                    "collaboration_praise": reflection["collaboration_praise"],
-                    "evidence_used": reflection["evidence_used"],
-                    "next_improvements": reflection["next_improvements"],
-                    "updated_at": reflection["updated_at"],
-                },
-                "my_exit_ticket": my_exit_ticket,
-                "teacher_note": t_note["note"] if (t_note and is_teacher) else "",
-                "files": self.list_group_files(actor, activity_id, group_id),
-                "is_teacher": is_teacher,
-                "jigsaw": jigsaw_data,
-            }
+            return self._build_group_workspace_response(
+                actor, activity_id, group_id, act, grp, members, note, reflection,
+                my_exit_ticket, t_note, mission_config, mission_status, jigsaw_data, is_teacher,
+            )
+
+    def _build_group_workspace_response(
+        self, actor, activity_id, group_id, act, grp, members, note, reflection,
+        my_exit_ticket, t_note, mission_config, mission_status, jigsaw_data, is_teacher,
+    ):
+        """get_group_workspace의 응답 dict를 조립한다."""
+        return {
+            "activity": {
+                "id": act["id"],
+                "class_id": act["class_id"],
+                "title": act["title"],
+                "learning_goal": act["learning_goal"],
+                "guide": act["guide"],
+                "expected_duration": act["expected_duration"],
+                "stages": json.loads(act["stages"]),
+                "current_stage_index": act["current_stage_index"],
+                "status": act["status"],
+                "mission_config": mission_config,
+                "mission_status": mission_status,
+            },
+            "group": {
+                "id": grp["id"],
+                "name": grp["name"],
+                "color": grp["color"],
+                "members": [dict(m) for m in members],
+            },
+            "shared_notes": {
+                "version": note["version"],
+                "cards": json.loads(note["cards_json"]),
+                "conclusion": note["conclusion"],
+                "checklist": json.loads(note["checklist_json"]),
+                "mission_progress": json.loads(note["mission_progress_json"]),
+                "updated_by": note["updated_by"],
+                "updated_at": note["updated_at"],
+            },
+            "reflection": {
+                "collaboration_praise": reflection["collaboration_praise"],
+                "evidence_used": reflection["evidence_used"],
+                "next_improvements": reflection["next_improvements"],
+                "updated_at": reflection["updated_at"],
+            },
+            "my_exit_ticket": my_exit_ticket,
+            "teacher_note": t_note["note"] if (t_note and is_teacher) else "",
+            "files": self.list_group_files(actor, activity_id, group_id),
+            "is_teacher": is_teacher,
+            "jigsaw": jigsaw_data,
+        }
 
     def sync_shared_notes(
         self,
@@ -2182,176 +2198,17 @@ class InquiryService(JigsawInquiryLocalMixin):
 
             slide_filenames.sort(key=_slide_sort_key)
 
-            try:
-                if "ppt/presentation.xml" in zf.namelist() and "ppt/_rels/presentation.xml.rels" in zf.namelist():
-                    rels_root = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
-                    rid_to_target = {}
-                    for rel in rels_root:
-                        rid = rel.attrib.get("Id")
-                        target = rel.attrib.get("Target", "")
-                        if target.startswith("slides/"):
-                            rid_to_target[rid] = f"ppt/{target}"
-                        elif target.startswith("/ppt/slides/"):
-                            rid_to_target[rid] = target.lstrip("/")
-
-                    pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
-                    ordered_slides = []
-                    for elem in pres_root.iter():
-                        if elem.tag.endswith("sldId"):
-                            rid = elem.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id") or elem.attrib.get("id")
-                            if rid in rid_to_target and rid_to_target[rid] in zf.namelist():
-                                ordered_slides.append(rid_to_target[rid])
-                    if ordered_slides:
-                        slide_filenames = ordered_slides
-            except Exception:
-                pass
+            slide_filenames = self._order_pptx_slide_filenames(zf, slide_filenames)
 
             for idx, slide_name in enumerate(slide_filenames, start=1):
                 slide_xml_bytes = zf.read(slide_name)
                 slide_root = ET.fromstring(slide_xml_bytes)
 
-                slide_title = ""
-                paragraphs = []
-                formatted_paragraphs = []
+                slide_title, paragraphs, formatted_paragraphs = self._parse_pptx_slide_text(slide_root, idx)
 
-                for sp in slide_root.iter():
-                    if sp.tag.endswith("}sp"):
-                        is_title = False
-                        for ph in sp.iter():
-                            if ph.tag.endswith("}ph"):
-                                ph_type = ph.attrib.get("type", "")
-                                if ph_type in ("title", "ctrTitle"):
-                                    is_title = True
-                                    break
+                image_rels, notes = self._read_pptx_slide_notes_and_image_rels(zf, slide_name, idx)
 
-                        shape_paras = []
-                        shape_rich = []
-                        for p in sp.iter():
-                            if p.tag.endswith("}p"):
-                                align = "left"
-                                for child in p:
-                                    if child.tag.endswith("}pPr"):
-                                        algn = child.attrib.get("algn", "")
-                                        if algn == "ctr":
-                                            align = "center"
-                                        elif algn in ("r", "dist"):
-                                            align = "right"
-                                        elif algn == "l":
-                                            align = "left"
-                                runs = []
-                                for r in p:
-                                    if r.tag.endswith("}r"):
-                                        run_text = ""
-                                        bold = False
-                                        italic = False
-                                        color = None
-                                        for elem in r:
-                                            if elem.tag.endswith("}rPr"):
-                                                bold = elem.attrib.get("b") in ("1", "true")
-                                                italic = elem.attrib.get("i") in ("1", "true")
-                                                for c in elem.iter():
-                                                    if c.tag.endswith("}srgbClr"):
-                                                        color = "#" + c.attrib.get("val", "")
-                                            elif elem.tag.endswith("}t") and elem.text:
-                                                run_text += elem.text
-                                        if run_text:
-                                            runs.append({"text": run_text, "bold": bold, "italic": italic, "color": color})
-                                full_line = "".join(r["text"] for r in runs).strip()
-                                if full_line:
-                                    shape_paras.append(full_line)
-                                    shape_rich.append({"text": full_line, "runs": runs, "align": align})
-
-                        if shape_paras:
-                            if is_title and not slide_title:
-                                slide_title = shape_paras[0]
-                                if len(shape_paras) > 1:
-                                    paragraphs.extend(shape_paras[1:])
-                                    formatted_paragraphs.extend(shape_rich[1:])
-                            else:
-                                paragraphs.extend(shape_paras)
-                                formatted_paragraphs.extend(shape_rich)
-
-                if not slide_title:
-                    if paragraphs:
-                        slide_title = paragraphs[0]
-                        paragraphs = paragraphs[1:]
-                        if formatted_paragraphs:
-                            formatted_paragraphs = formatted_paragraphs[1:]
-                    else:
-                        slide_title = f"슬라이드 {idx}"
-
-                image_rels = {}
-                notes = ""
-                base_name = slide_name.split("/")[-1]
-                slide_rels_path = f"ppt/slides/_rels/{base_name}.rels"
-                if slide_rels_path in zf.namelist():
-                    try:
-                        srels_root = ET.fromstring(zf.read(slide_rels_path))
-                        for rel in srels_root:
-                            rel_type = rel.attrib.get("Type", "")
-                            target = rel.attrib.get("Target", "")
-                            rid = rel.attrib.get("Id", "")
-                            if "notesSlide" in rel_type:
-                                note_path = f"ppt/{target}" if not target.startswith("ppt/") else target
-                                note_path = note_path.replace("slides/../", "")
-                                if note_path in zf.namelist():
-                                    note_root = ET.fromstring(zf.read(note_path))
-                                    note_lines = []
-                                    for t in note_root.iter():
-                                        if t.tag.endswith("}t") and t.text:
-                                            note_lines.append(t.text)
-                                    notes = " ".join(note_lines).strip()
-                            elif "image" in rel_type:
-                                img_path = target.replace("../", "ppt/")
-                                if not img_path.startswith("ppt/"):
-                                    img_path = f"ppt/{img_path.lstrip('/')}"
-                                if img_path in zf.namelist():
-                                    image_rels[rid] = img_path
-                    except Exception:
-                        pass
-
-                if not notes:
-                    direct_note_path = f"ppt/notesSlides/notesSlide{idx}.xml"
-                    if direct_note_path in zf.namelist():
-                        try:
-                            note_root = ET.fromstring(zf.read(direct_note_path))
-                            note_lines = []
-                            for t in note_root.iter():
-                                if t.tag.endswith("}t") and t.text:
-                                    note_lines.append(t.text)
-                            notes = " ".join(note_lines).strip()
-                        except Exception:
-                            pass
-
-                slide_images = []
-                used_rids = set()
-                for blip in slide_root.iter():
-                    if blip.tag.endswith("}blip"):
-                        for k, v in blip.attrib.items():
-                            if k.endswith("}embed") and v in image_rels and v not in used_rids:
-                                used_rids.add(v)
-                                img_path = image_rels[v]
-                                try:
-                                    img_bytes = zf.read(img_path)
-                                    if len(img_bytes) <= 4 * 1024 * 1024:
-                                        ext = img_path.split(".")[-1].lower()
-                                        mime = {
-                                            "png": "image/png",
-                                            "jpg": "image/jpeg",
-                                            "jpeg": "image/jpeg",
-                                            "gif": "image/gif",
-                                            "webp": "image/webp",
-                                            "svg": "image/svg+xml",
-                                        }.get(ext, "image/png")
-                                        b64 = base64.b64encode(img_bytes).decode("ascii")
-                                        slide_images.append({
-                                            "rId": v,
-                                            "name": img_path.split("/")[-1],
-                                            "mime": mime,
-                                            "data_url": f"data:{mime};base64,{b64}",
-                                        })
-                                except Exception:
-                                    pass
+                slide_images = self._read_pptx_slide_images(zf, slide_root, image_rels)
 
                 slides_data.append({
                     "index": idx,
@@ -2363,6 +2220,189 @@ class InquiryService(JigsawInquiryLocalMixin):
                 })
 
         return slides_data
+
+    @staticmethod
+    def _order_pptx_slide_filenames(zf, slide_filenames):
+        """presentation.xml 순서대로 슬라이드 파일 목록을 정렬한다. 실패하면 입력 순서를 유지한다."""
+        try:
+            if "ppt/presentation.xml" in zf.namelist() and "ppt/_rels/presentation.xml.rels" in zf.namelist():
+                rels_root = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
+                rid_to_target = {}
+                for rel in rels_root:
+                    rid = rel.attrib.get("Id")
+                    target = rel.attrib.get("Target", "")
+                    if target.startswith("slides/"):
+                        rid_to_target[rid] = f"ppt/{target}"
+                    elif target.startswith("/ppt/slides/"):
+                        rid_to_target[rid] = target.lstrip("/")
+
+                pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
+                ordered_slides = []
+                for elem in pres_root.iter():
+                    if elem.tag.endswith("sldId"):
+                        rid = elem.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id") or elem.attrib.get("id")
+                        if rid in rid_to_target and rid_to_target[rid] in zf.namelist():
+                            ordered_slides.append(rid_to_target[rid])
+                if ordered_slides:
+                    slide_filenames = ordered_slides
+        except Exception:
+            pass
+        return slide_filenames
+
+    @staticmethod
+    def _parse_pptx_slide_text(slide_root, idx):
+        """슬라이드 XML에서 (제목, 문단, 서식 문단)을 뽑는다."""
+        slide_title = ""
+        paragraphs = []
+        formatted_paragraphs = []
+
+        for sp in slide_root.iter():
+            if sp.tag.endswith("}sp"):
+                is_title = False
+                for ph in sp.iter():
+                    if ph.tag.endswith("}ph"):
+                        ph_type = ph.attrib.get("type", "")
+                        if ph_type in ("title", "ctrTitle"):
+                            is_title = True
+                            break
+
+                shape_paras = []
+                shape_rich = []
+                for p in sp.iter():
+                    if p.tag.endswith("}p"):
+                        align = "left"
+                        for child in p:
+                            if child.tag.endswith("}pPr"):
+                                algn = child.attrib.get("algn", "")
+                                if algn == "ctr":
+                                    align = "center"
+                                elif algn in ("r", "dist"):
+                                    align = "right"
+                                elif algn == "l":
+                                    align = "left"
+                        runs = []
+                        for r in p:
+                            if r.tag.endswith("}r"):
+                                run_text = ""
+                                bold = False
+                                italic = False
+                                color = None
+                                for elem in r:
+                                    if elem.tag.endswith("}rPr"):
+                                        bold = elem.attrib.get("b") in ("1", "true")
+                                        italic = elem.attrib.get("i") in ("1", "true")
+                                        for c in elem.iter():
+                                            if c.tag.endswith("}srgbClr"):
+                                                color = "#" + c.attrib.get("val", "")
+                                    elif elem.tag.endswith("}t") and elem.text:
+                                        run_text += elem.text
+                                if run_text:
+                                    runs.append({"text": run_text, "bold": bold, "italic": italic, "color": color})
+                        full_line = "".join(r["text"] for r in runs).strip()
+                        if full_line:
+                            shape_paras.append(full_line)
+                            shape_rich.append({"text": full_line, "runs": runs, "align": align})
+
+                if shape_paras:
+                    if is_title and not slide_title:
+                        slide_title = shape_paras[0]
+                        if len(shape_paras) > 1:
+                            paragraphs.extend(shape_paras[1:])
+                            formatted_paragraphs.extend(shape_rich[1:])
+                    else:
+                        paragraphs.extend(shape_paras)
+                        formatted_paragraphs.extend(shape_rich)
+
+        if not slide_title:
+            if paragraphs:
+                slide_title = paragraphs[0]
+                paragraphs = paragraphs[1:]
+                if formatted_paragraphs:
+                    formatted_paragraphs = formatted_paragraphs[1:]
+            else:
+                slide_title = f"슬라이드 {idx}"
+        return slide_title, paragraphs, formatted_paragraphs
+
+    @staticmethod
+    def _read_pptx_slide_notes_and_image_rels(zf, slide_name, idx):
+        """슬라이드의 이미지 관계(rId→경로)와 발표자 노트를 읽는다."""
+        image_rels = {}
+        notes = ""
+        base_name = slide_name.split("/")[-1]
+        slide_rels_path = f"ppt/slides/_rels/{base_name}.rels"
+        if slide_rels_path in zf.namelist():
+            try:
+                srels_root = ET.fromstring(zf.read(slide_rels_path))
+                for rel in srels_root:
+                    rel_type = rel.attrib.get("Type", "")
+                    target = rel.attrib.get("Target", "")
+                    rid = rel.attrib.get("Id", "")
+                    if "notesSlide" in rel_type:
+                        note_path = f"ppt/{target}" if not target.startswith("ppt/") else target
+                        note_path = note_path.replace("slides/../", "")
+                        if note_path in zf.namelist():
+                            note_root = ET.fromstring(zf.read(note_path))
+                            note_lines = []
+                            for t in note_root.iter():
+                                if t.tag.endswith("}t") and t.text:
+                                    note_lines.append(t.text)
+                            notes = " ".join(note_lines).strip()
+                    elif "image" in rel_type:
+                        img_path = target.replace("../", "ppt/")
+                        if not img_path.startswith("ppt/"):
+                            img_path = f"ppt/{img_path.lstrip('/')}"
+                        if img_path in zf.namelist():
+                            image_rels[rid] = img_path
+            except Exception:
+                pass
+
+        if not notes:
+            direct_note_path = f"ppt/notesSlides/notesSlide{idx}.xml"
+            if direct_note_path in zf.namelist():
+                try:
+                    note_root = ET.fromstring(zf.read(direct_note_path))
+                    note_lines = []
+                    for t in note_root.iter():
+                        if t.tag.endswith("}t") and t.text:
+                            note_lines.append(t.text)
+                    notes = " ".join(note_lines).strip()
+                except Exception:
+                    pass
+        return image_rels, notes
+
+    @staticmethod
+    def _read_pptx_slide_images(zf, slide_root, image_rels):
+        """슬라이드에 삽입된 이미지(4MB 이하)를 data URL로 읽는다."""
+        slide_images = []
+        used_rids = set()
+        for blip in slide_root.iter():
+            if blip.tag.endswith("}blip"):
+                for k, v in blip.attrib.items():
+                    if k.endswith("}embed") and v in image_rels and v not in used_rids:
+                        used_rids.add(v)
+                        img_path = image_rels[v]
+                        try:
+                            img_bytes = zf.read(img_path)
+                            if len(img_bytes) <= 4 * 1024 * 1024:
+                                ext = img_path.split(".")[-1].lower()
+                                mime = {
+                                    "png": "image/png",
+                                    "jpg": "image/jpeg",
+                                    "jpeg": "image/jpeg",
+                                    "gif": "image/gif",
+                                    "webp": "image/webp",
+                                    "svg": "image/svg+xml",
+                                }.get(ext, "image/png")
+                                b64 = base64.b64encode(img_bytes).decode("ascii")
+                                slide_images.append({
+                                    "rId": v,
+                                    "name": img_path.split("/")[-1],
+                                    "mime": mime,
+                                    "data_url": f"data:{mime};base64,{b64}",
+                                })
+                        except Exception:
+                            pass
+        return slide_images
 
     def upload_group_file(
         self, actor: str, activity_id: str, group_id: str, filename: str, file_bytes: bytes, mime_type: Optional[str] = None

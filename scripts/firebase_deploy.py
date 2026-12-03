@@ -33,11 +33,11 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                  "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/admin_game_review_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/school_admin.py", "cloud/school_admin_routes.py", "cloud/school_admin_teachers.py", "cloud/api_server.py", "cloud/oidc_provider.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/offline_devices.py", "cloud/offline_device_routes.py", "cloud/offline_api_server.py", "cloud/offline_lessons.py", "cloud/offline_submissions.py", "cloud/offline_roles.py", "cloud/guardian_portal.py", "cloud/guardian_routes.py", "cloud/guardian_engagement.py", "cloud/guardian_school_life.py", "cloud/notifications.py", "cloud/notifications_routes.py", "cloud/direct_migration.py", "cloud/direct_migration_routes.py", "cloud/attendance.py", "cloud/attendance_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py", "cloud/weather.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
-                "cloud/game_service.py", "cloud/game_package.py", "cloud/local_compat.py", "cloud/market_certificate.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/class_point_store.py", "cloud/seating_chart.py", "cloud/wellbeing.py",
+                "cloud/game_service.py", "cloud/game_service_shared.py", "cloud/game_service_status.py", "cloud/game_service_report.py", "cloud/game_service_rooms.py", "cloud/game_service_sdk.py", "cloud/game_service_packages.py", "cloud/game_service_shares.py", "cloud/game_service_submissions.py", "cloud/game_service_installs.py", "cloud/game_package.py", "cloud/local_compat.py", "cloud/market_certificate.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/class_point_store.py", "cloud/seating_chart.py", "cloud/wellbeing.py",
                 "cloud/adaptive_diagnostics.py", "cloud/ai_tutoring.py", "cloud/interactive_materials.py",
                 "cloud/class_showcase.py", "cloud/class_exhibitions.py", "cloud/class_focus_mode.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_shared.py", "cloud/backup_retention.py", "cloud/backup_run_engine.py", "cloud/backup_plan.py", "cloud/backup_media.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
-                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/authoring_items.py", "cloud/class_roster.py", "cloud/learning_analysis.py", "cloud/problem_packages.py", "cloud/lesson_flows.py", "cloud/help_requests.py", "cloud/student_support.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/internal_auth.py", "cloud/games_runtime.js",
+                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/authoring_items.py", "cloud/class_roster.py", "cloud/service_guards.py", "cloud/learning_analysis.py", "cloud/problem_packages.py", "cloud/lesson_flows.py", "cloud/help_requests.py", "cloud/student_support.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/internal_auth.py", "cloud/games_runtime.js",
                 "cloud/picture_password.py",
                 "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/jigsaw_inquiry.py", "cloud/evaluation_exports.py",
                 "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py", "cloud/evaluation_ai_live.py", "cloud/ai_provider_client.py",
@@ -45,13 +45,14 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/secret_keys.py", "cloud/service_container.py", "cloud/network_diagnostics.py",
                 "cloud/tasks_announcements.py", "cloud/tasks_announcements_routes.py",
                 "cloud/classroom_toolkit.py", "cloud/classroom_toolkit_routes.py",
+                "cloud/learning_ext_worksheet.py", "cloud/learning_ext_video.py", "cloud/learning_ext_lesson_flow.py", "cloud/learning_ext_schedule.py", "cloud/learning_ext_compare.py", "cloud/learning_ext_courses.py", "cloud/learning_ext_cardscan.py", "cloud/learning_ext_help.py",
                 "cloud/classroom_diagnostics.py", "cloud/classroom_diagnostic_routes.py",
                 "cloud/site/cloud-classroom-diagnostics-ui.js",
                 "cloud/external_links.py", "cloud/external_link_routes.py",
                 "cloud/growth_timeline.py", "cloud/growth_timeline_routes.py",
                 "cloud/ai_authoring.py", "cloud/ai_authoring_routes.py",
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_state.py", "cloud/server_game_routes.py",
-                "cloud/marketplace.py", "cloud/marketplace_payments.py", "cloud/marketplace_covers.py", "cloud/marketplace_popular.py", "cloud/game_content_shares.py",
+                "cloud/marketplace.py", "cloud/marketplace_payments.py", "cloud/marketplace_covers.py", "cloud/marketplace_popular.py", "cloud/marketplace_shared.py", "cloud/marketplace_collections.py", "cloud/marketplace_copy.py", "cloud/marketplace_detail.py", "cloud/marketplace_fit.py", "cloud/marketplace_ranking.py", "cloud/marketplace_reports.py", "cloud/marketplace_search.py", "cloud/game_content_shares.py",
                 "cloud/class_materials.py", "cloud/class_materials_routes.py", "cloud/installer_security.py", "cloud/game_scanning.py", "cloud/scan_rules/game_js.yar", "cloud/app_converter.py", "cloud/conversion_worker.py", "cloud/converter_cloud.py", "cloud/security-entrypoint.sh",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js", "cloud/server_game_state_sync.js", "cloud/server_game_assets.js", "cloud/server_game_library.js", "cloud/asset_packs.json",
                 "cloud/run-server-game.template.yaml")
@@ -501,7 +502,7 @@ def deploy(client, activate=False, runtime_policy=None):
             "template": {"serviceAccount": RUNTIME, "maxInstanceRequestConcurrency": concurrency,
                 "timeout": "3600s", "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
                 "containers": [{"image": state["image"], "ports": [{"containerPort": 8080}], "env": env,
-                    "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": False},
+                    "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": True},
                     "startupProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 3, "failureThreshold": 20}}]}}
     if activate and (not state.get("live_auth_revocation_verified") or not state.get("live_hosting_verified")
                      or state.get("verified_image") != state["image"] or state.get("hosting_verified_image") != state["image"]):
