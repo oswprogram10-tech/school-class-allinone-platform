@@ -64,6 +64,7 @@ SPLIT_MODULES = (
     ("cloud/game_service_report.py", "GameReportMixin"),
     ("cloud/game_service_rooms.py", "GameRoomsMixin"),
     ("cloud/game_service_sdk.py", "GameSdkMixin"),
+    ("cloud/game_service_packages.py", "GamePackagesMixin"),
 )
 
 # The methods of GameService before the split (commit 2fb55218) and how each is defined.
@@ -129,6 +130,7 @@ SERVICE_METHOD_KINDS = {
 PATCHED_GLOBAL_READERS = {
     "check_rate_limit": ("join_room",),
     "_sdk_utcnow": ("check_sdk_pair", "save_sdk_progress", "save_sdk_result"),
+    "APPROVED_CATALOG": ("get_catalog", "inspect_package", "_approved_catalog_by_hash"),
 }
 
 
