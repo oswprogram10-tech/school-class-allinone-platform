@@ -217,13 +217,16 @@
     /* ---- 자료 불러오기 */
     async function load() {
       let data = {};
-      try { data = await env.call('/api/marketplace/popular'); } catch (error) { if (error && error.expired) throw error; data = {}; }
+      // 두 호출을 함께 보낸다. 추천 호출의 거절은 미리 잡아 둬서 인기 호출이 먼저 던져도 처리되지 않은 거절로 남지 않는다.
+      const popularCall = env.call('/api/marketplace/popular');
+      const featuredCall = env.call('/api/marketplace/featured').then(value => ({ value }), () => ({ failed: true }));
+      try { data = await popularCall; } catch (error) { if (error && error.expired) throw error; data = {}; }
       items = Array.isArray(data && data.items) ? data.items.filter(item => item && item.id && item.type).slice(0, 10) : [];
       reviewer = false; featured = [];
-      try {   // 검토자만 추천 관리를 본다: 서버가 403 이면 칸이 없다
-        const f = await env.call('/api/marketplace/featured');
+      {   // 검토자만 추천 관리를 본다: 서버가 403 이면 칸이 없다
+        const f = (await featuredCall).value;
         if (f && Array.isArray(f.items)) { reviewer = true; featured = f.items; }
-      } catch { reviewer = false; featured = []; }
+      }
       if (current >= items.length) current = Math.max(items.length - 1, 0);
       env.onCount(items.length);
       return items.length;

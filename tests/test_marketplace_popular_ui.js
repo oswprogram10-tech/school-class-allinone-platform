@@ -111,6 +111,7 @@ async function withPage(options, run) {
         const found = state.all.find(r => r.id === url.searchParams.get('id'));
         if (!found) { status = 404; value = { error: '없음' }; } else value = { ...found, package: { files: [] }, fit: {} };
       }
+      if (state.gate && state.gate[p]) await state.gate[p];   // a test may hold one answer back
       return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
     });
     const page = await context.newPage();
@@ -1021,6 +1022,27 @@ test('MKTRANS: the wood backdrop of the main menu is only kept in the dark theme
     assert.equal(box.y, 0, 'it starts at the very top of the page');
     assert.match(await page.locator('#mk-main-wood').evaluate(e => getComputedStyle(e).backgroundSize), /^420px/);
     assert.equal(await page.locator('#mk-main-wood').evaluate(e => getComputedStyle(e).pointerEvents), 'none');
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('boot: the three start calls are sent together, and the popular button waits for all of them', { skip }, async () => {
+  const errors = await withPage({ count: 10, floor: 'tr' }, async ({ page, state, open }) => {
+    let release;
+    state.gate = { '/api/marketplace/reports': new Promise(resolve => { release = resolve; }) };
+    await open('/marketplace.html#all');
+    // the report answer is held back; the other two groups were not waiting for it
+    const asked = path => state.calls.some(call => call.path === path);
+    for (let i = 0; i < 100 && !(asked('/api/marketplace/payments/config') && asked('/api/marketplace/reports') && asked('/api/marketplace/featured')); i++) await page.waitForTimeout(20);
+    assert.ok(asked('/api/marketplace/payments/config'), 'payment config asked while the report answer is pending');
+    assert.ok(asked('/api/marketplace/popular') && asked('/api/marketplace/featured'), 'popular and featured asked while the report answer is pending');
+    assert.equal(asked('/api/marketplace/search'), false, 'the list search waits for the three groups');
+    await page.waitForTimeout(300);   // popular has answered by now
+    assert.equal(await page.locator('#open-popular').isHidden(), true, 'the popular button is not shown before the popular screen is ready');
+    release();
+    await page.locator('.mk-row').first().waitFor();
+    assert.equal(await page.locator('#open-popular').isVisible(), true);
+    assert.equal(await page.locator('#open-popular .mk-count').textContent(), '10');
   });
   assert.deepEqual(errors, []);
 });
