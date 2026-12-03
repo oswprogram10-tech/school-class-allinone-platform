@@ -61,7 +61,7 @@ class ClassroomToolkitService:
     def _teacher_check(self, actor, class_id, action="read"):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        teacher_doc = self.db.collection("teachers").document(actor["id"]).get()
+        teacher_doc = core_store.teacher_doc(self.db, actor["id"]).get()
         if not teacher_doc.exists:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         uid = (teacher_doc.to_dict() or {}).get("uid") or actor["id"]

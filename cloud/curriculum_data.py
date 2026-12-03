@@ -33,7 +33,7 @@ class CurriculumDataService:
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
         teacher_id = actor["id"]
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return teacher_id
@@ -184,7 +184,7 @@ class CurriculumDataService:
         }
 
         release_ref = self.db.collection('curriculumReleases').document(rid)
-        teacher_ref = self.db.collection('teachers').document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -245,7 +245,7 @@ class CurriculumDataService:
             'created_at': now,
         }
 
-        teacher_ref = self.db.collection('teachers').document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         transaction = self.db.transaction()
 
         @self.identity._transactional

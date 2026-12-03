@@ -121,7 +121,7 @@ class GuardianPortalService:
         class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
         membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         transaction = self.db.transaction()
         created_at = _now()
 
@@ -276,7 +276,7 @@ class GuardianPortalService:
         class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
         member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         mapping_ref = self.db.collection("uidMappings").document(guardian["id"])
         now = _now()
         transaction = self.db.transaction()
@@ -700,7 +700,7 @@ class GuardianPortalService:
         return actor["id"]
 
     def _teacher_uid(self, teacher_id):
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         profile = snap.to_dict() if snap.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
@@ -754,7 +754,7 @@ class GuardianPortalService:
                 or not class_row or class_row.get("active") is not True
                 or class_row.get("owner_id") != teacher_id):
             return False
-        teacher_snap = self.db.collection("teachers").document(teacher_id).get()
+        teacher_snap = core_store.teacher_doc(self.db, teacher_id).get()
         teacher = teacher_snap.to_dict() if teacher_snap.exists else None
         if (not teacher or teacher.get("active") is not True
                 or not isinstance(teacher.get("uid"), str)):

@@ -71,6 +71,7 @@ from .backup_shared import (CONFIRMATION_STATUSES, DEFAULT_OPERATOR_DEADLINE, DE
                             RUN_COMPLETE, RUN_DELETED, RUN_DELETING, RUN_FAILED, RUN_RUNNING,
                             RUN_STALE, _LOGGER, _default_policy, _external_module_row, _in_chunks,
                             _now, validate_restore_target)
+from . import core_store
 
 __all__ = ["BackupService", "verify_scheduler_request", "validate_restore_target"]
 
@@ -92,13 +93,13 @@ class BackupService(BackupRetentionMixin, BackupRunEngineMixin, BackupPlanMixin,
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
         teacher_id = actor["id"]
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return teacher_id
 
     def _teacher_uid(self, teacher_id):
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         data = profile.to_dict() if profile.exists else None
         uid = data.get("uid") if data else None
         if not isinstance(uid, str) or not uid or data.get("active") is not True:

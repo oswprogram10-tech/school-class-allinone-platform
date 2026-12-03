@@ -158,7 +158,7 @@ class WellbeingService(ClassMemberGuardMixin):
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        profile = self.db.collection("teachers").document(actor["id"]).get()
+        profile = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = profile.to_dict() if profile.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
@@ -473,7 +473,7 @@ class WellbeingService(ClassMemberGuardMixin):
             if expires is not None and expires <= _now().timestamp():
                 continue
             teacher_id = row.get("teacher_id")
-            teacher = self.db.collection("teachers").document(teacher_id).get() if teacher_id else None
+            teacher = core_store.teacher_doc(self.db, teacher_id).get() if teacher_id else None
             profile = teacher.to_dict() if teacher and teacher.exists else {}
             rows.append({
                 "teacher_id": teacher_id,
@@ -719,13 +719,13 @@ class WellbeingService(ClassMemberGuardMixin):
         if email_snap.exists:
             email_doc = email_snap.to_dict() or {}
             if email_doc.get("active") is True and email_doc.get("uid"):
-                for snap in self.db.collection("teachers").where("uid", "==", email_doc["uid"]).stream():
+                for snap in core_store.teacher_collection(self.db).where("uid", "==", email_doc["uid"]).stream():
                     row = snap.to_dict() or {}
                     if row.get("active") is True:
                         target = snap.id
                         break
         if not target:
-            for snap in self.db.collection("teachers").where("email", "==", login).stream():
+            for snap in core_store.teacher_collection(self.db).where("email", "==", login).stream():
                 row = snap.to_dict() or {}
                 if row.get("active") is True:
                     target = snap.id

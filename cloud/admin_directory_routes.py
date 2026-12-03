@@ -31,7 +31,7 @@ def dispatch_admin_directory_route(handler, path, *, settings, identity_provider
     try:
         require_admin_directory_service(handler.headers.get("Authorization", ""), settings)
         identity = identity_provider()
-        teacher_snap = identity.db.collection("teachers").document(teacher_id).get()
+        teacher_snap = core_store.teacher_doc(identity.db, teacher_id).get()
         teacher = teacher_snap.to_dict() if teacher_snap.exists else None
         if not teacher:
             raise IdentityError("교사 계정을 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
@@ -103,7 +103,7 @@ def _dispatch_membership_link(handler, teacher_id, settings, identity_provider):
         school_id, school_name, joined_at, revision = _validate_membership_body(body)
         identity = identity_provider()
         db = identity.db
-        teacher_ref = db.collection("teachers").document(teacher_id)
+        teacher_ref = core_store.teacher_doc(db, teacher_id)
         teacher_snap = teacher_ref.get()
         teacher = teacher_snap.to_dict() if teacher_snap.exists else None
         if not teacher:

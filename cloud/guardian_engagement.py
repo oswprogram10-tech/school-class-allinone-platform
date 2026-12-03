@@ -113,7 +113,7 @@ class GuardianEngagementService:
         return actor["id"]
 
     def _teacher_uid(self, teacher_id):
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         profile = snap.to_dict() if snap.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
@@ -182,7 +182,7 @@ class GuardianEngagementService:
         if (not room or room.get("active") is not True
                 or room.get("owner_id") != teacher_id):
             raise IdentityError("교사가 승인한 활성 보호자 연결이 아닙니다.", 403, "ACTIVE_LINK_REQUIRED")
-        teacher_snap = self.db.collection("teachers").document(teacher_id).get()
+        teacher_snap = core_store.teacher_doc(self.db, teacher_id).get()
         teacher = teacher_snap.to_dict() if teacher_snap.exists else None
         if (not teacher or teacher.get("active") is not True
                 or not isinstance(teacher.get("uid"), str)):

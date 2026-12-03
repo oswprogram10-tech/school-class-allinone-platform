@@ -505,7 +505,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
 
     def _teacher_uid(self, actor):
         teacher_id = self._teacher(actor)
-        teacher = self.db.collection("teachers").document(teacher_id).get()
+        teacher = core_store.teacher_doc(self.db, teacher_id).get()
         profile = teacher.to_dict() if teacher.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -698,7 +698,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             raise IdentityError("2차 승인자(동료 교사 또는 관리자)를 지정해야 합니다.", 400, "INVALID_REQUEST")
 
         # Resolve approver 2
-        app2_snap = self.db.collection("teachers").document(approver_2).get()
+        app2_snap = core_store.teacher_doc(self.db, approver_2).get()
         if not app2_snap.exists:
             # Maybe provided email
             email_key = _email_key(approver_2)
@@ -707,7 +707,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 app2_uid = idx.to_dict().get("uid")
                 m_snap = self.db.collection("uidMappings").document(app2_uid).get()
                 app2_id = (m_snap.to_dict() or {}).get("app_user_id")
-                app2_snap = self.db.collection("teachers").document(app2_id).get() if app2_id else None
+                app2_snap = core_store.teacher_doc(self.db, app2_id).get() if app2_id else None
         if not app2_snap or not app2_snap.exists or app2_snap.to_dict().get("active") is not True:
             raise IdentityError("유효한 2차 승인자(교사)를 찾을 수 없습니다.", 404, "NOT_FOUND")
 
@@ -761,7 +761,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             raise IdentityError("지정된 2차 승인자 본인만 정책을 승인할 수 있습니다.", 403, "ACCESS_DENIED")
 
         # Verify password via Firebase Auth
-        t_snap = self.db.collection("teachers").document(teacher_id).get()
+        t_snap = core_store.teacher_doc(self.db, teacher_id).get()
         email = (t_snap.to_dict() or {}).get("email")
         try:
             self.identity._auth_request("signInWithPassword", {"email": email, "password": password, "returnSecureToken": True})
@@ -1142,7 +1142,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             raise IdentityError("지정된 2차 승인자와 일치하지 않습니다.", 403, "ACCESS_DENIED")
 
         # Verify approver 2 password
-        t_snap = self.db.collection("teachers").document(app2_id).get()
+        t_snap = core_store.teacher_doc(self.db, app2_id).get()
         email = (t_snap.to_dict() or {}).get("email")
         try:
             self.identity._auth_request("signInWithPassword", {"email": email, "password": app2_pwd, "returnSecureToken": True})

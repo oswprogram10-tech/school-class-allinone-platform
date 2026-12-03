@@ -1272,7 +1272,7 @@ class ClassShowcaseService(TeacherStudentGuardMixin):
         elif role == "teacher":
             self._require_teacher_class(actor, class_id, action="assign")
             author_id = self._teacher_id(actor)
-            t_snap = self.db.collection("teachers").document(author_id).get()
+            t_snap = core_store.teacher_doc(self.db, author_id).get()
             author_name = (t_snap.to_dict() or {}).get("name", "선생님") if t_snap.exists else "선생님"
             author_role = "teacher"
             initial_status = "approved"  # Teacher comment is automatically approved

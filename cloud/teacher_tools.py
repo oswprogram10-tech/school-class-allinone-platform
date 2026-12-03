@@ -15,7 +15,7 @@ class TeacherToolsService:
     def owner(self, actor):
         if actor.get("role") != "teacher":
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        snap = self.db.collection("teachers").document(actor["id"]).get()
+        snap = core_store.teacher_doc(self.db, actor["id"]).get()
         if not snap.exists:
             raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
         self.identity._teacher_profile(snap.to_dict()["uid"])
