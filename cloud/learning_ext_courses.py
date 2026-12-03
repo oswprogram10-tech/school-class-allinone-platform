@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from .identity import IdentityError
 from .assessment_data import _compute_state, _date
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 
 # B08 course composition: 수업(lessonTemplates) -> 단원 -> 차시 -> linked items.
@@ -451,7 +452,7 @@ class CourseCompositionMixin:
             claimed["artifacts"] = copy.deepcopy(current.get("artifacts") or {})
             claimed["publish_revision"] = int(current.get("publish_revision") or 0) + 1
             claimed["created_at"] = current.get("created_at") or now
-            self.db.collection("classes").document(class_id).get(transaction=tx)
+            core_store.class_doc(self.db, class_id).get(transaction=tx)
             tx.set(offering_ref, {
                 "id": offering_id,
                 "teacher_id": teacher_id,
@@ -643,7 +644,7 @@ class CourseCompositionMixin:
             cid = member.get("class_id")
             if not cid or cid in class_ids:
                 continue
-            room_snap = self.db.collection("classes").document(cid).get()
+            room_snap = core_store.class_doc(self.db, cid).get()
             room = room_snap.to_dict() if room_snap.exists else None
             if room and room.get("active") is True:
                 class_ids.append(cid)

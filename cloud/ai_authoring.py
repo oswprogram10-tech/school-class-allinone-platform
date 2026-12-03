@@ -360,7 +360,7 @@ class AIAuthoringService:
 
     def _get_student_names(self, teacher_id: str) -> list[str]:
         names = []
-        for c_snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+        for c_snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
             cid = c_snap.id
             for m_snap in self.db.collection("classMemberships").where("class_id", "==", cid).stream():
                 sid = (m_snap.to_dict() or {}).get("student_id")
@@ -403,7 +403,7 @@ class AIAuthoringService:
         class_id = str(payload.get("class_id") or "").strip()
         if class_id:
             class_id = _text(class_id, "학급 ID", 64)
-            class_snap = self.db.collection("classes").document(class_id).get()
+            class_snap = core_store.class_doc(self.db, class_id).get()
             if not class_snap.exists or (class_snap.to_dict() or {}).get("owner_id") != teacher_id:
                 raise IdentityError("본인 소유 학급에만 AI 초안을 연결할 수 있습니다.", 403, "ACCESS_DENIED")
         else:

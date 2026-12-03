@@ -415,7 +415,7 @@ class EvaluationMediaMixin:
             self.identity.authorize_teacher_class(uid, class_id, action="read")
             valid_class_ids = {class_id}
         else:
-            owned = [c.id for c in self.db.collection("classes").where("owner_id", "==", teacher_id).stream()]
+            owned = [c.id for c in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream()]
             grants = [gd.get("class_id") for gd in (g.to_dict() or {} for g in self.db.collection("classTeacherGrants").where("teacher_id", "==", teacher_id).stream())
                       if grant_is_active(gd)]
             valid_class_ids = set(owned) | {cid for cid in grants if cid}

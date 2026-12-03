@@ -565,7 +565,7 @@ class EvaluationAIWorkflowMixin:
     def processing_allowed(self, class_id, student_id, purpose="external_ai"):
         if not class_id or not student_id:
             return False
-        c_snap = self.db.collection("classes").document(class_id).get()
+        c_snap = core_store.class_doc(self.db, class_id).get()
         if not c_snap.exists or (c_snap.to_dict() or {}).get("active") is not True:
             return False
         teacher_id = c_snap.to_dict().get("owner_id")

@@ -33,6 +33,7 @@ from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .class_materials import verify_file_signature
 from .evaluation_media import validate_media_content
 from .inquiry_pptx import extract_pptx_slides
+from . import core_store
 try:
     from .class_exhibitions import ClassExhibitionService
 except ImportError:  # pragma: no cover - flat import path used by the packaged server
@@ -875,11 +876,11 @@ class ClassShowcaseService(TeacherStudentGuardMixin):
         class_used = used(class_id)
         if class_used + added_bytes > CLASS_MEDIA_QUOTA_BYTES:
             raise IdentityError(f"학급 전시 첨부 용량({CLASS_MEDIA_QUOTA_BYTES // MB}MB)을 넘습니다.", 413, "SHOWCASE_MEDIA_QUOTA")
-        room = (self.db.collection("classes").document(class_id).get().to_dict() or {})
+        room = (core_store.class_doc(self.db, class_id).get().to_dict() or {})
         owner_id = room.get("owner_id")
         owner_used, seen_current = 0, False
         if owner_id:
-            for snap in self.db.collection("classes").where("owner_id", "==", owner_id).stream():
+            for snap in core_store.class_collection(self.db).where("owner_id", "==", owner_id).stream():
                 seen_current = seen_current or snap.id == class_id
                 owner_used += class_used if snap.id == class_id else used(snap.id)
         if not seen_current:

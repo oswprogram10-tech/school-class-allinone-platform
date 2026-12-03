@@ -150,7 +150,7 @@ class SchoolAdminDashboardService:
 
     def _active_classes(self, school_id):
         rows = []
-        for snapshot in self.db.collection("classes").where("school_id", "==", school_id).stream():
+        for snapshot in core_store.class_collection(self.db).where("school_id", "==", school_id).stream():
             data = snapshot.to_dict() or {}
             if data.get("active") is not True:
                 continue
@@ -341,7 +341,7 @@ class SchoolAdminDashboardService:
         """
         membership, _school = self._admin_membership(actor)
         class_id = _identifier(class_id, "학급")
-        snapshot = self.db.collection("classes").document(class_id).get()
+        snapshot = core_store.class_doc(self.db, class_id).get()
         room = snapshot.to_dict() if getattr(snapshot, "exists", False) else None
         if (not room or room.get("school_id") != membership["school_id"]
                 or room.get("active") is not True):

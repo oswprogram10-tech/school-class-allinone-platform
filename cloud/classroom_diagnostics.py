@@ -130,7 +130,7 @@ class ClassroomDiagnosticsService:
                 if error.status in {403, 404}:
                     continue
                 raise
-            room_snap = self.db.collection("classes").document(class_id).get()
+            room_snap = core_store.class_doc(self.db, class_id).get()
             room = room_snap.to_dict() if room_snap.exists else {}
             pointer = self.db.collection("classroomDiagnosticClassState").document(class_id).get()
             state = pointer.to_dict() if pointer.exists else {}

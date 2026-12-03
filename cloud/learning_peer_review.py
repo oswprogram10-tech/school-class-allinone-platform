@@ -27,7 +27,7 @@ class PeerReviewMixin:
             raise IdentityError("활성 과제만 동료 피드백에 사용할 수 있습니다.", 403, "PEER_ACCESS_DENIED")
         if tx is not None:
             class_id = assignment["class_id"]
-            room = self.db.collection("classes").document(class_id).get(transaction=tx).to_dict() or {}
+            room = core_store.class_doc(self.db, class_id).get(transaction=tx).to_dict() or {}
             student = self.db.collection("students").document(student_id).get(transaction=tx).to_dict() or {}
             self.db.collection("uidMappings").document(student.get("uid") or student_id).get(transaction=tx)
             self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get(transaction=tx)
@@ -93,7 +93,7 @@ class PeerReviewMixin:
         a_snap = self.db.collection("assignments").document(assignment_id).get(transaction=tx)
         assignment = a_snap.to_dict() or {}
         class_id = assignment.get("class_id", "")
-        self.db.collection("classes").document(class_id).get(transaction=tx)
+        core_store.class_doc(self.db, class_id).get(transaction=tx)
         self.db.collection("teachers").document(teacher_id).get(transaction=tx)
         self.db.collection("classTeacherGrants").document(f"{class_id}__{teacher_id}").get(transaction=tx)
         self.assessment._authorize_teacher_assignment(actor, assignment_id, "assign", tx=tx)

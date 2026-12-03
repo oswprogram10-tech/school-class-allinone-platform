@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from .identity import IdentityError, _digest
 from .learning_common import iso as _iso, text as _text
 from .learning_common import created_at_sort_key as _created_at_sort_key
+from . import core_store
 
 
 VIDEO_ACTIVITY_MAX_PROMPTS = 20
@@ -95,7 +96,7 @@ class VideoActivitiesMixin:
                 break
         if not found:
             raise IdentityError("이 학급의 활동을 열람할 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         room_doc = room.to_dict() if room.exists else {}
         if room_doc.get("active") is not True or room_doc.get("status") == "archived":
             raise IdentityError("이 학급의 활동을 열람할 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
@@ -197,7 +198,7 @@ class VideoActivitiesMixin:
         for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
             doc = snap.to_dict() or {}
             if doc.get("active") is True and doc.get("class_id"):
-                room = self.db.collection("classes").document(doc["class_id"]).get()
+                room = core_store.class_doc(self.db, doc["class_id"]).get()
                 room_doc = room.to_dict() if room.exists else {}
                 if room_doc.get("active") is True and room_doc.get("status") == "active":
                     class_ids.append(doc["class_id"])

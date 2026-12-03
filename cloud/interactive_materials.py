@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional
 from .service_guards import TeacherStudentGuardMixin
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 MATERIALS = "interactiveMaterials"
 RUNS = "interactiveMaterialRuns"
@@ -387,7 +388,7 @@ class InteractiveMaterialsService(TeacherStudentGuardMixin):
             cid = m_doc.get("class_id")
             if m_doc.get("active") is not True or not cid:
                 continue
-            c_snap = self.db.collection("classes").document(cid).get()
+            c_snap = core_store.class_doc(self.db, cid).get()
             c_doc = (c_snap.to_dict() or {}) if c_snap.exists else {}
             if c_doc.get("active") is True and c_doc.get("status") == "active":
                 result.append(cid)

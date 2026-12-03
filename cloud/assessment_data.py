@@ -746,7 +746,7 @@ class AssessmentDataService:
             uid = self._teacher_uid(actor)
             # Find classes owned or granted
             class_map = {}
-            for snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+            for snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
                 cd = snap.to_dict() or {}
                 if cd.get("active") is True:
                     class_map[snap.id] = cd
@@ -801,7 +801,7 @@ class AssessmentDataService:
                 cid = md.get("class_id")
                 if not cid or cid in class_map:
                     continue
-                c_snap = self.db.collection("classes").document(cid).get()
+                c_snap = core_store.class_doc(self.db, cid).get()
                 cd = c_snap.to_dict() if c_snap.exists else None
                 if cd and cd.get("active") is True:
                     class_map[cid] = cd

@@ -282,7 +282,7 @@ class VoteService:
         if is_anon:
             if not join_code:
                 raise IdentityError("비로그인 투표에는 6자리 참여 코드가 필요합니다.", 400, "JOIN_CODE_REQUIRED")
-            class_doc = self.db.collection("classes").document(class_id).get()
+            class_doc = core_store.class_doc(self.db, class_id).get()
             if not class_doc.exists or not (class_doc.to_dict() or {}).get("active"):
                 raise IdentityError("활성 학급을 찾을 수 없습니다.", 404, "CLASS_NOT_FOUND")
         else:

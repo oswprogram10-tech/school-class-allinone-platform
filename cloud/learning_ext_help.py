@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from .identity import IdentityError
 from .learning_common import safe_id as _safe_id
 from . import help_requests
+from . import core_store
 
 
 class HelpRequestsMixin:
@@ -75,7 +76,7 @@ class HelpRequestsMixin:
             doc = snap.to_dict() or {}
             if doc.get("active") is not True or not isinstance(doc.get("class_id"), str):
                 continue
-            room = self.db.collection("classes").document(doc["class_id"]).get()
+            room = core_store.class_doc(self.db, doc["class_id"]).get()
             if room.exists and (room.to_dict() or {}).get("active") is True:
                 class_ids.append(doc["class_id"])
         return class_ids

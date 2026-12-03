@@ -40,6 +40,7 @@ from .server_game_package import (asset_pack_reasons, deploy_timeout_seconds, in
                                   normalize_identity, normalize_ui, parse_asset_pack_config)
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
 from .server_game_cloud import ready_service, runtime_identity_token, runtime_template_matches, v2_service
+from . import core_store
 
 SERVER_GAME_TERMS_VERSION = "teacher-server-game-submission-v1"
 SUBMISSION_COLLECTION = "serverGameSubmissions"
@@ -1801,7 +1802,7 @@ class ServerGameService:
                     return self.identity.authorize_teacher_class(uid, class_id, action="game")
                 elif role == "student":
                     self.identity.authorize_student_class(actor_id, class_id)
-                    class_snap = self.db.collection("classes").document(class_id).get()
+                    class_snap = core_store.class_doc(self.db, class_id).get()
                     if not class_snap.exists:
                         raise IdentityError("학급을 찾을 수 없습니다.", 404, "CLASS_NOT_FOUND")
                     return class_snap.to_dict() or {}
@@ -1811,7 +1812,7 @@ class ServerGameService:
                 raise IdentityError(f"학급 권한 확인 실패: {exc}", 403, "CLASS_ACCESS_DENIED") from exc
 
         # Direct Firestore check fallback
-        class_snap = self.db.collection("classes").document(class_id).get()
+        class_snap = core_store.class_doc(self.db, class_id).get()
         if not class_snap.exists:
             raise IdentityError("학급을 찾을 수 없습니다.", 404, "CLASS_ACCESS_DENIED")
         class_doc = class_snap.to_dict() or {}
