@@ -17,7 +17,7 @@ const settle = async () => { for (let i = 0; i < 8; i++) await new Promise(r => 
 
 // status: number or 'network'; the current value is read on every request.
 function harness(initialStatus = 200) {
-  const control = { status: initialStatus, hidden: false };
+  const control = { status: initialStatus, hidden: false, hold: false, held: [] };
   const requests = [], intervals = [], listeners = {};
   const body = new Element('body');
   body.dataset = { role: 'student' };
@@ -41,6 +41,8 @@ function harness(initialStatus = 200) {
       requests.push(url);
       if (control.status === 'network') throw new Error('offline');
       const status = control.status;
+      // control.hold: keep this answer back until the test releases it (to deliver answers out of order).
+      if (control.hold) await new Promise(release => control.held.push(release));
       return { ok: status >= 200 && status < 300, status, json: async () => (status === 200 ? [] : { error: 'x' }) };
     },
   });
@@ -128,14 +130,44 @@ test('refreshReceiver keeps its result contract', async () => {
   assert.equal(await h.toolkit().refreshReceiver(), undefined);
 });
 
-test('essay.js wakes the receiver right after login, exactly once, inside start()', () => {
+test('a late 401 from an older request does not undo a newer successful answer', async () => {
+  const h = harness();
+  await settle();
+  // Request A is sent while signed out and its 401 is held back.
+  h.control.status = 401; h.control.hold = true;
+  const older = h.toolkit().refreshReceiver();
+  await settle();
+  // The student logs in; request B is sent after A and answered first.
+  h.control.status = 200; h.control.hold = false;
+  await h.toolkit().refreshReceiver();
+  h.control.held.shift()();
+  await older;
+  const base = h.stateRequests();
+  await h.cycle(3);
+  assert.equal(h.stateRequests(), base + 3, 'polling must keep its 5-second rhythm');
+});
+
+test('essay.js wakes the receiver after login: in start() and in the log-in-again branch', () => {
   const source = fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay.js'), 'utf8');
   const line = "try{if(role==='student')window.EssayToolkit?.refreshReceiver?.();}catch{}";
-  assert.equal(source.split(line).length - 1, 1);
+  assert.equal(source.split(line).length - 1, 2);
   const anchor = "$('logout').hidden=false; $('identity').textContent=user.name;\n  " + line + '\n';
   const at = source.indexOf(anchor);
   assert.ok(at > 0, 'new line must directly follow the logout/identity line');
   const startAt = source.indexOf('async function start(');
   const endAt = source.indexOf("$('workspace').hidden=false; await refresh();");
   assert.ok(startAt > 0 && startAt < at && at < endAt);
+  // A student who logs in again after the session ran out does not go through start().
+  const again = source.indexOf("notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');\n    " + line + '}\n');
+  const acceptAt = source.indexOf('async function acceptLogin(');
+  assert.ok(acceptAt > 0 && again > acceptAt && again < source.indexOf('\n}\n', acceptAt));
+});
+
+test('the inquiry page wakes the receiver right after its own student login', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../학생용_프로그램/inquiry.js'), 'utf8');
+  const login = source.indexOf("await api('/api/essay/login', { method: 'POST', body: JSON.stringify(body) });");
+  const wake = source.indexOf('try { window.EssayToolkit?.refreshReceiver?.(); } catch (_) {}');
+  const next = source.indexOf("notice('학생으로 로그인되었습니다.');");
+  assert.ok(login > 0 && login < wake && wake < next);
+  assert.equal(source.split('EssayToolkit?.refreshReceiver').length - 1, 1);
 });

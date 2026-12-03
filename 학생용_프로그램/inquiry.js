@@ -100,6 +100,8 @@
       };
       try {
         await api('/api/essay/login', { method: 'POST', body: JSON.stringify(body) });
+        // The class-tool receiver stops asking while signed out; tell it the student is in now.
+        try { window.EssayToolkit?.refreshReceiver?.(); } catch (_) {}
         notice('학생으로 로그인되었습니다.');
         const pendingActivityId = (new URLSearchParams(window.location.search).get('activity_id') || '').trim();
         const code = $('inputEntryCode').value.trim().toUpperCase();

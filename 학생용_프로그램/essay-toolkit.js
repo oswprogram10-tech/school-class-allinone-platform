@@ -566,8 +566,10 @@
   var receiverSignedOut = false;
   var signedOutSkips = 0;
   var SIGNED_OUT_POLL_EVERY = 12; // safety net if the login signal is missed: ~1 request per 60s
+  var receiverAsked = 0; // number of the newest request: a late 401 from an older one must not undo a newer answer
 
   function refreshReceiver() {
+    var asked = ++receiverAsked;
     return api('toolkit-state').then(function (views) {
       receiverSignedOut = false;
       if (!Array.isArray(views)) views = views ? [views] : [];
@@ -576,7 +578,7 @@
       renderReceiver(views);
       return views;
     }).catch(function (error) {
-      if (error && error.status === 401) receiverSignedOut = true;
+      if (error && error.status === 401 && asked === receiverAsked) receiverSignedOut = true;
       /* otherwise silent: session may not be ready yet */
     });
   }
