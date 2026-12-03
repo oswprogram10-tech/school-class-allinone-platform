@@ -109,19 +109,32 @@ class CoreStoreTests(unittest.TestCase):
 CONVERTED_COLLECTIONS = ("auditLogs",)
 
 
-def inline_collection_calls(names):
-    """Every ``<anything>.collection("<name>")`` written inline under cloud/ (core_store.py excepted)."""
-    found = []
+def cloud_modules():
+    """(path, syntax tree) of every Python file under cloud/ except core_store.py."""
     for path in sorted((ROOT / "cloud").rglob("*.py")):
         if path.name == "core_store.py" or "__pycache__" in path.parts:
             continue
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-                    and node.func.attr == "collection" and len(node.args) == 1
-                    and isinstance(node.args[0], ast.Constant) and node.args[0].value in names):
-                found.append(f"{path.relative_to(ROOT).as_posix()}:{node.lineno} {node.args[0].value}")
-    return found
+        yield path, ast.parse(path.read_text(encoding="utf-8"))
+
+
+def inline_calls_in(tree, names):
+    """(line, name) of every ``<anything>.collection("<name>")`` call in one syntax tree."""
+    return sorted((node.lineno, node.args[0].value) for node in ast.walk(tree)
+                  if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                  and node.func.attr == "collection" and len(node.args) == 1
+                  and isinstance(node.args[0], ast.Constant) and node.args[0].value in names)
+
+
+def inline_collection_calls(names):
+    """Every ``<anything>.collection("<name>")`` written inline under cloud/ (core_store.py excepted)."""
+    return [f"{path.relative_to(ROOT).as_posix()}:{line} {name}"
+            for path, tree in cloud_modules() for line, name in inline_calls_in(tree, names)]
+
+
+def imports_core_store(tree):
+    return any(isinstance(stmt, ast.ImportFrom) and stmt.level == 1 and stmt.module is None
+               and any(alias.name == "core_store" and alias.asname is None for alias in stmt.names)
+               for stmt in tree.body)
 
 
 class CoreCollectionNamesStayInOnePlaceTests(unittest.TestCase):
@@ -137,13 +150,24 @@ class CoreCollectionNamesStayInOnePlaceTests(unittest.TestCase):
         self.assertEqual(inline_collection_calls(set(CONVERTED_COLLECTIONS)), [])
 
     def test_the_scan_itself_finds_inline_calls(self):
-        # Guards the guard: the scan must see an inline call when one exists.
-        tree_source = 'x = db.collection("auditLogs").document(i)\n'
-        tree = ast.parse(tree_source)
-        calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
-                 and isinstance(node.func, ast.Attribute) and node.func.attr == "collection"
-                 and isinstance(node.args[0], ast.Constant) and node.args[0].value == "auditLogs"]
-        self.assertEqual(len(calls), 1)
+        # Guards the guard: the scan must see an inline call when one exists, and only the names asked for.
+        tree = ast.parse('x = db.collection("auditLogs").document(i)\n'
+                         'y = self.db.collection("teachers")\n'
+                         'z = core_store.audit_log_doc(db, i)\n')
+        self.assertEqual(inline_calls_in(tree, {"auditLogs"}), [(1, "auditLogs")])
+        self.assertEqual(inline_calls_in(tree, {"auditLogs", "teachers"}), [(1, "auditLogs"), (2, "teachers")])
+        self.assertEqual(inline_calls_in(tree, {"classes"}), [])
+
+    def test_every_module_that_uses_core_store_imports_it(self):
+        # A missing import would only show up as a NameError when that line runs.
+        missing, users = [], 0
+        for path, tree in cloud_modules():
+            if any(isinstance(node, ast.Name) and node.id == "core_store" for node in ast.walk(tree)):
+                users += 1
+                if not imports_core_store(tree):
+                    missing.append(path.relative_to(ROOT).as_posix())
+        self.assertEqual(missing, [])
+        self.assertGreater(users, 0)
 
 
 if __name__ == "__main__":
