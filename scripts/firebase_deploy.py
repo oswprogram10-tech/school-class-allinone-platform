@@ -52,7 +52,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/growth_timeline.py", "cloud/growth_timeline_routes.py",
                 "cloud/ai_authoring.py", "cloud/ai_authoring_routes.py",
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_state.py", "cloud/server_game_routes.py",
-                "cloud/marketplace.py", "cloud/marketplace_payments.py", "cloud/marketplace_covers.py", "cloud/marketplace_popular.py", "cloud/marketplace_shared.py", "cloud/marketplace_fit.py", "cloud/marketplace_ranking.py", "cloud/marketplace_search.py", "cloud/game_content_shares.py",
+                "cloud/marketplace.py", "cloud/marketplace_payments.py", "cloud/marketplace_covers.py", "cloud/marketplace_popular.py", "cloud/marketplace_shared.py", "cloud/marketplace_detail.py", "cloud/marketplace_fit.py", "cloud/marketplace_ranking.py", "cloud/marketplace_search.py", "cloud/game_content_shares.py",
                 "cloud/class_materials.py", "cloud/class_materials_routes.py", "cloud/installer_security.py", "cloud/game_scanning.py", "cloud/scan_rules/game_js.yar", "cloud/app_converter.py", "cloud/conversion_worker.py", "cloud/converter_cloud.py", "cloud/security-entrypoint.sh",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js", "cloud/server_game_state_sync.js", "cloud/server_game_assets.js", "cloud/server_game_library.js", "cloud/asset_packs.json",
                 "cloud/run-server-game.template.yaml")
