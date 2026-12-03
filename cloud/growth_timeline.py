@@ -334,7 +334,10 @@ class GrowthTimelineService:
                 continue
 
             event_type = g.get("event_type", "play")
-            seq = int(g.get("sequence", 0))
+            try:
+                seq = int(g.get("sequence", 0))
+            except (ValueError, TypeError, OverflowError):
+                continue
             details = g.get("details") or {}
             score = details.get("score")
             level = details.get("level")
@@ -394,14 +397,18 @@ class GrowthTimelineService:
             if session.get("mode") == "class_goal":
                 game_title = KNOWN_GAMES["class-goal"][0]
             solved = progress.get("solved") is True
-            score = int(progress.get("score", 0))
-            max_score = int(progress.get("max_score", 0))
+            try:
+                score = int(progress.get("score", 0))
+                max_score = int(progress.get("max_score", 0))
+                attempts = int(progress.get("attempts", 0))
+            except (ValueError, TypeError, OverflowError):
+                continue
             title = item.get("title") or "문항"
             items.append({
                 "id": f"game_content__{progress_snap.id}",
                 "source_type": "verified_game_content",
                 "source_id": progress_snap.id,
-                "version": int(progress.get("attempts", 0)),
+                "version": attempts,
                 "class_id": class_id,
                 "student_id": student_id,
                 "occurred_at": _iso(progress.get("updated_at")),
@@ -417,7 +424,7 @@ class GrowthTimelineService:
                     "mode": session.get("mode"), "game_id": game_id,
                     "question_id": progress.get("problem_id"), "question_title": title,
                     "solved": solved, "score": score, "max_score": max_score,
-                    "attempts": int(progress.get("attempts", 0)), "official_grade": False,
+                    "attempts": attempts, "official_grade": False,
                 },
             })
 

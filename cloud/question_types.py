@@ -130,7 +130,7 @@ def _validate_matching_config(config: dict[str, Any], clean: dict[str, Any]) -> 
 
     # Anti-leak: Check if left and right item IDs reveal pairwise correlation (e.g. L1/R1, same digits, same suffix)
     correlates = False
-    pair_dict = {str(p.get("left_id")): str(p.get("right_id")) for p in (pairs or []) if isinstance(p, dict)}
+    pair_dict = {str(p.get("left_id")): str(p.get("right_id")) for p in (pairs if isinstance(pairs, list) else []) if isinstance(p, dict)}
     for lid_raw, rid_raw in pair_dict.items():
         l_nums = re.findall(r"\d+", lid_raw)
         r_nums = re.findall(r"\d+", rid_raw)
@@ -310,7 +310,7 @@ def _validate_fill_in_blank_config(config: dict[str, Any], clean: dict[str, Any]
         })
 
     # Check that blanks exist in body as [[blank:id]] or as (      ) blanks
-    missing_tokens = [f"[[blank:{bid}]]" for bid in blank_ids if f"[[blank:{bid}]]" not in body]
+    missing_tokens = [f"[[blank:{b['id']}]]" for b in clean_blanks if f"[[blank:{b['id']}]]" not in body]
     if missing_tokens:
         paren_matches = list(re.finditer(r"\([ _\s]{2,}\)|（[ _\s]{2,}）|\(\s*\)", body))
         if len(paren_matches) < len(blank_ids):
