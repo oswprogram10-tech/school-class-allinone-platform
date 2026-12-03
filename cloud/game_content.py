@@ -224,7 +224,7 @@ class GameContentService:
         target = payload.get("goal_target", len(content_set.get("items", [])))
         if type(target) is not int or not 1 <= target <= 10000:
             raise IdentityError("학급 목표는 1~10000 사이의 정수여야 합니다.", 400, "INVALID_REQUEST")
-        roster = list(self.db.collection("classMemberships").where("class_id", "==", class_id).stream())
+        roster = list(core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream())
         roster_size = sum(1 for member in roster if (member.to_dict() or {}).get("active") is True)
         if class_goal and target > max(1, roster_size) * len(content_set.get("items", [])):
             raise IdentityError("목표가 가능한 총 기여 수보다 큽니다. 모든 학생이 문항별 1회씩 기여할 수 있는 범위로 설정해 주세요.", 400, "GOAL_TARGET_UNREACHABLE")
@@ -412,7 +412,7 @@ class GameContentService:
         attempt_id = _digest(session["id"], actor["id"], problem_id, request_id)
         attempt_ref = self.db.collection("gameContentAttempts").document(attempt_id)
         contribution_ref = progress_ref
-        member_ref = self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}")
+        member_ref = core_store.class_membership_doc(self.db, f"{class_id}__{actor['id']}")
         class_ref = core_store.class_doc(self.db, class_id)
         room_snap_ref = room_ref
         transaction = self.db.transaction()

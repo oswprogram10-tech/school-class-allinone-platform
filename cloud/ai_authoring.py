@@ -362,7 +362,7 @@ class AIAuthoringService:
         names = []
         for c_snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
             cid = c_snap.id
-            for m_snap in self.db.collection("classMemberships").where("class_id", "==", cid).stream():
+            for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", cid).stream():
                 sid = (m_snap.to_dict() or {}).get("student_id")
                 if sid:
                     s_doc = self.db.collection("students").document(sid).get()

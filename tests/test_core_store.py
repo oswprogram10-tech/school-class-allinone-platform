@@ -106,7 +106,12 @@ class CoreStoreTests(unittest.TestCase):
 
 # Collections whose inline ``.collection("<name>")`` calls have all been moved to core_store.
 # Add a name here when its last inline call is converted, so the names do not scatter again.
-CONVERTED_COLLECTIONS = ("auditLogs", "classes")
+CONVERTED_COLLECTIONS = ("auditLogs", "classes", "classMemberships")
+
+# Inline calls that stay on purpose: (file, collection) -> how many.
+# class_roster.py must import nothing (test_class_roster.py checks that it reads storage only through
+# the client it is given), so it cannot use core_store.
+KEPT_INLINE = {("cloud/class_roster.py", "classMemberships"): 1}
 
 
 def cloud_modules():
@@ -126,8 +131,8 @@ def inline_calls_in(tree, names):
 
 
 def inline_collection_calls(names):
-    """Every ``<anything>.collection("<name>")`` written inline under cloud/ (core_store.py excepted)."""
-    return [f"{path.relative_to(ROOT).as_posix()}:{line} {name}"
+    """(file, line, name) of every inline ``.collection("<name>")`` under cloud/ (core_store.py excepted)."""
+    return [(path.relative_to(ROOT).as_posix(), line, name)
             for path, tree in cloud_modules() for line, name in inline_calls_in(tree, names)]
 
 
@@ -147,7 +152,13 @@ class CoreCollectionNamesStayInOnePlaceTests(unittest.TestCase):
     """
 
     def test_converted_collections_are_not_named_inline(self):
-        self.assertEqual(inline_collection_calls(set(CONVERTED_COLLECTIONS)), [])
+        calls = inline_collection_calls(set(CONVERTED_COLLECTIONS))
+        self.assertEqual([call for call in calls if (call[0], call[2]) not in KEPT_INLINE], [])
+        kept = {}
+        for file, _line, name in calls:
+            if (file, name) in KEPT_INLINE:
+                kept[(file, name)] = kept.get((file, name), 0) + 1
+        self.assertEqual(kept, KEPT_INLINE)
 
     def test_the_scan_itself_finds_inline_calls(self):
         # Guards the guard: the scan must see an inline call when one exists, and only the names asked for.

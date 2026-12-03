@@ -165,7 +165,7 @@ class SchoolAdminDashboardService:
 
     def _class_students(self, class_id):
         student_ids = set()
-        for snapshot in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snapshot in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             row = snapshot.to_dict() or {}
             if row.get("active") is not True:
                 continue

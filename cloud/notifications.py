@@ -297,7 +297,7 @@ class NotificationService:
                 if self._active_student_member(class_id, student_id):
                     student_rows.append(student_id)
         else:
-            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
                 row = snap.to_dict() or {}
                 if row.get("active") is True and row.get("student_id") and self._active_student_member(
                         class_id, row["student_id"]):
@@ -321,7 +321,7 @@ class NotificationService:
         classroom = core_store.class_doc(self.db, class_id).get()
         if not classroom.exists or (classroom.to_dict() or {}).get("active") is not True:
             return False
-        membership = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        membership = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         member = membership.to_dict() if membership.exists else {}
         if member.get("active") is not True:
             return False

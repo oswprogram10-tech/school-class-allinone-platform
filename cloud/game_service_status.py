@@ -14,6 +14,7 @@ from .game_service_shared import (BUILTIN_GAMES, BUILTIN_MARKET_INFO, BUILTIN_PR
                                   _latest_approved_version, _load_builtin_config,
                                   _module_content_url, _resolve_pointer, _safe_id, _sdk_major_value,
                                   _sdk_permission_list, builtin_market_id, builtin_play_kind)
+from . import core_store
 
 
 class GameStatusMixin:
@@ -268,7 +269,7 @@ class GameStatusMixin:
         class_id = actor.get("class_id")
         if not class_id and actor.get("role") == "student":
             # Lookup student membership
-            mems = self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream()
+            mems = core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream()
             for m in mems:
                 if (m.to_dict() or {}).get("active"):
                     class_id = (m.to_dict() or {}).get("class_id")

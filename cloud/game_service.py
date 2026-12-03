@@ -98,6 +98,7 @@ from .game_service_shared import (APPROVED_CATALOG, AdminReviewer, BUILTIN_GAMES
                                   _shared_game_id, _shared_install_id, _timing_safe_match,
                                   _version_doc_id, _version_state, builtin_game_from_market_id,
                                   builtin_market_id, builtin_play_kind)
+from . import core_store
 
 
 class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin, GamePackagesMixin,
@@ -357,7 +358,7 @@ class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin
             if required_role == "teacher":
                 raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
             student_id = actor.get("id")
-            mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active"):
                 raise IdentityError("해당 학급의 학생 멤버십이 확인되지 않았습니다.", 403, "CLASS_ACCESS_DENIED")
             return "student"

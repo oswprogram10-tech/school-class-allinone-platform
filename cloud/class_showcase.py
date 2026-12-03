@@ -152,7 +152,7 @@ class ClassShowcaseService(TeacherStudentGuardMixin):
     def _active_member(self, class_id: str, student_id: str) -> bool:
         if not isinstance(student_id, str) or not student_id:
             return False
-        member = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        member = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         student = self.db.collection("students").document(student_id).get()
         member_data = member.to_dict() or {} if member.exists else {}
         return (member.exists and member_data.get("active") is True

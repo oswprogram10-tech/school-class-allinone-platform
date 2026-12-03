@@ -30,7 +30,7 @@ class PeerReviewMixin:
             room = core_store.class_doc(self.db, class_id).get(transaction=tx).to_dict() or {}
             student = self.db.collection("students").document(student_id).get(transaction=tx).to_dict() or {}
             self.db.collection("uidMappings").document(student.get("uid") or student_id).get(transaction=tx)
-            self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get(transaction=tx)
+            core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get(transaction=tx)
             self.db.collection("studentProcessingPermissions").document(
                 f"{class_id}__{student_id}__peer_review").get(transaction=tx)
             self.db.collection("retentionPolicies").document(class_id).get(transaction=tx)
@@ -99,7 +99,7 @@ class PeerReviewMixin:
         self.assessment._authorize_teacher_assignment(actor, assignment_id, "assign", tx=tx)
 
         active_students = []
-        memberships = self.db.collection("classMemberships").where("class_id", "==", class_id).stream(transaction=tx)
+        memberships = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream(transaction=tx)
         for m_snap in memberships:
             m_doc = m_snap.to_dict() or {}
             if m_doc.get("active") is True:

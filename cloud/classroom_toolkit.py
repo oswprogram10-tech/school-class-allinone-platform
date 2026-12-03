@@ -74,7 +74,7 @@ class ClassroomToolkitService:
             self.identity.authorize_student_class(actor["id"], class_id)
             return [class_id]
         class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+        for snap in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
             data = snap.to_dict() or {}
             if data.get("active") is True and data.get("class_id"):
                 class_ids.append(data["class_id"])
@@ -93,7 +93,7 @@ class ClassroomToolkitService:
 
     def _roster(self, class_id):
         members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             data = snap.to_dict() or {}
             if data.get("active") is not True:
                 continue
@@ -117,7 +117,7 @@ class ClassroomToolkitService:
         return members
 
     def _member_ok(self, class_id, student_id):
-        snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         return snap.exists and (snap.to_dict() or {}).get("active") is True
 
     # -- views ----------------------------------------------------------------

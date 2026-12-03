@@ -636,7 +636,7 @@ class CourseCompositionMixin:
 
         student_id = self._student(actor)
         class_ids = []
-        for member_snap in self.db.collection("classMemberships").where(
+        for member_snap in core_store.class_membership_collection(self.db).where(
                 "student_id", "==", student_id).stream():
             member = member_snap.to_dict() or {}
             if member.get("active") is not True:

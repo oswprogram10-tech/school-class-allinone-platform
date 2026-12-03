@@ -78,7 +78,7 @@ class EvaluationGrowthMixin:
         self.identity.authorize_teacher_class(uid, class_id, action="grade")
 
         student_id = _text(payload.get("student_id"), "학생 ID", 64)
-        mem_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("해당 학급의 학생이 아닙니다.", 404, "NOT_FOUND")
 
@@ -150,7 +150,7 @@ class EvaluationGrowthMixin:
             raise IdentityError("해당 학급의 학생 정보를 찾을 수 없습니다.", 404, "NOT_FOUND")
         stu = stu_doc.to_dict()
 
-        mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         stu_number = (mem_doc.to_dict() or {}).get("number", "") if mem_doc.exists else ""
 
         # Collect answer versions

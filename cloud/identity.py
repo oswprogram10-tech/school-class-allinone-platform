@@ -307,7 +307,7 @@ class IdentityService:
         student = student_snap.to_dict() if student_snap.exists else None
         if not student or student.get("active") is not True:
             raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
-        memberships = self.db.collection("classMemberships").where("student_id", "==", student_id).stream()
+        memberships = core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream()
         active_membership = False
         for member in memberships:
             row = member.to_dict() or {}
@@ -370,7 +370,7 @@ class IdentityService:
         profile, _ = self._student_profile(student_id)
         if not isinstance(class_id, str) or not class_id:
             raise IdentityError("학급 접근 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-        member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         member = member_ref.get()
         room = core_store.class_doc(self.db, class_id).get()
         if (not member.exists or (member.to_dict() or {}).get("active") is not True
@@ -592,7 +592,7 @@ class IdentityService:
 
     def _class_link_members(self, token, class_id):
         members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             row = snap.to_dict() or {}
             sid = row.get("student_id")
             if row.get("active") is not True or not isinstance(sid, str) or not sid:
@@ -796,7 +796,7 @@ class IdentityService:
                 raise IdentityError("학생 접속 정보는 담당 교사만 열람·변경할 수 있습니다.", 403,
                                     "ROSTER_OWNER_REQUIRED")
             cards = []
-            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
                 member = snap.to_dict() or {}
                 sid = member.get("student_id")
                 if member.get("active") is not True or not isinstance(sid, str) or not sid:
@@ -1009,7 +1009,7 @@ class IdentityService:
             student_data = student.to_dict() if student.exists else None
             expires = _timestamp(lesson_data.get("expires_at")) if lesson_data else None
             class_id = lesson_data.get("class_id") if lesson_data else None
-            member = self.db.collection("classMemberships").document(class_id + "__" + student_id).get(transaction=tx) if isinstance(class_id, str) else None
+            member = core_store.class_membership_doc(self.db, class_id + "__" + student_id).get(transaction=tx) if isinstance(class_id, str) else None
             valid = (entry_data and entry_data.get("consumed") is not True and lesson_data
                      and lesson_data.get("active") is True and lesson_data.get("closed_at") is None
                      and isinstance(expires, (int, float)) and expires > time.time()

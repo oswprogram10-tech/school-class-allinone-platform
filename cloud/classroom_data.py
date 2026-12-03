@@ -176,7 +176,7 @@ class ClassroomDataService:
         uid = self._teacher_uid(actor)
         class_id = _safe_id(class_id, "학급")
         self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        members = self.db.collection("classMemberships").where("class_id", "==", class_id).stream()
+        members = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream()
         result = []
         for member in members:
             membership = member.to_dict() or {}
@@ -333,7 +333,7 @@ class ClassroomDataService:
         if student_id:
             student_id = _safe_id(student_id, "학생")
             student_ref = self.db.collection("students").document(student_id)
-            member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+            member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
             current_member = member_ref.get()
             current_number = (current_member.to_dict() or {}).get("number") if current_member.exists else None
             if self._number_key(current_number) != self._number_key(number):
@@ -364,7 +364,7 @@ class ClassroomDataService:
             previous = self.db.collection("students").document(student_id).get()
             if previous.exists:
                 student = previous.to_dict() or {}
-                member = self.db.collection("classMemberships").document(class_id + "__" + student_id).get()
+                member = core_store.class_membership_doc(self.db, class_id + "__" + student_id).get()
                 if student.get("migration_id") != migration_id or not member.exists or (member.to_dict() or {}).get("active") is not True:
                     raise IdentityError("기존 학생과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
                 return {"id": student_id, "login": student.get("login")}
@@ -375,7 +375,7 @@ class ClassroomDataService:
         created = datetime.now(timezone.utc)
         student_ref = self.db.collection("students").document(student_id)
         login_ref = self.db.collection("studentLogins").document(hashlib.sha256(login.casefold().encode("utf-8")).hexdigest())
-        membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -502,7 +502,7 @@ class ClassroomDataService:
 
     def _existing_roster(self, class_id):
         rows = {}
-        for snapshot in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snapshot in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             membership = snapshot.to_dict() or {}
             if membership.get("active") is not True:
                 continue
@@ -649,8 +649,7 @@ class ClassroomDataService:
                 "line": row["line"],
                 "student_ref": self.db.collection("students").document(student_id),
                 "login_ref": self.db.collection("studentLogins").document(login_key),
-                "membership_ref": self.db.collection("classMemberships").document(
-                    class_id + "__" + student_id),
+                "membership_ref": core_store.class_membership_doc(self.db, class_id + "__" + student_id),
                 "student": {"uid": student_id, "login": login, **credential_fields,
                             "name": row["name"], "active": True, "created_at": now},
             })

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from .game_service_shared import (BUILTIN_GAMES, VERIFIED_CONTENT_SESSION_STATUSES,
                                   _game_report_label, _report_earlier, _report_iso, _report_later,
                                   _safe_id)
+from . import core_store
 
 
 class GameReportMixin:
@@ -23,7 +24,7 @@ class GameReportMixin:
         enrolment record, and the student profile only supplies the name.
         """
         roster = {}
-        members = self.db.collection("classMemberships").where("class_id", "==", class_id).stream()
+        members = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream()
         for member in members:
             data = member.to_dict() or {}
             if data.get("active") is not True:

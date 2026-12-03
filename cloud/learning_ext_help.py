@@ -72,7 +72,7 @@ class HelpRequestsMixin:
 
     def _help_active_memberships(self, student_id):
         class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream():
             doc = snap.to_dict() or {}
             if doc.get("active") is not True or not isinstance(doc.get("class_id"), str):
                 continue
@@ -161,7 +161,7 @@ class HelpRequestsMixin:
         class_name = room.get("name") or "학급"
 
         student_names = {}
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             doc = snap.to_dict() or {}
             if doc.get("active") is not True:
                 continue

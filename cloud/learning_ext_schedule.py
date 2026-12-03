@@ -116,7 +116,7 @@ class ClassScheduleMixin:
     def _schedule_student_classes(self, actor):
         student_id = self._student(actor)
         found = {}
-        for snap in (self.db.collection("classMemberships")
+        for snap in (core_store.class_membership_collection(self.db)
                      .where("student_id", "==", student_id).stream()):
             member = snap.to_dict() or {}
             if member.get("active") is not True:

@@ -383,7 +383,7 @@ class InteractiveMaterialsService(TeacherStudentGuardMixin):
             raise IdentityError("학생 권한이 필요합니다.", 403, "STUDENT_REQUIRED")
         student_id = str(actor["id"])
         result = []
-        for m_snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream():
             m_doc = m_snap.to_dict() or {}
             cid = m_doc.get("class_id")
             if m_doc.get("active") is not True or not cid:

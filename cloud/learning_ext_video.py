@@ -89,7 +89,7 @@ class VideoActivitiesMixin:
             return "teacher"
         student_id = self._student(actor)
         found = None
-        for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream():
             doc = snap.to_dict() or {}
             if doc.get("class_id") == class_id and doc.get("active") is True:
                 found = doc
@@ -195,7 +195,7 @@ class VideoActivitiesMixin:
             return {"role": "teacher", "activities": activities}
         student_id = self._student(actor)
         class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream():
             doc = snap.to_dict() or {}
             if doc.get("active") is True and doc.get("class_id"):
                 room = core_store.class_doc(self.db, doc["class_id"]).get()
