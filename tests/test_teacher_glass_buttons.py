@@ -136,7 +136,8 @@ class TeacherListButtonsAreSecondaryTests(unittest.TestCase):
         self.assertIn("button('배포 확정',()=>deploy())", js)
 
     def test_removable_badge_button_has_a_class_so_it_is_not_styled_as_a_primary_button(self):
-        js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
+        # openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+        js = (ROOT / "학생용_프로그램/essay-ai-authoring.js").read_text(encoding="utf-8")
         self.assertIn("el('button', '✕', {type: 'button', className: 'chip-remove'", js)
 
 
@@ -154,7 +155,8 @@ class TgLass3Tests(unittest.TestCase):
             self.assertIn(target, self.block, target)
 
     def test_next_week_button_is_secondary_like_the_other_two(self):
-        js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
+        # weeklyCalendarView(parent) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+        js = (ROOT / "학생용_프로그램/essay-weekly-calendar.js").read_text(encoding="utf-8")
         self.assertRegex(js, r"weekOffset \+= 1;renderView\(\);\s+\},true\);\s+const range")
 
 

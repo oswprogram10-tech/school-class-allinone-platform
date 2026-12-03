@@ -1,0 +1,7345 @@
+{
+ "cases": [
+  {
+   "name": "empty_class",
+   "args": {
+    "setup": [
+     [
+      "gameActivityLogs",
+      "other",
+      {
+       "id": "other",
+       "game_id": "alley8",
+       "class_id": "c2",
+       "student_id": "s9",
+       "event_type": "round_complete",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:10:00+00:00"
+       }
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ],
+     [
+      "other_teacher",
+      "c2"
+     ],
+     [
+      "teacher",
+      " c1 "
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    },
+    {
+     "result": {
+      "class_id": "c2",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:10:00+00:00",
+         "latest_event_type": "round_complete",
+         "students": [
+          {
+           "student_id": "s9",
+           "name": "라마",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:10:00+00:00",
+           "latest_event_type": "round_complete"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_2",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_2'",
+      "stream",
+      "row:t_cloud_2",
+      "collection:classes",
+      "doc:c2",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c2'",
+      "stream",
+      "row:c2__s9",
+      "collection:students",
+      "doc:s9",
+      "get",
+      "collection:gameRooms",
+      "where:class_id=='c2'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c2'",
+      "stream",
+      "row:other",
+      "collection:gameContentSessions",
+      "where:class_id=='c2'",
+      "stream"
+     ]
+    },
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "access_errors",
+   "args": {
+    "setup": [],
+    "calls": [
+     [
+      "other_teacher",
+      "c1"
+     ],
+     [
+      "student",
+      "c1"
+     ],
+     [
+      "nobody",
+      "c1"
+     ],
+     [
+      "bare_teacher",
+      "c1"
+     ],
+     [
+      "no_uid",
+      "c1"
+     ],
+     [
+      "inactive",
+      "c1"
+     ],
+     [
+      "no_profile",
+      "c1"
+     ],
+     [
+      "admin",
+      "c1"
+     ],
+     [
+      "co_read",
+      "c1"
+     ],
+     [
+      "co_write",
+      "c1"
+     ],
+     [
+      "teacher",
+      "bad id!"
+     ],
+     [
+      "nobody",
+      "bad id!"
+     ],
+     [
+      "student",
+      "bad id!"
+     ],
+     [
+      "other_teacher",
+      "bad/id"
+     ],
+     [
+      "teacher",
+      ""
+     ],
+     [
+      "teacher",
+      null
+     ],
+     [
+      "teacher",
+      5
+     ],
+     [
+      "teacher",
+      "   "
+     ],
+     [
+      "teacher",
+      "c_missing"
+     ],
+     [
+      "teacher",
+      "c_off"
+     ],
+     [
+      "teacher",
+      "c_arch"
+     ],
+     [
+      "student",
+      "c_missing"
+     ],
+     [
+      "teacher",
+      " c1 "
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "해당 학급에 대한 교사 권한이 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_2",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_2'",
+      "stream",
+      "row:t_cloud_2",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classTeacherGrants",
+      "doc:c1__t_cloud_2",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "message": "로그인이 필요합니다."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "message": "로그인이 필요합니다."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "ACCOUNT_INACTIVE",
+      "message": "활성 교사 계정을 찾을 수 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_no_uid",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "해당 학급에 대한 교사 권한이 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_inactive",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_inactive'",
+      "stream",
+      "row:t_inactive"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "ACCOUNT_INACTIVE",
+      "message": "활성 교사 계정을 찾을 수 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_no_profile",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "유효한 역할이 아닙니다."
+     },
+     "db_calls": []
+    },
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_co_read",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_co_read'",
+      "stream",
+      "row:t_co_read",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classTeacherGrants",
+      "doc:c1__t_co_read",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "해당 학급에 대한 교사 권한이 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_co_write",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_co_write'",
+      "stream",
+      "row:t_co_write",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classTeacherGrants",
+      "doc:c1__t_co_write",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 400,
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID을(를) 확인해 주세요."
+     },
+     "db_calls": []
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "해당 학급에 대한 교사 권한이 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c_missing",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "해당 학급에 대한 교사 권한이 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c_off",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "해당 학급에 대한 교사 권한이 없습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c_arch",
+      "get"
+     ]
+    },
+    {
+     "error": {
+      "status": 403,
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다."
+     },
+     "db_calls": []
+    },
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "roster_shapes",
+   "args": {
+    "setup": [
+     [
+      "students",
+      "s4",
+      {
+       "id": "s4",
+       "name": "",
+       "active": true
+      }
+     ],
+     [
+      "students",
+      "s5",
+      {
+       "id": "s5",
+       "name": "김하늘",
+       "active": true
+      }
+     ],
+     [
+      "students",
+      "s8",
+      {
+       "id": "s8",
+       "active": true
+      }
+     ],
+     [
+      "students",
+      "s10",
+      {
+       "id": "s10",
+       "name": "  ",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s4",
+      {
+       "class_id": "c1",
+       "student_id": "s4",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s5",
+      {
+       "class_id": "c1",
+       "student_id": "s5",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s6",
+      {
+       "class_id": "c1",
+       "student_id": "s6",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s8",
+      {
+       "class_id": "c1",
+       "student_id": "s8",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s10",
+      {
+       "class_id": "c1",
+       "student_id": "s10",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__bad1",
+      {
+       "class_id": "c1",
+       "student_id": 5,
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__bad2",
+      {
+       "class_id": "c1",
+       "student_id": "",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__bad3",
+      {
+       "class_id": "c1",
+       "student_id": "s7",
+       "active": "true"
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__bad4",
+      {
+       "class_id": "c1",
+       "student_id": "s7"
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__bad5",
+      {}
+     ],
+     [
+      "gameRooms",
+      "drawer-sort__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        },
+        "s4": {
+         "joined_at": "2026-10-25T01:01:00+00:00"
+        },
+        "s5": {
+         "joined_at": "2026-10-25T01:02:00+00:00"
+        },
+        "s6": {
+         "joined_at": "2026-10-25T01:03:00+00:00"
+        },
+        "s8": {
+         "joined_at": "2026-10-25T01:04:00+00:00"
+        },
+        "s10": {
+         "joined_at": "2026-10-25T01:05:00+00:00"
+        },
+        "s7": {
+         "joined_at": "2026-10-25T01:06:00+00:00"
+        },
+        "s3": {
+         "joined_at": "2026-10-25T01:07:00+00:00"
+        }
+       },
+       "game_id": "drawer-sort"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 6,
+         "students": [
+          {
+           "student_id": "s10",
+           "name": "  ",
+           "joined_at": "2026-10-25T01:05:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s5",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:02:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s4",
+           "name": "학생",
+           "joined_at": "2026-10-25T01:01:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s6",
+           "name": "학생",
+           "joined_at": "2026-10-25T01:03:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s8",
+           "name": "학생",
+           "joined_at": "2026-10-25T01:04:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "row:c1__s4",
+      "collection:students",
+      "doc:s4",
+      "get",
+      "row:c1__s5",
+      "collection:students",
+      "doc:s5",
+      "get",
+      "row:c1__s6",
+      "collection:students",
+      "doc:s6",
+      "get",
+      "row:c1__s8",
+      "collection:students",
+      "doc:s8",
+      "get",
+      "row:c1__s10",
+      "collection:students",
+      "doc:s10",
+      "get",
+      "row:c1__bad1",
+      "row:c1__bad2",
+      "row:c1__bad3",
+      "row:c1__bad4",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:drawer-sort__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "room_shapes",
+   "args": {
+    "setup": [
+     [
+      "gameRooms",
+      "fraction_blitz__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": {
+          "$dt": "2026-10-25T01:00:00+00:00"
+         },
+         "last_seen_at": "2026-10-25T01:05:00+00:00"
+        },
+        "s2": {
+         "joined_at": {
+          "$dt": "2026-10-25T01:01:00"
+         }
+        },
+        "s3": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        },
+        "ghost": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "fraction_blitz"
+      }
+     ],
+     [
+      "gameRooms",
+      "donut__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {},
+       "game_id": "donut"
+      }
+     ],
+     [
+      "gameRooms",
+      "pico__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s3": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        },
+        "ghost": {
+         "joined_at": "x"
+        }
+       },
+       "game_id": "pico"
+      }
+     ],
+     [
+      "gameRooms",
+      "alley8__c1",
+      {
+       "class_id": "c1",
+       "status": "stopped",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00Z",
+         "last_seen_at": 5
+        }
+       }
+      }
+     ],
+     [
+      "gameRooms",
+      "edu-road__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "game_id": null,
+       "participants": {
+        "s1": null,
+        "s2": "text"
+       }
+      }
+     ],
+     [
+      "gameRooms",
+      "plainid",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s2": {
+         "joined_at": "not-a-date",
+         "last_seen_at": "2026-10-25T01:00:00Z"
+        }
+       }
+      }
+     ],
+     [
+      "gameRooms",
+      "colorful-lab__c1",
+      {
+       "class_id": "c1"
+      }
+     ],
+     [
+      "gameRooms",
+      "fraction_blitz__c1b",
+      {
+       "class_id": "c1",
+       "status": "stopped",
+       "participants": {
+        "s2": {
+         "joined_at": "2026-10-25T02:00:00+00:00"
+        }
+       },
+       "game_id": "fraction_blitz"
+      }
+     ],
+     [
+      "gameRooms",
+      "drawer-sort__c2",
+      {
+       "class_id": "c2",
+       "status": "running",
+       "participants": {
+        "s9": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "drawer-sort"
+      }
+     ],
+     [
+      "gameRooms",
+      "shape-clippers__c1",
+      {
+       "class_id": "c1",
+       "participants": {
+        "s2": {},
+        "s1": {}
+       },
+       "game_id": "shape-clippers"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "plainid",
+        "title": "plainid",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "not-a-date",
+           "last_seen_at": "2026-10-25T01:00:00Z"
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       },
+       {
+        "game_id": "fraction_blitz",
+        "title": "⚡ 분수 연산 스피드 챌린지",
+        "subject": "수학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "stopped",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T02:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       },
+       {
+        "game_id": "shape-clippers",
+        "title": "도형 자르기",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": null,
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": null,
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": null,
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       },
+       {
+        "game_id": "edu-road",
+        "title": "배움길 교통 설계",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": null,
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": null,
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       },
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "stopped",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00Z",
+           "last_seen_at": "5"
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:fraction_blitz__c1",
+      "row:donut__c1",
+      "row:pico__c1",
+      "row:alley8__c1",
+      "row:edu-road__c1",
+      "row:plainid",
+      "collection:gameModules",
+      "doc:plainid",
+      "get",
+      "row:colorful-lab__c1",
+      "row:fraction_blitz__c1b",
+      "row:shape-clippers__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sdk_results",
+   "args": {
+    "setup": [
+     [
+      "students",
+      "s4",
+      {
+       "id": "s4",
+       "name": "김하늘",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s4",
+      {
+       "class_id": "c1",
+       "student_id": "s4",
+       "active": true
+      }
+     ],
+     [
+      "gameRooms",
+      "alley8__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s4": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r1",
+          "score": 5,
+          "max_score": 5,
+          "correct": 5,
+          "total": 5,
+          "content_check": "oops",
+          "at": "2026-10-25T01:10:00+00:00"
+         }
+        },
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r1",
+          "score": 3,
+          "max_score": 5,
+          "correct": 3,
+          "total": 5,
+          "content_check": {
+           "mistakes": [
+            {
+             "q": 1
+            },
+            {
+             "q": 4
+            }
+           ]
+          },
+          "at": {
+           "$dt": "2026-10-25T01:11:00"
+          }
+         }
+        },
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "old",
+          "score": 9,
+          "max_score": 9,
+          "at": "2026-10-25T01:12:00+00:00"
+         }
+        },
+        "s3": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r1",
+          "score": 1
+         }
+        },
+        "ghost": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r1",
+          "score": 1
+         }
+        }
+       },
+       "game_id": "alley8",
+       "run_id": "r1",
+       "content_set_id": "cs1",
+       "content_set_title": "분수 짝맞추기"
+      }
+     ],
+     [
+      "gameRooms",
+      "donut__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r9",
+          "score": 7,
+          "max_score": 10,
+          "correct": 7,
+          "total": 10,
+          "at": null,
+          "content_check": {}
+         }
+        },
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": "not a dict"
+        }
+       },
+       "game_id": "donut",
+       "run_id": "r9",
+       "content_set_title": "세트 없이 제목만"
+      }
+     ],
+     [
+      "gameRooms",
+      "pico__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r2",
+          "content_check": {
+           "mistakes": []
+          },
+          "score": 0,
+          "at": 5
+         }
+        },
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r2",
+          "content_check": {
+           "other": 1
+          },
+          "score": 2
+         }
+        }
+       },
+       "game_id": "pico",
+       "run_id": "r2",
+       "content_set_id": "cs2",
+       "content_set_title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+      }
+     ],
+     [
+      "gameRooms",
+      "word_match__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "score": 4
+         }
+        },
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {}
+        }
+       },
+       "game_id": "word_match",
+       "content_set_id": "",
+       "content_set_title": null
+      }
+     ],
+     [
+      "gameRooms",
+      "drawer-sort__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r5",
+          "score": 2
+         }
+        },
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {}
+        }
+       },
+       "game_id": "drawer-sort",
+       "run_id": "r5",
+       "content_set_id": "cs5",
+       "content_set_title": 123
+      }
+     ],
+     [
+      "gameRooms",
+      "edu-road__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s3": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r6",
+          "score": 2
+         }
+        }
+       },
+       "game_id": "edu-road",
+       "run_id": "r6",
+       "content_set_id": "cs6"
+      }
+     ],
+     [
+      "gameRooms",
+      "shape-clippers__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r7"
+         }
+        },
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": null
+        }
+       },
+       "game_id": "shape-clippers",
+       "run_id": "r7",
+       "content_set_id": "cs7",
+       "content_set_title": "  "
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "shape-clippers",
+        "title": "도형 자르기",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "  ",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": null,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "선생님 문항 세트 「  」로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       },
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "123",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 2,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "선생님 문항 세트 「123」로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       },
+       {
+        "game_id": "donut",
+        "title": "🍩 스마트 도넛 카운티",
+        "subject": "과학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": false,
+         "content_set_title": "세트 없이 제목만",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 7,
+           "max_score": 10,
+           "correct": 7,
+           "total": 10,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_device_report"
+       },
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 3,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s4",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "분수 짝맞추기",
+         "room_status": "running",
+         "student_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 3,
+           "max_score": 5,
+           "correct": 3,
+           "total": 5,
+           "mistakes": [
+            {
+             "q": 1
+            },
+            {
+             "q": 4
+            }
+           ],
+           "at": "2026-10-25T01:11:00+00:00"
+          },
+          {
+           "student_id": "s4",
+           "name": "김하늘",
+           "score": 5,
+           "max_score": 5,
+           "correct": 5,
+           "total": 5,
+           "mistakes": null,
+           "at": "2026-10-25T01:10:00+00:00"
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "선생님 문항 세트 「분수 짝맞추기」로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       },
+       {
+        "game_id": "pico",
+        "title": "🐾 에듀 파크",
+        "subject": "과학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+         "room_status": "running",
+         "student_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 0,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": [],
+           "at": "5"
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "score": 2,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "선생님 문항 세트 「가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가」로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       },
+       {
+        "game_id": "word_match",
+        "title": "🧩 교과 핵심 어휘 매칭",
+        "subject": "국어",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": false,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 4,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "score": null,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_device_report"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "row:c1__s4",
+      "collection:students",
+      "doc:s4",
+      "get",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:alley8__c1",
+      "row:donut__c1",
+      "row:pico__c1",
+      "row:word_match__c1",
+      "row:drawer-sort__c1",
+      "row:edu-road__c1",
+      "row:shape-clippers__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "activity_general",
+   "args": {
+    "setup": [
+     [
+      "students",
+      "s4",
+      {
+       "id": "s4",
+       "name": "김하늘",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s4",
+      {
+       "class_id": "c1",
+       "student_id": "s4",
+       "active": true
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e1",
+      {
+       "id": "e1",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e2",
+      {
+       "id": "e2",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "finish",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:05:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e3",
+      {
+       "id": "e3",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "retry",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:03:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e4",
+      {
+       "id": "e4",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "tie",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": "2026-10-25T01:05:00Z"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e5",
+      {
+       "id": "e5",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "nodate",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": null
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e6",
+      {
+       "id": "e6",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "garbage",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": "not-a-date"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e7",
+      {
+       "id": "e7",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": null,
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:06:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e8",
+      {
+       "id": "e8",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s4",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": 5
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e9",
+      {
+       "id": "e9",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s3",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e10",
+      {
+       "id": "e10",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "ghost",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "e11",
+      {
+       "id": "e11",
+       "game_id": "drawer-sort",
+       "class_id": "c2",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T09:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "n1",
+      {
+       "id": "n1",
+       "game_id": 5,
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "n2",
+      {
+       "id": "n2",
+       "game_id": "",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "n3",
+      {
+       "id": "n3",
+       "game_id": null,
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "n4",
+      {
+       "id": "n4",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "n5",
+      {
+       "id": "n5",
+       "game_id": "shape-clippers",
+       "class_id": "c1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "n6",
+      {
+       "id": "n6",
+       "game_id": "shape-clippers",
+       "class_id": "c1",
+       "student_id": 7,
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "u1",
+      {
+       "id": "u1",
+       "game_id": "edu-road",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": null
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "u2",
+      {
+       "id": "u2",
+       "game_id": "edu-road",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": "garbage"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "u3",
+      {
+       "id": "u3",
+       "game_id": "edu-road",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "u4",
+      {
+       "id": "u4",
+       "game_id": "edu-road",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "later",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": "2026-10-25T01:00:01+00:00"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "u5",
+      {
+       "id": "u5",
+       "game_id": "edu-road",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "same",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": "2026-10-25T01:00:00+00:00"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "m1",
+      {
+       "id": "m1",
+       "game_id": "colorful-lab",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "m2",
+      {
+       "id": "m2",
+       "game_id": "colorful-lab",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+09:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "m3",
+      {
+       "id": "m3",
+       "game_id": "colorful-lab",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": "2026-10-25T01:00:00"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "edu-road",
+        "title": "배움길 교통 설계",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 5,
+         "student_count": 2,
+         "latest_event_at": "2026-10-25T01:00:01+00:00",
+         "latest_event_type": "later",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 3,
+           "latest_event_at": "2026-10-25T01:00:01+00:00",
+           "latest_event_type": "later"
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 2,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "same"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 8,
+         "student_count": 3,
+         "latest_event_at": "2026-10-25T01:06:00+00:00",
+         "latest_event_type": null,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 6,
+           "latest_event_at": "2026-10-25T01:05:00+00:00",
+           "latest_event_type": "finish"
+          },
+          {
+           "student_id": "s4",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": null,
+           "latest_event_type": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:06:00+00:00",
+           "latest_event_type": null
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "colorful-lab",
+        "title": "컬러풀 랩",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 3,
+         "student_count": 2,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 2,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "row:c1__s4",
+      "collection:students",
+      "doc:s4",
+      "get",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:e1",
+      "row:e2",
+      "row:e3",
+      "row:e4",
+      "row:e5",
+      "row:e6",
+      "row:e7",
+      "row:e8",
+      "row:e9",
+      "row:e10",
+      "row:n1",
+      "row:n2",
+      "row:n3",
+      "row:n4",
+      "row:n5",
+      "row:n6",
+      "row:u1",
+      "row:u2",
+      "row:u3",
+      "row:u4",
+      "row:u5",
+      "row:m1",
+      "row:m2",
+      "row:m3",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "minigame_answers",
+   "args": {
+    "setup": [
+     [
+      "students",
+      "s4",
+      {
+       "id": "s4",
+       "name": "김하늘",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s4",
+      {
+       "class_id": "c1",
+       "student_id": "s4",
+       "active": true
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v1",
+      {
+       "id": "v1",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:06:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v2",
+      {
+       "id": "v2",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": false,
+       "created_at": {
+        "$dt": "2026-10-25T01:07:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v3",
+      {
+       "id": "v3",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s3",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:08:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v4",
+      {
+       "id": "v4",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": "2026-10-25T01:04:00Z"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v5",
+      {
+       "id": "v5",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s4",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 7,
+       "answer_correct": true,
+       "created_at": null
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v6",
+      {
+       "id": "v6",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "ghost",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:09:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "v7",
+      {
+       "id": "v7",
+       "game_id": "fraction_blitz",
+       "class_id": "c2",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:07:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "w1",
+      {
+       "id": "w1",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": false,
+       "created_at": {
+        "$dt": "2026-10-25T02:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "w2",
+      {
+       "id": "w2",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:59:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "w3",
+      {
+       "id": "w3",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": "garbage"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "w4",
+      {
+       "id": "w4",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T02:01:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "w5",
+      {
+       "id": "w5",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": false,
+       "created_at": {
+        "$dt": "2026-10-25T02:01:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x1",
+      {
+       "id": "x1",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_score",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x2",
+      {
+       "id": "x2",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v2",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:01:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x3",
+      {
+       "id": "x3",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:02:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x4",
+      {
+       "id": "x4",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "student_device_report",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:03:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x5",
+      {
+       "id": "x5",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": true,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:04:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x6",
+      {
+       "id": "x6",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:05:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x7",
+      {
+       "id": "x7",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": 0,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:06:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x8",
+      {
+       "id": "x8",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": true,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:07:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x9",
+      {
+       "id": "x9",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": "1",
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:08:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x10",
+      {
+       "id": "x10",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 1.0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:09:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x11",
+      {
+       "id": "x11",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": null,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:10:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x12",
+      {
+       "id": "x12",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": 1,
+       "created_at": {
+        "$dt": "2026-10-25T03:11:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x13",
+      {
+       "id": "x13",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": "true",
+       "created_at": {
+        "$dt": "2026-10-25T03:12:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x14",
+      {
+       "id": "x14",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "created_at": {
+        "$dt": "2026-10-25T03:13:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x15",
+      {
+       "id": "x15",
+       "game_id": "alley8",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:14:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "x16",
+      {
+       "id": "x16",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T03:15:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "y1",
+      {
+       "id": "y1",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": true,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T04:00:00+00:00"
+       }
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "fraction_blitz",
+        "title": "⚡ 분수 연산 스피드 챌린지",
+        "subject": "수학",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 4,
+         "correct_count": 3,
+         "latest_answer_at": "2026-10-25T01:07:00+00:00",
+         "student_count": 3,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "answer_count": 2,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T01:07:00+00:00"
+          },
+          {
+           "student_id": "s4",
+           "name": "김하늘",
+           "answer_count": 1,
+           "correct_count": 1,
+           "latest_answer_at": null
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "answer_count": 1,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T01:04:00Z"
+          }
+         ]
+        },
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 14,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T03:13:00+00:00",
+         "latest_event_type": "minigame_answer",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 14,
+           "latest_event_at": "2026-10-25T03:13:00+00:00",
+           "latest_event_type": "minigame_answer"
+          }
+         ]
+        },
+        "notes": [
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "server_checked_answers",
+         "activity_log"
+        ],
+        "record_kind": "server_checked_answers"
+       },
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T03:15:00+00:00",
+         "latest_event_type": "minigame_answer",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T03:15:00+00:00",
+           "latest_event_type": "minigame_answer"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T03:14:00+00:00",
+         "latest_event_type": "minigame_answer",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T03:14:00+00:00",
+           "latest_event_type": "minigame_answer"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "word_match",
+        "title": "🧩 교과 핵심 어휘 매칭",
+        "subject": "국어",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 5,
+         "correct_count": 3,
+         "latest_answer_at": "2026-10-25T02:01:00+00:00",
+         "student_count": 2,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "answer_count": 3,
+           "correct_count": 2,
+           "latest_answer_at": "2026-10-25T02:01:00+00:00"
+          },
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "answer_count": 2,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T02:00:00+00:00"
+          }
+         ]
+        },
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T04:00:00+00:00",
+         "latest_event_type": "minigame_answer",
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T04:00:00+00:00",
+           "latest_event_type": "minigame_answer"
+          }
+         ]
+        },
+        "notes": [
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "server_checked_answers",
+         "activity_log"
+        ],
+        "record_kind": "server_checked_answers"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "row:c1__s4",
+      "collection:students",
+      "doc:s4",
+      "get",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:v1",
+      "row:v2",
+      "row:v3",
+      "row:v4",
+      "row:v5",
+      "row:v6",
+      "row:w1",
+      "row:w2",
+      "row:w3",
+      "row:w4",
+      "row:w5",
+      "row:x1",
+      "row:x2",
+      "row:x3",
+      "row:x4",
+      "row:x5",
+      "row:x6",
+      "row:x7",
+      "row:x8",
+      "row:x9",
+      "row:x10",
+      "row:x11",
+      "row:x12",
+      "row:x13",
+      "row:x14",
+      "row:x15",
+      "row:x16",
+      "row:y1",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "content_results",
+   "args": {
+    "setup": [
+     [
+      "students",
+      "s4",
+      {
+       "id": "s4",
+       "name": "김하늘",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s4",
+      {
+       "class_id": "c1",
+       "student_id": "s4",
+       "active": true
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sA",
+      {
+       "id": "sA",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sB",
+      {
+       "id": "sB",
+       "class_id": "c1",
+       "status": "running",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T03:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sD",
+      {
+       "id": "D-data-id",
+       "class_id": "c1",
+       "status": "ended",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": {
+        "$dt": "2026-10-25T05:00:00+00:00"
+       },
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sC",
+      {
+       "id": "sC",
+       "class_id": "c1",
+       "status": "stopped",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T04:00:00+00:00",
+       "game_id": "class-goal"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sE",
+      {
+       "id": "sE",
+       "class_id": "c1",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T04:30:00+00:00",
+       "game_id": "class-goal"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sF",
+      {
+       "id": "sF",
+       "class_id": "c1",
+       "status": "paused",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T04:40:00+00:00",
+       "game_id": "class-goal"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sG",
+      {
+       "id": "sG",
+       "class_id": "c2",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sH",
+      {
+       "id": "sH",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T06:00:00+00:00",
+       "game_id": 5
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sI",
+      {
+       "id": "sI",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T06:00:00+00:00",
+       "game_id": ""
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p1",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 2,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:10:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p2",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": false,
+       "score": null,
+       "max_score": null,
+       "updated_at": {
+        "$dt": "2026-10-25T02:12:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p3",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": null,
+       "solved": "yes",
+       "score": 2,
+       "max_score": 4,
+       "updated_at": null,
+       "game_id": ""
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p4",
+      {
+       "class_id": "c1",
+       "session_id": "sB",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T03:01:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p5",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s3",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:09:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p6",
+      {
+       "class_id": "c1",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:09:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p7",
+      {
+       "class_id": "c1",
+       "session_id": "nonexistent",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:09:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p8",
+      {
+       "class_id": "c1",
+       "session_id": "sC",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 2,
+       "max_score": 2,
+       "updated_at": "2026-10-25T04:05:00+00:00"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p9",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 3,
+       "updated_at": "2026-10-25T05:05:00+00:00"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p10",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:20:00+00:00",
+       "game_id": "ghost-game"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p11",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:21:00+00:00",
+       "game_id": 5
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p12",
+      {
+       "class_id": "c1",
+       "session_id": "sH",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:22:00+00:00"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p13",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "ghost",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:23:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p14",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s4",
+       "problem_id": "q",
+       "attempts": 3,
+       "solved": false,
+       "score": 0,
+       "max_score": 3,
+       "updated_at": "garbage",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p15",
+      {
+       "class_id": "c2",
+       "session_id": "sD",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T02:09:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a1",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": false,
+       "created_at": "2026-10-25T02:05:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a2",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T02:10:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a3",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": false,
+       "created_at": "2026-10-25T02:12:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a4",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:05:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a5",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": "true",
+       "created_at": "2026-10-25T05:11:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a6",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": null,
+       "created_at": null,
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a7",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "garbage",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a8",
+      {
+       "class_id": "c1",
+       "session_id": "sB",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T00:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a9",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "ghost",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T00:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a10",
+      {
+       "class_id": "c2",
+       "session_id": "sD",
+       "student_id": "s4",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T05:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a11",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:20:00+00:00",
+       "game_id": "ghost-game"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a12",
+      {
+       "class_id": "c1",
+       "session_id": "sH",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:20:00+00:00"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a13",
+      {
+       "class_id": "c1",
+       "session_id": "sA",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:20:00+00:00",
+       "game_id": 5
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a14",
+      {
+       "class_id": "c1",
+       "session_id": "missing",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:20:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a15",
+      {
+       "class_id": "c1",
+       "session_id": "sD",
+       "student_id": "s4",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T05:00:00+09:00",
+       "game_id": "question-quiz"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "ghost-game",
+        "title": "ghost-game",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 0,
+         "latest_session_id": null,
+         "latest_result_at": "2026-10-25T02:20:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 3,
+           "max_score_total": 3,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:20:00+00:00",
+           "student_id": "s2",
+           "name": "나바다",
+           "first_attempt_at": "2026-10-25T02:20:00+00:00",
+           "first_attempt_correct": true,
+           "latest_attempt_at": "2026-10-25T02:20:00+00:00",
+           "latest_attempt_correct": true
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "question-quiz",
+        "title": "공통 문항 퀴즈",
+        "subject": "학습활동",
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 2,
+         "latest_session_id": "D-data-id",
+         "latest_result_at": "2026-10-25T05:05:00+00:00",
+         "student_count": 3,
+         "students": [
+          {
+           "problems_attempted": 3,
+           "problems_solved": 2,
+           "score_total": 4,
+           "max_score_total": 6,
+           "attempt_count": 4,
+           "latest_result_at": "2026-10-25T05:05:00+00:00",
+           "student_id": "s1",
+           "name": "김하늘",
+           "first_attempt_at": "2026-10-25T02:05:00+00:00",
+           "first_attempt_correct": false,
+           "latest_attempt_at": "2026-10-25T02:12:00+00:00",
+           "latest_attempt_correct": false
+          },
+          {
+           "problems_attempted": 1,
+           "problems_solved": 0,
+           "score_total": 0,
+           "max_score_total": 3,
+           "attempt_count": 3,
+           "latest_result_at": null,
+           "student_id": "s4",
+           "name": "김하늘",
+           "first_attempt_at": "2026-10-25T05:00:00+09:00",
+           "first_attempt_correct": true,
+           "latest_attempt_at": "2026-10-25T05:00:00+09:00",
+           "latest_attempt_correct": true
+          },
+          {
+           "problems_attempted": 1,
+           "problems_solved": 0,
+           "score_total": 2,
+           "max_score_total": 4,
+           "attempt_count": 0,
+           "latest_result_at": null,
+           "student_id": "s2",
+           "name": "나바다",
+           "first_attempt_at": "2026-10-25T05:11:00+00:00",
+           "first_attempt_correct": false,
+           "latest_attempt_at": "2026-10-25T05:11:00+00:00",
+           "latest_attempt_correct": false
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "class-goal",
+        "title": "학급 공동 목표",
+        "subject": "학습활동",
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "sC",
+         "latest_result_at": "2026-10-25T04:05:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 2,
+           "max_score_total": 2,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T04:05:00+00:00",
+           "student_id": "s1",
+           "name": "김하늘",
+           "first_attempt_at": null,
+           "first_attempt_correct": null,
+           "latest_attempt_at": null,
+           "latest_attempt_correct": null
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다.",
+         "이 게임은 누적 시도 수만 남아 있어 최초 시도 결과를 표시하지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "row:c1__s4",
+      "collection:students",
+      "doc:s4",
+      "get",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream",
+      "row:sA",
+      "row:sB",
+      "row:sD",
+      "row:sC",
+      "row:sE",
+      "row:sF",
+      "row:sH",
+      "row:sI",
+      "collection:gameContentProgress",
+      "where:class_id=='c1'",
+      "stream",
+      "row:p1",
+      "row:p2",
+      "row:p3",
+      "row:p4",
+      "row:p5",
+      "row:p6",
+      "row:p7",
+      "row:p8",
+      "row:p9",
+      "row:p10",
+      "row:p11",
+      "row:p12",
+      "row:p13",
+      "row:p14",
+      "collection:gameContentAttempts",
+      "where:class_id=='c1'",
+      "stream",
+      "row:a1",
+      "row:a2",
+      "row:a3",
+      "row:a4",
+      "row:a5",
+      "row:a6",
+      "row:a7",
+      "row:a8",
+      "row:a9",
+      "row:a11",
+      "row:a12",
+      "row:a13",
+      "row:a14",
+      "row:a15",
+      "collection:gameModules",
+      "doc:ghost-game",
+      "get"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "content_no_finished_session",
+   "args": {
+    "setup": [
+     [
+      "gameContentSessions",
+      "sB",
+      {
+       "id": "sB",
+       "class_id": "c1",
+       "status": "running",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T03:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sE",
+      {
+       "id": "sE",
+       "class_id": "c1",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T04:30:00+00:00",
+       "game_id": "class-goal"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p4",
+      {
+       "class_id": "c1",
+       "session_id": "sB",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 3,
+       "max_score": 3,
+       "updated_at": "2026-10-25T03:01:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream",
+      "row:sB",
+      "row:sE"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "content_sessions_only",
+   "args": {
+    "setup": [
+     [
+      "gameContentSessions",
+      "s1a",
+      {
+       "id": "s1a",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "drawer-sort"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s1b",
+      {
+       "id": "s1b",
+       "class_id": "c1",
+       "status": "stopped",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T01:00:00+00:00",
+       "game_id": "drawer-sort"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s1c",
+      {
+       "id": "s1c",
+       "class_id": "c1",
+       "status": "running",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T09:00:00+00:00",
+       "game_id": "drawer-sort"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s2a",
+      {
+       "class_id": "c1",
+       "status": "ended",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "game_id": "colorful-lab"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s2b",
+      {
+       "id": "s2b",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": {
+        "$dt": "2026-10-25T03:00:00+00:00"
+       },
+       "game_id": "colorful-lab"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s3a",
+      {
+       "id": "s3a",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "shape-clippers"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s3b",
+      {
+       "id": "s3b",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00Z",
+       "game_id": "shape-clippers"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s4a",
+      {
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "edu-road"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s5a",
+      {
+       "id": "data-id-5",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "inst_game"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "s6a",
+      {
+       "id": "s6a",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "alley8"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p1",
+      {
+       "class_id": "c1",
+       "session_id": "s6a",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:10:00+00:00"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a1",
+      {
+       "class_id": "c1",
+       "session_id": "s6a",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": null
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "a2",
+      {
+       "class_id": "c1",
+       "session_id": "s6a",
+       "student_id": "s2",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:05:00+00:00"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "p2",
+      {
+       "class_id": "c1",
+       "session_id": "s6a",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:11:00+00:00"
+      }
+     ],
+     [
+      "gameModules",
+      "inst_game",
+      {
+       "name": "설치 게임"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "shape-clippers",
+        "title": "도형 자르기",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 2,
+         "latest_session_id": "s3a",
+         "latest_result_at": null,
+         "student_count": 0,
+         "students": []
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "edu-road",
+        "title": "배움길 교통 설계",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "None",
+         "latest_result_at": null,
+         "student_count": 0,
+         "students": []
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 2,
+         "latest_session_id": "s1a",
+         "latest_result_at": null,
+         "student_count": 0,
+         "students": []
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "inst_game",
+        "title": "설치 게임",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "data-id-5",
+         "latest_result_at": null,
+         "student_count": 0,
+         "students": []
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "colorful-lab",
+        "title": "컬러풀 랩",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 2,
+         "latest_session_id": "s2b",
+         "latest_result_at": null,
+         "student_count": 0,
+         "students": []
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "s6a",
+         "latest_result_at": "2026-10-25T02:11:00+00:00",
+         "student_count": 2,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 1,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:10:00+00:00",
+           "student_id": "s1",
+           "name": "김하늘",
+           "first_attempt_at": null,
+           "first_attempt_correct": null,
+           "latest_attempt_at": null,
+           "latest_attempt_correct": null
+          },
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 1,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:11:00+00:00",
+           "student_id": "s2",
+           "name": "나바다",
+           "first_attempt_at": "2026-10-25T02:05:00+00:00",
+           "first_attempt_correct": true,
+           "latest_attempt_at": "2026-10-25T02:05:00+00:00",
+           "latest_attempt_correct": true
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream",
+      "row:s1a",
+      "row:s1b",
+      "row:s1c",
+      "row:s2a",
+      "row:s2b",
+      "row:s3a",
+      "row:s3b",
+      "row:s4a",
+      "row:s5a",
+      "row:s6a",
+      "collection:gameContentProgress",
+      "where:class_id=='c1'",
+      "stream",
+      "row:p1",
+      "row:p2",
+      "collection:gameContentAttempts",
+      "where:class_id=='c1'",
+      "stream",
+      "row:a1",
+      "row:a2",
+      "collection:gameModules",
+      "doc:inst_game",
+      "get"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "installed_games",
+   "args": {
+    "setup": [
+     [
+      "gameModules",
+      "inst_named",
+      {
+       "name": "  내 게임  "
+      }
+     ],
+     [
+      "gameModules",
+      "inst_blank",
+      {
+       "name": "   "
+      }
+     ],
+     [
+      "gameModules",
+      "inst_noname",
+      {}
+     ],
+     [
+      "gameModules",
+      "inst_int",
+      {
+       "name": 5
+      }
+     ],
+     [
+      "gameModules",
+      "inst_long",
+      {
+       "name": "나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나"
+      }
+     ],
+     [
+      "gameModules",
+      "inst_dupA",
+      {
+       "name": "같은이름"
+      }
+     ],
+     [
+      "gameModules",
+      "inst_dupB",
+      {
+       "name": "같은이름"
+      }
+     ],
+     [
+      "gameRooms",
+      "inst_named__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "inst_named"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i1",
+      {
+       "id": "i1",
+       "game_id": "inst_named",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i2",
+      {
+       "id": "i2",
+       "game_id": "inst_blank",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i3",
+      {
+       "id": "i3",
+       "game_id": "inst_noname",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i4",
+      {
+       "id": "i4",
+       "game_id": "inst_int",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i5",
+      {
+       "id": "i5",
+       "game_id": "inst_long",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i6",
+      {
+       "id": "i6",
+       "game_id": "inst_missing",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i7",
+      {
+       "id": "i7",
+       "game_id": "inst_dupB",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i8",
+      {
+       "id": "i8",
+       "game_id": "inst_dupA",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i9",
+      {
+       "id": "i9",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "i10",
+      {
+       "id": "i10",
+       "game_id": "alley8",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameContentSessions",
+      "si",
+      {
+       "id": "si",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "inst_ses"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "pi",
+      {
+       "class_id": "c1",
+       "session_id": "si",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:10:00+00:00"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "pi2",
+      {
+       "class_id": "c1",
+       "session_id": "si",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:10:00+00:00",
+       "game_id": "inst_prog_only"
+      }
+     ],
+     [
+      "gameModules",
+      "inst_ses",
+      {
+       "name": "세션 게임"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "inst_blank",
+        "title": "inst_blank",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_int",
+        "title": "inst_int",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_missing",
+        "title": "inst_missing",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_noname",
+        "title": "inst_noname",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_prog_only",
+        "title": "inst_prog_only",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 0,
+         "latest_session_id": null,
+         "latest_result_at": "2026-10-25T02:10:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 1,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:10:00+00:00",
+           "student_id": "s2",
+           "name": "나바다",
+           "first_attempt_at": null,
+           "first_attempt_correct": null,
+           "latest_attempt_at": null,
+           "latest_attempt_correct": null
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다.",
+         "이 게임은 누적 시도 수만 남아 있어 최초 시도 결과를 표시하지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "inst_dupA",
+        "title": "같은이름",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_dupB",
+        "title": "같은이름",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_long",
+        "title": "나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나나",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_named",
+        "title": "내 게임",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log",
+         "participation"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "inst_ses",
+        "title": "세션 게임",
+        "subject": null,
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "si",
+         "latest_result_at": "2026-10-25T02:10:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 1,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:10:00+00:00",
+           "student_id": "s1",
+           "name": "김하늘",
+           "first_attempt_at": null,
+           "first_attempt_correct": null,
+           "latest_attempt_at": null,
+           "latest_attempt_correct": null
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다.",
+         "이 게임은 누적 시도 수만 남아 있어 최초 시도 결과를 표시하지 않습니다."
+        ],
+        "sources": [
+         "content_results"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:inst_named__c1",
+      "collection:gameModules",
+      "doc:inst_named",
+      "get",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:i1",
+      "row:i2",
+      "row:i3",
+      "row:i4",
+      "row:i5",
+      "row:i6",
+      "row:i7",
+      "row:i8",
+      "row:i9",
+      "row:i10",
+      "collection:gameModules",
+      "doc:inst_blank",
+      "get",
+      "collection:gameModules",
+      "doc:inst_noname",
+      "get",
+      "collection:gameModules",
+      "doc:inst_int",
+      "get",
+      "collection:gameModules",
+      "doc:inst_long",
+      "get",
+      "collection:gameModules",
+      "doc:inst_missing",
+      "get",
+      "collection:gameModules",
+      "doc:inst_dupB",
+      "get",
+      "collection:gameModules",
+      "doc:inst_dupA",
+      "get",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream",
+      "row:si",
+      "collection:gameContentProgress",
+      "where:class_id=='c1'",
+      "stream",
+      "row:pi",
+      "row:pi2",
+      "collection:gameContentAttempts",
+      "where:class_id=='c1'",
+      "stream",
+      "collection:gameModules",
+      "doc:inst_ses",
+      "get",
+      "collection:gameModules",
+      "doc:inst_prog_only",
+      "get"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "record_kind_matrix",
+   "args": {
+    "setup": [
+     [
+      "students",
+      "s4",
+      {
+       "id": "s4",
+       "name": "김하늘",
+       "active": true
+      }
+     ],
+     [
+      "classMemberships",
+      "c1__s4",
+      {
+       "class_id": "c1",
+       "student_id": "s4",
+       "active": true
+      }
+     ],
+     [
+      "gameRooms",
+      "alley8__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "score": 1
+         }
+        }
+       },
+       "game_id": "alley8"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "k1",
+      {
+       "id": "k1",
+       "game_id": "alley8",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameRooms",
+      "donut__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "score": 1
+         }
+        }
+       },
+       "game_id": "donut"
+      }
+     ],
+     [
+      "gameRooms",
+      "pico__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r",
+          "score": 1
+         }
+        }
+       },
+       "game_id": "pico",
+       "run_id": "r",
+       "content_set_id": "cs",
+       "content_set_title": "세트 제목"
+      }
+     ],
+     [
+      "gameRooms",
+      "shape-clippers__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "score": 1
+         }
+        }
+       },
+       "game_id": "shape-clippers",
+       "content_set_id": "cs"
+      }
+     ],
+     [
+      "gameRooms",
+      "edu-road__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "edu-road"
+      }
+     ],
+     [
+      "gameRooms",
+      "colorful-lab__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "colorful-lab"
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sc",
+      {
+       "id": "sc",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "colorful-lab"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "pc",
+      {
+       "class_id": "c1",
+       "session_id": "sc",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:10:00+00:00"
+      }
+     ],
+     [
+      "gameContentAttempts",
+      "ac",
+      {
+       "class_id": "c1",
+       "session_id": "sc",
+       "student_id": "s1",
+       "problem_id": "q",
+       "is_correct": true,
+       "created_at": "2026-10-25T02:05:00+00:00"
+      }
+     ],
+     [
+      "gameRooms",
+      "question-quiz__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "q",
+          "score": 1
+         }
+        }
+       },
+       "game_id": "question-quiz",
+       "run_id": "q",
+       "content_set_id": "csq"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "k2",
+      {
+       "id": "k2",
+       "game_id": "question-quiz",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sq",
+      {
+       "id": "sq",
+       "class_id": "c1",
+       "status": "stopped",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "question-quiz"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "pq",
+      {
+       "class_id": "c1",
+       "session_id": "sq",
+       "student_id": "s2",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": false,
+       "score": 0,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:10:00+00:00"
+      }
+     ],
+     [
+      "gameRooms",
+      "drawer-sort__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "drawer-sort"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "k3",
+      {
+       "id": "k3",
+       "game_id": "drawer-sort",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "k4",
+      {
+       "id": "k4",
+       "game_id": "class-goal",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:00:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "k5",
+      {
+       "id": "k5",
+       "game_id": "class-goal",
+       "class_id": "c1",
+       "student_id": "s4",
+       "event_type": "play",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:01:00+00:00"
+       }
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "question-quiz",
+        "title": "공통 문항 퀴즈",
+        "subject": "학습활동",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "sq",
+         "latest_result_at": "2026-10-25T02:10:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 0,
+           "score_total": 0,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:10:00+00:00",
+           "student_id": "s2",
+           "name": "나바다",
+           "first_attempt_at": null,
+           "first_attempt_correct": null,
+           "latest_attempt_at": null,
+           "latest_attempt_correct": null
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 1,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다.",
+         "이 게임은 누적 시도 수만 남아 있어 최초 시도 결과를 표시하지 않습니다.",
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.",
+         "선생님 문항 세트로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "content_results",
+         "sdk_results",
+         "activity_log",
+         "participation"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "shape-clippers",
+        "title": "도형 자르기",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 1,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "선생님 문항 세트로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       },
+       {
+        "game_id": "edu-road",
+        "title": "배움길 교통 설계",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "participation"
+        ],
+        "record_kind": "participation"
+       },
+       {
+        "game_id": "drawer-sort",
+        "title": "서랍 정리",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log",
+         "participation"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "colorful-lab",
+        "title": "컬러풀 랩",
+        "subject": null,
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "sc",
+         "latest_result_at": "2026-10-25T02:10:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 1,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:10:00+00:00",
+           "student_id": "s1",
+           "name": "김하늘",
+           "first_attempt_at": "2026-10-25T02:05:00+00:00",
+           "first_attempt_correct": true,
+           "latest_attempt_at": "2026-10-25T02:05:00+00:00",
+           "latest_attempt_correct": true
+          }
+         ]
+        },
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다."
+        ],
+        "sources": [
+         "content_results",
+         "participation"
+        ],
+        "record_kind": "verified_results"
+       },
+       {
+        "game_id": "class-goal",
+        "title": "학급 공동 목표",
+        "subject": "학습활동",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 2,
+         "student_count": 2,
+         "latest_event_at": "2026-10-25T01:01:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          },
+          {
+           "student_id": "s4",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:01:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "activity_log"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "donut",
+        "title": "🍩 스마트 도넛 카운티",
+        "subject": "과학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": false,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 1,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_device_report"
+       },
+       {
+        "game_id": "alley8",
+        "title": "🏮 8번 골목 (우리 동네 안심 귀갓길)",
+        "subject": "사회",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": false,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 1,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:00:00+00:00",
+         "latest_event_type": "play",
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:00:00+00:00",
+           "latest_event_type": "play"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.",
+         "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "activity_log",
+         "participation"
+        ],
+        "record_kind": "activity_log"
+       },
+       {
+        "game_id": "pico",
+        "title": "🐾 에듀 파크",
+        "subject": "과학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "세트 제목",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 1,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "선생님 문항 세트 「세트 제목」로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "row:c1__s4",
+      "collection:students",
+      "doc:s4",
+      "get",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:alley8__c1",
+      "row:donut__c1",
+      "row:pico__c1",
+      "row:shape-clippers__c1",
+      "row:edu-road__c1",
+      "row:colorful-lab__c1",
+      "row:question-quiz__c1",
+      "row:drawer-sort__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:k1",
+      "row:k2",
+      "row:k3",
+      "row:k4",
+      "row:k5",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream",
+      "row:sc",
+      "row:sq",
+      "collection:gameContentProgress",
+      "where:class_id=='c1'",
+      "stream",
+      "row:pc",
+      "row:pq",
+      "collection:gameContentAttempts",
+      "where:class_id=='c1'",
+      "stream",
+      "row:ac"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "record_kind_minigames_a",
+   "args": {
+    "setup": [
+     [
+      "gameRooms",
+      "fraction_blitz__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00"
+        }
+       },
+       "game_id": "fraction_blitz"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "a1",
+      {
+       "id": "a1",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:06:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameRooms",
+      "word_match__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "run_id": "r",
+          "score": 1
+         }
+        }
+       },
+       "game_id": "word_match",
+       "run_id": "r",
+       "content_set_id": "cs",
+       "content_set_title": "어휘 세트"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "a2",
+      {
+       "id": "a2",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": false,
+       "created_at": {
+        "$dt": "2026-10-25T01:06:00+00:00"
+       }
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "fraction_blitz",
+        "title": "⚡ 분수 연산 스피드 챌린지",
+        "subject": "수학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 1,
+         "correct_count": 1,
+         "latest_answer_at": "2026-10-25T01:06:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "answer_count": 1,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T01:06:00+00:00"
+          }
+         ]
+        },
+        "sdk_results": null,
+        "activity": null,
+        "notes": [
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다."
+        ],
+        "sources": [
+         "server_checked_answers",
+         "participation"
+        ],
+        "record_kind": "server_checked_answers"
+       },
+       {
+        "game_id": "word_match",
+        "title": "🧩 교과 핵심 어휘 매칭",
+        "subject": "국어",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 1,
+         "correct_count": 0,
+         "latest_answer_at": "2026-10-25T01:06:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "answer_count": 1,
+           "correct_count": 0,
+           "latest_answer_at": "2026-10-25T01:06:00+00:00"
+          }
+         ]
+        },
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": true,
+         "content_set_title": "어휘 세트",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 1,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "선생님 문항 세트 「어휘 세트」로 연 방의 결과입니다. 짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "server_checked_answers",
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "sdk_server_checked"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:fraction_blitz__c1",
+      "row:word_match__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:a1",
+      "row:a2",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "record_kind_minigames_b",
+   "args": {
+    "setup": [
+     [
+      "gameRooms",
+      "fraction_blitz__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s1": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "score": 2
+         }
+        }
+       },
+       "game_id": "fraction_blitz"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "b1",
+      {
+       "id": "b1",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:06:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "b2",
+      {
+       "id": "b2",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_score",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:07:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "b3",
+      {
+       "id": "b3",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:08:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameContentSessions",
+      "sw",
+      {
+       "id": "sw",
+       "class_id": "c1",
+       "status": "completed",
+       "set_id": "set1",
+       "owner_id": "t_cloud_1",
+       "created_at": "2026-10-25T02:00:00+00:00",
+       "game_id": "word_match"
+      }
+     ],
+     [
+      "gameContentProgress",
+      "pw",
+      {
+       "class_id": "c1",
+       "session_id": "sw",
+       "student_id": "s1",
+       "problem_id": "q",
+       "attempts": 1,
+       "solved": true,
+       "score": 1,
+       "max_score": 1,
+       "updated_at": "2026-10-25T02:10:00+00:00"
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "fraction_blitz",
+        "title": "⚡ 분수 연산 스피드 챌린지",
+        "subject": "수학",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 1,
+         "correct_count": 1,
+         "latest_answer_at": "2026-10-25T01:06:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "answer_count": 1,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T01:06:00+00:00"
+          }
+         ]
+        },
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": false,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "score": 2,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": null,
+        "notes": [
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "server_checked_answers",
+         "sdk_results",
+         "participation"
+        ],
+        "record_kind": "server_checked_answers"
+       },
+       {
+        "game_id": "word_match",
+        "title": "🧩 교과 핵심 어휘 매칭",
+        "subject": "국어",
+        "participation": null,
+        "content_results": {
+         "verified": true,
+         "source": "gameContentProgress",
+         "session_count": 1,
+         "latest_session_id": "sw",
+         "latest_result_at": "2026-10-25T02:10:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "problems_attempted": 1,
+           "problems_solved": 1,
+           "score_total": 1,
+           "max_score_total": 1,
+           "attempt_count": 1,
+           "latest_result_at": "2026-10-25T02:10:00+00:00",
+           "student_id": "s1",
+           "name": "김하늘",
+           "first_attempt_at": null,
+           "first_attempt_correct": null,
+           "latest_attempt_at": null,
+           "latest_attempt_correct": null
+          }
+         ]
+        },
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 1,
+         "correct_count": 1,
+         "latest_answer_at": "2026-10-25T01:08:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "answer_count": 1,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T01:08:00+00:00"
+          }
+         ]
+        },
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:07:00+00:00",
+         "latest_event_type": "minigame_score",
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:07:00+00:00",
+           "latest_event_type": "minigame_score"
+          }
+         ]
+        },
+        "notes": [
+         "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 공식 성적이나 학급 경제 점수와 연결되지 않습니다.",
+         "이 게임은 누적 시도 수만 남아 있어 최초 시도 결과를 표시하지 않습니다.",
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "content_results",
+         "server_checked_answers",
+         "activity_log"
+        ],
+        "record_kind": "verified_results"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:fraction_blitz__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:b1",
+      "row:b2",
+      "row:b3",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream",
+      "row:sw",
+      "collection:gameContentProgress",
+      "where:class_id=='c1'",
+      "stream",
+      "row:pw",
+      "collection:gameContentAttempts",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "record_kind_minigames_c",
+   "args": {
+    "setup": [
+     [
+      "gameActivityLogs",
+      "c1",
+      {
+       "id": "c1",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_score",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:07:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "c2",
+      {
+       "id": "c2",
+       "game_id": "fraction_blitz",
+       "class_id": "c1",
+       "student_id": "s1",
+       "event_type": "minigame_answer",
+       "verification_contract": "mini-answer-v1",
+       "score_source": "server_answer_validation",
+       "official_grade": false,
+       "question_id": 0,
+       "answer_correct": true,
+       "created_at": {
+        "$dt": "2026-10-25T01:08:00+00:00"
+       }
+      }
+     ],
+     [
+      "gameRooms",
+      "word_match__c1",
+      {
+       "class_id": "c1",
+       "status": "running",
+       "participants": {
+        "s2": {
+         "joined_at": "2026-10-25T01:00:00+00:00",
+         "sdk_result": {
+          "score": 2
+         }
+        }
+       },
+       "game_id": "word_match"
+      }
+     ],
+     [
+      "gameActivityLogs",
+      "c3",
+      {
+       "id": "c3",
+       "game_id": "word_match",
+       "class_id": "c1",
+       "student_id": "s2",
+       "event_type": "minigame_score",
+       "details": {
+        "score": 10
+       },
+       "sequence": 1,
+       "created_at": {
+        "$dt": "2026-10-25T01:09:00+00:00"
+       }
+      }
+     ]
+    ],
+    "calls": [
+     [
+      "teacher",
+      "c1"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "result": {
+      "class_id": "c1",
+      "generated_at": "2026-11-20T01:00:00+00:00",
+      "games": [
+       {
+        "game_id": "fraction_blitz",
+        "title": "⚡ 분수 연산 스피드 챌린지",
+        "subject": "수학",
+        "participation": null,
+        "content_results": null,
+        "server_checked_answers": {
+         "server_checked": true,
+         "source": "gameActivityLogs:mini-answer-v1",
+         "answer_count": 1,
+         "correct_count": 1,
+         "latest_answer_at": "2026-10-25T01:08:00+00:00",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s1",
+           "name": "김하늘",
+           "answer_count": 1,
+           "correct_count": 1,
+           "latest_answer_at": "2026-10-25T01:08:00+00:00"
+          }
+         ]
+        },
+        "sdk_results": null,
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:07:00+00:00",
+         "latest_event_type": "minigame_score",
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:07:00+00:00",
+           "latest_event_type": "minigame_score"
+          }
+         ]
+        },
+        "notes": [
+         "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.",
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다."
+        ],
+        "sources": [
+         "server_checked_answers",
+         "activity_log"
+        ],
+        "record_kind": "server_checked_answers"
+       },
+       {
+        "game_id": "word_match",
+        "title": "🧩 교과 핵심 어휘 매칭",
+        "subject": "국어",
+        "participation": {
+         "source": "gameRooms",
+         "room_status": "running",
+         "joined_count": 1,
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "joined_at": "2026-10-25T01:00:00+00:00",
+           "last_seen_at": null
+          }
+         ]
+        },
+        "content_results": null,
+        "server_checked_answers": null,
+        "sdk_results": {
+         "source": "gameRooms.sdk_result",
+         "server_checked": false,
+         "content_set_title": "",
+         "room_status": "running",
+         "student_count": 1,
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "score": 2,
+           "max_score": null,
+           "correct": null,
+           "total": null,
+           "mistakes": null,
+           "at": null
+          }
+         ]
+        },
+        "activity": {
+         "verified": false,
+         "source": "gameActivityLogs",
+         "event_count": 1,
+         "student_count": 1,
+         "latest_event_at": "2026-10-25T01:09:00+00:00",
+         "latest_event_type": "minigame_score",
+         "students": [
+          {
+           "student_id": "s2",
+           "name": "나바다",
+           "event_count": 1,
+           "latest_event_at": "2026-10-25T01:09:00+00:00",
+           "latest_event_type": "minigame_score"
+          }
+         ]
+        },
+        "notes": [
+         "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.",
+         "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다."
+        ],
+        "sources": [
+         "sdk_results",
+         "activity_log",
+         "participation"
+        ],
+        "record_kind": "activity_log"
+       }
+      ],
+      "scope_note": "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. 게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+     },
+     "db_calls": [
+      "collection:teachers",
+      "doc:t_cloud_1",
+      "get",
+      "collection:teachers",
+      "where:uid=='uid_t_1'",
+      "stream",
+      "row:t_cloud_1",
+      "collection:classes",
+      "doc:c1",
+      "get",
+      "collection:classMemberships",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1__s1",
+      "collection:students",
+      "doc:s1",
+      "get",
+      "row:c1__s2",
+      "collection:students",
+      "doc:s2",
+      "get",
+      "row:c1__s3",
+      "collection:gameRooms",
+      "where:class_id=='c1'",
+      "stream",
+      "row:word_match__c1",
+      "collection:gameActivityLogs",
+      "where:class_id=='c1'",
+      "stream",
+      "row:c1",
+      "row:c2",
+      "row:c3",
+      "collection:gameContentSessions",
+      "where:class_id=='c1'",
+      "stream"
+     ]
+    }
+   ]
+  }
+ ]
+}

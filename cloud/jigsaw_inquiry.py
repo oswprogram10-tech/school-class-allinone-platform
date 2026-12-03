@@ -726,7 +726,7 @@ class JigsawInquiryMixin:
         self, actor: Dict[str, Any], activity_id: str, payload: Dict[str, Any]
     ) -> Dict[str, Any]:
         """Record teacher exemption / absence with explicit reason."""
-        act = self._verify_activity_owner(actor, activity_id)
+        self._verify_activity_owner(actor, activity_id)
         student_id = str(payload.get("student_id") or "").strip()
         if not student_id:
             raise IdentityError("student_id가 필요합니다.", 400, "STUDENT_ID_REQUIRED")

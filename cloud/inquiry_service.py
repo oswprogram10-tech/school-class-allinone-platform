@@ -1389,49 +1389,66 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         self._authorize_notes_sync(actor, act, activity_id, group_id, role)
 
         note_ref = self.db.collection("inquirySharedNotes").document(group_id)
-        note_doc = note_ref.get()
-        if not note_doc.exists:
-            raise IdentityError("모둠 기록을 찾을 수 없습니다.", 404, "NOTES_NOT_FOUND")
-        note = note_doc.to_dict()
-
-        current_version = note.get("version", 1)
         expected_version = payload.get("expected_version")
+        tx = self.db.transaction()
 
-        # Optimistic lock check
-        if expected_version is not None and expected_version != current_version:
+        # Read, version check and write run in one transaction so two saves that
+        # saw the same version cannot both succeed and silently drop one of them.
+        @self.identity._transactional
+        def save(transaction):
+            note_doc = note_ref.get(transaction=transaction)
+            if not note_doc.exists:
+                raise IdentityError("모둠 기록을 찾을 수 없습니다.", 404, "NOTES_NOT_FOUND")
+            note = note_doc.to_dict()
+
+            current_version = note.get("version", 1)
+
+            # Optimistic lock check
+            if expected_version is not None and expected_version != current_version:
+                return {
+                    "conflict": True,
+                    "current_version": current_version,
+                    "shared_notes": {
+                        "version": current_version,
+                        "cards": note.get("cards", []),
+                        "conclusion": note.get("conclusion", ""),
+                        "checklist": note.get("checklist", []),
+                        "mission_progress": note.get("mission_progress", {}),
+                        "updated_by": note.get("updated_by", ""),
+                        "updated_at": note.get("updated_at", ""),
+                    },
+                    "message": "다른 모둠원이 내용을 먼저 저장했습니다. 최신 내용을 확인하세요.",
+                }
+
+            new_version = current_version + 1
+            now = _utc_now()
+
+            cards = payload.get("cards") if isinstance(payload.get("cards"), list) else note.get("cards", [])
+            conclusion = _clean_text(payload.get("conclusion"), "결론", 10000, False) if payload.get("conclusion") is not None else note.get("conclusion", "")
+            checklist = payload.get("checklist") if isinstance(payload.get("checklist"), list) else note.get("checklist", [])
+            mission_progress = self._merge_mission_progress(note, payload, role, actor, now)
+
+            updated_note = {
+                "version": new_version,
+                "cards": cards,
+                "conclusion": conclusion,
+                "checklist": checklist,
+                "mission_progress": mission_progress,
+                "updated_by": actor["id"],
+                "updated_at": now,
+            }
+            transaction.update(note_ref, updated_note)
             return {
-                "conflict": True,
-                "current_version": current_version,
-                "shared_notes": {
-                    "version": current_version,
-                    "cards": note.get("cards", []),
-                    "conclusion": note.get("conclusion", ""),
-                    "checklist": note.get("checklist", []),
-                    "mission_progress": note.get("mission_progress", {}),
-                    "updated_by": note.get("updated_by", ""),
-                    "updated_at": note.get("updated_at", ""),
-                },
-                "message": "다른 모둠원이 내용을 먼저 저장했습니다. 최신 내용을 확인하세요.",
+                "conflict": False,
+                "version": new_version,
+                "shared_notes": updated_note,
             }
 
-        new_version = current_version + 1
-        now = _utc_now()
-
-        cards = payload.get("cards") if isinstance(payload.get("cards"), list) else note.get("cards", [])
-        conclusion = _clean_text(payload.get("conclusion"), "결론", 10000, False) if payload.get("conclusion") is not None else note.get("conclusion", "")
-        checklist = payload.get("checklist") if isinstance(payload.get("checklist"), list) else note.get("checklist", [])
-        mission_progress = self._merge_mission_progress(note, payload, role, actor, now)
-
-        updated_note = {
-            "version": new_version,
-            "cards": cards,
-            "conclusion": conclusion,
-            "checklist": checklist,
-            "mission_progress": mission_progress,
-            "updated_by": actor["id"],
-            "updated_at": now,
-        }
-        note_ref.update(updated_note)
+        result = save(tx)
+        if result["conflict"]:
+            return result
+        new_version = result["version"]
+        cards = result["shared_notes"]["cards"]
 
         if act.get("mode") == "jigsaw":
             self.record_process_event(
@@ -1443,11 +1460,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 details={"version": new_version, "cards_count": len(cards), "action": "sync_notes"},
             )
 
-        return {
-            "conflict": False,
-            "version": new_version,
-            "shared_notes": updated_note,
-        }
+        return result
 
     def add_idea_card(
         self, actor: Dict[str, Any], activity_id: str, group_id: str, card_payload: Dict[str, Any]

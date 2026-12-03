@@ -14,5 +14,5 @@ def require_internal_bearer(authorization):
     secret = os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET", "")
     if not secret or len(secret) < 32:
         raise IdentityError("게임 게이트웨이가 구성되지 않았습니다.", 503, "ENGINE_NOT_CONFIGURED")
-    if not hmac.compare_digest(authorization, "Bearer " + secret):
+    if not hmac.compare_digest(authorization.encode("utf-8", "surrogatepass"), ("Bearer " + secret).encode("utf-8")):
         raise IdentityError("서버 호출 인증이 필요합니다.", 401, "ENGINE_BRIDGE_AUTH_REQUIRED")

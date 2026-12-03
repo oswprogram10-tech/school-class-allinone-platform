@@ -17,7 +17,6 @@ def dispatch_class_materials_route(handler, path, *, settings, identity_provider
         return False
 
     action = path.removeprefix("/api/class-materials/").strip("/")
-    parts = action.split("/") if action else []
 
     is_get = handler.command in {"GET", "HEAD"}
     is_post = handler.command == "POST"

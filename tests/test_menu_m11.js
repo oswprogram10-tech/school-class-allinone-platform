@@ -11,6 +11,14 @@ const root = path.resolve(__dirname, '..');
 const nl = text => text.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
 const read = rel => nl(fs.readFileSync(path.join(root, rel), 'utf8'));
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreen = read('학생용_프로그램/essay-problem.js');
+// openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
 const questUi = read('cloud/site/cloud-interactive-materials-ui.js');
 
 function sliceFunction(name, source = essay) {
@@ -181,7 +189,7 @@ test('hub source: render() notes the same-screen redraw before currentView chang
 // ---- 2. menu ---------------------------------------------------------------------------
 test('menu: the teacher layout and rename tables no longer name the quest maker', () => {
   assert.match(essay, /prepare:\['curriculum','problems','u:inquiry','courses','templates','#marketplace-link','u:external-links'\],/);
-  assert.doesNotMatch(essay, /u:interactive-materials/);
+  assert.doesNotMatch(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen, /u:interactive-materials/);
   assert.match(essay, /const TEACHER_NAV_RENAME = \{\n  'u:attendance':'출결 참고'\n\};/);
 });
 
