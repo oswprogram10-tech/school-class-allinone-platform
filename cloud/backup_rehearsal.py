@@ -31,36 +31,9 @@ class BackupRehearsalMixin:
         if not report["verified"]:
             raise IdentityError("백업 조각 검증에 실패하여 복구 리허설을 중단했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
 
-        records_by_collection = {}
-        for entry in manifest.get("fragments", []):
-            data, _ = self._read_object(self._backup_bucket(), entry["object"])
-            if not hmac.compare_digest(M.sha256_hex(data), entry["sha256"]):
-                raise IdentityError("백업 조각 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
-            fragment = json.loads(data.decode("utf-8"))
-            M.validate_fragment(fragment, run_id)
-            if fragment["collection"] != entry["collection"] or fragment["seq"] != entry["seq"]:
-                raise IdentityError("백업 조각 목록이 일치하지 않습니다.", 503, "BACKUP_STATE_INVALID")
-            rows = records_by_collection.setdefault(fragment["collection"], {})
-            for record in fragment["records"]:
-                if record["id"] in rows and rows[record["id"]] != record["data"]:
-                    raise IdentityError("중복 백업 문서가 일치하지 않습니다.", 503, "BACKUP_STATE_INVALID")
-                rows[record["id"]] = record["data"]
-        if not self._boundary_ok(manifest, records_by_collection):
-            raise IdentityError("백업 소유 경계 또는 문서 참조가 올바르지 않습니다.", 503, "REHEARSAL_BOUNDARY_INVALID")
+        records_by_collection = self._rehearsal_read_records(run_id, manifest)
 
-        namespace = validate_restore_target(payload.get("target_namespace"))
-        for item in manifest.get("scope", {}).get("collections", []):
-            target = self._rehearsal_collection(namespace, item["collection"])
-            if next(iter(self.db.collection(target).limit(1).stream()), None) is not None:
-                raise IdentityError("복구 대상은 비어 있어야 합니다. 기존 자료는 변경하지 않습니다.", 409, "REHEARSAL_TARGET_IN_USE")
-        marker_ref = self.db.collection(REHEARSAL_COLLECTION).document(namespace)
-        try:
-            marker_ref.create({"namespace": namespace, "run_id": run_id, "owner_id": owner_id,
-                               "created_at": _now()})
-        except Exception:
-            if marker_ref.get().exists:
-                raise IdentityError("이미 사용 중인 복구 리허설 대상입니다.", 409, "REHEARSAL_TARGET_IN_USE")
-            raise
+        namespace, marker_ref = self._rehearsal_claim_target(payload, owner_id, run_id, manifest)
 
         cleanup = payload.get("cleanup") is not False
         result = {"namespace": namespace, "run_id": run_id, "writes_performed": True,
@@ -209,29 +182,70 @@ class BackupRehearsalMixin:
                         raise IdentityError("복구 문서 내용이 원본과 다릅니다.", 503, "REHEARSAL_MISMATCH")
                 result["collections"][collection] = len(rows)
 
-            expected = {item["collection"]: item.get("expected_documents", 0)
-                        for item in manifest.get("scope", {}).get("collections", [])}
-            mismatches = {name: {"expected": expected.get(name), "restored": count}
-                          for name, count in result["collections"].items()
-                          if expected and expected.get(name) != count}
-            result["reference_check"] = {
-                "document_total": sum(result["collections"].values()),
-                "manifest_total": manifest.get("totals", {}).get("documents"),
-                "count_mismatches": mismatches,
-                "boundary_ok": self._boundary_ok(manifest, records_by_collection),
-            }
-            result["verified"] = bool(
-                not mismatches
-                and result["reference_check"]["document_total"] == manifest.get("totals", {}).get("documents")
-                and result["reference_check"]["boundary_ok"]
-            )
-            if not result["verified"]:
-                raise IdentityError("복구 리허설 비교에 실패했습니다.", 503, "REHEARSAL_MISMATCH")
+            self._rehearsal_reference_check(manifest, records_by_collection, result)
         finally:
             if cleanup:
                 result["cleanup"] = self._cleanup_rehearsal(namespace, created_collections, media_paths, marker_ref,
                                                             uncertain=uncertain)
         return result
+
+    def _rehearsal_read_records(self, run_id, manifest):
+        """Read every backup fragment and return its records by collection, checked against the manifest."""
+        records_by_collection = {}
+        for entry in manifest.get("fragments", []):
+            data, _ = self._read_object(self._backup_bucket(), entry["object"])
+            if not hmac.compare_digest(M.sha256_hex(data), entry["sha256"]):
+                raise IdentityError("백업 조각 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
+            fragment = json.loads(data.decode("utf-8"))
+            M.validate_fragment(fragment, run_id)
+            if fragment["collection"] != entry["collection"] or fragment["seq"] != entry["seq"]:
+                raise IdentityError("백업 조각 목록이 일치하지 않습니다.", 503, "BACKUP_STATE_INVALID")
+            rows = records_by_collection.setdefault(fragment["collection"], {})
+            for record in fragment["records"]:
+                if record["id"] in rows and rows[record["id"]] != record["data"]:
+                    raise IdentityError("중복 백업 문서가 일치하지 않습니다.", 503, "BACKUP_STATE_INVALID")
+                rows[record["id"]] = record["data"]
+        if not self._boundary_ok(manifest, records_by_collection):
+            raise IdentityError("백업 소유 경계 또는 문서 참조가 올바르지 않습니다.", 503, "REHEARSAL_BOUNDARY_INVALID")
+        return records_by_collection
+
+    def _rehearsal_claim_target(self, payload, owner_id, run_id, manifest):
+        """Check that the rehearsal target is empty and create its marker document."""
+        namespace = validate_restore_target(payload.get("target_namespace"))
+        for item in manifest.get("scope", {}).get("collections", []):
+            target = self._rehearsal_collection(namespace, item["collection"])
+            if next(iter(self.db.collection(target).limit(1).stream()), None) is not None:
+                raise IdentityError("복구 대상은 비어 있어야 합니다. 기존 자료는 변경하지 않습니다.", 409, "REHEARSAL_TARGET_IN_USE")
+        marker_ref = self.db.collection(REHEARSAL_COLLECTION).document(namespace)
+        try:
+            marker_ref.create({"namespace": namespace, "run_id": run_id, "owner_id": owner_id,
+                               "created_at": _now()})
+        except Exception:
+            if marker_ref.get().exists:
+                raise IdentityError("이미 사용 중인 복구 리허설 대상입니다.", 409, "REHEARSAL_TARGET_IN_USE")
+            raise
+        return namespace, marker_ref
+
+    def _rehearsal_reference_check(self, manifest, records_by_collection, result):
+        """Compare restored counts and the boundary with the manifest; record the check in result."""
+        expected = {item["collection"]: item.get("expected_documents", 0)
+                    for item in manifest.get("scope", {}).get("collections", [])}
+        mismatches = {name: {"expected": expected.get(name), "restored": count}
+                      for name, count in result["collections"].items()
+                      if expected and expected.get(name) != count}
+        result["reference_check"] = {
+            "document_total": sum(result["collections"].values()),
+            "manifest_total": manifest.get("totals", {}).get("documents"),
+            "count_mismatches": mismatches,
+            "boundary_ok": self._boundary_ok(manifest, records_by_collection),
+        }
+        result["verified"] = bool(
+            not mismatches
+            and result["reference_check"]["document_total"] == manifest.get("totals", {}).get("documents")
+            and result["reference_check"]["boundary_ok"]
+        )
+        if not result["verified"]:
+            raise IdentityError("복구 리허설 비교에 실패했습니다.", 503, "REHEARSAL_MISMATCH")
 
     @staticmethod
     def _rehearsal_collection(namespace, collection):
