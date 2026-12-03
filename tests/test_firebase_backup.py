@@ -799,6 +799,71 @@ class EngineTests(unittest.TestCase):
         foreign_review = self.service.retention_review({"id": "t2", "role": "teacher"})
         self.assertEqual(foreign_review["items"], [])
 
+    def _make_partial_deletion(self):
+        """Run a deletion that stops after the first object, leaving a 'partial' run."""
+        run_id = self._expired_run()
+        item = next(row for row in self.service.retention_review(self.actor)["items"]
+                    if row["run_id"] == run_id)
+        self.assertTrue(item["ready"], item)
+        real_delete = FakeBlob.delete
+        calls = []
+
+        def flaky_delete(blob, if_generation_match=None):
+            calls.append(blob.name)
+            if len(calls) == 2:
+                raise RuntimeError("synthetic storage failure")
+            return real_delete(blob, if_generation_match=if_generation_match)
+
+        with mock.patch.object(FakeBlob, "delete", flaky_delete):
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.delete_expired_backup(self.actor, {
+                    "run_id": run_id, "plan_sha256": item["plan_sha256"], "confirmed": True})
+        self.assertEqual(ctx.exception.code, "BACKUP_DELETE_PARTIAL")
+        run = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        self.assertEqual(run["deletion_status"], "partial")
+        return run_id, run
+
+    def test_expiry_objects_for_interrupted_deletion_returns_a_copy_of_stored_list(self):
+        run_id, _ = self._make_partial_deletion()
+        run = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        snapshot = copy.deepcopy(run["deletion_objects"])
+        objects = self.service._backup_expiry_objects(self.backup, run, run_id)
+        self.assertEqual(objects, snapshot)
+        self.assertIsNot(objects, run["deletion_objects"])
+        objects[0]["generation"] = "tampered"
+        objects.append({"object": "x", "generation": "1"})
+        self.assertEqual(run["deletion_objects"], snapshot)
+
+    def test_interrupted_deletion_can_be_resumed_to_completion(self):
+        run_id, _ = self._make_partial_deletion()
+        remaining = {name for name in self.backup.store if name.startswith(M.OBJECT_PREFIX + run_id + "/")}
+        self.assertTrue(remaining)
+        item = next(row for row in self.service.retention_review(self.actor)["items"]
+                    if row["run_id"] == run_id)
+        self.assertTrue(item["ready"], item)
+        result = self.service.delete_expired_backup(self.actor, {
+            "run_id": run_id, "plan_sha256": item["plan_sha256"], "confirmed": True})
+        self.assertEqual(result["status"], "deleted")
+        self.assertFalse({name for name in self.backup.store
+                          if name.startswith(M.OBJECT_PREFIX + run_id + "/")})
+        run = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        self.assertEqual(run["deletion_status"], "complete")
+
+    def test_missing_object_on_first_deletion_is_reported_not_crashed(self):
+        run_id = self._expired_run()
+        path = next(name for name in sorted(self.backup.store)
+                    if name.startswith(M.OBJECT_PREFIX + run_id + "/") and "fragment" in name)
+        self.backup.store.pop(path)
+        run = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        with self.assertRaises(IdentityError) as ctx:
+            self.service._backup_expiry_objects(self.backup, run, run_id)
+        self.assertEqual(ctx.exception.code, "BACKUP_DELETE_OBJECT_MISSING")
+        self.assertEqual(ctx.exception.status, 409)
+        item = next(row for row in self.service.retention_review(self.actor)["items"]
+                    if row["run_id"] == run_id)
+        self.assertFalse(item["ready"])
+        self.assertEqual(item["reason"], "BACKUP_DELETE_OBJECT_MISSING")
+
     def test_full_backup_preview_and_rehearsal(self):
         run_id = self._complete_run()
         manifest = self.service._load_manifest(

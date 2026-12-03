@@ -30,6 +30,7 @@ Guarantees and explicit limits:
   Secret Manager dependency that a Firestore backup cannot satisfy.
 """
 import base64
+import copy
 import hashlib
 import hmac
 import json
@@ -561,8 +562,6 @@ class BackupService:
                                     409, "BACKUP_DELETE_PATH_INVALID")
             blob = bucket.blob(path)
             if not blob.exists():
-                if allow_missing:
-                    continue
                 raise IdentityError("백업 객체가 없어 삭제 전 검증을 중단했습니다.", 409,
                                     "BACKUP_DELETE_OBJECT_MISSING")
             blob.reload()
