@@ -338,10 +338,32 @@ def _static_root(tmp):
     return hosting
 
 
+# The standard library's reason phrase for a few status codes changed between
+# Python versions (for example 413 is "Request Entity Too Large" up to 3.11 and
+# "Content Too Large" from 3.13). The fixture was recorded with the newer
+# phrases, so the older ones are read as the newer ones here. Only the phrase
+# the library picks on its own is touched; the status code is never changed.
+_REASON_PHRASES = {
+    "413 Request Entity Too Large": "413 Content Too Large",
+    "414 Request-URI Too Long": "414 URI Too Long",
+    "416 Requested Range Not Satisfiable": "416 Range Not Satisfiable",
+    "422 Unprocessable Entity": "422 Unprocessable Content",
+}
+
+
+def _stable_status_line(line):
+    version, sep, rest = line.partition(" ")
+    if sep and version.startswith("HTTP/") and rest in _REASON_PHRASES:
+        return version + " " + _REASON_PHRASES[rest]
+    return line
+
+
 def _parse_response(raw):
     head, sep, body = raw.partition(b"\r\n\r\n")
     lines = [line for line in head.decode("latin-1").split("\r\n") if line] if raw else []
     lines = [line for line in lines if not line.lower().startswith("date:")]
+    if lines:
+        lines[0] = _stable_status_line(lines[0])
     return lines, (body if sep else b"")
 
 
