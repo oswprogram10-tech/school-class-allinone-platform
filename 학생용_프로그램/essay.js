@@ -7354,3 +7354,28 @@ api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeado
   if(e.status!==401)showError(e);
   showLoginView({animate:true});
 });
+
+// One named bundle of the essay.js helpers and shared state that two or more of the other scripts
+// loaded with this file use (plan 5-1). The plain global names stay as they are. Every entry reads the current global,
+// so a helper that a later script replaced (teacherNavGroups, cleanup, ...) is seen as replaced.
+// Only the names that two or more other scripts assign today can be assigned through the bundle.
+(function(){
+  const read={
+    $:()=>$,SUBJECT_OPTIONS:()=>SUBJECT_OPTIONS,add:()=>add,api:()=>api,assignmentView:()=>assignmentView,assignments:()=>assignments,
+    beforeNavigate:()=>beforeNavigate,button:()=>button,card:()=>card,classId:()=>classId,classView:()=>classView,classes:()=>classes,
+    cleanup:()=>cleanup,el:()=>el,empty:()=>empty,field:()=>field,foldCard:()=>foldCard,guardianLinkPointer:()=>guardianLinkPointer,
+    helpNote:()=>helpNote,isCloudMode:()=>isCloudMode,labelled:()=>labelled,leaveCurrentView:()=>leaveCurrentView,localDate:()=>localDate,
+    mountUtilityShell:()=>mountUtilityShell,notice:()=>notice,openClassManage:()=>openClassManage,openUtilityPanel:()=>openUtilityPanel,
+    option:()=>option,problems:()=>problems,refresh:()=>refresh,render:()=>render,renderPrimaryNav:()=>renderPrimaryNav,role:()=>role,
+    section:()=>section,setClassId:()=>setClassId,showError:()=>showError,stamp:()=>stamp,statusText:()=>statusText,studentHome:()=>studentHome,
+    studentNavGroups:()=>studentNavGroups,teacherNavGroups:()=>teacherNavGroups,watchClassChange:()=>watchClassChange
+  };
+  const write={
+    assignmentView:value=>{assignmentView=value;},beforeNavigate:value=>{beforeNavigate=value;},classView:value=>{classView=value;},
+    cleanup:value=>{cleanup=value;},openUtilityPanel:value=>{openUtilityPanel=value;},studentHome:value=>{studentHome=value;},
+    studentNavGroups:value=>{studentNavGroups=value;},teacherNavGroups:value=>{teacherNavGroups=value;}
+  };
+  const bundle={};
+  for(const name of Object.keys(read))Object.defineProperty(bundle,name,{enumerable:true,get:read[name],set:write[name]});
+  window.ThinkGrowUI=Object.freeze(bundle);
+})();
