@@ -38,6 +38,7 @@ import subprocess
 import sys
 import unittest
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -153,7 +154,52 @@ def seed_full_without_orphans(db, media):
         db.data.pop(path)
 
 
+def seed_empty_answer_doc(db, media):
+    """The answers document exists but is empty ({}); its only version is expired: still a target."""
+    _put(db, "assignments", "a1", {"class_id": "c1"})
+    _put(db, "answers", "ans-empty", {})
+    _version(db, "v1", "ans-empty", OLD)
+
+
+# The cutoff exactly as preview_retention_deletion and _retention_deletion_approval compute it
+# (cloud/evaluation_materials.py: cutoff_sec = time.time() - (days * 86400); cutoff_iso = ...isoformat()),
+# with the golden fixed clock and the 30 day policy of golden.seed_base.
+CUTOFF_DAYS = 30
+CUTOFF_SEC = golden.FIXED_TS - (CUTOFF_DAYS * 86400)
+CUTOFF_ISO = datetime.fromtimestamp(CUTOFF_SEC, timezone.utc).isoformat()
+JUST_BEFORE_CUTOFF_ISO = datetime.fromtimestamp(CUTOFF_SEC - 1, timezone.utc).isoformat()
+
+
+def seed_cutoff_boundary(db, media):
+    """v-edge saved exactly at the cutoff (kept: the rule is saved_at < cutoff); v-early one second before."""
+    _put(db, "assignments", "a1", {"class_id": "c1"})
+    _put(db, "answers", "ans-edge", {"assignment_id": "a1"})
+    _put(db, "answers", "ans-early", {"assignment_id": "a1"})
+    _version(db, "v-edge", "ans-edge", CUTOFF_ISO)
+    _version(db, "v-early", "ans-early", JUST_BEFORE_CUTOFF_ISO)
+
+
+def seed_orphan_only(db, media):
+    """Only expired versions whose answers documents are missing; no normal answer at all."""
+    _put(db, "assignments", "a1", {"class_id": "c1"})
+    _version(db, "v1", "ans-gone", OLD)
+    _version(db, "v2", "ans-gone-2", OLD)
+    _put(db, "gradingResults", "g1", {"answer_version_id": "v1"})
+
+
+def seed_multi_expired_one_answer(db, media):
+    """One answer document with two expired versions and no surviving one."""
+    _put(db, "assignments", "a1", {"class_id": "c1"})
+    _put(db, "answers", "ans1", {"assignment_id": "a1"})
+    _version(db, "v1", "ans1", OLD)
+    _version(db, "v2", "ans1", OLD)
+
+
 EXTRA_WORLDS = {
+    "o10_empty_answer_doc": seed_empty_answer_doc,
+    "o10_cutoff_boundary": seed_cutoff_boundary,
+    "o10_orphan_only": seed_orphan_only,
+    "o10_multi_expired_one_answer": seed_multi_expired_one_answer,
     "o10_missing_only": seed_missing_only,
     "o10_missing_mixed": seed_missing_mixed,
     "o10_orphan_version": seed_orphan_version,
@@ -210,6 +256,11 @@ def run_execute(spec, preview_hash):
     with harness():
         record, _rec = golden.run_case(spec)
     return record
+
+
+def removed_docs(record):
+    """Ids (collection/doc) of every Firestore document the execution removed."""
+    return sorted(key[len("doc:"):] for key in record["diff"]["removed"] if key.startswith("doc:"))
 
 
 def expected_reads_after_fix(result, calls):
@@ -318,6 +369,10 @@ class PreviewMissingAnswerIdTests(unittest.TestCase):
         self.assertEqual(result["deleted_answers_count"], 1)
         self.assertIn("doc:answers/ans1", record["diff"]["removed"])
         self.assertNotIn("doc:answers/ans2", record["diff"]["removed"])
+        self.assertEqual(removed_docs(record), sorted([
+            "answerVersions/v1", "answerVersions/v2", "answerVersions/v4", "answerVersions/v5", "answers/ans1",
+            "gradingResults/g1", "gradingResults/g4", "gradingResults/g5",
+            "answerVersionMedia/avm4", "answerVersionMedia/avm5", "answerTranscripts/tr4"]))
 
 
 class PreviewOrphanVersionTests(unittest.TestCase):
@@ -337,6 +392,9 @@ class PreviewOrphanVersionTests(unittest.TestCase):
             with self.subTest(count=preview_key):
                 self.assertEqual(result[result_key], preview[preview_key])
         self.assertEqual(preview["expired_versions_count"], 3)
+        self.assertEqual(removed_docs(record), sorted([
+            "answerVersions/v1", "answerVersions/v2", "answerVersions/v3", "answers/ans1",
+            "gradingResults/g1", "gradingResults/g2"]))
 
     def test_orphan_with_surviving_version(self):
         expected = load_fixture()["worlds"]["orphan_with_surviving_version"]
@@ -353,6 +411,48 @@ class PreviewOrphanVersionTests(unittest.TestCase):
         self.assertEqual(record["outcome"]["result"]["deleted_answers_count"], 0)
         self.assertNotIn("doc:answerVersions/v3", record["diff"]["removed"])
         self.assertNotIn("doc:answers/ans1", record["diff"]["removed"])
+        self.assertEqual(removed_docs(record), ["answerVersions/v1", "answerVersions/v2"])
+
+    def roundtrip(self, world):
+        """Preview, then execute with its hash. Returns (preview, read list, execution record)."""
+        spec = dict(world=world)
+        preview, calls = run_preview(spec, recorded=True)
+        record = run_execute(spec, preview["preview_hash"])
+        self.assertIn("result", record["outcome"], record["outcome"])
+        self.assertEqual(record["outcome"]["result"]["status"], "executed")
+        for preview_key, result_key in COUNT_PAIRS:
+            with self.subTest(count=preview_key):
+                self.assertEqual(record["outcome"]["result"][result_key], preview[preview_key])
+        return preview, calls, record
+
+    def test_empty_answer_doc(self):
+        preview, calls, record = self.roundtrip("o10_empty_answer_doc")
+        self.assertEqual(preview["expired_answers_count"], 1)
+        self.assertEqual(preview["expired_versions_count"], 1)
+        self.assertEqual(removed_docs(record), ["answerVersions/v1", "answers/ans-empty"])
+
+    def test_cutoff_boundary(self):
+        preview, calls, record = self.roundtrip("o10_cutoff_boundary")
+        self.assertEqual(preview["cutoff_date"], CUTOFF_ISO)
+        self.assertEqual([row["version_id"] for row in preview["details"]], ["v-early"])
+        self.assertEqual(preview["expired_versions_count"], 1)
+        self.assertEqual(preview["expired_answers_count"], 1)
+        self.assertEqual(removed_docs(record), ["answerVersions/v-early", "answers/ans-early"])
+
+    def test_orphan_only(self):
+        preview, calls, record = self.roundtrip("o10_orphan_only")
+        self.assertEqual(preview["expired_answers_count"], 0)
+        self.assertEqual(preview["expired_versions_count"], 2)
+        self.assertEqual(record["outcome"]["result"]["deleted_answers_count"], 0)
+        self.assertEqual(removed_docs(record), ["answerVersions/v1", "answerVersions/v2", "gradingResults/g1"])
+
+    def test_multi_expired_one_answer(self):
+        preview, calls, record = self.roundtrip("o10_multi_expired_one_answer")
+        self.assertEqual(preview["expired_answers_count"], 1)
+        self.assertEqual(preview["expired_versions_count"], 2)
+        gets = [entry for entry in golden.flatten(calls) if entry.startswith("fs.get answers/")]
+        self.assertEqual(gets, ["fs.get answers/ans1 -> exists"])
+        self.assertEqual(removed_docs(record), ["answerVersions/v1", "answerVersions/v2", "answers/ans1"])
 
 
 class NormalWorldsUnchangedTests(unittest.TestCase):
