@@ -31,6 +31,8 @@ class _GameGlobalPatch:
             module = importlib.import_module(module_name)
             if hasattr(module, name):
                 self._patchers.append(mock.patch(module_name + "." + name, *args, **kwargs))
+        if not self._patchers:
+            raise AttributeError("no game service module binds %r" % (name,))
         self._stack = None
 
     def start(self):

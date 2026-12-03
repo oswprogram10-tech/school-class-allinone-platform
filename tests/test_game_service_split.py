@@ -271,6 +271,15 @@ class GameServicePatchHelperTests(unittest.TestCase):
                 with self.subTest(name=name, method=method, state="stopped"):
                     self.assertIs(getattr(GameService, method).__globals__[name], originals[method])
 
+    def test_patch_helper_rejects_a_name_no_module_binds(self):
+        # mock.patch.object(gs, "typo") raises; the helper must not turn a typo into a silent no-op.
+        try:
+            from game_service_patch import patch_game_global
+        except ImportError:
+            from tests.game_service_patch import patch_game_global
+        with self.assertRaises(AttributeError):
+            patch_game_global("no_such_game_service_name")
+
 
 if __name__ == "__main__":
     unittest.main()
