@@ -2,14 +2,11 @@
 school record drafts, and retention/deletion workflows in Firebase.
 """
 import base64
-import copy
 import hashlib
 import hmac
-import io
 import json
 import os
 import re
-from pathlib import Path
 import threading
 import time
 import uuid

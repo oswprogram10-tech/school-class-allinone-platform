@@ -1,42 +1,13 @@
 'use strict';
+import {
+  $, authPanel, portal, loginForm, registerForm, acceptForm, status, portalStatus, homePanel, recordsPanel,
+  messagesPanel, noticesPanel, mePanel, panel, kidSheet, deck, secs, TABS, TAB_NAMES, inbox, home, state,
+  request, node, button, mark, say, fmt, short, recent, avatar, homeLinks, inboxLinks, unreadOf, noticeKey,
+  setHome, setInbox
+} from './guardian-core.js';
 (() => {
-  const $ = id => document.getElementById(id);
-  const authPanel = $('auth-panel'), portal = $('portal-content');
-  const loginForm = $('login-form'), registerForm = $('register-form');
-  const acceptForm = $('accept-invite-form');
-  const status = $('auth-status'), portalStatus = $('portal-status');
-  const homePanel = $('home-panel'), recordsPanel = $('records-panel');
-  const messagesPanel = $('messages-panel'), noticesPanel = $('notices-panel'), mePanel = $('me-panel');
-  const panel = $('gp-panel'), kidSheet = $('gp-kid-sheet');
-  const deck = $('gp-deck'), track = $('gp-track');
-  const secs = [...track.children];
-  const TABS = ['home', 'records', 'messages', 'notices', 'me'];
-  const TAB_NAMES = ['홈', '주간 기록', '메시지', '가정통신문', '내 정보'];
-  const MARKS = ['green', 'blue', 'yellow', 'pink', 'orange'];
-  const WEEK = 7 * 24 * 60 * 60 * 1000;
   let mode = 'login';
   let savedInvite = '';
-  let inbox = null;
-  let home = null;
-  // i: 지금 보는 메뉴, kid: 고른 자녀 연결(all = 모두), filter: 가정통신문 거르기, sheet: 상세 판에 띄운 것, pick: 고른 회신
-  const state = {i: 0, kid: 'all', filter: 'all', sheet: null, pick: {}};
-  let toastTimer = 0;
-
-  async function request(path, payload) {
-    const response = await fetch('/api/essay/guardian/' + path, {
-      method: payload ? 'POST' : 'GET',
-      headers: payload ? {'Content-Type':'application/json'} : {},
-      ...(payload ? {body:JSON.stringify(payload)} : {}),
-      credentials:'same-origin', cache:'no-store', redirect:'error'
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      const error = new Error(result.error || '요청을 처리하지 못했습니다.');
-      error.code = result.code;
-      throw error;
-    }
-    return result;
-  }
 
   function showMode(next) {
     mode = next;
@@ -53,57 +24,6 @@
     });
     status.textContent = '';
   }
-
-  /* ---------- 작은 도구 ---------- */
-  function node(tag, text, className) {
-    const item = document.createElement(tag);
-    if (text) item.textContent = text;
-    if (className) item.className = className;
-    return item;
-  }
-  function button(text, className) {
-    const item = node('button', text, className);
-    item.type = 'button';
-    return item;
-  }
-  function mark(text, color) { return node('span', text, 'hl ' + (color || 'y')); }
-  function say(text) {
-    portalStatus.textContent = text;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { portalStatus.textContent = ''; }, 5000);
-  }
-  function fmt(value) {
-    if (!value) return '';
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('ko-KR');
-  }
-  function short(value) {
-    if (!value) return '';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return String(value);
-    return date.toDateString() === new Date().toDateString()
-      ? date.toLocaleTimeString('ko-KR', {hour: 'numeric', minute: '2-digit'})
-      : date.toLocaleDateString('ko-KR', {month: 'long', day: 'numeric'});
-  }
-  function recent(value) {
-    const time = new Date(value || '').getTime();
-    return !Number.isNaN(time) && Date.now() - time < WEEK;
-  }
-  function colorOf(linkId) {
-    const index = (home?.links || []).findIndex(link => link.id === linkId);
-    return MARKS[(index < 0 ? 0 : index) % MARKS.length];
-  }
-  function avatar(link) {
-    const item = node('span', (link.student_name || '학생').slice(0, 1), 'gp-av');
-    item.style.setProperty('--c', 'var(--gp-mark-' + colorOf(link.id) + ')');
-    item.setAttribute('aria-hidden', 'true');
-    return item;
-  }
-  const picked = link => state.kid === 'all' || state.kid === link.id;
-  const homeLinks = () => (home?.links || []).filter(picked);
-  const inboxLinks = () => (inbox?.links || []).filter(picked);
-  const unreadOf = link => (link.messages || []).filter(message => message.sender_role === 'teacher' && !message.guardian_read_at);
-  const noticeKey = (link, notice) => link.id + ':' + notice.id;
 
   // 펼침면 안의 두 면: [왼쪽 면, 오른쪽 면]. 휴대폰에서는 둘이 위아래로 이어지는 블록이다.
   const pages = panel => [panel.querySelector('.gp-pl'), panel.querySelector('.gp-pr')];
@@ -1149,7 +1069,7 @@
   }
 
   async function loadHome() {
-    home = await request('home');
+    setHome(await request('home'));
     if (state.kid !== 'all' && !home.links?.some(link => link.id === state.kid)) state.kid = 'all';
     authPanel.hidden = true;
     portal.hidden = false;
@@ -1159,7 +1079,7 @@
   }
 
   async function loadInbox() {
-    inbox = await request('inbox');
+    setInbox(await request('inbox'));
     renderInbox();
   }
 
@@ -1244,8 +1164,8 @@
   $('logout').addEventListener('click', async () => {
     try {
       await request('logout', {});
-      inbox = null;
-      home = null;
+      setInbox(null);
+      setHome(null);
       state.kid = 'all'; state.filter = 'all'; state.pick = {};
       for (const key of Object.keys(slStore)) delete slStore[key];
       if (panel.open) panel.close();

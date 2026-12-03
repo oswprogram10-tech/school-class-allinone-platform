@@ -9,7 +9,6 @@ W34 (Elementary School Record Draft Grounded in MOE Guidelines),
 W35 (Education Office CSV Prototype Adapter),
 and W36 (Conditional Retention & Deletion Policy with Dual-Approval).
 """
-import copy
 import csv
 import hashlib
 import hmac

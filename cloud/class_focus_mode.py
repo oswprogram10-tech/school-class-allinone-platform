@@ -15,7 +15,6 @@ Design Principles & Invariants:
 5. Teacher-Governed Session: Teacher can start, update, and end the session at any time.
 """
 from datetime import datetime, timedelta, timezone
-import copy
 import uuid
 from typing import Any, Dict, Optional
 

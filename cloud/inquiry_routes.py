@@ -6,7 +6,6 @@ from .identity import IdentityError
 def dispatch_inquiry_route(self, path, *, settings, identity_provider, inquiry_service_provider, account_setup_provider):
     identity = identity_provider
     inquiry_service = inquiry_service_provider
-    account_setup = account_setup_provider
     if not path.startswith("/api/inquiry/"):
         return False
     action = path.removeprefix("/api/inquiry/")

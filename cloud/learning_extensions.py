@@ -11,7 +11,6 @@ import copy
 import difflib
 import hashlib
 import hmac
-import json
 import random
 import re
 import secrets
@@ -24,7 +23,7 @@ from .identity import IdentityError, _digest, _email_key, _timestamp, grant_is_a
 from .marketplace import search_blob_from_fields
 from .marketplace_covers import drop_quietly
 from .marketplace_payments import require_marketplace_access
-from .assessment_data import REVIEW_KEYS, _compute_state, _date
+from .assessment_data import _compute_state, _date
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .learning_peer_review import DEFAULT_PEER_ALIASES, PeerReviewMixin
 from .class_point_store import ClassPointStoreService
@@ -52,7 +51,6 @@ except ImportError:
     from class_focus_mode import ClassFocusModeService
 
 try:
-    from .question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from .qti_export import build_qti3_package
     from .migration import MigrationMixin
     from . import help_requests
@@ -66,7 +64,6 @@ try:
         PROBLEM_SHARE_MAX_ATTACHMENT_BYTES, canonical_json as _canonical_json,
     )
 except ImportError:
-    from question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from qti_export import build_qti3_package
     from migration import MigrationMixin
     import help_requests
@@ -328,7 +325,6 @@ COURSE_MAX_UNITS = 20
 COURSE_MAX_SESSIONS_PER_UNIT = 20
 COURSE_MAX_ITEMS_PER_SESSION = 30
 COURSE_ITEM_KINDS = frozenset({"assignment", "inquiry", "game", "material", "quest"})
-COURSE_PUBLISH_STALE_SECONDS = 600
 COURSE_PROGRESS_NOTICE = (
     "과제 제출 기록만 진도로 계산합니다. 탐구 활동·게임 화면을 열어 본 것은 "
     "완료나 성취로 계산하지 않습니다."
@@ -1132,14 +1128,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         results.sort(key=lambda item: str(item.get("updated_at") or ""))
         return results
 
-    def save_class_grant(self, actor, payload):
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self._require_class_owner(actor, class_id)
-
-        login = _text(payload.get("login"), "공동 교사 로그인 ID", 254).casefold()
-        actions = payload.get("actions")
-        subjects = payload.get("subjects", [])
-
+    @staticmethod
+    def _validate_grant_scope(actions, subjects):
+        """Validate the grant actions/subjects and return the cleaned subject list (save_class_grant)."""
         if (not isinstance(actions, list) or not actions
                 or any(not isinstance(x, str) or x not in CLASS_ACTIONS for x in actions)
                 or "read" not in actions
@@ -1150,7 +1141,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         clean_subjects = sorted(set(x.strip() for x in subjects))
         if clean_subjects and "game" in actions:
             raise IdentityError("게임 관리 권한은 교과 한정 권한과 함께 부여할 수 없습니다.", 400, "INVALID_REQUEST")
+        return clean_subjects
 
+    @staticmethod
+    def _parse_grant_expires(payload):
+        """Parse the optional grant end date; it must lie in the future (save_class_grant)."""
         expires_val = payload.get("expires")
         expires_dt = None
         if expires_val:
@@ -1163,8 +1158,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     raise IdentityError("권한 종료일 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
             if expires_dt and expires_dt.timestamp() <= time.time():
                 raise IdentityError("권한 종료일은 현재 이후여야 합니다.", 400, "INVALID_REQUEST")
+        return expires_dt
 
-        # Resolve target teacher by login
+    def _resolve_grant_teacher(self, login):
+        """Find the active teacher id for a login or e-mail, or None (save_class_grant)."""
         target_teacher_id = None
         email_key = _email_key(login)
         email_snap = self.db.collection("teacherEmails").document(email_key).get()
@@ -1183,6 +1180,22 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if t_doc.get("active") is True:
                     target_teacher_id = t_snap.id
                     break
+        return target_teacher_id
+
+    def save_class_grant(self, actor, payload):
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self._require_class_owner(actor, class_id)
+
+        login = _text(payload.get("login"), "공동 교사 로그인 ID", 254).casefold()
+        actions = payload.get("actions")
+        subjects = payload.get("subjects", [])
+
+        clean_subjects = self._validate_grant_scope(actions, subjects)
+
+        expires_dt = self._parse_grant_expires(payload)
+
+        # Resolve target teacher by login
+        target_teacher_id = self._resolve_grant_teacher(login)
 
         if not target_teacher_id or target_teacher_id == actor["id"]:
             raise IdentityError("다른 활성 교사 계정을 지정해 주세요.", 400, "INVALID_REQUEST")
@@ -1766,67 +1779,51 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "limits": limits,
         }
 
-    def save_class_schedule(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        uid = self._teacher_uid(actor)
-        class_id = _safe_id(payload.get("class_id"), "학급")
-        self.identity.authorize_teacher_class(uid, class_id, action="assign")
-        kind = payload.get("kind")
-        if kind not in SCHEDULE_KINDS:
-            raise IdentityError("일정 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-        title = _text(payload.get("title"), "일정 제목", SCHEDULE_TITLE_LIMIT)
-        notes = payload.get("notes") or ""
-        if not isinstance(notes, str) or len(notes) > SCHEDULE_NOTE_LIMIT:
-            raise IdentityError("일정 메모를 확인해 주세요.", 400, "INVALID_REQUEST")
-        entry_id = (payload.get("id") or "").strip() or None
-        if entry_id is not None:
-            entry_id = _safe_id(entry_id, "일정")
+    def _schedule_academic_fields(self, payload):
+        """Validate an academic entry; returns (academic_type, starts_on, ends_on) (save_class_schedule)."""
+        academic_type = payload.get("academic_type")
+        if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
+            raise IdentityError("학사 일정의 세부 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+        first_day = self._schedule_day(payload.get("starts_on"), "시작 날짜", True)
+        last_day = self._schedule_day(payload.get("ends_on"), "끝 날짜") or first_day
+        if last_day < first_day:
+            raise IdentityError("끝 날짜는 시작 날짜와 같거나 이후여야 합니다.", 400, "INVALID_REQUEST")
+        if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
+            raise IdentityError(f"학사 일정은 최대 {SCHEDULE_ACADEMIC_MAX_DAYS}일까지 넣을 수 있습니다.", 400, "INVALID_REQUEST")
+        starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
+        return academic_type, starts_on, ends_on
 
-        weekday = period = None
-        start_time = end_time = starts_at = ends_at = activity_id = None
-        academic_type = starts_on = ends_on = None
-        if kind == "academic":
-            academic_type = payload.get("academic_type")
-            if not isinstance(academic_type, str) or academic_type not in ACADEMIC_TYPES:
-                raise IdentityError("학사 일정의 세부 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
-            first_day = self._schedule_day(payload.get("starts_on"), "시작 날짜", True)
-            last_day = self._schedule_day(payload.get("ends_on"), "끝 날짜") or first_day
-            if last_day < first_day:
-                raise IdentityError("끝 날짜는 시작 날짜와 같거나 이후여야 합니다.", 400, "INVALID_REQUEST")
-            if (last_day - first_day).days + 1 > SCHEDULE_ACADEMIC_MAX_DAYS:
-                raise IdentityError(f"학사 일정은 최대 {SCHEDULE_ACADEMIC_MAX_DAYS}일까지 넣을 수 있습니다.", 400, "INVALID_REQUEST")
-            starts_on, ends_on = first_day.isoformat(), last_day.isoformat()
-        elif kind == "timetable":
-            if type(payload.get("weekday")) is not int or not 1 <= payload["weekday"] <= 7:
-                raise IdentityError("요일을 월요일부터 일요일 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-            if type(payload.get("period")) is not int or not 1 <= payload["period"] <= SCHEDULE_MAX_PERIOD:
-                raise IdentityError(f"교시를 1~{SCHEDULE_MAX_PERIOD} 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
-            weekday, period = payload["weekday"], payload["period"]
-            start_time = self._schedule_clock(payload.get("start_time"), "시작 시각")
-            end_time = self._schedule_clock(payload.get("end_time"), "종료 시각")
-            if (start_time is None) != (end_time is None):
-                raise IdentityError("시간표 시작과 종료 시각을 함께 입력해 주세요.", 400, "INVALID_REQUEST")
-            if start_time and end_time <= start_time:
-                raise IdentityError("종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
-            activity_id = (payload.get("activity_id") or "").strip()[:128] or None
-        else:
-            starts_at = self._schedule_timestamp(payload.get("starts_at"), "일정 시작 시각", True)
-            ends_at = self._schedule_timestamp(payload.get("ends_at"), "일정 종료 시각")
-            if ends_at and ends_at <= starts_at:
-                raise IdentityError("일정 종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
-            raw_activity = payload.get("activity_id")
-            if raw_activity is not None and not isinstance(raw_activity, str):
-                raise IdentityError("연결 활동 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
-            activity_id = (raw_activity or "").strip()[:128] or None
+    def _schedule_timetable_fields(self, payload):
+        """Validate a timetable entry; returns (weekday, period, start_time, end_time, activity_id) (save_class_schedule)."""
+        if type(payload.get("weekday")) is not int or not 1 <= payload["weekday"] <= 7:
+            raise IdentityError("요일을 월요일부터 일요일 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
+        if type(payload.get("period")) is not int or not 1 <= payload["period"] <= SCHEDULE_MAX_PERIOD:
+            raise IdentityError(f"교시를 1~{SCHEDULE_MAX_PERIOD} 사이에서 선택해 주세요.", 400, "INVALID_REQUEST")
+        weekday, period = payload["weekday"], payload["period"]
+        start_time = self._schedule_clock(payload.get("start_time"), "시작 시각")
+        end_time = self._schedule_clock(payload.get("end_time"), "종료 시각")
+        if (start_time is None) != (end_time is None):
+            raise IdentityError("시간표 시작과 종료 시각을 함께 입력해 주세요.", 400, "INVALID_REQUEST")
+        if start_time and end_time <= start_time:
+            raise IdentityError("종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
+        activity_id = (payload.get("activity_id") or "").strip()[:128] or None
+        return weekday, period, start_time, end_time, activity_id
 
-        now = datetime.now(timezone.utc)
-        collection = self.db.collection("classScheduleEntries")
-        existing = collection.document(entry_id).get() if entry_id else None
-        existing_data = existing.to_dict() if existing and existing.exists else None
-        if entry_id and not existing_data:
-            raise IdentityError("수정할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
-        if existing_data and existing_data.get("class_id") != class_id:
-            raise IdentityError("일정의 학급을 변경할 수 없습니다.", 409, "CONFLICT")
+    def _schedule_event_fields(self, payload):
+        """Validate a timed entry; returns (starts_at, ends_at, activity_id) (save_class_schedule)."""
+        starts_at = self._schedule_timestamp(payload.get("starts_at"), "일정 시작 시각", True)
+        ends_at = self._schedule_timestamp(payload.get("ends_at"), "일정 종료 시각")
+        if ends_at and ends_at <= starts_at:
+            raise IdentityError("일정 종료 시각은 시작 시각 이후여야 합니다.", 400, "INVALID_REQUEST")
+        raw_activity = payload.get("activity_id")
+        if raw_activity is not None and not isinstance(raw_activity, str):
+            raise IdentityError("연결 활동 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
+        activity_id = (raw_activity or "").strip()[:128] or None
+        return starts_at, ends_at, activity_id
+
+    def _check_schedule_duplicate(self, collection, class_id, kind, entry_id, title, academic_type,
+                                  starts_on, weekday, period, starts_at, activity_id):
+        """Refuse an entry that duplicates an existing one in the class (save_class_schedule)."""
         if kind == "academic":
             for snap in (collection.where("class_id", "==", class_id)
                          .where("kind", "==", "academic").stream()):
@@ -1851,6 +1848,44 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if (activity_id and data.get("activity_id") == activity_id) or (
                         not activity_id and data.get("title") == title):
                     raise IdentityError("같은 시각에 동일한 일정이 이미 있습니다.", 409, "CONFLICT")
+
+    def save_class_schedule(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        uid = self._teacher_uid(actor)
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self.identity.authorize_teacher_class(uid, class_id, action="assign")
+        kind = payload.get("kind")
+        if kind not in SCHEDULE_KINDS:
+            raise IdentityError("일정 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+        title = _text(payload.get("title"), "일정 제목", SCHEDULE_TITLE_LIMIT)
+        notes = payload.get("notes") or ""
+        if not isinstance(notes, str) or len(notes) > SCHEDULE_NOTE_LIMIT:
+            raise IdentityError("일정 메모를 확인해 주세요.", 400, "INVALID_REQUEST")
+        entry_id = (payload.get("id") or "").strip() or None
+        if entry_id is not None:
+            entry_id = _safe_id(entry_id, "일정")
+
+        weekday = period = None
+        start_time = end_time = starts_at = ends_at = activity_id = None
+        academic_type = starts_on = ends_on = None
+        if kind == "academic":
+            academic_type, starts_on, ends_on = self._schedule_academic_fields(payload)
+        elif kind == "timetable":
+            weekday, period, start_time, end_time, activity_id = self._schedule_timetable_fields(payload)
+        else:
+            starts_at, ends_at, activity_id = self._schedule_event_fields(payload)
+
+        now = datetime.now(timezone.utc)
+        collection = self.db.collection("classScheduleEntries")
+        existing = collection.document(entry_id).get() if entry_id else None
+        existing_data = existing.to_dict() if existing and existing.exists else None
+        if entry_id and not existing_data:
+            raise IdentityError("수정할 일정을 찾을 수 없습니다.", 404, "NOT_FOUND")
+        if existing_data and existing_data.get("class_id") != class_id:
+            raise IdentityError("일정의 학급을 변경할 수 없습니다.", 409, "CONFLICT")
+        self._check_schedule_duplicate(
+            collection, class_id, kind, entry_id, title, academic_type,
+            starts_on, weekday, period, starts_at, activity_id)
         saved_id = entry_id or uuid.uuid4().hex
         record = {
             "class_id": class_id,
@@ -2599,11 +2634,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     def choice_summary(self, problem, raw, members):
         return learning_analysis.choice_summary(problem, raw, members)
 
-    def get_statistics(self, actor, class_id, since=None, until=None):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
-
+    @staticmethod
+    def _validate_statistics_range(since, until):
+        """Reject malformed or reversed since/until dates (get_statistics)."""
         for val in (since, until):
             if val:
                 try:
@@ -2614,13 +2647,45 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         if since and until and since > until:
             raise IdentityError("통계 시작일과 종료일을 확인해 주세요.", 400, "INVALID_REQUEST")
 
-        groups = {}
-        students = {}
+    def _statistics_active_members(self, class_id):
+        """Student ids with an active membership in the class (get_statistics)."""
         members = set()
         for member_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
             member = member_snap.to_dict() or {}
             if member.get("student_id") and (member.get("active") is True or member.get("status") == "active"):
                 members.add(member["student_id"])
+        return members
+
+    def _finalize_statistics_group(self, g, members):
+        """Fill one comparison group's aggregates in place; pops the private keys (get_statistics)."""
+        latest = {}
+        for r in sorted(g["records"], key=lambda item: (item["at"], item["version"])):
+            latest[r["student_id"]] = r
+        samples = list(latest.values())
+        g["sample_students"] = len(samples)
+        totals = [r["total"] for r in samples if r.get("total") is not None]
+        g["mean"] = sum(totals) / len(totals) if totals else None
+        g["levels"] = {lvl: sum(r.get("level") == lvl for r in samples)
+                      for lvl in ["매우 잘함", "잘함", "보통", "노력 필요"]}
+        g["criterion_means"] = {
+            r.get("id"): sum(x.get("scores", {}).get(r.get("id"), 0) for x in samples) / len(samples)
+            for r in g["rubrics"]
+        } if g["mode"] == "score" and samples else {}
+        problem = g.pop("_problem")
+        raw = g.pop("_choices")
+        g["choices"] = self.choice_summary(problem, raw, members)
+        g["choices"]["version_key"] = g["version_key"]
+
+    def get_statistics(self, actor, class_id, since=None, until=None):
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
+
+        self._validate_statistics_range(since, until)
+
+        groups = {}
+        students = {}
+        members = self._statistics_active_members(class_id)
         assignments_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
 
         for a_snap in assignments_stream:
@@ -2737,23 +2802,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     })
 
         for g in groups.values():
-            latest = {}
-            for r in sorted(g["records"], key=lambda item: (item["at"], item["version"])):
-                latest[r["student_id"]] = r
-            samples = list(latest.values())
-            g["sample_students"] = len(samples)
-            totals = [r["total"] for r in samples if r.get("total") is not None]
-            g["mean"] = sum(totals) / len(totals) if totals else None
-            g["levels"] = {lvl: sum(r.get("level") == lvl for r in samples)
-                          for lvl in ["매우 잘함", "잘함", "보통", "노력 필요"]}
-            g["criterion_means"] = {
-                r.get("id"): sum(x.get("scores", {}).get(r.get("id"), 0) for x in samples) / len(samples)
-                for r in g["rubrics"]
-            } if g["mode"] == "score" and samples else {}
-            problem = g.pop("_problem")
-            raw = g.pop("_choices")
-            g["choices"] = self.choice_summary(problem, raw, members)
-            g["choices"]["version_key"] = g["version_key"]
+            self._finalize_statistics_group(g, members)
 
         return {
             "groups": list(groups.values()),
@@ -2955,16 +3004,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     def _publish_author_metadata(self, payload, teacher_id, now):
         return problem_packages.publish_author_metadata(payload, teacher_id, now)
 
-    def publish_problem_share(self, actor, payload):
-        teacher_id = self._teacher(actor)
-        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
-            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
-
-        if any(payload.get(key) is not None for key in
-               ("confirmed_metadata", "reviewer_id", "reviewed_by")):
-            raise IdentityError("검토자 확인 정보는 게시자가 입력할 수 없습니다.",
-                                403, "REVIEWER_METADATA_FORBIDDEN")
-
+    @staticmethod
+    def _share_problem_ids(payload):
+        """Validate and normalise the problem id list of a share request (publish_problem_share)."""
         raw_ids = payload.get("problem_ids")
         if raw_ids is None:
             raw_ids = [payload.get("problem_id")]
@@ -2973,30 +3015,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 or len(set(raw_ids)) != len(raw_ids)):
             raise IdentityError("서로 다른 문제를 1~30개 선택해 주세요.", 400, "INVALID_PROBLEM_BUNDLE")
         problem_ids = [_safe_id(value, "문제 ID") for value in raw_ids]
-        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
-                    for problem_id in problem_ids]
-        if len(packages) == 1:
-            package = packages[0]
-        else:
-            package = problem_packages.build_problem_bundle(payload.get("title"), packages)
-        preview = self.preview_problem_package(actor, package)
-        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
-            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+        return problem_ids
 
-        content_hash = package["manifest"]["sha256"]
-        source_key = ":".join(problem_ids)
-        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
-        ref = self.db.collection("problemShares").document(share_id)
-        existing_snap = ref.get()
-        existing = existing_snap.to_dict() if existing_snap.exists else {}
-        if existing and existing.get("owner_id") != teacher_id:
-            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
-        if existing and existing.get("content_sha256") != content_hash:
-            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
-        if existing and existing.get("status") not in {"published", "withdrawn"}:
-            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
-
-        share_description = _text(payload.get("description"), "공유 설명", 500) if payload.get("description") else ""
+    @staticmethod
+    def _share_tags(payload):
+        """Validate and normalise the share tags (publish_problem_share)."""
         raw_tags = payload.get("tags")
         if raw_tags is None:
             raw_tags = []
@@ -3004,35 +3027,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 or any(not isinstance(tag, str) or not tag.strip() or len(tag.strip()) > 30 for tag in raw_tags)):
             raise IdentityError("태그는 30자 이하 문자열 10개까지 입력할 수 있습니다.", 400, "INVALID_REQUEST")
         share_tags = [_text(tag, "태그", 30) for tag in raw_tags]
-        author_metadata = self._publish_author_metadata(payload, teacher_id, datetime.now(timezone.utc))
-        problem_data = [item["problem"] for item in packages]
-        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
-        created_snapshot_ids = []
-        if not existing:
-            refs_by_problem = []
-            try:
-                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
-                    refs = self._snapshot_problem_attachments(
-                        teacher_id, problem_id, share_id, item.get("attachments", []))
-                    # Firestore rejects arrays directly containing arrays,
-                    # including [[]] for a problem without attachments.
-                    refs_by_problem.append({"attachments": [
-                        {"id": row["id"], "owner_id": teacher_id,
-                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
-                    created_snapshot_ids.extend(row["id"] for row in refs)
-            except Exception:
-                for attachment_id in created_snapshot_ids:
-                    self.db.collection("attachments").document(attachment_id).delete()
-                    bucket = getattr(self.materials, "bucket", None)
-                    if bucket is not None:
-                        bucket.blob(f"attachments/{attachment_id}").delete()
-                    else:
-                        getattr(self.materials, "blobs", {}).pop(attachment_id, None)
-                raise
-        elif len(refs_by_problem) != len(problem_ids):
-            refs_by_problem = [{"attachments": []} for _ in problem_ids]
-        now = datetime.now(timezone.utc)
-        first_problem = problem_data[0]
+        return share_tags
+
+    @staticmethod
+    def _problem_share_record(share_id, teacher_id, problem_ids, first_problem, preview, content_hash,
+                              package, refs_by_problem, now, share_description, share_tags,
+                              author_metadata, existing):
+        """Build the new problemShares document (publish_problem_share)."""
         record = {
             "id": share_id,
             "owner_id": teacher_id,
@@ -3072,6 +3073,81 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 preview.get("subject", ""), first_problem.get("grade_band", first_problem.get("grade", "")),
                 first_problem.get("unit", ""), share_tags),
         }
+        return record
+
+    def _discard_share_snapshot_attachments(self, created_snapshot_ids):
+        """Delete attachment snapshots created for a share that was not stored (publish_problem_share)."""
+        for attachment_id in created_snapshot_ids:
+            self.db.collection("attachments").document(attachment_id).delete()
+            bucket = getattr(self.materials, "bucket", None)
+            if bucket is not None:
+                bucket.blob(f"attachments/{attachment_id}").delete()
+            else:
+                getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+
+    def publish_problem_share(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
+            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
+
+        if any(payload.get(key) is not None for key in
+               ("confirmed_metadata", "reviewer_id", "reviewed_by")):
+            raise IdentityError("검토자 확인 정보는 게시자가 입력할 수 없습니다.",
+                                403, "REVIEWER_METADATA_FORBIDDEN")
+
+        problem_ids = self._share_problem_ids(payload)
+        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
+                    for problem_id in problem_ids]
+        if len(packages) == 1:
+            package = packages[0]
+        else:
+            package = problem_packages.build_problem_bundle(payload.get("title"), packages)
+        preview = self.preview_problem_package(actor, package)
+        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
+            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+
+        content_hash = package["manifest"]["sha256"]
+        source_key = ":".join(problem_ids)
+        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
+        ref = self.db.collection("problemShares").document(share_id)
+        existing_snap = ref.get()
+        existing = existing_snap.to_dict() if existing_snap.exists else {}
+        if existing and existing.get("owner_id") != teacher_id:
+            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
+        if existing and existing.get("content_sha256") != content_hash:
+            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
+        if existing and existing.get("status") not in {"published", "withdrawn"}:
+            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
+
+        share_description = _text(payload.get("description"), "공유 설명", 500) if payload.get("description") else ""
+        share_tags = self._share_tags(payload)
+        author_metadata = self._publish_author_metadata(payload, teacher_id, datetime.now(timezone.utc))
+        problem_data = [item["problem"] for item in packages]
+        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
+        created_snapshot_ids = []
+        if not existing:
+            refs_by_problem = []
+            try:
+                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
+                    refs = self._snapshot_problem_attachments(
+                        teacher_id, problem_id, share_id, item.get("attachments", []))
+                    # Firestore rejects arrays directly containing arrays,
+                    # including [[]] for a problem without attachments.
+                    refs_by_problem.append({"attachments": [
+                        {"id": row["id"], "owner_id": teacher_id,
+                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
+                    created_snapshot_ids.extend(row["id"] for row in refs)
+            except Exception:
+                self._discard_share_snapshot_attachments(created_snapshot_ids)
+                raise
+        elif len(refs_by_problem) != len(problem_ids):
+            refs_by_problem = [{"attachments": []} for _ in problem_ids]
+        now = datetime.now(timezone.utc)
+        first_problem = problem_data[0]
+        record = self._problem_share_record(
+            share_id, teacher_id, problem_ids, first_problem, preview, content_hash,
+            package, refs_by_problem, now, share_description, share_tags,
+            author_metadata, existing)
         if existing:
             # Re-publication refreshes availability and the share metadata the
             # publisher just confirmed; the package snapshot and content hash
@@ -3104,13 +3180,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 if (concurrent and concurrent.get("owner_id") == teacher_id
                         and concurrent.get("content_sha256") == content_hash
                         and concurrent.get("status") == "published"):
-                    for attachment_id in created_snapshot_ids:
-                        self.db.collection("attachments").document(attachment_id).delete()
-                        bucket = getattr(self.materials, "bucket", None)
-                        if bucket is not None:
-                            bucket.blob(f"attachments/{attachment_id}").delete()
-                        else:
-                            getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+                    self._discard_share_snapshot_attachments(created_snapshot_ids)
                     return {"id": share_id, "status": "published", "title": concurrent.get("title", preview["title"]), "already_published": True}
                 raise
         self._create_audit(teacher_id, "problem_share_publish", "problem_share", share_id,
@@ -5054,16 +5124,9 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             units.append(out_unit)
         return units, errors
 
-    def publish_course(self, actor, payload):
-        """Publish a lesson plan to one class, reusing already-created artifacts.
-
-        The offering keeps references only. Assignments, inquiry clones and game
-        reflections are created through the existing services, and a repeated
-        request with the same ``run_key`` returns the stored result.
-        """
-        teacher_id = self._teacher(actor)
-        template_id = _text(payload.get("id"), "수업 ID", 128)
-        class_id = _text(payload.get("class_id"), "학급 ID", 128)
+    @staticmethod
+    def _course_publish_window(payload):
+        """Validate the run key and start/due times; returns (run_key, starts_at, due_at) (publish_course)."""
         run_key = str(payload.get("run_key") or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", run_key):
             raise IdentityError("공개 요청 키를 확인해 주세요.", 400, "INVALID_RUN_KEY")
@@ -5075,6 +5138,39 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
             if _instant(starts_at) >= _instant(due_at):
                 raise IdentityError("마감은 시작 시간 이후여야 합니다.", 400, "INVALID_REQUEST")
+        return run_key, starts_at, due_at
+
+    @staticmethod
+    def _course_offering_stored(template, units, artifacts, status, errors, starts_at, due_at, now):
+        """The offering fields written after a publish run (publish_course)."""
+        stored = {
+            "title": template.get("title", ""),
+            "subject": template.get("subject", ""),
+            "grade_band": template.get("grade_band", ""),
+            "overview": template.get("overview", ""),
+            "template_revision": int(template.get("revision") or 1),
+            "units": units,
+            "artifacts": artifacts,
+            "status": status,
+            "errors": errors,
+            "starts_at": starts_at,
+            "due_at": due_at,
+            "published_at": now,
+            "updated_at": datetime.now(timezone.utc),
+        }
+        return stored
+
+    def publish_course(self, actor, payload):
+        """Publish a lesson plan to one class, reusing already-created artifacts.
+
+        The offering keeps references only. Assignments, inquiry clones and game
+        reflections are created through the existing services, and a repeated
+        request with the same ``run_key`` returns the stored result.
+        """
+        teacher_id = self._teacher(actor)
+        template_id = _text(payload.get("id"), "수업 ID", 128)
+        class_id = _text(payload.get("class_id"), "학급 ID", 128)
+        run_key, starts_at, due_at = self._course_publish_window(payload)
 
         template = self.get_lesson_template(actor, template_id)
         if not template.get("units"):
@@ -5140,21 +5236,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             raise
 
         status = "published" if not errors else "partial"
-        stored = {
-            "title": template.get("title", ""),
-            "subject": template.get("subject", ""),
-            "grade_band": template.get("grade_band", ""),
-            "overview": template.get("overview", ""),
-            "template_revision": int(template.get("revision") or 1),
-            "units": units,
-            "artifacts": artifacts,
-            "status": status,
-            "errors": errors,
-            "starts_at": starts_at,
-            "due_at": due_at,
-            "published_at": now,
-            "updated_at": datetime.now(timezone.utc),
-        }
+        stored = self._course_offering_stored(
+            template, units, artifacts, status, errors, starts_at, due_at, now)
         offering_ref.update(stored)
         self._create_audit(teacher_id, "course_publish", "lesson_template", template_id,
                            {"offering_id": offering_id, "class_id": class_id,
@@ -5721,11 +5804,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             )
         return response
 
-    def get_learning_analysis(self, actor, class_id):
-        class_id = _safe_id(class_id, "학급")
-        uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
-
+    def _analysis_today_candidates(self, class_id):
+        """Students needing help or mid-revision, in assignment/stream order (get_learning_analysis)."""
         candidates = []
         assignments_stream = self.db.collection("assignments").where("class_id", "==", class_id).stream()
         for a_snap in assignments_stream:
@@ -5766,12 +5846,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                         "problem_title": ptitle,
                         "note": "",
                     })
+        return candidates
 
-        # Achievement-standard evidence. Linkage comes from each assignment's saved
-        # standard snapshot (never the live catalog by guesswork), and only the
-        # analyzing teacher's own non-archived standards/releases are counted.
-        # Draft and archived assignments are not evidence. Class-level aggregates
-        # never include answer bodies, student names, or self-reflection notes.
+    def _analysis_own_standards(self, actor):
+        """The analyzing teacher's own non-archived standards that have a release (get_learning_analysis)."""
         own_standards = {}
         for s_snap in self.db.collection("curriculumStandards").where("owner_id", "==", actor["id"]).stream():
             s_doc = s_snap.to_dict() or {}
@@ -5781,6 +5859,108 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             if not release_id:
                 continue
             own_standards[s_snap.id] = (release_id, s_doc)
+        return own_standards
+
+    def _analysis_roster(self, class_id):
+        """Active class roster name/number lookup (get_learning_analysis)."""
+        roster = {}
+        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            m_doc = m_snap.to_dict() or {}
+            if m_doc.get("active") is not True:
+                continue
+            sid = m_doc.get("student_id")
+            if not sid:
+                continue
+            st_snap = self.db.collection("students").document(sid).get()
+            st_doc = (st_snap.to_dict() or {}) if st_snap.exists else {}
+            roster[sid] = {
+                "name": st_doc.get("name") or "학생",
+                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
+            }
+        return roster
+
+    @staticmethod
+    def _analysis_student_evidence_row(standard_id, student_id, person, assignment_id, a_doc,
+                                       current_version, submitted_at, latest_confirmed):
+        """One per-student standard evidence row (get_learning_analysis)."""
+        confirmed_at = _iso(latest_confirmed.get("created_at")) if latest_confirmed is not None else None
+        is_published = bool(latest_confirmed is not None and latest_confirmed.get("public") is True)
+        if is_published:
+            row_status, row_label = "published", "공개된 평가"
+        elif latest_confirmed is not None:
+            row_status, row_label = "teacher_confirmed", "교사 확인"
+        else:
+            row_status, row_label = "submitted", "제출"
+        return {
+            "standard_id": standard_id,
+            "student_id": student_id,
+            "student_name": person["name"],
+            "student_number": person["number"],
+            "assignment_id": assignment_id,
+            "assignment_title": (a_doc.get("snapshot") or {}).get("title") or "과제",
+            "answer_version": current_version,
+            "submitted_at": submitted_at,
+            "teacher_confirmed_at": confirmed_at,
+            "published_at": confirmed_at if is_published else None,
+            "status": row_status,
+            "status_label": row_label,
+        }
+
+    @staticmethod
+    def _analysis_standards_progress(referenced, own_standards, snapshot_meta, evidence):
+        """Per-standard progress rows in `referenced` iteration order (get_learning_analysis)."""
+        standards_progress = []
+        for standard_id in referenced:
+            _release_id, live = own_standards[standard_id]
+            meta = snapshot_meta.get(standard_id) or {}
+            item = evidence.get(standard_id) or {
+                "assignment_count": 0, "submitted_students": set(),
+                "evaluated_students": set(), "published_students": set(),
+                "latest_submitted_at": None, "latest_evaluated_at": None,
+            }
+            assignment_count = item["assignment_count"]
+            submitted_count = len(item["submitted_students"])
+            evaluated_count = len(item["evaluated_students"])
+            published_count = len(item["published_students"])
+            if assignment_count <= 0:
+                progress_status, status_label = "unlinked", "미연결·미평가"
+            elif submitted_count <= 0:
+                progress_status, status_label = "awaiting_response", "과제 배정·응답 대기"
+            elif evaluated_count <= 0:
+                progress_status, status_label = "pending_review", "응답 제출·교사 확인 전"
+            else:
+                progress_status, status_label = "evaluated", "교사 평가 기록 있음"
+            standards_progress.append({
+                "id": standard_id,
+                "code": meta.get("code") or live.get("code", ""),
+                "body": meta.get("body") or live.get("body", ""),
+                "subject": meta.get("subject") or live.get("subject", ""),
+                "grade_band": meta.get("grade_band") or live.get("grade_band", ""),
+                "content_area": meta.get("content_area") or live.get("content_area", ""),
+                "assignment_count": assignment_count,
+                "submitted_count": submitted_count,
+                "evaluated_count": evaluated_count,
+                "published_count": published_count,
+                "latest_submitted_at": item["latest_submitted_at"],
+                "latest_evaluated_at": item["latest_evaluated_at"],
+                "status": progress_status,
+                "status_label": status_label,
+            })
+        return standards_progress
+
+    def get_learning_analysis(self, actor, class_id):
+        class_id = _safe_id(class_id, "학급")
+        uid = self._teacher_uid(actor)
+        self.identity.authorize_teacher_class(uid, class_id, action="analyze", roster=True)
+
+        candidates = self._analysis_today_candidates(class_id)
+
+        # Achievement-standard evidence. Linkage comes from each assignment's saved
+        # standard snapshot (never the live catalog by guesswork), and only the
+        # analyzing teacher's own non-archived standards/releases are counted.
+        # Draft and archived assignments are not evidence. Class-level aggregates
+        # never include answer bodies, student names, or self-reflection notes.
+        own_standards = self._analysis_own_standards(actor)
 
         release_cache = {}
 
@@ -5805,20 +5985,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         # Per-student evidence is only returned to a teacher who passed the
         # analyze+roster gate above. Names/numbers stay inside this payload and
         # are never added to the class aggregate fields.
-        roster = {}
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-            m_doc = m_snap.to_dict() or {}
-            if m_doc.get("active") is not True:
-                continue
-            sid = m_doc.get("student_id")
-            if not sid:
-                continue
-            st_snap = self.db.collection("students").document(sid).get()
-            st_doc = (st_snap.to_dict() or {}) if st_snap.exists else {}
-            roster[sid] = {
-                "name": st_doc.get("name") or "학생",
-                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
-            }
+        roster = self._analysis_roster(class_id)
 
         evidence = {}
         referenced = set()
@@ -5921,67 +6088,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     if row_key in student_evidence_seen:
                         continue
                     student_evidence_seen.add(row_key)
-                    confirmed_at = _iso(latest_confirmed.get("created_at")) if latest_confirmed is not None else None
-                    is_published = bool(latest_confirmed is not None and latest_confirmed.get("public") is True)
-                    if is_published:
-                        row_status, row_label = "published", "공개된 평가"
-                    elif latest_confirmed is not None:
-                        row_status, row_label = "teacher_confirmed", "교사 확인"
-                    else:
-                        row_status, row_label = "submitted", "제출"
                     person = roster.get(student_id) or {"name": "학생", "number": ""}
-                    student_evidence.append({
-                        "standard_id": standard_id,
-                        "student_id": student_id,
-                        "student_name": person["name"],
-                        "student_number": person["number"],
-                        "assignment_id": a_snap.id,
-                        "assignment_title": (a_doc.get("snapshot") or {}).get("title") or "과제",
-                        "answer_version": current_version,
-                        "submitted_at": submitted_at,
-                        "teacher_confirmed_at": confirmed_at,
-                        "published_at": confirmed_at if is_published else None,
-                        "status": row_status,
-                        "status_label": row_label,
-                    })
+                    student_evidence.append(self._analysis_student_evidence_row(
+                        standard_id, student_id, person, a_snap.id, a_doc,
+                        current_version, submitted_at, latest_confirmed))
 
-        standards_progress = []
-        for standard_id in referenced:
-            _release_id, live = own_standards[standard_id]
-            meta = snapshot_meta.get(standard_id) or {}
-            item = evidence.get(standard_id) or {
-                "assignment_count": 0, "submitted_students": set(),
-                "evaluated_students": set(), "published_students": set(),
-                "latest_submitted_at": None, "latest_evaluated_at": None,
-            }
-            assignment_count = item["assignment_count"]
-            submitted_count = len(item["submitted_students"])
-            evaluated_count = len(item["evaluated_students"])
-            published_count = len(item["published_students"])
-            if assignment_count <= 0:
-                progress_status, status_label = "unlinked", "미연결·미평가"
-            elif submitted_count <= 0:
-                progress_status, status_label = "awaiting_response", "과제 배정·응답 대기"
-            elif evaluated_count <= 0:
-                progress_status, status_label = "pending_review", "응답 제출·교사 확인 전"
-            else:
-                progress_status, status_label = "evaluated", "교사 평가 기록 있음"
-            standards_progress.append({
-                "id": standard_id,
-                "code": meta.get("code") or live.get("code", ""),
-                "body": meta.get("body") or live.get("body", ""),
-                "subject": meta.get("subject") or live.get("subject", ""),
-                "grade_band": meta.get("grade_band") or live.get("grade_band", ""),
-                "content_area": meta.get("content_area") or live.get("content_area", ""),
-                "assignment_count": assignment_count,
-                "submitted_count": submitted_count,
-                "evaluated_count": evaluated_count,
-                "published_count": published_count,
-                "latest_submitted_at": item["latest_submitted_at"],
-                "latest_evaluated_at": item["latest_evaluated_at"],
-                "status": progress_status,
-                "status_label": status_label,
-            })
+        standards_progress = self._analysis_standards_progress(
+            referenced, own_standards, snapshot_meta, evidence)
         standards_progress.sort(key=lambda s: (s["code"], s["id"]))
         student_evidence.sort(key=lambda r: (
             str(r.get("student_number") or ""), str(r.get("student_name") or ""),

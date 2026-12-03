@@ -11,7 +11,6 @@ import base64
 import json
 import os
 import threading
-from http.cookies import SimpleCookie, CookieError
 from urllib.parse import parse_qs, quote, unquote, urlparse
 from typing import Any, Dict, Optional
 
