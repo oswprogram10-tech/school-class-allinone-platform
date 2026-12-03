@@ -342,9 +342,30 @@ def build_module_dir(root):
         target = mod / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(body, encoding="utf-8")
-    os.symlink(mod / "app.js", mod / "link.js")
-    os.symlink(mod, root / "statlink")
+    try:
+        os.symlink(mod / "app.js", mod / "link.js")
+        os.symlink(mod, root / "statlink")
+    except (OSError, NotImplementedError, AttributeError):
+        # This machine may not create symbolic links (for example Windows without
+        # developer mode). The test skips the cases that need them instead of failing.
+        pass
     return mod
+
+
+def symlinks_available():
+    """Whether this machine lets a test create symbolic links."""
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            os.symlink(Path(tmp) / "target", Path(tmp) / "link")
+        except (OSError, NotImplementedError, AttributeError):
+            return False
+    return True
+
+
+def needs_symlinks(case_args):
+    """Whether a case requests one of the symbolic links build_module_dir creates."""
+    text = json.dumps(case_args, ensure_ascii=False)
+    return "link.js" in text or "statlink" in text
 
 
 def desc(key, runtime_type="process", **extra):

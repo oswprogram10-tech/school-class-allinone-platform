@@ -13,7 +13,9 @@ Synthetic data only; no sockets, processes or network.
 """
 import unittest
 
-from golden_game_gateway_relay import CASES, MATRIX_PATHS, METHODS, WHO, load_fixture, run_case
+from golden_game_gateway_relay import (
+    CASES, MATRIX_PATHS, METHODS, WHO, load_fixture, needs_symlinks, run_case, symlinks_available,
+)
 
 
 class GameGatewayRelayGoldenTests(unittest.TestCase):
@@ -40,8 +42,11 @@ class GameGatewayRelayGoldenTests(unittest.TestCase):
         self.assertEqual(recorded, CASES())
 
     def test_relay_matches_recorded_routes(self):
+        can_link = symlinks_available()
         for index, case in enumerate(load_fixture()):
             with self.subTest(index=index, name=case["name"]):
+                if not can_link and needs_symlinks(case["args"]):
+                    self.skipTest("this machine cannot create symbolic links")
                 self.assertEqual(run_case(case["args"]), case["expected"])
 
 
