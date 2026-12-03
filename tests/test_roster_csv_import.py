@@ -463,7 +463,9 @@ class ClientCsvEncodingTests(unittest.TestCase):
         self.assertIn("new TextDecoder('euc-kr',{fatal:true})", source)
         # dashboard(parent) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
         dashboard = (ROOT / "학생용_프로그램" / "essay-dashboard.js").read_text(encoding="utf-8")
-        self.assertNotIn("await selected.text()", source + dashboard)
+        # weeklyCalendarView(parent) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+        weekly_calendar = (ROOT / "학생용_프로그램" / "essay-weekly-calendar.js").read_text(encoding="utf-8")
+        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)

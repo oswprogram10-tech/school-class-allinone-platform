@@ -14,6 +14,8 @@ const ROOT = path.join(__dirname, '..');
 const ESSAY = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay.js'), 'utf8');
 // dashboard() lives in essay-dashboard.js, which the page runs right after essay.js (plan 5-3).
 const DASHBOARD = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay-dashboard.js'), 'utf8');
+// weeklyCalendarView() lives in essay-weekly-calendar.js, which the page runs after essay-dashboard.js (plan 5-3).
+const WEEKLY_CALENDAR = fs.readFileSync(path.join(ROOT, '학생용_프로그램/essay-weekly-calendar.js'), 'utf8');
 const PREPARE = fs.readFileSync(path.join(ROOT, 'scripts/firebase_prepare.py'), 'utf8');
 
 function mustPatch(title) {
@@ -123,6 +125,7 @@ function harness({role = 'teacher', cloud = false, source = ESSAY, url = '', row
   });
   vm.runInContext(source, context);
   vm.runInContext(DASHBOARD, context);
+  vm.runInContext(WEEKLY_CALENDAR, context);
   if (role === 'teacher') vm.runInContext('let teacherSetup=null;function onboardingView(){}', context);
   vm.runInContext(`
     var __events=[];
