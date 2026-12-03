@@ -3,7 +3,6 @@
 Strictly isolates teacher-uploaded educational documents, media, and applications.
 Enforces file signatures, MIME types, size bounds, and macro/malware guards.
 """
-import base64
 import hashlib
 import io
 import json
@@ -14,7 +13,6 @@ import unicodedata
 import uuid
 import zipfile
 from datetime import datetime, timezone
-import struct
 import threading
 
 
@@ -39,7 +37,6 @@ TEACHER_STORAGE_LIMIT = 2 * 1024 * 1024 * 1024  # 2 GB
 
 DEFAULT_CHUNK_SIZE = 2 * 1024 * 1024  # 2 MB
 MAX_CHUNK_SIZE = 5 * 1024 * 1024  # 5 MB
-SESSION_TTL_SECONDS = 3600  # 1 hour
 
 EXTENSION_MAP = {
     "pdf": {".pdf"},

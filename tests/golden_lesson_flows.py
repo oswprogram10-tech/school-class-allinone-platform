@@ -16,7 +16,7 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
-from cloud import learning_extensions as le
+from cloud import learning_ext_lesson_flow as le
 from cloud.identity import IdentityError
 from cloud.learning_extensions import LearningExtensionsService
 

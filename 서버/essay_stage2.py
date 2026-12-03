@@ -410,15 +410,6 @@ class EssayStage2Mixin:
                         except ValueError:
                             pass
 
-    def invalidate_learning_review(self, db, problem_id):
-        """When problem text/rubrics are modified, invalidate the inspection mark so teacher must re-inspect."""
-        row = db.execute('SELECT document FROM problem_learning_specs WHERE problem_id=?', (problem_id,)).fetchone()
-        if row:
-            spec = json.loads(row['document'])
-            spec['review'] = {k: False for k in spec.get('review', {})}
-            db.execute('UPDATE problem_learning_specs SET document=? WHERE problem_id=?',
-                       (canonical_json(spec), problem_id))
-
     # --------------------------------------------------------------------------
     # W09 Shared Package Export / Import
     # --------------------------------------------------------------------------
@@ -1565,75 +1556,13 @@ class EssayStage2Mixin:
             self.class_access(db, actor, class_id, 'analyze')
 
             # 1. Today's guidance candidates: students requesting help or with revision allowed
-            candidates = []
-            help_requests = db.execute(
-                '''SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title
-                   FROM self_reflections r
-                   JOIN users u ON u.id=r.student_id
-                   JOIN class_members m ON m.student_id=r.student_id AND m.class_id=? AND m.status='active'
-                   JOIN assignments a ON a.id=r.assignment_id
-                   JOIN problems p ON p.id=a.problem_id
-                   WHERE a.class_id=?
-                     AND r.id = (
-                         SELECT r2.id FROM self_reflections r2
-                         WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id
-                         ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1
-                     )
-                     AND r.understanding='need_help'
-                   ORDER BY r.created_at DESC LIMIT 20''',
-                (class_id, class_id)
-            ).fetchall()
-            for row in help_requests:
-                candidates.append({
-                    'student_id': row['student_id'],
-                    'student_name': row['name'],
-                    'reason': '학생 도움 요청 (□)',
-                    'assignment_id': row['assignment_id'],
-                    'problem_title': row['problem_title'],
-                    'note': row['note']
-                })
-
-            revision_students = db.execute(
-                '''SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title
-                   FROM answers an
-                   JOIN users u ON u.id=an.student_id
-                   JOIN assignments a ON a.id=an.assignment_id
-                   JOIN problems p ON p.id=a.problem_id
-                   WHERE a.class_id=? AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20''',
-                (class_id,)
-            ).fetchall()
-            for row in revision_students:
-                candidates.append({
-                    'student_id': row['student_id'],
-                    'student_name': row['name'],
-                    'reason': '고쳐 쓰기 진행 중 (▲)',
-                    'assignment_id': row['assignment_id'],
-                    'problem_title': row['problem_title'],
-                    'note': ''
-                })
+            candidates = self._analysis_today_candidates(db, class_id)
 
             # 2. Standards evidence - only this teacher's own reviewed standards,
             #    linked through each assignment's saved learning spec snapshot.
             #    Draft/archived assignments are not evidence, and class aggregates
             #    never include answer bodies, student names, or reflection notes.
-            own_rows = db.execute(
-                '''SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document
-                   FROM standards s
-                   JOIN curriculum_releases r ON r.id = s.release_id
-                   WHERE r.owner_id=? AND r.archived=0''',
-                (actor,)
-            ).fetchall()
-            own = {}
-            for row in own_rows:
-                try:
-                    release_document = json.loads(row['release_document'])
-                except (TypeError, ValueError):
-                    release_document = {}
-                # Unverified material is never counted as achievement evidence.
-                if release_document.get('review_status') == 'unverified':
-                    continue
-                own[row['id']] = {k: row[k] for k in
-                                  ('id', 'code', 'body', 'subject', 'grade_band', 'content_area')}
+            own = self._analysis_own_standards(db, actor)
             referenced = set()
             snapshot_meta = {}
             evidence = {}
@@ -1775,43 +1704,7 @@ class EssayStage2Mixin:
                                 'status_label': row_label,
                             })
 
-            standards_progress = []
-            for standard_id in sorted(referenced, key=lambda sid: (own[sid]['code'], sid)):
-                meta = snapshot_meta.get(standard_id) or {}
-                live = own[standard_id]
-                item = evidence.get(standard_id) or {
-                    'assignment_count': 0, 'submitted_students': set(),
-                    'evaluated_students': set(), 'published_students': set(),
-                    'latest_submitted_at': None, 'latest_evaluated_at': None,
-                }
-                assignment_count = item['assignment_count']
-                submitted_count = len(item['submitted_students'])
-                evaluated_count = len(item['evaluated_students'])
-                published_count = len(item['published_students'])
-                if assignment_count <= 0:
-                    progress_status, status_label = 'unlinked', '미연결·미평가'
-                elif submitted_count <= 0:
-                    progress_status, status_label = 'awaiting_response', '과제 배정·응답 대기'
-                elif evaluated_count <= 0:
-                    progress_status, status_label = 'pending_review', '응답 제출·교사 확인 전'
-                else:
-                    progress_status, status_label = 'evaluated', '교사 평가 기록 있음'
-                standards_progress.append({
-                    'id': standard_id,
-                    'code': meta.get('code') or live['code'],
-                    'body': meta.get('body') or live['body'],
-                    'subject': meta.get('subject') or live['subject'],
-                    'grade_band': meta.get('grade_band') or live['grade_band'],
-                    'content_area': meta.get('content_area') or live['content_area'],
-                    'assignment_count': assignment_count,
-                    'submitted_count': submitted_count,
-                    'evaluated_count': evaluated_count,
-                    'published_count': published_count,
-                    'latest_submitted_at': item['latest_submitted_at'],
-                    'latest_evaluated_at': item['latest_evaluated_at'],
-                    'status': progress_status,
-                    'status_label': status_label,
-                })
+            standards_progress = self._analysis_standards_progress(referenced, own, snapshot_meta, evidence)
 
             student_evidence.sort(key=lambda row: (
                 str(row.get('student_number') or ''), str(row.get('student_name') or ''),
@@ -1826,6 +1719,119 @@ class EssayStage2Mixin:
                 'student_evidence_scope_note': '학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.',
                 'standards_scope_note': '성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다.',
             }
+
+    def _analysis_today_candidates(self, db, class_id):
+        """Build the help-request and revision-in-progress guidance candidates for a class."""
+        candidates = []
+        help_requests = db.execute(
+            '''SELECT r.student_id, u.display_name as name, r.note, a.id as assignment_id, p.title as problem_title
+                   FROM self_reflections r
+                   JOIN users u ON u.id=r.student_id
+                   JOIN class_members m ON m.student_id=r.student_id AND m.class_id=? AND m.status='active'
+                   JOIN assignments a ON a.id=r.assignment_id
+                   JOIN problems p ON p.id=a.problem_id
+                   WHERE a.class_id=?
+                     AND r.id = (
+                         SELECT r2.id FROM self_reflections r2
+                         WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id
+                         ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1
+                     )
+                     AND r.understanding='need_help'
+                   ORDER BY r.created_at DESC LIMIT 20''',
+            (class_id, class_id)
+        ).fetchall()
+        for row in help_requests:
+            candidates.append({
+                'student_id': row['student_id'],
+                'student_name': row['name'],
+                'reason': '학생 도움 요청 (□)',
+                'assignment_id': row['assignment_id'],
+                'problem_title': row['problem_title'],
+                'note': row['note']
+            })
+
+        revision_students = db.execute(
+            '''SELECT an.student_id, u.display_name as name, a.id as assignment_id, p.title as problem_title
+                   FROM answers an
+                   JOIN users u ON u.id=an.student_id
+                   JOIN assignments a ON a.id=an.assignment_id
+                   JOIN problems p ON p.id=a.problem_id
+                   WHERE a.class_id=? AND an.submission_status IN ('revision_allowed', 'resubmission_complete') LIMIT 20''',
+            (class_id,)
+        ).fetchall()
+        for row in revision_students:
+            candidates.append({
+                'student_id': row['student_id'],
+                'student_name': row['name'],
+                'reason': '고쳐 쓰기 진행 중 (▲)',
+                'assignment_id': row['assignment_id'],
+                'problem_title': row['problem_title'],
+                'note': ''
+            })
+        return candidates
+
+    def _analysis_own_standards(self, db, actor):
+        """Load the acting teacher's own reviewed standards, skipping unverified releases."""
+        own_rows = db.execute(
+            '''SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document
+                   FROM standards s
+                   JOIN curriculum_releases r ON r.id = s.release_id
+                   WHERE r.owner_id=? AND r.archived=0''',
+            (actor,)
+        ).fetchall()
+        own = {}
+        for row in own_rows:
+            try:
+                release_document = json.loads(row['release_document'])
+            except (TypeError, ValueError):
+                release_document = {}
+            # Unverified material is never counted as achievement evidence.
+            if release_document.get('review_status') == 'unverified':
+                continue
+            own[row['id']] = {k: row[k] for k in
+                              ('id', 'code', 'body', 'subject', 'grade_band', 'content_area')}
+        return own
+
+    def _analysis_standards_progress(self, referenced, own, snapshot_meta, evidence):
+        """Turn per-standard evidence counters into the sorted standards progress list."""
+        standards_progress = []
+        for standard_id in sorted(referenced, key=lambda sid: (own[sid]['code'], sid)):
+            meta = snapshot_meta.get(standard_id) or {}
+            live = own[standard_id]
+            item = evidence.get(standard_id) or {
+                'assignment_count': 0, 'submitted_students': set(),
+                'evaluated_students': set(), 'published_students': set(),
+                'latest_submitted_at': None, 'latest_evaluated_at': None,
+            }
+            assignment_count = item['assignment_count']
+            submitted_count = len(item['submitted_students'])
+            evaluated_count = len(item['evaluated_students'])
+            published_count = len(item['published_students'])
+            if assignment_count <= 0:
+                progress_status, status_label = 'unlinked', '미연결·미평가'
+            elif submitted_count <= 0:
+                progress_status, status_label = 'awaiting_response', '과제 배정·응답 대기'
+            elif evaluated_count <= 0:
+                progress_status, status_label = 'pending_review', '응답 제출·교사 확인 전'
+            else:
+                progress_status, status_label = 'evaluated', '교사 평가 기록 있음'
+            standards_progress.append({
+                'id': standard_id,
+                'code': meta.get('code') or live['code'],
+                'body': meta.get('body') or live['body'],
+                'subject': meta.get('subject') or live['subject'],
+                'grade_band': meta.get('grade_band') or live['grade_band'],
+                'content_area': meta.get('content_area') or live['content_area'],
+                'assignment_count': assignment_count,
+                'submitted_count': submitted_count,
+                'evaluated_count': evaluated_count,
+                'published_count': published_count,
+                'latest_submitted_at': item['latest_submitted_at'],
+                'latest_evaluated_at': item['latest_evaluated_at'],
+                'status': progress_status,
+                'status_label': status_label,
+            })
+        return standards_progress
 
     def assign_remedial_task(self, actor, payload):
         """Assign practice problem to individual students without stigmatizing labels; prevents duplicates."""

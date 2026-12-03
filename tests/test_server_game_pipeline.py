@@ -2353,7 +2353,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.deploy_and_finish(submission_id)
         self.service.install_server_game(self.teacher_author, submission_id)
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
-        # The same keys GameService copies when a room opens (cloud/game_service.py).
+        # The same keys GameService copies when a room opens (cloud/game_service_rooms.py).
         self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": {
             key: installed.get(key) for key in (
                 "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version", "image_digest",
@@ -2362,7 +2362,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         return installed
 
     def test_room_snapshot_copies_content_sharing(self):
-        source = (Path(__file__).resolve().parents[1] / "cloud" / "game_service.py").read_text(encoding="utf-8")
+        source = (Path(__file__).resolve().parents[1] / "cloud" / "game_service_rooms.py").read_text(encoding="utf-8")
         start = source.index("runtime_snapshot = {key: current_module.get(key) for key in (")
         self.assertIn('"asset_packs", "content_sharing")}', source[start:start + 400])
 

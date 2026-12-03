@@ -1550,7 +1550,7 @@ class IntegrationSurfaceTests(unittest.TestCase):
 
     def test_guardian_ui_wires_tabs_messages_and_notices(self):
         html = (ROOT / "cloud" / "site" / "guardian.html").read_text(encoding="utf-8")
-        js = (ROOT / "cloud" / "site" / "guardian.js").read_text(encoding="utf-8")
+        js = "".join(path.read_text(encoding="utf-8") for path in sorted((ROOT / "cloud" / "site").glob("guardian*.js")))
         css = (ROOT / "cloud" / "site" / "guardian-extra.css").read_text(encoding="utf-8")
 
         for marker in ('data-guardian-tab="records"', 'data-guardian-tab="messages"',
@@ -1574,7 +1574,7 @@ class IntegrationSurfaceTests(unittest.TestCase):
             self.assertIn(marker, css)
 
     def test_guardian_read_actions_are_explicit_per_item(self):
-        js = (ROOT / "cloud" / "site" / "guardian.js").read_text(encoding="utf-8")
+        js = "".join(path.read_text(encoding="utf-8") for path in sorted((ROOT / "cloud" / "site").glob("guardian*.js")))
         start = js.index("function showPortalTab")
         end = js.index("document.querySelectorAll('[data-guardian-tab]')", start)
         tab_body = js[start:end]
