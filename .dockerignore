@@ -88,6 +88,7 @@
 !cloud/backup_media.py
 !cloud/backup_due_runs.py
 !cloud/backup_restore.py
+!cloud/backup_rehearsal.py
 !cloud/backup_schedule.py
 !cloud/backup_scope.py
 !cloud/backup_manifest.py

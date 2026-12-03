@@ -61,6 +61,7 @@ SPLIT_MODULES = (
     "cloud/backup_media.py",
     "cloud/backup_due_runs.py",
     "cloud/backup_restore.py",
+    "cloud/backup_rehearsal.py",
 )
 
 # The mixins in BackupService.__mro__ order (between BackupService and object).
@@ -71,6 +72,7 @@ SPLIT_MIXINS = (
     "BackupMediaMixin",
     "BackupDueRunsMixin",
     "BackupRestoreMixin",
+    "BackupRehearsalMixin",
 )
 
 # The methods of BackupService before the split (b68c0495) with their kinds, written out so that a
@@ -213,6 +215,12 @@ class BackupSplitModuleTests(unittest.TestCase):
         callers = [node.name for node in shared.body if isinstance(node, ast.FunctionDef)
                    and any(isinstance(n, ast.Name) and n.id == "_now" for n in ast.walk(node))]
         self.assertEqual(callers, [])
+
+    def test_boundary_check_names_the_same_package_source(self):
+        # _boundary_ok (rehearsal mixin) calls BackupMediaMixin._module_package_source by class name.
+        from cloud.backup_media import BackupMediaMixin
+        from cloud.backup_service import BackupService
+        self.assertIs(BackupService._module_package_source, BackupMediaMixin._module_package_source)
 
 
 if __name__ == "__main__":
