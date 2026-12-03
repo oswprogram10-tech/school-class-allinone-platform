@@ -41,6 +41,27 @@ const SCREENS = [
     pointer: '// openAIAuthoringModal(parent, editorCallback, current), the AI authoring dialog, lives in essay-ai-authoring.js (loaded after this file).',
     bundleWrite: false,
   },
+  {
+    name: 'studentAnswer',
+    file: '학생용_프로그램/essay-student-answer.js',
+    declaration: 'async function studentAnswer(parent,id,options={}) {',
+    pointer: "// studentAnswer(parent, id, options), the student's answer screen, lives in essay-student-answer.js (loaded after this file).",
+    bundleWrite: false,
+  },
+  {
+    name: 'studentHome',
+    file: '학생용_프로그램/essay-student-home.js',
+    declaration: 'function studentHome(parent) {',
+    pointer: "// studentHome(parent), the student's home screen, lives in essay-student-home.js (loaded after this file).",
+    bundleWrite: true,
+  },
+  {
+    name: 'studentCoursesView',
+    file: '학생용_프로그램/essay-student-courses.js',
+    declaration: 'async function studentCoursesView(parent) {',
+    pointer: "// studentCoursesView(parent), the student's courses screen, lives in essay-student-courses.js (loaded after this file).",
+    bundleWrite: false,
+  },
 ];
 for (const screen of SCREENS) screen.source = readIfAny(screen.file);
 
@@ -153,7 +174,14 @@ for (const [index, screen] of SCREENS.entries()) {
       assert.ok(at > list.indexOf('학생용_프로그램/essay.js'), `${role}: after essay.js`);
       assert.ok(at > list.indexOf('학생용_프로그램/essay-dashboard.js'), `${role}: after essay-dashboard.js`);
       assert.ok(at < list.indexOf('학생용_프로그램/essay-extra.js'), `${role}: before essay-extra.js`);
-      if (index > 0) assert.equal(list[at - 1], SCREENS[index - 1].file, `${role}: right after the previous row`);
+      // No gaps: the first row comes right after essay-dashboard.js, each row right after the previous one, and right
+      // before the next row (or essay-extra.js when the next row is not in the bundle yet or this is the last row).
+      // Once every row is in, the table files run from essay-dashboard.js to essay-extra.js with nothing in between.
+      const before = index === 0 ? '학생용_프로그램/essay-dashboard.js' : SCREENS[index - 1].file;
+      assert.equal(list[at - 1], before, `${role}: right after ${before}`);
+      const next = SCREENS[index + 1];
+      const after = next && list.includes(next.file) ? next.file : '학생용_프로그램/essay-extra.js';
+      assert.equal(list[at + 1], after, `${role}: right before ${after}`);
     }
   });
 
@@ -170,6 +198,16 @@ for (const [index, screen] of SCREENS.entries()) {
       assert.equal(ESSAY.split(anchor).length - 1, 1, `${title}: once in essay.js`);
       assert.equal(screen.source.split(anchor).length - 1, 0, `${title}: not in ${file}`);
     }
+  });
+
+  test(`${name} 6a. the table's bundleWrite (${screen.bundleWrite}) matches the window.ThinkGrowUI bundle in essay.js`, () => {
+    const start = '\n(function(){\n  const read={', end = 'window.ThinkGrowUI=Object.freeze(bundle);';
+    assert.equal(ESSAY.split(start).length - 1, 1, 'the bundle block starts once in essay.js');
+    assert.equal(ESSAY.split(end).length - 1, 1, 'the bundle block ends once in essay.js');
+    const block = ESSAY.slice(ESSAY.indexOf(start), ESSAY.indexOf(end));
+    assert.ok(block.includes('const write={'), 'the bundle block has its write table');
+    const writes = new RegExp(String.raw`(?<![\w$])${escape(name)}=value(?![\w$])`).test(block);
+    assert.equal(writes, screen.bundleWrite, `essay.js bundle ${writes ? 'assigns' : 'does not assign'} ${name}=value`);
   });
 
   if (screen.bundleWrite) {
