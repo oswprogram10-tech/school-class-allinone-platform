@@ -167,6 +167,8 @@ function harness(options = {}) {
     },
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay.js'), 'utf8'), context);
+  // weeklyCalendarView() lives in essay-weekly-calendar.js, which the page runs after essay.js (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-weekly-calendar.js'), 'utf8'), context);
   // CALMONTH: only the teacher page loads teacher-calendar.js; tests opt in with calendar: true.
   if (options.calendar) vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/teacher-calendar.js'), 'utf8'), context);
   return { context, elements, calls, writes };

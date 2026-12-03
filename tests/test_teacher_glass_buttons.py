@@ -154,7 +154,8 @@ class TgLass3Tests(unittest.TestCase):
             self.assertIn(target, self.block, target)
 
     def test_next_week_button_is_secondary_like_the_other_two(self):
-        js = (ROOT / "학생용_프로그램/essay.js").read_text(encoding="utf-8")
+        # weeklyCalendarView(parent) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+        js = (ROOT / "학생용_프로그램/essay-weekly-calendar.js").read_text(encoding="utf-8")
         self.assertRegex(js, r"weekOffset \+= 1;renderView\(\);\s+\},true\);\s+const range")
 
 

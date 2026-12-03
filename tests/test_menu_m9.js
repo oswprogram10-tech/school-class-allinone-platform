@@ -13,6 +13,8 @@ const read = file => nl(fs.readFileSync(path.join(root, file), 'utf8'));
 const essay = read('학생용_프로그램/essay.js');
 // dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
 const dashboard = read('학생용_프로그램/essay-dashboard.js');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 class Element {
@@ -137,9 +139,9 @@ test('1. no 수업 운영 기록 in 우리 반, no foundation in the render tabl
   const raw = vm.runInContext('teacherNavGroups().find(group => group.id === "class").items.map(item => item.view || item.label)', context);
   assert.deepEqual(Array.from(raw), ['classes']);
   assert.deepEqual(Array.from(vm.runInContext('TEACHER_NAV_LAYOUT.class', context)), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase']);
-  assert.ok(!/foundation:/.test(essay + dashboard), 'no foundation entry in the render table or the screen names');
-  assert.ok(!(essay + dashboard).includes('수업 운영 기록'));
-  assert.ok(!(essay + dashboard).includes('foundationView'));
+  assert.ok(!/foundation:/.test(essay + dashboard + weeklyCalendar), 'no foundation entry in the render table or the screen names');
+  assert.ok(!(essay + dashboard + weeklyCalendar).includes('수업 운영 기록'));
+  assert.ok(!(essay + dashboard + weeklyCalendar).includes('foundationView'));
   const cloudBackup = read('cloud/site/cloud-backup-ui.js');
   assert.ok(!cloudBackup.includes('수업 운영 기록에서'));
   assert.ok(cloudBackup.includes('수업별 상태는 오늘 화면의 \\\'수업 열고 마치기\\\'에서 확인할 수 있습니다.'));
