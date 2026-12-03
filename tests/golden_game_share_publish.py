@@ -318,7 +318,7 @@ class RecordingFirestore:
             if hook["path"] == path:
                 hook["seen"] += 1
                 if hook["seen"] == hook["nth"]:
-                    collection, doc_id = path.split("/", 1)
+                    collection, doc_id = hook.get("target", path).split("/", 1)
                     self._inner.collection(collection)._update_data(doc_id, hook["update"])
 
     def __getattr__(self, name):
@@ -587,8 +587,11 @@ class World:
         path = self.paths.get(target, target)
         self.bucket.faults.setdefault(path, {})[kind] = arg
 
-    def add_hook(self, path, nth, update):
-        self.hooks.append({"path": path, "nth": nth, "update": update})
+    def add_hook(self, path, nth, update, target=None):
+        hook = {"path": path, "nth": nth, "update": update}
+        if target:
+            hook["target"] = target
+        self.hooks.append(hook)
 
 
 def seed_base(base):
@@ -662,13 +665,13 @@ class patched_game_modules:
             patch.stop()
 
 
-def run_case(case_args, call):
+def run_case(case_args, call, world_cls=World):
     """Replay one case; ``call(service, step)`` makes the recorded service call."""
     with patched_game_modules() as patched:
         base = MockFirestore()
         seed_base(base)
         bucket = FaultBucket()
-        world = World(base, bucket)
+        world = world_cls(base, bucket)
         for item in case_args.get("setup", []):
             world.add(item)
         log = []
