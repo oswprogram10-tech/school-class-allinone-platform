@@ -10,37 +10,13 @@ import hmac
 import random
 import secrets
 import threading
-import time
 import uuid
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
 
 _VOTE_LOCK = threading.Lock()
 _VOTE_FAILED_ATTEMPTS = {}
-
-
-def _record_vote_failed_attempt(key, window_seconds=300, max_attempts=5):
-    now = time.time()
-    with _VOTE_LOCK:
-        attempts = [t for t in _VOTE_FAILED_ATTEMPTS.get(key, []) if now - t < window_seconds]
-        attempts.append(now)
-        _VOTE_FAILED_ATTEMPTS[key] = attempts
-        return len(attempts) >= max_attempts
-
-
-def _check_vote_rate_limit(key, window_seconds=300, max_attempts=5):
-    now = time.time()
-    with _VOTE_LOCK:
-        attempts = [t for t in _VOTE_FAILED_ATTEMPTS.get(key, []) if now - t < window_seconds]
-        _VOTE_FAILED_ATTEMPTS[key] = attempts
-        if len(attempts) >= max_attempts:
-            raise IdentityError("참여 코드 입력 시도 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.", 429, "TOO_MANY_ATTEMPTS")
-
-
-def _clear_vote_failed_attempts(key):
-    with _VOTE_LOCK:
-        _VOTE_FAILED_ATTEMPTS.pop(key, None)
 
 
 def _safe_id(value, label):

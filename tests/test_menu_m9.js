@@ -11,6 +11,14 @@ const root = path.resolve(__dirname, '..');
 const nl = text => text.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
 const read = file => nl(fs.readFileSync(path.join(root, file), 'utf8'));
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreen = read('학생용_프로그램/essay-problem.js');
+// openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 class Element {
@@ -99,6 +107,7 @@ function harness({ cloud = false, role = 'teacher', rooms = [OWNER], classId = '
   if (cloud) context.window.THINK_GROW_CLOUD = true;
   const run = source => vm.runInContext(source, context);
   run(essay.slice(0, essay.indexOf("$('login-form').onsubmit=")));
+  run(dashboard);
   const names = cloud ? ['essay-extra.js', 'essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js', 'essay-stage3.js', 'essay-stage4.js'] : ['essay-foundation.js'];
   for (const name of names) {
     let source = fs.readFileSync(path.join(root, '학생용_프로그램', name), 'utf8');
@@ -134,9 +143,9 @@ test('1. no 수업 운영 기록 in 우리 반, no foundation in the render tabl
   const raw = vm.runInContext('teacherNavGroups().find(group => group.id === "class").items.map(item => item.view || item.label)', context);
   assert.deepEqual(Array.from(raw), ['classes']);
   assert.deepEqual(Array.from(vm.runInContext('TEACHER_NAV_LAYOUT.class', context)), ['classes', 'u:seating', 'u:guardian-sharing', 'u:attendance', 'u:wellbeing', 'u:points', 'u:class-showcase']);
-  assert.ok(!/foundation:/.test(essay), 'no foundation entry in the render table or the screen names');
-  assert.ok(!essay.includes('수업 운영 기록'));
-  assert.ok(!essay.includes('foundationView'));
+  assert.ok(!/foundation:/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen), 'no foundation entry in the render table or the screen names');
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen).includes('수업 운영 기록'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen).includes('foundationView'));
   const cloudBackup = read('cloud/site/cloud-backup-ui.js');
   assert.ok(!cloudBackup.includes('수업 운영 기록에서'));
   assert.ok(cloudBackup.includes('수업별 상태는 오늘 화면의 \\\'수업 열고 마치기\\\'에서 확인할 수 있습니다.'));
@@ -377,7 +386,7 @@ test('5b. an id with odd characters is not passed on, and the value is cleared e
 test('6. the 오늘 screen starts no interval; the page-owned polling stays out', async () => {
   const { h } = await todayWithActivities({ activities: [live('a1', '활동', 'c1')] });
   assert.equal(h.intervals.length, 0);
-  const block = essay.slice(essay.indexOf('function showInquiryLiveBanners'), essay.indexOf('async function dashboard(parent) {'));
+  const block = essay.slice(essay.indexOf('function showInquiryLiveBanners'), essay.indexOf("// dashboard(parent), the teacher's first screen, lives in essay-dashboard.js"));
   assert.ok(!block.includes('setInterval'));
 });
 

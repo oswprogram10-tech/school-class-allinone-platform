@@ -155,62 +155,10 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             return True
 
         if unified and parts in (["api", "games", "overview"], ["api", "games", "close-all"]):
-            # Server overview (plan section 4, P4): only games this teacher may control.
-            visible = []
-            for key in listed_keys:
-                try:
-                    game_access.authorize(handler, runtime, key, control=True)
-                    visible.append(key)
-                except RuntimeErrorResponse:
-                    pass
-            supervisor = game_supervisor.SUPERVISOR or game_supervisor.GameSupervisor(runtime, close_game)
-            if parts[2] == "overview" and handler.command == "GET":
-                store = _results_store(runtime)
-                latest = (lambda key, class_id: store.latest(key, class_id)) if store else (lambda *_: None)
-                handler.json_response(200, supervisor.overview([runtime.status(key) for key in visible], latest))
-                return True
-            if parts[2] == "close-all" and handler.command == "POST":
-                _small_json(handler)
-                user = game_access.actor(handler)
-                closed = []
-                for key in visible:
-                    with runtime.locks[key]:
-                        data = runtime.status(key)
-                        scope = runtime.states[key]["scope"]
-                        # Static games are always "open" files: only a class-linked one has a lesson to end.
-                        active = bool(scope and data["running"]) if supervisor._static(key) else data["owned"]
-                        if not active:
-                            continue
-                        entry = {"id": key, "title": data["title"]}
-                        try:
-                            owner = bool(scope and user and user.get("id") == scope["teacher_id"])
-                            result = close_game(runtime, key, release=owner) if scope else runtime.stop(key)
-                            entry.update(ok=True, saved=(result.get("saved") or {}).get("rowCount") if scope else None)
-                        except RuntimeErrorResponse as error:
-                            entry.update(ok=False, error=str(error))
-                    closed.append(entry)
-                if any(entry["ok"] for entry in closed):
-                    append_message({"type": "CLASSROOM_GAME_UPDATE", "action": "all_stopped"})
-                handler.json_response(200, {"games": closed, "success": all(entry["ok"] for entry in closed)})
-                return True
-            raise RuntimeErrorResponse("지원하지 않는 요청 방식입니다.", 405)
+            return _games_overview(handler, runtime, append_message, parts, listed_keys)
 
         if unified and parts[2:3] == ["results"] and handler.command == "GET" and len(parts) in (3, 4):
-            # Saved results (plan 3.2): view-only, for teachers with access to that class.
-            store = _results_store(runtime)
-            if len(parts) == 3:
-                class_id = (parse_qs(urlsplit(handler.path).query).get("class_id") or [""])[0]
-                if not class_id:
-                    raise RuntimeErrorResponse("학급을 골라 주세요.", 400)
-                game_access.class_scope(handler, class_id)
-                handler.json_response(200, {"results": store.list(class_id) if store else []})
-                return True
-            record = store.get(parts[3]) if store else None
-            if not record:
-                raise RuntimeErrorResponse("저장된 결과를 찾을 수 없습니다.", 404)
-            game_access.class_scope(handler, record["classId"])
-            handler.json_response(200, record)
-            return True
+            return _games_saved_results(handler, runtime, parts)
 
         from . import game_installer
         trusted_keys =runtime.registry.trusted_keys if hasattr(runtime, "registry") and runtime.registry else None
@@ -221,70 +169,10 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             return True
 
         if unified and parts == ["api", "games", "inspect"] and handler.command == "POST":
-            length = int(handler.headers.get("Content-Length", "0"))
-            if not 0 < length <= game_installer.MAX_ZIP_BYTES:
-                raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
-            raw = handler.rfile.read(length)
-            content_type = handler.headers.get("Content-Type", "")
-            if "application/json" in content_type:
-                import base64
-                body = json.loads(raw.decode("utf-8"))
-                if "catalog_id" in body:
-                    item = next((c for c in game_installer.APPROVED_CATALOG if c["id"] == body["catalog_id"]), None)
-                    if not item:
-                        raise RuntimeErrorResponse("카탈로그 항목을 찾을 수 없습니다.", 404)
-                    buf = io.BytesIO()
-                    import zipfile
-                    with zipfile.ZipFile(buf, "w") as zf:
-                        for fn, fc in item["package_files"].items():
-                            zf.writestr(fn, fc)
-                    source_bytes = buf.getvalue()
-                elif "package_base64" in body:
-                    source_bytes = base64.b64decode(body["package_base64"])
-                else:
-                    raise RuntimeErrorResponse("올바른 패키지 데이터 또는 catalog_id가 필요합니다.", 400)
-            else:
-                source_bytes = raw
-            report = game_installer.inspect_package(source_bytes, trusted_keys=trusted_keys)
-            handler.json_response(200, report)
-            return True
+            return _games_inspect(handler, game_installer, trusted_keys)
 
         if unified and parts == ["api", "games", "install"] and handler.command == "POST":
-            length = int(handler.headers.get("Content-Length", "0"))
-            if not 0 < length <= game_installer.MAX_ZIP_BYTES:
-                raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
-            raw = handler.rfile.read(length)
-            import base64
-            body = json.loads(raw.decode("utf-8"))
-            user = game_access.actor(handler)
-            is_operator = bool(handler.local_teacher() or (user and user.get("role") == "admin"))
-            if "catalog_id" in body:
-                result = game_installer.install_from_catalog(
-                    body["catalog_id"],
-                    project_root=runtime.root,
-                    installed_dir=runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None,
-                    runtime=runtime,
-                )
-            elif "package_base64" in body:
-                source_bytes = base64.b64decode(body["package_base64"])
-                inspection = game_installer.inspect_package(source_bytes, trusted_keys=trusted_keys)
-                if inspection.get("requires_operator_approval") and not is_operator:
-                    raise RuntimeErrorResponse("미서명 또는 비인가 서버형 모듈은 일반 교사가 설치할 수 없습니다. 시스템 운영자 승인이 필요합니다.", 403)
-                if not inspection["valid"]:
-                    raise RuntimeErrorResponse(inspection["reasons"][0] if inspection["reasons"] else "패키지 검사 실패", 400)
-                result = game_installer.install_module(
-                    source_bytes,
-                    project_root=runtime.root,
-                    installed_dir=runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None,
-                    trusted_keys=trusted_keys,
-                    is_operator=is_operator,
-                    runtime=runtime,
-                )
-            else:
-                raise RuntimeErrorResponse("catalog_id 또는 package_base64 데이터가 필요합니다.", 400)
-            append_message({"type": "CLASSROOM_GAME_UPDATE", "action": result["module_id"] + "_installed"})
-            handler.json_response(200, result)
-            return True
+            return _games_install(handler, runtime, append_message, game_installer, trusted_keys)
 
         if unified and len(parts) == 4:
             key, action = parts[2:]
@@ -317,25 +205,7 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             return True
 
         if action == "uninstall" and handler.command == "POST":
-            length = int(handler.headers.get("Content-Length", "0"))
-            payload = json.loads(handler.rfile.read(length).decode("utf-8") or "{}") if length else {}
-            keep_data = payload.get("keep_data", True)
-            installed_dir = runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None
-            with runtime.locks[key]:
-                scope = runtime.states[key].get('scope')
-                owner = game_access.actor(handler)
-                if scope and (not owner or owner.get('role') != 'teacher' or owner.get('id') != scope['teacher_id']):
-                    raise RuntimeErrorResponse('담당 교사만 연결된 모듈을 제거할 수 있습니다.', 403)
-                try:
-                    res = game_installer.uninstall_module(
-                        key, project_root=runtime.root, installed_dir=installed_dir,
-                        runtime=runtime, keep_data=keep_data,
-                    )
-                    append_message({"type": "CLASSROOM_GAME_UPDATE", "action": key + "_uninstalled"})
-                    handler.json_response(200, res)
-                except ValueError as val_err:
-                    raise RuntimeErrorResponse(str(val_err), 400)
-            return True
+            return _game_uninstall(handler, runtime, append_message, key, game_installer)
         with runtime.locks[key]:
             if action == 'release' and runtime.states[key]['scope']:
                 user = game_access.actor(handler)
@@ -404,34 +274,194 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                 data["success"] = True
             else:
                 raise RuntimeErrorResponse("지원하지 않는 요청 방식입니다.", 405)
-        if legacy:
-            spec = GAMES.get(key)
-            if spec:
-                data.update(ip=public_host,
-                    teacherUrl=f"{runtime.protocol()}://localhost:{main_port}{data['teacherPath']}",
-                    studentUrl=f"{runtime.protocol()}://{public_host}:{main_port}{data['studentPath']}",
-                    legacyStudentUrl=f"{runtime.protocol()}://{public_host}:{spec.port}{spec.student}")
-                if key == "pico":
-                    data["studioUrl"] = f"{runtime.protocol()}://localhost:{main_port}/play/pico/studio"
-            else:
-                desc = runtime.registry.get(key) if hasattr(runtime, 'registry') else None
-                teacher_url = f"{runtime.protocol()}://localhost:{main_port}{data['teacherPath']}" if data.get('teacherPath') else None
-                student_url = f"{runtime.protocol()}://{public_host}:{main_port}{data['studentPath']}" if data.get('studentPath') else None
-                legacy_url = f"{runtime.protocol()}://{public_host}:{desc.port}{desc.student}" if (desc and desc.port) else None
-                data.update(ip=public_host,
-                    teacherUrl=teacher_url,
-                    studentUrl=student_url,
-                    legacyStudentUrl=legacy_url)
-                if desc and desc.studio:
-                    data["studioUrl"] = f"{runtime.protocol()}://localhost:{main_port}{data['studioPath']}"
-            # Public compatibility status does not disclose process/log/owner details.
-            if not game_access.is_teacher(handler):
-                for field in ("pid", "events", "scope", "metrics"):
-                    data.pop(field, None)
+        _legacy_status_urls(handler, runtime, public_host, main_port, legacy, key, data)
         handler.json_response(200, data)
     except RuntimeErrorResponse as error:
         handler.json_response(error.status, {"success": False, "error": str(error)})
     except (ValueError, UnicodeError):
         handler.json_response(400, {"success": False, "error": "올바른 JSON 요청이 필요합니다."})
     return True
+
+
+def _games_overview(handler, runtime, append_message, parts, listed_keys):
+    """Answers the server overview and close-all addresses."""
+    # Server overview (plan section 4, P4): only games this teacher may control.
+    visible = []
+    for key in listed_keys:
+        try:
+            game_access.authorize(handler, runtime, key, control=True)
+            visible.append(key)
+        except RuntimeErrorResponse:
+            pass
+    supervisor = game_supervisor.SUPERVISOR or game_supervisor.GameSupervisor(runtime, close_game)
+    if parts[2] == "overview" and handler.command == "GET":
+        store = _results_store(runtime)
+        latest = (lambda key, class_id: store.latest(key, class_id)) if store else (lambda *_: None)
+        handler.json_response(200, supervisor.overview([runtime.status(key) for key in visible], latest))
+        return True
+    if parts[2] == "close-all" and handler.command == "POST":
+        _small_json(handler)
+        user = game_access.actor(handler)
+        closed = []
+        for key in visible:
+            with runtime.locks[key]:
+                data = runtime.status(key)
+                scope = runtime.states[key]["scope"]
+                # Static games are always "open" files: only a class-linked one has a lesson to end.
+                active = bool(scope and data["running"]) if supervisor._static(key) else data["owned"]
+                if not active:
+                    continue
+                entry = {"id": key, "title": data["title"]}
+                try:
+                    owner = bool(scope and user and user.get("id") == scope["teacher_id"])
+                    result = close_game(runtime, key, release=owner) if scope else runtime.stop(key)
+                    entry.update(ok=True, saved=(result.get("saved") or {}).get("rowCount") if scope else None)
+                except RuntimeErrorResponse as error:
+                    entry.update(ok=False, error=str(error))
+            closed.append(entry)
+        if any(entry["ok"] for entry in closed):
+            append_message({"type": "CLASSROOM_GAME_UPDATE", "action": "all_stopped"})
+        handler.json_response(200, {"games": closed, "success": all(entry["ok"] for entry in closed)})
+        return True
+    raise RuntimeErrorResponse("지원하지 않는 요청 방식입니다.", 405)
+
+
+def _games_saved_results(handler, runtime, parts):
+    """Answers the saved-results list and single-result addresses."""
+    # Saved results (plan 3.2): view-only, for teachers with access to that class.
+    store = _results_store(runtime)
+    if len(parts) == 3:
+        class_id = (parse_qs(urlsplit(handler.path).query).get("class_id") or [""])[0]
+        if not class_id:
+            raise RuntimeErrorResponse("학급을 골라 주세요.", 400)
+        game_access.class_scope(handler, class_id)
+        handler.json_response(200, {"results": store.list(class_id) if store else []})
+        return True
+    record = store.get(parts[3]) if store else None
+    if not record:
+        raise RuntimeErrorResponse("저장된 결과를 찾을 수 없습니다.", 404)
+    game_access.class_scope(handler, record["classId"])
+    handler.json_response(200, record)
+    return True
+
+
+def _games_inspect(handler, game_installer, trusted_keys):
+    """Answers the package inspection address."""
+    length = int(handler.headers.get("Content-Length", "0"))
+    if not 0 < length <= game_installer.MAX_ZIP_BYTES:
+        raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
+    raw = handler.rfile.read(length)
+    content_type = handler.headers.get("Content-Type", "")
+    if "application/json" in content_type:
+        import base64
+        body = json.loads(raw.decode("utf-8"))
+        if "catalog_id" in body:
+            item = next((c for c in game_installer.APPROVED_CATALOG if c["id"] == body["catalog_id"]), None)
+            if not item:
+                raise RuntimeErrorResponse("카탈로그 항목을 찾을 수 없습니다.", 404)
+            buf = io.BytesIO()
+            import zipfile
+            with zipfile.ZipFile(buf, "w") as zf:
+                for fn, fc in item["package_files"].items():
+                    zf.writestr(fn, fc)
+            source_bytes = buf.getvalue()
+        elif "package_base64" in body:
+            source_bytes = base64.b64decode(body["package_base64"])
+        else:
+            raise RuntimeErrorResponse("올바른 패키지 데이터 또는 catalog_id가 필요합니다.", 400)
+    else:
+        source_bytes = raw
+    report = game_installer.inspect_package(source_bytes, trusted_keys=trusted_keys)
+    handler.json_response(200, report)
+    return True
+
+
+def _games_install(handler, runtime, append_message, game_installer, trusted_keys):
+    """Answers the module install address."""
+    length = int(handler.headers.get("Content-Length", "0"))
+    if not 0 < length <= game_installer.MAX_ZIP_BYTES:
+        raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
+    raw = handler.rfile.read(length)
+    import base64
+    body = json.loads(raw.decode("utf-8"))
+    user = game_access.actor(handler)
+    is_operator = bool(handler.local_teacher() or (user and user.get("role") == "admin"))
+    if "catalog_id" in body:
+        result = game_installer.install_from_catalog(
+            body["catalog_id"],
+            project_root=runtime.root,
+            installed_dir=runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None,
+            runtime=runtime,
+        )
+    elif "package_base64" in body:
+        source_bytes = base64.b64decode(body["package_base64"])
+        inspection = game_installer.inspect_package(source_bytes, trusted_keys=trusted_keys)
+        if inspection.get("requires_operator_approval") and not is_operator:
+            raise RuntimeErrorResponse("미서명 또는 비인가 서버형 모듈은 일반 교사가 설치할 수 없습니다. 시스템 운영자 승인이 필요합니다.", 403)
+        if not inspection["valid"]:
+            raise RuntimeErrorResponse(inspection["reasons"][0] if inspection["reasons"] else "패키지 검사 실패", 400)
+        result = game_installer.install_module(
+            source_bytes,
+            project_root=runtime.root,
+            installed_dir=runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None,
+            trusted_keys=trusted_keys,
+            is_operator=is_operator,
+            runtime=runtime,
+        )
+    else:
+        raise RuntimeErrorResponse("catalog_id 또는 package_base64 데이터가 필요합니다.", 400)
+    append_message({"type": "CLASSROOM_GAME_UPDATE", "action": result["module_id"] + "_installed"})
+    handler.json_response(200, result)
+    return True
+
+
+def _game_uninstall(handler, runtime, append_message, key, game_installer):
+    """Answers the uninstall action of one game."""
+    length = int(handler.headers.get("Content-Length", "0"))
+    payload = json.loads(handler.rfile.read(length).decode("utf-8") or "{}") if length else {}
+    keep_data = payload.get("keep_data", True)
+    installed_dir = runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None
+    with runtime.locks[key]:
+        scope = runtime.states[key].get('scope')
+        owner = game_access.actor(handler)
+        if scope and (not owner or owner.get('role') != 'teacher' or owner.get('id') != scope['teacher_id']):
+            raise RuntimeErrorResponse('담당 교사만 연결된 모듈을 제거할 수 있습니다.', 403)
+        try:
+            res = game_installer.uninstall_module(
+                key, project_root=runtime.root, installed_dir=installed_dir,
+                runtime=runtime, keep_data=keep_data,
+            )
+            append_message({"type": "CLASSROOM_GAME_UPDATE", "action": key + "_uninstalled"})
+            handler.json_response(200, res)
+        except ValueError as val_err:
+            raise RuntimeErrorResponse(str(val_err), 400)
+    return True
+
+
+def _legacy_status_urls(handler, runtime, public_host, main_port, legacy, key, data):
+    """Adds the legacy address values to a reply."""
+    if legacy:
+        spec = GAMES.get(key)
+        if spec:
+            data.update(ip=public_host,
+                teacherUrl=f"{runtime.protocol()}://localhost:{main_port}{data['teacherPath']}",
+                studentUrl=f"{runtime.protocol()}://{public_host}:{main_port}{data['studentPath']}",
+                legacyStudentUrl=f"{runtime.protocol()}://{public_host}:{spec.port}{spec.student}")
+            if key == "pico":
+                data["studioUrl"] = f"{runtime.protocol()}://localhost:{main_port}/play/pico/studio"
+        else:
+            desc = runtime.registry.get(key) if hasattr(runtime, 'registry') else None
+            teacher_url = f"{runtime.protocol()}://localhost:{main_port}{data['teacherPath']}" if data.get('teacherPath') else None
+            student_url = f"{runtime.protocol()}://{public_host}:{main_port}{data['studentPath']}" if data.get('studentPath') else None
+            legacy_url = f"{runtime.protocol()}://{public_host}:{desc.port}{desc.student}" if (desc and desc.port) else None
+            data.update(ip=public_host,
+                teacherUrl=teacher_url,
+                studentUrl=student_url,
+                legacyStudentUrl=legacy_url)
+            if desc and desc.studio:
+                data["studioUrl"] = f"{runtime.protocol()}://localhost:{main_port}{data['studioPath']}"
+        # Public compatibility status does not disclose process/log/owner details.
+        if not game_access.is_teacher(handler):
+            for field in ("pid", "events", "scope", "metrics"):
+                data.pop(field, None)
 

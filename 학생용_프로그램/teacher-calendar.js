@@ -14,6 +14,10 @@
   function addDays(date, count) { return new Date(date.getFullYear(), date.getMonth(), date.getDate() + count); }
   function diffDays(from, to) { return Math.round((dayStart(to).getTime() - dayStart(from).getTime()) / DAY_MS); }
   function dayKey(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
+  function dateOfKey(key) {
+    const match = /^(\d+)-(\d+)-(\d+)$/.exec(String(key));
+    return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+  }
   function timeOf(date) { return pad(date.getHours()) + ':' + pad(date.getMinutes()); }
   function dayLabel(date) { return (date.getMonth() + 1) + '월 ' + date.getDate() + '일'; }
 
@@ -286,10 +290,6 @@
       target.setAttribute('tabindex', '0');
       if (focus) target.focus();
     }
-    function dateOfKey(key) {
-      const match = /^(\d+)-(\d+)-(\d+)$/.exec(String(key));
-      return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
-    }
     // Moves the roving focus; a day outside the shown month hands over to onMoveMonth.
     function go(date) {
       if (date.getMonth() === month && date.getFullYear() === year) setRoving(dayKey(date), true);
@@ -521,10 +521,6 @@
     const useFragment = typeof document !== 'undefined' && document && typeof document.createDocumentFragment === 'function';
     const fragment = useFragment ? document.createDocumentFragment() : null;
 
-    function dateOfKey(key) {
-      const match = /^(\d+)-(\d+)-(\d+)$/.exec(String(key));
-      return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
-    }
     function monthIndexOf(key) { return String(key).slice(0, 7); }
     function setRoving(key, focus) {
       const month = monthIndexOf(key);
