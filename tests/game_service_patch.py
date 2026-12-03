@@ -17,6 +17,7 @@ GAME_SERVICE_MODULES = (
     "cloud.game_service_sdk",
     "cloud.game_service_packages",
     "cloud.game_service_shares",
+    "cloud.game_service_submissions",
 )
 
 
