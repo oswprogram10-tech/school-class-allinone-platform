@@ -36,6 +36,7 @@ from urllib.parse import urlsplit
 from .identity import IdentityError
 from .learning_common import safe_id as _safe_id, text as _text
 from .school_admin import require_school_admin
+from . import core_store
 
 
 SCHOOL_HOSTS = "schoolExternalHosts"
@@ -174,7 +175,7 @@ class ExternalLinkService:
 
     # ------------------------------------------------------------------ helpers
     def _audit(self, actor_id, action, target_type, target_id, details):
-        collection = self.db.collection("auditLogs")
+        collection = core_store.audit_log_collection(self.db)
         reference = collection.document(uuid.uuid4().hex)
         reference.set({
             "actor_id": actor_id,

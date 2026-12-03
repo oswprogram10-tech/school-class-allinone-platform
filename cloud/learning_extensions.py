@@ -59,6 +59,7 @@ from .learning_ext_help import HelpRequestsMixin
 from .class_point_store import ClassPointStoreService
 from .seating_chart import SeatingChartService
 from .wellbeing import WellbeingService
+from . import core_store
 try:
     from .adaptive_diagnostics import AdaptiveDiagnosticsService
 except ImportError:
@@ -932,7 +933,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
     def _create_audit(self, actor_id, action, target_type, target_id, details=None):
         aid = uuid.uuid4().hex
         now = datetime.now(timezone.utc)
-        self.db.collection("auditLogs").document(aid).set({
+        core_store.audit_log_doc(self.db, aid).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,
@@ -1201,7 +1202,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 if not legacy:
                     doc.update(trail)
             t.set(grant_ref, doc)
-            t.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            t.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"],
                 "action": audit_action,
                 "target_type": "class",
@@ -1285,7 +1286,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 "responded_at": now,
                 "revision": new_rev,
             })
-            t.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            t.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id,
                 "action": "class_grant_accept" if accept else "class_grant_decline",
                 "target_type": "class",
@@ -1380,7 +1381,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 tx.create(links.document(_digest(token)), {
                     "class_id": class_id, "owner_id": actor["id"], "active": True, "created_at": now})
             tx.update(class_ref, {"signin_link_token": token})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "class_signin_link_" + op, "target_type": "class",
                 "target_id": class_id, "details": {}, "created_at": now})
 
@@ -1444,7 +1445,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 "closed_at": None, "backup_state": "pending",
             })
             tx.update(class_ref, {"active_lesson_id": lesson_id})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "lesson_open", "target_type": "class",
                 "target_id": class_id, "details": {"lesson_id": lesson_id, "cards": len(cards)}, "created_at": now,
             })
@@ -1500,7 +1501,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 tx.update(class_ref, {"active_lesson_id": None})
             for snap in tokens:
                 tx.update(snap.reference, {"consumed": True, "consumed_at": now})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "lesson_close", "target_type": "class",
                 "target_id": class_id, "details": {"lesson_id": lesson_id}, "created_at": now,
             })
@@ -1657,7 +1658,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 if l_doc.get("active") is True:
                     batch.update(l_snap.reference, {"active": False, "closed_at": now})
 
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": f"class_{new_status}",
             "target_type": "class",
@@ -1670,7 +1671,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
 
     def get_audit_logs(self, actor):
         teacher_id = self._teacher(actor)
-        stream = self.db.collection("auditLogs").where("actor_id", "==", teacher_id).stream()
+        stream = core_store.audit_log_collection(self.db).where("actor_id", "==", teacher_id).stream()
         logs = []
         for snap in stream:
             doc = snap.to_dict() or {}
@@ -1694,7 +1695,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         now = datetime.now(timezone.utc)
         batch = self.db.batch()
         batch.update(lib_ref, {"archived": True, "active": False, "updated_at": now})
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": "library_archive",
             "target_type": "library",
@@ -1936,7 +1937,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
                 "owner_id": teacher_id, "request_id": request_id,
                 "fingerprint": current_fp, "result": result, "created_at": now,
             })
-            t.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            t.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "common_feedback",
                 "target_type": "assignment", "target_id": assignment_id,
                 "details": result, "created_at": now,
@@ -3510,7 +3511,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
             if not first_aid:
                 first_aid = aid
 
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": "remedial_task_assign",
             "target_type": "assignment",
@@ -3625,7 +3626,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin, WorksheetAnnota
         batch = self.db.batch()
         batch.set(self.db.collection("problems").document(prob_id), problem_doc)
         batch.set(self.db.collection("assignments").document(assignment_id), assignment_doc)
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": "game_reflection_assign",
             "target_type": "assignment",

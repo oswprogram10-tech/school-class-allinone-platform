@@ -22,6 +22,7 @@ from .evaluation_media import EvaluationMediaMixin
 from .evaluation_ocr import EvaluationOCRMixin
 from .evaluation_growth import EvaluationGrowthMixin
 from .evaluation_retention_logic import retention_deletion_preview_hash
+from . import core_store
 
 
 def _is_before_retention_cutoff(value, cutoff_iso):
@@ -623,7 +624,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "created_at": now,
         }
         self.db.collection("localEvidenceRecords").document(eid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "register_evidence", "target_type": "local_evidence",
             "target_id": eid, "details": {"title": title, "is_shared": is_shared}, "created_at": now
         })
@@ -640,7 +641,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
 
         now = datetime.now(timezone.utc)
         doc_ref.update({"status": "revoked", "revoked_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "revoke_evidence", "target_type": "local_evidence",
             "target_id": evidence_id, "created_at": now
         })
@@ -730,7 +731,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "updated_at": now,
         }
         self.db.collection("retentionPolicies").document(class_id).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "save_retention_policy", "target_type": "retention_policy",
             "target_id": class_id, "details": {"status": status, "approver_1": teacher_id, "approver_2": app2_id, "external_ai_approved": external_ai_approved},
             "created_at": now
@@ -773,7 +774,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "approved_at": now,
             "updated_at": now,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "confirm_retention_policy", "target_type": "retention_policy",
             "target_id": class_id, "details": {"status": "approved"}, "created_at": now
         })
@@ -1324,7 +1325,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 batch.delete(self.db.collection(collection).document(row["id"]))
         pending_doc = dict(operation_doc, status="pending_storage_cleanup", storage_cleanup_started_at=now)
         batch.set(operation_ref, pending_doc)
-        batch.set(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.set(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": "retention_deletion_started",
             "target_type": "class",

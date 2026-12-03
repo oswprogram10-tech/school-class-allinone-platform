@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 
 DEFAULT_PEER_ALIASES = [
@@ -156,7 +157,7 @@ class PeerReviewMixin:
                 "created_at": now,
             })
         tx.update(a_snap.reference, {"peer_pair_revision": assignment.get("peer_pair_revision", 0) + 1})
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": "peer_pairs_assigned",
             "target_type": "assignment",
@@ -256,7 +257,7 @@ class PeerReviewMixin:
             "created_at": now,
             "updated_at": now,
         })
-        tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": student_id, "action": "peer_review_submit", "target_type": "peer_review",
             "target_id": review_id, "details": {"assignment_id": pair.get("assignment_id")}, "created_at": now,
         })
@@ -331,7 +332,7 @@ class PeerReviewMixin:
             update_doc["is_exemplary"] = False
             new_status = review.get("status")
         tx.update(review_ref, update_doc)
-        tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id, "action": "peer_review_moderate", "target_type": "peer_review",
             "target_id": review_id, "details": {"action": action}, "created_at": now,
         })
@@ -395,7 +396,7 @@ class PeerReviewMixin:
         self._peer_review_pair(review, tx=tx)
         now = datetime.now(timezone.utc)
         tx.update(review_ref, {"status": "reported", "report_reason": reason, "updated_at": now})
-        tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": student_id, "action": "peer_review_report", "target_type": "peer_review",
             "target_id": review_id, "details": {"reason": reason}, "created_at": now,
         })

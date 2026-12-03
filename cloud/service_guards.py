@@ -8,6 +8,7 @@ from typing import Any, Dict, Optional
 
 from .identity import IdentityError
 from .learning_common import safe_id as _safe_id
+from . import core_store
 
 
 def _now():
@@ -18,7 +19,7 @@ class ServiceAuditMixin:
     """Audit-log writer shared by the services (needs self.db)."""
 
     def _audit(self, actor_id: str, action: str, target_type: str, target_id: str, details: Optional[Dict[str, Any]] = None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,

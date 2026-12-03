@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 
 from .identity import IdentityError, grant_is_active
 from .evaluation_common import _text
+from . import core_store
 
 MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024
 MAX_MEDIA_FILE_BYTES = 5 * 1024 * 1024
@@ -191,7 +192,7 @@ class EvaluationMediaMixin:
         })
         p_ref.update({"attachments": updated_list, "updated_at": now})
 
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "attachment_add", "target_type": "problem",
             "target_id": problem_id, "details": {"attachment_id": key}, "created_at": now
         })
@@ -321,7 +322,7 @@ class EvaluationMediaMixin:
         }
         self.db.collection("answerMedia").document(media_id).set(doc)
 
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id, "action": "media_upload", "target_type": "media",
             "target_id": media_id, "details": {"assignment_id": assignment_id, "media_type": media_type, "byte_size": byte_size},
             "created_at": now

@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from .attendance import (ATTENDANCE_STATUSES, DISCLAIMER as ATTENDANCE_DISCLAIMER, KST,
                          AttendanceService, _record_id, today_kst)
 from .identity import IdentityError
+from . import core_store
 
 
 NOTICE_KINDS = {"absent": "결석", "late": "지각", "early_leave": "조퇴"}
@@ -418,7 +419,7 @@ class GuardianSchoolLifeService:
         now = _now()
         record_ref = self.db.collection("attendanceRecords").document(_record_id(class_id, day_text, student_id))
         change_ref = self.db.collection("attendanceChanges").document(uuid.uuid4().hex)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         outcome = {}
 
         @self.identity._transactional

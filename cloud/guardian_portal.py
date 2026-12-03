@@ -6,6 +6,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError, _email_key, _timestamp
+from . import core_store
 
 
 EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
@@ -172,7 +173,7 @@ class GuardianPortalService:
                 tx.create(link_ref, link_doc)
             tx.update(invite_ref, {"status": "redeemed", "redeemed_at": created_at,
                                    "redeemed_by": uid})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "guardian_link_requested",
                 "target_type": "guardian_link", "target_id": link_ref.id,
                 "details": {"class_id": class_id, "student_id": student_id},
@@ -322,7 +323,7 @@ class GuardianPortalService:
             else:
                 tx.create(link_ref, link_doc)
             tx.update(invite_ref, {"status": "redeemed", "redeemed_at": now, "redeemed_by": guardian["id"]})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "guardian_link_requested", "target_type": "guardian_link",
                 "target_id": link_ref.id, "details": {"class_id": class_id, "student_id": student_id},
                 "created_at": now,
@@ -371,7 +372,7 @@ class GuardianPortalService:
             "teacher_id": teacher_id, "email_hash": _email_key(email),
             "status": "issued", "created_at": now, "expires_at": expires,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_invite_created", "target_type": "student",
             "target_id": student_id, "details": {"class_id": class_id, "invite_id": invite_ref.id},
             "created_at": now,
@@ -435,7 +436,7 @@ class GuardianPortalService:
         class_ref = self.db.collection("classes").document(class_id)
         student_ref = self.db.collection("students").document(student_id)
         membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
 
         @self.identity._transactional
         def decide(tx):
@@ -533,7 +534,7 @@ class GuardianPortalService:
             "created_at": now, "updated_at": now,
         }
         self.db.collection("guardianReports").document(report_id).create(report)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_report_published", "target_type": "guardian_report",
             "target_id": report_id, "details": {"class_id": class_id, "student_id": student_id,
                                                   "selected_record_count": len(selected)},
@@ -580,7 +581,7 @@ class GuardianPortalService:
             raise IdentityError("학급 담당 교사만 공유를 취소할 수 있습니다.", 403, "ROSTER_OWNER_REQUIRED")
         now = _now()
         ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_report_revoked", "target_type": "guardian_report",
             "target_id": report_id, "details": {"class_id": class_id, "student_id": report.get("student_id")},
             "created_at": now,
@@ -630,7 +631,7 @@ class GuardianPortalService:
             "summary": summary, "status": "published",
             "created_at": now, "updated_at": now,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_wellbeing_summary_published",
             "target_type": "guardian_wellbeing_summary", "target_id": summary_id,
             "details": {"class_id": class_id, "student_id": student_id,
@@ -685,7 +686,7 @@ class GuardianPortalService:
                                 403, "ROSTER_OWNER_REQUIRED")
         now = _now()
         ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_wellbeing_summary_revoked",
             "target_type": "guardian_wellbeing_summary", "target_id": summary_id,
             "details": {"class_id": class_id, "student_id": row.get("student_id")},

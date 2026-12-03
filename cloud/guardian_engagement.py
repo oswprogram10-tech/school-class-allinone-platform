@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 from .evaluation_ai import TRANSLATION_LANGUAGES
 from .identity import IdentityError, _timestamp
+from . import core_store
 
 
 SAFE_ID_RE_TEXT = "보호자 연결"
@@ -313,7 +314,7 @@ class GuardianEngagementService:
         }
         message_ref = self.db.collection("guardianMessages").document(message_id)
         link_ref = self.db.collection("guardianLinks").document(link["id"])
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         draft_ref = (self.db.collection("guardianTranslationDrafts")
                      .document(translation["draft_id"])) if translation else None
         if translation:
@@ -533,7 +534,7 @@ class GuardianEngagementService:
         now = _now()
         draft_ref = self.db.collection("guardianTranslationDrafts").document(draft_id)
         message_ref = self.db.collection("guardianMessages").document(message["id"])
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         saved = {}
 
         @self.identity._transactional
@@ -666,7 +667,7 @@ class GuardianEngagementService:
                       "targets": targets, "created_at": (current_row or {}).get("created_at", now),
                       "updated_at": now}
         version_ref = self.db.collection("guardianNoticeVersions").document(version_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -707,7 +708,7 @@ class GuardianEngagementService:
         self._teacher_class(actor, notice.get("class_id"), "publish")
         now = _now()
         ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_notice_revoked", "target_type": "guardian_notice",
             "target_id": notice_id, "details": {"class_id": notice.get("class_id")}, "created_at": now,
         })
@@ -880,7 +881,7 @@ class GuardianEngagementService:
         message = _text(message, "회신 내용", NOTICE_REPLY_MAX, required=False)
         state_id = _state_id(notice["id"], link["id"], expected)
         reply_ref = self.db.collection("guardianNoticeReplies").document(state_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         now = _now()
         saved = {}
 

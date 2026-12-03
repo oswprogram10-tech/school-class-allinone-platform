@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from .identity import IdentityError
 from .evaluation_common import _text
+from . import core_store
 
 
 def canonical(value):
@@ -203,7 +204,7 @@ class CurriculumDataService:
             tx.create(release_ref, release_doc)
             for standard in standards_docs:
                 tx.create(self.db.collection('curriculumStandards').document(standard['id']), standard)
-            tx.create(self.db.collection('auditLogs').document(audit_id), audit_doc)
+            tx.create(core_store.audit_log_doc(self.db, audit_id), audit_doc)
             return True
 
         try:
@@ -234,7 +235,7 @@ class CurriculumDataService:
         now = datetime.now(timezone.utc)
         archived_val = payload['archived']
 
-        audit_ref = self.db.collection('auditLogs').document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         audit_doc = {
             'actor_id': teacher_id,
             'action': 'curriculum_archive',

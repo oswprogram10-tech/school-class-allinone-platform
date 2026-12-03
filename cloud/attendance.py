@@ -9,6 +9,7 @@ import uuid
 from datetime import date, datetime, timedelta, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 KST = timezone(timedelta(hours=9))
@@ -175,7 +176,7 @@ class AttendanceService:
             normalized.append((student_id, status, revision))
 
         now = _now()
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         refs = {student_id: self.db.collection("attendanceRecords").document(
                     _record_id(class_id, day, student_id))
                 for student_id, _, _ in normalized}
