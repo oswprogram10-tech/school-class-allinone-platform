@@ -104,6 +104,10 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     browser=await chromium.launch(require('./browser_launch_options'));
     report.browserVersion=browser.version();
     const teacherContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'});
+    // Turn the optional 3D background off for this teacher, as the foundation and curriculum runners do. On a slow
+    // runner its WebGL frames take longer than about 200 ms, and Chromium then drops keyboard scrolling (Home) for
+    // good. The first-run teacher further down (setupContext) still loads the dashboard with the background on.
+    await teacherContext.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
     const teacher=await teacherContext.newPage();observe(teacher);await login(teacher,fixture.teacher,'teacher');
     await teacher.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
     await teacher.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
