@@ -202,3 +202,32 @@ test('student: the early answer is taken once even if refresh runs twice during 
   assert.equal(p.count('assignments'), 2, 'early answer once, then one fresh request');
   assert.deepEqual(p.list(), rows('fresh'));
 });
+
+test('student: a form login while the page-load session check is still pending does not use the earlier list', async () => {
+  const session = deferred();
+  const p = page('student', { session: () => session.promise, assignments: n => reply(200, rows(n === 1 ? 'previous-cookie' : 'new-login')) });
+  await noUnhandled(async () => {
+    p.load(); await settle();
+    assert.equal(p.count('assignments'), 1);
+    await vm.runInContext('acceptLogin(' + JSON.stringify({ id: 's2', role: 'student', name: '합성 학생 2' }) + ',null)', p.context);
+    assert.equal(p.count('assignments'), 2, 'asked anew for the account that just logged in');
+    assert.deepEqual(p.list(), rows('new-login'));
+    session.resolve(reply(401, { error: 'login' }));
+  });
+});
+
+test('student: the early assignments request answers 401 after the session succeeded: handled once, not asked twice', async () => {
+  const early = deferred(), offlineKey = deferred();
+  const p = page('student', {
+    session: () => reply(200, student),
+    assignments: n => n === 1 ? early.promise : reply(200, rows('second')),
+    'offline-key': () => offlineKey.promise
+  });
+  await noUnhandled(async () => {
+    p.load(); await settle();
+    early.resolve(reply(401, { error: '다시 로그인해 주세요.' })); await settle();
+    assert.equal(p.count('assignments'), 1, 'the single 401 is final, as with the one request before');
+    assert.equal(p.elements.auth.hidden, false, 'login view shown');
+    assert.equal(vm.runInContext('resumeSession', p.context), true);
+  });
+});

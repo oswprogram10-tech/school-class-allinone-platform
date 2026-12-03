@@ -1911,6 +1911,8 @@ async function refresh() {
     const early=bootAssignments; bootAssignments=null;
     const got=early?await early:null;
     if(got&&!got.error) { assignments = withProblemTitles(got.rows); return; }
+    // api() already handled that failure as "signed out" (login screen shown), as the one request did before.
+    if(got&&got.error.noticeShown) throw got.error;
     assignments = withProblemTitles(await api('assignments')); return;
   }
   // The three lists do not depend on each other: ask together, assign only once all three answered.
@@ -3373,6 +3375,7 @@ function safeLoginNext(value){
   return /^\/marketplace\.html([?#].*)?$/.test(value)||/^\/api\/oidc\/authorize\?[^#]*$/.test(value)?value:null;
 }
 async function acceptLogin(authenticated,begun){
+  bootAssignments=null; // a list asked for before this login may belong to whoever was signed in then
   if(resumeSession&&user&&user.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}
   user=authenticated;notice();
   if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');const safeNext=safeLoginNext(nextParam);if(safeNext){location.assign(safeNext);return;}}
