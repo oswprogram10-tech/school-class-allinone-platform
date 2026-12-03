@@ -541,49 +541,14 @@ class BackupRestoreMixin:
             raise IdentityError("실제 자료 복구는 서비스 유지보수 모드에서만 가능합니다.", 409,
                                 "RESTORE_REQUIRES_MAINTENANCE")
 
-        run = self._load_completed_run(owner_id, run_id)
-        manifest = self._load_manifest(run)
-        verified = self._verify_manifest_objects(manifest, True)
-        if not verified["verified"]:
-            raise IdentityError("백업 무결성 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
-        if self._restore_limit_plan(manifest):
-            raise IdentityError("백업 자료가 현재 안전 복구 한도를 초과합니다.", 413, "RESTORE_LIMIT_EXCEEDED")
-        records = self._read_restore_records(manifest, run_id)
-        if not self._boundary_ok(manifest, records):
-            raise IdentityError("백업 소유 경계 또는 문서 참조가 올바르지 않습니다.", 503,
-                                "REHEARSAL_BOUNDARY_INVALID")
-        plan = self._active_restore_plan(owner_id, run, manifest, records)
-        if plan["plan_sha256"] != expected_plan:
-            raise IdentityError("미리보기 이후 자료가 달라졌습니다. 복구 미리보기를 다시 확인해 주세요.", 409,
-                                "RESTORE_PLAN_STALE")
-        if plan["blocked"]:
-            raise IdentityError("기존 자료 충돌 또는 복구 한도 때문에 안전하게 진행할 수 없습니다.", 409,
-                                "RESTORE_PLAN_BLOCKED")
+        run, manifest, records, plan = self._restore_load_checked_plan(owner_id, run_id, expected_plan)
         if (not plan["documents"]["missing"] and not plan["media"]["missing"]
                 and not plan["server_game_states"]["missing"]):
             return {"status": "nothing_missing", "run_id": run_id, "writes_performed": False,
                     "restored_documents": 0, "restored_media": 0, "restored_server_game_states": 0,
                     "plan_sha256": expected_plan}
 
-        operation_key = hashlib.sha256((owner_id + "|" + operation_id).encode("utf-8")).hexdigest()
-        lock_ref = self.db.collection(RESTORE_LOCK_COLLECTION).document(owner_id)
-        operation_ref = self.db.collection(RESTORE_OPERATION_COLLECTION).document(operation_key)
-        lock_data = {"owner_id": owner_id, "operation_id": operation_id, "run_id": run_id,
-                     "plan_sha256": expected_plan, "created_at": _now(), "status": "running"}
-        try:
-            lock_ref.create(lock_data)
-        except Exception as error:
-            raise IdentityError("이미 복구 작업 중이거나 이전 작업의 잠금이 남아 있습니다. 운영자 확인이 필요합니다.",
-                                409, "RESTORE_IN_PROGRESS") from error
-        try:
-            operation_ref.create({**lock_data, "counts": plan, "restored_documents": 0,
-                                  "restored_media": 0})
-        except Exception as error:
-            try:
-                lock_ref.delete()
-            except Exception:
-                pass
-            raise IdentityError("이 복구 확인 번호는 이미 사용되었습니다.", 409, "RESTORE_OPERATION_REPLAY") from error
+        lock_ref, operation_ref = self._restore_acquire_lock(owner_id, run_id, expected_plan, operation_id, plan)
 
         created_docs = []
         created_media = []
@@ -685,46 +650,7 @@ class BackupRestoreMixin:
                 # provider did not return its update time/generation. Keep the
                 # owner lock until an operator reconciles that exact operation.
                 rollback_ok = False
-            state_bucket = self._media_bucket()
-            for ident, update_time in reversed(state_tracker["docs"]):
-                try:
-                    if update_time is None:
-                        raise ValueError("missing document update_time")
-                    ref = self.db.collection("serverGameStates").document(ident)
-                    ref.delete(option=self.db.write_option(last_update_time=update_time))
-                    if ref.get().exists:
-                        raise ValueError("document rollback could not be verified")
-                except Exception:
-                    rollback_ok = False
-            for path, generation in reversed(state_tracker["objects"]):
-                try:
-                    blob = state_bucket.blob(path)
-                    if blob.exists():
-                        blob.delete(if_generation_match=generation)
-                    if blob.exists():
-                        raise ValueError("object rollback could not be verified")
-                except Exception:
-                    rollback_ok = False
-            for collection, ident, update_time in reversed(created_docs):
-                try:
-                    if update_time is None:
-                        raise ValueError("missing document update_time")
-                    ref = self.db.collection(collection).document(ident)
-                    ref.delete(option=self.db.write_option(last_update_time=update_time))
-                    if ref.get().exists:
-                        raise ValueError("document rollback could not be verified")
-                except Exception:
-                    rollback_ok = False
-            media_bucket = self._media_bucket()
-            for path, generation in reversed(created_media):
-                try:
-                    blob = media_bucket.blob(path)
-                    if blob.exists():
-                        blob.delete(if_generation_match=generation)
-                    if blob.exists():
-                        raise ValueError("media rollback could not be verified")
-                except Exception:
-                    rollback_ok = False
+            rollback_ok = self._restore_roll_back_created(created_docs, created_media, state_tracker, rollback_ok)
             try:
                 operation_ref.update({"status": "rolled_back" if rollback_ok else "rollback_failed",
                                       "completed_at": _now(), "error_code": getattr(error, "code", "RESTORE_FAILED"),
@@ -749,3 +675,92 @@ class BackupRestoreMixin:
                                     503, "RESTORE_ROLLBACK_REQUIRED") from error
             raise IdentityError("복구를 중단하고 이번 작업에서 추가한 자료를 되돌렸습니다.", 503,
                                 "RESTORE_ROLLED_BACK") from error
+
+    def _restore_load_checked_plan(self, owner_id, run_id, expected_plan):
+        """Load and verify the completed backup, then check its restore plan against the confirmed one."""
+        run = self._load_completed_run(owner_id, run_id)
+        manifest = self._load_manifest(run)
+        verified = self._verify_manifest_objects(manifest, True)
+        if not verified["verified"]:
+            raise IdentityError("백업 무결성 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
+        if self._restore_limit_plan(manifest):
+            raise IdentityError("백업 자료가 현재 안전 복구 한도를 초과합니다.", 413, "RESTORE_LIMIT_EXCEEDED")
+        records = self._read_restore_records(manifest, run_id)
+        if not self._boundary_ok(manifest, records):
+            raise IdentityError("백업 소유 경계 또는 문서 참조가 올바르지 않습니다.", 503,
+                                "REHEARSAL_BOUNDARY_INVALID")
+        plan = self._active_restore_plan(owner_id, run, manifest, records)
+        if plan["plan_sha256"] != expected_plan:
+            raise IdentityError("미리보기 이후 자료가 달라졌습니다. 복구 미리보기를 다시 확인해 주세요.", 409,
+                                "RESTORE_PLAN_STALE")
+        if plan["blocked"]:
+            raise IdentityError("기존 자료 충돌 또는 복구 한도 때문에 안전하게 진행할 수 없습니다.", 409,
+                                "RESTORE_PLAN_BLOCKED")
+        return run, manifest, records, plan
+
+    def _restore_acquire_lock(self, owner_id, run_id, expected_plan, operation_id, plan):
+        """Create the owner restore lock, then the single-use operation record (lock released if that fails)."""
+        operation_key = hashlib.sha256((owner_id + "|" + operation_id).encode("utf-8")).hexdigest()
+        lock_ref = self.db.collection(RESTORE_LOCK_COLLECTION).document(owner_id)
+        operation_ref = self.db.collection(RESTORE_OPERATION_COLLECTION).document(operation_key)
+        lock_data = {"owner_id": owner_id, "operation_id": operation_id, "run_id": run_id,
+                     "plan_sha256": expected_plan, "created_at": _now(), "status": "running"}
+        try:
+            lock_ref.create(lock_data)
+        except Exception as error:
+            raise IdentityError("이미 복구 작업 중이거나 이전 작업의 잠금이 남아 있습니다. 운영자 확인이 필요합니다.",
+                                409, "RESTORE_IN_PROGRESS") from error
+        try:
+            operation_ref.create({**lock_data, "counts": plan, "restored_documents": 0,
+                                  "restored_media": 0})
+        except Exception as error:
+            try:
+                lock_ref.delete()
+            except Exception:
+                pass
+            raise IdentityError("이 복구 확인 번호는 이미 사용되었습니다.", 409, "RESTORE_OPERATION_REPLAY") from error
+        return lock_ref, operation_ref
+
+    def _restore_roll_back_created(self, created_docs, created_media, state_tracker, rollback_ok):
+        """Undo, newest first, only what this restore created; rollback_ok turns False on any unverified step."""
+        state_bucket = self._media_bucket()
+        for ident, update_time in reversed(state_tracker["docs"]):
+            try:
+                if update_time is None:
+                    raise ValueError("missing document update_time")
+                ref = self.db.collection("serverGameStates").document(ident)
+                ref.delete(option=self.db.write_option(last_update_time=update_time))
+                if ref.get().exists:
+                    raise ValueError("document rollback could not be verified")
+            except Exception:
+                rollback_ok = False
+        for path, generation in reversed(state_tracker["objects"]):
+            try:
+                blob = state_bucket.blob(path)
+                if blob.exists():
+                    blob.delete(if_generation_match=generation)
+                if blob.exists():
+                    raise ValueError("object rollback could not be verified")
+            except Exception:
+                rollback_ok = False
+        for collection, ident, update_time in reversed(created_docs):
+            try:
+                if update_time is None:
+                    raise ValueError("missing document update_time")
+                ref = self.db.collection(collection).document(ident)
+                ref.delete(option=self.db.write_option(last_update_time=update_time))
+                if ref.get().exists:
+                    raise ValueError("document rollback could not be verified")
+            except Exception:
+                rollback_ok = False
+        media_bucket = self._media_bucket()
+        for path, generation in reversed(created_media):
+            try:
+                blob = media_bucket.blob(path)
+                if blob.exists():
+                    blob.delete(if_generation_match=generation)
+                if blob.exists():
+                    raise ValueError("media rollback could not be verified")
+            except Exception:
+                rollback_ok = False
+        return rollback_ok
