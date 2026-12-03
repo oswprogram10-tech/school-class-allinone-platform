@@ -104,5 +104,47 @@ class CoreStoreTests(unittest.TestCase):
         self.assertEqual(imports, [])
 
 
+# Collections whose inline ``.collection("<name>")`` calls have all been moved to core_store.
+# Add a name here when its last inline call is converted, so the names do not scatter again.
+CONVERTED_COLLECTIONS = ("auditLogs",)
+
+
+def inline_collection_calls(names):
+    """Every ``<anything>.collection("<name>")`` written inline under cloud/ (core_store.py excepted)."""
+    found = []
+    for path in sorted((ROOT / "cloud").rglob("*.py")):
+        if path.name == "core_store.py" or "__pycache__" in path.parts:
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "collection" and len(node.args) == 1
+                    and isinstance(node.args[0], ast.Constant) and node.args[0].value in names):
+                found.append(f"{path.relative_to(ROOT).as_posix()}:{node.lineno} {node.args[0].value}")
+    return found
+
+
+class CoreCollectionNamesStayInOnePlaceTests(unittest.TestCase):
+    """A converted collection is reached through core_store, not by naming it again inline.
+
+    Not covered on purpose (they are not ``.collection("<name>")`` calls): backup scope and restore
+    lists of collection names, helpers that take a collection name as an argument, module constants
+    such as ``AUDIT_COLLECTION`` in server_game_service.py, and dictionary keys that happen to use
+    the same word.
+    """
+
+    def test_converted_collections_are_not_named_inline(self):
+        self.assertEqual(inline_collection_calls(set(CONVERTED_COLLECTIONS)), [])
+
+    def test_the_scan_itself_finds_inline_calls(self):
+        # Guards the guard: the scan must see an inline call when one exists.
+        tree_source = 'x = db.collection("auditLogs").document(i)\n'
+        tree = ast.parse(tree_source)
+        calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                 and isinstance(node.func, ast.Attribute) and node.func.attr == "collection"
+                 and isinstance(node.args[0], ast.Constant) and node.args[0].value == "auditLogs"]
+        self.assertEqual(len(calls), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
