@@ -266,6 +266,11 @@ def _dispatch_activity_routes(handler, action, service, payload, q, actor):
         return True
 
     # --- Group Formation & Roles ---
+    return _dispatch_group_routes(handler, action, service, payload, q, actor)
+
+
+def _dispatch_group_routes(handler, action, service, payload, q, actor):
+    """Route the group, role, workspace, observation, file and jigsaw actions."""
     if action == "groups-auto" and handler.command == "POST":
         activity_id = payload.get("activity_id")
         group_size = int(payload.get("group_size", 4))
