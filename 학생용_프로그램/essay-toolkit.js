@@ -562,23 +562,52 @@
     }
   }
 
+  // Signed-out state: only a 401 sets it, a successful fetch clears it, other errors leave it alone.
+  var receiverSignedOut = false;
+  var signedOutSkips = 0;
+  var SIGNED_OUT_POLL_EVERY = 12; // safety net if the login signal is missed: ~1 request per 60s
+
   function refreshReceiver() {
     return api('toolkit-state').then(function (views) {
+      receiverSignedOut = false;
       if (!Array.isArray(views)) views = views ? [views] : [];
       lastViews = views;
       state.fetchedAt = Date.now();
       renderReceiver(views);
       return views;
-    }).catch(function () { /* silent: session may not be ready yet */ });
+    }).catch(function (error) {
+      if (error && error.status === 401) receiverSignedOut = true;
+      /* otherwise silent: session may not be ready yet */
+    });
+  }
+
+  // Interval entry point: stay quiet while the tab is hidden or the student is signed out.
+  function pollReceiver() {
+    if (typeof document !== 'undefined' && document.hidden === true) return;
+    if (receiverSignedOut) {
+      signedOutSkips += 1;
+      if (signedOutSkips < SIGNED_OUT_POLL_EVERY) return;
+    }
+    signedOutSkips = 0;
+    refreshReceiver();
   }
 
   var receiverTimer = null;
   var receiverTick = null;
+  var receiverVisibilityBound = false;
   function startReceiver() {
     mountStudentReceiver();
     refreshReceiver();
+    if (!receiverVisibilityBound && typeof document !== 'undefined' && document.addEventListener) {
+      receiverVisibilityBound = true;
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) return;
+        signedOutSkips = 0;
+        refreshReceiver();
+      });
+    }
     if (!receiverTimer && typeof setInterval === 'function') {
-      receiverTimer = setInterval(refreshReceiver, FOCUS_POLL_MS);
+      receiverTimer = setInterval(pollReceiver, FOCUS_POLL_MS);
     }
     if (!receiverTick && typeof setInterval === 'function') {
       // DOM-only countdown; never writes to the server.

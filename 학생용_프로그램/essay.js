@@ -1914,6 +1914,7 @@ async function refresh() {
 async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
   $('logout').hidden=false; $('identity').textContent=user.name;
+  try{if(role==='student')window.EssayToolkit?.refreshReceiver?.();}catch{}
   try{Object.keys(localStorage).filter(k=>k.startsWith('tg3_canvas_draft_')).forEach(k=>localStorage.removeItem(k));}catch{}
   // The menu flags and the teacher setup do not depend on refresh(), so ask for them now and only
   // wait for them below, where they were asked for before. loadTeacherReadiness() never rejects;
