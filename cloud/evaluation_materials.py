@@ -877,7 +877,11 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         for vid in v_ids:
             for tr in self.db.collection("answerTranscripts").where("version_id", "==", vid).stream():
                 transcript_ids.add(tr.id)
+        existing_expired_media = set()
         for mid in truly_expired_media:
+            # Same rule as the deletion: only an existing media document is counted.
+            if self.db.collection("answerMedia").document(mid).get().exists:
+                existing_expired_media.add(mid)
             for tr in self.db.collection("answerTranscripts").where("media_id", "==", mid).stream():
                 transcript_ids.add(tr.id)
 
@@ -923,7 +927,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "cutoff_date": cutoff_iso,
             "expired_answers_count": len(orphaned_answers),
             "expired_versions_count": len(expired_versions),
-            "expired_media_count": len(truly_expired_media),
+            "expired_media_count": len(existing_expired_media),
             "preserved_media_count": len(expired_media) - len(truly_expired_media),
             "expired_transcripts_count": len(transcript_ids),
             "expired_gradings_count": len(grading_ids),
