@@ -1526,42 +1526,39 @@ class EssayStage4Mixin:
             cutoff = time.time() - (days * 86400)
             cutoff_iso = datetime.fromtimestamp(cutoff, timezone.utc).isoformat()
 
-            # Find all expired answer versions with detailed metadata
+            # Find all expired answer versions with detailed metadata: one row per
+            # version, chosen by the same joins and conditions as the deletion.
+            # Problem and user rows only label a row, so a missing one keeps it.
             expired_rows = db.execute(
                 '''SELECT v.id as version_id, v.version, v.saved_at, a.id as answer_id,
-                          u.id as student_id, u.display_name as student_name,
+                          a.student_id as student_id,
+                          CASE WHEN u.id IS NULL THEN '(삭제된 계정)' ELSE u.display_name END as student_name,
                           cm.number as student_number,
-                          asgn.id as assignment_id, p.title as problem_title,
+                          asgn.id as assignment_id,
+                          CASE WHEN p.id IS NULL THEN '(삭제된 문제)' ELSE p.title END as problem_title,
                           (SELECT COUNT(*) FROM answer_version_media avm WHERE avm.version_id=v.id) as media_count,
-                          (SELECT COUNT(*) FROM answer_transcripts at JOIN answer_media am ON am.id=at.media_id WHERE am.answer_version_id=v.id) as transcript_count,
-                          g.id as grading_id, g.level as grading_level, g.total_score as grading_score
+                          (SELECT COUNT(*) FROM answer_transcripts at JOIN answer_media am ON am.id=at.media_id WHERE am.answer_version_id=v.id) as transcript_count
                    FROM answer_versions v
                    JOIN answers a ON a.id=v.answer_id
                    JOIN assignments asgn ON asgn.id=a.assignment_id
-                   JOIN problems p ON p.id=asgn.problem_id
-                   JOIN users u ON u.id=a.student_id
-                   LEFT JOIN class_members cm ON cm.class_id=asgn.class_id AND cm.student_id=u.id
-                   LEFT JOIN grading_results g ON g.answer_version_id=v.id
+                   LEFT JOIN problems p ON p.id=asgn.problem_id
+                   LEFT JOIN users u ON u.id=a.student_id
+                   LEFT JOIN class_members cm ON cm.class_id=asgn.class_id AND cm.student_id=a.student_id
                    WHERE asgn.class_id=? AND v.saved_at < ?
                    ORDER BY v.saved_at''',
                 (class_id, cutoff_iso)
             ).fetchall()
+            v_ids = [r['version_id'] for r in expired_rows]
+            gradings_by_version, total_gradings = self._retention_preview_gradings(db, v_ids)
 
             details = []
-            total_media = 0
-            total_transcripts = 0
-            total_gradings = 0
-            distinct_answers = set()
+            expired_per_answer = {}
 
             for r in expired_rows:
-                distinct_answers.add(r['answer_id'])
+                expired_per_answer[r['answer_id']] = expired_per_answer.get(r['answer_id'], 0) + 1
                 m_cnt = r['media_count'] or 0
                 t_cnt = r['transcript_count'] or 0
-                g_id = r['grading_id']
-                total_media += m_cnt
-                total_transcripts += t_cnt
-                if g_id:
-                    total_gradings += 1
+                latest = gradings_by_version.get(r['version_id'])
 
                 details.append({
                     'version_id': r['version_id'],
@@ -1575,16 +1572,31 @@ class EssayStage4Mixin:
                     'saved_at': r['saved_at'],
                     'media_count': m_cnt,
                     'transcript_count': t_cnt,
-                    'has_grading': bool(g_id),
-                    'grading_info': r['grading_level'] or (f"{r['grading_score']}점" if r['grading_score'] is not None else None)
+                    'has_grading': latest is not None,
+                    'grading_info': (latest['level'] or (f"{latest['total_score']}점" if latest['total_score'] is not None else None)) if latest is not None else None
                 })
 
-            media_plan = self._retention_media_plan(db, [r['version_id'] for r in expired_rows])
+            # Same rule as the deletion: an answer goes only when none of its versions survives.
+            expired_answers_count = sum(
+                1 for aid, expired in expired_per_answer.items()
+                if db.execute('SELECT COUNT(*) FROM answer_versions WHERE answer_id=?', (aid,)).fetchone()[0] == expired
+            )
+
+            media_plan = self._retention_media_plan(db, v_ids)
             total_media = sum(not keep for _, keep in media_plan)
             total_transcripts = sum(
                 db.execute('SELECT COUNT(*) FROM answer_transcripts WHERE media_id=?', (mid,)).fetchone()[0]
                 for mid, keep in media_plan if not keep
             )
+            if v_ids:
+                # Same rule as the deletion: the old transcripts table counts when it exists.
+                placeholders = ','.join('?' for _ in v_ids)
+                try:
+                    total_transcripts += db.execute(
+                        f"SELECT COUNT(*) as c FROM transcripts WHERE version_id IN ({placeholders})", v_ids
+                    ).fetchone()['c']
+                except sqlite3.OperationalError:
+                    pass
             all_ai_jobs = db.execute(
                 '''SELECT id, question_type, count, status, created_at
                    FROM essay_ai_authoring_jobs
@@ -1623,7 +1635,7 @@ class EssayStage4Mixin:
                 'can_execute': True,
                 'retention_days': days,
                 'cutoff_date': cutoff_iso,
-                'expired_answers_count': len(distinct_answers),
+                'expired_answers_count': expired_answers_count,
                 'expired_versions_count': len(expired_rows),
                 'expired_media_count': total_media,
                 'preserved_media_count': sum(bool(keep) for _, keep in media_plan),
@@ -1642,6 +1654,28 @@ class EssayStage4Mixin:
                 'details': details,
                 'notice': '학급에 연결된 AI 초안과 종료된 문항 게임의 학생 시도·진행 기록은 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 교사가 재사용하는 문항 세트, 불변 백업, 과제 스냅샷은 삭제 대상에서 제외됩니다.'
             }
+
+    def _retention_preview_gradings(self, db, version_ids):
+        """Preview only: the newest grading per expired version and the number of grading rows.
+
+        The rows are those the deletion selects (every grading of an expired version);
+        the newest is the largest (updated_at, created_at, id).
+        """
+        if not version_ids:
+            return {}, 0
+        marks = ','.join('?' for _ in version_ids)
+        rows = db.execute(
+            f'''SELECT id, answer_version_id, level, total_score, created_at, updated_at
+                FROM grading_results WHERE answer_version_id IN ({marks})''',
+            version_ids
+        ).fetchall()
+        latest = {}
+        for row in rows:
+            key = (row['updated_at'] or '', row['created_at'] or '', row['id'] or '')
+            current = latest.get(row['answer_version_id'])
+            if current is None or key > current[0]:
+                latest[row['answer_version_id']] = (key, row)
+        return {vid: row for vid, (_, row) in latest.items()}, len(rows)
 
     def _retention_media_plan(self, db, version_ids):
         """Find affected media and a surviving version/feedback reference to preserve."""

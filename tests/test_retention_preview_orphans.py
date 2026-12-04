@@ -22,6 +22,11 @@ must be the recorded one plus exactly one ``answers`` document get per orphan ca
 after that answer's surviving version query. Set iteration order is removed the same way as in
 the golden harness (each pass of a set-ordered loop is a group of sorted iterations).
 
+O26 (2026-12-04): the preview counts only media whose ``answerMedia`` document exists, as the
+deletion does. So the read list also gains one ``answerMedia`` get per unshared expired media,
+right before that media's transcript query, and ``expired_media_count`` differs from the
+recording in the worlds of MEDIA_COUNT_AFTER_O26 (every other key, the hash included, is unchanged).
+
 Regenerate the fixture ONLY from the pre-fix source, from the repository root, with one line
 (record() loads ``git show e4b9cb3b:cloud/evaluation_materials.py`` into the module in memory):
 
@@ -63,6 +68,13 @@ PREVIEW_LOOP_HEADERS = golden.LOOP_HEADERS + (
 )
 ORPHAN_LOOP = "for ans_id in distinct_answers:"
 SURVIVING_QUERY = re.compile(r"^fs\.stream answerVersions \[answer_id==(.*)\] -> \[(.*)\]$")
+MEDIA_LOOP = "for mid in truly_expired_media:"
+MEDIA_TRANSCRIPT_QUERY = re.compile(r"^fs\.stream answerTranscripts \[media_id==(.*)\] -> \[.*\]$")
+
+# O26 (2026-12-04): the preview counts only media whose answerMedia document exists, as the
+# deletion does. The recording (pre-fix code) counted every unshared media id. Worlds whose
+# count therefore differs from the recording, with the corrected value:
+MEDIA_COUNT_AFTER_O26 = {"full_without_orphans": 1}   # m3 is linked by avm4 (v4) but has no answerMedia document
 
 # Preview count -> execution result count, for the targets both sides count the same way.
 COUNT_PAIRS = (
@@ -263,12 +275,32 @@ def removed_docs(record):
     return sorted(key[len("doc:"):] for key in record["diff"]["removed"] if key.startswith("doc:"))
 
 
-def expected_reads_after_fix(result, calls):
-    """Recorded reads plus one answers get per orphan candidate, right after its surviving query."""
+def seeded_media_docs(spec):
+    """Ids of the answerMedia documents the world of ``spec`` is seeded with."""
+    with harness():
+        _service, db, _media, _buckets = golden.build(spec, golden.Recorder())
+    prefix = "answerMedia/"
+    return {path[len(prefix):] for path in db.data if path.startswith(prefix)}
+
+
+def expected_reads_after_fix(result, calls, media_docs=frozenset()):
+    """Recorded reads plus one answers get per orphan candidate, right after its surviving query,
+    and (O26) one answerMedia get per unshared expired media, right before its transcript query
+    (``media_docs``: the answerMedia document ids the world holds)."""
     v_ids = {row["version_id"] for row in result.get("details", [])}
     out = []
     for item in calls:
-        if isinstance(item, dict) and item["loop"] == ORPHAN_LOOP:
+        if isinstance(item, dict) and item["loop"] == MEDIA_LOOP:
+            iterations = []
+            for iteration in item["iterations"]:
+                match = MEDIA_TRANSCRIPT_QUERY.match(iteration[0]) if iteration else None
+                if match is None or len(iteration) != 1:
+                    raise AssertionError(f"unexpected media loop iteration {iteration!r}")
+                mid = ast.literal_eval(match.group(1))
+                state = "exists" if mid in media_docs else "missing"
+                iterations.append([f"fs.get answerMedia/{mid} -> {state}"] + list(iteration))
+            out.append(dict(item, iterations=sorted(iterations, key=golden._canon)))
+        elif isinstance(item, dict) and item["loop"] == ORPHAN_LOOP:
             iterations = []
             for iteration in item["iterations"]:
                 iteration = list(iteration)
@@ -469,17 +501,48 @@ class NormalWorldsUnchangedTests(unittest.TestCase):
             self.assertEqual(self.expected[name]["spec"], golden.jsonable(spec))
 
     def test_normal_worlds_unchanged(self):
-        """The whole preview result (hash included) is identical to the pre-fix recording."""
+        """The whole preview result (hash included) is identical to the pre-fix recording,
+        except expired_media_count in the worlds of MEDIA_COUNT_AFTER_O26."""
         for name in NORMAL_WORLDS:
             with self.subTest(world=name):
-                self.assertEqual(self.actual[name][0], self.expected[name]["result"])
+                want = dict(self.expected[name]["result"])
+                if name in MEDIA_COUNT_AFTER_O26:
+                    want["expired_media_count"] = MEDIA_COUNT_AFTER_O26[name]
+                self.assertEqual(self.actual[name][0], want)
+
+    def test_media_count_table_differs_from_recording(self):
+        """Every corrected world is a normal world whose recorded count differs (else drop it)."""
+        for name, count in MEDIA_COUNT_AFTER_O26.items():
+            with self.subTest(world=name):
+                self.assertIn(name, NORMAL_WORLDS)
+                self.assertNotEqual(self.expected[name]["result"]["expired_media_count"], count)
+
+    def test_normal_worlds_media_count_matches_execution(self):
+        """In every executable normal world the preview media count is what the deletion deletes,
+        and the corrected values of MEDIA_COUNT_AFTER_O26 are those execution counts."""
+        executed = 0
+        for name, spec in NORMAL_WORLDS.items():
+            preview = self.actual[name][0]
+            if not preview.get("can_execute"):
+                continue
+            with self.subTest(world=name):
+                record = run_execute(spec, preview["preview_hash"])
+                self.assertIn("result", record["outcome"], record["outcome"])
+                deleted = record["outcome"]["result"]["deleted_media_count"]
+                self.assertEqual(preview["expired_media_count"], deleted)
+                if name in MEDIA_COUNT_AFTER_O26:
+                    self.assertEqual(MEDIA_COUNT_AFTER_O26[name], deleted)
+                executed += 1
+        self.assertGreater(executed, 0)
 
     def test_normal_worlds_reads_gain_only_answer_gets(self):
-        """Reads are the pre-fix ones plus one answers get per orphan candidate, after its version query."""
+        """Reads are the pre-fix ones plus one answers get per orphan candidate, after its version query,
+        and (O26) one answerMedia get per unshared expired media, before its transcript query."""
         added = 0
-        for name in NORMAL_WORLDS:
+        for name, spec in NORMAL_WORLDS.items():
             with self.subTest(world=name):
-                want = expected_reads_after_fix(self.expected[name]["result"], self.expected[name]["calls"])
+                want = expected_reads_after_fix(self.expected[name]["result"], self.expected[name]["calls"],
+                                                seeded_media_docs(spec))
                 added += len(golden.flatten(want)) - len(golden.flatten(self.expected[name]["calls"]))
                 self.assertEqual(self.actual[name][1], want)
         self.assertGreater(added, 0)
