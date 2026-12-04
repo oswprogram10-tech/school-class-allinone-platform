@@ -510,7 +510,9 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             return act
 
     def update_activity(self, actor: Dict[str, Any], activity_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        self._verify_activity_owner(actor, activity_id)
+        activity = self._verify_activity_owner(actor, activity_id)
+        if activity.get("status") == "finished":
+            raise IdentityError("종료된 활동은 수정할 수 없습니다.", 403, "ACTIVITY_FINISHED")
         title = _clean_text(payload.get("title"), "활동 제목", 100)
         learning_goal = _clean_text(payload.get("learning_goal"), "학습 목표", 500)
         guide = str(payload.get("guide") or "").strip()

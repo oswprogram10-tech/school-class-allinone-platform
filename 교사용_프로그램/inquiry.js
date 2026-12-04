@@ -745,7 +745,7 @@
         </div>
         <div class="actions inq-card-actions">
           <button type="button" class="btn-open-workspace" data-id="${escapeHtml(act.id)}">관제실 열기</button>
-          <button type="button" class="secondary btn-edit-act" data-id="${escapeHtml(act.id)}">수정</button>
+          <button type="button" class="secondary btn-edit-act" data-id="${escapeHtml(act.id)}"${act.status === 'finished' ? ' disabled title="종료된 활동은 수정할 수 없습니다."' : ''}>수정</button>
           <button type="button" class="secondary btn-clone-act" data-id="${escapeHtml(act.id)}">복사본 만들기</button>
           <button type="button" class="secondary inq-btn-danger btn-delete-act" data-id="${escapeHtml(act.id)}">삭제</button>
         </div>
