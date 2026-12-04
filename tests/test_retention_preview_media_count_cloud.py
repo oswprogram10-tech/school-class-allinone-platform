@@ -8,12 +8,12 @@ preview hash keeps taking the media id set, as the execution does.
 
 Worlds, fakes, clock, payload, preview and execution runners come from
 tests/test_retention_preview_orphans.py and tests/golden_retention_deletion_cloud.py.
-The hash check runs the code before the fix (commit c1d90252) from memory with ``source_loaded``.
+The hash check computes the expected fingerprint from the id groups of each world with
+cloud.evaluation_retention_logic.retention_deletion_preview_hash (no git history is needed).
 
 Synthetic data only; no emulator, network or real account.
 """
 import os
-import subprocess
 import sys
 import unittest
 from unittest import mock
@@ -26,8 +26,8 @@ for _path in (ROOT, TESTS):
 
 import golden_retention_deletion_cloud as golden  # noqa: E402
 import test_retention_preview_orphans as orphans  # noqa: E402
+from cloud.evaluation_retention_logic import retention_deletion_preview_hash  # noqa: E402
 
-PRE_FIX_REV = "c1d90252"
 OLD = golden.OLD
 RECENT = golden.RECENT
 COUNT_PAIRS = orphans.COUNT_PAIRS + (("expired_media_count", "deleted_media_count"),)
@@ -87,11 +87,16 @@ def execute(world, preview_hash):
         return orphans.run_execute(dict(world=world), preview_hash)
 
 
-def pre_fix_preview(world):
-    source = subprocess.run(["git", "show", f"{PRE_FIX_REV}:cloud/evaluation_materials.py"], cwd=ROOT,
-                            check=True, capture_output=True).stdout.decode("utf-8")
-    with orphans.source_loaded(source, f"<{PRE_FIX_REV}>/cloud/evaluation_materials.py"):
-        return preview(world)
+# The id groups the preview hash takes in each world: class, versions, answers, media,
+# transcripts, gradings, deliberations, version media. The media group is every unshared
+# expired media id, whether or not its answerMedia document exists (as in the execution).
+HASH_GROUPS = {
+    "o26_missing_media_only": ("c1", ["v1"], ["ans1"], ["m-gone"], ["tr1"], [], [], ["avm1"]),
+    "o26_existing_and_missing": ("c1", ["v1"], ["ans1"], ["m1", "m-gone"], ["tr1", "tr2"], [], [], ["avm1", "avm2"]),
+    "o26_missing_shared": ("c1", ["v1"], [], [], [], [], [], ["avm1"]),
+}
+# The answerMedia documents each world holds.
+MEDIA_DOCS = {"o26_missing_media_only": set(), "o26_existing_and_missing": {"m1"}, "o26_missing_shared": set()}
 
 
 class PreviewMediaCountTests(unittest.TestCase):
@@ -130,17 +135,22 @@ class PreviewMediaCountTests(unittest.TestCase):
         result, executed, removed = self.roundtrip("o26_missing_shared")
         self.assertEqual(result["expired_media_count"], 0)
         self.assertEqual(result["preserved_media_count"], 1)
-        self.assertEqual(result["preserved_media_count"], pre_fix_preview("o26_missing_shared")["preserved_media_count"])
         self.assertEqual(removed, ["answerVersionMedia/avm1", "answerVersions/v1"])
 
-    def test_5_preview_hash_unchanged_by_the_fix(self):
-        for world in WORLDS:
+    def test_5_preview_hash_still_takes_every_unshared_media_id(self):
+        self.assertEqual(sorted(HASH_GROUPS), sorted(WORLDS))
+        for world, groups in HASH_GROUPS.items():
             with self.subTest(world=world):
-                before = pre_fix_preview(world)
-                after = preview(world)
-                self.assertEqual(after["preview_hash"], before["preview_hash"])
-        # The pre-fix code did count the missing documents (the worlds exercise the change).
-        self.assertEqual(pre_fix_preview("o26_missing_media_only")["expired_media_count"], 1)
+                result = preview(world)
+                self.assertEqual(result["preview_hash"], retention_deletion_preview_hash(*groups))
+                # Narrowing the media group to existing documents would give another hash
+                # wherever a document is missing (and the execution would refuse it with 409).
+                existing_only = list(groups)
+                existing_only[3] = [mid for mid in groups[3] if mid in MEDIA_DOCS[world]]
+                narrowed = retention_deletion_preview_hash(*existing_only)
+                if existing_only[3] != groups[3]:
+                    self.assertNotEqual(result["preview_hash"], narrowed)
+                self.assertEqual(result["expired_media_count"], len(existing_only[3]))
 
 
 if __name__ == "__main__":
