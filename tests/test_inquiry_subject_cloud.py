@@ -15,6 +15,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from cloud.growth_timeline import GrowthTimelineService
+from cloud.identity import IdentityError
 from cloud.inquiry_service import CloudInquiryService
 from tests.test_firebase_inquiry import (
     FakeDocRef,
@@ -190,15 +191,87 @@ class CloudInquirySubjectServiceTests(unittest.TestCase):
                 if expected == "사회":
                     self.assertNotIn("subject", sent)
 
-    def test_update_of_finished_activity_is_allowed_and_changes_subject(self):
-        # Current behaviour (before and after O8): update_activity does not check the status.
+    def _update_refused(self, activity_id, actor=None, **extra):
+        """Run update_activity expecting an IdentityError; returns (error, update calls sent to the activity doc)."""
+        payload = {"title": "고친 탐구", "learning_goal": "고친 목표"}
+        payload.update(extra)
+        calls = []
+        original = FakeDocRef.update
+
+        def recording_update(ref, data):
+            if ref.path == f"inquiryActivities/{activity_id}":
+                calls.append(dict(data))
+            return original(ref, data)
+
+        with mock.patch.object(FakeDocRef, "update", recording_update):
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.update_activity(actor or self.teacher, activity_id, payload)
+        return ctx.exception, calls
+
+    def test_update_of_finished_activity_is_refused_and_changes_nothing(self):
+        # O26 (2026-12-04): a finished activity can no longer be edited.
         act = self._create(subject="국어")
         self.service.set_activity_status(self.teacher, act["id"], "finished")
-        result, sent = self._update(act["id"], subject="사회")
-        self.assertEqual(sent["subject"], "사회")
-        self.assertEqual(result["status"], "finished")
+        before = self._stored(act["id"])
+        err, calls = self._update_refused(act["id"], subject="사회")
+        self.assertEqual(str(err), "종료된 활동은 수정할 수 없습니다.")
+        self.assertEqual(err.status, 403)
+        self.assertEqual(err.code, "ACTIVITY_FINISHED")
+        self.assertEqual(calls, [])
+        after = self._stored(act["id"])
+        self.assertEqual(after, before)
+        self.assertEqual(after["subject"], "국어")
+        self.assertEqual(after["status"], "finished")
+        for key in ("title", "learning_goal", "updated_at"):
+            self.assertEqual(after[key], before[key])
+
+    def test_update_still_works_while_waiting_in_progress_or_paused(self):
+        for status in ("waiting", "in_progress", "paused"):
+            with self.subTest(status=status):
+                act = self._create(subject="국어")
+                if status != "waiting":
+                    self.service.set_activity_status(self.teacher, act["id"], status)
+                result, _ = self._update(act["id"], subject="사회")
+                self.assertEqual(result["subject"], "사회")
+                self.assertEqual(self._stored(act["id"])["subject"], "사회")
+                self.assertEqual(self._stored(act["id"])["status"], status)
+
+    def test_update_works_again_after_reopening_a_finished_activity(self):
+        act = self._create(subject="국어")
+        self.service.set_activity_status(self.teacher, act["id"], "finished")
+        self.service.set_activity_status(self.teacher, act["id"], "in_progress")
+        result, _ = self._update(act["id"], subject="사회")
+        self.assertEqual(result["subject"], "사회")
         self.assertEqual(self._stored(act["id"])["subject"], "사회")
-        self.assertEqual(self._stored(act["id"])["status"], "finished")
+
+    def test_finished_check_comes_before_input_validation(self):
+        act = self._create()
+        self.service.set_activity_status(self.teacher, act["id"], "finished")
+        err, calls = self._update_refused(act["id"], title="")
+        self.assertEqual(str(err), "종료된 활동은 수정할 수 없습니다.")
+        self.assertEqual((err.status, err.code), (403, "ACTIVITY_FINISHED"))
+        self.assertEqual(calls, [])
+
+    def test_owner_check_comes_before_finished_check(self):
+        act = self._create()
+        self.service.set_activity_status(self.teacher, act["id"], "finished")
+        other = {"id": "teacher_02", "role": "teacher", "name": "다른교사"}
+        self.db.collection("teachers").document("teacher_02").set(
+            {"id": "teacher_02", "uid": "uid_teacher_02", "name": "다른교사", "active": True})
+        err, calls = self._update_refused(act["id"], actor=other)
+        self.assertEqual(str(err), "해당 활동에 대한 관리 권한이 없습니다.")
+        self.assertEqual((err.status, err.code), (403, "ACTIVITY_ACCESS_DENIED"))
+        self.assertEqual(calls, [])
+
+    def test_clone_and_delete_of_finished_activity_still_work(self):
+        act = self._create(subject="음악")
+        self.service.set_activity_status(self.teacher, act["id"], "finished")
+        clone = self.service.clone_activity(self.teacher, act["id"])
+        self.assertNotEqual(clone["id"], act["id"])
+        self.assertEqual(self._stored(clone["id"])["subject"], "음악")
+        self.service.delete_activity(self.teacher, act["id"])
+        self.assertFalse(self.db.collection("inquiryActivities").document(act["id"]).get().exists)
+        self.assertTrue(self.db.collection("inquiryActivities").document(clone["id"]).get().exists)
 
     def test_clone_of_clone_keeps_subject(self):
         a = self._create(subject="사회")

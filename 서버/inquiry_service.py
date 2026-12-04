@@ -646,7 +646,9 @@ class InquiryService(JigsawInquiryLocalMixin):
         self, actor: str, activity_id: str, payload: Dict[str, Any]
     ) -> Dict[str, Any]:
         with self.connection() as db:
-            self._verify_activity_owner(db, actor, activity_id)
+            activity = self._verify_activity_owner(db, actor, activity_id)
+            if activity.get("status") == "finished":
+                raise InquiryError("종료된 활동은 수정할 수 없습니다.", 403)
             title = clean_text(payload.get("title"), "활동 제목", 100)
             learning_goal = clean_text(payload.get("learning_goal"), "학습 목표", 500)
             guide = str(payload.get("guide") or "").strip()
