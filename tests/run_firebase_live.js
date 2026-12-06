@@ -21,18 +21,25 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   assert.equal((await context.request.get(origin+'/cloud/deployment-state.json')).status(),404);
   const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(origin);await page.getByRole('heading',{name:'교사 로그인',exact:true}).waitFor();
-  await page.locator('#login-form').waitFor();
-  assert.equal(await page.getByRole('link',{name:'학생 입장'}).count(),0);
+  // Since LAND (2026-11-24) the root is the public landing page; it links to each role's own login page.
+  await page.goto(origin);await page.locator('#hero-title').waitFor();
+  assert(await page.locator('a[href="/교사용_프로그램/essay.html"]').count()>=1);
+  assert(await page.locator('a[href="/교사용_프로그램/essay.html#signup"]').count()>=1);
   assert.equal(await page.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
   fs.mkdirSync(output,{recursive:true});
-  await page.screenshot({path:path.join(output,'firebase-live-desktop.png'),fullPage:true});
+  await page.screenshot({path:path.join(output,'firebase-live-desktop.png')});
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await page.screenshot({path:path.join(output,'firebase-live-phone.png'),fullPage:true});
+  await page.screenshot({path:path.join(output,'firebase-live-phone.png')});
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(origin+'/교사용_프로그램/essay.html');
+  await page.getByRole('heading',{name:'교사 로그인',exact:true}).waitFor();
   await page.locator('#login-form button:not([disabled])').waitFor();
-  assert.equal(await page.locator('#register-form input[name=signup_invite]').count(),1);
+  assert.equal(await page.getByRole('link',{name:'학생 입장'}).count(),0);
   assert.equal(await page.locator('#login-form input[name=login]').getAttribute('type'),'email');
+  // Teacher signup is school-approval only: the school-code form replaces the old open invite field.
+  await page.locator('#school-code-preview-form input[name=invite_code]').waitFor({state:'attached'});
+  assert.equal(await page.locator('input[name=signup_invite]').count(),0);
   // GAME-T5: the built-in game copies are gone from Hosting; they run as platform products through the API.
   for(const id of ['drawer-sort','shape-clippers','edu-road','colorful-lab']){
    assert.equal((await context.request.get(origin+'/play/'+id+'/index.html')).status(),404);
