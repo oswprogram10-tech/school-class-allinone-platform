@@ -64,10 +64,6 @@
   const when = value => value ? new Date(value).toLocaleString('ko-KR') : '—';
   const seatText = (row, col) => `${row}행 ${col}열`;
   const seatKey = (row, col) => `${row}-${col}`;
-  const seatLabel = value => {
-    const parts = String(value || '').split('-');
-    return parts.length === 2 ? seatText(parts[0], parts[1]) : '자리 확인';
-  };
   const seatQuery = classId => 'seating-state?' + new URLSearchParams({class_id: classId}).toString();
   const cloneDraft = state => {
     const layout = state.layout || {};

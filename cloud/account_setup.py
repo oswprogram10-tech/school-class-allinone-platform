@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError, _field
 from .ai_provider_client import PROVIDERS
+from . import core_store
 
 POLICY_FIELDS = ("purpose", "items", "retention", "contact", "deletion_procedure",
                  "backup_retention", "consent_procedure", "confirmation_note", "ai_review")
@@ -109,7 +110,7 @@ class AccountSetupService:
     def _teacher(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher":
             raise IdentityError("교사 계정으로 설정해 주세요.", 403, "TEACHER_REQUIRED")
-        snap = self.db.collection("teachers").document(actor["id"]).get()
+        snap = core_store.teacher_doc(self.db, actor["id"]).get()
         if not snap.exists:
             raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
         self.identity._teacher_profile(snap.to_dict()["uid"])
@@ -223,7 +224,7 @@ class AccountSetupService:
             transaction.set(policy_ref, policy)
             if account is not None:
                 transaction.set(ai_ref, ai)
-            transaction.set(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            transaction.set(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": owner, "action": "teacher_setup_save", "target_id": owner,
                 "details": {"revision": revision + 1, "completed": complete,
                             "data_access_allowed": data_allowed(row, policy), "approval_source": "account_user_reported"},
@@ -256,11 +257,11 @@ class AccountSetupService:
             raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
         fields = ("purpose", "items", "retention", "contact", "deletion_procedure", "backup_retention", "consent_procedure")
         result = {key: [] for key in fields}; approved = True; count = 0
-        for member in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+        for member in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
             data = member.to_dict()
             if data.get("active") is not True:
                 continue
-            room = self.db.collection("classes").document(data["class_id"]).get()
+            room = core_store.class_doc(self.db, data["class_id"]).get()
             if not room.exists or room.to_dict().get("active") is not True:
                 continue
             record = room.to_dict(); count += 1
@@ -278,10 +279,10 @@ class AccountSetupService:
         if actor.get("role") == "teacher":
             owners = [actor["id"]]
         elif actor.get("role") == "student":
-            for member in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+            for member in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
                 row = member.to_dict()
                 if row.get("active") is True:
-                    room = self.db.collection("classes").document(row["class_id"]).get()
+                    room = core_store.class_doc(self.db, row["class_id"]).get()
                     if room.exists and room.to_dict().get("active") is True:
                         owners.append(room.to_dict().get("owner_id"))
         if not owners:
@@ -291,7 +292,7 @@ class AccountSetupService:
     def require_class(self, class_id):
         if not isinstance(class_id, str) or not class_id or "/" in class_id:
             raise IdentityError("학급을 확인해 주세요.", 400, "INVALID_REQUEST")
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         if not room.exists or room.to_dict().get("active") is not True:
             raise IdentityError("학급을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
         self.require_owners([room.to_dict().get("owner_id")])

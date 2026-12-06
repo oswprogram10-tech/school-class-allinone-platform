@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .evaluation_common import _iso, _text
 from .identity import IdentityError
+from . import core_store
 
 MOE_2026_GUIDELINE_URL = "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&boardSeq=105372&lev=0&m=0302&opType=N&page=1&s=moe"
 
@@ -77,7 +78,7 @@ class EvaluationGrowthMixin:
         self.identity.authorize_teacher_class(uid, class_id, action="grade")
 
         student_id = _text(payload.get("student_id"), "학생 ID", 64)
-        mem_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("해당 학급의 학생이 아닙니다.", 404, "NOT_FOUND")
 
@@ -94,7 +95,7 @@ class EvaluationGrowthMixin:
             "is_public": is_public, "observed_at": observed_at, "created_at": now
         }
         self.db.collection("observations").document(oid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "create_observation", "target_type": "observation",
             "target_id": oid, "details": {"is_public": is_public}, "created_at": now
         })
@@ -149,7 +150,7 @@ class EvaluationGrowthMixin:
             raise IdentityError("해당 학급의 학생 정보를 찾을 수 없습니다.", 404, "NOT_FOUND")
         stu = stu_doc.to_dict()
 
-        mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         stu_number = (mem_doc.to_dict() or {}).get("number", "") if mem_doc.exists else ""
 
         # Collect answer versions
@@ -245,14 +246,14 @@ class EvaluationGrowthMixin:
             "created_by": teacher_id, "created_at": now, "updated_at": now,
         }
         self.db.collection("studentPortfolios").document(pid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "save_portfolio", "target_type": "student_portfolio",
             "target_id": pid, "created_at": now
         })
         return {"status": "saved", "portfolio_id": pid}
 
     def generate_school_record_draft(self, actor, class_id, student_id, subject):
-        teacher_id = self._teacher(actor)
+        self._teacher(actor)
         uid = self._teacher_uid(actor)
         self.identity.authorize_teacher_class(uid, class_id, action="read")
 
@@ -377,7 +378,7 @@ class EvaluationGrowthMixin:
             "status": status, "teacher_id": teacher_id, "created_at": now, "updated_at": now
         }
         self.db.collection("schoolRecordDrafts").document(rid).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "save_school_record", "target_type": "school_record",
             "target_id": rid, "details": {"subject": subject, "status": status, "is_approved": is_approved, "warnings_count": len(warnings)},
             "created_at": now

@@ -5,6 +5,7 @@ import json
 import uuid
 
 from .identity import IdentityError, _field
+from . import core_store
 
 
 class TeacherToolsService:
@@ -14,7 +15,7 @@ class TeacherToolsService:
     def owner(self, actor):
         if actor.get("role") != "teacher":
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        snap = self.db.collection("teachers").document(actor["id"]).get()
+        snap = core_store.teacher_doc(self.db, actor["id"]).get()
         if not snap.exists:
             raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
         self.identity._teacher_profile(snap.to_dict()["uid"])
@@ -44,7 +45,7 @@ class TeacherToolsService:
                 if not snap.exists or snap.to_dict().get("author_id") != owner:
                     raise IdentityError("본인 문제만 변경할 수 있습니다.", 403, "ACCESS_DENIED")
                 transaction.update(ref, {"status": "active" if payload.get("restore") is True else "archived", "updated_at": now})
-                transaction.set(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                transaction.set(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                     "actor_id": owner, "action": action, "target_id": problem_id, "created_at": now})
             archive(tx)
             return {"id": problem_id, "saved": True}

@@ -16,6 +16,7 @@ from .evaluation_common import _text
 from .identity import IdentityError
 from .secret_keys import master_key
 from .ai_provider_client import PROVIDERS, generate_json, test_connection
+from . import core_store
 
 
 # Fixed allowlist. A client can never turn an arbitrary string into an AI task
@@ -155,7 +156,7 @@ class EvaluationAIMixin:
                        enabled=enabled, revision=int(current.get("revision", 0)) + 1, updated_at=now)
 
         doc_ref.set(current)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_account_save", "target_type": "teacher_ai_account",
             "target_id": teacher_id, "details": {"provider_id": provider, "model": model,
                                                   "has_key": has_key, "enabled": enabled, "key_removed": remove_key},
@@ -366,7 +367,7 @@ class EvaluationAIMixin:
                 raise IdentityError("AI 번역 형식이 올바르지 않습니다.", 502, "AI_FORMAT_ERROR")
         self._write_ai_metric(teacher_id, request_id, "", "", provider, model, usage,
                               "guardian_translation", simulated)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_message_translated",
             "target_type": "guardian_message", "target_id": hashlib.sha256(text.encode("utf-8")).hexdigest()[:32],
             "details": {"provider_id": provider, "model": model, "target_language": target_language,

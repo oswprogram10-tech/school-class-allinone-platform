@@ -72,8 +72,11 @@
 
   async function checkExistingSession() {
     try {
-      const session = await api('/api/session').catch(() => ({ valid: false }));
-      if (session && session.valid) {
+      // Ask the essay session: it is the one this page logs in and out with, and both the classroom-PC
+      // server and the online server answer it. (/api/session exists on the classroom PC only, and there it
+      // reports the class-code cookie, not this login.)
+      const session = await api('/api/essay/session').catch(() => null);
+      if (session && session.role === 'student') {
         // User logged in as student; show name if known
         $('identity').textContent = '학생';
         $('logout').hidden = false;
@@ -100,6 +103,8 @@
       };
       try {
         await api('/api/essay/login', { method: 'POST', body: JSON.stringify(body) });
+        // The class-tool receiver stops asking while signed out; tell it the student is in now.
+        try { window.EssayToolkit?.refreshReceiver?.(); } catch (_) {}
         notice('학생으로 로그인되었습니다.');
         const pendingActivityId = (new URLSearchParams(window.location.search).get('activity_id') || '').trim();
         const code = $('inputEntryCode').value.trim().toUpperCase();
@@ -788,15 +793,6 @@
       notice(err.message, true);
       return false;
     }
-  }
-
-  async function syncMissionProgress(score, status, strategyNote) {
-    const scoreNum = (score !== null && score !== undefined && score !== '') ? parseInt(score, 10) : null;
-    return submitMissionData({
-      self_reported_score: scoreNum,
-      status: status || 'in_progress',
-      strategy_note: strategyNote || '',
-    });
   }
 
   async function handleSaveMissionProgress(e) {

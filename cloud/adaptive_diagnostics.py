@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional
 
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 ADAPTIVE_PATHS = "adaptiveDiagnosticPaths"
 ADAPTIVE_RUNS = "adaptivePathRuns"
@@ -48,6 +49,92 @@ def _revision(value: Any) -> int:
     return value
 
 
+def _normalize_path_standards(payload):
+    """Validates and normalizes the standards linked to a diagnostic path."""
+    raw_standards = payload.get("standards")
+    if not isinstance(raw_standards, list) or not raw_standards:
+        raise IdentityError("하나 이상의 성취기준을 연결해 주세요.", 400, "INVALID_REQUEST")
+    if len(raw_standards) > MAX_STANDARDS_PER_PATH:
+        raise IdentityError(f"성취기준은 최대 {MAX_STANDARDS_PER_PATH}개까지 연결 가능합니다.", 400, "INVALID_REQUEST")
+
+    standards = []
+    for s in raw_standards:
+        if not isinstance(s, dict):
+            continue
+        sid = _safe_id(s.get("id"), "성취기준 ID")
+        code = _text(s.get("code") or sid, "성취기준 코드", 50)
+        body = _text(s.get("body") or "", "성취기준 내용", 500, required=False)
+        standards.append({"id": sid, "code": code, "body": body})
+    return standards
+
+
+def _derive_recommendation(submitted_diag_items, standards_eval, remedial_map, advanced_map):
+    """Rule-based remedial/advanced recommendation from per-standard evidence."""
+    recommendation = None
+    if submitted_diag_items > 0:
+        # Find standards needing reinforcement
+        remedial_targets = [
+            (sid_key, data) for sid_key, data in standards_eval.items()
+            if data["need_help"] or (data["items_count"] > 0 and data["correct_count"] < data["items_count"])
+        ]
+
+        if remedial_targets:
+            # Pick the first prerequisite needing reinforcement
+            target_std_id, target_data = remedial_targets[0]
+            node = remedial_map.get(target_std_id)
+            p_id = node.get("problem_id") if node else None
+            title = node.get("title") if node else "기초 개념 다지기"
+            tpl = node.get("reason_template") if node else ""
+            code = target_data.get("code", target_std_id)
+            reason = tpl or f"성취기준 [{code}] 관련 기초 개념 보충이 필요하여 '{title}' 과제를 추천합니다."
+            recommendation = {
+                "target_type": "remedial",
+                "standard_id": target_std_id,
+                "standard_code": code,
+                "suggested_problem_id": p_id,
+                "suggested_title": title,
+                "reason": reason,
+            }
+        else:
+            # All answered items are mastered -> recommend extension
+            ext_targets = [
+                (sid_key, data) for sid_key, data in standards_eval.items()
+                if data["items_count"] > 0 and data["correct_count"] == data["items_count"]
+            ]
+            if ext_targets:
+                target_std_id, target_data = ext_targets[0]
+                node = advanced_map.get(target_std_id)
+                p_id = node.get("problem_id") if node else None
+                title = node.get("title") if node else "심화 탐구 과제"
+                tpl = node.get("reason_template") if node else ""
+                code = target_data.get("code", target_std_id)
+                reason = tpl or f"성취기준 [{code}] 목표를 충실히 달성하여 심화 탐구 '{title}' 과제를 추천합니다."
+                recommendation = {
+                    "target_type": "advanced",
+                    "standard_id": target_std_id,
+                    "standard_code": code,
+                    "suggested_problem_id": p_id,
+                    "suggested_title": title,
+                    "reason": reason,
+                }
+    return recommendation
+
+
+def _next_teacher_decision(prog):
+    """Keeps a decided teacher_decision, otherwise returns a fresh pending one."""
+    existing_decision = prog.get("teacher_decision") or {}
+    # Keep teacher decision if already approved/modified/dismissed
+    new_decision = existing_decision if existing_decision.get("status") in ("approved", "modified", "dismissed") else {
+        "status": "pending",
+        "assigned_problem_id": None,
+        "assigned_assignment_id": None,
+        "decided_by": None,
+        "decided_at": None,
+        "teacher_note": "",
+    }
+    return new_decision
+
+
 class AdaptiveDiagnosticsService:
     """Service handling adaptive diagnostics and teacher-governed learning paths."""
 
@@ -64,7 +151,7 @@ class AdaptiveDiagnosticsService:
 
     def _teacher_uid(self, actor: Dict[str, Any]) -> str:
         tid = self._teacher_id(actor)
-        profile = self.db.collection("teachers").document(tid).get()
+        profile = core_store.teacher_doc(self.db, tid).get()
         uid = (profile.to_dict() or {}).get("uid") if profile.exists else None
         return uid or tid
 
@@ -82,7 +169,7 @@ class AdaptiveDiagnosticsService:
         return class_id
 
     def _audit(self, actor_id: str, action: str, target_type: str, target_id: str, details: Optional[Dict[str, Any]] = None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,
@@ -142,6 +229,32 @@ class AdaptiveDiagnosticsService:
             "updated_at": _iso(doc.get("updated_at")),
         }
 
+    def _normalize_path_nodes(self, raw_list, kind_label):
+        """Validates and normalizes remedial/advanced nodes (checks problem existence)."""
+        if not raw_list:
+            return []
+        if not isinstance(raw_list, list) or len(raw_list) > MAX_NODES_PER_PATH:
+            raise IdentityError(f"{kind_label} 노드 목록을 확인해 주세요.", 400, "INVALID_REQUEST")
+        nodes = []
+        for n in raw_list:
+            if not isinstance(n, dict):
+                continue
+            std_id = _safe_id(n.get("standard_id"), "성취기준 ID")
+            prob_id = _safe_id(n.get("problem_id"), "문제 ID")
+            label = _text(n.get("title") or "맞춤 학습 과제", "노드 제목", 100)
+            reason_tpl = _text(n.get("reason_template") or "", "추천 사유 템플릿", 300, required=False)
+            # Verify problem existence
+            p_snap = self.db.collection("problems").document(prob_id).get()
+            if not p_snap.exists:
+                raise IdentityError(f"추천 문제 {prob_id}를 찾을 수 없습니다.", 404, "PROBLEM_NOT_FOUND")
+            nodes.append({
+                "standard_id": std_id,
+                "problem_id": prob_id,
+                "title": label,
+                "reason_template": reason_tpl,
+            })
+        return nodes
+
     def save_path(self, actor: Dict[str, Any], payload: Dict[str, Any]) -> Dict[str, Any]:
         teacher_id = self._teacher_id(actor)
         title = _text(payload.get("title"), "진단 경로 제목", MAX_TITLE_LENGTH)
@@ -149,20 +262,7 @@ class AdaptiveDiagnosticsService:
         grade_band = _text(payload.get("grade_band") or "공통", "학년군", 20, required=False)
         description = _text(payload.get("description") or "", "설명", 500, required=False)
 
-        raw_standards = payload.get("standards")
-        if not isinstance(raw_standards, list) or not raw_standards:
-            raise IdentityError("하나 이상의 성취기준을 연결해 주세요.", 400, "INVALID_REQUEST")
-        if len(raw_standards) > MAX_STANDARDS_PER_PATH:
-            raise IdentityError(f"성취기준은 최대 {MAX_STANDARDS_PER_PATH}개까지 연결 가능합니다.", 400, "INVALID_REQUEST")
-
-        standards = []
-        for s in raw_standards:
-            if not isinstance(s, dict):
-                continue
-            sid = _safe_id(s.get("id"), "성취기준 ID")
-            code = _text(s.get("code") or sid, "성취기준 코드", 50)
-            body = _text(s.get("body") or "", "성취기준 내용", 500, required=False)
-            standards.append({"id": sid, "code": code, "body": body})
+        standards = _normalize_path_standards(payload)
 
         raw_diag_probs = payload.get("diagnostic_problem_ids")
         if not isinstance(raw_diag_probs, list) or not raw_diag_probs:
@@ -181,34 +281,8 @@ class AdaptiveDiagnosticsService:
                 raise IdentityError(f"문제 {pid}에 접근할 권한이 없습니다.", 403, "PROBLEM_ACCESS_DENIED")
             diag_problem_ids.append(pid)
 
-        # Normalize remedial and advanced nodes
-        def normalize_nodes(raw_list, kind_label):
-            if not raw_list:
-                return []
-            if not isinstance(raw_list, list) or len(raw_list) > MAX_NODES_PER_PATH:
-                raise IdentityError(f"{kind_label} 노드 목록을 확인해 주세요.", 400, "INVALID_REQUEST")
-            nodes = []
-            for n in raw_list:
-                if not isinstance(n, dict):
-                    continue
-                std_id = _safe_id(n.get("standard_id"), "성취기준 ID")
-                prob_id = _safe_id(n.get("problem_id"), "문제 ID")
-                label = _text(n.get("title") or "맞춤 학습 과제", "노드 제목", 100)
-                reason_tpl = _text(n.get("reason_template") or "", "추천 사유 템플릿", 300, required=False)
-                # Verify problem existence
-                p_snap = self.db.collection("problems").document(prob_id).get()
-                if not p_snap.exists:
-                    raise IdentityError(f"추천 문제 {prob_id}를 찾을 수 없습니다.", 404, "PROBLEM_NOT_FOUND")
-                nodes.append({
-                    "standard_id": std_id,
-                    "problem_id": prob_id,
-                    "title": label,
-                    "reason_template": reason_tpl,
-                })
-            return nodes
-
-        remedial_nodes = normalize_nodes(payload.get("remedial_nodes"), "보충")
-        advanced_nodes = normalize_nodes(payload.get("advanced_nodes"), "심화")
+        remedial_nodes = self._normalize_path_nodes(payload.get("remedial_nodes"), "보충")
+        advanced_nodes = self._normalize_path_nodes(payload.get("advanced_nodes"), "심화")
 
         now = _now()
         path_id = payload.get("path_id")
@@ -285,7 +359,7 @@ class AdaptiveDiagnosticsService:
 
         # Active students in the class
         active_students = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             m_doc = snap.to_dict() or {}
             if m_doc.get("active") is True and m_doc.get("student_id"):
                 active_students.append(str(m_doc["student_id"]))
@@ -433,7 +507,6 @@ class AdaptiveDiagnosticsService:
                             needs_help = True
 
                     # Check grading results
-                    c_ver = ans_doc.get("current_version", 1)
                     for g_snap in self.db.collection("gradingResults").where("answer_id", "==", a_snap.id).stream():
                         g_doc = g_snap.to_dict() or {}
                         # If teacher grade given
@@ -460,65 +533,10 @@ class AdaptiveDiagnosticsService:
                             cur["need_help"] = True
 
             # Derive rule-based recommendation
-            recommendation = None
-            if submitted_diag_items > 0:
-                # Find standards needing reinforcement
-                remedial_targets = [
-                    (sid_key, data) for sid_key, data in standards_eval.items()
-                    if data["need_help"] or (data["items_count"] > 0 and data["correct_count"] < data["items_count"])
-                ]
-
-                if remedial_targets:
-                    # Pick the first prerequisite needing reinforcement
-                    target_std_id, target_data = remedial_targets[0]
-                    node = remedial_map.get(target_std_id)
-                    p_id = node.get("problem_id") if node else None
-                    title = node.get("title") if node else "기초 개념 다지기"
-                    tpl = node.get("reason_template") if node else ""
-                    code = target_data.get("code", target_std_id)
-                    reason = tpl or f"성취기준 [{code}] 관련 기초 개념 보충이 필요하여 '{title}' 과제를 추천합니다."
-                    recommendation = {
-                        "target_type": "remedial",
-                        "standard_id": target_std_id,
-                        "standard_code": code,
-                        "suggested_problem_id": p_id,
-                        "suggested_title": title,
-                        "reason": reason,
-                    }
-                else:
-                    # All answered items are mastered -> recommend extension
-                    ext_targets = [
-                        (sid_key, data) for sid_key, data in standards_eval.items()
-                        if data["items_count"] > 0 and data["correct_count"] == data["items_count"]
-                    ]
-                    if ext_targets:
-                        target_std_id, target_data = ext_targets[0]
-                        node = advanced_map.get(target_std_id)
-                        p_id = node.get("problem_id") if node else None
-                        title = node.get("title") if node else "심화 탐구 과제"
-                        tpl = node.get("reason_template") if node else ""
-                        code = target_data.get("code", target_std_id)
-                        reason = tpl or f"성취기준 [{code}] 목표를 충실히 달성하여 심화 탐구 '{title}' 과제를 추천합니다."
-                        recommendation = {
-                            "target_type": "advanced",
-                            "standard_id": target_std_id,
-                            "standard_code": code,
-                            "suggested_problem_id": p_id,
-                            "suggested_title": title,
-                            "reason": reason,
-                        }
+            recommendation = _derive_recommendation(submitted_diag_items, standards_eval, remedial_map, advanced_map)
 
             # Update progress
-            existing_decision = prog.get("teacher_decision") or {}
-            # Keep teacher decision if already approved/modified/dismissed
-            new_decision = existing_decision if existing_decision.get("status") in ("approved", "modified", "dismissed") else {
-                "status": "pending",
-                "assigned_problem_id": None,
-                "assigned_assignment_id": None,
-                "decided_by": None,
-                "decided_at": None,
-                "teacher_note": "",
-            }
+            new_decision = _next_teacher_decision(prog)
 
             prog_status = prog.get("status", "diagnostic_assigned")
             if submitted_diag_items >= total_diag_items and total_diag_items > 0:
@@ -646,6 +664,124 @@ class AdaptiveDiagnosticsService:
 
     # -- Query State (Teacher view vs Student view) ---------------------------
 
+    def _get_teacher_state(self, actor: Dict[str, Any], class_id: str, path_id: str,
+                           path_snap, path_doc: Dict[str, Any]) -> Dict[str, Any]:
+        """Teacher dashboard view of one diagnostic path for a class."""
+        self._require_teacher_class(actor, class_id, action="analyze")
+        # Build teacher view with all students
+        roster = {}
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
+            m_doc = m_snap.to_dict() or {}
+            if m_doc.get("active") is not True:
+                continue
+            sid = m_doc.get("student_id")
+            if not sid:
+                continue
+            st_snap = self.db.collection("students").document(sid).get()
+            st_doc = st_snap.to_dict() or {}
+            roster[sid] = {
+                "name": st_doc.get("name", "학생"),
+                "number": str(m_doc.get("number") or st_doc.get("number") or ""),
+            }
+
+        students_progress = []
+        for prog_snap in self.db.collection(ADAPTIVE_PROGRESS).where("class_id", "==", class_id).where("path_id", "==", path_id).stream():
+            prog = prog_snap.to_dict() or {}
+            sid = prog.get("student_id")
+            member = roster.get(sid, {"name": "학생", "number": ""})
+            students_progress.append({
+                "student_id": sid,
+                "student_name": member["name"],
+                "student_number": member["number"],
+                "status": prog.get("status", "diagnostic_assigned"),
+                "standards_evidence": prog.get("standards_evidence") or {},
+                "recommendation": prog.get("recommendation"),
+                "teacher_decision": {
+                    **(prog.get("teacher_decision") or {}),
+                    "decided_at": _iso((prog.get("teacher_decision") or {}).get("decided_at")),
+                },
+                "revision": prog.get("revision", 0),
+                "updated_at": _iso(prog.get("updated_at")),
+            })
+
+        def order_key(s):
+            try:
+                return (0, int(s["student_number"]), s["student_name"])
+            except (ValueError, TypeError):
+                return (1, 0, s["student_name"])
+
+        students_progress.sort(key=order_key)
+
+        return {
+            "class_id": class_id,
+            "path": {
+                "id": path_snap.id,
+                "title": path_doc.get("title", ""),
+                "subject": path_doc.get("subject", ""),
+                "grade_band": path_doc.get("grade_band", ""),
+                "standards": path_doc.get("standards") or [],
+            },
+            "students": students_progress,
+            "scope_note": "교사 전용 대시보드로, 학생별 진단 응답 근거와 추천 다음 단계를 검토하고 승인·수정할 수 있습니다.",
+        }
+
+    def _get_student_state(self, actor: Dict[str, Any], class_id: str, path_id: str,
+                           path_doc: Dict[str, Any]) -> Dict[str, Any]:
+        """Student view: neutral concept progress and the next activity."""
+        self._require_student_class(actor, class_id)
+        student_id = str(actor["id"])
+
+        prog_id = f"{class_id}__{path_id}__{student_id}"
+        prog_snap = self.db.collection(ADAPTIVE_PROGRESS).document(prog_id).get()
+        prog = prog_snap.to_dict() or {} if prog_snap.exists else {}
+
+        decision = prog.get("teacher_decision") or {}
+        dec_status = decision.get("status", "pending")
+
+        next_activity = None
+        if dec_status in ("approved", "modified"):
+            prob_snap = self.db.collection("problems").document(decision.get("assigned_problem_id", "")).get()
+            prob = prob_snap.to_dict() or {} if prob_snap.exists else {}
+            next_activity = {
+                "status": "ready",
+                "title": prob.get("title", "맞춤 배움 활동"),
+                "assignment_id": decision.get("assigned_assignment_id"),
+                "teacher_note": decision.get("teacher_note", ""),
+                "message": "선생님이 승인한 다음 배움 활동이 준비되었습니다.",
+            }
+        elif dec_status == "dismissed":
+            next_activity = {
+                "status": "completed",
+                "message": "이번 단원의 진단 및 배움 활동을 마쳤습니다.",
+            }
+        elif prog.get("status") == "diagnostic_completed":
+            next_activity = {
+                "status": "waiting_teacher",
+                "message": "진단 문항을 모두 완료했습니다. 선생님이 다음 배움 활동을 확인하고 계십니다.",
+            }
+        else:
+            next_activity = {
+                "status": "diagnostic_in_progress",
+                "message": "먼저 배정된 진단 문제를 차근차근 해결해 보세요.",
+            }
+
+        # Neutral, concept-based evidence view for the student (no ranks, scores, or levels)
+        concept_progress = []
+        standards_data = prog.get("standards_evidence") or {}
+        for std_id, s_info in standards_data.items():
+            concept_progress.append({
+                "concept_code": s_info.get("code", std_id),
+                "status_label": "개념 다지기 완료" if s_info.get("correct_count", 0) >= s_info.get("items_count", 1) else "개념 학습 진행 중",
+            })
+
+        return {
+            "class_id": class_id,
+            "path_id": path_id,
+            "path_title": path_doc.get("title", ""),
+            "concept_progress": concept_progress,
+            "next_activity": next_activity,
+        }
+
     def get_state(self, actor: Dict[str, Any], class_id: str, path_id: str) -> Dict[str, Any]:
         class_id = _safe_id(class_id, "학급 ID")
         path_id = _safe_id(path_id, "진단 경로 ID")
@@ -656,117 +792,9 @@ class AdaptiveDiagnosticsService:
         path_doc = path_snap.to_dict() or {}
 
         if actor.get("role") == "teacher":
-            self._require_teacher_class(actor, class_id, action="analyze")
-            # Build teacher view with all students
-            roster = {}
-            for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-                m_doc = m_snap.to_dict() or {}
-                if m_doc.get("active") is not True:
-                    continue
-                sid = m_doc.get("student_id")
-                if not sid:
-                    continue
-                st_snap = self.db.collection("students").document(sid).get()
-                st_doc = st_snap.to_dict() or {}
-                roster[sid] = {
-                    "name": st_doc.get("name", "학생"),
-                    "number": str(m_doc.get("number") or st_doc.get("number") or ""),
-                }
-
-            students_progress = []
-            for prog_snap in self.db.collection(ADAPTIVE_PROGRESS).where("class_id", "==", class_id).where("path_id", "==", path_id).stream():
-                prog = prog_snap.to_dict() or {}
-                sid = prog.get("student_id")
-                member = roster.get(sid, {"name": "학생", "number": ""})
-                students_progress.append({
-                    "student_id": sid,
-                    "student_name": member["name"],
-                    "student_number": member["number"],
-                    "status": prog.get("status", "diagnostic_assigned"),
-                    "standards_evidence": prog.get("standards_evidence") or {},
-                    "recommendation": prog.get("recommendation"),
-                    "teacher_decision": {
-                        **(prog.get("teacher_decision") or {}),
-                        "decided_at": _iso((prog.get("teacher_decision") or {}).get("decided_at")),
-                    },
-                    "revision": prog.get("revision", 0),
-                    "updated_at": _iso(prog.get("updated_at")),
-                })
-
-            def order_key(s):
-                try:
-                    return (0, int(s["student_number"]), s["student_name"])
-                except (ValueError, TypeError):
-                    return (1, 0, s["student_name"])
-
-            students_progress.sort(key=order_key)
-
-            return {
-                "class_id": class_id,
-                "path": {
-                    "id": path_snap.id,
-                    "title": path_doc.get("title", ""),
-                    "subject": path_doc.get("subject", ""),
-                    "grade_band": path_doc.get("grade_band", ""),
-                    "standards": path_doc.get("standards") or [],
-                },
-                "students": students_progress,
-                "scope_note": "교사 전용 대시보드로, 학생별 진단 응답 근거와 추천 다음 단계를 검토하고 승인·수정할 수 있습니다.",
-            }
+            return self._get_teacher_state(actor, class_id, path_id, path_snap, path_doc)
 
         elif actor.get("role") == "student":
-            self._require_student_class(actor, class_id)
-            student_id = str(actor["id"])
-
-            prog_id = f"{class_id}__{path_id}__{student_id}"
-            prog_snap = self.db.collection(ADAPTIVE_PROGRESS).document(prog_id).get()
-            prog = prog_snap.to_dict() or {} if prog_snap.exists else {}
-
-            decision = prog.get("teacher_decision") or {}
-            dec_status = decision.get("status", "pending")
-
-            next_activity = None
-            if dec_status in ("approved", "modified"):
-                prob_snap = self.db.collection("problems").document(decision.get("assigned_problem_id", "")).get()
-                prob = prob_snap.to_dict() or {} if prob_snap.exists else {}
-                next_activity = {
-                    "status": "ready",
-                    "title": prob.get("title", "맞춤 배움 활동"),
-                    "assignment_id": decision.get("assigned_assignment_id"),
-                    "teacher_note": decision.get("teacher_note", ""),
-                    "message": "선생님이 승인한 다음 배움 활동이 준비되었습니다.",
-                }
-            elif dec_status == "dismissed":
-                next_activity = {
-                    "status": "completed",
-                    "message": "이번 단원의 진단 및 배움 활동을 마쳤습니다.",
-                }
-            elif prog.get("status") == "diagnostic_completed":
-                next_activity = {
-                    "status": "waiting_teacher",
-                    "message": "진단 문항을 모두 완료했습니다. 선생님이 다음 배움 활동을 확인하고 계십니다.",
-                }
-            else:
-                next_activity = {
-                    "status": "diagnostic_in_progress",
-                    "message": "먼저 배정된 진단 문제를 차근차근 해결해 보세요.",
-                }
-
-            # Neutral, concept-based evidence view for the student (no ranks, scores, or levels)
-            concept_progress = []
-            standards_data = prog.get("standards_evidence") or {}
-            for std_id, s_info in standards_data.items():
-                concept_progress.append({
-                    "concept_code": s_info.get("code", std_id),
-                    "status_label": "개념 다지기 완료" if s_info.get("correct_count", 0) >= s_info.get("items_count", 1) else "개념 학습 진행 중",
-                })
-
-            return {
-                "class_id": class_id,
-                "path_id": path_id,
-                "path_title": path_doc.get("title", ""),
-                "concept_progress": concept_progress,
-                "next_activity": next_activity,
-            }
+            return self._get_student_state(actor, class_id, path_id, path_doc)
         else:
             raise IdentityError("접근 권한이 없습니다.", 403, "ACCESS_DENIED")

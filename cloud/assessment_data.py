@@ -6,13 +6,14 @@ optimistic locking, and strict separation between grading and publication.
 """
 import copy
 from datetime import datetime, timezone
-import hashlib
 import json
 import re
 import uuid
 
 from .identity import IdentityError, grant_is_active
 from .secret_keys import master_key
+from .evaluation_common import _text
+from . import core_store
 
 try:
     from .question_types import (
@@ -28,12 +29,6 @@ except ImportError:
     )
 
 REVIEW_KEYS = ("alignment", "language", "evidence", "fairness")
-
-
-def _text(value, label, limit, required=True):
-    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
-        raise IdentityError(f"{label}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    return value.strip()
 
 
 def _iso(value):
@@ -160,7 +155,7 @@ class AssessmentDataService:
 
     def _teacher_uid(self, actor):
         teacher_id = self._teacher(actor)
-        teacher = self.db.collection("teachers").document(teacher_id).get()
+        teacher = core_store.teacher_doc(self.db, teacher_id).get()
         profile = teacher.to_dict() if teacher.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -224,7 +219,7 @@ class AssessmentDataService:
     # ---------------------------------------------------------------- Problem Bank
     def list_problems(self, actor):
         teacher_id = self._teacher(actor)
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         rows = []
@@ -240,44 +235,9 @@ class AssessmentDataService:
         rows.sort(key=lambda item: (item.get("updated_at") or "", item["id"]), reverse=True)
         return rows
 
-    def save_problem(self, actor, payload, *, validate_only=False):
-        teacher_id = self._teacher(actor)
-        profile = self.db.collection("teachers").document(teacher_id).get()
-        if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
-            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-        migration_key = payload.get("_migration_key")
-        if migration_key is not None:
-            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
-                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
-            existing = self.db.collection("problems").where("_migration_key", "==", migration_key).limit(1).stream()
-            for snapshot in existing:
-                document = snapshot.to_dict() or {}
-                if document.get("author_id") != teacher_id:
-                    continue
-                document["id"] = snapshot.id
-                return document
-        problem = payload.get("problem", {})
-        rubrics = payload.get("rubrics", [])
-        if not isinstance(problem, dict) or not isinstance(rubrics, list) or len(rubrics) > 30:
-            raise IdentityError("문제와 평가 기준을 확인해 주세요.", 400, "INVALID_REQUEST")
-
-        clean = {
-            key: _text(problem.get(key, ""), key, 20000 if key in {"body", "model_answer", "hint"} else 200,
-                       key in {"title", "subject", "body"})
-            for key in ("title", "subject", "body", "grade", "unit", "model_answer", "hint")
-        }
-        mode = problem.get("evaluation_mode", "score")
-        if not isinstance(mode, str) or mode not in {"score", "level", "feedback"}:
-            raise IdentityError("평가 방식을 확인해 주세요.", 400, "INVALID_REQUEST")
-        char_limit = problem.get("char_limit")
-        if char_limit is not None and (type(char_limit) is not int or not 1 <= char_limit <= 50000):
-            raise IdentityError("글자 수 제한은 1~50000 또는 제한 없음으로 설정해 주세요.",
-                                400, "INVALID_REQUEST")
-        show_hint = problem.get("show_hint", True)
-        if type(show_hint) is not bool:
-            raise IdentityError("힌트 공개 설정을 확인해 주세요.", 400, "INVALID_REQUEST")
-        teacher_memo = _text(problem.get("teacher_memo", ""), "교사용 메모", 10000, False)
-
+    @staticmethod
+    def _check_rubrics(rubrics):
+        """Validate rubric entries and return them with generated ids."""
         checked = []
         for rubric in rubrics:
             if not isinstance(rubric, dict) or type(rubric.get("max_score")) is not int or not 0 <= rubric["max_score"] <= 1000:
@@ -300,11 +260,11 @@ class AssessmentDataService:
             })
         if len(str(checked).encode("utf-8")) > 40000:
             raise IdentityError("평가 기준이 너무 깁니다.", 400, "INVALID_REQUEST")
+        return checked
 
-        spec = payload.get("learning")
-        if spec is None and any(r.get("student_description") for r in checked):
-            raise IdentityError("성취기준 연결과 문항 점검을 확인해 주세요.", 400, "INVALID_REQUEST")
-
+    @staticmethod
+    def _validate_learning_spec(spec):
+        """Validate the optional learning spec; return (clean_sc, standard_ids, review_data)."""
         clean_sc = None
         standard_ids = []
         review_data = None
@@ -354,6 +314,53 @@ class AssessmentDataService:
                     if not isinstance(raw_sc["teacher_memo"], str):
                         raise IdentityError("교사용 비계 메모를 확인해 주세요.", 400, "INVALID_REQUEST")
                     clean_sc["teacher_memo"] = raw_sc["teacher_memo"]
+        return clean_sc, standard_ids, review_data
+
+    def save_problem(self, actor, payload, *, validate_only=False):
+        teacher_id = self._teacher(actor)
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
+        if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
+            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        migration_key = payload.get("_migration_key")
+        if migration_key is not None:
+            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
+                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
+            existing = self.db.collection("problems").where("_migration_key", "==", migration_key).limit(1).stream()
+            for snapshot in existing:
+                document = snapshot.to_dict() or {}
+                if document.get("author_id") != teacher_id:
+                    continue
+                document["id"] = snapshot.id
+                return document
+        problem = payload.get("problem", {})
+        rubrics = payload.get("rubrics", [])
+        if not isinstance(problem, dict) or not isinstance(rubrics, list) or len(rubrics) > 30:
+            raise IdentityError("문제와 평가 기준을 확인해 주세요.", 400, "INVALID_REQUEST")
+
+        clean = {
+            key: _text(problem.get(key, ""), key, 20000 if key in {"body", "model_answer", "hint"} else 200,
+                       key in {"title", "subject", "body"})
+            for key in ("title", "subject", "body", "grade", "unit", "model_answer", "hint")
+        }
+        mode = problem.get("evaluation_mode", "score")
+        if not isinstance(mode, str) or mode not in {"score", "level", "feedback"}:
+            raise IdentityError("평가 방식을 확인해 주세요.", 400, "INVALID_REQUEST")
+        char_limit = problem.get("char_limit")
+        if char_limit is not None and (type(char_limit) is not int or not 1 <= char_limit <= 50000):
+            raise IdentityError("글자 수 제한은 1~50000 또는 제한 없음으로 설정해 주세요.",
+                                400, "INVALID_REQUEST")
+        show_hint = problem.get("show_hint", True)
+        if type(show_hint) is not bool:
+            raise IdentityError("힌트 공개 설정을 확인해 주세요.", 400, "INVALID_REQUEST")
+        teacher_memo = _text(problem.get("teacher_memo", ""), "교사용 메모", 10000, False)
+
+        checked = self._check_rubrics(rubrics)
+
+        spec = payload.get("learning")
+        if spec is None and any(r.get("student_description") for r in checked):
+            raise IdentityError("성취기준 연결과 문항 점검을 확인해 주세요.", 400, "INVALID_REQUEST")
+
+        clean_sc, standard_ids, review_data = self._validate_learning_spec(spec)
 
         previous_id = problem.get("id")
         old_ref = None
@@ -384,7 +391,7 @@ class AssessmentDataService:
 
         new_id = migration_key[:32] if migration_key else uuid.uuid4().hex
         new_ref = self.db.collection("problems").document(new_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         now = datetime.now(timezone.utc)
         document = {
             **clean, "evaluation_mode": mode, "show_hint": show_hint,
@@ -510,7 +517,7 @@ class AssessmentDataService:
                         "due_at": document.get("due_at"), "status": document.get("status", "draft")}
 
         if student_id:
-            m_snap = self.db.collection("classMemberships").document(class_id + "__" + student_id).get()
+            m_snap = core_store.class_membership_doc(self.db, class_id + "__" + student_id).get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("학급에 소속된 학생을 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -548,7 +555,7 @@ class AssessmentDataService:
         @self.identity._transactional
         def persist(tx):
             tx.set(self.db.collection("assignments").document(assignment_id), doc)
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "assignment_create", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"class_id": class_id, "problem_id": problem_id},
                 "created_at": now,
@@ -573,6 +580,56 @@ class AssessmentDataService:
             "status": status,
         }
 
+    def _load_bundle_problems(self, teacher_id, uid, class_id, problem_ids, is_draft):
+        """Load and authorize each problem for a bundle; return [(id, problem)]."""
+        problems = []
+        for pid in problem_ids:
+            if not isinstance(pid, str) or not pid:
+                raise IdentityError("문제 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
+            p_snap = self.db.collection("problems").document(pid).get()
+            p = p_snap.to_dict() if p_snap.exists else None
+            if not p or p.get("status") == "archived":
+                raise IdentityError("문제를 찾을 수 없습니다.", 404, "NOT_FOUND")
+            if p.get("author_id") != teacher_id or (not p.get("rubrics") and p.get("question_type", "essay") == "essay"):
+                raise IdentityError("작성한 문제와 평가 기준을 확인해 주세요.", 403, "PROBLEM_ACCESS_DENIED")
+            self.identity.authorize_teacher_class(uid, class_id, action="assign", subject=p.get("subject"))
+            p["id"] = pid
+            if not is_draft:
+                self._require_learning_review(p, teacher_id)
+            problems.append((pid, p))
+        return problems
+
+    @staticmethod
+    def _build_bundle_assignment_docs(problems, bundle_id, class_id, student_id, teacher_id,
+                                      starts_at, due_at, payload, status, now):
+        """Build one assignment document per problem; return (docs, ids)."""
+        assignment_docs = []
+        assignment_ids = []
+        for pos, (pid, p) in enumerate(problems):
+            aid = uuid.uuid4().hex
+            assignment_ids.append(aid)
+            snap = copy.deepcopy(p)
+            snap["id"] = pid
+            snap["created_at"] = _iso(snap.get("created_at"))
+            snap["updated_at"] = _iso(snap.get("updated_at"))
+            assignment_docs.append({
+                "id": aid,
+                "bundle_id": bundle_id,
+                "bundle_index": pos,
+                "problem_id": pid,
+                "class_id": class_id,
+                "student_id": student_id,
+                "author_id": teacher_id,
+                "starts_at": starts_at,
+                "due_at": due_at,
+                "allow_late": bool(payload.get("allow_late", False)),
+                "status": status,
+                "snapshot": snap,
+                "created_at": now,
+                "updated_at": now,
+            })
+        return assignment_docs, assignment_ids
+
     def create_bundle(self, actor, payload):
         teacher_id = self._teacher(actor)
         uid = self._teacher_uid(actor)
@@ -591,26 +648,12 @@ class AssessmentDataService:
         student_id = payload.get("student_id") or None
         if student_id is not None:
             student_id = _text(student_id, "학생 ID", 128)
-            m_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+            m_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
                 raise IdentityError("담당 학급의 학생만 배정할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
 
         is_draft = payload.get("draft") is True
-        problems = []
-        for pid in problem_ids:
-            if not isinstance(pid, str) or not pid:
-                raise IdentityError("문제 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
-            p_snap = self.db.collection("problems").document(pid).get()
-            p = p_snap.to_dict() if p_snap.exists else None
-            if not p or p.get("status") == "archived":
-                raise IdentityError("문제를 찾을 수 없습니다.", 404, "NOT_FOUND")
-            if p.get("author_id") != teacher_id or (not p.get("rubrics") and p.get("question_type", "essay") == "essay"):
-                raise IdentityError("작성한 문제와 평가 기준을 확인해 주세요.", 403, "PROBLEM_ACCESS_DENIED")
-            self.identity.authorize_teacher_class(uid, class_id, action="assign", subject=p.get("subject"))
-            p["id"] = pid
-            if not is_draft:
-                self._require_learning_review(p, teacher_id)
-            problems.append((pid, p))
+        problems = self._load_bundle_problems(teacher_id, uid, class_id, problem_ids, is_draft)
 
         # A16: a marketplace copy stores its progress after the bundle is
         # created. If the process dies in that window a retry would otherwise
@@ -658,31 +701,9 @@ class AssessmentDataService:
         if migration_key is not None:
             bundle_doc["_migration_key"] = migration_key
 
-        assignment_docs = []
-        assignment_ids = []
-        for pos, (pid, p) in enumerate(problems):
-            aid = uuid.uuid4().hex
-            assignment_ids.append(aid)
-            snap = copy.deepcopy(p)
-            snap["id"] = pid
-            snap["created_at"] = _iso(snap.get("created_at"))
-            snap["updated_at"] = _iso(snap.get("updated_at"))
-            assignment_docs.append({
-                "id": aid,
-                "bundle_id": bundle_id,
-                "bundle_index": pos,
-                "problem_id": pid,
-                "class_id": class_id,
-                "student_id": student_id,
-                "author_id": teacher_id,
-                "starts_at": starts_at,
-                "due_at": due_at,
-                "allow_late": bool(payload.get("allow_late", False)),
-                "status": status,
-                "snapshot": snap,
-                "created_at": now,
-                "updated_at": now,
-            })
+        assignment_docs, assignment_ids = self._build_bundle_assignment_docs(
+            problems, bundle_id, class_id, student_id, teacher_id,
+            starts_at, due_at, payload, status, now)
 
         # Stored on the bundle so an idempotent retry can return the same ids.
         bundle_doc["assignment_ids"] = list(assignment_ids)
@@ -694,7 +715,7 @@ class AssessmentDataService:
             for adoc in assignment_docs:
                 t.set(self.db.collection("assignments").document(adoc["id"]), adoc)
             audit_id = uuid.uuid4().hex
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id,
                 "action": "create_bundle",
                 "target_type": "bundle",
@@ -725,7 +746,7 @@ class AssessmentDataService:
             uid = self._teacher_uid(actor)
             # Find classes owned or granted
             class_map = {}
-            for snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+            for snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
                 cd = snap.to_dict() or {}
                 if cd.get("active") is True:
                     class_map[snap.id] = cd
@@ -773,14 +794,14 @@ class AssessmentDataService:
         elif role == "student":
             student_id = self._student(actor)
             class_map = {}
-            for member_snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream():
+            for member_snap in core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream():
                 md = member_snap.to_dict() or {}
                 if md.get("active") is not True:
                     continue
                 cid = md.get("class_id")
                 if not cid or cid in class_map:
                     continue
-                c_snap = self.db.collection("classes").document(cid).get()
+                c_snap = core_store.class_doc(self.db, cid).get()
                 cd = c_snap.to_dict() if c_snap.exists else None
                 if cd and cd.get("active") is True:
                     class_map[cid] = cd
@@ -918,7 +939,7 @@ class AssessmentDataService:
         class_id = assignment["class_id"]
 
         students = []
-        for m_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).where("active", "==", True).stream():
+        for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).where("active", "==", True).stream():
             m = m_snap.to_dict() or {}
             sid = m.get("student_id")
             if not sid:
@@ -1008,14 +1029,8 @@ class AssessmentDataService:
         p_clean["updated_at"] = _iso(p_clean.get("updated_at"))
         return {"assignment": a_clean, "problem": p_clean, "students": students}
 
-    def save_answer(self, actor, payload, *, offline=None):
-        student_id = self._student(actor)
-        assignment_id = _text(payload.get("assignment_id"), "과제 ID", 128)
-        assignment, problem = self._authorize_student_assignment(actor, assignment_id)
-
-        if assignment.get("migration_job_id"):
-            raise IdentityError("과거 이관 기록은 읽기 전용입니다. 새 과제로 재배정해 주세요.", 409, "MIGRATION_HISTORY_READ_ONLY")
-
+    def _prepare_answer_body(self, payload, problem, student_id, assignment_id):
+        """Validate and normalize the answer body; return (body, structured_answer, q_type, q_config, submit)."""
         body = _text(payload.get("body", ""), "답안", 50000, required=False)
         structured_answer = payload.get("structured_answer")
         if structured_answer is not None and not isinstance(structured_answer, dict):
@@ -1047,53 +1062,20 @@ class AssessmentDataService:
             raise IdentityError("답안을 작성해 주세요.", 400, "INVALID_REQUEST")
         if problem.get("char_limit") and len(body) > problem["char_limit"]:
             raise IdentityError("문제에 설정된 글자 수 제한을 초과했습니다.", 400, "INVALID_REQUEST")
+        return body, structured_answer, q_type, q_config, submit
 
-        now = datetime.now(timezone.utc)
-        judge = offline["effective_at"] if offline is not None else now
-        if assignment.get("status") not in {"published", "active", "closed"}:
-            raise IdentityError("마감되었거나 비활성 상태인 과제입니다.", 403, "ASSIGNMENT_NOT_ACTIVE")
+    def save_answer(self, actor, payload, *, offline=None):
+        student_id = self._student(actor)
+        assignment_id = _text(payload.get("assignment_id"), "과제 ID", 128)
+        assignment, problem = self._authorize_student_assignment(actor, assignment_id)
 
-        starts_at = assignment.get("starts_at")
-        if starts_at:
-            s_dt = datetime.fromisoformat(starts_at) if isinstance(starts_at, str) else starts_at
-            if s_dt.tzinfo is None:
-                s_dt = s_dt.replace(tzinfo=timezone.utc)
-            if judge < s_dt:
-                raise IdentityError("아직 제출 기간이 아닙니다.", 409, "NOT_STARTED")
+        if assignment.get("migration_job_id"):
+            raise IdentityError("과거 이관 기록은 읽기 전용입니다. 새 과제로 재배정해 주세요.", 409, "MIGRATION_HISTORY_READ_ONLY")
 
-        ex_snap = self.db.collection("assignmentExceptions").document(f"{assignment_id}__{student_id}").get()
-        ex = ex_snap.to_dict() if ex_snap.exists else None
+        body, structured_answer, q_type, q_config, submit = self._prepare_answer_body(
+            payload, problem, student_id, assignment_id)
 
-        if assignment.get("status") == "closed":
-            if offline is not None:
-                # A closed assignment still accepts a device-frozen submission
-                # made before its deadline, whether or not a student exception
-                # exists. The web path below keeps its original behavior.
-                closed_due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
-                closed_dt = None
-                if closed_due:
-                    closed_dt = datetime.fromisoformat(closed_due) if isinstance(closed_due, str) else closed_due
-                    if closed_dt.tzinfo is None:
-                        closed_dt = closed_dt.replace(tzinfo=timezone.utc)
-                if not (closed_dt and judge < closed_dt):
-                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
-            else:
-                ex_due_dt = None
-                if ex and ex.get("due_at"):
-                    ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
-                    if ex_due_dt.tzinfo is None:
-                        ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
-                if not (ex_due_dt and judge < ex_due_dt):
-                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
-
-        due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
-        d_dt = None
-        if due:
-            d_dt = datetime.fromisoformat(due) if isinstance(due, str) else due
-            if d_dt.tzinfo is None:
-                d_dt = d_dt.replace(tzinfo=timezone.utc)
-            if judge > d_dt and not assignment.get("allow_late") and not (ex and ex.get("allow_resubmission")):
-                raise IdentityError("마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.", 409, "DEADLINE_EXCEEDED")
+        now, d_dt = self._answer_submit_window(assignment, assignment_id, student_id, offline)
 
         ans_id = f"{assignment_id}__{student_id}"
         ans_ref = self.db.collection("answers").document(ans_id)
@@ -1249,7 +1231,7 @@ class AssessmentDataService:
                     tx.set(self.db.collection("gradingResults").document(gid), g_doc)
                     a_doc["grading_status"] = "grading"
 
-                tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                     "actor_id": student_id, "action": "submit", "target_type": "answer",
                     "target_id": ans_id, "details": {"version": new_ver}, "created_at": now,
                 })
@@ -1273,6 +1255,61 @@ class AssessmentDataService:
             result_holder["response"] = response
 
         persist(transaction)
+        self._attach_answer_media(payload, assignment_id, student_id, result_holder)
+        return result_holder["response"]
+
+    def _answer_submit_window(self, assignment, assignment_id, student_id, offline):
+        """Check status, start time, exception and deadline; return (now, d_dt)."""
+        now = datetime.now(timezone.utc)
+        judge = offline["effective_at"] if offline is not None else now
+        if assignment.get("status") not in {"published", "active", "closed"}:
+            raise IdentityError("마감되었거나 비활성 상태인 과제입니다.", 403, "ASSIGNMENT_NOT_ACTIVE")
+
+        starts_at = assignment.get("starts_at")
+        if starts_at:
+            s_dt = datetime.fromisoformat(starts_at) if isinstance(starts_at, str) else starts_at
+            if s_dt.tzinfo is None:
+                s_dt = s_dt.replace(tzinfo=timezone.utc)
+            if judge < s_dt:
+                raise IdentityError("아직 제출 기간이 아닙니다.", 409, "NOT_STARTED")
+
+        ex_snap = self.db.collection("assignmentExceptions").document(f"{assignment_id}__{student_id}").get()
+        ex = ex_snap.to_dict() if ex_snap.exists else None
+
+        if assignment.get("status") == "closed":
+            if offline is not None:
+                # A closed assignment still accepts a device-frozen submission
+                # made before its deadline, whether or not a student exception
+                # exists. The web path below keeps its original behavior.
+                closed_due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+                closed_dt = None
+                if closed_due:
+                    closed_dt = datetime.fromisoformat(closed_due) if isinstance(closed_due, str) else closed_due
+                    if closed_dt.tzinfo is None:
+                        closed_dt = closed_dt.replace(tzinfo=timezone.utc)
+                if not (closed_dt and judge < closed_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+            else:
+                ex_due_dt = None
+                if ex and ex.get("due_at"):
+                    ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
+                    if ex_due_dt.tzinfo is None:
+                        ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
+                if not (ex_due_dt and judge < ex_due_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+
+        due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+        d_dt = None
+        if due:
+            d_dt = datetime.fromisoformat(due) if isinstance(due, str) else due
+            if d_dt.tzinfo is None:
+                d_dt = d_dt.replace(tzinfo=timezone.utc)
+            if judge > d_dt and not assignment.get("allow_late") and not (ex and ex.get("allow_resubmission")):
+                raise IdentityError("마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.", 409, "DEADLINE_EXCEEDED")
+        return now, d_dt
+
+    def _attach_answer_media(self, payload, assignment_id, student_id, result_holder):
+        """Link uploaded media to the saved answer version."""
         media_ids = payload.get("media_ids")
         if isinstance(media_ids, list) and media_ids:
             created_vid = result_holder.get("vid")
@@ -1286,7 +1323,6 @@ class AssessmentDataService:
                         })
                         if not m.get("answer_version_id"):
                             self.db.collection("answerMedia").document(mid).update({"answer_version_id": created_vid})
-        return result_holder["response"]
 
     def submit_proxy_answer(self, actor, payload):
         teacher_id = self._teacher(actor)
@@ -1300,7 +1336,7 @@ class AssessmentDataService:
 
         assignment, problem = self._authorize_teacher_assignment(actor, assignment_id, action="grade")
 
-        m_snap = self.db.collection("classMemberships").document(f"{assignment['class_id']}__{student_id}").get()
+        m_snap = core_store.class_membership_doc(self.db, f"{assignment['class_id']}__{student_id}").get()
         if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("학급에 소속된 학생을 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -1352,7 +1388,7 @@ class AssessmentDataService:
                 a_doc["created_at"] = now
             tx.set(ans_ref, a_doc, merge=True)
 
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "proxy_answer_submit", "target_type": "answer",
                 "target_id": ans_id,
                 "details": {"student_id": student_id, "version": new_ver, "input_mode": input_mode, "submit": submit},
@@ -1471,7 +1507,7 @@ class AssessmentDataService:
                 tx.update(self.db.collection("answers").document(answer["id"]), {
                     "grading_status": "graded", "updated_at": now
                 })
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "grade", "target_type": "grading",
                 "target_id": gid, "details": {"confirmed": confirm}, "created_at": now,
             })
@@ -1512,7 +1548,7 @@ class AssessmentDataService:
         def persist(tx):
             tx.update(self.db.collection("gradingResults").document(gid), {"public": True, "updated_at": now})
             tx.update(self.db.collection("answers").document(answer["id"]), {"grading_status": "published", "grading_revision": uuid.uuid4().hex, "updated_at": now})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "publish", "target_type": "grading",
                 "target_id": gid, "details": {"answer_id": answer["id"]}, "created_at": now,
             })
@@ -1638,7 +1674,7 @@ class AssessmentDataService:
             if bundle_id:
                 b_ref = self.db.collection("assignmentBundles").document(bundle_id)
                 t.update(b_ref, {"status": state, "updated_at": now})
-            t.create(self.db.collection("auditLogs").document(audit_id), {
+            t.create(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "assignment_state", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"status": state, "bundle_id": bundle_id, "count": len(target_ids)},
                 "created_at": now,
@@ -1668,7 +1704,7 @@ class AssessmentDataService:
 
         assignment, _ = self._authorize_teacher_assignment(actor, assignment_id, action="assign")
 
-        m_snap = self.db.collection("classMemberships").document(f"{assignment['class_id']}__{student_id}").get()
+        m_snap = core_store.class_membership_doc(self.db, f"{assignment['class_id']}__{student_id}").get()
         if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("학급에 소속된 학생을 선택해 주세요.", 400, "INVALID_REQUEST")
 
@@ -1701,7 +1737,7 @@ class AssessmentDataService:
                 ans_data = ans_snap.to_dict()
                 if ans_data.get("submission_status") in {"submitted", "resubmission_complete"}:
                     t.update(ans_ref, {"submission_status": "revision_allowed", "updated_at": now})
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "exception", "target_type": "assignment",
                 "target_id": assignment_id,
                 "details": {"student_id": student_id, "allow_resubmission": allow_resubmission, "due_at": due_at},
@@ -1726,7 +1762,7 @@ class AssessmentDataService:
         else:
             targets = [
                 m.to_dict()["student_id"]
-                for m in self.db.collection("classMemberships")
+                for m in core_store.class_membership_collection(self.db)
                 .where("class_id", "==", assignment["class_id"])
                 .where("active", "==", True).stream()
                 if m.to_dict().get("student_id")
@@ -1759,7 +1795,7 @@ class AssessmentDataService:
                         revert_status = "resubmission_complete" if ans_data.get("current_version", 1) > 1 else "submitted"
                         t.update(ans_ref, {"submission_status": revert_status, "updated_at": now})
 
-            t.create(self.db.collection("auditLogs").document(audit_id), {
+            t.create(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "retake_permission", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"student_id": target_student, "allowed": allowed},
                 "created_at": now,
@@ -1798,7 +1834,7 @@ class AssessmentDataService:
             if ans_snap.exists:
                 t.update(ans_ref, {"submission_status": "revision_allowed", "updated_at": now})
 
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": teacher_id, "action": "revision_guidance_saved", "target_type": "assignment",
                 "target_id": assignment_id,
                 "details": {"student_id": student_id, "points": clean_points, "next_action": next_action},
@@ -1931,7 +1967,7 @@ class AssessmentDataService:
         @self.identity._transactional
         def persist(t):
             t.set(self.db.collection("selfReflections").document(ref_id), doc)
-            t.set(self.db.collection("auditLogs").document(audit_id), {
+            t.set(core_store.audit_log_doc(self.db, audit_id), {
                 "actor_id": student_id, "action": "self_reflection_submit", "target_type": "assignment",
                 "target_id": assignment_id, "details": {"understanding": understanding, "version": ver_str},
                 "created_at": now,

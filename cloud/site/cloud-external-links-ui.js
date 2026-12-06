@@ -342,7 +342,7 @@
 
   async function drawStudent(root) {
     root.replaceChildren();
-    const rooms = safeList(await api('memberships'))
+    const rooms = safeList(await (typeof studentHomeRooms === 'function' ? studentHomeRooms() : api('memberships')))
       .filter(room => room && typeof room.id === 'string' && room.id);
     if (!rooms.length) {
       empty(root, '현재 소속된 활성 학급이 없습니다. 선생님께 학급 소속을 확인해 주세요.');

@@ -103,7 +103,9 @@ test('A12 attachment links carry assignment and problem scope', () => {
   assert.match(extra, /attachment-annotation-link/);
   const essay = student('essay.js');
   assert.match(essay, /renderAttachments\(answerPane,report\.problem\.attachments\|\|\[\],report\.assignment\.id,report\.problem\.id\)/);
-  assert.match(essay, /renderAttachments\(box,detail\.problem\.attachments\|\|\[\],id,detail\.problem\.id\)/);
+  // studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+  const studentAnswerScreen = student('essay-student-answer.js');
+  assert.match(studentAnswerScreen, /renderAttachments\(box,detail\.problem\.attachments\|\|\[\],id,detail\.problem\.id\)/);
 });
 
 test('A17 UI exposes edit, owner-only sharing, history, restore, and 409 guidance', () => {

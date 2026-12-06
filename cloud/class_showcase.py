@@ -22,17 +22,18 @@ import base64
 import binascii
 import hashlib
 import json
-import copy
 import re
 import threading
 import uuid
 from typing import Any, Dict, List, Optional
 
+from .service_guards import TeacherStudentGuardMixin
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .class_materials import verify_file_signature
 from .evaluation_media import validate_media_content
 from .inquiry_pptx import extract_pptx_slides
+from . import core_store
 try:
     from .class_exhibitions import ClassExhibitionService
 except ImportError:  # pragma: no cover - flat import path used by the packaged server
@@ -128,7 +129,7 @@ def _sanitize_comment_text(raw_text: Any) -> str:
     return cleaned
 
 
-class ClassShowcaseService:
+class ClassShowcaseService(TeacherStudentGuardMixin):
     """Service managing teacher-curated classroom exhibition and moderated student comments."""
 
     def __init__(self, identity_service, bucket_provider=None):
@@ -142,34 +143,16 @@ class ClassShowcaseService:
 
     # -- Guards ---------------------------------------------------------------
 
-    def _teacher_id(self, actor: Dict[str, Any]) -> str:
-        if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
-            raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        return str(actor["id"])
-
-    def _teacher_uid(self, actor: Dict[str, Any]) -> str:
-        tid = self._teacher_id(actor)
-        profile = self.db.collection("teachers").document(tid).get()
-        uid = (profile.to_dict() or {}).get("uid") if profile.exists else None
-        return uid or tid
-
     def _require_teacher_class(self, actor: Dict[str, Any], class_id: str, action: str = "read") -> str:
         class_id = _safe_id(class_id, "학급 ID")
         uid = self._teacher_uid(actor)
         self.identity.authorize_teacher_class(uid, class_id, action=action)
         return class_id
 
-    def _require_student_class(self, actor: Dict[str, Any], class_id: str) -> str:
-        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
-            raise IdentityError("학생 권한이 필요합니다.", 403, "STUDENT_REQUIRED")
-        class_id = _safe_id(class_id, "학급 ID")
-        self.identity.authorize_student_class(actor["id"], class_id)
-        return class_id
-
     def _active_member(self, class_id: str, student_id: str) -> bool:
         if not isinstance(student_id, str) or not student_id:
             return False
-        member = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        member = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         student = self.db.collection("students").document(student_id).get()
         member_data = member.to_dict() or {} if member.exists else {}
         return (member.exists and member_data.get("active") is True
@@ -286,16 +269,6 @@ class ClassShowcaseService:
         class_id = _safe_id(class_id, "학급 ID")
         student_id = _safe_id(student_id, "학생 ID")
         return self._portfolio_work(actor, class_id, student_id, version_id)
-
-    def _audit(self, actor_id: str, action: str, target_type: str, target_id: str, details: Optional[Dict[str, Any]] = None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
-            "actor_id": actor_id,
-            "action": action,
-            "target_type": target_type,
-            "target_id": target_id,
-            "details": details or {},
-            "created_at": _now(),
-        })
 
     # -- Showcase Item Operations ---------------------------------------------
 
@@ -903,11 +876,11 @@ class ClassShowcaseService:
         class_used = used(class_id)
         if class_used + added_bytes > CLASS_MEDIA_QUOTA_BYTES:
             raise IdentityError(f"학급 전시 첨부 용량({CLASS_MEDIA_QUOTA_BYTES // MB}MB)을 넘습니다.", 413, "SHOWCASE_MEDIA_QUOTA")
-        room = (self.db.collection("classes").document(class_id).get().to_dict() or {})
+        room = (core_store.class_doc(self.db, class_id).get().to_dict() or {})
         owner_id = room.get("owner_id")
         owner_used, seen_current = 0, False
         if owner_id:
-            for snap in self.db.collection("classes").where("owner_id", "==", owner_id).stream():
+            for snap in core_store.class_collection(self.db).where("owner_id", "==", owner_id).stream():
                 seen_current = seen_current or snap.id == class_id
                 owner_used += class_used if snap.id == class_id else used(snap.id)
         if not seen_current:
@@ -1299,7 +1272,7 @@ class ClassShowcaseService:
         elif role == "teacher":
             self._require_teacher_class(actor, class_id, action="assign")
             author_id = self._teacher_id(actor)
-            t_snap = self.db.collection("teachers").document(author_id).get()
+            t_snap = core_store.teacher_doc(self.db, author_id).get()
             author_name = (t_snap.to_dict() or {}).get("name", "선생님") if t_snap.exists else "선생님"
             author_role = "teacher"
             initial_status = "approved"  # Teacher comment is automatically approved

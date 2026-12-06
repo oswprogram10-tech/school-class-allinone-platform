@@ -25,7 +25,8 @@ import uuid
 from .game_service import REMOVED_ENGINE_GAME_IDS
 from .identity import IdentityError
 from .inquiry_file_validation import InquiryFileValidationMixin
-from .jigsaw_inquiry import JigsawInquiryMixin
+from .jigsaw_inquiry import JigsawInquiryMixin, _clean_text_jigsaw
+from . import core_store
 
 
 GROUP_COLORS = [
@@ -46,6 +47,21 @@ STANDARD_ROLES = [
     "자료 탐색자",  # Resource & Evidence Explorer
     "시간 관리자",  # Timekeeper
 ]
+
+# O8: an activity's subject. Same elementary list and order as essay.js SUBJECT_OPTIONS.
+INQUIRY_SUBJECTS = (
+    "국어", "수학", "사회", "과학", "영어", "도덕", "실과", "체육", "음악", "미술",
+    "바른 생활", "슬기로운 생활", "즐거운 생활",
+)
+DEFAULT_INQUIRY_SUBJECT = "과학"
+
+
+def _inquiry_subject(value: Any) -> Optional[str]:
+    """The subject when ``value`` names one in the list (spaces trimmed), otherwise None."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    return value if value in INQUIRY_SUBJECTS else None
 
 
 # GAME-V15: the five engine games left the API image. They are now marketplace server games a
@@ -69,14 +85,7 @@ def _ident() -> str:
     return uuid.uuid4().hex
 
 
-def _clean_text(value: Any, name: str, limit: int = 5000, required: bool = True) -> str:
-    if value is None:
-        if not required:
-            return ""
-        raise IdentityError(f"{name}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
-        raise IdentityError(f"{name}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    return value.strip()
+_clean_text = _clean_text_jigsaw  # same validator as the jigsaw module (identical body)
 
 
 def _generate_entry_code() -> str:
@@ -130,7 +139,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     def _teacher_uid(self, actor: Dict[str, Any]) -> str:
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "ACCESS_DENIED")
-        teacher_doc = self.db.collection("teachers").document(actor["id"]).get()
+        teacher_doc = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = teacher_doc.to_dict() if teacher_doc.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -152,7 +161,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         elif role == "student":
             if required_role == "teacher":
                 raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-            mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{actor['id']}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active", True):
                 raise IdentityError("해당 학급의 학생 멤버십이 확인되지 않았습니다.", 403, "CLASS_ACCESS_DENIED")
             return "student"
@@ -179,7 +188,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         return grp
 
     def _verify_student_in_class(self, student_id: str, class_id: str) -> Dict[str, Any]:
-        mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active", True):
             raise IdentityError("해당 학급 학생만 모둠에 배정할 수 있습니다.", 403, "STUDENT_NOT_IN_CLASS")
         return mem_doc.to_dict()
@@ -189,15 +198,15 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     # --------------------------------------------------------------------------
     def list_teacher_classes(self, actor: Dict[str, Any]) -> List[Dict[str, Any]]:
         self._teacher_uid(actor)
-        classes_ref = list(self.db.collection("classes").where("owner_id", "==", actor["id"]).stream())
+        classes_ref = list(core_store.class_collection(self.db).where("owner_id", "==", actor["id"]).stream())
         if not classes_ref:
-            classes_ref = list(self.db.collection("classes").where("teacher_id", "==", actor["id"]).stream())
+            classes_ref = list(core_store.class_collection(self.db).where("teacher_id", "==", actor["id"]).stream())
         results = []
         for c_snap in classes_ref:
             c = c_snap.to_dict()
             if c.get("active", True) is not False and c.get("status", "active") != "inactive":
                 # count active members
-                mems = self.db.collection("classMemberships").where("class_id", "==", c_snap.id).where("active", "==", True).stream()
+                mems = core_store.class_membership_collection(self.db).where("class_id", "==", c_snap.id).where("active", "==", True).stream()
                 m_count = sum(1 for _ in mems)
                 results.append({
                     "id": c_snap.id,
@@ -210,7 +219,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
     def list_class_students(self, actor: Dict[str, Any], class_id: str) -> List[Dict[str, Any]]:
         self._verify_class_access(actor, class_id, required_role="teacher")
-        mems = self.db.collection("classMemberships").where("class_id", "==", class_id).where("active", "==", True).stream()
+        mems = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).where("active", "==", True).stream()
         students = []
         for m_snap in mems:
             m = m_snap.to_dict()
@@ -319,6 +328,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "mission_config": mission_config,
             "mode": mode,
             "jigsaw_config": jigsaw_config,
+            "subject": _inquiry_subject(payload.get("subject")) or DEFAULT_INQUIRY_SUBJECT,
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -389,16 +399,14 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             class_id = act.get("class_id")
             if not class_id:
                 continue
-            class_doc = self.db.collection("classes").document(class_id).get()
+            class_doc = core_store.class_doc(self.db, class_id).get()
             if not class_doc.exists:
                 continue
             class_data = class_doc.to_dict() or {}
             if class_data.get("active") is False or class_data.get("status") == "inactive":
                 continue
 
-            class_mem_doc = self.db.collection("classMemberships").document(
-                f"{class_id}__{student_id}"
-            ).get()
+            class_mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not class_mem_doc.exists:
                 continue
             class_mem = class_mem_doc.to_dict() or {}
@@ -502,7 +510,9 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             return act
 
     def update_activity(self, actor: Dict[str, Any], activity_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        self._verify_activity_owner(actor, activity_id)
+        activity = self._verify_activity_owner(actor, activity_id)
+        if activity.get("status") == "finished":
+            raise IdentityError("종료된 활동은 수정할 수 없습니다.", 403, "ACTIVITY_FINISHED")
         title = _clean_text(payload.get("title"), "활동 제목", 100)
         learning_goal = _clean_text(payload.get("learning_goal"), "학습 목표", 500)
         guide = str(payload.get("guide") or "").strip()
@@ -527,7 +537,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 raise IdentityError(ENGINE_GAME_MISSION_TEACHER_MESSAGE, 400, "ENGINE_GAME_RETIRED")
 
         now = _utc_now()
-        self.db.collection("inquiryActivities").document(activity_id).update({
+        update_data = {
             "title": title,
             "learning_goal": learning_goal,
             "guide": guide,
@@ -535,7 +545,12 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "stages": stages,
             "mission_config": mission_config,
             "updated_at": now,
-        })
+        }
+        # A request without a known subject (e.g. from an older screen) keeps the stored one.
+        subject = _inquiry_subject(payload.get("subject"))
+        if subject:
+            update_data["subject"] = subject
+        self.db.collection("inquiryActivities").document(activity_id).update(update_data)
         return self.get_activity(actor, activity_id)
 
     def set_activity_status(self, actor: Dict[str, Any], activity_id: str, status: str) -> Dict[str, Any]:
@@ -607,6 +622,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "mission_config": original.get("mission_config", {}),
             "mode": original.get("mode", "standard"),
             "jigsaw_config": dict(original.get("jigsaw_config") or {}),
+            "subject": _inquiry_subject(original.get("subject")) or DEFAULT_INQUIRY_SUBJECT,
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -658,7 +674,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 s_doc = self.db.collection("students").document(s_id).get() if s_id else None
                 s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
                 # number
-                mem_rec = self.db.collection("classMemberships").where("student_id", "==", s_id).limit(1).get()
+                mem_rec = core_store.class_membership_collection(self.db).where("student_id", "==", s_id).limit(1).get()
                 s_num = mem_rec[0].to_dict().get("number", "") if mem_rec else ""
                 members.append({
                     "id": m_data.get("id", f"{activity_id}__{s_id}"),
@@ -1075,7 +1091,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
         if student_id:
             # Verify student membership
-            mem_doc = self.db.collection("classMemberships").document(f"{act['class_id']}__{student_id}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{act['class_id']}__{student_id}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active", True):
                 raise IdentityError("해당 학급 학생만 참여할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
 
@@ -1102,15 +1118,8 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     # --------------------------------------------------------------------------
     # Group Workspace (Shared Notes, Cards, Reflection, Exit Tickets)
     # --------------------------------------------------------------------------
-    def get_group_workspace(self, actor: Dict[str, Any], activity_id: str, group_id: Optional[str] = None) -> Dict[str, Any]:
-        act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
-        if not act_doc.exists:
-            raise IdentityError("활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
-        act = act_doc.to_dict()
-
-        role = actor.get("role")
-        is_teacher = role == "teacher"
-
+    def _resolve_workspace_group_id(self, actor, act, activity_id, group_id, is_teacher):
+        """Resolve (and authorize) the group whose workspace is requested."""
         if is_teacher:
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("해당 활동의 담당 교사만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
@@ -1138,11 +1147,10 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 if group_id and group_id != my_m["group_id"]:
                     raise IdentityError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
                 group_id = my_m["group_id"]
+        return group_id
 
-        grp = self._verify_group_in_activity(group_id, activity_id)
-        now = _utc_now()
-
-        # Shared notes
+    def _load_or_create_workspace_note(self, actor, activity_id, group_id, now):
+        """Read the shared notes document, creating the empty default if missing."""
         note_doc = self.db.collection("inquirySharedNotes").document(group_id).get()
         if note_doc.exists:
             note = note_doc.to_dict()
@@ -1160,8 +1168,10 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 "updated_at": now,
             }
             self.db.collection("inquirySharedNotes").document(group_id).set(note)
+        return note
 
-        # Reflection
+    def _load_or_create_workspace_reflection(self, actor, activity_id, group_id, now):
+        """Read the group reflection document, creating the empty default if missing."""
         ref_doc = self.db.collection("inquiryGroupReflections").document(group_id).get()
         if ref_doc.exists:
             ref = ref_doc.to_dict()
@@ -1177,19 +1187,10 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 "updated_at": now,
             }
             self.db.collection("inquiryGroupReflections").document(group_id).set(ref)
+        return ref
 
-        # Student exit ticket: strictly private!
-        my_exit_ticket = None
-        if not is_teacher:
-            exit_doc = self.db.collection("inquiryExitTickets").document(f"{activity_id}__{actor['id']}").get()
-            if exit_doc.exists:
-                my_exit_ticket = exit_doc.to_dict()
-
-        # Teacher note
-        t_note_doc = self.db.collection("inquiryTeacherNotes").document(f"{activity_id}__{group_id}").get()
-        teacher_note = (t_note_doc.to_dict() if t_note_doc.exists else {}).get("note", "")
-
-        # Fetch group members
+    def _list_workspace_members(self, activity_id, group_id):
+        """Fetch the members of a group (home, expert or legacy group id)."""
         all_mem_snaps = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
         members = []
         for m in all_mem_snaps:
@@ -1206,6 +1207,41 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                     "expert_group_id": m_data.get("expert_group_id"),
                     "topic_id": m_data.get("topic_id"),
                 })
+        return members
+
+    def get_group_workspace(self, actor: Dict[str, Any], activity_id: str, group_id: Optional[str] = None) -> Dict[str, Any]:
+        act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
+        if not act_doc.exists:
+            raise IdentityError("활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
+        act = act_doc.to_dict()
+
+        role = actor.get("role")
+        is_teacher = role == "teacher"
+
+        group_id = self._resolve_workspace_group_id(actor, act, activity_id, group_id, is_teacher)
+
+        grp = self._verify_group_in_activity(group_id, activity_id)
+        now = _utc_now()
+
+        # Shared notes
+        note = self._load_or_create_workspace_note(actor, activity_id, group_id, now)
+
+        # Reflection
+        ref = self._load_or_create_workspace_reflection(actor, activity_id, group_id, now)
+
+        # Student exit ticket: strictly private!
+        my_exit_ticket = None
+        if not is_teacher:
+            exit_doc = self.db.collection("inquiryExitTickets").document(f"{activity_id}__{actor['id']}").get()
+            if exit_doc.exists:
+                my_exit_ticket = exit_doc.to_dict()
+
+        # Teacher note
+        t_note_doc = self.db.collection("inquiryTeacherNotes").document(f"{activity_id}__{group_id}").get()
+        teacher_note = (t_note_doc.to_dict() if t_note_doc.exists else {}).get("note", "")
+
+        # Fetch group members
+        members = self._list_workspace_members(activity_id, group_id)
 
         return {
             "activity": {
@@ -1253,21 +1289,8 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             } if act.get("mode") == "jigsaw" else None,
         }
 
-    def sync_shared_notes(
-        self, actor: Dict[str, Any], activity_id: str, group_id: str, payload: Dict[str, Any]
-    ) -> Dict[str, Any]:
-        act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
-        if not act_doc.exists:
-            raise IdentityError("활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
-        act = act_doc.to_dict()
-        self._verify_group_in_activity(group_id, activity_id)
-
-        if act.get("status") == "finished":
-            raise IdentityError("종료된 활동은 수정할 수 없습니다.", 403, "ACTIVITY_FINISHED")
-        if act.get("status") == "paused":
-            raise IdentityError("활동이 일시 정지되었습니다. 잠시 후 다시 시도해 주세요.", 403, "ACTIVITY_PAUSED")
-
-        role = actor.get("role")
+    def _authorize_notes_sync(self, actor, act, activity_id, group_id, role):
+        """Check that the actor may edit this group's shared notes."""
         if role == "student":
             mem = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
             if not mem.exists:
@@ -1288,38 +1311,8 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         else:
             raise IdentityError("수정 권한이 없습니다.", 403, "ACCESS_DENIED")
 
-        note_ref = self.db.collection("inquirySharedNotes").document(group_id)
-        note_doc = note_ref.get()
-        if not note_doc.exists:
-            raise IdentityError("모둠 기록을 찾을 수 없습니다.", 404, "NOTES_NOT_FOUND")
-        note = note_doc.to_dict()
-
-        current_version = note.get("version", 1)
-        expected_version = payload.get("expected_version")
-
-        # Optimistic lock check
-        if expected_version is not None and expected_version != current_version:
-            return {
-                "conflict": True,
-                "current_version": current_version,
-                "shared_notes": {
-                    "version": current_version,
-                    "cards": note.get("cards", []),
-                    "conclusion": note.get("conclusion", ""),
-                    "checklist": note.get("checklist", []),
-                    "mission_progress": note.get("mission_progress", {}),
-                    "updated_by": note.get("updated_by", ""),
-                    "updated_at": note.get("updated_at", ""),
-                },
-                "message": "다른 모둠원이 내용을 먼저 저장했습니다. 최신 내용을 확인하세요.",
-            }
-
-        new_version = current_version + 1
-        now = _utc_now()
-
-        cards = payload.get("cards") if isinstance(payload.get("cards"), list) else note.get("cards", [])
-        conclusion = _clean_text(payload.get("conclusion"), "결론", 10000, False) if payload.get("conclusion") is not None else note.get("conclusion", "")
-        checklist = payload.get("checklist") if isinstance(payload.get("checklist"), list) else note.get("checklist", [])
+    def _merge_mission_progress(self, note, payload, role, actor, now):
+        """Merge incoming mission_progress into the stored one by role. Returns the new mission_progress."""
         prev_mp = note.get("mission_progress") or {}
         incoming_mp = payload.get("mission_progress")
         if isinstance(incoming_mp, dict):
@@ -1377,17 +1370,86 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             mission_progress = clean_mp
         else:
             mission_progress = prev_mp
+        return mission_progress
 
-        updated_note = {
-            "version": new_version,
-            "cards": cards,
-            "conclusion": conclusion,
-            "checklist": checklist,
-            "mission_progress": mission_progress,
-            "updated_by": actor["id"],
-            "updated_at": now,
-        }
-        note_ref.update(updated_note)
+    def sync_shared_notes(
+        self, actor: Dict[str, Any], activity_id: str, group_id: str, payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
+        if not act_doc.exists:
+            raise IdentityError("활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
+        act = act_doc.to_dict()
+        self._verify_group_in_activity(group_id, activity_id)
+
+        if act.get("status") == "finished":
+            raise IdentityError("종료된 활동은 수정할 수 없습니다.", 403, "ACTIVITY_FINISHED")
+        if act.get("status") == "paused":
+            raise IdentityError("활동이 일시 정지되었습니다. 잠시 후 다시 시도해 주세요.", 403, "ACTIVITY_PAUSED")
+
+        role = actor.get("role")
+        self._authorize_notes_sync(actor, act, activity_id, group_id, role)
+
+        note_ref = self.db.collection("inquirySharedNotes").document(group_id)
+        expected_version = payload.get("expected_version")
+        tx = self.db.transaction()
+
+        # Read, version check and write run in one transaction so two saves that
+        # saw the same version cannot both succeed and silently drop one of them.
+        @self.identity._transactional
+        def save(transaction):
+            note_doc = note_ref.get(transaction=transaction)
+            if not note_doc.exists:
+                raise IdentityError("모둠 기록을 찾을 수 없습니다.", 404, "NOTES_NOT_FOUND")
+            note = note_doc.to_dict()
+
+            current_version = note.get("version", 1)
+
+            # Optimistic lock check
+            if expected_version is not None and expected_version != current_version:
+                return {
+                    "conflict": True,
+                    "current_version": current_version,
+                    "shared_notes": {
+                        "version": current_version,
+                        "cards": note.get("cards", []),
+                        "conclusion": note.get("conclusion", ""),
+                        "checklist": note.get("checklist", []),
+                        "mission_progress": note.get("mission_progress", {}),
+                        "updated_by": note.get("updated_by", ""),
+                        "updated_at": note.get("updated_at", ""),
+                    },
+                    "message": "다른 모둠원이 내용을 먼저 저장했습니다. 최신 내용을 확인하세요.",
+                }
+
+            new_version = current_version + 1
+            now = _utc_now()
+
+            cards = payload.get("cards") if isinstance(payload.get("cards"), list) else note.get("cards", [])
+            conclusion = _clean_text(payload.get("conclusion"), "결론", 10000, False) if payload.get("conclusion") is not None else note.get("conclusion", "")
+            checklist = payload.get("checklist") if isinstance(payload.get("checklist"), list) else note.get("checklist", [])
+            mission_progress = self._merge_mission_progress(note, payload, role, actor, now)
+
+            updated_note = {
+                "version": new_version,
+                "cards": cards,
+                "conclusion": conclusion,
+                "checklist": checklist,
+                "mission_progress": mission_progress,
+                "updated_by": actor["id"],
+                "updated_at": now,
+            }
+            transaction.update(note_ref, updated_note)
+            return {
+                "conflict": False,
+                "version": new_version,
+                "shared_notes": updated_note,
+            }
+
+        result = save(tx)
+        if result["conflict"]:
+            return result
+        new_version = result["version"]
+        cards = result["shared_notes"]["cards"]
 
         if act.get("mode") == "jigsaw":
             self.record_process_event(
@@ -1399,11 +1461,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
                 details={"version": new_version, "cards_count": len(cards), "action": "sync_notes"},
             )
 
-        return {
-            "conflict": False,
-            "version": new_version,
-            "shared_notes": updated_note,
-        }
+        return result
 
     def add_idea_card(
         self, actor: Dict[str, Any], activity_id: str, group_id: str, card_payload: Dict[str, Any]
@@ -1611,7 +1669,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             s_id = t.get("student_id")
             s_doc = self.db.collection("students").document(s_id).get() if s_id else None
             s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
-            mem_rec = self.db.collection("classMemberships").where("student_id", "==", s_id).limit(1).get()
+            mem_rec = core_store.class_membership_collection(self.db).where("student_id", "==", s_id).limit(1).get()
             s_num = mem_rec[0].to_dict().get("number", "") if mem_rec else ""
 
             # group name

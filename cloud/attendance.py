@@ -9,6 +9,7 @@ import uuid
 from datetime import date, datetime, timedelta, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 KST = timezone(timedelta(hours=9))
@@ -68,7 +69,7 @@ class AttendanceService:
         teacher_id = self._teacher(actor)
         if not isinstance(class_id, str) or not 1 <= len(class_id) <= 128:
             raise IdentityError("학급을 확인해 주세요.", 400, "INVALID_REQUEST")
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         profile = snap.to_dict() if snap.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
@@ -79,7 +80,7 @@ class AttendanceService:
 
     def _students(self, class_id):
         students = []
-        for member in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for member in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             row = member.to_dict() or {}
             if row.get("active") is not True:
                 continue
@@ -175,7 +176,7 @@ class AttendanceService:
             normalized.append((student_id, status, revision))
 
         now = _now()
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         refs = {student_id: self.db.collection("attendanceRecords").document(
                     _record_id(class_id, day, student_id))
                 for student_id, _, _ in normalized}

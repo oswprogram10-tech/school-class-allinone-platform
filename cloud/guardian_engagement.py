@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 from .evaluation_ai import TRANSLATION_LANGUAGES
 from .identity import IdentityError, _timestamp
+from . import core_store
 
 
 SAFE_ID_RE_TEXT = "보호자 연결"
@@ -112,7 +113,7 @@ class GuardianEngagementService:
         return actor["id"]
 
     def _teacher_uid(self, teacher_id):
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         profile = snap.to_dict() if snap.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
@@ -130,8 +131,7 @@ class GuardianEngagementService:
     def _live_student(self, class_id, student_id):
         snap = self.db.collection("students").document(student_id).get()
         student = snap.to_dict() if snap.exists else None
-        membership = self.db.collection("classMemberships").document(
-            f"{class_id}__{student_id}").get()
+        membership = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         member = membership.to_dict() if membership.exists else None
         if (not student or student.get("active") is not True
                 or not member or member.get("active") is not True):
@@ -177,12 +177,12 @@ class GuardianEngagementService:
         """
         class_id = _id(link.get("class_id"), "학급")
         teacher_id = _id(link.get("teacher_id"), "교사")
-        room_snap = self.db.collection("classes").document(class_id).get()
+        room_snap = core_store.class_doc(self.db, class_id).get()
         room = room_snap.to_dict() if room_snap.exists else None
         if (not room or room.get("active") is not True
                 or room.get("owner_id") != teacher_id):
             raise IdentityError("교사가 승인한 활성 보호자 연결이 아닙니다.", 403, "ACTIVE_LINK_REQUIRED")
-        teacher_snap = self.db.collection("teachers").document(teacher_id).get()
+        teacher_snap = core_store.teacher_doc(self.db, teacher_id).get()
         teacher = teacher_snap.to_dict() if teacher_snap.exists else None
         if (not teacher or teacher.get("active") is not True
                 or not isinstance(teacher.get("uid"), str)):
@@ -313,7 +313,7 @@ class GuardianEngagementService:
         }
         message_ref = self.db.collection("guardianMessages").document(message_id)
         link_ref = self.db.collection("guardianLinks").document(link["id"])
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         draft_ref = (self.db.collection("guardianTranslationDrafts")
                      .document(translation["draft_id"])) if translation else None
         if translation:
@@ -533,7 +533,7 @@ class GuardianEngagementService:
         now = _now()
         draft_ref = self.db.collection("guardianTranslationDrafts").document(draft_id)
         message_ref = self.db.collection("guardianMessages").document(message["id"])
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         saved = {}
 
         @self.identity._transactional
@@ -666,7 +666,7 @@ class GuardianEngagementService:
                       "targets": targets, "created_at": (current_row or {}).get("created_at", now),
                       "updated_at": now}
         version_ref = self.db.collection("guardianNoticeVersions").document(version_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -707,7 +707,7 @@ class GuardianEngagementService:
         self._teacher_class(actor, notice.get("class_id"), "publish")
         now = _now()
         ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_notice_revoked", "target_type": "guardian_notice",
             "target_id": notice_id, "details": {"class_id": notice.get("class_id")}, "created_at": now,
         })
@@ -880,7 +880,7 @@ class GuardianEngagementService:
         message = _text(message, "회신 내용", NOTICE_REPLY_MAX, required=False)
         state_id = _state_id(notice["id"], link["id"], expected)
         reply_ref = self.db.collection("guardianNoticeReplies").document(state_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         now = _now()
         saved = {}
 
@@ -927,7 +927,7 @@ class GuardianEngagementService:
                 continue
             student = self.db.collection("students").document(link["student_id"]).get()
             student_row = student.to_dict() if student.exists else {}
-            class_snap = self.db.collection("classes").document(link["class_id"]).get()
+            class_snap = core_store.class_doc(self.db, link["class_id"]).get()
             class_row = class_snap.to_dict() if class_snap.exists else {}
             notices = []
             for notice_snap in self.db.collection("guardianNotices").where(

@@ -10,6 +10,20 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreen = read('학생용_프로그램/essay-problem.js');
+// openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
+// studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+const studentHomeScreen = read('학생용_프로그램/essay-student-home.js');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = read('학생용_프로그램/essay-student-courses.js');
 const extra = read('학생용_프로그램/essay-extra.js');
 const css = read('학생용_프로그램/essay.css');
 const inquiry = read('교사용_프로그램/inquiry.js');
@@ -244,12 +258,12 @@ test('TEACHER_NAV_LAYOUT places the new entries', () => {
   assert.ok(!Object.values(nav).some(keys => keys.includes('u:inquiry-jigsaw')), 'jigsaw layout key removed');
   assert.ok(!nav.learn.includes('paper-card-scan.html'), 'the paper card link moved into the assignments tab');
   assert.ok(!nav.settings.includes('paper-card-scan.html'));
-  assert.doesNotMatch(essay, /\{utility:'inquiry-jigsaw', label:'직소 협동학습'/);
+  assert.doesNotMatch(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen, /\{utility:'inquiry-jigsaw', label:'직소 협동학습'/);
   assert.match(essay, /'종이 카드로 모으기 \(시험 중\)'/);
 });
 
 test('roster CSV input stays inside its label', () => {
-  assert.ok(!essay.includes('add(importer,fileInput'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('add(importer,fileInput'));
   assert.match(essay, /add\(importer,previewBtn,importStatus,previewBox,confirmWrap,applyBtn\)/);
   assert.match(css, /input\[type=file\]\{max-width:100%;box-sizing:border-box\}/);
 });

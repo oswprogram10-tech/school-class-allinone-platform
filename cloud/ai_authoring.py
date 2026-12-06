@@ -20,10 +20,10 @@ from .ai_provider_client import PROVIDERS, generate_json
 from .question_types import (
     QUESTION_TYPES,
     validate_question_config,
-    QuestionValidationError,
 )
 # Shared with the local server since W4 (golden: tests/test_authoring_items.py).
 from .authoring_items import normalize_authoring_item as _normalize_authoring_item
+from . import core_store
 
 AUTHORING_PROMPT_VERSION = "ai-authoring-v1"
 MAX_SOURCE_TEXT_CHARS = 20000
@@ -263,7 +263,7 @@ class AIAuthoringService:
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
         teacher_id = actor["id"]
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return teacher_id
@@ -360,9 +360,9 @@ class AIAuthoringService:
 
     def _get_student_names(self, teacher_id: str) -> list[str]:
         names = []
-        for c_snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+        for c_snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
             cid = c_snap.id
-            for m_snap in self.db.collection("classMemberships").where("class_id", "==", cid).stream():
+            for m_snap in core_store.class_membership_collection(self.db).where("class_id", "==", cid).stream():
                 sid = (m_snap.to_dict() or {}).get("student_id")
                 if sid:
                     s_doc = self.db.collection("students").document(sid).get()
@@ -403,7 +403,7 @@ class AIAuthoringService:
         class_id = str(payload.get("class_id") or "").strip()
         if class_id:
             class_id = _text(class_id, "학급 ID", 64)
-            class_snap = self.db.collection("classes").document(class_id).get()
+            class_snap = core_store.class_doc(self.db, class_id).get()
             if not class_snap.exists or (class_snap.to_dict() or {}).get("owner_id") != teacher_id:
                 raise IdentityError("본인 소유 학급에만 AI 초안을 연결할 수 있습니다.", 403, "ACCESS_DENIED")
         else:
@@ -629,7 +629,7 @@ class AIAuthoringService:
             raise
 
         # Audit log entry without leaking source text or API keys
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id,
             "action": "ai_authoring_generate",
             "target_type": "ai_authoring_job",
@@ -747,7 +747,7 @@ class AIAuthoringService:
                 409, "RETENTION_APPROVAL_REQUIRED",
             )
         job_ref.delete()
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id,
             "action": "ai_authoring_delete",
             "target_type": "ai_authoring_job",

@@ -3,8 +3,11 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
+import os
 import re
 import secrets
+import sys
 import threading
 import time
 import urllib.error
@@ -20,6 +23,7 @@ from .picture_password import (
     normalize_sequence as _picture_sequence,
     secret as _picture_secret,
 )
+from . import core_store
 
 
 class IdentityError(Exception):
@@ -33,6 +37,33 @@ SESSION_COOKIE = "__session"
 SESSION_SECONDS = 8 * 60 * 60
 MAX_SECRET_LENGTH = 200
 PBKDF2_ROUNDS = 210_000  # Matches the existing SQLite credential format.
+
+# 3-c-1 measurement: how long the per-request session check takes.
+# One line per call, and only on Cloud Run (K_SERVICE is set there); silent in tests and on the classroom PC.
+_SESSION_TIMING = logging.getLogger("thinkgrow.session_timing")
+if os.environ.get("K_SERVICE") and not _SESSION_TIMING.handlers:
+    _timing_handler = logging.StreamHandler(sys.stdout)
+    _timing_handler.setFormatter(logging.Formatter("%(message)s"))
+    _SESSION_TIMING.addHandler(_timing_handler)
+    _SESSION_TIMING.setLevel(logging.INFO)
+    _SESSION_TIMING.propagate = False
+
+
+def _log_session_timing(started, marks, profile):
+    """Durations and the role only: no cookie, uid, name or error text."""
+    try:
+        ended = time.monotonic()
+        verified = marks.get("verified")
+        role = profile.get("role") if isinstance(profile, dict) else None
+        _SESSION_TIMING.info(
+            "session_check total_ms=%d verify_ms=%d lookup_ms=%d role=%s ok=%d",
+            round((ended - started) * 1000),
+            round(((verified if verified is not None else ended) - started) * 1000),
+            round((ended - verified) * 1000) if verified is not None else 0,
+            role if role in ("teacher", "student", "school_admin") else "none",
+            1 if profile is not None else 0)
+    except Exception:
+        pass
 
 
 def _field(value, name, limit, required=True):
@@ -190,7 +221,7 @@ class IdentityService:
         app_user_id = data.get("app_user_id")
         if not isinstance(app_user_id, str) or not app_user_id:
             raise IdentityError("교사 계정 연결을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-        user_ref = self.db.collection("teachers").document(app_user_id)
+        user_ref = core_store.teacher_doc(self.db, app_user_id)
         user = user_ref.get()
         profile = user.to_dict() if user.exists else None
         if not profile or profile.get("active") is not True or profile.get("uid") != uid:
@@ -276,13 +307,13 @@ class IdentityService:
         student = student_snap.to_dict() if student_snap.exists else None
         if not student or student.get("active") is not True:
             raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
-        memberships = self.db.collection("classMemberships").where("student_id", "==", student_id).stream()
+        memberships = core_store.class_membership_collection(self.db).where("student_id", "==", student_id).stream()
         active_membership = False
         for member in memberships:
             row = member.to_dict() or {}
             if row.get("active") is not True or not isinstance(row.get("class_id"), str):
                 continue
-            room = self.db.collection("classes").document(row["class_id"]).get()
+            room = core_store.class_doc(self.db, row["class_id"]).get()
             if room.exists and (room.to_dict() or {}).get("active") is True:
                 active_membership = True
                 break
@@ -315,7 +346,7 @@ class IdentityService:
         teacher = self._teacher_profile(uid)
         if not isinstance(class_id, str) or not class_id or action not in {"read", "assign", "grade", "publish", "export", "analyze", "game", "vote"}:
             raise IdentityError("학급 또는 작업 권한을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
-        room_ref = self.db.collection("classes").document(class_id)
+        room_ref = core_store.class_doc(self.db, class_id)
         room_snap = room_ref.get()
         room = room_snap.to_dict() if room_snap.exists else None
         if not room or room.get("active") is not True:
@@ -339,9 +370,9 @@ class IdentityService:
         profile, _ = self._student_profile(student_id)
         if not isinstance(class_id, str) or not class_id:
             raise IdentityError("학급 접근 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
-        member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         member = member_ref.get()
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         if (not member.exists or (member.to_dict() or {}).get("active") is not True
                 or not room.exists or (room.to_dict() or {}).get("active") is not True):
             raise IdentityError("현재 학급의 학생 계정이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
@@ -400,7 +431,7 @@ class IdentityService:
         created_at = datetime.now(timezone.utc)
         try:
             mapping_ref = self.db.collection("uidMappings").document(uid)
-            teacher_ref = self.db.collection("teachers").document(app_user_id)
+            teacher_ref = core_store.teacher_doc(self.db, app_user_id)
             email_ref = self.db.collection("teacherEmails").document(_email_key(email))
             recovery_ref = self.db.collection("teacherRecovery").document(uid)
             # New teachers add built-in games from the marketplace (see game_service).
@@ -549,7 +580,7 @@ class IdentityService:
         link = snap.to_dict() if snap.exists else None
         if not link or link.get("active") is not True or not isinstance(link.get("class_id"), str):
             raise IdentityError("반 로그인 링크가 멈췄거나 바뀌었습니다. 선생님께 새 링크를 받아 주세요.", 404, "CLASS_LINK_INVALID")
-        room_snap = self.db.collection("classes").document(link["class_id"]).get()
+        room_snap = core_store.class_doc(self.db, link["class_id"]).get()
         room = room_snap.to_dict() if room_snap.exists else None
         if not room or room.get("active") is not True or room.get("status") == "archived":
             raise IdentityError("반 로그인 링크가 멈췄거나 바뀌었습니다. 선생님께 새 링크를 받아 주세요.", 404, "CLASS_LINK_INVALID")
@@ -561,7 +592,7 @@ class IdentityService:
 
     def _class_link_members(self, token, class_id):
         members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             row = snap.to_dict() or {}
             sid = row.get("student_id")
             if row.get("active") is not True or not isinstance(sid, str) or not sid:
@@ -656,7 +687,7 @@ class IdentityService:
             }
             audit_action = "disable_student_picture_password"
         student_ref.update(update)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": audit_action,
             "target_type": "user", "target_id": actor["id"],
             "details": {"catalog_version": CATALOG_VERSION}, "created_at": now,
@@ -751,7 +782,7 @@ class IdentityService:
     def update_account(self, actor, payload):
         if actor.get("role") != "teacher":
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         if not teacher.exists:
             raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
         row = teacher.to_dict(); uid = row["uid"]
@@ -765,7 +796,7 @@ class IdentityService:
                 raise IdentityError("학생 접속 정보는 담당 교사만 열람·변경할 수 있습니다.", 403,
                                     "ROSTER_OWNER_REQUIRED")
             cards = []
-            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
                 member = snap.to_dict() or {}
                 sid = member.get("student_id")
                 if member.get("active") is not True or not isinstance(sid, str) or not sid:
@@ -779,7 +810,7 @@ class IdentityService:
                               "name": student.get("name", "학생"), "login": student.get("login", ""),
                               "code": code, "reset_required": code is None})
             cards.sort(key=lambda c: (int(c["number"]) if c["number"].isdigit() else 999999, c["number"], c["name"]))
-            self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                 "actor_id": actor["id"], "action": "view_class_access_codes",
                 "target_type": "class", "target_id": class_id,
                 "details": {"count": len(cards)}, "created_at": datetime.now(timezone.utc),
@@ -797,7 +828,7 @@ class IdentityService:
             student = ref.get().to_dict()
             if action == "view-code":
                 code = self._decrypt_student_access_code(student_id, student)
-                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                     "actor_id": actor["id"], "action": "view_student_access_code",
                     "target_type": "user", "target_id": student_id,
                     "details": {"class_id": class_id, "available": code is not None},
@@ -821,7 +852,7 @@ class IdentityService:
                 })
             else:
                 update["active"] = False
-            audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+            audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
             batch = self.db.batch()
             batch.update(ref, update)
             batch.set(audit_ref, {
@@ -978,7 +1009,7 @@ class IdentityService:
             student_data = student.to_dict() if student.exists else None
             expires = _timestamp(lesson_data.get("expires_at")) if lesson_data else None
             class_id = lesson_data.get("class_id") if lesson_data else None
-            member = self.db.collection("classMemberships").document(class_id + "__" + student_id).get(transaction=tx) if isinstance(class_id, str) else None
+            member = core_store.class_membership_doc(self.db, class_id + "__" + student_id).get(transaction=tx) if isinstance(class_id, str) else None
             valid = (entry_data and entry_data.get("consumed") is not True and lesson_data
                      and lesson_data.get("active") is True and lesson_data.get("closed_at") is None
                      and isinstance(expires, (int, float)) and expires > time.time()
@@ -998,8 +1029,22 @@ class IdentityService:
     def session(self, cookie):
         if not cookie:
             raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        if not _SESSION_TIMING.isEnabledFor(logging.INFO):
+            return self._session_profile(cookie, None)
+        marks = {}
+        started = time.monotonic()
+        profile = None
+        try:
+            profile = self._session_profile(cookie, marks)
+            return profile
+        finally:
+            _log_session_timing(started, marks, profile)
+
+    def _session_profile(self, cookie, marks):
         try:
             claims = self.auth.verify_session_cookie(cookie, check_revoked=True, app=self.app)
+            if marks is not None:
+                marks["verified"] = time.monotonic()
             uid = claims.get("uid")
             if not isinstance(uid, str) or not uid:
                 raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")

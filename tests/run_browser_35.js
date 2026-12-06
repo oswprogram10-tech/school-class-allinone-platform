@@ -104,6 +104,10 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     browser=await chromium.launch(require('./browser_launch_options'));
     report.browserVersion=browser.version();
     const teacherContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'});
+    // Turn the optional 3D background off for this teacher, as the foundation and curriculum runners do. On a slow
+    // runner its WebGL frames take longer than about 200 ms, and Chromium then drops keyboard scrolling (Home) for
+    // good. The first-run teacher further down (setupContext) still loads the dashboard with the background on.
+    await teacherContext.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
     const teacher=await teacherContext.newPage();observe(teacher);await login(teacher,fixture.teacher,'teacher');
     await teacher.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
     await teacher.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
@@ -121,7 +125,12 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     assert.equal(await teacher.locator('.nav-item[aria-label="생각 모으기"]').count(),0,
       'Local teacher navigation must not expose cloud-only diagnostics');
     // The dashboard hides its dock while scrolling down to the toolkit; return to the top as a user can.
-    await teacher.keyboard.press('Home');
+    // A busy headless browser sometimes drops the scroll of one Home key press: the key reaches the page, nothing
+    // consumes it, and the page does not move. Press again, as a person would, until the page has gone up.
+    for(let press=0;press<10;press++){
+      await teacher.keyboard.press('Home');
+      if(await teacher.waitForFunction(()=>window.scrollY===0,null,{timeout:3000}).then(()=>true,()=>false))break;
+    }
     await teacher.waitForFunction(()=>window.scrollY===0&&!document.body.classList.contains('teacher-dock-hidden'));
     // Close a menu and immediately open another; the first menu must still become hidden/inert.
     await teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true}).click();

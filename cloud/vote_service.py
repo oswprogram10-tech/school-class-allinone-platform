@@ -10,37 +10,14 @@ import hmac
 import random
 import secrets
 import threading
-import time
 import uuid
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
+from . import core_store
 
 _VOTE_LOCK = threading.Lock()
 _VOTE_FAILED_ATTEMPTS = {}
-
-
-def _record_vote_failed_attempt(key, window_seconds=300, max_attempts=5):
-    now = time.time()
-    with _VOTE_LOCK:
-        attempts = [t for t in _VOTE_FAILED_ATTEMPTS.get(key, []) if now - t < window_seconds]
-        attempts.append(now)
-        _VOTE_FAILED_ATTEMPTS[key] = attempts
-        return len(attempts) >= max_attempts
-
-
-def _check_vote_rate_limit(key, window_seconds=300, max_attempts=5):
-    now = time.time()
-    with _VOTE_LOCK:
-        attempts = [t for t in _VOTE_FAILED_ATTEMPTS.get(key, []) if now - t < window_seconds]
-        _VOTE_FAILED_ATTEMPTS[key] = attempts
-        if len(attempts) >= max_attempts:
-            raise IdentityError("참여 코드 입력 시도 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.", 429, "TOO_MANY_ATTEMPTS")
-
-
-def _clear_vote_failed_attempts(key):
-    with _VOTE_LOCK:
-        _VOTE_FAILED_ATTEMPTS.pop(key, None)
 
 
 def _safe_id(value, label):
@@ -82,7 +59,7 @@ class VoteService:
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = teacher.to_dict() if teacher.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -108,7 +85,7 @@ class VoteService:
                 raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
             # Verify student membership
             student_id = actor.get("id")
-            mem_doc = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+            mem_doc = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
             if not mem_doc.exists or not (mem_doc.to_dict() or {}).get("active"):
                 raise IdentityError("해당 학급의 학생 멤버십이 확인되지 않았습니다.", 403, "CLASS_ACCESS_DENIED")
             return "student"
@@ -173,7 +150,7 @@ class VoteService:
         self.db.collection("polls").document(poll_id).set(doc_data)
 
         # Audit log
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "action": "vote_poll_create",
             "target_type": "poll",
@@ -305,7 +282,7 @@ class VoteService:
         if is_anon:
             if not join_code:
                 raise IdentityError("비로그인 투표에는 6자리 참여 코드가 필요합니다.", 400, "JOIN_CODE_REQUIRED")
-            class_doc = self.db.collection("classes").document(class_id).get()
+            class_doc = core_store.class_doc(self.db, class_id).get()
             if not class_doc.exists or not (class_doc.to_dict() or {}).get("active"):
                 raise IdentityError("활성 학급을 찾을 수 없습니다.", 404, "CLASS_NOT_FOUND")
         else:

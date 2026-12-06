@@ -4,6 +4,7 @@ import io
 import json
 
 from .evaluation_common import _iso
+from . import core_store
 
 
 class EvaluationExportsMixin:
@@ -28,7 +29,7 @@ class EvaluationExportsMixin:
         seen = set()
         duplicates = 0
 
-        for mem_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).where("active", "==", True).stream():
+        for mem_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).where("active", "==", True).stream():
             m = mem_snap.to_dict()
             sid = m.get("student_id")
             num = m.get("number", "")
@@ -151,7 +152,7 @@ class EvaluationExportsMixin:
         if self.assessment:
             asgn_snaps = list(self.db.collection("assignments").where("class_id", "==", class_id).stream())
             if not asgn_snaps:
-                for mem_snap in self.db.collection("classMemberships").where("class_id", "==", class_id).where("active", "==", True).stream():
+                for mem_snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).where("active", "==", True).stream():
                     m = mem_snap.to_dict()
                     sid = m.get("student_id")
                     s_doc = self.db.collection("students").document(sid).get()

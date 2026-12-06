@@ -12,8 +12,7 @@ import os
 import re
 import urllib.error
 import urllib.request
-import uuid
-from typing import Any, Optional
+from typing import Any
 
 try:
     from .essay_features import stamp
@@ -21,7 +20,6 @@ try:
     from .essay_questions import (
         QUESTION_TYPES,
         validate_question_config,
-        QuestionValidationError,
     )
 except ImportError:
     from essay_features import stamp
@@ -29,7 +27,6 @@ except ImportError:
     from essay_questions import (
         QUESTION_TYPES,
         validate_question_config,
-        QuestionValidationError,
     )
 # One source with the online service since W4 (golden: tests/test_authoring_items.py).
 from cloud.authoring_items import normalize_authoring_item as _normalize_authoring_item
@@ -681,7 +678,7 @@ class EssayAIAuthoringMixin:
             return raw_items, usage
         except urllib.error.HTTPError as error:
             raise RuntimeError(f"OpenAI 요청 실패 (HTTP {error.code}). 요금/모델/한도 설정을 확인해 주세요.") from None
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as err:
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
             raise RuntimeError("AI 통신 또는 응답 해석에 실패했습니다. 직접 문제를 작성하거나 다시 시도해 주세요.") from None
 
     def ai_authoring_list(self, actor: str, limit: int = 20) -> list[dict[str, Any]]:

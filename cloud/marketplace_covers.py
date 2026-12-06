@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional
 
 from .evaluation_media import validate_media_content
 from .identity import IdentityError
+from . import core_store
 
 _LOG = logging.getLogger(__name__)
 
@@ -144,7 +145,7 @@ class MarketplaceCovers:
         return kind, share_id
 
     def _audit(self, action, kind, share_id, actor_key, actor_value, now):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "action": action, "kind": kind, "share_id": share_id, actor_key: actor_value, "at": now})
 
     def _delete_file(self, path):

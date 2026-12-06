@@ -12,6 +12,20 @@ const root = path.resolve(__dirname, '..');
 const nl = text => text.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
 const read = file => nl(fs.readFileSync(path.join(root, file), 'utf8'));
 const essay = read('학생용_프로그램/essay.js');
+// dashboard(parent) (the '오늘' screen) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+const dashboard = read('학생용_프로그램/essay-dashboard.js');
+// weeklyCalendarView(parent) (the weekly calendar screen) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+const weeklyCalendar = read('학생용_프로그램/essay-weekly-calendar.js');
+// problemView(parent) (the teacher's problem authoring screen) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+const problemScreen = read('학생용_프로그램/essay-problem.js');
+// openAIAuthoringModal(...) (the AI authoring dialog) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+const aiAuthoringScreen = read('학생용_프로그램/essay-ai-authoring.js');
+// studentAnswer(parent, id, options) (the student's answer screen) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+const studentAnswerScreen = read('학생용_프로그램/essay-student-answer.js');
+// studentHome(parent) (the student's home screen) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+const studentHomeScreen = read('학생용_프로그램/essay-student-home.js');
+// studentCoursesView(parent) (the student's courses screen) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+const studentCoursesScreen = read('학생용_프로그램/essay-student-courses.js');
 const foundationLan = read('학생용_프로그램/essay-foundation.js');
 const attendanceSource = read('cloud/site/cloud-attendance-teacher-ui.js');
 const wellbeingSource = read('cloud/site/cloud-wellbeing-ui.js');
@@ -44,7 +58,8 @@ function between(source, startMarker, endMarker) {
   return source.slice(a, b);
 }
 const z6Source = between(essay, '// z6-start', '// z6-end');
-const classViewSource = between(essay, 'async function classView(parent) {', 'async function problemView(parent) {');
+// End marker: the pointer comment essay.js keeps where problemView() was; the function moved to essay-problem.js (plan 5-3).
+const classViewSource = between(essay, 'async function classView(parent) {', "// problemView(parent), the teacher's problem authoring screen, lives in essay-problem.js");
 const processingSource = between(foundationLan, 'async function processingPermissionsSection(host) {', 'async function lessonRunSection(host) {');
 
 // ------------------------------------------------------------------ 1. menu
@@ -84,7 +99,7 @@ test('2. the render table sends coteachers to classView by name and sets the req
   context.classView = async () => 'wrapped';
   assert.equal(await fn(new Node('div')), 'wrapped');
   assert.equal(vm.runInContext('classManageRequest', context), 'coteachers');
-  assert.ok(!/coteachers:classView|coteachers:coteacherView/.test(essay));
+  assert.ok(!/coteachers:classView|coteachers:coteacherView/.test(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen));
 });
 
 // ------------------------------------------------------------------ classView harness
@@ -426,7 +441,7 @@ test('guards: markers other tools rely on are untouched', () => {
   assert.ok(essay.includes('async function recordsView(parent) {'));
   assert.ok(essay.includes('const baseClassView = classView;') || read('cloud/site/cloud-learning-ui.js').includes('  const baseClassView = classView;'));
   assert.ok(essay.includes("['classes','problems','assignments','tasks','records','setup','coteachers'].includes(view)"));
-  assert.ok(!essay.includes('coteacherClassCard') && !essay.includes('coteacherView'));
+  assert.ok(!(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('coteacherClassCard') && !(essay + dashboard + weeklyCalendar + problemScreen + aiAuthoringScreen + studentAnswerScreen + studentHomeScreen + studentCoursesScreen).includes('coteacherView'));
   const learning = read('cloud/site/cloud-learning-ui.js');
   assert.ok(learning.includes('processingPermissionsSection = async function'));
   assert.ok(!learning.includes('공동 교사 화면 열기'));

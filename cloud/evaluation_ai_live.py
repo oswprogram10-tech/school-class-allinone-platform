@@ -1,7 +1,6 @@
 """Live, teacher-confirmed multi-provider workflows for online AI proposals."""
 import datetime
 import hashlib
-import json
 import os
 import uuid
 from datetime import timezone
@@ -9,6 +8,7 @@ from datetime import timezone
 from .ai_provider_client import PROVIDERS, generate_json
 from .evaluation_common import _canonical, _iso, _text
 from .identity import IdentityError
+from . import core_store
 
 
 PERSPECTIVES_SCHEMA = {
@@ -103,7 +103,7 @@ class EvaluationAILiveWorkflowMixin:
         return preview
 
     def ai_batch_preview(self, actor, payload):
-        teacher_id = self._teacher(actor)
+        self._teacher(actor)
         assignment_id = _text(payload.get("assignment_id"), "과제 ID", 64)
         if not self.assessment:
             raise IdentityError("평가 서비스를 사용할 수 없습니다.", 503, "ASSESSMENT_UNAVAILABLE")
@@ -191,7 +191,7 @@ class EvaluationAILiveWorkflowMixin:
                 self.db.collection("aiProposals").document(proposal_id).create(proposal)
                 self._write_ai_metric(teacher_id, req_id, assignment_id, item["student_id"], provider, model,
                                       usage, "batch_feedback", simulated)
-                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                     "actor_id": teacher_id, "action": "ai_batch_proposal_ready", "target_type": "ai_proposal",
                     "target_id": proposal_id, "details": {"provider_id": provider, "model": model,
                     "source_version_id": item["version_id"], "state": "teacher_review_required"}, "created_at": now})
@@ -242,7 +242,7 @@ class EvaluationAILiveWorkflowMixin:
             "provider_id": provider, "model": model, "result": result, "is_simulated": simulated, "error": None, "created_at": now})
         self._write_ai_metric(teacher_id, request_id, payload["assignment_id"], payload.get("student_id"),
                               provider, model, usage, payload["kind"], simulated)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_ready", "target_type": "ai_proposal",
             "target_id": proposal_id, "details": {"provider_id": provider, "model": model,
             "kind": payload["kind"], "state": "teacher_review_required"}, "created_at": now})
@@ -293,7 +293,7 @@ class EvaluationAILiveWorkflowMixin:
                         raise IdentityError("AI 협의 초안의 형식이 올바르지 않습니다.", 502, "AI_FORMAT_ERROR")
                 quotes = row.get("evidence")
                 if not isinstance(quotes, list) or len(quotes) > 8 or any(not isinstance(q, str) or not q or len(q) > 500 or q not in answer for q in quotes):
-                    self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                    core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                         "actor_id": teacher_id, "action": "ai_evidence_mismatch", "target_type": "answer_version",
                         "target_id": preview["_envelope"]["sources"]["a1"]["version_id"],
                         "details": {"provider_id": provider, "model": model}, "created_at": datetime.datetime.now(timezone.utc)})
@@ -316,7 +316,7 @@ class EvaluationAILiveWorkflowMixin:
         self.db.collection("aiVirtualDeliberations").document(delib_id).set(doc)
         self._write_ai_metric(teacher_id, req_id, assignment_id, student_id, provider, model,
                               usage, "virtual_deliberation", simulated)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_deliberation_ready", "target_type": "ai_deliberation",
             "target_id": delib_id, "details": {"provider_id": provider, "model": model,
             "is_simulated": simulated, "state": "teacher_review_required"}, "created_at": now})

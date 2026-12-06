@@ -4,6 +4,7 @@ import unittest
 from unittest import mock
 
 import test_firebase_backup as F
+from backup_time_patch import patch_backup_now
 from cloud.identity import IdentityError
 
 
@@ -16,7 +17,7 @@ class DailyScheduleTests(unittest.TestCase):
         self.day = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 
     def tick(self, instant, **kwargs):
-        with mock.patch("cloud.backup_service._now", return_value=instant):
+        with patch_backup_now(return_value=instant):
             return self.service.run_due(**kwargs)
 
     def runs(self):
@@ -170,7 +171,7 @@ class WeeklyScheduleTests(unittest.TestCase):
         self.wednesday = base - timedelta(days=(base.weekday() - 2) % 7)
 
     def tick(self, instant, **kwargs):
-        with mock.patch("cloud.backup_service._now", return_value=instant):
+        with patch_backup_now(return_value=instant):
             return self.service.run_due(**kwargs)
 
     def runs(self):
@@ -220,7 +221,7 @@ class TimezoneScheduleTests(unittest.TestCase):
         self.service.save_policy(self.actor, payload)
 
     def tick(self, instant, **kwargs):
-        with mock.patch("cloud.backup_service._now", return_value=instant):
+        with patch_backup_now(return_value=instant):
             return self.service.run_due(**kwargs)
 
     def test_local_time_and_day_boundary(self):
@@ -249,7 +250,7 @@ class TeacherIsolationTests(unittest.TestCase):
         self.noon = datetime.now(timezone.utc).replace(hour=12, minute=0, second=0, microsecond=0)
 
     def tick(self, instant, **kwargs):
-        with mock.patch("cloud.backup_service._now", return_value=instant):
+        with patch_backup_now(return_value=instant):
             return self.service.run_due(**kwargs)
 
     def runs(self):

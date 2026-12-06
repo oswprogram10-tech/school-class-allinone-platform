@@ -12,11 +12,10 @@ state, inside an atomic transaction that enforces optimistic concurrency on
 ``revision``. Students receive only the viewable timer/focus subset.
 """
 import copy
-import json
 
 from .identity import IdentityError, _timestamp
+from . import core_store
 
-TIMER_STATES = {"idle", "running", "paused"}
 FOCUS_ACTIONS = {"publish", "clear"}
 BOARD_ACTIONS = {"save", "clear"}
 PICKER_ACTIONS = {"exclude", "include", "reset", "record"}
@@ -62,7 +61,7 @@ class ClassroomToolkitService:
     def _teacher_check(self, actor, class_id, action="read"):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        teacher_doc = self.db.collection("teachers").document(actor["id"]).get()
+        teacher_doc = core_store.teacher_doc(self.db, actor["id"]).get()
         if not teacher_doc.exists:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         uid = (teacher_doc.to_dict() or {}).get("uid") or actor["id"]
@@ -75,7 +74,7 @@ class ClassroomToolkitService:
             self.identity.authorize_student_class(actor["id"], class_id)
             return [class_id]
         class_ids = []
-        for snap in self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream():
+        for snap in core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream():
             data = snap.to_dict() or {}
             if data.get("active") is True and data.get("class_id"):
                 class_ids.append(data["class_id"])
@@ -83,7 +82,7 @@ class ClassroomToolkitService:
 
     def _audit(self, actor_id, action, target_type, target_id, details=None):
         import uuid
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor_id,
             "action": action,
             "target_type": target_type,
@@ -94,7 +93,7 @@ class ClassroomToolkitService:
 
     def _roster(self, class_id):
         members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             data = snap.to_dict() or {}
             if data.get("active") is not True:
                 continue
@@ -118,7 +117,7 @@ class ClassroomToolkitService:
         return members
 
     def _member_ok(self, class_id, student_id):
-        snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         return snap.exists and (snap.to_dict() or {}).get("active") is True
 
     # -- views ----------------------------------------------------------------
@@ -197,7 +196,7 @@ class ClassroomToolkitService:
         if actor["role"] == "student":
             views = []
             for cid in self._student_class_ids(actor, class_id):
-                room_snap = self.db.collection("classes").document(cid).get()
+                room_snap = core_store.class_doc(self.db, cid).get()
                 views.append({
                     "class_id": cid,
                     "class_name": (room_snap.to_dict() or {}).get("name", "") if room_snap.exists else "",

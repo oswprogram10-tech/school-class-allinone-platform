@@ -10,6 +10,7 @@ from datetime import timezone
 
 from .evaluation_common import _canonical, _iso, _text
 from .identity import IdentityError
+from . import core_store
 
 
 class EvaluationAIWorkflowMixin:
@@ -81,7 +82,7 @@ class EvaluationAIWorkflowMixin:
         all_evidence = p_a['evidence'] + p_b['evidence']
         for quote in all_evidence:
             if quote not in student_text:
-                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                     "actor_id": teacher_id, "action": "ai_evidence_mismatch", "target_type": "answer_version",
                     "target_id": ver["id"], "details": {"mismatched_quote": quote},
                     "created_at": datetime.datetime.now(timezone.utc)
@@ -156,7 +157,7 @@ class EvaluationAIWorkflowMixin:
             "final_feedback": final_fb,
             "updated_at": now,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_deliberation_confirmed", "target_type": "ai_deliberation",
             "target_id": delib_id, "details": {"choice": choice}, "created_at": now
         })
@@ -442,7 +443,7 @@ class EvaluationAIWorkflowMixin:
             "created_at": now,
         }
         self.db.collection("aiProposals").document(key).set(doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_ready", "target_type": "ai_proposal",
             "target_id": key, "details": {"model": doc["model"], "kind": payload["kind"]},
             "created_at": now
@@ -466,7 +467,7 @@ class EvaluationAIWorkflowMixin:
 
         now = datetime.datetime.now(timezone.utc)
         doc_ref.update({"state": "reviewed", "reviewed_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "ai_reviewed", "target_type": "ai_proposal",
             "target_id": pid, "details": {"action": action}, "created_at": now
         })
@@ -519,7 +520,7 @@ class EvaluationAIWorkflowMixin:
         self.identity.authorize_teacher_class(uid, class_id, action="read")
 
         student_id = _text(payload.get("student_id"), "학생 ID", 64)
-        mem_snap = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        mem_snap = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         if not mem_snap.exists or (mem_snap.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 학급 학생을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
 
@@ -554,7 +555,7 @@ class EvaluationAIWorkflowMixin:
             "revision": new_rev, "updated_by": teacher_id, "updated_at": now
         }
         doc_ref.set(new_doc)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "processing_permission", "target_type": "class",
             "target_id": class_id, "details": {"student_id": student_id, "purpose": purpose, "state": state},
             "created_at": now
@@ -564,7 +565,7 @@ class EvaluationAIWorkflowMixin:
     def processing_allowed(self, class_id, student_id, purpose="external_ai"):
         if not class_id or not student_id:
             return False
-        c_snap = self.db.collection("classes").document(class_id).get()
+        c_snap = core_store.class_doc(self.db, class_id).get()
         if not c_snap.exists or (c_snap.to_dict() or {}).get("active") is not True:
             return False
         teacher_id = c_snap.to_dict().get("owner_id")

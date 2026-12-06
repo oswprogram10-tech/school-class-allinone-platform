@@ -17,13 +17,14 @@ Privacy contract
   no background scheduler, so the UI must describe this lazy timing honestly.
 """
 import re
-import uuid
 from datetime import date, datetime, timedelta, timezone
 
+from .service_guards import ClassMemberGuardMixin
 from .identity import IdentityError, _email_key, _timestamp
 from .learning_common import iso as _iso
 from .learning_common import safe_id as _safe_id
 from .learning_common import text as _text
+from . import core_store
 
 CHECKINS = "wellbeingCheckins"
 CASES = "wellbeingCases"
@@ -146,7 +147,7 @@ def _doc_id(value, label, limit=400):
     return value
 
 
-class WellbeingService:
+class WellbeingService(ClassMemberGuardMixin):
     """Minimal, teacher-controlled emotional check-in and support records."""
 
     def __init__(self, identity_service):
@@ -157,14 +158,14 @@ class WellbeingService:
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        profile = self.db.collection("teachers").document(actor["id"]).get()
+        profile = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = profile.to_dict() if profile.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return profile["uid"]
 
     def _class_doc(self, class_id):
-        snap = self.db.collection("classes").document(class_id).get()
+        snap = core_store.class_doc(self.db, class_id).get()
         return snap.to_dict() if snap.exists else None
 
     def _class_ready(self, class_id, class_row=None):
@@ -211,32 +212,10 @@ class WellbeingService:
                                 403, "WELLBEING_ACCESS_DENIED")
         return "support", room
 
-    def _student_class(self, actor, class_id):
-        if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
-            raise IdentityError("학생 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        class_id = _safe_id(class_id, "학급")
-        self.identity.authorize_student_class(actor["id"], class_id)
-        return class_id
-
-    def _member_ok(self, class_id, student_id, tx=None):
-        ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")
-        snap = ref.get(transaction=tx) if tx is not None else ref.get()
-        return snap.exists and (snap.to_dict() or {}).get("active") is True
-
     def _student_row(self, student_id):
         snap = self.db.collection("students").document(student_id).get()
         row = snap.to_dict() if snap.exists else None
         return (student_id, row) if row else (student_id, None)
-
-    def _audit(self, actor_id, action, target_type, target_id, details=None):
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
-            "actor_id": actor_id,
-            "action": action,
-            "target_type": target_type,
-            "target_id": target_id,
-            "details": details or {},
-            "created_at": _now(),
-        })
 
     # -- retention ------------------------------------------------------------
     def _settings_ref(self, class_id):
@@ -321,7 +300,7 @@ class WellbeingService:
     # -- views ----------------------------------------------------------------
     def _roster(self, class_id):
         members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             data = snap.to_dict() or {}
             if data.get("active") is not True:
                 continue
@@ -442,8 +421,7 @@ class WellbeingService:
             for student_id in sorted(ids):
                 _, student = self._student_row(student_id)
                 if student:
-                    member = self.db.collection("classMemberships").document(
-                        f"{class_id}__{student_id}").get()
+                    member = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
                     number = (member.to_dict() or {}).get("number", "") if member.exists else ""
                     members.append({"student_id": student_id, "name": student.get("name", "학생"),
                                     "number": number})
@@ -495,7 +473,7 @@ class WellbeingService:
             if expires is not None and expires <= _now().timestamp():
                 continue
             teacher_id = row.get("teacher_id")
-            teacher = self.db.collection("teachers").document(teacher_id).get() if teacher_id else None
+            teacher = core_store.teacher_doc(self.db, teacher_id).get() if teacher_id else None
             profile = teacher.to_dict() if teacher and teacher.exists else {}
             rows.append({
                 "teacher_id": teacher_id,
@@ -514,7 +492,7 @@ class WellbeingService:
         teacher_id = actor["id"]
         self._teacher_uid(actor)
         result = {}
-        for snap in self.db.collection("classes").where("owner_id", "==", teacher_id).stream():
+        for snap in core_store.class_collection(self.db).where("owner_id", "==", teacher_id).stream():
             row = snap.to_dict() or {}
             if row.get("active") is True and row.get("status") != "archived":
                 result[snap.id] = {"class_id": snap.id, "name": row.get("name", "학급"), "role": "owner"}
@@ -555,8 +533,7 @@ class WellbeingService:
         if not student or (not member and not case and not recent):
             raise IdentityError("이 학급에서 확인할 지원 기록을 찾을 수 없습니다.",
                                 404, "NOT_FOUND")
-        membership = self.db.collection("classMemberships").document(
-            f"{class_id}__{student_id}").get()
+        membership = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         number = (membership.to_dict() or {}).get("number", "") if membership.exists else ""
         cutoff = _today() - timedelta(days=MAX_RECENT_DAYS)
         rows = self._recent_checkins(class_id, cutoff, student_id=student_id)
@@ -742,13 +719,13 @@ class WellbeingService:
         if email_snap.exists:
             email_doc = email_snap.to_dict() or {}
             if email_doc.get("active") is True and email_doc.get("uid"):
-                for snap in self.db.collection("teachers").where("uid", "==", email_doc["uid"]).stream():
+                for snap in core_store.teacher_collection(self.db).where("uid", "==", email_doc["uid"]).stream():
                     row = snap.to_dict() or {}
                     if row.get("active") is True:
                         target = snap.id
                         break
         if not target:
-            for snap in self.db.collection("teachers").where("email", "==", login).stream():
+            for snap in core_store.teacher_collection(self.db).where("email", "==", login).stream():
                 row = snap.to_dict() or {}
                 if row.get("active") is True:
                     target = snap.id

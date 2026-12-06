@@ -12,6 +12,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 KST = timezone(timedelta(hours=9), "Asia/Seoul")
@@ -216,7 +217,7 @@ class NotificationService:
         lookup_error = IdentityError("계정 정보를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.",
                                      503, "ACCOUNT_LOOKUP_FAILED")
         try:
-            snap = self.db.collection("teachers").document(actor["id"]).get()
+            snap = core_store.teacher_doc(self.db, actor["id"]).get()
             profile = snap.to_dict() if snap.exists else None
             uid = profile.get("uid") if profile else None
             if not isinstance(uid, str) or not uid:
@@ -296,7 +297,7 @@ class NotificationService:
                 if self._active_student_member(class_id, student_id):
                     student_rows.append(student_id)
         else:
-            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            for snap in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
                 row = snap.to_dict() or {}
                 if row.get("active") is True and row.get("student_id") and self._active_student_member(
                         class_id, row["student_id"]):
@@ -317,10 +318,10 @@ class NotificationService:
     def _active_student_member(self, class_id, student_id):
         if not isinstance(class_id, str) or not class_id or not isinstance(student_id, str) or not student_id:
             return False
-        classroom = self.db.collection("classes").document(class_id).get()
+        classroom = core_store.class_doc(self.db, class_id).get()
         if not classroom.exists or (classroom.to_dict() or {}).get("active") is not True:
             return False
-        membership = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get()
+        membership = core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get()
         member = membership.to_dict() if membership.exists else {}
         if member.get("active") is not True:
             return False
@@ -374,7 +375,7 @@ class NotificationService:
         if role == "student":
             return bool(user_id) and self._active_student_profile(user_id)
         if role == "teacher" and isinstance(user_id, str) and user_id:
-            snap = self.db.collection("teachers").document(user_id).get()
+            snap = core_store.teacher_doc(self.db, user_id).get()
             return snap.exists and (snap.to_dict() or {}).get("active") is True
         if role == "guardian" and isinstance(user_id, str) and user_id:
             snap = self.db.collection("uidMappings").document(user_id).get()

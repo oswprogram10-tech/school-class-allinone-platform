@@ -10,6 +10,7 @@ import uuid
 from datetime import datetime, timezone
 
 from .identity import IdentityError
+from . import core_store
 
 
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -53,7 +54,7 @@ class ClassroomDiagnosticsService:
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         row = teacher.to_dict() if teacher.exists else None
         uid = row.get("uid") if row else None
         if not isinstance(uid, str) or not uid:
@@ -84,7 +85,7 @@ class ClassroomDiagnosticsService:
         if not isinstance(actor, dict) or actor.get("role") != "student" or not actor.get("id"):
             raise IdentityError("학생 로그인이 필요합니다.", 403, "STUDENT_REQUIRED")
         profile = self.identity.authorize_student_class(actor["id"], class_id)
-        member = self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}").get()
+        member = core_store.class_membership_doc(self.db, f"{class_id}__{actor['id']}").get()
         return profile, (member.to_dict() or {}) if member.exists else {}
 
     @staticmethod
@@ -117,7 +118,7 @@ class ClassroomDiagnosticsService:
         if actor["role"] != "student":
             raise IdentityError("접근 권한이 없습니다.", 403, "ACCESS_DENIED")
         rows = []
-        memberships = self.db.collection("classMemberships").where("student_id", "==", actor["id"]).stream()
+        memberships = core_store.class_membership_collection(self.db).where("student_id", "==", actor["id"]).stream()
         for membership in memberships:
             member = membership.to_dict() or {}
             class_id = member.get("class_id")
@@ -129,7 +130,7 @@ class ClassroomDiagnosticsService:
                 if error.status in {403, 404}:
                     continue
                 raise
-            room_snap = self.db.collection("classes").document(class_id).get()
+            room_snap = core_store.class_doc(self.db, class_id).get()
             room = room_snap.to_dict() if room_snap.exists else {}
             pointer = self.db.collection("classroomDiagnosticClassState").document(class_id).get()
             state = pointer.to_dict() if pointer.exists else {}
@@ -177,7 +178,7 @@ class ClassroomDiagnosticsService:
                "started_at": now, "ended_at": None, "updated_at": now}
         pointer_ref = self.db.collection("classroomDiagnosticClassState").document(class_id)
         session_ref = self.db.collection("classroomDiagnosticSessions").document(session_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -210,7 +211,7 @@ class ClassroomDiagnosticsService:
         if not initial or initial.get("class_id") != class_id:
             raise IdentityError("수업 진단을 찾을 수 없습니다.", 404, "DIAGNOSTIC_NOT_FOUND")
         self._authorize_teacher_session(actor, class_id, initial, "assign")
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -247,7 +248,7 @@ class ClassroomDiagnosticsService:
             raise IdentityError("진행 중인 수업 진단을 찾을 수 없습니다.", 409, "DIAGNOSTIC_NOT_ACTIVE")
         self._authorize_teacher_session(actor, class_id, initial, "assign")
         self._authorize_teacher(actor, class_id, "assign", subject=subject_code)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
         result = {"event_id": None}
 
@@ -285,7 +286,7 @@ class ClassroomDiagnosticsService:
         pointer_ref = self.db.collection("classroomDiagnosticClassState").document(class_id)
         submission_id = f"{session_id}__{actor['id']}"
         submission_ref = self.db.collection("classroomDiagnosticSubmissions").document(submission_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction(); result = {}
 
         @self.identity._transactional
@@ -334,7 +335,7 @@ class ClassroomDiagnosticsService:
         session_ref = self.db.collection("classroomDiagnosticSessions").document(session_id)
         pointer_ref = self.db.collection("classroomDiagnosticClassState").document(class_id)
         submission_ref = self.db.collection("classroomDiagnosticSubmissions").document(f"{session_id}__{student_id}")
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         initial_snap = session_ref.get(); initial = initial_snap.to_dict() if initial_snap.exists else None
         if not initial or initial.get("class_id") != class_id:
             raise IdentityError("수업 진단을 찾을 수 없습니다.", 404, "DIAGNOSTIC_NOT_FOUND")

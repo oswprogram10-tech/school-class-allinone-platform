@@ -86,3 +86,28 @@ node tests/run_edge_offline_service_worker.js
 Foundation·교육과정 브라우저 검사는 OS 임시 폴더에 고유한 합성 DB와 프로필을 만듭니다. 결과는 기본 `tests/device-results/`에 저장하며, 이전 결과를 보존하려면 `TEST_RESULT_DIRECTORY`로 별도 경로를 지정합니다.
 
 Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. `run_edge_offline_service_worker.js`는 Microsoft Edge가 설치된 Windows에서 실행하며, 루프백 서버·임시 프로필·합성 수업만 사용해 오프라인 새로고침을 확인합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.
+
+## 새 화면 파일을 더할 때
+
+교사·학생 화면(`essay.html`)은 여러 스크립트를 정해진 순서로 한 묶음(`essay-app.js`)에 담아 실행합니다. 각 파일은 따로 실행되는 클래식 스크립트이고 전역 이름을 함께 씁니다. 새 화면 파일은 아래 규칙으로 만듭니다. 기존 파일은 이 규칙에 맞춰 한꺼번에 고치지 않습니다.
+
+**쓰는 규칙**
+
+- 파일 전체를 자기 범위로 감쌉니다: `'use strict'; (() => { … })();`. 전역에 새 이름을 만들지 않습니다. `cloud/site/guardian.js`가 이 모양입니다.
+- `essay.js`의 도구는 `window.ThinkGrowUI` 묶음으로만 꺼내 씁니다(`el`, `button`, `card`, `api`, `notice`, `render` 등 42개. 목록은 `essay.js` 맨 끝). 묶음에 없는 `essay.js` 전역은 쓰지 않습니다. 필요하면 먼저 묶음에 더할지 정합니다.
+- 묶음의 값은 **쓸 때마다** 읽습니다: `const UI = window.ThinkGrowUI;`로 받아 두고 `UI.el(...)`, `UI.classId`처럼 씁니다. 파일 맨 위에서 `const { teacherNavGroups } = UI;`처럼 미리 꺼내 두면, 뒤에 실리는 파일이 바꿔 끼운 것을 보지 못합니다.
+- 메뉴에 항목을 더하거나 화면을 떠날 때 할 일을 등록하는 것은 묶음의 여덟 이름에 대입해서 합니다: `cleanup`, `beforeNavigate`, `openUtilityPanel`, `teacherNavGroups`, `studentNavGroups`, `classView`, `assignmentView`, `studentHome`. 예: `const before = UI.teacherNavGroups; UI.teacherNavGroups = function () { const groups = before(); …; return groups; };`. 그 밖의 이름은 묶음을 통해 바꿀 수 없습니다.
+
+**등록 점검표**
+
+| 무엇을 더했나 | 등록할 곳 |
+| --- | --- |
+| 교실 PC판·온라인판이 함께 쓰는 화면 스크립트(`학생용_프로그램/`, `교사용_프로그램/`) | `서버/essay_bundle_manifest.py`의 순서 목록. `ThinkGrowUI`는 `essay.js`가 끝날 때 만들어지므로 `essay.js` 뒤에 둡니다. 교사만 쓰면 `TEACHER_ONLY`, 학생 화면도 그 이름을 읽으면 `COMMON` |
+| 위와 같음 | `tests/test_essay_assets.py`의 기대 순서 목록 |
+| 온라인판 전용 화면 스크립트(`cloud/site/*.js`) | `scripts/firebase_prepare.py`의 `essay_bundle`에 `modules.append(...)` 한 줄(공통 순서 뒤에 붙습니다) |
+| 어느 쪽이든 | `essay.js` 전체를 훑어 "이 글자가 없어야 한다"를 확인하는 테스트가 새 파일도 훑게 합니다. 파일 목록을 가진 테스트: `tests/test_teacher_copy_x4.py`(`TEACHER_FILES`), `tests/test_app_dialog.js`(`CONVERTED`) |
+| 어느 쪽이든 | `docs/maintenance/modules/shell-navigation.md`의 "현재 공통 순서" 줄 |
+| 온라인 서버가 쓰는 새 파이썬 파일(`cloud/*.py`) | `.dockerignore`의 허용 목록과 `scripts/firebase_deploy.py`의 `SOURCE_FILES`. 빠지면 서버 이미지에 실리지 않아 서버가 뜨지 않습니다 |
+| 교실 PC판 서버(`서버/`)도 가져다 쓰는 새 `cloud/*.py` | 위에 더해 `scripts/build_release.py`의 `SHARED_FILES`. 빠지면 학교 배포 묶음에 실리지 않습니다. 확인: `tests/test_release.py` |
+
+서비스 워커(`학생용_프로그램/sw.js`)와 HTML의 script 태그는 묶음 파일 하나만 가리키므로 고칠 필요가 없습니다.

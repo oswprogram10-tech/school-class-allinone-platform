@@ -18,6 +18,7 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
 const mainSection = $('all-materials'), skipAll = $('skip-all'), openPopular = $('open-popular');
 let popular = null;          // MarketPopular controller (marketplace-popular.js)
 let popularCount = 0;
+let popularReady = false;   // true once boot has all three answers and the popular screen is set up
 let mode = 'all';            // 'scene' (popular materials: scene or its list) | 'all' (main menu)
 let mainSearched = false;
 
@@ -288,20 +289,30 @@ async function boot() {
     return;
   }
   sessionState.textContent = (actor.name || '교사') + ' · 로그인됨';
-  try { paymentConfig = await call('/api/marketplace/payments/config'); }
-  catch { paymentConfig = { enabled: false }; }
-  $('open-payment-orders').hidden = paymentConfig.enabled !== true;
-  await finishReturnedPayment();
-  try {
-    const reportAccess = await call('/api/marketplace/reports');
-    $('open-reports').hidden = reportAccess.reviewer !== true;
-    isReviewer = reportAccess.reviewer === true;
-  } catch { $('open-reports').hidden = true; }
-  // MKFLOOR: ask for the popular materials first; none (or no answer) means the main menu opens straight away.
-  popular = window.MarketPopular.create(popularEnv());
-  try { await popular.load(); } catch { /* the session text is already set; the main menu says the rest */ }
+  // The three groups below do not wait for each other: payment, report access and the popular materials.
+  await Promise.all([
+    (async () => {
+      try { paymentConfig = await call('/api/marketplace/payments/config'); }
+      catch { paymentConfig = { enabled: false }; }
+      $('open-payment-orders').hidden = paymentConfig.enabled !== true;
+      await finishReturnedPayment();
+    })(),
+    (async () => {
+      try {
+        const reportAccess = await call('/api/marketplace/reports');
+        $('open-reports').hidden = reportAccess.reviewer !== true;
+        isReviewer = reportAccess.reviewer === true;
+      } catch { $('open-reports').hidden = true; }
+    })(),
+    (async () => {
+      // MKFLOOR: ask for the popular materials first; none (or no answer) means the main menu opens straight away.
+      popular = window.MarketPopular.create(popularEnv());
+      try { await popular.load(); } catch { /* the session text is already set; the main menu says the rest */ }
+    })(),
+  ]);
   popularCount = popular.count;
   popular.start();
+  popularReady = true;
   mode = window.MarketPopular.modeFor(location.search, location.hash, popularCount);
   applyMode(mode);
   if (mode === 'all') {
@@ -2263,7 +2274,7 @@ function kindLabelOf(item) {
   return item.type === 'problem' && item.bundle ? '문항 묶음' : KIND_NAMES[item.type] || '자료';
 }
 function updateOpenPopular() {
-  openPopular.hidden = !(popularCount > 0) || mode === 'scene';
+  openPopular.hidden = !popularReady || !(popularCount > 0) || mode === 'scene';
   // MKTRANS: the small stack icon and the count are real DOM; the poster stack of the transition flies into the icon's place.
   openPopular.replaceChildren(Object.assign(document.createElement('span'), { className: 'mk-stack-icon' }), document.createTextNode('인기 자료'),
     Object.assign(document.createElement('span'), { className: 'mk-count', textContent: String(popularCount) }));

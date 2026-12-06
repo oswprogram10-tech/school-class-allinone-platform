@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from . import class_roster
 from .identity import IdentityError
 from .admin_application_bridge import AdminApplicationBridge
+from . import core_store
 
 SCHOOL_ADMIN_MEMBERSHIPS = "schoolAdminMemberships"
 
@@ -149,7 +150,7 @@ class SchoolAdminDashboardService:
 
     def _active_classes(self, school_id):
         rows = []
-        for snapshot in self.db.collection("classes").where("school_id", "==", school_id).stream():
+        for snapshot in core_store.class_collection(self.db).where("school_id", "==", school_id).stream():
             data = snapshot.to_dict() or {}
             if data.get("active") is not True:
                 continue
@@ -164,7 +165,7 @@ class SchoolAdminDashboardService:
 
     def _class_students(self, class_id):
         student_ids = set()
-        for snapshot in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snapshot in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             row = snapshot.to_dict() or {}
             if row.get("active") is not True:
                 continue
@@ -340,7 +341,7 @@ class SchoolAdminDashboardService:
         """
         membership, _school = self._admin_membership(actor)
         class_id = _identifier(class_id, "학급")
-        snapshot = self.db.collection("classes").document(class_id).get()
+        snapshot = core_store.class_doc(self.db, class_id).get()
         room = snapshot.to_dict() if getattr(snapshot, "exists", False) else None
         if (not room or room.get("school_id") != membership["school_id"]
                 or room.get("active") is not True):
@@ -379,7 +380,7 @@ class SchoolAdminDashboardService:
                 "updated_at": _iso(plan.get("updated_at")),
             }
 
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "actor_role": "school_admin",
             "action": "school_admin.class_detail.read",

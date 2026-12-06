@@ -13,7 +13,8 @@ import re
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _timestamp, grant_is_active
+from .identity import IdentityError, grant_is_active
+from . import core_store
 
 
 CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game", "vote"]
@@ -70,7 +71,7 @@ class ClassroomDataService:
     def _teacher_name(self, teacher_id):
         if not isinstance(teacher_id, str) or not teacher_id:
             return ""
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         data = snap.to_dict() if snap.exists else None
         name = (data or {}).get("name")
         return name if isinstance(name, str) else ""
@@ -78,7 +79,7 @@ class ClassroomDataService:
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
-        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        teacher = core_store.teacher_doc(self.db, actor["id"]).get()
         profile = teacher.to_dict() if teacher.exists else None
         uid = profile.get("uid") if profile else None
         if not isinstance(uid, str) or not uid:
@@ -93,7 +94,7 @@ class ClassroomDataService:
         section = _text(payload.get("section", ""), "반", 30, False)
         class_id = _safe_id(migration_id, "이관 학급") if migration_id else uuid.uuid4().hex
         if migration_id:
-            previous = self.db.collection("classes").document(class_id).get()
+            previous = core_store.class_doc(self.db, class_id).get()
             if previous.exists:
                 current = previous.to_dict() or {}
                 if current.get("owner_id") != actor["id"] or current.get("migration_id") != migration_id:
@@ -123,8 +124,8 @@ class ClassroomDataService:
         if has_active_membership:
             document["school_id"] = verified_school_id
         batch = self.db.batch()
-        batch.create(self.db.collection("classes").document(class_id), document)
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.class_doc(self.db, class_id), document)
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": actor["id"], "action": "create", "target_type": "class",
             "target_id": class_id, "details": {}, "created_at": created,
         })
@@ -136,7 +137,7 @@ class ClassroomDataService:
         uid = self._teacher_uid(actor)
         self.identity._teacher_profile(uid)
         rows = {}
-        owner_query = self.db.collection("classes").where("owner_id", "==", actor["id"])
+        owner_query = core_store.class_collection(self.db).where("owner_id", "==", actor["id"])
         for snapshot in owner_query.stream():
             data = snapshot.to_dict() or {}
             if data.get("active") is True:
@@ -175,7 +176,7 @@ class ClassroomDataService:
         uid = self._teacher_uid(actor)
         class_id = _safe_id(class_id, "학급")
         self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        members = self.db.collection("classMemberships").where("class_id", "==", class_id).stream()
+        members = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream()
         result = []
         for member in members:
             membership = member.to_dict() or {}
@@ -213,7 +214,7 @@ class ClassroomDataService:
                 or term not in {1, 2}):
             raise IdentityError("학교급·학년도·학년·학기를 확인해 주세요.", 400, "INVALID_ACADEMIC_PROFILE")
         from google.cloud.firestore import transactional
-        ref = self.db.collection("classes").document(class_id)
+        ref = core_store.class_doc(self.db, class_id)
         @transactional
         def save(tx):
             snap = ref.get(transaction=tx)
@@ -227,7 +228,7 @@ class ClassroomDataService:
                           academic_revision=revision + 1, academic_updated_by=actor["id"],
                           academic_updated_at=datetime.now(timezone.utc).isoformat())
             tx.update(ref, values)
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "academic-profile-update", "target_type": "class",
                 "target_id": class_id, "details": values, "created_at": datetime.now(timezone.utc)})
             return values
@@ -241,7 +242,7 @@ class ClassroomDataService:
         section = _text(payload.get("section", ""), "반", 30, False)
         grade = _text(payload.get("grade", ""), "학년", 30, False)
         from google.cloud.firestore import transactional
-        ref = self.db.collection("classes").document(class_id)
+        ref = core_store.class_doc(self.db, class_id)
         @transactional
         def save(tx):
             snap = ref.get(transaction=tx)
@@ -274,7 +275,7 @@ class ClassroomDataService:
                 return result
             now = datetime.now(timezone.utc)
             tx.update(ref, {**wanted, **academic, "updated_at": now, "updated_by": actor["id"]})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "class-update", "target_type": "class",
                 "target_id": class_id, "details": {"before": before, "after": after, "academic_synced": synced},
                 "created_at": now})
@@ -332,7 +333,7 @@ class ClassroomDataService:
         if student_id:
             student_id = _safe_id(student_id, "학생")
             student_ref = self.db.collection("students").document(student_id)
-            member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+            member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
             current_member = member_ref.get()
             current_number = (current_member.to_dict() or {}).get("number") if current_member.exists else None
             if self._number_key(current_number) != self._number_key(number):
@@ -350,7 +351,7 @@ class ClassroomDataService:
                     raise IdentityError("담당 학급의 학생만 수정할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
                 tx.update(student_ref, {"name": name, "updated_at": datetime.now(timezone.utc)})
                 tx.update(member_ref, {"number": number, "updated_at": datetime.now(timezone.utc)})
-                tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                     "actor_id": actor["id"], "action": "update_student", "target_type": "user",
                     "target_id": student_id, "details": {}, "created_at": datetime.now(timezone.utc),
                 })
@@ -363,7 +364,7 @@ class ClassroomDataService:
             previous = self.db.collection("students").document(student_id).get()
             if previous.exists:
                 student = previous.to_dict() or {}
-                member = self.db.collection("classMemberships").document(class_id + "__" + student_id).get()
+                member = core_store.class_membership_doc(self.db, class_id + "__" + student_id).get()
                 if student.get("migration_id") != migration_id or not member.exists or (member.to_dict() or {}).get("active") is not True:
                     raise IdentityError("기존 학생과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
                 return {"id": student_id, "login": student.get("login")}
@@ -374,7 +375,7 @@ class ClassroomDataService:
         created = datetime.now(timezone.utc)
         student_ref = self.db.collection("students").document(student_id)
         login_ref = self.db.collection("studentLogins").document(hashlib.sha256(login.casefold().encode("utf-8")).hexdigest())
-        membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -387,7 +388,7 @@ class ClassroomDataService:
             tx.create(login_ref, {"student_id": student_id, "created_at": created})
             tx.create(membership_ref, {"student_id": student_id, "class_id": class_id,
                                        "active": True, "number": number, "joined_at": created})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": actor["id"], "action": "add_student", "target_type": "class",
                 "target_id": class_id, "details": {"student_id": student_id}, "created_at": created,
             })
@@ -501,7 +502,7 @@ class ClassroomDataService:
 
     def _existing_roster(self, class_id):
         rows = {}
-        for snapshot in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+        for snapshot in core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream():
             membership = snapshot.to_dict() or {}
             if membership.get("active") is not True:
                 continue
@@ -648,12 +649,11 @@ class ClassroomDataService:
                 "line": row["line"],
                 "student_ref": self.db.collection("students").document(student_id),
                 "login_ref": self.db.collection("studentLogins").document(login_key),
-                "membership_ref": self.db.collection("classMemberships").document(
-                    class_id + "__" + student_id),
+                "membership_ref": core_store.class_membership_doc(self.db, class_id + "__" + student_id),
                 "student": {"uid": student_id, "login": login, **credential_fields,
                             "name": row["name"], "active": True, "created_at": now},
             })
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         transaction = self.db.transaction()
 
         @self.identity._transactional

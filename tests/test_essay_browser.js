@@ -72,6 +72,18 @@ function harness(saveRequest,readRequest,role='student',leadingButton=false) {
       return saveRequest(JSON.parse(options.body));
     }});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay.js'),'utf8'),context);
+  // Page order: essay-dashboard.js (dashboard()) runs right after essay.js (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-dashboard.js'),'utf8'),context);
+  // Then essay-weekly-calendar.js (weeklyCalendarView()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-weekly-calendar.js'),'utf8'),context);
+  // Then essay-problem.js (problemView()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-problem.js'),'utf8'),context);
+  // Then essay-ai-authoring.js (openAIAuthoringModal()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-ai-authoring.js'),'utf8'),context);
+  // Then essay-student-answer.js (studentAnswer()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-student-answer.js'),'utf8'),context);
+  // Then essay-student-home.js (studentHome()), as in the bundle (plan 5-3).
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-student-home.js'),'utf8'),context);
   return {context,elements,intervals,timeouts,durations};
 }
 

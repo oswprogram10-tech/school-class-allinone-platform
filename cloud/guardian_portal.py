@@ -6,6 +6,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError, _email_key, _timestamp
+from . import core_store
 
 
 EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
@@ -117,10 +118,10 @@ class GuardianPortalService:
 
         mapping_ref = self.db.collection("uidMappings").document(uid)
         link_ref = self.db.collection("guardianLinks").document(_link_id(uid, class_id, student_id))
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
-        membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         transaction = self.db.transaction()
         created_at = _now()
 
@@ -172,7 +173,7 @@ class GuardianPortalService:
                 tx.create(link_ref, link_doc)
             tx.update(invite_ref, {"status": "redeemed", "redeemed_at": created_at,
                                    "redeemed_by": uid})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "guardian_link_requested",
                 "target_type": "guardian_link", "target_id": link_ref.id,
                 "details": {"class_id": class_id, "student_id": student_id},
@@ -272,10 +273,10 @@ class GuardianPortalService:
                    for value in (class_id, student_id, teacher_id)):
             raise IdentityError("초대 정보를 확인할 수 없습니다.", 400, "INVITE_INVALID")
         link_ref = self.db.collection("guardianLinks").document(_link_id(guardian["id"], class_id, student_id))
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
-        member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        member_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         mapping_ref = self.db.collection("uidMappings").document(guardian["id"])
         now = _now()
         transaction = self.db.transaction()
@@ -322,7 +323,7 @@ class GuardianPortalService:
             else:
                 tx.create(link_ref, link_doc)
             tx.update(invite_ref, {"status": "redeemed", "redeemed_at": now, "redeemed_by": guardian["id"]})
-            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+            tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "guardian_link_requested", "target_type": "guardian_link",
                 "target_id": link_ref.id, "details": {"class_id": class_id, "student_id": student_id},
                 "created_at": now,
@@ -371,7 +372,7 @@ class GuardianPortalService:
             "teacher_id": teacher_id, "email_hash": _email_key(email),
             "status": "issued", "created_at": now, "expires_at": expires,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_invite_created", "target_type": "student",
             "target_id": student_id, "details": {"class_id": class_id, "invite_id": invite_ref.id},
             "created_at": now,
@@ -380,12 +381,8 @@ class GuardianPortalService:
                 "guardian_email": email, "expires_at": expires.isoformat()}
 
     def list_links(self, actor, class_id):
-        teacher_id = self._teacher(actor)
-        class_id = _safe(class_id, "학급", 128)
-        uid = self._teacher_uid(teacher_id)
-        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        if room.get("owner_id") != teacher_id:
-            raise IdentityError("보호자 연결 관리는 학급 담당 교사만 할 수 있습니다.", 403, "ROSTER_OWNER_REQUIRED")
+        teacher_id, class_id = self._roster_owner_class(actor, class_id,
+                                                        "보호자 연결 관리는 학급 담당 교사만 할 수 있습니다.")
         rows = []
         for snap in self.db.collection("guardianLinks").where("class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
             row = snap.to_dict() or {}
@@ -436,10 +433,10 @@ class GuardianPortalService:
             status = "revoked"
         now = _now()
         transaction = self.db.transaction()
-        class_ref = self.db.collection("classes").document(class_id)
+        class_ref = core_store.class_doc(self.db, class_id)
         student_ref = self.db.collection("students").document(student_id)
-        membership_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
-        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        membership_ref = core_store.class_membership_doc(self.db, class_id + "__" + student_id)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
 
         @self.identity._transactional
         def decide(tx):
@@ -537,7 +534,7 @@ class GuardianPortalService:
             "created_at": now, "updated_at": now,
         }
         self.db.collection("guardianReports").document(report_id).create(report)
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_report_published", "target_type": "guardian_report",
             "target_id": report_id, "details": {"class_id": class_id, "student_id": student_id,
                                                   "selected_record_count": len(selected)},
@@ -546,12 +543,8 @@ class GuardianPortalService:
         return {"status": "published", "report_id": report_id, "message": "선택한 보호자에게 주간 요약을 공유했습니다."}
 
     def list_reports(self, actor, class_id):
-        teacher_id = self._teacher(actor)
-        class_id = _safe(class_id, "학급", 128)
-        uid = self._teacher_uid(teacher_id)
-        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        if room.get("owner_id") != teacher_id:
-            raise IdentityError("보호자 공유 관리는 학급 담당 교사만 할 수 있습니다.", 403, "ROSTER_OWNER_REQUIRED")
+        teacher_id, class_id = self._roster_owner_class(actor, class_id,
+                                                        "보호자 공유 관리는 학급 담당 교사만 할 수 있습니다.")
         rows = []
         for snap in self.db.collection("guardianReports").where("class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
             report = snap.to_dict() or {}
@@ -588,7 +581,7 @@ class GuardianPortalService:
             raise IdentityError("학급 담당 교사만 공유를 취소할 수 있습니다.", 403, "ROSTER_OWNER_REQUIRED")
         now = _now()
         ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_report_revoked", "target_type": "guardian_report",
             "target_id": report_id, "details": {"class_id": class_id, "student_id": report.get("student_id")},
             "created_at": now,
@@ -638,7 +631,7 @@ class GuardianPortalService:
             "summary": summary, "status": "published",
             "created_at": now, "updated_at": now,
         })
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_wellbeing_summary_published",
             "target_type": "guardian_wellbeing_summary", "target_id": summary_id,
             "details": {"class_id": class_id, "student_id": student_id,
@@ -649,13 +642,8 @@ class GuardianPortalService:
                 "message": "선생님이 작성한 마음 지원 요약을 보호자에게 공유했습니다."}
 
     def list_wellbeing_summaries(self, actor, class_id):
-        teacher_id = self._teacher(actor)
-        class_id = _safe(class_id, "학급", 128)
-        uid = self._teacher_uid(teacher_id)
-        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
-        if room.get("owner_id") != teacher_id:
-            raise IdentityError("마음 지원 요약 관리는 학급 담당 교사만 할 수 있습니다.",
-                                403, "ROSTER_OWNER_REQUIRED")
+        teacher_id, class_id = self._roster_owner_class(actor, class_id,
+                                                        "마음 지원 요약 관리는 학급 담당 교사만 할 수 있습니다.")
         rows = []
         for snap in self.db.collection(WELLBEING_SUMMARIES).where(
                 "class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
@@ -698,7 +686,7 @@ class GuardianPortalService:
                                 403, "ROSTER_OWNER_REQUIRED")
         now = _now()
         ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
-        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+        core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
             "actor_id": teacher_id, "action": "guardian_wellbeing_summary_revoked",
             "target_type": "guardian_wellbeing_summary", "target_id": summary_id,
             "details": {"class_id": class_id, "student_id": row.get("student_id")},
@@ -712,11 +700,21 @@ class GuardianPortalService:
         return actor["id"]
 
     def _teacher_uid(self, teacher_id):
-        snap = self.db.collection("teachers").document(teacher_id).get()
+        snap = core_store.teacher_doc(self.db, teacher_id).get()
         profile = snap.to_dict() if snap.exists else None
         if not profile or profile.get("active") is not True or not isinstance(profile.get("uid"), str):
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return profile["uid"]
+
+    def _roster_owner_class(self, actor, class_id, owner_message):
+        """Return (teacher_id, class_id) after requiring the class's roster-owner teacher."""
+        teacher_id = self._teacher(actor)
+        class_id = _safe(class_id, "학급", 128)
+        uid = self._teacher_uid(teacher_id)
+        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
+        if room.get("owner_id") != teacher_id:
+            raise IdentityError(owner_message, 403, "ROSTER_OWNER_REQUIRED")
+        return teacher_id, class_id
 
     def _email_is_verified(self, uid):
         try:
@@ -756,7 +754,7 @@ class GuardianPortalService:
                 or not class_row or class_row.get("active") is not True
                 or class_row.get("owner_id") != teacher_id):
             return False
-        teacher_snap = self.db.collection("teachers").document(teacher_id).get()
+        teacher_snap = core_store.teacher_doc(self.db, teacher_id).get()
         teacher = teacher_snap.to_dict() if teacher_snap.exists else None
         if (not teacher or teacher.get("active") is not True
                 or not isinstance(teacher.get("uid"), str)):
@@ -785,10 +783,9 @@ class GuardianPortalService:
                 found_name = str(row.get("guardian_name") or "").strip()
             if row.get("status") not in {"pending", "active"}:
                 continue
-            class_snap = self.db.collection("classes").document(row.get("class_id", "")).get()
+            class_snap = core_store.class_doc(self.db, row.get("class_id", "")).get()
             student_snap = self.db.collection("students").document(row.get("student_id", "")).get()
-            membership = self.db.collection("classMemberships").document(
-                str(row.get("class_id", "")) + "__" + str(row.get("student_id", ""))).get()
+            membership = core_store.class_membership_doc(self.db, str(row.get("class_id", "")) + "__" + str(row.get("student_id", ""))).get()
             class_row = class_snap.to_dict() if class_snap.exists else None
             student = student_snap.to_dict() if student_snap.exists else None
             member = membership.to_dict() if membership.exists else None

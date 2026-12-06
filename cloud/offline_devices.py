@@ -9,6 +9,7 @@ import time
 import uuid
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from .identity import IdentityError
+from . import core_store
 
 APPS = {"teacher": "com.thinkgrow.offline.teacher", "student": "com.thinkgrow.offline.student", "guardian": "com.thinkgrow.offline.parent"}
 WEEK = 7 * 24 * 60 * 60 * 1000
@@ -100,7 +101,7 @@ class OfflineDeviceService:
         if role == "student":
             actor, _ = self.identity._student_profile(subject)
         elif role == "teacher":
-            snap = self.db.collection("teachers").document(subject).get()
+            snap = core_store.teacher_doc(self.db, subject).get()
             row = snap.to_dict() if snap.exists else {}
             actor = self.identity._teacher_profile(row.get("uid", ""))
         elif role == "guardian":
@@ -123,7 +124,7 @@ class OfflineDeviceService:
             assignment_id = text(assignment_id)
             assignment, _ = self.assessment()._authorize_student_assignment(actor, assignment_id)
             class_id = text(assignment.get("class_id"))
-            room = self.db.collection("classes").document(class_id).get()
+            room = core_store.class_doc(self.db, class_id).get()
             room = room.to_dict() if room.exists else {}
             school_id = room.get("school_id")
             if not school_id:

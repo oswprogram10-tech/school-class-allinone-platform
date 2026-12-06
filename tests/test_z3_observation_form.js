@@ -145,7 +145,8 @@ test('essay-stage4.js: timeline card has the folded writing form and the visibil
 });
 
 test('classView roster row: lazy 관찰 기록 쓰기 button after 수정 저장, toggled with hidden', () => {
-  const start = essay.indexOf('async function classView(parent) {'), end = essay.indexOf('async function problemView(parent) {');
+  // End marker: the pointer comment essay.js keeps where problemView() was; the function moved to essay-problem.js (plan 5-3).
+  const start = essay.indexOf('async function classView(parent) {'), end = essay.indexOf("// problemView(parent), the teacher's problem authoring screen, lives in essay-problem.js");
   const source = essay.slice(start, end);
   assert.ok(source.includes("button('관찰 기록 쓰기'"));
   assert.ok(source.indexOf("button('수정 저장'") < source.indexOf("button('관찰 기록 쓰기'"));

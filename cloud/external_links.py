@@ -36,6 +36,7 @@ from urllib.parse import urlsplit
 from .identity import IdentityError
 from .learning_common import safe_id as _safe_id, text as _text
 from .school_admin import require_school_admin
+from . import core_store
 
 
 SCHOOL_HOSTS = "schoolExternalHosts"
@@ -174,7 +175,7 @@ class ExternalLinkService:
 
     # ------------------------------------------------------------------ helpers
     def _audit(self, actor_id, action, target_type, target_id, details):
-        collection = self.db.collection("auditLogs")
+        collection = core_store.audit_log_collection(self.db)
         reference = collection.document(uuid.uuid4().hex)
         reference.set({
             "actor_id": actor_id,
@@ -570,7 +571,7 @@ class ExternalLinkService:
     def student_links(self, actor, class_id):
         class_id = self._student_class(actor, class_id)
         rows = self._purge_expired(self._active_links(class_id))
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         class_school = (room.to_dict() or {}).get("school_id") if room.exists else None
         now = _now().timestamp()
         visible = []
@@ -607,7 +608,7 @@ class ExternalLinkService:
         data = snapshot.to_dict() if snapshot.exists else None
         if (not data or data.get("class_id") != class_id or data.get("status") != "active"):
             raise IdentityError("이 링크는 만료되었거나 취소되었습니다.", 410, "LINK_UNAVAILABLE")
-        room = self.db.collection("classes").document(class_id).get()
+        room = core_store.class_doc(self.db, class_id).get()
         class_school = (room.to_dict() or {}).get("school_id") if room.exists else None
         if class_school and data.get("school_id") != class_school:
             self._purge(link_id, data, "system", "revoked")

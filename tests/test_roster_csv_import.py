@@ -461,7 +461,21 @@ class ClientCsvEncodingTests(unittest.TestCase):
         source = (ROOT / "학생용_프로그램" / "essay.js").read_text(encoding="utf-8")
         self.assertIn("new TextDecoder('utf-8',{fatal:true})", source)
         self.assertIn("new TextDecoder('euc-kr',{fatal:true})", source)
-        self.assertNotIn("await selected.text()", source)
+        # dashboard(parent) lives in essay-dashboard.js, loaded right after essay.js (plan 5-3).
+        dashboard = (ROOT / "학생용_프로그램" / "essay-dashboard.js").read_text(encoding="utf-8")
+        # weeklyCalendarView(parent) lives in essay-weekly-calendar.js, loaded after essay.js (plan 5-3).
+        weekly_calendar = (ROOT / "학생용_프로그램" / "essay-weekly-calendar.js").read_text(encoding="utf-8")
+        # problemView(parent) lives in essay-problem.js, loaded after essay.js (plan 5-3).
+        problem_screen = (ROOT / "학생용_프로그램" / "essay-problem.js").read_text(encoding="utf-8")
+        # openAIAuthoringModal(...) lives in essay-ai-authoring.js, loaded after essay.js (plan 5-3).
+        ai_authoring_screen = (ROOT / "학생용_프로그램" / "essay-ai-authoring.js").read_text(encoding="utf-8")
+        # studentAnswer(parent, id, options) lives in essay-student-answer.js, loaded after essay.js (plan 5-3).
+        student_answer_screen = (ROOT / "학생용_프로그램" / "essay-student-answer.js").read_text(encoding="utf-8")
+        # studentHome(parent) lives in essay-student-home.js, loaded after essay.js (plan 5-3).
+        student_home_screen = (ROOT / "학생용_프로그램" / "essay-student-home.js").read_text(encoding="utf-8")
+        # studentCoursesView(parent) lives in essay-student-courses.js, loaded after essay.js (plan 5-3).
+        student_courses_screen = (ROOT / "학생용_프로그램" / "essay-student-courses.js").read_text(encoding="utf-8")
+        self.assertNotIn("await selected.text()", source + dashboard + weekly_calendar + problem_screen + ai_authoring_screen + student_answer_screen + student_home_screen + student_courses_screen)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)

@@ -38,6 +38,7 @@ from urllib.parse import parse_qs, urlsplit
 from .identity import IdentityError
 from .marketplace_covers import drop_quietly
 from .marketplace_popular import MarketplacePopularStore
+from . import core_store
 
 COLLECTION = "gameContentShares"
 REPORT_COLLECTION = "gameContentShareReports"
@@ -216,7 +217,7 @@ def report_share(db, transactional, reporter_id: str, share_id: Any, payload: An
     share_ref = db.collection(COLLECTION).document(share_id)
     report_id = hashlib.sha256(f"{reporter_id}:game_content:{share_id}".encode("utf-8")).hexdigest()
     report_ref = db.collection(REPORT_COLLECTION).document(report_id)
-    audit_ref = db.collection("auditLogs").document(hashlib.sha256(
+    audit_ref = core_store.audit_log_doc(db, hashlib.sha256(
         f"game-content-report:{report_id}".encode("utf-8")).hexdigest()[:32])
     now = datetime.now(timezone.utc)
 
@@ -321,7 +322,7 @@ class GameContentShareService:
 
     def _audit(self, actor_id: str, action: str, share_id: str, details: Dict[str, Any]) -> None:
         try:
-            self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            core_store.audit_log_doc(self.db, uuid.uuid4().hex).set({
                 "actor_id": actor_id, "action": action, "target_type": "game_content_share",
                 "target_id": share_id, "details": details, "created_at": self._clock(),
             })

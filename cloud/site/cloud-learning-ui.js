@@ -1,6 +1,17 @@
 'use strict';
 // Generated cloud bundle only; load after all essay-stage modules, before scope.
 // Keep the API client's errors, authentication and all server permissions intact.
+// One request for the student's classes, shared by the home cards drawn in the same turn.
+// Only an in-flight request is shared; nothing is kept once it has settled.
+// A top-level function declaration of this classic script, so cloud-external-links-ui.js can call it too.
+function studentHomeRooms() {
+  const shared=studentHomeRooms; // the pending request is kept on the function, so this adds one global name only
+  if(!shared.pending) {
+    const request=api('memberships'), clear=()=>{ if(shared.pending===request) shared.pending=null; };
+    shared.pending=request; request.then(clear,clear);
+  }
+  return shared.pending;
+}
 const CloudLearningUI = (() => {
   const rawApi = api;
   const list = value => Array.isArray(value) ? value : [];
@@ -1363,7 +1374,7 @@ const CloudLearningUI = (() => {
   studentHome=function(parent) {
     originalStudentHome(parent);
     return section(parent,'학급 AI 사용 약속',async box=> {
-      const rooms=await api('memberships'),select=field(box,'약속을 확인할 학급','cloudStudentPromiseClass','','select');
+      const rooms=await studentHomeRooms(),select=field(box,'약속을 확인할 학급','cloudStudentPromiseClass','','select');
       rooms.forEach(room=>option(select,room.id,room.name)); const output=el('div'); box.append(output);
       const draw=async()=> {
         output.replaceChildren(); if(!select.value) { empty(output,'활성 소속 학급이 없습니다.'); return; }

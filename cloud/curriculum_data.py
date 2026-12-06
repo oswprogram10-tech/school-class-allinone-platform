@@ -9,16 +9,12 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from .identity import IdentityError
+from .evaluation_common import _text
+from . import core_store
 
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
-
-
-def _text(value, label, limit, required=True):
-    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
-        raise IdentityError(f"{label}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-    return value.strip()
 
 
 def _iso(value):
@@ -37,7 +33,7 @@ class CurriculumDataService:
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "CLASS_ACCESS_DENIED")
         teacher_id = actor["id"]
-        profile = self.db.collection("teachers").document(teacher_id).get()
+        profile = core_store.teacher_doc(self.db, teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return teacher_id
@@ -188,7 +184,7 @@ class CurriculumDataService:
         }
 
         release_ref = self.db.collection('curriculumReleases').document(rid)
-        teacher_ref = self.db.collection('teachers').document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -208,7 +204,7 @@ class CurriculumDataService:
             tx.create(release_ref, release_doc)
             for standard in standards_docs:
                 tx.create(self.db.collection('curriculumStandards').document(standard['id']), standard)
-            tx.create(self.db.collection('auditLogs').document(audit_id), audit_doc)
+            tx.create(core_store.audit_log_doc(self.db, audit_id), audit_doc)
             return True
 
         try:
@@ -239,7 +235,7 @@ class CurriculumDataService:
         now = datetime.now(timezone.utc)
         archived_val = payload['archived']
 
-        audit_ref = self.db.collection('auditLogs').document(uuid.uuid4().hex)
+        audit_ref = core_store.audit_log_doc(self.db, uuid.uuid4().hex)
         audit_doc = {
             'actor_id': teacher_id,
             'action': 'curriculum_archive',
@@ -249,7 +245,7 @@ class CurriculumDataService:
             'created_at': now,
         }
 
-        teacher_ref = self.db.collection('teachers').document(teacher_id)
+        teacher_ref = core_store.teacher_doc(self.db, teacher_id)
         transaction = self.db.transaction()
 
         @self.identity._transactional

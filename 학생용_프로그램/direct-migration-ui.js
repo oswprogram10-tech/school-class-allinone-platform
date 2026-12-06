@@ -9,7 +9,7 @@
     const body=element('section','',dialog);
     let stopped=false,snapshotId=null;
     const button=(text,parent,fn)=>{const b=element('button',text,parent);b.type='button';b.style.margin='6px';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(error){notice.textContent=error.message;}finally{b.disabled=false;}};return b;};
-    const close=button('닫기',dialog,()=>{stopped=true;dialog.close();dialog.remove();});
+    button('닫기',dialog,()=>{stopped=true;dialog.close();dialog.remove();});
     dialog.addEventListener('cancel',()=>{stopped=true;});
     document.body.append(dialog);dialog.showModal();
     async function api(action,payload={}) {

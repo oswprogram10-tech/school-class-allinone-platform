@@ -269,6 +269,9 @@
           <label>활동 제목
             <input id="inq-formTitle" required maxlength="100" placeholder="예: [과학] 물의 증발과 우리 생활 속 활용">
           </label>
+          <label>교과
+            <select id="inq-formSubject"></select>
+          </label>
           <label>협력 탐구 모드
             <select id="inq-formMode">
               <option value="standard">기본 협력 모드 (단일 모둠 탐구)</option>
@@ -742,7 +745,7 @@
         </div>
         <div class="actions inq-card-actions">
           <button type="button" class="btn-open-workspace" data-id="${escapeHtml(act.id)}">관제실 열기</button>
-          <button type="button" class="secondary btn-edit-act" data-id="${escapeHtml(act.id)}">수정</button>
+          <button type="button" class="secondary btn-edit-act" data-id="${escapeHtml(act.id)}"${act.status === 'finished' ? ' disabled title="종료된 활동은 수정할 수 없습니다."' : ''}>수정</button>
           <button type="button" class="secondary btn-clone-act" data-id="${escapeHtml(act.id)}">복사본 만들기</button>
           <button type="button" class="secondary inq-btn-danger btn-delete-act" data-id="${escapeHtml(act.id)}">삭제</button>
         </div>
@@ -1513,10 +1516,18 @@
   // -------------------------------------------------------------
   // Activity Modal (Create / Edit / Clone / Delete)
   // -------------------------------------------------------------
+  // Subject options come from essay.js SUBJECT_OPTIONS (loaded before this file in the teacher bundle).
+  function fillSubjectOptions() {
+    const select = $('formSubject');
+    if (!select || select.options.length) return;
+    SUBJECT_OPTIONS.forEach((name) => select.append(new Option(name, name)));
+  }
+
   function openModal(act = null) {
     const modal = $('activityModal');
     const titleEl = $('modalTitle');
     modal.hidden = false;
+    fillSubjectOptions();
 
     if (act) {
       titleEl.textContent = '탐구 활동 수정하기';
@@ -1524,6 +1535,7 @@
       $('formClassId').value = act.class_id;
       $('formClassId').disabled = true;
       $('formTitle').value = act.title;
+      $('formSubject').value = SUBJECT_OPTIONS.includes(act.subject) ? act.subject : '과학';
       $('formMode').value = act.mode || 'standard';
       $('jigsawTopicsConfigField').hidden = $('formMode').value !== 'jigsaw';
       if (act.mode === 'jigsaw' && act.jigsaw_config?.topics) {
@@ -1550,6 +1562,7 @@
       const preferred = classes.find((c) => c.id === currentClassId()) || classes[0];
       if (preferred) $('formClassId').value = preferred.id;
       $('formTitle').value = '';
+      $('formSubject').value = '과학';
       $('formMode').value = 'standard';
       $('jigsawTopicsConfigField').hidden = true;
       $('formJigsawTopics').value = '1. 물의 증발 조건 (온도, 바람, 습도)\n2. 물의 응결 조건과 현상\n3. 우리 생활 속 증발의 활용과 사례';
@@ -1597,6 +1610,7 @@
       stages,
       mission_config: missionConfig,
       mode,
+      subject: $('formSubject').value,
     };
 
     if (mode === 'jigsaw') {

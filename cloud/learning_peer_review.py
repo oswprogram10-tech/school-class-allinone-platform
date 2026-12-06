@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
+from . import core_store
 
 
 DEFAULT_PEER_ALIASES = [
@@ -26,10 +27,10 @@ class PeerReviewMixin:
             raise IdentityError("활성 과제만 동료 피드백에 사용할 수 있습니다.", 403, "PEER_ACCESS_DENIED")
         if tx is not None:
             class_id = assignment["class_id"]
-            room = self.db.collection("classes").document(class_id).get(transaction=tx).to_dict() or {}
+            room = core_store.class_doc(self.db, class_id).get(transaction=tx).to_dict() or {}
             student = self.db.collection("students").document(student_id).get(transaction=tx).to_dict() or {}
             self.db.collection("uidMappings").document(student.get("uid") or student_id).get(transaction=tx)
-            self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get(transaction=tx)
+            core_store.class_membership_doc(self.db, f"{class_id}__{student_id}").get(transaction=tx)
             self.db.collection("studentProcessingPermissions").document(
                 f"{class_id}__{student_id}__peer_review").get(transaction=tx)
             self.db.collection("retentionPolicies").document(class_id).get(transaction=tx)
@@ -92,13 +93,13 @@ class PeerReviewMixin:
         a_snap = self.db.collection("assignments").document(assignment_id).get(transaction=tx)
         assignment = a_snap.to_dict() or {}
         class_id = assignment.get("class_id", "")
-        self.db.collection("classes").document(class_id).get(transaction=tx)
-        self.db.collection("teachers").document(teacher_id).get(transaction=tx)
+        core_store.class_doc(self.db, class_id).get(transaction=tx)
+        core_store.teacher_doc(self.db, teacher_id).get(transaction=tx)
         self.db.collection("classTeacherGrants").document(f"{class_id}__{teacher_id}").get(transaction=tx)
         self.assessment._authorize_teacher_assignment(actor, assignment_id, "assign", tx=tx)
 
         active_students = []
-        memberships = self.db.collection("classMemberships").where("class_id", "==", class_id).stream(transaction=tx)
+        memberships = core_store.class_membership_collection(self.db).where("class_id", "==", class_id).stream(transaction=tx)
         for m_snap in memberships:
             m_doc = m_snap.to_dict() or {}
             if m_doc.get("active") is True:
@@ -156,7 +157,7 @@ class PeerReviewMixin:
                 "created_at": now,
             })
         tx.update(a_snap.reference, {"peer_pair_revision": assignment.get("peer_pair_revision", 0) + 1})
-        batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        batch.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id,
             "action": "peer_pairs_assigned",
             "target_type": "assignment",
@@ -256,7 +257,7 @@ class PeerReviewMixin:
             "created_at": now,
             "updated_at": now,
         })
-        tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": student_id, "action": "peer_review_submit", "target_type": "peer_review",
             "target_id": review_id, "details": {"assignment_id": pair.get("assignment_id")}, "created_at": now,
         })
@@ -307,7 +308,7 @@ class PeerReviewMixin:
         review = snap.to_dict() or {}
         assignment, _ = self.assessment._authorize_teacher_assignment(
             actor, review.get("assignment_id"), "grade", tx=tx)
-        self.db.collection("teachers").document(teacher_id).get(transaction=tx)
+        core_store.teacher_doc(self.db, teacher_id).get(transaction=tx)
         self.db.collection("classTeacherGrants").document(
             f"{assignment['class_id']}__{teacher_id}").get(transaction=tx)
         pair = self._peer_review_pair(review, tx=tx)
@@ -331,7 +332,7 @@ class PeerReviewMixin:
             update_doc["is_exemplary"] = False
             new_status = review.get("status")
         tx.update(review_ref, update_doc)
-        tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": teacher_id, "action": "peer_review_moderate", "target_type": "peer_review",
             "target_id": review_id, "details": {"action": action}, "created_at": now,
         })
@@ -395,7 +396,7 @@ class PeerReviewMixin:
         self._peer_review_pair(review, tx=tx)
         now = datetime.now(timezone.utc)
         tx.update(review_ref, {"status": "reported", "report_reason": reason, "updated_at": now})
-        tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+        tx.create(core_store.audit_log_doc(self.db, uuid.uuid4().hex), {
             "actor_id": student_id, "action": "peer_review_report", "target_type": "peer_review",
             "target_id": review_id, "details": {"reason": reason}, "created_at": now,
         })

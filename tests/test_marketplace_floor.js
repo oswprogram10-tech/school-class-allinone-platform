@@ -219,3 +219,81 @@ test('drawWood fills a square canvas from code with seeded random: the same seed
   assert.deepEqual(a.log, b.log);
   assert.notDeepEqual(a.log, c.log);
 });
+
+// PLAN 3-a-2: load() asks for the popular list and the featured list together. create() is run in a vm with a stub
+// document (every element is a do-nothing stub), so only load() and the getters are exercised.
+function loadHarness(handlers) {
+  const vm = require('node:vm');
+  const stub = () => new Proxy(function () {}, {
+    get: (target, key) => (key === Symbol.toPrimitive ? () => '' : key === 'then' ? undefined : stub()),
+    set: () => true, apply: () => stub(),
+  });
+  const fakeWindow = { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), innerHeight: 800, scrollY: 0 };
+  const sandbox = { window: fakeWindow, document: new Proxy({ addEventListener() {}, getElementById: () => stub() }, { get: (t, k) => (k in t ? t[k] : stub()) }),
+    setTimeout, clearTimeout, console };
+  vm.runInNewContext(fs.readFileSync(path.join(site, 'marketplace-popular.js'), 'utf8'), sandbox);
+  const started = [], counts = [];
+  const pending = {};
+  const env = {
+    call: path => { started.push(path); return new Promise((resolve, reject) => { pending[path] = { resolve, reject }; }); },
+    onCount: n => counts.push(n),
+  };
+  const ctrl = fakeWindow.MarketPopular.create(env);
+  return { ctrl, started, counts, pending };
+}
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const popularItems = n => Array.from({ length: n }, (_, i) => ({ id: 'p' + i, type: 'problem', title: 't' + i }));
+
+test('load() starts the featured call before the popular call has answered', async () => {
+  const h = loadHarness();
+  const done = h.ctrl.load();
+  await flush();
+  assert.deepEqual(h.started, ['/api/marketplace/popular', '/api/marketplace/featured']);
+  h.pending['/api/marketplace/popular'].resolve({ items: popularItems(3) });
+  h.pending['/api/marketplace/featured'].resolve({ items: [] });
+  assert.equal(await done, 3);
+});
+
+test('load() keeps the popular count and is not a reviewer when featured is refused (403)', async () => {
+  const h = loadHarness();
+  const done = h.ctrl.load();
+  await flush();
+  h.pending['/api/marketplace/popular'].resolve({ items: popularItems(4) });
+  await flush();
+  h.pending['/api/marketplace/featured'].reject(Object.assign(new Error('forbidden'), { status: 403 }));
+  assert.equal(await done, 4);
+  assert.equal(h.ctrl.isReviewer, false);
+  assert.equal(h.ctrl.count, 4);
+  assert.deepEqual(h.counts, [4]);
+});
+
+test('load() rejects with the expired error and leaves no unhandled rejection from the featured call', async () => {
+  const unhandled = [];
+  const onUnhandled = reason => unhandled.push(reason);
+  process.on('unhandledRejection', onUnhandled);
+  try {
+    const h = loadHarness();
+    const done = h.ctrl.load();
+    await flush();
+    const expired = Object.assign(new Error('expired'), { expired: true });
+    const settled = assert.rejects(done, error => error === expired);
+    h.pending['/api/marketplace/popular'].reject(expired);
+    await flush();
+    if (h.pending['/api/marketplace/featured']) h.pending['/api/marketplace/featured'].reject(Object.assign(new Error('forbidden'), { status: 403 }));
+    await settled;
+    await flush(); await flush();
+    assert.deepEqual(unhandled, []);
+  } finally { process.off('unhandledRejection', onUnhandled); }
+});
+
+test('load() makes the caller a reviewer and counts the popular items when both calls succeed', async () => {
+  const h = loadHarness();
+  const done = h.ctrl.load();
+  await flush();
+  h.pending['/api/marketplace/popular'].resolve({ items: popularItems(5) });
+  await flush();
+  h.pending['/api/marketplace/featured'].resolve({ items: [{ kind: 'problem', share_id: 'x' }] });
+  assert.equal(await done, 5);
+  assert.equal(h.ctrl.isReviewer, true);
+  assert.equal(h.ctrl.count, 5);
+});
