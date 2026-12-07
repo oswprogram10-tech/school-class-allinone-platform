@@ -102,3 +102,16 @@ test('only top-level cards are split, and the page is left alone when nothing ch
   // The menu never takes ids or buttons from the top menu.
   assert.doesNotMatch(js, /primary-nav|nav-item|nav-trigger/);
 });
+
+test('a jump into a hidden card shows that card first', () => {
+  // focus() and scrollIntoView() on an element in a hidden card show its card, then run as usual.
+  assert.match(js, /HTMLElement\.prototype\.focus = function \(\.\.\.args\) \{ reveal\(this\); return nativeFocus\.apply\(this, args\); \};/);
+  assert.match(js, /Element\.prototype\.scrollIntoView = function \(\.\.\.args\) \{ reveal\(this\); return nativeScroll\.apply\(this, args\); \};/);
+  // Only cards this menu hid are touched, and only while the menu is on.
+  const reveal = js.slice(js.indexOf('function reveal('), js.indexOf('const nativeFocus'));
+  assert.match(reveal, /el\.closest\('\.' \+ OFF\)/);
+  assert.match(reveal, /classList\.contains\('tsb-ready'\)/);
+  // An #anchor and a <details>/<dialog> opened by code also show their card.
+  assert.match(js, /addEventListener\('hashchange', revealHash\)/);
+  assert.match(js, /r\.attributeName === 'open' && r\.target\.open\) reveal\(r\.target\)/);
+});

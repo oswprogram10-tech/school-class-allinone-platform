@@ -107,6 +107,29 @@
       if (current && current.scrollIntoView) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
   }
+  // A button that sends the teacher to something in a card the menu hid (focus, scroll, #anchor,
+  // an opened <details>) shows that card first, so the jump lands on something visible.
+  function reveal(el) {
+    if (!el || !el.closest || !body().classList.contains('tsb-ready')) return false;
+    const off = el.closest('.' + OFF);
+    if (!off) return false;
+    const index = blocks.findIndex(entry => entry.card === off);
+    if (index < 0) return false;
+    show(index);
+    const current = list && list.querySelector('[aria-current="true"]');
+    if (current && current.scrollIntoView) nativeScroll.call(current, { block: 'nearest', inline: 'nearest' });
+    return true;
+  }
+  const nativeFocus = HTMLElement.prototype.focus;
+  const nativeScroll = Element.prototype.scrollIntoView;
+  HTMLElement.prototype.focus = function (...args) { reveal(this); return nativeFocus.apply(this, args); };
+  Element.prototype.scrollIntoView = function (...args) { reveal(this); return nativeScroll.apply(this, args); };
+  function revealHash() {
+    const id = decodeURIComponent((location.hash || '').slice(1));
+    const target = id && document.getElementById(id);
+    if (target && reveal(target)) nativeScroll.call(target, { block: 'start' });
+  }
+
   function sameCards(a, b) {
     return a.length === b.length && a.every((entry, i) => entry.card === b[i].card && entry.full === b[i].full);
   }
@@ -174,7 +197,12 @@
   function watch() {
     const root = workspace();
     if (!root || watcher || typeof MutationObserver !== 'function') return;
-    watcher = new MutationObserver(() => { if (!painting) schedule(); });
+    watcher = new MutationObserver(records => {
+      if (painting) return;
+      // A <details> opened by code inside a hidden card: show that card.
+      records.forEach(r => { if (r.attributeName === 'open' && r.target.open) reveal(r.target); });
+      schedule();
+    });
     // Class changes are not watched: this menu makes its own; real page changes add or remove nodes.
     watcher.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
   }
@@ -193,6 +221,7 @@
     else body().append(aside);
     watch();
     window.addEventListener('resize', measureBar, { passive: true });
+    window.addEventListener('hashchange', revealHash);
   }
 
   function render(options) {

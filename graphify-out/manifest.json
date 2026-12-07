@@ -41481,9 +41481,9 @@
     "semantic_hash": ""
   },
   ".mece/WAVE.md": {
-    "mtime": 1796600538.3222349,
-    "seen": 1796603568.5028546,
-    "ast_hash": "2a8f8746cf7f664c4a9b517be1c18841",
+    "mtime": 1796610375.8682508,
+    "seen": 1796610884.9861488,
+    "ast_hash": "c3a230350656e7b0a9df324681f1cc5e",
     "semantic_hash": ""
   },
   ".mece/cells/A01-TEACHER-ACTIONS-20261025/INPUT.txt": {
@@ -130023,9 +130023,9 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_sidebar.js": {
-    "mtime": 1796606874.9246454,
-    "seen": 1796607222.7194698,
-    "ast_hash": "28ea13d1ceb7166c7e0ecd3d0f2a9f45",
+    "mtime": 1796610597.8391836,
+    "seen": 1796610884.9703007,
+    "ast_hash": "806fdfe487dd158d074310f61fd37878",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.css": {
@@ -130035,9 +130035,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.js": {
-    "mtime": 1796606720.0166821,
-    "seen": 1796607222.7276995,
-    "ast_hash": "a90125a9459168697003b063a6ab0ab9",
+    "mtime": 1796610585.750851,
+    "seen": 1796610884.9858637,
+    "ast_hash": "df28a18a082fa2cbfb7279151e39834f",
     "semantic_hash": ""
   },
   "docs/design/teacher-sidebar-card-2026-12-07.md": {
@@ -130104,6 +130104,78 @@
     "mtime": 1796607172.474363,
     "seen": 1796607222.7897546,
     "ast_hash": "bacbef111c46f11fcdb733cb37dcd07e",
+    "semantic_hash": ""
+  },
+  ".mece/tools/oc-cell-runner.mjs": {
+    "mtime": 1796610342.7976422,
+    "seen": 1796610884.456336,
+    "ast_hash": "18a252aa6da139480a026a0777449815",
+    "semantic_hash": ""
+  },
+  ".mece/tools/opencode.xingchi.json": {
+    "mtime": 1796610342.8000307,
+    "seen": 1796610884.4563391,
+    "ast_hash": "20ad86b4eca86a0ed42012e7fd1521b0",
+    "semantic_hash": ""
+  },
+  ".mece/cells/TSB-JUMP-A-20261207/TASK.md": {
+    "mtime": 1796610210.4909682,
+    "seen": 1796610884.9948363,
+    "ast_hash": "7d6e6bd8ea6c3c5c3c9f81c4c2acc5de",
+    "semantic_hash": ""
+  },
+  ".mece/cells/TSB-JUMP-B-20261207/TASK.md": {
+    "mtime": 1796610210.4910467,
+    "seen": 1796610884.9948387,
+    "ast_hash": "4951de3fd6fc8c8dc11bba032315e778",
+    "semantic_hash": ""
+  },
+  ".mece/cells/TSB-JUMP-C-20261207/TASK.md": {
+    "mtime": 1796610210.4911098,
+    "seen": 1796610884.9948418,
+    "ast_hash": "0215c9ad5d695dc0d9fe0099145ed64c",
+    "semantic_hash": ""
+  },
+  ".mece/cells/TSB-JUMP-D-20261207/TASK.md": {
+    "mtime": 1796610210.491167,
+    "seen": 1796610884.9948492,
+    "ast_hash": "a135eb8d2758878a80ba578c8070f6ec",
+    "semantic_hash": ""
+  },
+  ".mece/cells/TSB-TESTENV-20261207/TASK.md": {
+    "mtime": 1796610319.0575309,
+    "seen": 1796610884.9948528,
+    "ast_hash": "f20bae06210608631b4ca36d1f935f95",
+    "semantic_hash": ""
+  },
+  ".mece/runs/TSB-JUMP-A-20261207/log.txt": {
+    "mtime": 1796610740.5591922,
+    "seen": 1796610884.9966774,
+    "ast_hash": "1ee4889fd64762092916f6869b3d1f92",
+    "semantic_hash": ""
+  },
+  ".mece/runs/TSB-JUMP-B-20261207/log.txt": {
+    "mtime": 1796610863.0031993,
+    "seen": 1796610884.9966805,
+    "ast_hash": "80c3625305d58477e3788fa6bc41fd3f",
+    "semantic_hash": ""
+  },
+  ".mece/runs/TSB-JUMP-C-20261207/log.txt": {
+    "mtime": 1796610818.4871967,
+    "seen": 1796610884.9966831,
+    "ast_hash": "6efa35172549053dbc52466db8061123",
+    "semantic_hash": ""
+  },
+  ".mece/runs/TSB-JUMP-D-20261207/log.txt": {
+    "mtime": 1796610872.7752,
+    "seen": 1796610884.9966853,
+    "ast_hash": "1a79c93f89eb6ccf25c9ee956bfae660",
+    "semantic_hash": ""
+  },
+  ".mece/runs/TSB-TESTENV-20261207/log.txt": {
+    "mtime": 1796610691.391189,
+    "seen": 1796610884.996687,
+    "ast_hash": "957caf88fb33e8ba13027702df3782d8",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
