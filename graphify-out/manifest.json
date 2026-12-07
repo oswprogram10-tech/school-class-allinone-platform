@@ -130023,9 +130023,9 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_sidebar.js": {
-    "mtime": 1796667492.7597942,
-    "seen": 1796667702.8353536,
-    "ast_hash": "1d85c86cfa0e2475d0378d22f04bbfb2",
+    "mtime": 1796671268.9190207,
+    "seen": 1796671339.9293237,
+    "ast_hash": "d7de0e5371acc87b842572032504dbe4",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.css": {
@@ -130035,9 +130035,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.js": {
-    "mtime": 1796667398.9504108,
-    "seen": 1796667702.8407273,
-    "ast_hash": "0fbb7fbe3f0a968226df5a9bfe5da8bc",
+    "mtime": 1796671268.918503,
+    "seen": 1796671339.9347324,
+    "ast_hash": "11110bbd6bb48a92b58d391fdb189ced",
     "semantic_hash": ""
   },
   "docs/design/teacher-sidebar-card-2026-12-07.md": {

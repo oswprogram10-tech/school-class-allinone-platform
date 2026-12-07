@@ -1,7 +1,7 @@
 # Graph Report - school-class-allinone-platform  (2026-12-07)
 
 ## Corpus Check
-- 8754 files · ~10,196,966 words
+- 8754 files · ~10,197,040 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6343 file(s) not represented in the graph (top: .glb 6070, .bcmap 168, .csv 28)
 - WARNING: 6343 of 28067 files seen (23%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4b56bd79`
+- Built from commit: `e272200e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2242,23 +2242,23 @@
 10. `IdentityService` - 205 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `3. 확인 필요` --references--> `reveal()`  [INFERRED]
+  .mece/cells/TSB-JUMP-B-20261207/REPORT.md → 학생용_프로그램/teacher-sidebar.js
+- `1. 요약` --references--> `reveal()`  [INFERRED]
+  .mece/cells/TSB-JUMP-D-20261207/REPORT.md → 학생용_프로그램/teacher-sidebar.js
 - `4. 변경과 패키징 규칙` --references--> `Classroom`  [INFERRED]
   .mece/runs/EW-BUILDING-ENTRY-20261026/package/EduWorld_3D_STAGE0_CONTRACT_0.4.0.md → experiments/eduworld-3d-prototype/server/classroom.cjs
 - `4. 변경과 패키징 규칙` --references--> `Classroom`  [INFERRED]
   .mece/runs/EW-BULK-ENTRY-20261026/package/EduWorld_3D_STAGE0_CONTRACT_0.4.0.md → experiments/eduworld-3d-prototype/server/classroom.cjs
 - `3.2. Android 네이티브 브리지 레이어 (Java)` --references--> `EvaluationResult`  [INFERRED]
   서버/README.md → 게임_서버/source_games/drawer-sort/src/types/game.ts
-- `보존해야 할 경계` --references--> `CloudServices`  [INFERRED]
-  docs/architecture.md → cloud/service_container.py
-- `C. 학습 확장` --references--> `AssessmentDataService`  [INFERRED]
-  docs/firebase-completion/ANTIGRAVITY_LEARNING.md → cloud/assessment_data.py
 
 ## Import Cycles
 - 2-file cycle: `서버/inquiry_service.py -> 서버/jigsaw_inquiry.py -> 서버/inquiry_service.py`
-- 2-file cycle: `서버/essay_service.py -> 서버/essay_stage3.py -> 서버/essay_service.py`
-- 2-file cycle: `서버/essay_service.py -> 서버/essay_stage4.py -> 서버/essay_service.py`
 - 2-file cycle: `cloud/site/guardian-book.js -> cloud/site/guardian-menus.js -> cloud/site/guardian-book.js`
 - 2-file cycle: `cloud/site/guardian-inbox.js -> cloud/site/guardian-menus.js -> cloud/site/guardian-inbox.js`
+- 2-file cycle: `서버/essay_service.py -> 서버/essay_stage3.py -> 서버/essay_service.py`
+- 2-file cycle: `서버/essay_service.py -> 서버/essay_stage4.py -> 서버/essay_service.py`
 
 ## Communities (2250 total, 451 thin omitted)
 
@@ -9467,16 +9467,16 @@ Nodes (4): 0. 한눈에 보기, 결론, 단계, 사용자가 정한 것 (2026-11
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ConfigNamespace` connect `ConfigNamespace` to `XFAObject`, `pdf.worker.mjs`, `ref_node_fs`, `ColorSpace`, `FormatError`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+  _High betweenness centrality (0.130) - this node is a cross-community bridge._
 - **Are the 284 inferred relationships involving `IdentityError` (e.g. with `AccountSetupService` and `AdaptiveDiagnosticsService`) actually correct?**
   _`IdentityError` has 284 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `MSYS_NO_PATHCONV` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `XFAObject` be split into smaller, more focused modules?**
   _Cohesion score 0.005725562133466745 - nodes in this community are weakly interconnected._
-- **Why does `IdentityError` connect `IdentityError` to `AssessmentDataService`, `SessionTimingTests`, `json`, `CloudInquirySubjectServiceTests`, `golden_extensions_write.py`, `InternalAuthTests`, `golden_backup_restore_missing.py`, `test_qti_export_route.py`, `._write_classroom_actions`, `run_case`, `MarketplaceCollectionsMixin`, `OrdinaryMediaBackupTests`, `구현 결정`, `TeacherReadinessOnlineTests`, `_run_case`, `ContentGrantPathTests`, `AdminReviewServiceTests`, `GuardianEngagementService`, `_clear_room_cache`, `DailyScheduleTests`, `Assessment`, `safe_id`, `handler_for`, `.publish`, `.save`, `.seed_game_share`, `MarketplaceCovers`, `ExternalLinkService`, `ClassMaterialsService`, `ClassroomDiagnosticsService`, `MarketplaceRankingMixin`, `.error_of`, `handler_for_offline`, `ExhibitionRouteTests`, `golden_api_dispatch_routes.py`, `builtin_products.py`, `AdminApplicationBridge`, `._teacher_id`, `golden_help_requests.py`, `ClassMaterialsService`, `.read`, `IdentityService`, `GameExecutionStatusTests`, `ServerGamePipelineTests`, `BackupService`, `ExhibitionTests`, `LearningSecurityUnitTests`, `TasksAnnouncementsService`, `build_world`, `golden_problem_packages.py`, `golden_lesson_flows.py`, `golden_game_report.py`, `DirectMigrationService`, `FakeIdentity`, `RateLimitPrivacyTests`, `ServerGameStateRestoreTests`, `SchoolAdminDashboardService`, `CloudHelpRequestQueueTests`, `question_types.py`, `GameServiceWiringTests`, `MarketplacePaymentService`, `ClassExhibitionService`, `.seed_problem_share`, `온라인 전환 잔여 작업 — 병렬 구현 공통 계약`, `ClassroomDataService`, `validate_server_manifest`, `NotificationService`, `ClassroomToolkitService`, `InteractiveMaterialsService`, `BackupRestoreMixin`, `OidcFlowTests`, `golden_inquiry_routes_cloud.py`, `.set_student_jigsaw_exemption`, `RemovedGameTests`, `FirebaseStage5Tests`, `.approve_host`, `FirebaseAccountSetupTests`, `AdaptiveDiagnosticsService`, `new_service`, `golden_save_answer.py`, `OnlineUpdateClassTests`, `make`, `make_service`, `ProductVersionTests`, `ClassFocusModeService`, `FakeIdentity`, `TestQuestionPackageSharing`, `FakeIdentityService`, `MockDocRef`, `.queue`, `FakeRetentionService`, `ClassShowcaseService`, `SchoolAdminTeacherService`, `CloudInquiryService`, `unittest`, `golden_game_share_install.py`, `.provision`, `GameVisibilityIntegrationTests`, `Any`, `ModuleBackupScopeTests`, `service_container.py`, `.seed_class`, `GamePackageInspectionTests`, `WellbeingService`, `game_content_shares.py`, `JigsawInquiryMixin`, `GameContentTests`, `OfflineDeviceTests`, `FakeBlob`, `SyntheticBase`, `BackupBase`, `AiPromiseStatusTests`, `구현 결정`, `.issue_game_session_ticket`, `RuntimeErrorResponse`, `BackupConsistencyTests`, `EvaluationMaterialsService`, `CloudSharedNotesConcurrencyTests`, `PolicyTests`, `카드 B22-open — 앱 목록에서 B22가 열리지 않는 문제 (2026-11-20)`, `ClassGameReportTests`, `ServerGameService`, `VoteService`, `RosterImportTests`, `golden_marketplace_search.py`, `_iso_text`, `ServerGameStateService`, `normalize_search_text`, `NoProductUnavailableTests`, `구현 결정`, `NetworkDiagnosticsService`, `ShowcaseMediaBackupTests`, `EngineTests`, `GrowthTimelineService`, `GuardianSchoolLifeService`, `GameContentService`, `HelpRequestsMixin`, `ManifestRuntimeTests`, `golden_game_routes.py`, `2. Implemented features`, `.submit_answer`, `AttendanceService`, `JoinRoomCodeTests`, `run_case`, `FakeIdentity`, `.test_synthetic_package_full_lifecycle`, `TestShowcaseMedia`, `CoTeacherInviteTests`, `MaterialRangeTests`, `OnlineStudentNumberTests`?**
-  _High betweenness centrality (0.106) - this node is a cross-community bridge._
+- **Why does `ws()` connect `pt` to `Kn`, `St`, `vt`, `jc`, `ref_node_fs`, `js/three.min.js`, `Bs`, `yt`, `Lt`, `se`, `tn`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Should `furniture-200x3/source/build_educational_expansion.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06057692307692308 - nodes in this community are weakly interconnected._
-- **Why does `document()` connect `teacher-nav-lens.js` to `test_marketplace_popular_ui.js`, `jsx-runtime-DbhnsNN2.js`, `index-D_tSFk2z.js`, `drawTeacher`, `index-CHw6lM-O.js`, `index-CRx_yBfk.js`, `index-wU9_0S8S.js`, `index-CkIdl2av.js`?**
-  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **Why does `IdentityError` connect `IdentityError` to `AssessmentDataService`, `SessionTimingTests`, `json`, `CloudInquirySubjectServiceTests`, `golden_extensions_write.py`, `InternalAuthTests`, `golden_backup_restore_missing.py`, `test_qti_export_route.py`, `._write_classroom_actions`, `run_case`, `MarketplaceCollectionsMixin`, `OrdinaryMediaBackupTests`, `구현 결정`, `TeacherReadinessOnlineTests`, `_run_case`, `ContentGrantPathTests`, `AdminReviewServiceTests`, `GuardianEngagementService`, `_clear_room_cache`, `DailyScheduleTests`, `Assessment`, `safe_id`, `handler_for`, `.publish`, `.save`, `.seed_game_share`, `MarketplaceCovers`, `ExternalLinkService`, `ClassMaterialsService`, `ClassroomDiagnosticsService`, `MarketplaceRankingMixin`, `.error_of`, `handler_for_offline`, `ExhibitionRouteTests`, `golden_api_dispatch_routes.py`, `builtin_products.py`, `AdminApplicationBridge`, `._teacher_id`, `golden_help_requests.py`, `ClassMaterialsService`, `.read`, `IdentityService`, `GameExecutionStatusTests`, `ServerGamePipelineTests`, `BackupService`, `ExhibitionTests`, `LearningSecurityUnitTests`, `TasksAnnouncementsService`, `build_world`, `golden_problem_packages.py`, `golden_lesson_flows.py`, `golden_game_report.py`, `DirectMigrationService`, `FakeIdentity`, `RateLimitPrivacyTests`, `ServerGameStateRestoreTests`, `SchoolAdminDashboardService`, `CloudHelpRequestQueueTests`, `question_types.py`, `GameServiceWiringTests`, `MarketplacePaymentService`, `ClassExhibitionService`, `.seed_problem_share`, `온라인 전환 잔여 작업 — 병렬 구현 공통 계약`, `ClassroomDataService`, `validate_server_manifest`, `NotificationService`, `ClassroomToolkitService`, `InteractiveMaterialsService`, `BackupRestoreMixin`, `OidcFlowTests`, `golden_inquiry_routes_cloud.py`, `.set_student_jigsaw_exemption`, `RemovedGameTests`, `FirebaseStage5Tests`, `.approve_host`, `FirebaseAccountSetupTests`, `AdaptiveDiagnosticsService`, `new_service`, `golden_save_answer.py`, `OnlineUpdateClassTests`, `make`, `make_service`, `ProductVersionTests`, `ClassFocusModeService`, `FakeIdentity`, `TestQuestionPackageSharing`, `FakeIdentityService`, `MockDocRef`, `.queue`, `FakeRetentionService`, `ClassShowcaseService`, `SchoolAdminTeacherService`, `CloudInquiryService`, `unittest`, `golden_game_share_install.py`, `.provision`, `GameVisibilityIntegrationTests`, `Any`, `ModuleBackupScopeTests`, `service_container.py`, `.seed_class`, `GamePackageInspectionTests`, `WellbeingService`, `game_content_shares.py`, `JigsawInquiryMixin`, `GameContentTests`, `OfflineDeviceTests`, `FakeBlob`, `SyntheticBase`, `BackupBase`, `AiPromiseStatusTests`, `구현 결정`, `.issue_game_session_ticket`, `RuntimeErrorResponse`, `BackupConsistencyTests`, `EvaluationMaterialsService`, `CloudSharedNotesConcurrencyTests`, `PolicyTests`, `카드 B22-open — 앱 목록에서 B22가 열리지 않는 문제 (2026-11-20)`, `ClassGameReportTests`, `ServerGameService`, `VoteService`, `RosterImportTests`, `golden_marketplace_search.py`, `_iso_text`, `ServerGameStateService`, `normalize_search_text`, `NoProductUnavailableTests`, `구현 결정`, `NetworkDiagnosticsService`, `ShowcaseMediaBackupTests`, `EngineTests`, `GrowthTimelineService`, `GuardianSchoolLifeService`, `GameContentService`, `HelpRequestsMixin`, `ManifestRuntimeTests`, `golden_game_routes.py`, `2. Implemented features`, `.submit_answer`, `AttendanceService`, `JoinRoomCodeTests`, `run_case`, `FakeIdentity`, `.test_synthetic_package_full_lifecycle`, `TestShowcaseMedia`, `CoTeacherInviteTests`, `MaterialRangeTests`, `OnlineStudentNumberTests`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
