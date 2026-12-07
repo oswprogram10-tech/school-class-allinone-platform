@@ -529,7 +529,13 @@
     var grow = state.expanded !== lastDrawnExpanded;
     lastDrawnExpanded = state.expanded;
     art.appendChild(svgEl("path", { d: "M40 604 C 160 598, 300 600, 470 606", "class": "sa-ground" }));
-    art.appendChild(svgEl("path", { d: "M120 600 C150 500 150 430 220 360 C290 290 330 250 350 170 C365 110 380 70 420 40", "class": "sa-stem-line" }));
+    var stem = svgEl("path", { d: "M120 600 C150 500 150 430 220 360 C290 290 330 250 350 170 C365 110 380 70 420 40", "class": "sa-stem-line" });
+    art.appendChild(stem);
+    /* Right after login the sprout on the login plate grows into the school's stem. */
+    if (state.growStem) {
+      state.growStem = false;
+      growPath(stem, 0);
+    }
     art.appendChild(svgEl("path", { d: "M420 40 C 440 26, 462 34, 452 50 C 446 58, 436 54, 438 46", "class": "sa-curl" }));
     var nodes = [];
     BRANCHES.forEach(function (branch) {
@@ -1653,6 +1659,7 @@
       });
       $("login-form").reset();
       setLoginStatus("", "");
+      state.growStem = true;
       await enterDashboard(profile);
     } catch (error) {
       setLoginStatus(error.message, "error");
