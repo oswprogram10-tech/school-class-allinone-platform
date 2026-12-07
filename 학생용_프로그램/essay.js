@@ -497,7 +497,6 @@ function studentNavGroups(){
       {href:'game-entry.html', label:'학급 게임 참여', description:'게임 입장과 참여'}
     ]}
   ];
-  groups[0].items.push({href:'./', label:'기존 학급·게임 화면', description:'이전 화면으로 이동'});
   const records = [];
   if(typeof studentPortfolioView === 'function') records.push({utility:'portfolio', label:'내 성장 포트폴리오', description:'내 글과 피드백 기록'});
   if(typeof studentTasksView === 'function') records.push({utility:'tasks', label:'내 할 일·알림장', description:'할 일과 알림 확인'});
@@ -775,8 +774,6 @@ function launchMenus(){
   const main = [];
   LAUNCH_ORDER.forEach(key => { const entry = all.find(x => keyOf(x) === key); if(entry) main.push(entry); });
   const more = all.filter(entry => !main.includes(entry) && !isSetting(entry));
-  // 예전 화면(./)은 맨 뒤로
-  more.sort((a, b) => (keyOf(a) === './') - (keyOf(b) === './'));
   while(main.length < 8 && more.length) main.push(more.shift());
   const rest = LAUNCH_SETTINGS.map(key => all.find(x => keyOf(x) === key)).filter(Boolean);
   return {main, rest, more};

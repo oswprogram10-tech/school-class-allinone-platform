@@ -19,7 +19,7 @@
 | H4 | 모든 학생 화면을 **시작 타일 판과 같은 색 타일 모양**으로 통일(주간 일정·수업·차시처럼 화면을 다시 그리는 곳 포함). 누른 타일 색이 화면 위쪽 색 띠가 되고(예: 과제 목록=남색, 주간 일정=노랑), 띠 안에 큰 화면 제목과 **'뒤로' 네모 단추**. 카드·단추·입력칸은 모서리 없는 각진 모양, 주 단추는 먹색. | `student-tile.css` + 학생 페이지 머리 띠 `student-page.js` |
 | H4 | 따로 열리던 페이지(함께 탐구실·영상 질문 활동·학급 게임 참여·기존 학급·게임 화면)에도 같은 색 띠와 '뒤로' 단추. 알림 설정·앱 목록은 교사·보호자도 쓰는 페이지라 **학생이 시작 판에서 열었을 때(`?from=student`)만** 띠를 붙임. | `student-page.js`가 학생 페이지에서만 동작 |
 | H4 | 기존 학급·게임 화면(`index.html`)을 검은 유리 모양에서 밝은 타일 모양으로. 영어 문구('Classroom Access Gate', 'Student Workspace', 'Live Sync Active', 'LIVE/PLAY', '수학 (math)')를 우리말로, 학생에게 보이던 '시연 프리셋'(예시 답 넣기) 단추는 숨김. | 학생용 `index.html` + `student-legacy.css` |
-| H5 | '설정' 칸에는 **화면 맞춤·알림 설정·그림 비밀번호·개인정보 안내** 네 가지만. 나머지 10개(마음 체크인, 내 자리, 내 포인트, 개인 배움 단계, AI 튜터, 퀘스트 탐구, 작품 전시실, 집중 활동, 앱 목록, 기존 학급·게임 화면)는 시작 판 아래 **'더 많은 활동' 타일 줄**로 옮김. 시작 판 맨 아래 '더 많은 활동 ⌄' 띠를 누르면 그쪽으로 내려감. | `essay.js` 시작 판(학생 전용 함수) |
+| H5 | '설정' 칸에는 **화면 맞춤·알림 설정·그림 비밀번호·개인정보 안내** 네 가지만. 나머지 9개(마음 체크인, 내 자리, 내 포인트, 개인 배움 단계, AI 튜터, 퀘스트 탐구, 작품 전시실, 집중 활동, 앱 목록)는 시작 판 아래 **'더 많은 활동' 타일 줄**로 옮김. 시작 판 맨 아래 '더 많은 활동 ⌄' 띠를 누르면 그쪽으로 내려감. | `essay.js` 시작 판(학생 전용 함수) |
 | M1 | 어두운 화면을 켜면 로그인 판·시작 판 바탕도 함께 어두워짐(전에는 단추 글자만 바뀜). 그림 비밀번호 안내 글자 대비 문제도 함께 해결. | `student-launch.css` |
 | M2·M3 | 학생 화면 전체에 낱말 단위 줄바꿈(`keep-all`). 휴대폰 제목 단계 축소(화면 제목 28px, 카드 제목 21px, 소제목 18px). | `student-tile.css` |
 | M4 | 연결 끊김·오프라인 제출 실패·연결 없이 과제 열기('Failed to fetch' 영어 대화상자)를 막는 대화상자 대신 화면 위쪽 띠로 안내(확인을 누르지 않아도 계속 쓸 수 있음). 시작 판에서는 띠가 화면 아래쪽에 뜸. | `essay.js`·`essay-student-answer.js` 학생 분기 |
@@ -44,7 +44,7 @@
 - '찍은 화면' 68은 '더 많은 활동' 화면(12)을 새로 찍어서입니다. 가로 스크롤은 전과 같이 0입니다.
 - 남은 44px 미만 터치 영역은 대부분 탐구실 안쪽·주간 일정 칸 안의 작은 링크와 기존 학급·게임 화면의 게임 창 단추입니다. 남은 대비 부족은 탐구실 본문·앱 목록 본문(교사와 함께 쓰는 CSS)의 연한 글씨입니다.
 - 바꾼 뒤 모아 보기: [휴대폰](student-screens-2026-12-07-after/_overview-phone.webp) · [태블릿](student-screens-2026-12-07-after/_overview-tablet.webp) · [노트북](student-screens-2026-12-07-after/_overview-laptop.webp) · [큰 화면](student-screens-2026-12-07-after/_overview-desktop.webp)
-- 대표 화면: [시작 판](student-screens-2026-12-07-after/10-start-tiles--laptop--1.webp) · [더 많은 활동](student-screens-2026-12-07-after/12-start-more--laptop--1.webp) · [설정](student-screens-2026-12-07-after/50-settings-hub--laptop--1.webp) · [과제 목록](student-screens-2026-12-07-after/20-home-assignments--laptop--1.webp) · [휴대폰 과제 풀이 단추](student-screens-2026-12-07-after/22-assign-true-false--phone--2.webp) · [동료 피드백 안내](student-screens-2026-12-07-after/21-assign-essay-result--phone--4.webp) · [서버 오류 띠](student-screens-2026-12-07-after/73-api-error--laptop--1.webp) · [어두운 로그인](student-screens-2026-12-07-after/09-login-dark--laptop--1.webp) · [함께 탐구실](student-screens-2026-12-07-after/47-inquiry--laptop--1.webp) · [기존 학급·게임 화면](student-screens-2026-12-07-after/51-settings-old-screen--laptop--1.webp) · [빈 할 일](student-screens-2026-12-07-after/84-empty-tasks--phone--1.webp)
+- 대표 화면: [시작 판](student-screens-2026-12-07-after/10-start-tiles--laptop--1.webp) · [더 많은 활동](student-screens-2026-12-07-after/12-start-more--laptop--1.webp) · [설정](student-screens-2026-12-07-after/50-settings-hub--laptop--1.webp) · [과제 목록](student-screens-2026-12-07-after/20-home-assignments--laptop--1.webp) · [휴대폰 과제 풀이 단추](student-screens-2026-12-07-after/22-assign-true-false--phone--2.webp) · [동료 피드백 안내](student-screens-2026-12-07-after/21-assign-essay-result--phone--4.webp) · [서버 오류 띠](student-screens-2026-12-07-after/73-api-error--laptop--1.webp) · [어두운 로그인](student-screens-2026-12-07-after/09-login-dark--laptop--1.webp) · [함께 탐구실](student-screens-2026-12-07-after/47-inquiry--laptop--1.webp) · [빈 할 일](student-screens-2026-12-07-after/84-empty-tasks--phone--1.webp)
 - 화면 이름의 'settings-'는 바꾸기 전 이름을 그대로 쓴 것입니다. 52~54·62~67번은 이제 '설정'이 아니라 '더 많은 활동' 타일에서 엽니다.
 
 ### 0-3. 교사 화면이 그대로인지 확인한 방법
@@ -56,8 +56,8 @@
 
 ### 0-4. 남은 것·사람이 정할 것
 
-- '기존 학급·게임 화면'(`index.html`)은 모양과 말만 바꿨습니다. 학생 이름 고르기 칸(합성 시연 명단)과 게임 창 안쪽은 그대로입니다. 이 화면을 학생 메뉴에서 아예 뺄지는 정해 주셔야 합니다(지금은 '더 많은 활동' 맨 끝).
-- 앱 목록의 '초6 진학 준비' 이용 기간("~ 중학교 1학년 1학기") 표기는 그대로 두었습니다(내용 판단 필요).
+- (결정 반영) '기존 학급·게임 화면'(`index.html`)은 학생 메뉴에서 뺐습니다. 시작 판 '더 많은 활동', 함께 탐구실·학급 게임 참여 머리줄의 링크를 모두 지웠습니다. 파일 자체는 지우지 않았고, 교사 화면(교실 PC 모드)의 '기존 학급 화면' 링크도 그대로입니다. 그래서 51번 바꾼 뒤 화면은 없습니다(모아 보기 그림에는 지우기 전 모습이 남아 있습니다).
+- (결정 반영) 앱 목록의 '초6 진학 준비'는 그대로 둡니다.
 - 오프라인으로 시작했을 때의 수업·차시 화면은 시작 판이 없어서 '뒤로'가 시작 판 대신 앞 화면으로 갑니다.
 - 알림 설정·앱 목록 페이지 안쪽 본문(카드 모양)은 교사와 함께 쓰는 CSS라 손대지 않고, 머리 띠와 '뒤로' 단추만 붙였습니다.
 
