@@ -803,7 +803,8 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-apply { flex-direction: column; align-items: center; gap: 24px; padding: 12px 24px 32px; }
   .sa-seed { flex: none; width: 100%; max-width: 600px; padding-top: 0; }
   .sa-apply-card { flex: none; width: 100%; max-width: 560px; padding: 24px; }
-  .sa-apply-ring { display: none; }
+  .sa-apply-ring { left: auto; right: 34px; top: 14px; }
+  .sa-seed-steps { padding-right: 48px; }
 }
 .sa-seed-shape { fill: var(--sa-fruit); stroke: var(--sa-fruit-line); stroke-width: 1; }
 .sa-apply .eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--sa-faint); letter-spacing: 0; text-transform: none; }

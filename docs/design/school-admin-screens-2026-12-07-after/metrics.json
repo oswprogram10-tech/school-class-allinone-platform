@@ -1,2262 +1,2259 @@
 {
- "phone": {
-  "errors": [
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
-  ],
-  "01-login": {
-   "viewport": 390,
-   "pageHeight": 1148,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 5,
-    "17.0": 1,
-    "14.0": 6,
-    "26.0": 1
-   },
-   "lowContrast": {}
+  "phone": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "01-login": {
+      "viewport": 390,
+      "pageHeight": 1148,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 5,
+        "17.0": 1,
+        "14.0": 6,
+        "26.0": 1
+      },
+      "lowContrast": {}
+    },
+    "02-login-empty-submit": {
+      "viewport": 390,
+      "pageHeight": 1212,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "14.0": 6,
+        "26.0": 1
+      },
+      "lowContrast": {}
+    },
+    "03-login-wrong-password": {
+      "viewport": 390,
+      "pageHeight": 1212,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "14.0": 6,
+        "26.0": 1
+      },
+      "lowContrast": {}
+    },
+    "00a-plant-first-screen": {
+      "viewport": 390,
+      "pageHeight": 844,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 3,
+        "17.0": 1,
+        "13.0": 8,
+        "19.0": 1,
+        "16.0": 5,
+        "14.0": 4
+      },
+      "lowContrast": {}
+    },
+    "00d-teachers-after-zoom": {
+      "viewport": 390,
+      "pageHeight": 1102,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 5,
+        "13.0": 2,
+        "19.0": 1,
+        "26.0": 1,
+        "16.0": 1,
+        "14.0": 8
+      },
+      "lowContrast": {}
+    },
+    "04-todo-first-screen": {
+      "viewport": 390,
+      "pageHeight": 1651,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 15
+      },
+      "lowContrast": {}
+    },
+    "05-todo-full": {
+      "viewport": 390,
+      "pageHeight": 1651,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 15
+      },
+      "lowContrast": {}
+    },
+    "06-dialog-approve": {
+      "viewport": 390,
+      "pageHeight": 1651,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 21,
+        "17.0": 6,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 15,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "07-approved-notice": {
+      "viewport": 390,
+      "pageHeight": 1477,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 14
+      },
+      "lowContrast": {}
+    },
+    "08-reject-reason-open": {
+      "viewport": 390,
+      "pageHeight": 1559,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 15
+      },
+      "lowContrast": {}
+    },
+    "09-rejected-notice": {
+      "viewport": 390,
+      "pageHeight": 1303,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [
+        "button.sa-btn \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\""
+      ],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 13
+      },
+      "lowContrast": {}
+    },
+    "14-dialog-revoke-approval": {
+      "viewport": 390,
+      "pageHeight": 1499,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 16,
+        "17.0": 5,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 14,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "15-sites": {
+      "viewport": 390,
+      "pageHeight": 844,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 3,
+        "13.0": 2,
+        "19.0": 1,
+        "26.0": 1,
+        "14.0": 6
+      },
+      "lowContrast": {}
+    },
+    "17-teachers": {
+      "viewport": 390,
+      "pageHeight": 1102,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 5,
+        "13.0": 2,
+        "19.0": 1,
+        "26.0": 1,
+        "16.0": 1,
+        "14.0": 8
+      },
+      "lowContrast": {}
+    },
+    "18-dialog-deactivate-teacher": {
+      "viewport": 390,
+      "pageHeight": 1102,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 15,
+        "17.0": 5,
+        "13.0": 2,
+        "19.0": 1,
+        "26.0": 1,
+        "16.0": 1,
+        "14.0": 8,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "20-classes": {
+      "viewport": 390,
+      "pageHeight": 1204,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 1,
+        "13.0": 2,
+        "19.0": 5,
+        "26.0": 1,
+        "18.0": 4,
+        "14.0": 6
+      },
+      "lowContrast": {}
+    },
+    "21-class-seats": {
+      "viewport": 390,
+      "pageHeight": 1232,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 15,
+        "17.0": 2,
+        "13.0": 46,
+        "19.0": 1,
+        "26.0": 1,
+        "16.0": 3,
+        "14.0": 3
+      },
+      "lowContrast": {}
+    },
+    "24-stats": {
+      "viewport": 390,
+      "pageHeight": 1382,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 1,
+        "13.0": 15,
+        "19.0": 2,
+        "26.0": 1,
+        "14.0": 11,
+        "28.0": 5
+      },
+      "lowContrast": {}
+    },
+    "27-dark-todo": {
+      "viewport": 390,
+      "pageHeight": 1303,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 4,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 13
+      },
+      "lowContrast": {}
+    },
+    "32-empty-stats": {
+      "viewport": 390,
+      "pageHeight": 1217,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "13.0": 7,
+        "19.0": 2,
+        "26.0": 1,
+        "14.0": 10,
+        "28.0": 5
+      },
+      "lowContrast": {}
+    },
+    "35-maintenance-todo": {
+      "viewport": 390,
+      "pageHeight": 1464,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [
+        "a.sa-brand \"생각쑥쑥\" 258x30"
+      ],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "13.0": 2,
+        "19.0": 3,
+        "26.0": 1,
+        "16.0": 2,
+        "14.0": 15
+      },
+      "lowContrast": {}
+    },
+    "37-apply-form": {
+      "viewport": 390,
+      "pageHeight": 1651,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 8,
+        "17.0": 1,
+        "14.0": 15,
+        "19.0": 1,
+        "26.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "38-apply-empty-submit": {
+      "viewport": 390,
+      "pageHeight": 1853,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 9,
+        "17.0": 1,
+        "14.0": 19,
+        "19.0": 1,
+        "26.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "40-apply-success": {
+      "viewport": 390,
+      "pageHeight": 1125,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 10,
+        "17.0": 1,
+        "14.0": 7,
+        "19.0": 1,
+        "26.0": 1
+      },
+      "lowContrast": {}
+    }
   },
-  "02-login-empty-submit": {
-   "viewport": 390,
-   "pageHeight": 1212,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "14.0": 6,
-    "26.0": 1
-   },
-   "lowContrast": {}
+  "tablet": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "01-login": {
+      "viewport": 768,
+      "pageHeight": 1182,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 5,
+        "17.0": 1,
+        "14.0": 6,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "02-login-empty-submit": {
+      "viewport": 768,
+      "pageHeight": 1246,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "14.0": 6,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "03-login-wrong-password": {
+      "viewport": 768,
+      "pageHeight": 1246,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "14.0": 6,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "00a-plant-first-screen": {
+      "viewport": 768,
+      "pageHeight": 1024,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 4,
+        "17.0": 1,
+        "14.0": 6,
+        "13.0": 7,
+        "19.0": 1,
+        "16.0": 5
+      },
+      "lowContrast": {}
+    },
+    "00d-teachers-after-zoom": {
+      "viewport": 768,
+      "pageHeight": 1024,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1
+      },
+      "lowContrast": {}
+    },
+    "04-todo-first-screen": {
+      "viewport": 768,
+      "pageHeight": 1358,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "05-todo-full": {
+      "viewport": 768,
+      "pageHeight": 1358,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "06-dialog-approve": {
+      "viewport": 768,
+      "pageHeight": 1358,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [
+        "button.sa-btn.is-primary \"가상교사 이솔 선생님 가입 승인\" ⟂ button#app-dialog-ok \"승인\""
+      ],
+      "fontSizes": {
+        "15.0": 21,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "07-approved-notice": {
+      "viewport": 768,
+      "pageHeight": 1237,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [
+        "button.sa-btn.is-primary \"www.example-science-lab.test\" ⟂ button#toast-close \"닫기\"",
+        "button.sa-btn \"www.example-science-lab.test\" ⟂ button#toast-close \"닫기\""
+      ],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "14.0": 18,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "08-reject-reason-open": {
+      "viewport": 768,
+      "pageHeight": 1378,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "09-rejected-notice": {
+      "viewport": 768,
+      "pageHeight": 1117,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "14.0": 17,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "14-dialog-revoke-approval": {
+      "viewport": 768,
+      "pageHeight": 1237,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 16,
+        "17.0": 5,
+        "14.0": 18,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "15-sites": {
+      "viewport": 768,
+      "pageHeight": 1024,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 3,
+        "14.0": 10,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "17-teachers": {
+      "viewport": 768,
+      "pageHeight": 1024,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1
+      },
+      "lowContrast": {}
+    },
+    "18-dialog-deactivate-teacher": {
+      "viewport": 768,
+      "pageHeight": 1024,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [
+        "button.sa-btn \"가상교사 정하람 다시 활성화\" ⟂ button#app-dialog-ok \"비활성화\""
+      ],
+      "fontSizes": {
+        "15.0": 20,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "20-classes": {
+      "viewport": 768,
+      "pageHeight": 1278,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 13,
+        "17.0": 1,
+        "14.0": 10,
+        "13.0": 1,
+        "19.0": 5,
+        "30.0": 1,
+        "18.0": 4
+      },
+      "lowContrast": {}
+    },
+    "21-class-seats": {
+      "viewport": 768,
+      "pageHeight": 1190,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 38,
+        "17.0": 2,
+        "14.0": 9,
+        "13.0": 23,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "24-stats": {
+      "viewport": 768,
+      "pageHeight": 1277,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 15,
+        "17.0": 1,
+        "14.0": 14,
+        "13.0": 14,
+        "19.0": 2,
+        "30.0": 1,
+        "32.0": 5
+      },
+      "lowContrast": {}
+    },
+    "27-dark-todo": {
+      "viewport": 768,
+      "pageHeight": 1117,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 4,
+        "14.0": 17,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "32-empty-stats": {
+      "viewport": 768,
+      "pageHeight": 1099,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 13,
+        "13.0": 6,
+        "19.0": 2,
+        "30.0": 1,
+        "32.0": 5
+      },
+      "lowContrast": {}
+    },
+    "35-maintenance-todo": {
+      "viewport": 768,
+      "pageHeight": 1259,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "37-apply-form": {
+      "viewport": 768,
+      "pageHeight": 1709,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 8,
+        "17.0": 1,
+        "14.0": 15,
+        "19.0": 1,
+        "30.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "38-apply-empty-submit": {
+      "viewport": 768,
+      "pageHeight": 1887,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 9,
+        "17.0": 1,
+        "14.0": 19,
+        "19.0": 1,
+        "30.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "40-apply-success": {
+      "viewport": 768,
+      "pageHeight": 1152,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 10,
+        "17.0": 1,
+        "14.0": 7,
+        "19.0": 1,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    }
   },
-  "03-login-wrong-password": {
-   "viewport": 390,
-   "pageHeight": 1212,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "14.0": 6,
-    "26.0": 1
-   },
-   "lowContrast": {}
+  "laptop": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "01-login": {
+      "viewport": 1280,
+      "pageHeight": 800,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "14.0": 5,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "02-login-empty-submit": {
+      "viewport": 1280,
+      "pageHeight": 837,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 5,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "03-login-wrong-password": {
+      "viewport": 1280,
+      "pageHeight": 837,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 5,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "00a-plant-first-screen": {
+      "viewport": 1280,
+      "pageHeight": 933,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 4,
+        "17.0": 1,
+        "14.0": 6,
+        "13.0": 7,
+        "19.0": 1,
+        "16.0": 5
+      },
+      "lowContrast": {}
+    },
+    "00d-teachers-after-zoom": {
+      "viewport": 1280,
+      "pageHeight": 859,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1
+      },
+      "lowContrast": {}
+    },
+    "04-todo-first-screen": {
+      "viewport": 1280,
+      "pageHeight": 1349,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "05-todo-full": {
+      "viewport": 1280,
+      "pageHeight": 1349,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "06-dialog-approve": {
+      "viewport": 1280,
+      "pageHeight": 1349,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 21,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "07-approved-notice": {
+      "viewport": 1280,
+      "pageHeight": 1229,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "14.0": 18,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "08-reject-reason-open": {
+      "viewport": 1280,
+      "pageHeight": 1369,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "09-rejected-notice": {
+      "viewport": 1280,
+      "pageHeight": 1109,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "14.0": 17,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "14-dialog-revoke-approval": {
+      "viewport": 1280,
+      "pageHeight": 1229,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 16,
+        "17.0": 5,
+        "14.0": 18,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "15-sites": {
+      "viewport": 1280,
+      "pageHeight": 800,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 3,
+        "14.0": 10,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "17-teachers": {
+      "viewport": 1280,
+      "pageHeight": 859,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1
+      },
+      "lowContrast": {}
+    },
+    "18-dialog-deactivate-teacher": {
+      "viewport": 1280,
+      "pageHeight": 859,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 20,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "20-classes": {
+      "viewport": 1280,
+      "pageHeight": 1363,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 13,
+        "17.0": 1,
+        "14.0": 10,
+        "13.0": 1,
+        "19.0": 5,
+        "30.0": 1,
+        "18.0": 4
+      },
+      "lowContrast": {}
+    },
+    "21-class-seats": {
+      "viewport": 1280,
+      "pageHeight": 1250,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 38,
+        "17.0": 2,
+        "14.0": 9,
+        "13.0": 23,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "24-stats": {
+      "viewport": 1280,
+      "pageHeight": 1276,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 15,
+        "17.0": 1,
+        "14.0": 14,
+        "13.0": 14,
+        "19.0": 2,
+        "30.0": 1,
+        "32.0": 5
+      },
+      "lowContrast": {}
+    },
+    "27-dark-todo": {
+      "viewport": 1280,
+      "pageHeight": 1109,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 4,
+        "14.0": 17,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "32-empty-stats": {
+      "viewport": 1280,
+      "pageHeight": 1098,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 13,
+        "13.0": 6,
+        "19.0": 2,
+        "30.0": 1,
+        "32.0": 5
+      },
+      "lowContrast": {}
+    },
+    "35-maintenance-todo": {
+      "viewport": 1280,
+      "pageHeight": 1226,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "37-apply-form": {
+      "viewport": 1280,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 8,
+        "17.0": 1,
+        "14.0": 15,
+        "19.0": 1,
+        "30.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "38-apply-empty-submit": {
+      "viewport": 1280,
+      "pageHeight": 1281,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 9,
+        "17.0": 1,
+        "14.0": 19,
+        "19.0": 1,
+        "30.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "40-apply-success": {
+      "viewport": 1280,
+      "pageHeight": 910,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 10,
+        "17.0": 1,
+        "14.0": 7,
+        "19.0": 1,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    }
   },
-  "00a-plant-first-screen": {
-   "viewport": 390,
-   "pageHeight": 844,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 3,
-    "17.0": 1,
-    "13.0": 8,
-    "19.0": 1,
-    "16.0": 5,
-    "14.0": 4
-   },
-   "lowContrast": {}
-  },
-  "00d-teachers-after-zoom": {
-   "viewport": 390,
-   "pageHeight": 1102,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 5,
-    "13.0": 2,
-    "19.0": 1,
-    "26.0": 1,
-    "16.0": 1,
-    "14.0": 8
-   },
-   "lowContrast": {}
-  },
-  "04-todo-first-screen": {
-   "viewport": 390,
-   "pageHeight": 1651,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 15
-   },
-   "lowContrast": {}
-  },
-  "05-todo-full": {
-   "viewport": 390,
-   "pageHeight": 1651,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 15
-   },
-   "lowContrast": {}
-  },
-  "06-dialog-approve": {
-   "viewport": 390,
-   "pageHeight": 1651,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 21,
-    "17.0": 6,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 15,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "07-approved-notice": {
-   "viewport": 390,
-   "pageHeight": 1477,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 14
-   },
-   "lowContrast": {}
-  },
-  "08-reject-reason-open": {
-   "viewport": 390,
-   "pageHeight": 1559,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 15
-   },
-   "lowContrast": {}
-  },
-  "09-rejected-notice": {
-   "viewport": 390,
-   "pageHeight": 1303,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\""
-   ],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 13
-   },
-   "lowContrast": {}
-  },
-  "14-dialog-revoke-approval": {
-   "viewport": 390,
-   "pageHeight": 1499,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 16,
-    "17.0": 5,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 14,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "15-sites": {
-   "viewport": 390,
-   "pageHeight": 844,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 3,
-    "13.0": 2,
-    "19.0": 1,
-    "26.0": 1,
-    "14.0": 6
-   },
-   "lowContrast": {}
-  },
-  "17-teachers": {
-   "viewport": 390,
-   "pageHeight": 1102,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 5,
-    "13.0": 2,
-    "19.0": 1,
-    "26.0": 1,
-    "16.0": 1,
-    "14.0": 8
-   },
-   "lowContrast": {}
-  },
-  "18-dialog-deactivate-teacher": {
-   "viewport": 390,
-   "pageHeight": 1102,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 15,
-    "17.0": 5,
-    "13.0": 2,
-    "19.0": 1,
-    "26.0": 1,
-    "16.0": 1,
-    "14.0": 8,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "20-classes": {
-   "viewport": 390,
-   "pageHeight": 1204,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 1,
-    "13.0": 2,
-    "19.0": 5,
-    "26.0": 1,
-    "18.0": 4,
-    "14.0": 6
-   },
-   "lowContrast": {}
-  },
-  "21-class-seats": {
-   "viewport": 390,
-   "pageHeight": 1232,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 15,
-    "17.0": 2,
-    "13.0": 46,
-    "19.0": 1,
-    "26.0": 1,
-    "16.0": 3,
-    "14.0": 3
-   },
-   "lowContrast": {}
-  },
-  "24-stats": {
-   "viewport": 390,
-   "pageHeight": 1382,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 1,
-    "13.0": 15,
-    "19.0": 2,
-    "26.0": 1,
-    "14.0": 11,
-    "28.0": 5
-   },
-   "lowContrast": {}
-  },
-  "27-dark-todo": {
-   "viewport": 390,
-   "pageHeight": 1303,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 4,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 13
-   },
-   "lowContrast": {}
-  },
-  "32-empty-stats": {
-   "viewport": 390,
-   "pageHeight": 1217,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "13.0": 7,
-    "19.0": 2,
-    "26.0": 1,
-    "14.0": 10,
-    "28.0": 5
-   },
-   "lowContrast": {}
-  },
-  "35-maintenance-todo": {
-   "viewport": 390,
-   "pageHeight": 1464,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [
-    "a.sa-brand \"생각쑥쑥\" 258x30"
-   ],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "13.0": 2,
-    "19.0": 3,
-    "26.0": 1,
-    "16.0": 2,
-    "14.0": 15
-   },
-   "lowContrast": {}
-  },
-  "37-apply-form": {
-   "viewport": 390,
-   "pageHeight": 1629,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 8,
-    "17.0": 1,
-    "14.0": 15,
-    "19.0": 1,
-    "26.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "38-apply-empty-submit": {
-   "viewport": 390,
-   "pageHeight": 1830,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 9,
-    "17.0": 1,
-    "14.0": 19,
-    "19.0": 1,
-    "26.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "40-apply-success": {
-   "viewport": 390,
-   "pageHeight": 1103,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 10,
-    "17.0": 1,
-    "14.0": 7,
-    "19.0": 1,
-    "26.0": 1
-   },
-   "lowContrast": {}
+  "desktop": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "01-login": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 6,
+        "17.0": 1,
+        "14.0": 5,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "02-login-empty-submit": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 5,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "03-login-wrong-password": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 5,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "00a-plant-first-screen": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 4,
+        "17.0": 1,
+        "14.0": 6,
+        "13.0": 7,
+        "19.0": 1,
+        "16.0": 5
+      },
+      "lowContrast": {}
+    },
+    "00d-teachers-after-zoom": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1
+      },
+      "lowContrast": {}
+    },
+    "04-todo-first-screen": {
+      "viewport": 1920,
+      "pageHeight": 1349,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "05-todo-full": {
+      "viewport": 1920,
+      "pageHeight": 1349,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 18,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "06-dialog-approve": {
+      "viewport": 1920,
+      "pageHeight": 1349,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 21,
+        "17.0": 6,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "07-approved-notice": {
+      "viewport": 1920,
+      "pageHeight": 1229,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "14.0": 18,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "08-reject-reason-open": {
+      "viewport": 1920,
+      "pageHeight": 1369,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 5,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "09-rejected-notice": {
+      "viewport": 1920,
+      "pageHeight": 1109,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "14.0": 17,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "14-dialog-revoke-approval": {
+      "viewport": 1920,
+      "pageHeight": 1229,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 16,
+        "17.0": 5,
+        "14.0": 18,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "15-sites": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 3,
+        "14.0": 10,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    },
+    "17-teachers": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 17,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1
+      },
+      "lowContrast": {}
+    },
+    "18-dialog-deactivate-teacher": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 20,
+        "17.0": 1,
+        "14.0": 12,
+        "13.0": 1,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 1,
+        "18.4": 1
+      },
+      "lowContrast": {}
+    },
+    "20-classes": {
+      "viewport": 1920,
+      "pageHeight": 1363,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 13,
+        "17.0": 1,
+        "14.0": 10,
+        "13.0": 1,
+        "19.0": 5,
+        "30.0": 1,
+        "18.0": 4
+      },
+      "lowContrast": {}
+    },
+    "21-class-seats": {
+      "viewport": 1920,
+      "pageHeight": 1250,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 38,
+        "17.0": 2,
+        "14.0": 9,
+        "13.0": 23,
+        "19.0": 1,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "24-stats": {
+      "viewport": 1920,
+      "pageHeight": 1160,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 15,
+        "17.0": 1,
+        "14.0": 14,
+        "13.0": 14,
+        "19.0": 2,
+        "30.0": 1,
+        "32.0": 5
+      },
+      "lowContrast": {}
+    },
+    "27-dark-todo": {
+      "viewport": 1920,
+      "pageHeight": 1109,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 12,
+        "17.0": 4,
+        "14.0": 17,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "32-empty-stats": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 7,
+        "17.0": 1,
+        "14.0": 13,
+        "13.0": 6,
+        "19.0": 2,
+        "30.0": 1,
+        "32.0": 5
+      },
+      "lowContrast": {}
+    },
+    "35-maintenance-todo": {
+      "viewport": 1920,
+      "pageHeight": 1226,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 14,
+        "17.0": 4,
+        "14.0": 19,
+        "13.0": 1,
+        "19.0": 3,
+        "30.0": 1,
+        "16.0": 3
+      },
+      "lowContrast": {}
+    },
+    "37-apply-form": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 8,
+        "17.0": 1,
+        "14.0": 15,
+        "19.0": 1,
+        "30.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "38-apply-empty-submit": {
+      "viewport": 1920,
+      "pageHeight": 1281,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 9,
+        "17.0": 1,
+        "14.0": 19,
+        "19.0": 1,
+        "30.0": 1,
+        "13.0": 6
+      },
+      "lowContrast": {}
+    },
+    "40-apply-success": {
+      "viewport": 1920,
+      "pageHeight": 1080,
+      "docOverflowX": 0,
+      "offViewport": [
+        "a.skip-link \"본문으로 건너뛰기\" right=-9843"
+      ],
+      "innerScrollers": [],
+      "truncated": [],
+      "targetsUnder44": [],
+      "targetsUnder24": [],
+      "overlaps": [],
+      "fontSizes": {
+        "15.0": 10,
+        "17.0": 1,
+        "14.0": 7,
+        "19.0": 1,
+        "30.0": 1
+      },
+      "lowContrast": {}
+    }
   }
- },
- "tablet": {
-  "errors": [
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
-  ],
-  "01-login": {
-   "viewport": 768,
-   "pageHeight": 1182,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 5,
-    "17.0": 1,
-    "14.0": 6,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "02-login-empty-submit": {
-   "viewport": 768,
-   "pageHeight": 1246,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "14.0": 6,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "03-login-wrong-password": {
-   "viewport": 768,
-   "pageHeight": 1246,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "14.0": 6,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "00a-plant-first-screen": {
-   "viewport": 768,
-   "pageHeight": 1024,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 4,
-    "17.0": 1,
-    "14.0": 6,
-    "13.0": 7,
-    "19.0": 1,
-    "16.0": 5
-   },
-   "lowContrast": {}
-  },
-  "00d-teachers-after-zoom": {
-   "viewport": 768,
-   "pageHeight": 1024,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1
-   },
-   "lowContrast": {}
-  },
-  "04-todo-first-screen": {
-   "viewport": 768,
-   "pageHeight": 1358,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "05-todo-full": {
-   "viewport": 768,
-   "pageHeight": 1358,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "06-dialog-approve": {
-   "viewport": 768,
-   "pageHeight": 1358,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn.is-primary \"가상교사 이솔 선생님 가입 승인\" ⟂ button#app-dialog-ok \"승인\""
-   ],
-   "fontSizes": {
-    "15.0": 21,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "07-approved-notice": {
-   "viewport": 768,
-   "pageHeight": 1237,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn.is-primary \"www.example-science-lab.test\" ⟂ button#toast-close \"닫기\"",
-    "button.sa-btn \"www.example-science-lab.test\" ⟂ button#toast-close \"닫기\""
-   ],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "14.0": 18,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "08-reject-reason-open": {
-   "viewport": 768,
-   "pageHeight": 1378,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn.is-primary \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\"",
-    "button.sa-btn \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\""
-   ],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "09-rejected-notice": {
-   "viewport": 768,
-   "pageHeight": 1117,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "14.0": 17,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "14-dialog-revoke-approval": {
-   "viewport": 768,
-   "pageHeight": 1237,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 16,
-    "17.0": 5,
-    "14.0": 18,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "15-sites": {
-   "viewport": 768,
-   "pageHeight": 1024,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 3,
-    "14.0": 10,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "17-teachers": {
-   "viewport": 768,
-   "pageHeight": 1024,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1
-   },
-   "lowContrast": {}
-  },
-  "18-dialog-deactivate-teacher": {
-   "viewport": 768,
-   "pageHeight": 1024,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn \"가상교사 정하람 다시 활성화\" ⟂ button#app-dialog-ok \"비활성화\""
-   ],
-   "fontSizes": {
-    "15.0": 20,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "20-classes": {
-   "viewport": 768,
-   "pageHeight": 1278,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 13,
-    "17.0": 1,
-    "14.0": 10,
-    "13.0": 1,
-    "19.0": 5,
-    "30.0": 1,
-    "18.0": 4
-   },
-   "lowContrast": {}
-  },
-  "21-class-seats": {
-   "viewport": 768,
-   "pageHeight": 1190,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 38,
-    "17.0": 2,
-    "14.0": 9,
-    "13.0": 23,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "24-stats": {
-   "viewport": 768,
-   "pageHeight": 1277,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 15,
-    "17.0": 1,
-    "14.0": 14,
-    "13.0": 14,
-    "19.0": 2,
-    "30.0": 1,
-    "32.0": 5
-   },
-   "lowContrast": {}
-  },
-  "27-dark-todo": {
-   "viewport": 768,
-   "pageHeight": 1117,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 4,
-    "14.0": 17,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "32-empty-stats": {
-   "viewport": 768,
-   "pageHeight": 1099,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 13,
-    "13.0": 6,
-    "19.0": 2,
-    "30.0": 1,
-    "32.0": 5
-   },
-   "lowContrast": {}
-  },
-  "35-maintenance-todo": {
-   "viewport": 768,
-   "pageHeight": 1259,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "37-apply-form": {
-   "viewport": 768,
-   "pageHeight": 1709,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 8,
-    "17.0": 1,
-    "14.0": 15,
-    "19.0": 1,
-    "30.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "38-apply-empty-submit": {
-   "viewport": 768,
-   "pageHeight": 1887,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 9,
-    "17.0": 1,
-    "14.0": 19,
-    "19.0": 1,
-    "30.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "40-apply-success": {
-   "viewport": 768,
-   "pageHeight": 1152,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 10,
-    "17.0": 1,
-    "14.0": 7,
-    "19.0": 1,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  }
- },
- "laptop": {
-  "errors": [
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
-  ],
-  "01-login": {
-   "viewport": 1280,
-   "pageHeight": 800,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "14.0": 5,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "02-login-empty-submit": {
-   "viewport": 1280,
-   "pageHeight": 837,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 5,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "03-login-wrong-password": {
-   "viewport": 1280,
-   "pageHeight": 837,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 5,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "00a-plant-first-screen": {
-   "viewport": 1280,
-   "pageHeight": 933,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 4,
-    "17.0": 1,
-    "14.0": 6,
-    "13.0": 7,
-    "19.0": 1,
-    "16.0": 5
-   },
-   "lowContrast": {}
-  },
-  "00d-teachers-after-zoom": {
-   "viewport": 1280,
-   "pageHeight": 859,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1
-   },
-   "lowContrast": {}
-  },
-  "04-todo-first-screen": {
-   "viewport": 1280,
-   "pageHeight": 1349,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "05-todo-full": {
-   "viewport": 1280,
-   "pageHeight": 1349,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "06-dialog-approve": {
-   "viewport": 1280,
-   "pageHeight": 1349,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 21,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "07-approved-notice": {
-   "viewport": 1280,
-   "pageHeight": 1229,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "14.0": 18,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "08-reject-reason-open": {
-   "viewport": 1280,
-   "pageHeight": 1369,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "09-rejected-notice": {
-   "viewport": 1280,
-   "pageHeight": 1109,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "14.0": 17,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "14-dialog-revoke-approval": {
-   "viewport": 1280,
-   "pageHeight": 1229,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 16,
-    "17.0": 5,
-    "14.0": 18,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "15-sites": {
-   "viewport": 1280,
-   "pageHeight": 800,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 3,
-    "14.0": 10,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "17-teachers": {
-   "viewport": 1280,
-   "pageHeight": 859,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1
-   },
-   "lowContrast": {}
-  },
-  "18-dialog-deactivate-teacher": {
-   "viewport": 1280,
-   "pageHeight": 859,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 20,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "20-classes": {
-   "viewport": 1280,
-   "pageHeight": 1363,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 13,
-    "17.0": 1,
-    "14.0": 10,
-    "13.0": 1,
-    "19.0": 5,
-    "30.0": 1,
-    "18.0": 4
-   },
-   "lowContrast": {}
-  },
-  "21-class-seats": {
-   "viewport": 1280,
-   "pageHeight": 1250,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 38,
-    "17.0": 2,
-    "14.0": 9,
-    "13.0": 23,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "24-stats": {
-   "viewport": 1280,
-   "pageHeight": 1276,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 15,
-    "17.0": 1,
-    "14.0": 14,
-    "13.0": 14,
-    "19.0": 2,
-    "30.0": 1,
-    "32.0": 5
-   },
-   "lowContrast": {}
-  },
-  "27-dark-todo": {
-   "viewport": 1280,
-   "pageHeight": 1109,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 4,
-    "14.0": 17,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "32-empty-stats": {
-   "viewport": 1280,
-   "pageHeight": 1098,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 13,
-    "13.0": 6,
-    "19.0": 2,
-    "30.0": 1,
-    "32.0": 5
-   },
-   "lowContrast": {}
-  },
-  "35-maintenance-todo": {
-   "viewport": 1280,
-   "pageHeight": 1226,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "37-apply-form": {
-   "viewport": 1280,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 8,
-    "17.0": 1,
-    "14.0": 15,
-    "19.0": 1,
-    "30.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "38-apply-empty-submit": {
-   "viewport": 1280,
-   "pageHeight": 1281,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 9,
-    "17.0": 1,
-    "14.0": 19,
-    "19.0": 1,
-    "30.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "40-apply-success": {
-   "viewport": 1280,
-   "pageHeight": 910,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 10,
-    "17.0": 1,
-    "14.0": 7,
-    "19.0": 1,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  }
- },
- "desktop": {
-  "errors": [
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
-  ],
-  "01-login": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 6,
-    "17.0": 1,
-    "14.0": 5,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "02-login-empty-submit": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 5,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "03-login-wrong-password": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 5,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "00a-plant-first-screen": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 4,
-    "17.0": 1,
-    "14.0": 6,
-    "13.0": 7,
-    "19.0": 1,
-    "16.0": 5
-   },
-   "lowContrast": {}
-  },
-  "00d-teachers-after-zoom": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1
-   },
-   "lowContrast": {}
-  },
-  "04-todo-first-screen": {
-   "viewport": 1920,
-   "pageHeight": 1349,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "05-todo-full": {
-   "viewport": 1920,
-   "pageHeight": 1349,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 18,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "06-dialog-approve": {
-   "viewport": 1920,
-   "pageHeight": 1349,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 21,
-    "17.0": 6,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "07-approved-notice": {
-   "viewport": 1920,
-   "pageHeight": 1229,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "14.0": 18,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "08-reject-reason-open": {
-   "viewport": 1920,
-   "pageHeight": 1369,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 5,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "09-rejected-notice": {
-   "viewport": 1920,
-   "pageHeight": 1109,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "14.0": 17,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "14-dialog-revoke-approval": {
-   "viewport": 1920,
-   "pageHeight": 1229,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 16,
-    "17.0": 5,
-    "14.0": 18,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "15-sites": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 3,
-    "14.0": 10,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  },
-  "17-teachers": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 17,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1
-   },
-   "lowContrast": {}
-  },
-  "18-dialog-deactivate-teacher": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 20,
-    "17.0": 1,
-    "14.0": 12,
-    "13.0": 1,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 1,
-    "18.4": 1
-   },
-   "lowContrast": {}
-  },
-  "20-classes": {
-   "viewport": 1920,
-   "pageHeight": 1363,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 13,
-    "17.0": 1,
-    "14.0": 10,
-    "13.0": 1,
-    "19.0": 5,
-    "30.0": 1,
-    "18.0": 4
-   },
-   "lowContrast": {}
-  },
-  "21-class-seats": {
-   "viewport": 1920,
-   "pageHeight": 1250,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 38,
-    "17.0": 2,
-    "14.0": 9,
-    "13.0": 23,
-    "19.0": 1,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "24-stats": {
-   "viewport": 1920,
-   "pageHeight": 1160,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 15,
-    "17.0": 1,
-    "14.0": 14,
-    "13.0": 14,
-    "19.0": 2,
-    "30.0": 1,
-    "32.0": 5
-   },
-   "lowContrast": {}
-  },
-  "27-dark-todo": {
-   "viewport": 1920,
-   "pageHeight": 1109,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 12,
-    "17.0": 4,
-    "14.0": 17,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "32-empty-stats": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 7,
-    "17.0": 1,
-    "14.0": 13,
-    "13.0": 6,
-    "19.0": 2,
-    "30.0": 1,
-    "32.0": 5
-   },
-   "lowContrast": {}
-  },
-  "35-maintenance-todo": {
-   "viewport": 1920,
-   "pageHeight": 1226,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 14,
-    "17.0": 4,
-    "14.0": 19,
-    "13.0": 1,
-    "19.0": 3,
-    "30.0": 1,
-    "16.0": 3
-   },
-   "lowContrast": {}
-  },
-  "37-apply-form": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 8,
-    "17.0": 1,
-    "14.0": 15,
-    "19.0": 1,
-    "30.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "38-apply-empty-submit": {
-   "viewport": 1920,
-   "pageHeight": 1281,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 9,
-    "17.0": 1,
-    "14.0": 19,
-    "19.0": 1,
-    "30.0": 1,
-    "13.0": 6
-   },
-   "lowContrast": {}
-  },
-  "40-apply-success": {
-   "viewport": 1920,
-   "pageHeight": 1080,
-   "docOverflowX": 0,
-   "offViewport": [
-    "a.skip-link \"본문으로 건너뛰기\" right=-9843"
-   ],
-   "innerScrollers": [],
-   "truncated": [],
-   "targetsUnder44": [],
-   "targetsUnder24": [],
-   "overlaps": [],
-   "fontSizes": {
-    "15.0": 10,
-    "17.0": 1,
-    "14.0": 7,
-    "19.0": 1,
-    "30.0": 1
-   },
-   "lowContrast": {}
-  }
- }
 }

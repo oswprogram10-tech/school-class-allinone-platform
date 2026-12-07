@@ -77,16 +77,32 @@
     drawTwig();
   }
 
-  /* Wide screens: a twig from the school plant's stem to the ring on the open card, as on the login screen.
-     Below 1024px the drawing sits above the steps and the card, and no twig is drawn. */
+  /* A twig from the school plant's stem to the ring on the open card, as on the login screen.
+     Wide screens (1024px and up): the card stands beside the drawing and the twig crosses straight over.
+     Narrower screens: the drawing, the steps and the card are stacked, so the twig arcs right from higher
+     up the stem and drops in a lane right of the step text, then into the ring at the card's top right. */
   var SVG_NS = "http://www.w3.org/2000/svg";
   var STEM_POINT = [318.0, 247.7];
+  var STACK_POINT = [293.1, 282.5];
   var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: true };
 
   function svgEl(name, attrs) {
     var node = document.createElementNS(SVG_NS, name);
     Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
     return node;
+  }
+
+  /* The right edge of the step text (not of the step boxes), relative to main. */
+  function stepsTextRight(box) {
+    var right = 0;
+    var range = document.createRange();
+    Array.prototype.forEach.call(document.querySelectorAll(".sa-seed-steps li"), function (item) {
+      range.selectNodeContents(item);
+      Array.prototype.forEach.call(range.getClientRects(), function (rect) {
+        if (rect.width) right = Math.max(right, rect.right - box.left);
+      });
+    });
+    return right;
   }
 
   function drawTwig() {
@@ -99,26 +115,42 @@
     var ring = card.querySelector(".sa-apply-ring");
     var box = main.getBoundingClientRect();
     var ctm = plant.getScreenCTM && plant.getScreenCTM();
-    if (!wideQuery.matches || !ring || !box.width || !ctm) return;
+    if (!ring || !box.width || !ctm) return;
+    var stacked = !wideQuery.matches;
     svg.setAttribute("viewBox", "0 0 " + box.width.toFixed(1) + " " + box.height.toFixed(1));
     var point = plant.ownerSVGElement.createSVGPoint();
-    point.x = STEM_POINT[0];
-    point.y = STEM_POINT[1];
+    point.x = (stacked ? STACK_POINT : STEM_POINT)[0];
+    point.y = (stacked ? STACK_POINT : STEM_POINT)[1];
     point = point.matrixTransform(ctm);
     var px = point.x - box.left;
     var py = point.y - box.top;
     var spot = ring.getBoundingClientRect();
     var rx = spot.left + spot.width / 2 - box.left;
     var ry = spot.top + spot.height / 2 - box.top;
-    var twig = svgEl("path", { "class": "sa-twig sa-login-twig-line", d: "M" + px.toFixed(1) + " " + py.toFixed(1) +
-      " C " + (px + (rx - px) * 0.35).toFixed(1) + " " + (py - 60).toFixed(1) + ", " + (rx - (rx - px) * 0.5).toFixed(1) + " " +
-      (ry - 10).toFixed(1) + ", " + rx.toFixed(1) + " " + ry.toFixed(1) });
+    var d;
+    if (stacked) {
+      var steps = document.querySelector(".sa-seed-steps").getBoundingClientRect();
+      var lane = Math.min(Math.max(rx, stepsTextRight(box) + 14), box.width - 8);
+      var low = Math.min(steps.bottom - box.top + 4, ry - 12);
+      var bend = (ry - low) * 0.5;
+      d = "M" + px.toFixed(1) + " " + py.toFixed(1) +
+        " C " + (px + (lane - px) * 0.8).toFixed(1) + " " + (py - 6).toFixed(1) + ", " + (lane + 4).toFixed(1) + " " +
+        (py + (low - py) * 0.4).toFixed(1) + ", " + lane.toFixed(1) + " " + low.toFixed(1) +
+        " C " + lane.toFixed(1) + " " + (low + bend).toFixed(1) + ", " + rx.toFixed(1) + " " + (ry - bend).toFixed(1) + ", " +
+        rx.toFixed(1) + " " + ry.toFixed(1);
+    } else {
+      d = "M" + px.toFixed(1) + " " + py.toFixed(1) +
+        " C " + (px + (rx - px) * 0.35).toFixed(1) + " " + (py - 60).toFixed(1) + ", " + (rx - (rx - px) * 0.5).toFixed(1) + " " +
+        (ry - 10).toFixed(1) + ", " + rx.toFixed(1) + " " + ry.toFixed(1);
+    }
+    var twig = svgEl("path", { "class": "sa-twig sa-login-twig-line", d: d });
     svg.appendChild(twig);
     var leaf = document.querySelector("#seed-art .sa-ic-leaf");
     if (leaf && typeof twig.getTotalLength === "function") {
-      var at = twig.getPointAtLength(twig.getTotalLength() * 0.42);
+      var at = twig.getPointAtLength(twig.getTotalLength() * (stacked ? 0.2 : 0.42));
       var copy = leaf.cloneNode(true);
-      copy.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ") rotate(-40) scale(0.85)");
+      copy.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ") rotate(" +
+        (stacked ? -15 : -40) + ") scale(" + (stacked ? 0.7 : 0.85) + ")");
       svg.appendChild(copy);
     }
     svg.appendChild(svgEl("circle", { cx: rx.toFixed(1), cy: ry.toFixed(1), r: "6.5", "class": "sa-login-ring-dot" }));
@@ -194,6 +226,7 @@
       var watch = new ResizeObserver(function () { drawTwig(); });
       watch.observe($("main"));
       watch.observe($("apply-panel"));
+      watch.observe($("apply-done"));
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawTwig);
   });
