@@ -19,7 +19,8 @@
  *   as a form's parts, stay with their card and its buttons.
  * - The choice is kept per screen while the page is open. When the screen redraws its
  *   cards (a save, a class change, a timer) the card with the same title stays chosen.
- * - A card that appears on the same screen (an editor the teacher just opened) is shown.
+ * - A card that appears on the same screen (an editor the teacher just opened) is shown; with '전체 보기' on,
+ *   every card already is, and '전체 보기' stays on.
  * - When nothing about the cards changed, the page is left alone (no flicker).
  * - Wide screens (1100px and up): a frosted glass panel at the left of the page.
  *   Narrower screens: the same list as a row of chips above the page.
@@ -324,8 +325,9 @@
       body().classList.add('tsb-ready');
       const asked = wanted ? blocks.findIndex(entry => entry.full === wanted) : -1;
       wanted = '';
+      // '전체 보기' already shows a fresh card; switching to it alone would also turn '전체 보기' off.
       if (asked >= 0) show(asked, { scroll: true });
-      else if (fresh >= 0) show(fresh, { scroll: true });
+      else if (fresh >= 0 && !readAll()) show(fresh, { scroll: true });
       else if (readAll()) show(-1);
       else {
         const keep = chosen.get(context.label);

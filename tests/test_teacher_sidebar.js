@@ -91,7 +91,9 @@ test('only top-level cards are split, and the page is left alone when nothing ch
   // No class churn when the cards are the same (a timer redraw inside a card).
   assert.match(js, /if \(sameCards\(next, blocks\) && body\(\)\.classList\.contains\('tsb-ready'\)\) \{ paintCounts\(\); return; \}/);
   // A card that just appeared on the same screen (an editor) is shown.
-  assert.match(js, /if \(fresh >= 0\) show\(fresh, \{ scroll: true \}\);/);
+  assert.match(js, /if \(fresh >= 0 && !readAll\(\)\) show\(fresh, \{ scroll: true \}\);/);
+  // ...but not with '전체 보기' on: that would hide the other cards and turn '전체 보기' off (run_browser_35 regression).
+  assert.match(js, /else if \(fresh >= 0 && !readAll\(\)\) show\(fresh, \{ scroll: true \}\);\n\s+else if \(readAll\(\)\) show\(-1\);/);
   // The same card stays chosen when the screen redraws; '전체 보기' is kept in this browser.
   assert.match(js, /chosen\.get\(context\.label\)/);
   assert.match(js, /const STORE = 'thinkgrow-teacher-cards';/);
@@ -119,7 +121,7 @@ test('a jump into a hidden card shows that card first', () => {
 test('an action whose result lands in another card shows that card', () => {
   // TeacherSidebar.choose(title): shown now and after the redraw the action starts; it wins over a fresh card once.
   assert.match(js, /window\.TeacherSidebar = \{ render, hide, choose \};/);
-  assert.match(js, /if \(asked >= 0\) show\(asked, \{ scroll: true \}\);\n\s+else if \(fresh >= 0\)/);
+  assert.match(js, /if \(asked >= 0\) show\(asked, \{ scroll: true \}\);\n\s+else if \(fresh >= 0 && !readAll\(\)\)/);
   // Picking a folded card from the menu opens it; '#…' links on the page show their target's card.
   assert.match(js, /:scope > details:not\(\[open\]\)/);
   assert.match(js, /closest\('#workspace a\[href\^="#"\]'\)/);
