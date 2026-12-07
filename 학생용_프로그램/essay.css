@@ -5775,6 +5775,22 @@ body.teacher-app-view {
   --dusk-nav-active: rgba(255, 255, 255, .12);
 }
 
+/* Teacher glass tokens (docs/design/liquid-glass-reference-analysis-2026-12-07.md Q3·Q4·Q5; glisse values as reference).
+   Three blur strengths, two saturations, the lit rim and the frosted tint. Every teacher glass reads these, so a change here
+   (or the low-power tier, data-glass-tier="low", set by teacher-meadow.js) reaches them all. Set on every teacher page,
+   login included; high contrast never draws glass, so these do nothing there. */
+body[data-role="teacher"] {
+  --glass-blur-thin: 8px;    /* small things: menu lens, floating buttons, weather button, dashboard top bar */
+  --glass-blur: 14px;        /* panels: menu bar, sub menus, work area, dashboard windows, morph panel, login notes */
+  --glass-blur-thick: 28px;  /* frosted: login card, side menu */
+  --glass-sat: saturate(150%);
+  --glass-sat-frost: saturate(185%);
+  /* a thin rim lit from the top left, a faint reflection at the bottom right */
+  --glass-edge: rgba(255, 255, 255, .1);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .26), inset 1px 0 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(255, 255, 255, .06), inset -1px 0 0 rgba(255, 255, 255, .04);
+  /* Q7: a thin smoke layer under the frost keeps white text at 4.5:1 or more even over a snowy meadow */
+  --glass-frost: linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .14) 40%, rgba(255, 255, 255, .1) 100%), linear-gradient(rgba(18, 20, 24, .25), rgba(18, 20, 24, .25));
+}
 /* Teacher screens (every tab after login): Dimension dark glass over the meadow sky.
    Colors come from tokens, so the tokens (and the :root aliases built from them) are
    re-pointed on body. High contrast keeps its own rules. */
@@ -5816,11 +5832,6 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   --accent: var(--tg-accent-text);
   --glass: rgba(18, 20, 24, .56);
   --glass-line: rgba(229, 229, 229, .2);
-  /* Glass, 2026-12-07 (docs/design/liquid-glass-reference-analysis-2026-12-07.md Q3·Q4; glisse values as reference):
-     a thin rim lit from the top left, a faint reflection at the bottom right, and colour kept under the blur. */
-  --glass-edge: rgba(255, 255, 255, .1);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .26), inset 1px 0 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(255, 255, 255, .06), inset -1px 0 0 rgba(255, 255, 255, .04);
-  --glass-sat: saturate(150%);
   background: #1b2850;
   background-image: none;
   color: var(--tg-text);
@@ -5868,8 +5879,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   border: 1px solid var(--glass-edge);
   border-radius: 9999px;
   background: rgba(22, 22, 22, .74);
-  backdrop-filter: blur(14px) var(--glass-sat);
-  -webkit-backdrop-filter: blur(14px) var(--glass-sat);
+  backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
   box-shadow: var(--glass-rim);
   pointer-events: none;
 }
@@ -5911,14 +5922,15 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   box-sizing: border-box;
   border-radius: 9999px;
   background: rgba(255, 255, 255, .14);
-  backdrop-filter: blur(6px) saturate(160%) brightness(1.15);
-  -webkit-backdrop-filter: blur(6px) saturate(160%) brightness(1.15);
+  backdrop-filter: blur(var(--glass-blur-thin)) var(--glass-sat) brightness(1.15);
+  -webkit-backdrop-filter: blur(var(--glass-blur-thin)) var(--glass-sat) brightness(1.15);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1px 1px rgba(255, 255, 255, .7), 0 4px 14px rgba(0, 0, 0, .35);
   transition: opacity .18s ease, width .15s ease;
+  transform-origin: 0 50%;
   pointer-events: auto;
   touch-action: pan-x;
   cursor: grab;
-  will-change: transform, width;
+  will-change: transform;
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens.is-dragging { cursor: grabbing; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens::before {
@@ -5952,8 +5964,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   border: 1px solid var(--glass-edge);
   border-radius: 24px;
   background: rgba(22, 22, 22, .94);
-  backdrop-filter: blur(14px) var(--glass-sat);
-  -webkit-backdrop-filter: blur(14px) var(--glass-sat);
+  backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
   box-shadow: var(--glass-rim);
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-item { border-radius: 10px; }
@@ -5979,8 +5991,8 @@ body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace 
   border: 1px solid var(--glass-edge);
   border-radius: 40px;
   background: rgba(14, 16, 20, .5);
-  backdrop-filter: blur(16px) var(--glass-sat);
-  -webkit-backdrop-filter: blur(16px) var(--glass-sat);
+  backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
   box-shadow: var(--glass-rim);
 }
 body[data-role="teacher"].teacher-app-view.teacher-work-view:not(.theme-high-contrast) #workspace { padding: 20px 20px 88px; }
@@ -6121,8 +6133,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   --tgl-fa: calc(var(--tgl-primary-a) + .12);
   background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 58%), linear-gradient(rgb(var(--tgl-green) / var(--tgl-fa)), rgb(var(--tgl-green) / var(--tgl-fa))), rgb(12 16 22 / .34);
   filter: none;
-  -webkit-backdrop-filter: blur(8px) saturate(160%) brightness(1.1);
-  backdrop-filter: blur(8px) saturate(160%) brightness(1.1);
+  -webkit-backdrop-filter: blur(var(--glass-blur-thin)) var(--glass-sat) brightness(1.1);
+  backdrop-filter: blur(var(--glass-blur-thin)) var(--glass-sat) brightness(1.1);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(var(--tgl-green-edge) / .55), inset 0 -1px 0 rgb(0 0 0 / .25), 0 8px 22px rgb(0 0 0 / .32);
   color: #fff;
   font-weight: 600;
@@ -6136,8 +6148,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   border: 0;
   --tgl-fa: .07;
   background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 58%), linear-gradient(rgb(255 255 255 / var(--tgl-fa)), rgb(255 255 255 / var(--tgl-fa))), rgb(12 16 22 / .34);
-  -webkit-backdrop-filter: blur(8px) saturate(160%) brightness(1.1);
-  backdrop-filter: blur(8px) saturate(160%) brightness(1.1);
+  -webkit-backdrop-filter: blur(var(--glass-blur-thin)) var(--glass-sat) brightness(1.1);
+  backdrop-filter: blur(var(--glass-blur-thin)) var(--glass-sat) brightness(1.1);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .2), inset 0 -1px 0 rgb(0 0 0 / .25), 0 8px 22px rgb(0 0 0 / .32);
   text-shadow: 0 1px 1px rgb(0 0 0 / .3);
 }
@@ -6293,7 +6305,7 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
    The toolkit drawing canvas stays white on purpose. */
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .diff del { background: rgba(255, 138, 125, .18); color: #ffb3a8; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .diff ins { background: rgba(94, 224, 160, .16); color: #a6f0c9; }
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel { background: rgba(18, 20, 24, .94); border-left-color: var(--glass-line); backdrop-filter: blur(16px) var(--glass-sat); -webkit-backdrop-filter: blur(16px) var(--glass-sat); }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel { background: rgba(18, 20, 24, .94); border-left-color: var(--glass-line); backdrop-filter: blur(var(--glass-blur)) var(--glass-sat); -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-section { border-color: var(--glass-line); border-radius: 24px; background: rgba(255, 255, 255, .04); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-notice.error { background: var(--tg-danger-soft); color: var(--tg-danger); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-timer-display.done { color: var(--tg-danger); }
@@ -6458,8 +6470,8 @@ body.dashboard-view .teacher-hero-row.is-active::before {
   padding: 8px 32px;
   border-bottom: 1px solid var(--dusk-hair);
   background: linear-gradient(180deg, rgba(20, 30, 60, .55), rgba(20, 30, 60, .12));
-  backdrop-filter: blur(8px) saturate(150%);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur-thin, 8px)) var(--glass-sat, saturate(150%));
+  -webkit-backdrop-filter: blur(var(--glass-blur-thin, 8px)) var(--glass-sat, saturate(150%));
 }
 .teacher-hero-clock { color: var(--dusk-bone); font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
 body.dashboard-view .teacher-hero-status {
@@ -6519,8 +6531,8 @@ body.teacher-meadow-on .teacher-hero-demo-desc { color: #e8e8e8; }
   border: 1px solid var(--dusk-hair);
   border-radius: 24px;
   background: rgba(18, 20, 24, .52);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 14px)) var(--glass-sat, saturate(150%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) var(--glass-sat, saturate(150%));
   box-shadow: var(--glass-rim);
   opacity: .35;
   transform: translateY(40px) scale(.97);
@@ -6651,8 +6663,8 @@ body.dashboard-view #workspace .teacher-hero-more > .setup-callout {
   border: 1px solid var(--dusk-hair);
   border-radius: 24px;
   background: rgba(18, 20, 24, .52);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 14px)) var(--glass-sat, saturate(150%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) var(--glass-sat, saturate(150%));
   box-shadow: var(--glass-rim);
 }
 body.dashboard-view #workspace .teacher-hero-more > .dashboard-split > section.card { border: 0; border-radius: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -6718,8 +6730,8 @@ body[data-role="teacher"].dashboard-view #workspace .teacher-hero-more .teacher-
     border: 1px solid rgba(255, 255, 255, .1);
     border-radius: 9999px;
     background: rgba(22, 22, 22, .74);
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
     box-shadow: var(--glass-rim);
     pointer-events: none;
   }
@@ -6856,8 +6868,8 @@ body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child {
   border: 1px solid rgba(229, 229, 229, .22);
   border-radius: 18px;
   background: rgba(10, 10, 10, .28);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
-  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+  backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
 }
 body[data-role="teacher"]:not(.theme-high-contrast) .login-feature::before {
   content: "";
@@ -6884,8 +6896,8 @@ body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner {
   border-radius: 34px;
   color: var(--login-text);
   background: linear-gradient(160deg, var(--login-glass-shade), transparent 45%), var(--login-glass);
-  -webkit-backdrop-filter: blur(28px) saturate(185%);
-  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-thick)) var(--glass-sat-frost);
+  backdrop-filter: blur(var(--glass-blur-thick)) var(--glass-sat-frost);
   box-shadow:
     0 0 0 1px var(--login-card-line),
     inset 0 1px 0 var(--login-glass-edge),
@@ -7234,6 +7246,72 @@ input[type=file]{max-width:100%;box-sizing:border-box}
 .tl-item-teacher, .tl-item-own { border-left-color: var(--tg-accent-text); }
 .tl-item-summary { margin: 6px 0; color: var(--tg-text); }
 
+/* Q6 tint: on the low-power tier the panels are a little darker, because their blur is halved (see the Q6 block below).
+   :where() keeps the specificity of the base rules; the Q1 solid panels right after still win. */
+body[data-role="teacher"]:where([data-glass-tier="low"]).teacher-app-view:not(.theme-high-contrast) #workspace { background: rgba(14, 16, 20, .64); }
+body:where([data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast)) .teacher-hero-window { background: rgba(18, 20, 24, .66); }
+
+/* Q1 (liquid-glass-reference-analysis-2026-12-07.md, after glisse): a teacher who asks the system to reduce
+   transparency or raise contrast gets solid panels, not glass. No blur; the tint becomes an opaque dark of the
+   same hue; with more contrast the panels also get a light outline. The app's own high-contrast theme is separate.
+   It sits after the teacher glass and dock rules of equal specificity and before the Z4 marker (no raw colours after it);
+   the menu morph panel, defined later in NAVMORPH, is reached with a more specific selector (.header-inner .nav-morph). */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner .nav-morph,
+  body[data-role="teacher"] .teacher-hero-window,
+  body.dashboard-view #workspace .teacher-hero-more > .dashboard-intro,
+  body.dashboard-view #workspace .teacher-hero-more > section.card,
+  body.dashboard-view #workspace .teacher-hero-more > .dashboard-split,
+  body.dashboard-view #workspace .teacher-hero-more > .setup-callout,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner {
+    background: #15171c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before,
+  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) header.app-header .header-inner::before,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel {
+    background: #18191d;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  body[data-role="teacher"] .teacher-hero-top { background: #172038; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child { background: #121212; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens { background: rgba(255, 255, 255, .22); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner,
+  body[data-role="teacher"] .teacher-hero-window,
+  body.dashboard-view #workspace .teacher-hero-more > section.card,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner { border-color: rgba(255, 255, 255, .55); }
+}
+
+/* Q6 (liquid-glass-reference-analysis-2026-12-07.md): lighter glass on a low-power computer. teacher-meadow.js sets
+   data-glass-tier="low" when the meadow scene runs at its lowest tier (or fell back to the photo). Blur is halved,
+   the colour boost is off, and the small glass pieces lose their blur, so fewer blur layers are drawn each frame.
+   The panels get a slightly darker tint so the text stays as readable as before (that tint sits just before the Q1 block,
+   with :where() keeping it at the base rules' specificity, so the Q1 solid panels still win). */
+body[data-role="teacher"][data-glass-tier="low"] {
+  --glass-blur: 8px;
+  --glass-blur-thick: 12px;
+  --glass-sat: saturate(100%);
+  --glass-sat-frost: saturate(100%);
+}
+body[data-role="teacher"][data-glass-tier="low"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens,
+body[data-role="teacher"][data-glass-tier="low"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-launcher,
+body[data-role="teacher"][data-glass-tier="low"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner :is(.logout-button, .student-qr-button),
+body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .tg-theme-switch-knob,
+body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .teacher-hero-top,
+body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .meadow-place-toggle {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* Z4: shared SVG graphs (colours only through tokens) and the 06 student status card */
 .tg-svg-done { fill: var(--tg-accent); }
 .tg-svg-miss { fill: var(--tg-danger-soft); }
@@ -7301,44 +7379,6 @@ input[type=file]{max-width:100%;box-sizing:border-box}
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .logout-button { min-height: 44px; }
 }
 
-/* Q1 (liquid-glass-reference-analysis-2026-12-07.md, after glisse): a teacher who asks the system to reduce
-   transparency or raise contrast gets solid panels, not glass. No blur; the tint becomes an opaque dark of the
-   same hue; with more contrast the panels also get a light outline. The app's own high-contrast theme is separate.
-   It sits after the teacher glass and dock rules of equal specificity; the menu morph panel, defined later, is at the end of the file. */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
-  body[data-role="teacher"] .teacher-hero-window,
-  body.dashboard-view #workspace .teacher-hero-more > .dashboard-intro,
-  body.dashboard-view #workspace .teacher-hero-more > section.card,
-  body.dashboard-view #workspace .teacher-hero-more > .dashboard-split,
-  body.dashboard-view #workspace .teacher-hero-more > .setup-callout,
-  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner {
-    background: #15171c;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before,
-  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) header.app-header .header-inner::before,
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner,
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel {
-    background: #18191d;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  body[data-role="teacher"] .teacher-hero-top { background: #172038; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature,
-  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child { background: #121212; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens { background: rgba(255, 255, 255, .22); -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
-@media (prefers-contrast: more) {
-  body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before,
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner,
-  body[data-role="teacher"] .teacher-hero-window,
-  body.dashboard-view #workspace .teacher-hero-more > section.card,
-  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner { border-color: rgba(255, 255, 255, .55); }
-}
-
 /* Morph panel (NAVMORPH, teacher-nav-morph.js): the track grows into the sub menu panel.
    .nav-morph is one glass sheet behind the menu text (z-index -1 inside the isolated .header-inner); the sub menus only carry
    content. It is a child of .header-inner, not of the strip, so the phone strip and its ancestors get no new
@@ -7358,8 +7398,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 9999px;
   background: rgba(18, 20, 24, .92);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 14px)) var(--glass-sat, saturate(150%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) var(--glass-sat, saturate(150%));
   box-shadow: var(--glass-rim), 0 18px 50px rgba(0, 0, 0, .35);
   opacity: 0;
   pointer-events: none;
@@ -7832,13 +7872,4 @@ body.theme-high-contrast .teacher-tabs .teacher-tab:focus-visible { outline: 3px
   body.print-entry.dashboard-view .teacher-hero-panel { display: block; position: static; border: 0; padding: 0; }
   body.print-entry.dashboard-view #workspace .teacher-hero-more > section.card { position: static; max-width: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   body.print-entry.dashboard-view .entry-cards { color-scheme: light; color: CanvasText; }
-}
-
-/* Q1 for the menu morph panel (NAVMORPH above): solid when the system asks for less transparency or more contrast. */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-morph {
-    background: #15171c;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }

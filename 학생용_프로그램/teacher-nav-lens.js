@@ -5,7 +5,7 @@
  * Reference: the "glass tabs" feel of snapblocks. Only the feel was used as a
  * reference; no code was bought, copied or imported. No WebGL, no library:
  * the glass is plain CSS (backdrop-filter on the lens itself) and the motion is
- * the Web Animations API on transform / width only.
+ * the Web Animations API on transform only (the width is set once per move).
  *
  * What it does
  * - The lens rests on the group of the current screen (.nav-group.is-active) and
@@ -70,7 +70,9 @@
         const cs = window.getComputedStyle(inst.lens);
         const m = /matrix\(([^)]+)\)/.exec(cs.transform || '');
         const w = parseFloat(cs.width);
-        if (m && isFinite(w)) return { x: parseFloat(m[1].split(',')[4]) || 0, w };
+        // The slide scales the lens from its left edge (transform-origin 0 50%): the seen width is width × scaleX.
+        const v = m ? m[1].split(',').map(Number) : null;
+        if (v && isFinite(w)) return { x: v[4] || 0, w: w * (isFinite(v[0]) && v[0] > 0 ? v[0] : 1) };
       } catch (e) { /* fall through to the last known place */ }
     }
     return { x: inst.x, w: inst.w };
@@ -87,21 +89,29 @@
     applyStyle(inst, to.x, to.w);
     if (immediate || !inst.placed || reducedMotion() || typeof lens.animate !== 'function' || (from.x === to.x && from.w === to.w)) {
       inst.placed = true;
+      lens.style.transition = '';
       return;
     }
     inst.placed = true;
+    // Q8 (liquid-glass-reference-analysis-2026-12-07.md): the width is set once, above, to the target width.
+    // During the slide only transform moves; scaleX stands in for the changing width, so the page does not
+    // lay out again on every frame. Each frame keeps the squash centred on the lens.
     const mid = { x: (from.x + to.x) / 2, w: (from.w + to.w) / 2 };
-    const at = (x, w, scale, offset, easing) => ({
-      transform: 'translateX(' + x + 'px)' + (scale ? ' scale(' + scale + ')' : ''),
-      width: w + 'px', offset, easing: easing || 'linear',
+    const at = (x, w, sx, sy, offset, easing) => ({
+      transform: 'translateX(' + (x + w * (1 - sx) / 2) + 'px) scale(' + (w * sx / to.w) + ', ' + sy + ')',
+      offset, easing: easing || 'linear',
     });
-    inst.anim = lens.animate([
-      at(from.x, from.w, '', 0, 'cubic-bezier(.3,.7,.2,1)'),
-      at(mid.x, mid.w, '1.12, .82', 0.4, 'cubic-bezier(.3,.7,.2,1)'),
-      at(to.x, to.w, '1, 1', 0.7, 'ease-out'),
-      at(to.x, to.w, '.97, 1.04', 0.86, 'ease-in-out'),
-      at(to.x, to.w, '', 1),
+    // The CSS width transition would fight the scale; it is off for this slide only (drag and resize keep it).
+    lens.style.transition = 'opacity .18s ease';
+    const anim = lens.animate([
+      at(from.x, from.w, 1, 1, 0, 'cubic-bezier(.3,.7,.2,1)'),
+      at(mid.x, mid.w, 1.12, .82, 0.4, 'cubic-bezier(.3,.7,.2,1)'),
+      at(to.x, to.w, 1, 1, 0.7, 'ease-out'),
+      at(to.x, to.w, .97, 1.04, 0.86, 'ease-in-out'),
+      at(to.x, to.w, 1, 1, 1),
     ], { duration: MOVE_MS, easing: 'linear' });
+    anim.onfinish = () => { if (inst.anim === anim) { inst.anim = null; lens.style.transition = ''; } };
+    inst.anim = anim;
   }
 
   function goTo(inst, wrap, opts) {
@@ -213,6 +223,7 @@
       return { wrap, left, width, lensW: width + SIDE * 2 };
     });
     if (inst.anim) { try { inst.anim.cancel(); } catch (e) { /* ignore */ } inst.anim = null; }
+    inst.lens.style.transition = ''; // a drag keeps the CSS width transition
     inst.lens.classList.add('is-dragging');
     try { inst.lens.setPointerCapture(p.id); } catch (e) { /* the document listeners still work */ }
     p.stops.push(listen(inst, document, 'selectstart', e => e.preventDefault()));

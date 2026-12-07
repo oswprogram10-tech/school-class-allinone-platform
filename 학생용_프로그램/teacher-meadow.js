@@ -277,6 +277,7 @@
         return null;
       }
       world = made;
+      markGlassTier(made.info?.().tier);
       if (keepPaused) made.setPaused?.(true); // 장면을 보여 줄 때(playLanding)나 배경으로 내릴 때 다시 움직인다
       buildCardGlass(mod);
       return made;
@@ -495,6 +496,15 @@
     canvas = null;
   }
 
+  /** 유리 가볍게(리퀴드 글래스 Q6): 장면이 가장 낮은 성능 단계면 body에 data-glass-tier="low"를 달아
+   *  essay.css가 흐림 층을 줄이게 한다. 그 밖의 단계·배경을 걷을 때는 뗀다 */
+  function markGlassTier(tier) {
+    const data = document.body && document.body.dataset;
+    if (!data) return;
+    if (tier === 'low') data.glassTier = 'low';
+    else delete data.glassTier;
+  }
+
   /** 대시보드에서 프레임을 보고 성능 단계를 낮추고, 가장 낮은 단계도 버거우면 사진으로 바꾼다 */
   function startWatch() {
     clearInterval(watchTimer);
@@ -503,12 +513,13 @@
     watchTimer = setInterval(() => {
       if (!world || document.hidden || pref() !== 'on') { slowCount = 0; return; }
       const { fps, tier } = world.info();
+      markGlassTier(tier); // 장면이 스스로 단계를 바꿨을 때도 따라간다
       if (!fps) return;
       const limit = tier === 'low' ? 10 : 18;
       slowCount = fps < limit ? slowCount + 1 : 0;
       if (slowCount < 2) return;
       slowCount = 0;
-      if (tier !== 'low') { world.setTier(tier === 'high' ? 'medium' : 'low'); return; }
+      if (tier !== 'low') { const next = tier === 'high' ? 'medium' : 'low'; world.setTier(next); markGlassTier(next); return; }
       removeWorld();
       wantPhoto = true;
       showPhoto();
@@ -518,6 +529,7 @@
   /** 배경을 모두 걷는다 (끄기·고대비·로그인 취소) */
   function teardown() {
     clearInterval(weatherTimer);
+    markGlassTier('');
     document.body.classList.remove('teacher-meadow-on');
     removePlace();
     removeWorld();
