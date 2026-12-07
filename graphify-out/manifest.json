@@ -124215,9 +124215,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1796662867.3229215,
-    "seen": 1796662913.0817535,
-    "ast_hash": "040c7c04534a42b924c35c9aa2d1852b",
+    "mtime": 1796667512.370101,
+    "seen": 1796667702.8504174,
+    "ast_hash": "db608c6036cc41ad0b74425234df9c9e",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
@@ -130023,27 +130023,27 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_sidebar.js": {
-    "mtime": 1796616130.257315,
-    "seen": 1796617010.9705818,
-    "ast_hash": "1f657d48fe4806cda02a09a4f1a6010e",
+    "mtime": 1796667492.7597942,
+    "seen": 1796667702.8353536,
+    "ast_hash": "1d85c86cfa0e2475d0378d22f04bbfb2",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.css": {
-    "mtime": 1796624258.813276,
-    "seen": 1796624441.4565482,
-    "ast_hash": "476a456315a6d226adc0633ef1f5ada3",
+    "mtime": 1796667110.0935726,
+    "seen": 1796667702.840724,
+    "ast_hash": "5fdf793de366beb98c5e353ada6a5302",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.js": {
-    "mtime": 1796615460.0354726,
-    "seen": 1796617010.9777796,
-    "ast_hash": "8b7366e96a14435066cbc1ec2c08416a",
+    "mtime": 1796667398.9504108,
+    "seen": 1796667702.8407273,
+    "ast_hash": "0fbb7fbe3f0a968226df5a9bfe5da8bc",
     "semantic_hash": ""
   },
   "docs/design/teacher-sidebar-card-2026-12-07.md": {
-    "mtime": 1796616164.9132826,
-    "seen": 1796617010.9887195,
-    "ast_hash": "a4e03c57343ddaae9b22bef32c789b2f",
+    "mtime": 1796667512.3691704,
+    "seen": 1796667702.8489542,
+    "ast_hash": "f9e024a86c3b3c3d281f44ea6a8499ab",
     "semantic_hash": ""
   },
   "docs/design/teacher-sidebar-2026-12-07/flow-grading.webp": {
@@ -130299,9 +130299,9 @@
     "semantic_hash": ""
   },
   "docs/design/glisse-components-analysis-2026-12-07.md": {
-    "mtime": 1796662867.3223279,
-    "seen": 1796662913.0784574,
-    "ast_hash": "5da250f9911d6acfbe8e1c9aa7d3b9b2",
+    "mtime": 1796667512.370751,
+    "seen": 1796667702.8479042,
+    "ast_hash": "aa4a2a0628ccbcd9965966d364130b28",
     "semantic_hash": ""
   },
   "tests/test_teacher_header_fit.js": {
