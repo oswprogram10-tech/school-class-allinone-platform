@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -16,6 +17,8 @@ const CONFIG = process.env.OC_CONFIG || ROOT + '/.mece/tools/opencode.xingchi.js
 const MODEL = process.env.OC_MODEL || 'xingchi/gpt-6.1-sol', BIN = process.env.OC_BIN || 'opencode';
 const RETRY = /upstream|stream was interrupted|response\.failed|rate_limit|stalled: no output/i;
 const FATAL = /insufficient (dedicated )?balance|invalid api key|unauthorized|client_not_allowed|model_not_found/i;
+// OpenCode's own data (sessions, snapshots) stays outside the repo: inside it, its snapshots would track themselves.
+const DATA = process.env.OC_DATA || tmpdir() + '/oc-cells-data';
 const STALL = 10 * 60e3, JOB_MAX = 60 * 60e3;
 let fatal = '';
 mkdirSync(ROOT + '/.mece/runs', { recursive: true });
@@ -30,7 +33,7 @@ When graphify-out/graph.json exists you may run \`graphify query "<question>"\` 
 `;
 
 function runOnce(prompt, logFile, id) {
-  const env = { ...process.env, OPENCODE_CONFIG: CONFIG, XDG_DATA_HOME: ROOT + '/.mece/runs/' + id + '/oc-data', OPENCODE_DISABLE_CLAUDE_CODE: '1' };
+  const env = { ...process.env, OPENCODE_CONFIG: CONFIG, XDG_DATA_HOME: DATA + '/' + id, OPENCODE_DISABLE_CLAUDE_CODE: '1' };
   return new Promise((res) => {
     const p = spawn(BIN, ['run', '--print-logs', '--log-level', 'WARN', '--model', MODEL, prompt], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     let last = Date.now();
