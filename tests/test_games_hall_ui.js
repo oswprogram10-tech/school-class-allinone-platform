@@ -353,7 +353,7 @@ browserTest('the corridor does not use the saved theme: dark, light or none, it 
   }
 });
 
-browserTest('"전체 게임" goes to #explore with a 0.2 second fade; the tab "수업 운영" comes back to the entrance', async () => {
+browserTest('"전체 게임" goes to #explore with a 0.2 second fade; the bar button "게임 관제실" comes back to the entrance', async () => {
   await withPage(playwright, { games: makeGames(5, [2]) }, async (page, state) => {
     await corridorReady(page);
     await page.keyboard.press('ArrowDown');

@@ -367,7 +367,11 @@ test('MKMAIN: top bar buttons, menus and the hidden popular button', () => {
   const mine = html.slice(html.indexOf('id="mine-menu"'), html.indexOf('id="theme-toggle"'));
   for (const id of ['open-mine', 'open-collections', 'open-payment-orders']) assert.match(mine, new RegExp('id="' + id + '"'));
   const more = html.slice(html.indexOf('id="more-menu"'), html.indexOf('id="open-sheet"'));
-  for (const text of ['open-converter', '교사 화면으로', '게임 관제실', '서비스 홈', 'open-reports']) assert.ok(more.includes(text), text);
+  for (const text of ['open-converter', '게임 관제실', '서비스 홈', 'open-reports']) assert.ok(more.includes(text), text);
+  // The way back to the teacher workspace is a visible pill at the end of the header row, not hidden in '더 보기'.
+  const moreMenu = html.slice(html.indexOf('id="more-menu"'), html.indexOf('</div>', html.indexOf('id="more-menu"')));
+  assert.ok(!moreMenu.includes('essay.html'), 'teacher workspace link is not inside 더 보기');
+  assert.match(html, /<a class="mk-pill mk-desk mk-home" href="\/교사용_프로그램\/essay\.html">교사 배움터<\/a>\s*<button class="mk-pill mk-phone" type="button" id="open-sheet"/);
   assert.match(/<button[^>]*id="open-reports"[^>]*>/.exec(html)[0], /\bhidden\b/, 'review button keeps its hidden-until-reviewer rule');
   assert.match(script, /\$\('open-reports'\)\.hidden = reportAccess\.reviewer !== true/);
 });
@@ -667,7 +671,7 @@ test('MKMAIN browser: more button keeps placed cards, empty state, menus, panel 
     await page.locator('#open-sheet').click();
     assert.equal(await page.locator('#menu-sheet').evaluate(el => el.open), true);
     const sheet = await page.locator('#menu-sheet').innerText();
-    for (const text of ['자료 공유하기', '내 자료', '내 컬렉션', '앱 변환기', '교사 화면으로', '게임 관제실', '서비스 홈']) assert.match(sheet, new RegExp(text));
+    for (const text of ['자료 공유하기', '내 자료', '내 컬렉션', '앱 변환기', '교사 배움터', '게임 관제실', '서비스 홈']) assert.match(sheet, new RegExp(text));
     assert.equal(await page.locator('[data-proxy="open-reports"]').isHidden(), true);
     await page.locator('[data-proxy="open-share"]').click();
     await page.locator('#share-dialog[open]').waitFor();
