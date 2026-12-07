@@ -48519,9 +48519,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.html": {
-    "mtime": 1796625467.265944,
-    "seen": 1796627027.5372326,
-    "ast_hash": "73b55e7b3921c80d0d3e9e81359cd84a",
+    "mtime": 1796654178.5766146,
+    "seen": 1796654823.6813865,
+    "ast_hash": "7e746534a3951b3ed5dd7d92cdced854",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.html": {
@@ -124215,9 +124215,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1796626966.9482942,
-    "seen": 1796627027.5110784,
-    "ast_hash": "721a5b2b6913649c0083a6ce22d74364",
+    "mtime": 1796654773.9184744,
+    "seen": 1796654823.6612582,
+    "ast_hash": "54e4f6949d47bf8aa0654fe4b3c3f008",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
@@ -126993,9 +126993,9 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_glass_buttons.py": {
-    "mtime": 1796600550.9539695,
-    "seen": 1796603568.5022624,
-    "ast_hash": "53dfa6479b4736b848ba95cd19370f19",
+    "mtime": 1796653654.5077274,
+    "seen": 1796654823.645692,
+    "ast_hash": "ec85068010c49aa547f22f695e5cac01",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/login-leaf-scene.js": {
@@ -128349,9 +128349,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.css": {
-    "mtime": 1796626134.4045098,
-    "seen": 1796627027.49802,
-    "ast_hash": "9adc6d7d4fe76fdd82fa60c9cfd50ddb",
+    "mtime": 1796653552.441155,
+    "seen": 1796654823.6507115,
+    "ast_hash": "8c06efdccc9f866fe95a0595a3750463",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/inquiry.css": {
@@ -130275,9 +130275,33 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-glass-lens.js": {
-    "mtime": 1796625690.7048798,
-    "seen": 1796627027.4983585,
-    "ast_hash": "00e2e9fd7039299a85fa6383695545d8",
+    "mtime": 1796654062.4665804,
+    "seen": 1796654823.6510243,
+    "ast_hash": "939c2b0567d4e80142532820e32f463a",
+    "semantic_hash": ""
+  },
+  "tests/test_teacher_controls.js": {
+    "mtime": 1796654680.2099543,
+    "seen": 1796654823.6456525,
+    "ast_hash": "89ccf8bdbbf55c3155fc85aa2f00ac4a",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-controls.css": {
+    "mtime": 1796654055.6346905,
+    "seen": 1796654823.651019,
+    "ast_hash": "9a39df15db140a1905b96e16c32cb599",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-controls.js": {
+    "mtime": 1796654680.2091951,
+    "seen": 1796654823.6510215,
+    "ast_hash": "d7dc9e2603434a47bdcfaa14326f051a",
+    "semantic_hash": ""
+  },
+  "docs/design/glisse-components-analysis-2026-12-07.md": {
+    "mtime": 1796654773.916971,
+    "seen": 1796654823.6587656,
+    "ast_hash": "20f5f2ceac55146a44f1095b9c3f0180",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
