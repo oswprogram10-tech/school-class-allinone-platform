@@ -125,14 +125,20 @@
       eye.className = 'launch-eye';
       eye.setAttribute('aria-label', '접속 코드 보기');
       eye.setAttribute('aria-pressed', 'false');
-      eye.append(svg('0 0 24 24', [EYE]));
-      eye.querySelector('path').setAttribute('fill', 'none');
-      eye.querySelector('path').setAttribute('stroke', 'currentColor');
-      eye.querySelector('path').setAttribute('stroke-width', '1.8');
+      const lineIcon = typeof window.studentIcon === 'function' ? window.studentIcon : null;
+      if (lineIcon) eye.append(lineIcon('eye'));
+      else {
+        eye.append(svg('0 0 24 24', [EYE]));
+        eye.querySelector('path').setAttribute('fill', 'none');
+        eye.querySelector('path').setAttribute('stroke', 'currentColor');
+        eye.querySelector('path').setAttribute('stroke-width', '1.8');
+      }
       eye.addEventListener('click', event => {
         event.preventDefault();
         const show = code.type === 'password';
         code.type = show ? 'text' : 'password';
+        // 보이는 중에는 '가리기' 눈(빗금)으로 바꾼다.
+        if (lineIcon) eye.replaceChildren(lineIcon(show ? 'eye-off' : 'eye'));
         eye.setAttribute('aria-pressed', String(show));
         eye.setAttribute('aria-label', show ? '접속 코드 숨기기' : '접속 코드 보기');
       });

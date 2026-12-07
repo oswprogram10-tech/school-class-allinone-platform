@@ -409,3 +409,81 @@ body.student-tile.student-page:not(.theme-high-contrast) a.video-open-link { dis
 @media (prefers-reduced-motion: reduce) {
   body.student-tile * { scroll-behavior: auto !important; }
 }
+
+/* ── 단추 선 아이콘 움직임(student-icons.js) ──────────────────────────────
+   마우스를 단추에 올렸을 때(마우스가 있는 기기만)와 누를 때(.sicon-play) 한 번만 움직인다.
+   아이콘 자체(svg)는 자리 잡기에 transform을 쓰는 곳이 있어, 움직임은 안쪽 선(path 등)에 준다.
+   이동 거리는 24칸 아이콘 판 기준이라 아이콘 크기와 상관없이 같은 비율로 움직인다. */
+body.student-tile .sicon { overflow: visible; }
+body.student-tile .sicon > * { transform-box: view-box; transform-origin: 50% 50%; }
+body.student-tile .sicon-inline { width: 1.2em; height: 1.2em; flex: none; vertical-align: -0.22em; margin-inline-end: .4em; }
+body.student-tile .sicon-inline.sicon-after { margin-inline: .4em 0; }
+body.student-tile .launch-more-cue::after { content: none !important; display: none !important; }
+body.student-tile .sicon {
+  --sicon-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --sicon-a: sicon-pop .5s ease-out both;
+}
+body.student-tile .sicon[data-motion="nudge-l"] { --sicon-a: sicon-nudge-l .55s ease-in-out both; }
+body.student-tile .sicon[data-motion="nudge-r"] { --sicon-a: sicon-nudge-r .55s ease-in-out both; }
+body.student-tile .sicon[data-motion="nudge-d"] { --sicon-a: sicon-nudge-d .55s ease-in-out both; }
+body.student-tile .sicon[data-motion="nudge-u"] { --sicon-a: sicon-nudge-u .55s ease-in-out both; }
+body.student-tile .sicon[data-motion="press"] { --sicon-a: sicon-press .45s ease-out both; }
+body.student-tile .sicon[data-motion="fly"] { --sicon-a: sicon-fly .8s cubic-bezier(.3, .7, .4, 1) both; }
+body.student-tile .sicon[data-motion="draw"] { --sicon-a: sicon-draw .7s ease-out both; }
+body.student-tile .sicon[data-motion="draw-accent"] { --sicon-a: none; --sicon-b: sicon-draw .6s ease-out both; }
+body.student-tile .sicon[data-motion="lift-accent"] { --sicon-a: none; --sicon-b: sicon-lift .6s ease-in-out both; }
+body.student-tile .sicon[data-motion="wiggle"] { --sicon-a: sicon-wiggle .6s ease-in-out both; }
+body.student-tile .sicon[data-motion="pop"] { --sicon-a: sicon-pop .5s ease-out both; }
+body.student-tile .sicon[data-motion="grow"] { --sicon-a: sicon-grow .6s var(--sicon-spring) both; }
+body.student-tile .sicon[data-motion="ring"] { --sicon-a: sicon-ring .8s ease-in-out both; }
+body.student-tile .sicon[data-motion="bounce"] { --sicon-a: sicon-bounce .6s ease-out both; }
+body.student-tile .sicon[data-motion="turn"] { --sicon-a: sicon-turn .6s var(--sicon-spring) both; }
+body.student-tile .sicon[data-motion="spin"] { --sicon-a: sicon-spin .8s ease-in-out both; }
+body.student-tile .sicon[data-motion="flip"] { --sicon-a: sicon-flip .7s var(--sicon-spring) both; }
+body.student-tile .sicon[data-motion="beat"] { --sicon-a: sicon-beat .7s ease-out both; }
+body.student-tile .sicon[data-motion="twist"] { --sicon-a: sicon-twist .6s ease-in-out both; }
+body.student-tile .sicon[data-motion="pulse"] { --sicon-a: sicon-pulse .6s ease-out both; }
+body.student-tile .sicon[data-motion="orbit"] { --sicon-a: sicon-orbit .7s ease-in-out both; }
+body.student-tile .sicon[data-motion="blink"] { --sicon-a: sicon-blink .4s ease-in-out both; }
+body.student-tile .sicon[data-motion="shake"] { --sicon-a: sicon-shake .45s ease-in-out both; }
+body.student-tile .sicon[data-motion="grow"] > * { transform-origin: 50% 100%; }
+body.student-tile .sicon[data-motion="ring"] > * { transform-origin: 50% 8%; }
+@media (hover: hover) and (pointer: fine) {
+  body.student-tile :is(button, summary, a[href], [role="button"], [role="tab"]):hover .sicon > * { animation: var(--sicon-a); }
+  body.student-tile :is(button, summary, a[href], [role="button"], [role="tab"]):hover .sicon > .sicon-accent { animation: var(--sicon-b, var(--sicon-a)); }
+}
+body.student-tile .sicon-play .sicon > * { animation: var(--sicon-a); }
+body.student-tile .sicon-play .sicon > .sicon-accent { animation: var(--sicon-b, var(--sicon-a)); }
+body.student-tile .sicon[data-motion="draw"] > :nth-child(2) { animation-delay: .12s; }
+body.student-tile .sicon[data-motion="draw"] > :nth-child(3) { animation-delay: .24s; }
+body.student-tile .sicon[data-motion="draw"] > :nth-child(n+4) { animation-delay: .32s; }
+body.student-tile .sicon-reset .sicon > * { animation: none !important; }
+@keyframes sicon-nudge-l { 40% { transform: translateX(-4px); } 70% { transform: translateX(1px); } }
+@keyframes sicon-nudge-r { 40% { transform: translateX(4px); } 70% { transform: translateX(-1px); } }
+@keyframes sicon-nudge-d { 40% { transform: translateY(4px); } 70% { transform: translateY(-1px); } }
+@keyframes sicon-nudge-u { 40% { transform: translateY(-4px); } 70% { transform: translateY(1px); } }
+@keyframes sicon-press { 35% { transform: scale(.82); } 70% { transform: scale(1.06); } }
+@keyframes sicon-fly {
+  35% { transform: translate(9px, -9px); opacity: 0; }
+  36% { transform: translate(-9px, 9px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes sicon-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes sicon-lift { 40% { transform: translateY(-3px); } 70% { transform: translateY(.5px); } }
+@keyframes sicon-wiggle { 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+@keyframes sicon-pop { 35% { transform: scale(1.16); } 65% { transform: scale(.94); } }
+@keyframes sicon-grow { from { transform: scale(.55); } }
+@keyframes sicon-ring { 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+@keyframes sicon-bounce { 30% { transform: translateY(-4px); } 55% { transform: none; } 70% { transform: translateY(-1.5px); } 85% { transform: none; } }
+@keyframes sicon-turn { from { transform: rotate(0); } to { transform: rotate(90deg); } }
+@keyframes sicon-spin { 75% { transform: rotate(370deg); } 100% { transform: rotate(360deg); } }
+@keyframes sicon-flip { from { transform: rotate(0); } to { transform: rotate(180deg); } }
+@keyframes sicon-beat { 15% { transform: scale(1.2); } 30% { transform: none; } 45% { transform: scale(1.12); } 60% { transform: none; } }
+@keyframes sicon-twist { 30% { transform: rotate(-14deg) scale(1.1); } 60% { transform: rotate(8deg) scale(1.04); } }
+@keyframes sicon-pulse { 40% { transform: scale(1.14); } 70% { transform: scale(.96); } }
+@keyframes sicon-orbit { 25% { transform: translate(2px, -2px); } 50% { transform: translate(0, -3px); } 75% { transform: translate(-2px, -1px); } }
+@keyframes sicon-blink { 45% { transform: scaleY(.1); } }
+@keyframes sicon-shake { 15% { transform: translateX(-2px); } 30% { transform: translateX(2px); } 45% { transform: translateX(-2px); } 60% { transform: translateX(2px); } 80% { transform: translateX(-1px); } }
+@media (prefers-reduced-motion: reduce) {
+  body.student-tile .sicon > * { animation: none !important; }
+}

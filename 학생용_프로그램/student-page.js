@@ -32,6 +32,7 @@
     try { return sessionStorage.getItem(TONE_KEY) || ''; } catch (e) { return ''; }
   }
   function backIcon() {
+    if (typeof window.studentIcon === 'function') return window.studentIcon('chevron-left');
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');

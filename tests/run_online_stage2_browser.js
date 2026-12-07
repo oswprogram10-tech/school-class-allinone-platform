@@ -110,7 +110,7 @@ async function qrLogin(ctx, student, lesson) {
       assert(!((await sp.locator('body').textContent()).includes('SYNTHETIC-PRIVATE-MODEL')));
       switch (assignment.kind) {
         case 'essay': await sp.locator('textarea[name=body]').fill('햇볕 아래 물이 수증기로 증발했습니다. 합성 관찰 답안입니다.'); break;
-        case 'true_false': await sp.getByRole('button', {name: '⭕ 참', exact: true}).click(); break;
+        case 'true_false': await sp.getByRole('button', {name: '참', exact: true}).click(); break;
         case 'multiple_choice': await sp.getByRole('radio').filter({hasText: '증발'}).click(); break;
         case 'matching':
           await sp.getByLabel('낙타에 연결할 항목').selectOption({label: '사막'});

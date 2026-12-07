@@ -550,6 +550,8 @@ const METRO_FALLBACK_COLORS = ['teal','blue','indigo','purple','magenta','orange
 let metroStack = [];
 function metroIcon(name, className){
   if(typeof document === 'undefined' || typeof document.createElementNS !== 'function') return null;
+  // 학생 페이지는 student-icons.js의 선 아이콘(움직임 포함)을 쓴다.
+  if(role === 'student' && typeof window !== 'undefined' && typeof window.studentIcon === 'function') return window.studentIcon(name, className);
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox','0 0 24 24');
