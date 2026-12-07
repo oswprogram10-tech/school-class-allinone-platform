@@ -1120,8 +1120,7 @@
     var table = el("table", { className: "sa-table" }, [
       el("caption", { className: "visually-hidden", text: "교사 목록" }),
       el("thead", {}, [el("tr", {}, [
-        el("th", { scope: "col", text: "이름" }),
-        el("th", { scope: "col", text: "이메일" }),
+        el("th", { scope: "col", text: "이름과 이메일" }),
         el("th", { scope: "col", text: "상태" }),
         el("th", { scope: "col" }, [el("span", { className: "visually-hidden", text: "동작" })])
       ])])
@@ -1144,8 +1143,10 @@
           if (ok) teacherAction("reactivate", row, target);
         }, Object.assign({ "aria-label": name + " 다시 활성화" }, maintenanceAttrs()));
       body.appendChild(el("tr", { "data-teacher": row.teacher_id, className: isActive ? "" : "is-inactive" }, [
-        el("th", { scope: "row", "data-label": "이름", text: name }),
-        el("td", { "data-label": "이메일", className: "sa-mail", text: row.email || "" }),
+        el("th", { scope: "row" }, [
+          el("span", { className: "sa-person", text: name }),
+          row.email ? el("span", { className: "sa-mail", text: row.email }) : null
+        ]),
         el("td", { "data-label": "상태" }, [el("span", { className: "sa-badge" + (isActive ? " is-on" : "") }, [
           el("span", { className: "sa-dot", "aria-hidden": "true" }),
           isActive ? "활성" : "비활성" + (row.deactivated_at ? " · " + dateOnly(row.deactivated_at) + "부터" : "")
