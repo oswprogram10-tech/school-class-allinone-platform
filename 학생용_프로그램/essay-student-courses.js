@@ -4,6 +4,7 @@
 async function studentCoursesView(parent) {
   await leaveCurrentView();
   parent.replaceChildren();
+  if(typeof studentEnsureContext==='function')studentEnsureContext(parent,'내 수업','수업·차시');
 
   const offline=offlineSession||(typeof EssayOffline!=='undefined'&&EssayOffline.isOffline());
   const box=card(parent,'수업·차시');

@@ -843,6 +843,16 @@ function studentTone(tone){
   // 따로 열리는 학생 페이지(student-page.js)도 같은 색 띠를 쓰도록 이 탭에만 기억한다.
   try { sessionStorage.setItem('thinkgrow-student-tone', tone); } catch {}
 }
+// 학생 화면 맨 위 제목 띠가 없으면 붙이고 '뒤로' 단추를 단다(화면을 다시 그리는 보기용).
+function studentEnsureContext(root, group, label){
+  if(role !== 'student' || !root || typeof root.querySelector !== 'function') return;
+  if(!root.querySelector(':scope > .page-context')){
+    const context = el('div', null, {className:'page-context student-context'});
+    context.append(el('span', group), el('span', '/', {className:'context-separator'}), el('strong', label));
+    root.prepend(context);
+  }
+  studentMetroDecorate();
+}
 function studentMetroDecorate(){
   if(role !== 'student') return;
   if(STUDENT_VIEW_TONES[currentView]) studentTone(STUDENT_VIEW_TONES[currentView]);
@@ -2384,7 +2394,8 @@ async function render(view=currentView) {
     const context=el('div',null,{className:'page-context student-context'});
     context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
     root.append(context);
-    if(view==='calendar') weeklyCalendarView(root).catch(showError);
+    // 주간 일정·수업 화면은 그리면서 root를 비우므로, 끝난 뒤 제목 띠(뒤로 단추 포함)를 다시 붙인다.
+    if(view==='calendar') weeklyCalendarView(root).then(()=>{if(currentView==='calendar')studentEnsureContext(root,'내 수업','주간 일정');}).catch(showError);
     else if(view==='student-courses') studentCoursesView(root).catch(showError);
     else studentHome(root);
     return;
