@@ -123633,9 +123633,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-meadow.js": {
-    "mtime": 1796600551.0137484,
-    "seen": 1796603568.5028265,
-    "ast_hash": "5b1e273caab395f15f5d817ed37fe517",
+    "mtime": 1796624258.813276,
+    "seen": 1796624441.4565213,
+    "ast_hash": "fd2fcd240230cf84e09f15df9adf4852",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/vendor/three/addons/math/ImprovedNoise.js": {
@@ -124215,9 +124215,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1796616169.7903457,
-    "seen": 1796617010.9907644,
-    "ast_hash": "0c35636816e08d9426e98a603c27282d",
+    "mtime": 1796624258.809276,
+    "seen": 1796624441.4702294,
+    "ast_hash": "c1aa630828f7fe4adbc96df21d8578d0",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
@@ -125307,9 +125307,9 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_nav_lens.js": {
-    "mtime": 1796600550.9539695,
-    "seen": 1796603568.5022664,
-    "ast_hash": "1d8162c1fdf7ab264ecb7f586391ba45",
+    "mtime": 1796624258.809276,
+    "seen": 1796624441.4492493,
+    "ast_hash": "9afe466b21f7f19d383fa67db8bc671b",
     "semantic_hash": ""
   },
   "tests/test_teacher_nav_morph.js": {
@@ -125421,9 +125421,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-nav-lens.js": {
-    "mtime": 1796600551.0137484,
-    "seen": 1796603568.5028286,
-    "ast_hash": "57ec51ab541081ad7bea2a6e781b9966",
+    "mtime": 1796624258.813276,
+    "seen": 1796624441.4565237,
+    "ast_hash": "b342ae9c04a9994d3530bfe59d7beb24",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-nav-morph.js": {
@@ -128349,9 +128349,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.css": {
-    "mtime": 1796622237.1077054,
-    "seen": 1796622521.275365,
-    "ast_hash": "b0b717feab84c0472af704e99561e713",
+    "mtime": 1796624258.813276,
+    "seen": 1796624441.4561331,
+    "ast_hash": "e049a31233a5384debb2c769d7b1f507",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/inquiry.css": {
@@ -128367,9 +128367,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/login-leaf.css": {
-    "mtime": 1796621711.6419365,
-    "seen": 1796622521.2756784,
-    "ast_hash": "49873eb622f5169faa4da47a02164f82",
+    "mtime": 1796624258.813276,
+    "seen": 1796624441.4563522,
+    "ast_hash": "873e4b70eccac72b4b11d49b5562fd70",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/student-launch.css": {
@@ -130029,9 +130029,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.css": {
-    "mtime": 1796621793.3924067,
-    "seen": 1796622521.2760153,
-    "ast_hash": "287518d6e09750a97e9c4c97046b7d9c",
+    "mtime": 1796624258.813276,
+    "seen": 1796624441.4565482,
+    "ast_hash": "476a456315a6d226adc0633ef1f5ada3",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.js": {
@@ -130239,9 +130239,9 @@
     "semantic_hash": ""
   },
   "docs/design/liquid-glass-reference-analysis-2026-12-07.md": {
-    "mtime": 1796622455.3906243,
-    "seen": 1796622521.2903922,
-    "ast_hash": "92a17093c9ef49e627b4533304369215",
+    "mtime": 1796624258.809276,
+    "seen": 1796624441.4667897,
+    "ast_hash": "4e255a189fad9993cc7d7a308e16467a",
     "semantic_hash": ""
   },
   "scripts/make_test_hangul_font.py": {
