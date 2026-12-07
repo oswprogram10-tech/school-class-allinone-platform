@@ -952,17 +952,28 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 .sa-plate.is-returning { animation: sa-return .45s ease-out both; }
 @keyframes sa-return { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
-/* 항목 화면: 커진 그림이 뒤에 깔리고 내용은 종이 위에 */
-.is-item .sa-body { position: relative; isolation: isolate; overflow: clip; min-height: calc(100vh - 180px); }
+/* 항목 화면: 커진 그림이 창 전체 뒤에 깔리고 내용은 종이 위에.
+   머리줄과 숫자 줄도 경계 없이 같은 창 안에 둔다. 그림은 위아래 끝에서 종이색으로 사라져
+   머리줄·숫자 줄 글자는 종이 위에 놓인다. */
+.sa-page { --sa-desk-pad: 24px; --sa-desk-bottom: 88px; --sa-fade-top: 72px; --sa-fade-bottom: 56px; }
+.sa-page { --sa-item-h: calc(100vh - var(--sa-desk-pad) - var(--sa-desk-bottom)); }
+.is-item .sa-window { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: var(--sa-item-h); }
+.is-item .sa-body { flex: 1 0 auto; }
+.is-item .sa-bar { background: transparent; border-bottom: 0; }
+.is-item .sa-foot { position: relative; z-index: 1; background: transparent; border-top: 0; }
+.is-item .sa-maintenance { position: relative; z-index: 1; }
+.is-item .sa-body { position: relative; z-index: 1; }
 .sa-backdrop {
   position: sticky;
-  top: 0;
+  top: var(--sa-desk-pad);
   z-index: 0;
-  height: 100vh;
-  margin-bottom: -100vh;
+  flex: none;
+  height: var(--sa-item-h);
+  margin-bottom: calc(var(--sa-item-h) * -1);
   overflow: hidden;
   pointer-events: none;
-  background: var(--sa-paper);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent var(--sa-fade-top), #000 calc(var(--sa-fade-top) + 130px), #000 calc(100% - var(--sa-fade-bottom) - 110px), transparent calc(100% - var(--sa-fade-bottom)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent var(--sa-fade-top), #000 calc(var(--sa-fade-top) + 130px), #000 calc(100% - var(--sa-fade-bottom) - 110px), transparent calc(100% - var(--sa-fade-bottom)), transparent 100%);
 }
 .sa-backdrop[hidden] { display: none; }
 .sa-backdrop-art { display: block; width: 100%; height: 100%; opacity: .8; animation: sa-fade .5s ease-out both; }
@@ -990,6 +1001,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 .sa-zoom-wash { position: fixed; inset: 0; z-index: 54; pointer-events: none; opacity: 0; }
 
 @media (max-width: 1023.98px) {
+  .sa-page { --sa-desk-pad: 16px; }
   .is-signed-in.is-plant .sa-desk { padding-bottom: 16px; }
   .is-plant .sa-window { min-height: calc(100vh - 32px); }
   .is-plant .sa-stage { max-width: 640px; margin: 0 auto; }
@@ -997,6 +1009,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .is-signed-in.is-item .sa-main { margin: 20px 16px; }
 }
 @media (max-width: 767.98px) {
+  .sa-page { --sa-desk-pad: 0px; --sa-desk-bottom: 0px; --sa-fade-top: 66px; --sa-fade-bottom: 120px; }
   .is-signed-in.is-plant .sa-desk { padding: 0; }
   .is-plant .sa-window { min-height: 100vh; }
   .is-plant .sa-foot { padding-bottom: 16px; }

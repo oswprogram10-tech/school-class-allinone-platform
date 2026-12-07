@@ -16,6 +16,11 @@
 <div class="sa-desk">
 <div class="sa-window" id="sa-window">
 
+  <!-- 항목을 열면 그 항목의 잎(봉오리·열매)이 화면 가득 커져 창 전체 뒤에 남는다. 위아래 끝은 종이색으로 사라진다. 장식이다. -->
+  <div class="sa-backdrop" id="item-backdrop" aria-hidden="true" hidden>
+    <svg class="sa-backdrop-art" id="backdrop-art" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
+  </div>
+
   <!-- 창 머리줄: 레퍼런스 도판 창의 경로줄. 앱 목록은 메뉴(휴대폰)와 도판 아래(노트북 이상)로 옮겼다. -->
   <header class="sa-bar">
     <div class="sa-bar-id">
@@ -42,11 +47,6 @@
   </div>
 
   <div class="sa-body" id="sa-body">
-
-    <!-- 항목을 열면 그 항목의 잎(봉오리·열매)이 화면 가득 커져 내용 뒤에 남는다. 장식이다. -->
-    <div class="sa-backdrop" id="item-backdrop" aria-hidden="true" hidden>
-      <svg class="sa-backdrop-art" id="backdrop-art" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
-    </div>
 
     <!-- 도판: 화면 전체의 이동 메뉴. 목록(ul role="tree")이 기준이고 줄기·잎 그림은 뒤에 그리는 장식이다. -->
     <nav class="sa-plate" id="plate" aria-labelledby="plate-title" hidden>

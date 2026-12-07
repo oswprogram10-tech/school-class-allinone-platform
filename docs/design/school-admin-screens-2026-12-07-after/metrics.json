@@ -90,7 +90,7 @@
   },
   "00d-teachers-after-zoom": {
    "viewport": 390,
-   "pageHeight": 1104,
+   "pageHeight": 1102,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -115,7 +115,7 @@
   },
   "04-todo-first-screen": {
    "viewport": 390,
-   "pageHeight": 1608,
+   "pageHeight": 1606,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -140,7 +140,7 @@
   },
   "05-todo-full": {
    "viewport": 390,
-   "pageHeight": 1608,
+   "pageHeight": 1606,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -165,7 +165,7 @@
   },
   "06-dialog-approve": {
    "viewport": 390,
-   "pageHeight": 1608,
+   "pageHeight": 1606,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -191,7 +191,7 @@
   },
   "07-approved-notice": {
    "viewport": 390,
-   "pageHeight": 1434,
+   "pageHeight": 1432,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -216,7 +216,7 @@
   },
   "08-reject-reason-open": {
    "viewport": 390,
-   "pageHeight": 1516,
+   "pageHeight": 1514,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -241,7 +241,7 @@
   },
   "09-rejected-notice": {
    "viewport": 390,
-   "pageHeight": 1260,
+   "pageHeight": 1258,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -266,7 +266,7 @@
   },
   "14-dialog-revoke-approval": {
    "viewport": 390,
-   "pageHeight": 1456,
+   "pageHeight": 1454,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -316,7 +316,7 @@
   },
   "17-teachers": {
    "viewport": 390,
-   "pageHeight": 1104,
+   "pageHeight": 1102,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -341,7 +341,7 @@
   },
   "18-dialog-deactivate-teacher": {
    "viewport": 390,
-   "pageHeight": 1104,
+   "pageHeight": 1102,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -367,7 +367,7 @@
   },
   "20-classes": {
    "viewport": 390,
-   "pageHeight": 1206,
+   "pageHeight": 1204,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -392,7 +392,7 @@
   },
   "21-class-seats": {
    "viewport": 390,
-   "pageHeight": 1234,
+   "pageHeight": 1232,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -417,7 +417,7 @@
   },
   "24-stats": {
    "viewport": 390,
-   "pageHeight": 1384,
+   "pageHeight": 1382,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -442,7 +442,7 @@
   },
   "27-dark-todo": {
    "viewport": 390,
-   "pageHeight": 1260,
+   "pageHeight": 1258,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -467,7 +467,7 @@
   },
   "32-empty-stats": {
    "viewport": 390,
-   "pageHeight": 1219,
+   "pageHeight": 1217,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -492,7 +492,7 @@
   },
   "35-maintenance-todo": {
    "viewport": 390,
-   "pageHeight": 1422,
+   "pageHeight": 1420,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -670,7 +670,7 @@
   },
   "00d-teachers-after-zoom": {
    "viewport": 768,
-   "pageHeight": 1058,
+   "pageHeight": 1024,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -693,7 +693,7 @@
   },
   "04-todo-first-screen": {
    "viewport": 768,
-   "pageHeight": 1360,
+   "pageHeight": 1358,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -716,7 +716,7 @@
   },
   "05-todo-full": {
    "viewport": 768,
-   "pageHeight": 1360,
+   "pageHeight": 1358,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -739,7 +739,7 @@
   },
   "06-dialog-approve": {
    "viewport": 768,
-   "pageHeight": 1360,
+   "pageHeight": 1358,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -765,7 +765,7 @@
   },
   "07-approved-notice": {
    "viewport": 768,
-   "pageHeight": 1239,
+   "pageHeight": 1237,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -791,7 +791,7 @@
   },
   "08-reject-reason-open": {
    "viewport": 768,
-   "pageHeight": 1380,
+   "pageHeight": 1378,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -817,7 +817,7 @@
   },
   "09-rejected-notice": {
    "viewport": 768,
-   "pageHeight": 1119,
+   "pageHeight": 1117,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -840,7 +840,7 @@
   },
   "14-dialog-revoke-approval": {
    "viewport": 768,
-   "pageHeight": 1239,
+   "pageHeight": 1237,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -864,7 +864,7 @@
   },
   "15-sites": {
    "viewport": 768,
-   "pageHeight": 1112,
+   "pageHeight": 1024,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -886,7 +886,7 @@
   },
   "17-teachers": {
    "viewport": 768,
-   "pageHeight": 1058,
+   "pageHeight": 1024,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -909,7 +909,7 @@
   },
   "18-dialog-deactivate-teacher": {
    "viewport": 768,
-   "pageHeight": 1058,
+   "pageHeight": 1024,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -935,7 +935,7 @@
   },
   "20-classes": {
    "viewport": 768,
-   "pageHeight": 1280,
+   "pageHeight": 1278,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -958,7 +958,7 @@
   },
   "21-class-seats": {
    "viewport": 768,
-   "pageHeight": 1192,
+   "pageHeight": 1190,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -981,7 +981,7 @@
   },
   "24-stats": {
    "viewport": 768,
-   "pageHeight": 1279,
+   "pageHeight": 1277,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1004,7 +1004,7 @@
   },
   "27-dark-todo": {
    "viewport": 768,
-   "pageHeight": 1119,
+   "pageHeight": 1117,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1027,7 +1027,7 @@
   },
   "32-empty-stats": {
    "viewport": 768,
-   "pageHeight": 1101,
+   "pageHeight": 1099,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1050,7 +1050,7 @@
   },
   "35-maintenance-todo": {
    "viewport": 768,
-   "pageHeight": 1261,
+   "pageHeight": 1259,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1226,7 +1226,7 @@
   },
   "00d-teachers-after-zoom": {
    "viewport": 1280,
-   "pageHeight": 842,
+   "pageHeight": 859,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1249,7 +1249,7 @@
   },
   "04-todo-first-screen": {
    "viewport": 1280,
-   "pageHeight": 1351,
+   "pageHeight": 1349,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1272,7 +1272,7 @@
   },
   "05-todo-full": {
    "viewport": 1280,
-   "pageHeight": 1351,
+   "pageHeight": 1349,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1295,7 +1295,7 @@
   },
   "06-dialog-approve": {
    "viewport": 1280,
-   "pageHeight": 1351,
+   "pageHeight": 1349,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1319,7 +1319,7 @@
   },
   "07-approved-notice": {
    "viewport": 1280,
-   "pageHeight": 1231,
+   "pageHeight": 1229,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1342,7 +1342,7 @@
   },
   "08-reject-reason-open": {
    "viewport": 1280,
-   "pageHeight": 1371,
+   "pageHeight": 1369,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1365,7 +1365,7 @@
   },
   "09-rejected-notice": {
    "viewport": 1280,
-   "pageHeight": 1111,
+   "pageHeight": 1109,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1388,7 +1388,7 @@
   },
   "14-dialog-revoke-approval": {
    "viewport": 1280,
-   "pageHeight": 1231,
+   "pageHeight": 1229,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1412,7 +1412,7 @@
   },
   "15-sites": {
    "viewport": 1280,
-   "pageHeight": 842,
+   "pageHeight": 800,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1434,7 +1434,7 @@
   },
   "17-teachers": {
    "viewport": 1280,
-   "pageHeight": 842,
+   "pageHeight": 859,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1457,7 +1457,7 @@
   },
   "18-dialog-deactivate-teacher": {
    "viewport": 1280,
-   "pageHeight": 842,
+   "pageHeight": 859,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1481,7 +1481,7 @@
   },
   "20-classes": {
    "viewport": 1280,
-   "pageHeight": 1365,
+   "pageHeight": 1363,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1504,7 +1504,7 @@
   },
   "21-class-seats": {
    "viewport": 1280,
-   "pageHeight": 1252,
+   "pageHeight": 1250,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1527,7 +1527,7 @@
   },
   "24-stats": {
    "viewport": 1280,
-   "pageHeight": 1278,
+   "pageHeight": 1276,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1550,7 +1550,7 @@
   },
   "27-dark-todo": {
    "viewport": 1280,
-   "pageHeight": 1111,
+   "pageHeight": 1109,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1573,7 +1573,7 @@
   },
   "32-empty-stats": {
    "viewport": 1280,
-   "pageHeight": 1100,
+   "pageHeight": 1098,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1596,7 +1596,7 @@
   },
   "35-maintenance-todo": {
    "viewport": 1280,
-   "pageHeight": 1228,
+   "pageHeight": 1226,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1772,7 +1772,7 @@
   },
   "00d-teachers-after-zoom": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1080,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1795,7 +1795,7 @@
   },
   "04-todo-first-screen": {
    "viewport": 1920,
-   "pageHeight": 1351,
+   "pageHeight": 1349,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1818,7 +1818,7 @@
   },
   "05-todo-full": {
    "viewport": 1920,
-   "pageHeight": 1351,
+   "pageHeight": 1349,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1841,7 +1841,7 @@
   },
   "06-dialog-approve": {
    "viewport": 1920,
-   "pageHeight": 1351,
+   "pageHeight": 1349,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1865,7 +1865,7 @@
   },
   "07-approved-notice": {
    "viewport": 1920,
-   "pageHeight": 1231,
+   "pageHeight": 1229,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1888,7 +1888,7 @@
   },
   "08-reject-reason-open": {
    "viewport": 1920,
-   "pageHeight": 1371,
+   "pageHeight": 1369,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1911,7 +1911,7 @@
   },
   "09-rejected-notice": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1109,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1934,7 +1934,7 @@
   },
   "14-dialog-revoke-approval": {
    "viewport": 1920,
-   "pageHeight": 1231,
+   "pageHeight": 1229,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1958,7 +1958,7 @@
   },
   "15-sites": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1080,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1980,7 +1980,7 @@
   },
   "17-teachers": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1080,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2003,7 +2003,7 @@
   },
   "18-dialog-deactivate-teacher": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1080,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2027,7 +2027,7 @@
   },
   "20-classes": {
    "viewport": 1920,
-   "pageHeight": 1365,
+   "pageHeight": 1363,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2050,7 +2050,7 @@
   },
   "21-class-seats": {
    "viewport": 1920,
-   "pageHeight": 1252,
+   "pageHeight": 1250,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2073,7 +2073,7 @@
   },
   "24-stats": {
    "viewport": 1920,
-   "pageHeight": 1162,
+   "pageHeight": 1160,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2096,7 +2096,7 @@
   },
   "27-dark-todo": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1109,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2119,7 +2119,7 @@
   },
   "32-empty-stats": {
    "viewport": 1920,
-   "pageHeight": 1122,
+   "pageHeight": 1080,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -2142,7 +2142,7 @@
   },
   "35-maintenance-todo": {
    "viewport": 1920,
-   "pageHeight": 1228,
+   "pageHeight": 1226,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
