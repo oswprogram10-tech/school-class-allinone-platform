@@ -169,3 +169,31 @@ test('a missing optional widget still installs the shell', async () => {
   assert.deepEqual(cache.keys().sort(), [APP_PAGE, APP_CSS, APP_JS, THEME].sort());
   assert.equal(h.state.skipped, true);
 });
+
+test('a student font piece is kept after its first download and served offline', async () => {
+  const piece = page('vendor/fonts/asta-sans-5.3.1/asta-sans-5-wght-normal.woff2');
+  const h = harness({ network: { [piece]: 'font bytes' } });
+  await install(h);
+  const online = await h.fetchEvent({ method: 'GET', mode: 'cors', url: piece });
+  assert.equal(await online.text(), 'font bytes');
+  h.state.offline = true;
+  const offline = await h.fetchEvent({ method: 'GET', mode: 'cors', url: piece });
+  assert.equal(await offline.text(), 'font bytes');
+  // Other vendor files and font files outside the student scope stay untouched.
+  assert.equal(await h.fetchEvent({ method: 'GET', mode: 'no-cors', url: page('vendor/lucide-LICENSE.txt') }), undefined);
+  assert.equal(await h.fetchEvent({ method: 'GET', mode: 'cors', url: ORIGIN + '/교사용_프로그램/vendor/fonts/x.woff2' }), undefined);
+});
+
+test('after activation every font piece named in the font CSS is downloaded once', async () => {
+  const fontCss = page('vendor/fonts/asta-sans-5.3.1/asta-sans.css');
+  const pieces = ['asta-sans-1-wght-normal.woff2', 'asta-sans-2-wght-normal.woff2'].map(name => page('vendor/fonts/asta-sans-5.3.1/' + name));
+  const sheet = "@font-face{src:url(./asta-sans-1-wght-normal.woff2)}@font-face{src:url(./asta-sans-2-wght-normal.woff2)}";
+  const h = harness({ network: { [fontCss]: sheet, [pieces[0]]: 'one', [pieces[1]]: 'two' } });
+  const cache = await install(h);
+  assert.ok(cache.keys().includes(fontCss), 'the font CSS is part of the app shell');
+  await h.dispatch('activate', {});
+  for (let i = 0; i < 20 && !pieces.every(href => cache.keys().includes(href)); i++) await new Promise(r => setTimeout(r, 5));
+  assert.ok(pieces.every(href => cache.keys().includes(href)), 'all pieces are cached');
+  h.state.offline = true;
+  assert.equal(await (await h.fetchEvent({ method: 'GET', mode: 'cors', url: pieces[1] })).text(), 'two');
+});
