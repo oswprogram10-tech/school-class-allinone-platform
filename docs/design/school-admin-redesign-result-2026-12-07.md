@@ -1,0 +1,100 @@
+# 학교 관리자 화면 개편 결과 (2026-12-07)
+
+계획: [`school-admin-redesign-plan-2026-12-07.md`](school-admin-redesign-plan-2026-12-07.md) · 개편 전 점검: [`school-admin-screen-audit-2026-12-07.md`](school-admin-screen-audit-2026-12-07.md)
+
+- 개편 전 화면: [`school-admin-screens-2026-12-07/`](school-admin-screens-2026-12-07/)
+- 개편 후 화면: [`school-admin-screens-2026-12-07-after/`](school-admin-screens-2026-12-07-after/) (휴대폰 390 · 태블릿 768 · 노트북 1280 · 데스크톱 1920, 휴대폰 40장, 나머지 크기는 휴대폰 메뉴 화면을 빼고 39장)
+- 모든 화면은 로컬 에뮬레이터와 합성 자료(가상 학교·교사·학생)로 찍었습니다. 실제 운영 사이트와 실제 자료에는 접속하지 않았습니다.
+- 교사 가입 신청 승인·반려는 로컬 가짜 등록 서버로만 확인했습니다. 비활성화·사용 중지·승인 취소는 확인 대화상자까지만 찍고 「취소」했습니다.
+
+## 1. 한눈에 보기
+
+| 항목 | 개편 전 | 개편 후 |
+|---|---|---|
+| 이동 방식 | 위에서 아래로 긴 한 페이지, 상단 버튼 4개 | 왼쪽 「식물 도판」(줄기·잎 그림)이 전체 이동 메뉴. 가지를 누르면 오른쪽 내용 칸이 바뀜(주소 `#todo` 등 유지) |
+| 첫 화면 | 학교 현황 숫자 | 승인 대기가 있으면 「할 일」, 없으면 「학교 현황」 |
+| 휴대폰·태블릿 | 상단바 깨짐, 가로 스크롤 90px | 「메뉴」 버튼 하나 + 세로 줄기 목록, 가로 스크롤 0px |
+| 승인·반려 | 확인 없이 바로 처리, 결과 안내가 곧 사라짐 | 누구를 승인하는지 이름·이메일을 보여 주는 확인 대화상자, 결과는 화면 아래 알림 띠로 남음 |
+| 점검 모드 | 안내 없음, 눌러야 거절됨 | 황토색 점검 띠 + 막힌 버튼은 회색과 이유 표시 |
+| 학교 등록 신청 | 빈칸 오류는 브라우저 말풍선, 성공 뒤에도 양식이 그대로 | 「씨앗 심기」 3단계 그림, 칸마다 오류 문구, 성공하면 완료 화면 |
+
+## 2. 측정 비교
+
+같은 측정 스크립트로 잰 값입니다. 개편 전은 크기마다 12개 화면, 개편 후는 크기마다 대화상자·알림을 뺀 22개 화면을 쟀습니다(화면이 늘었는데도 문제 수는 줄었습니다).
+
+| 크기 | 가로 넘침 (전 → 후) | 누를 영역 44px 미만 | 24px 미만 | 13px 미만 글자 | 대비 4.5:1 미만 |
+|---|---|---|---|---|---|
+| 휴대폰 390 | 90px → **0px** | 32 → **16**¹ | 0 → **0** | 304 → **0** | 2 → **0** |
+| 태블릿 768 | 0 → **0px** | 41 → **0** | 3 → **0** | 304 → **0** | 2 → **0** |
+| 노트북 1280 | 0 → **0px** | 41 → **0** | 3 → **0** | 304 → **0** | 2 → **0** |
+| 데스크톱 1920 | 0 → **0px** | 41 → **0** | 3 → **0** | 304 → **0** | 2 → **0** |
+
+- ¹ 휴대폰의 16건은 모두 같은 한 곳, 로그인 뒤 상단의 「생각쑥쑥」 글자 링크(높이 30px)가 16개 화면에서 한 번씩 세어진 것입니다. 학교 이름과 메뉴 버튼에 자리를 주려고 일부러 줄였고, 최소 기준 24px은 넘습니다.
+- 화면 겹침은 확인 대화상자와 아래 알림 띠가 내용 위에 뜨는 경우뿐입니다(의도한 겹침).
+- 브라우저 콘솔에 남은 것은 로그인 전 세션 확인의 401 응답과 점검 서버의 503 응답뿐입니다. 화면 스크립트 오류는 없습니다.
+
+## 3. 문제별 결과
+
+개편 전 점검 문서의 문제 번호를 따릅니다. 화면 링크는 개편 후 캡처입니다.
+
+### 심각 (S)
+
+| 번호 | 문제 | 결과 | 화면 |
+|---|---|---|---|
+| S1 | 휴대폰 상단바 깨짐 | **해결.** 상단을 「생각쑥쑥 · 학교 이름 · 메뉴」 한 줄로 줄이고, 어두운 화면·앱 목록·로그아웃은 메뉴 안으로 | [phone/04](school-admin-screens-2026-12-07-after/phone/04-todo-first-screen.webp), [phone/29](school-admin-screens-2026-12-07-after/phone/29-phone-menu-open.webp) |
+| S2 | 휴대폰 가로 스크롤·오른쪽 잘림 | **해결.** 4개 크기 모두 가로 넘침 0px. 교사 표는 휴대폰에서 카드로 바뀜 | [phone/05](school-admin-screens-2026-12-07-after/phone/05-todo-full.webp), [phone/17](school-admin-screens-2026-12-07-after/phone/17-teachers.webp) |
+| S3 | 처리 결과 안내가 바로 사라짐 | **해결.** 화면 아래 알림 띠. 성공은 6초 뒤 사라지고 오류는 닫을 때까지 남음. 화면 읽기 프로그램이 읽어 줌 | [laptop/07](school-admin-screens-2026-12-07-after/laptop/07-approved-notice.webp), [laptop/09](school-admin-screens-2026-12-07-after/laptop/09-rejected-notice.webp) |
+| S4 | 승인·반려가 확인 없이 처리, 버튼이 붙어 있음 | **해결.** 승인은 이름·이메일을 보여 주는 확인 대화상자. 반려는 카드 안에 사유 칸이 펼쳐지고 「반려 확정」 | [laptop/06](school-admin-screens-2026-12-07-after/laptop/06-dialog-approve.webp), [laptop/08](school-admin-screens-2026-12-07-after/laptop/08-reject-reason-open.webp) |
+| S5 | 점검 모드 안내 없음 | **해결.** 점검 띠 + 교사 비활성화·사이트 승인 버튼을 막고 이유 표시. 교사 가입 승인은 그대로 가능 | [laptop/35](school-admin-screens-2026-12-07-after/laptop/35-maintenance-todo.webp), [laptop/36](school-admin-screens-2026-12-07-after/laptop/36-maintenance-teachers.webp) |
+| S6 | 급한 일이 첫 화면에 안 보임 | **해결.** 대기가 있으면 첫 화면이 「할 일」. 도판의 할 일 가지에 봉오리와 대기 건수 | [laptop/04](school-admin-screens-2026-12-07-after/laptop/04-todo-first-screen.webp) |
+
+### 보통 (M)
+
+| 번호 | 문제 | 결과 | 화면 |
+|---|---|---|---|
+| M1 | 지표 설명에 개발용 용어 | **해결.** 서버 문구(`cloud/school_admin.py`)를 쉬운 말로. 카드에는 한 줄, 「자세히」에 정확한 기준 | [laptop/24](school-admin-screens-2026-12-07-after/laptop/24-stats.webp) |
+| M2 | 학급 이름 중복 「3학년 1반 (3 1)」 | **해결.** 이름만 표시, 학년별로 묶음 | [laptop/20](school-admin-screens-2026-12-07-after/laptop/20-classes.webp) |
+| M3 | 버튼 색의 뜻이 섞임 | **해결.** 세 종류만: 승인·저장 초록 채움 / 일반 테두리 / 되돌리기 어려운 동작 붉은 테두리 + 확인 | [laptop/15](school-admin-screens-2026-12-07-after/laptop/15-sites.webp), [laptop/17](school-admin-screens-2026-12-07-after/laptop/17-teachers.webp) |
+| M4 | 누를 영역이 작음 | **해결.** 버튼·링크 44px 이상(휴대폰 상단 글자 링크 한 곳만 30px, 위 2절) | — |
+| M5 | 글자가 작음 | **해결.** 13px 미만 글자 0개. 본문 15px, 보조 14px | — |
+| M6 | 대화상자 빨간 버튼 대비 부족 | **해결.** 공용 `app-dialog.css`는 그대로 두고 `school-admin.css` 안에서만 덮어씀 | [laptop/18](school-admin-screens-2026-12-07-after/laptop/18-dialog-deactivate-teacher.webp) |
+| M7 | 교사·신청 줄 정보 배치 | **해결.** 이름(굵게) 아래 이메일, 긴 주소는 칸 안에서 줄바꿈 | [phone/17](school-admin-screens-2026-12-07-after/phone/17-teachers.webp) |
+| M8 | 「불러왔습니다」 안내가 늘 떠 있음 | **해결.** 평상시 안내는 없애고 처리 결과만 알림 띠로 | — |
+| M9 | 학급 명단·좌석 패널 | **해결.** 「좌석」·「명단」 탭, 좌석표 위 「교탁」 띠, 경로 「학급 / 3학년 1반」과 돌아가기 | [phone/21](school-admin-screens-2026-12-07-after/phone/21-class-seats.webp), [laptop/22](school-admin-screens-2026-12-07-after/laptop/22-class-roster.webp) |
+| M10 | 태블릿 숫자 카드 3+2 빈칸 | **해결.** 태블릿·노트북은 위 3장, 아래 2장을 넓게 채워 빈칸 없음. 휴대폰은 2열에 마지막 카드를 한 줄 전체로. 데스크톱은 5장 한 줄 | [tablet/24](school-admin-screens-2026-12-07-after/tablet/24-stats.webp) |
+| M11 | 학교 등록 신청 화면 | **해결.** 「씨앗 심기」 3단계, 필수·선택 표시, 칸마다 오류 문구, 성공 시 완료 화면 | [laptop/37](school-admin-screens-2026-12-07-after/laptop/37-apply-form.webp), [laptop/38](school-admin-screens-2026-12-07-after/laptop/38-apply-empty-submit.webp), [laptop/40](school-admin-screens-2026-12-07-after/laptop/40-apply-success.webp) |
+
+### 낮음 (L)
+
+| 번호 | 문제 | 결과 | 화면 |
+|---|---|---|---|
+| L1 | 빈 상태가 밋밋함 | **해결.** 빈 표 머리글·빈 그래프를 그리지 않고, 한 줄 안내와 다음 할 일 | [laptop/32](school-admin-screens-2026-12-07-after/laptop/32-empty-stats.webp), [laptop/33](school-admin-screens-2026-12-07-after/laptop/33-empty-todo.webp) |
+| L2 | 큰 화면 좌우 빈 공간 | **해결.** 도판(왼쪽 40%)과 내용 칸이 화면 폭을 나눠 씀 | [desktop/04](school-admin-screens-2026-12-07-after/desktop/04-todo-first-screen.webp) |
+| L3 | 시각을 초까지 표시 | **해결.** 「오늘 오후 2:35」, 「12월 5일 오전 9:10」 | — |
+| L4 | 상단 「앱 목록」 링크 | **해결.** 상단에서 빼고 도판 아래와 휴대폰 메뉴 안으로 | — |
+| L5 | 어두운 화면 | **해결.** 「밤의 도판」 색. 어두운 화면 버튼도 다른 버튼과 같은 모양 | [laptop/27](school-admin-screens-2026-12-07-after/laptop/27-dark-todo.webp), [phone/28](school-admin-screens-2026-12-07-after/phone/28-dark-class-seats.webp) |
+| L6 | 로그인 만료 안내가 작음 | **해결.** 입력칸 위 눈에 띄는 띠. 만료 시 오류 없이 로그인 화면으로 돌아감 | [laptop/30](school-admin-screens-2026-12-07-after/laptop/30-session-expired.webp) |
+
+## 4. 키보드와 화면 읽기 프로그램
+
+- 도판의 실제 구조는 목록(`role="tree"`)이고 줄기·잎 그림은 그 뒤에 그리는 장식입니다. 그림이 없어도 모든 기능을 쓸 수 있습니다.
+- 위·아래·Home·End로 가지를 옮기고, 오른쪽·왼쪽으로 가지를 펼치고 접고, Enter·Space로 엽니다. Tab 순서에는 가지 하나만 들어갑니다([laptop/26](school-admin-screens-2026-12-07-after/laptop/26-keyboard-tree-focus.webp)).
+- 가지를 열면 내용 칸 제목으로 초점이 옮겨지고, 다시 그리기 뒤에도 초점이 같은 자리에 남습니다.
+- 「동작 줄이기」 설정이면 줄기 자라기와 부드러운 스크롤을 끕니다.
+
+## 5. 실행한 테스트
+
+- Node: `test_app_dialog`, `test_public_korean_labels`, `test_z1_screen_cleanup`, `test_app_launcher` — 30개 통과
+- Python: `test_design_tokens`, `test_school_applications_public`, `test_school_admin_dashboard`, `test_school_admin_teachers`, `test_branch_web_ui_release`, `test_external_links`, `test_school_admin_firestore_emulator` — 122개 통과. `test_school_admin_firestore_emulator`는 에뮬레이터 연결 환경 변수가 있을 때만 도는 시험이라 2개 모두 건너뜀
+
+## 6. 계획과 달라진 점
+
+계획 문서 11절에 적었습니다. 요약: 도판 코드는 새 파일 대신 `school-admin.js` 안에 둠(배포 스크립트가 세 파일만 올림), 신청 화면은 `school-admin.css`를 함께 씀, 태블릿은 세로 줄기 목록, 외부 사이트 가지 위치 이동, 교사 잎 4명까지, 노트북 숫자 카드 3+2열(아래 2장을 넓혀 빈칸 없음), 로그인 뒤 전환은 줄기 자라기 0.6초.
+
+## 7. 남은 일과 주의할 점
+
+- **배포할 때 함께 올려야 하는 파일**: `school-apply.html`·`school-apply.js`가 이제 `school-admin.css`를 씁니다. 학교 관리자 전용 배포 스크립트(`scripts/publish_school_admin_pages.py`)는 `school-admin.html/.css/.js`만 올리므로, 그 스크립트만 쓰면 신청 화면이 옛 HTML에 새 CSS가 붙어 모양이 깨집니다. 신청 화면 두 파일도 같이 올려야 합니다. (예전 `school-apply.css`는 지웠습니다.)
+- **교사 가입 신청은 가짜 등록 서버로만 확인**: 실제 등록 서버(thinkgrow-admin)와의 연결은 바꾸지 않았지만, 배포 전 실제 흐름 확인은 별도 승인을 받아 진행해야 합니다.
+- **`graphify update .` 미실행**: 이 작업 환경에 graphify가 설치돼 있지 않습니다. 출처를 확인하지 않은 패키지를 새로 설치하지 않았습니다. 다음에 graphify가 있는 곳에서 한 번 실행해 주세요.
+- **명조체**: 글꼴 파일을 추가하지 않았으므로 그림 번호의 기울인 명조체는 기기에 명조체가 있을 때만 보입니다.
+- main 반영과 배포는 하지 않았습니다.
