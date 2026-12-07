@@ -39249,9 +39249,9 @@
     "semantic_hash": ""
   },
   "scripts/build_release.py": {
-    "mtime": 1796600550.9027498,
-    "seen": 1796603568.5013554,
-    "ast_hash": "1d7d1dae0b41f64df4baadcaaaedf4cf",
+    "mtime": 1796620582.7712858,
+    "seen": 1796620702.4820092,
+    "ast_hash": "4e4e0cc521eb5b06a21ad5c1c2406bb0",
     "semantic_hash": ""
   },
   "scripts/cleanup_interrupted_app_probe.py": {
@@ -39735,9 +39735,9 @@
     "semantic_hash": ""
   },
   "tests/test_essay_stage4.py": {
-    "mtime": 1796600550.9259694,
-    "seen": 1796603568.5018587,
-    "ast_hash": "3ecac2aa2581f7d1255d01606e2c93c0",
+    "mtime": 1796620471.6058145,
+    "seen": 1796620702.4868908,
+    "ast_hash": "258a8ea09c6916822c57d0fcff3e4ede",
     "semantic_hash": ""
   },
   "tests/test_essay_store.py": {
@@ -39945,9 +39945,9 @@
     "semantic_hash": ""
   },
   "tests/test_firebase_stage4.py": {
-    "mtime": 1796600550.9339695,
-    "seen": 1796603568.5019245,
-    "ast_hash": "e9cdcb7cef5bc1c77f2d41a59141953b",
+    "mtime": 1796620471.6067908,
+    "seen": 1796620702.4876559,
+    "ast_hash": "5f5df0a057d9ecdc6debe53b3680776d",
     "semantic_hash": ""
   },
   "tests/test_firebase_stage5.py": {
@@ -40209,9 +40209,9 @@
     "semantic_hash": ""
   },
   "tests/test_release.py": {
-    "mtime": 1796600550.9459696,
-    "seen": 1796603568.5021837,
-    "ast_hash": "54d2af077652df6335ed187b496f36df",
+    "mtime": 1796620615.7339256,
+    "seen": 1796620702.4905014,
+    "ast_hash": "e41147a6a06835d7e038c1c645643127",
     "semantic_hash": ""
   },
   "tests/test_roster_csv_import.py": {
@@ -42807,9 +42807,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796600539.0960474,
-    "seen": 1796603568.5032885,
-    "ast_hash": "35f7be1270d389b65ac19ac18e3b013a",
+    "mtime": 1796620650.3321366,
+    "seen": 1796620702.5058997,
+    "ast_hash": "1c781ce1f73b8ab0d6d91e1ba3155763",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/README.md": {
@@ -43083,9 +43083,9 @@
     "semantic_hash": ""
   },
   "docs/3.0/installation.md": {
-    "mtime": 1796600539.2555382,
-    "seen": 1796603568.5033996,
-    "ast_hash": "377d3a466d98eeb8217fe42a24af164c",
+    "mtime": 1796620646.119771,
+    "seen": 1796620702.5070972,
+    "ast_hash": "97ac890847253964302bf2b98a90d7cc",
     "semantic_hash": ""
   },
   "docs/3.0/operations.md": {
@@ -124209,9 +124209,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/packaging.md": {
-    "mtime": 1796600539.3171232,
-    "seen": 1796603568.5037582,
-    "ast_hash": "106d636f1ebc1bd6affeb102491c7248",
+    "mtime": 1796620646.1184788,
+    "seen": 1796620702.5114906,
+    "ast_hash": "308354d93aea9eab718f466d43d58fbe",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
@@ -124233,9 +124233,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/validation.md": {
-    "mtime": 1796600539.3171232,
-    "seen": 1796603568.503768,
-    "ast_hash": "1f5ea45b5f3a70ab040cfd70ba08883b",
+    "mtime": 1796620650.3326497,
+    "seen": 1796620702.511583,
+    "ast_hash": "bf9b66b24357ef46ef48f0780730afda",
     "semantic_hash": ""
   },
   "scripts/ci/apt_install.sh": {
@@ -130242,6 +130242,24 @@
     "mtime": 1796614424.9120243,
     "seen": 1796617010.9874892,
     "ast_hash": "476601a38bb217afd9f86cc19fda867a",
+    "semantic_hash": ""
+  },
+  "scripts/make_test_hangul_font.py": {
+    "mtime": 1796620462.3278525,
+    "seen": 1796620702.4823992,
+    "ast_hash": "d1b35c6f28f057360ab09a04ab700f05",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/fonts/OFL.txt": {
+    "mtime": 1796620462.6353302,
+    "seen": 1796620702.538743,
+    "ast_hash": "1e203b97d6826d875c600143c68cc2b3",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/fonts/README.md": {
+    "mtime": 1796620471.586434,
+    "seen": 1796620702.538747,
+    "ast_hash": "e2030ddd0cd5d89da9ba613762a8663a",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

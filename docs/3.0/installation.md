@@ -15,7 +15,7 @@ Python 3.10 이상(Python 3.12 권장), `requirements.txt`의 `cryptography`, No
     pip download -r requirements.txt -d ./wheels
     pip install --no-index --find-links ./wheels -r requirements.txt
     ```
-  - Node.js 의존성(`ws` 등)은 외부망에서 `npm ci`로 `node_modules`를 사전에 생성하여 통째로 복사 배치합니다.
+  - 피코 파크(`ws`)와 익명 투표·룰렛(`express`·`socket.io`·`qrcode`)의 Node.js 라이브러리는 배포 ZIP에 이미 들어 있습니다. 에듀런 3D(`교사용_프로그램/edu-runner-3d`)는 아직 들어 있지 않으므로, 외부망에서 같은 운영체제의 PC로 `npm ci --omit=dev`를 실행해 만든 `node_modules`를 통째로 복사 배치합니다.
   - 신규 게임 모듈을 오프라인 환경에 설치할 때, 외부 CDN 링크(`https://...`)나 미번들 npm 의존성이 포함된 패키지는 5단계 오프라인 완전성 검증에 의해 즉시 거부됩니다. 모든 라이브러리와 자산(CSS, JS, 이미지, 오디오)이 패키지 내에 완결 번들링되어 있어야 합니다.
 - **Windows 방화벽 및 루프백 격리**:
   - 교사 PC의 Windows 방화벽에서는 단일 진입점인 **TCP 8000 포트만 인바운드 허용**합니다.

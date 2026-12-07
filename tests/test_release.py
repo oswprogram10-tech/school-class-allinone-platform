@@ -8,12 +8,28 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from scripts.build_release import build, eligible, git, validate_release_identity
+from scripts.build_release import VENDORED_APPS, build, eligible, git, validate_release_identity, vendored
 from scripts.publish_release import release_metadata
 from test_classroom_server import request
 from 서버.app_version import RELEASE, VERSION
 
 ROOT=Path(__file__).resolve().parents[1]
+
+def fake_node_modules(directory, mismatch=None):
+    """Stand-in node_modules for each shipped app, matching its committed lock (no npm, no network)."""
+    folders={}
+    for app in VENDORED_APPS:
+        lock=json.loads(git(ROOT,"show","HEAD:"+app+"/package-lock.json"))
+        wanted={k:v for k,v in lock["packages"].items() if k and not v.get("dev")}
+        modules=Path(directory)/"modules"/app.replace("/","_")/"node_modules"
+        for key,meta in wanted.items():
+            (modules/key[len("node_modules/"):]).mkdir(parents=True,exist_ok=True)
+            (modules/key[len("node_modules/"):]/"package.json").write_text(json.dumps({"version":meta["version"]}),encoding="utf-8")
+        (modules/".bin").mkdir(exist_ok=True); (modules/".bin"/"tool").write_text("x",encoding="utf-8")
+        installed={k:{"version":("0.0.0" if k==mismatch else v["version"])} for k,v in wanted.items()}
+        (modules/".package-lock.json").write_text(json.dumps({"packages":installed}),encoding="utf-8")
+        folders[app]=modules
+    return folders
 
 class ReleaseTests(unittest.TestCase):
     def test_application_version_identity_is_public_and_not_database_schema(self):
@@ -80,7 +96,7 @@ class ReleaseTests(unittest.TestCase):
     def test_zip_runs_question_rules_from_its_own_files(self):
         (ROOT/"tests/tmp").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/"tests/tmp") as directory:
-            result=build(ROOT,Path(directory)/"dist")
+            result=build(ROOT,Path(directory)/"dist",fake_node_modules(directory))
             extracted=Path(directory)/"unzipped"
             with zipfile.ZipFile(result["zip"]) as archive:
                 names=archive.namelist()
@@ -110,7 +126,9 @@ class ReleaseTests(unittest.TestCase):
     def test_zip_is_committed_only_verifiable_and_never_overwrites(self):
         (ROOT/"tests/tmp").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/"tests/tmp") as directory:
-            result=build(ROOT,directory)
+            modules=fake_node_modules(directory)
+            result=build(ROOT,Path(directory)/"dist",modules)
+            directory=Path(directory)/"dist"
             committed=json.loads(git(ROOT,'show','HEAD:version.json'))
             self.assertEqual(result['version'],committed['version'])
             prefix='think-grow-'+committed['version']+'/'
@@ -118,7 +136,25 @@ class ReleaseTests(unittest.TestCase):
                 names=archive.namelist()
                 self.assertIn(prefix+"START.bat",names)
                 self.assertIn(prefix+"version.json",names)
-                self.assertFalse(any("/tests/" in n or "/node_modules/" in n or n.endswith(".sqlite3") for n in names))
+                self.assertFalse(any("/tests/" in n or n.endswith(".sqlite3") for n in names))
+                # Node libraries ship only for the apps that start without the internet, never hidden files (.bin).
+                shipped=[n[len(prefix):] for n in names if "/node_modules/" in n]
+                self.assertTrue(shipped)
+                self.assertTrue(all(vendored(n) for n in shipped))
+                self.assertFalse(any("/.bin/" in n or "/." in n for n in shipped))
+                for app in VENDORED_APPS:
+                    self.assertIn(prefix+app+"/node_modules/ws/package.json" if app.endswith("pico") else prefix+app+"/node_modules/express/package.json",names)
+                    self.assertIn(prefix+app+"/THIRD-PARTY-NOTICES.txt",names)
                 self.assertEqual(json.loads(archive.read(prefix+"release-manifest.json"))["commit"],result["commit"])
-            with self.assertRaises(FileExistsError):build(ROOT,directory)
+            with self.assertRaises(FileExistsError):build(ROOT,directory,modules)
+
+    def test_shipped_libraries_must_match_the_committed_lock(self):
+        self.assertTrue(vendored("교사용_프로그램/vote/node_modules/express/index.js"))
+        for path in ["교사용_프로그램/vote/node_modules/.bin/qrcode","교사용_프로그램/vote/node_modules/.package-lock.json",
+                     "교사용_프로그램/edu-runner-3d/node_modules/three/index.js","교사용_프로그램/vote/node_modules"]:
+            self.assertFalse(vendored(path),path)
+        (ROOT/"tests/tmp").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT/"tests/tmp") as directory:
+            with self.assertRaises(ValueError):
+                build(ROOT,Path(directory)/"dist",fake_node_modules(directory,mismatch="node_modules/express"))
 

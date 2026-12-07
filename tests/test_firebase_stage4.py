@@ -71,6 +71,8 @@ def _create_ocr_test_png():
         d = ImageDraw.Draw(img)
         font = None
         for fp in (
+            # The small Hangul font kept with the tests (tests/fixtures/fonts/README.md); system fonts after it.
+            str(Path(__file__).resolve().parent / 'fixtures' / 'fonts' / 'ThinkGrowTestHangul.ttf'),
             'C:/Windows/Fonts/malgun.ttf',
             '/usr/share/fonts/truetype/nanum/NanumGothic.ttf',
             '/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf',
