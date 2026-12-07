@@ -936,7 +936,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   padding: 20px 28px 12px;
   background: radial-gradient(ellipse at 50% 46%, var(--sa-plate-glow) 0%, var(--sa-paper) 68%);
 }
-.is-plant .sa-stage { max-width: min(680px, calc((100vh - 210px) * 520 / 620)); }
+.is-plant .sa-stage { max-width: min(680px, calc((100vh - 285px) * 520 / 620)); }
 .sa-page.is-plant .sa-plate-toggle { display: none !important; }
 .sa-crumb.is-plant .sa-crumb-sep { display: none; }
 /* 첫 화면에서는 머리줄도 도판 안에 넣는다: 머리줄 배경과 경계선을 없애고 도판 빛이 창 전체에 퍼지게 */
@@ -944,6 +944,11 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 .is-plant .sa-bar { background: transparent; border-bottom: 0; }
 .sa-page.is-plant .sa-plate,
 .sa-page.is-plant .sa-plate-head { background: transparent; border-bottom: 0; }
+/* 아래 숫자 줄도 도판 안으로. 창이 화면 높이를 채워 숫자 줄이 맨 아래에 붙는다. */
+.is-plant .sa-foot { background: transparent; border-top: 0; }
+.is-signed-in.is-plant .sa-desk { padding-bottom: 24px; }
+.is-plant .sa-window { display: flex; flex-direction: column; min-height: calc(100vh - 48px); }
+.is-plant .sa-body { flex: 1 0 auto; }
 .sa-plate.is-returning { animation: sa-return .45s ease-out both; }
 @keyframes sa-return { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
@@ -985,11 +990,16 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 .sa-zoom-wash { position: fixed; inset: 0; z-index: 54; pointer-events: none; opacity: 0; }
 
 @media (max-width: 1023.98px) {
+  .is-signed-in.is-plant .sa-desk { padding-bottom: 16px; }
+  .is-plant .sa-window { min-height: calc(100vh - 32px); }
   .is-plant .sa-stage { max-width: 640px; margin: 0 auto; }
   .is-plant .sa-plate { padding: 0; }
   .is-signed-in.is-item .sa-main { margin: 20px 16px; }
 }
 @media (max-width: 767.98px) {
+  .is-signed-in.is-plant .sa-desk { padding: 0; }
+  .is-plant .sa-window { min-height: 100vh; }
+  .is-plant .sa-foot { padding-bottom: 16px; }
   .is-signed-in.is-item .sa-main { margin: 12px 8px; border-radius: 12px; }
   .sa-item-bar { margin: -6px 0 14px; }
 }
