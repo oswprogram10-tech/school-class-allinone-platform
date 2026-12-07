@@ -689,18 +689,66 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 
 /* ---------------------------------------------------------------- 로그인 */
 
-.sa-login {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 440px);
-  justify-content: center;
-  align-items: center;
-  gap: 24px 48px;
-  min-height: calc(100vh - 220px);
-  padding: 24px 8px;
+/* 큰 식물 도판 + 줄기에서 뻗은 가지 끝에 매단 로그인 카드(이름표). 머리줄·아래 줄은 첫 화면처럼 경계 없이. */
+.is-login .sa-window {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 48px);
+  background: var(--sa-paper) radial-gradient(ellipse at 42% 46%, var(--sa-plate-glow) 0%, var(--sa-paper) 70%);
 }
-.sa-login-art { display: flex; justify-content: center; }
-.sa-login-art svg { width: 100%; max-width: 220px; height: auto; }
-.sa-login-art .sa-stem-line { stroke-width: 3.2; }
+.is-login .sa-bar { background: transparent; border-bottom: 0; }
+.is-login .sa-foot { background: transparent; border-top: 0; }
+.is-login .sa-body { flex: 1 0 auto; display: flex; flex-direction: column; }
+.is-login .sa-main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 4px 24px 12px; }
+.sa-login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(72px, 9vw, 128px);
+}
+.sa-login-figure { position: relative; flex: 0 0 auto; margin: 0; }
+.sa-login-plant {
+  width: min(520px, max(360px, calc((100vh - 230px) * 520 / 620)));
+  aspect-ratio: 520 / 620;
+}
+.sa-login-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.sa-login-root {
+  position: absolute;
+  left: 25.5%;
+  top: 95.4%;
+  transform: translateY(-50%);
+  font-family: var(--sa-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--sa-muted);
+  white-space: nowrap;
+}
+.sa-login-body {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 440px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 24px 24px 24px 48px;
+  border: 1px solid var(--sa-line);
+  border-radius: 16px;
+  background: var(--sa-paper-3);
+  box-shadow: 0 18px 36px -24px rgba(60, 48, 20, .45);
+}
+/* 가지가 닿는 고리 자리(고리는 가지 그림 쪽에서 그린다) */
+.sa-login-ring { position: absolute; left: 16px; top: 150px; width: 13px; height: 13px; }
+.sa-login-twig { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sa-login-twig-line { stroke-width: 1.6; }
+.sa-login-ring-dot { fill: var(--sa-paper-3); stroke: var(--sa-stem); stroke-width: 1.6; }
+/* 1024px 아래: 식물이 위, 카드가 아래. 가지는 줄기 오른쪽에서 카드 오른쪽 위 고리로 내려온다. */
+@media (max-width: 1023.98px) {
+  .sa-login { flex-direction: column; gap: 0; }
+  .sa-login-plant { width: min(calc(100vw - 48px), calc(clamp(260px, 40vh, 420px) * 520 / 620)); }
+  .sa-login-root { position: static; transform: none; display: block; margin-top: 2px; text-align: center; font-size: 14px; }
+  .sa-login-body { flex: 0 0 auto; width: 100%; max-width: 480px; margin-top: 18px; padding: 20px 20px 24px; }
+  .sa-login-ring { left: auto; right: 34px; top: 14px; }
+}
 .sa-login .eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--sa-faint); letter-spacing: 0; text-transform: none; }
 .sa-login .sa-lead { margin-bottom: 18px; }
 .sa-form { display: grid; gap: 14px; }
@@ -870,7 +918,6 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-metric { padding: 14px; }
   .sa-metric-value { font-size: 28px; }
 
-  .sa-login { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 8px 0; gap: 8px; }
   .sa-apply { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; }
   .sa-apply h1 { font-size: 26px; }
   .sa-seed { position: static; padding: 14px 16px; }
@@ -878,7 +925,9 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-apply-done { grid-column: 1; order: -1; }
   .sa-apply-page .sa-bar { flex-wrap: wrap; }
   .sa-apply-page .sa-foot { padding-bottom: 10px; }
-  .sa-login-art svg { max-width: 120px; }
+  .is-login .sa-desk { padding: 0; }
+  .is-login .sa-window { min-height: 100vh; }
+  .is-login .sa-main { padding: 0 16px 8px; }
   .sa-foot { padding: 10px 16px 76px; }
 }
 

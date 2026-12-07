@@ -86,6 +86,8 @@
      the stem grows a straight piece under the open branch and the kids hang in a column, one row each. */
   var PHONE_KID_ROW = 48;
   var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 767.98px)") : { matches: false };
+  /* Login: plant beside the card from 1024px up; below that the plant stands above the card. */
+  var loginWideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: true };
   var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var toastTimer = null;
   var lastDrawnExpanded = null;
@@ -566,6 +568,74 @@
     drawWidePlate(tree);
   }
 
+  var CURL = "M420 40 C 440 26, 462 34, 452 50 C 446 58, 436 54, 438 46";
+
+  function twigPath(anchor, tx, ty) {
+    return "M" + anchor[0].toFixed(1) + " " + anchor[1].toFixed(1) + " Q " + ((anchor[0] + tx) / 2).toFixed(1) + " " +
+      ((anchor[1] + ty) / 2 - 8).toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1);
+  }
+
+  function mainRotate(branch) {
+    return branch.icon === "leaf" || branch.icon === "tendril" ? (branch.twig[0] < 0 ? 200 : -20) : 0;
+  }
+
+  /* Login: the school's plant without labels (no data before sign-in). Drawn once. */
+  function drawLoginPlant() {
+    var art = $("login-art");
+    if (!art || art.firstChild) return;
+    art.appendChild(svgEl("path", { d: "M40 604 C 160 598, 300 600, 470 606", "class": "sa-ground" }));
+    art.appendChild(svgEl("path", { d: stemPath(null), "class": "sa-stem-line" }));
+    art.appendChild(svgEl("path", { d: CURL, "class": "sa-curl" }));
+    BRANCHES.forEach(function (branch) {
+      var anchor = bezier(STEM[branch.seg], branch.t);
+      var tx = anchor[0] + branch.twig[0];
+      var ty = anchor[1] + branch.twig[1];
+      art.appendChild(svgEl("path", { d: twigPath(anchor, tx, ty), "class": "sa-twig" }));
+      art.appendChild(iconGroup(branch.icon, tx, ty, mainRotate(branch)));
+    });
+  }
+
+  /* Login: a twig from the stem to the ring on the login card, measured from where both are on screen. */
+  function drawLoginTwig() {
+    var section = $("login-panel");
+    var svg = $("login-twig");
+    var art = $("login-art");
+    var ring = $("login-ring");
+    if (!svg || !art || !ring || section.hidden) return;
+    svg.textContent = "";
+    var box = section.getBoundingClientRect();
+    var ctm = art.getScreenCTM && art.getScreenCTM();
+    if (!box.width || !ctm) return;
+    svg.setAttribute("viewBox", "0 0 " + box.width.toFixed(1) + " " + box.height.toFixed(1));
+    var stacked = !loginWideQuery.matches;
+    var unit = bezier(STEM[1], stacked ? 0.42 : 0.62);
+    var point = art.createSVGPoint();
+    point.x = unit[0];
+    point.y = unit[1];
+    point = point.matrixTransform(ctm);
+    var px = point.x - box.left;
+    var py = point.y - box.top;
+    var spot = ring.getBoundingClientRect();
+    var rx = spot.left + spot.width / 2 - box.left;
+    var ry = spot.top + spot.height / 2 - box.top;
+    var d = "M" + px.toFixed(1) + " " + py.toFixed(1) + " C " + (stacked
+      ? (px + (rx - px) * 0.8).toFixed(1) + " " + (py - 6).toFixed(1) + ", " + (rx + 4).toFixed(1) + " " + (py + (ry - py) * 0.45).toFixed(1)
+      : (px + (rx - px) * 0.35).toFixed(1) + " " + (py - 60).toFixed(1) + ", " + (rx - (rx - px) * 0.5).toFixed(1) + " " + (ry - 10).toFixed(1)) +
+      ", " + rx.toFixed(1) + " " + ry.toFixed(1);
+    var twig = svgEl("path", { d: d, "class": "sa-twig sa-login-twig-line" });
+    svg.appendChild(twig);
+    if (typeof twig.getTotalLength === "function") {
+      var at = twig.getPointAtLength(twig.getTotalLength() * (stacked ? 0.38 : 0.42));
+      svg.appendChild(iconGroup("leaf", at.x, at.y, stacked ? -15 : -40, stacked ? " scale(0.7)" : " scale(0.85)"));
+    }
+    svg.appendChild(svgEl("circle", { cx: rx.toFixed(1), cy: ry.toFixed(1), r: "6.5", "class": "sa-login-ring-dot" }));
+  }
+
+  function showLoginPlant() {
+    drawLoginPlant();
+    drawLoginTwig();
+  }
+
   /* Phones: where the stem grows a straight piece for the open branch's kids (null when nothing is open). */
   function phoneOpening(tree, unit) {
     var opening = null;
@@ -627,16 +697,13 @@
     stage.style.aspectRatio = opening ? "520 / " + height.toFixed(1) : "";
     var grow = state.expanded !== lastDrawnExpanded;
     lastDrawnExpanded = state.expanded;
+    /* Seconds since login; the tree is rebuilt as data arrives, so the fade carries on from where it was. */
+    var sinceLogin = state.loginAt ? (Date.now() - state.loginAt) / 1000 : 9;
+    var popLabels = sinceLogin < 1.2;
     art.appendChild(svgEl("path", { d: "M40 " + (604 + extra) + " C 160 " + (598 + extra) + ", 300 " + (600 + extra) + ", 470 " + (606 + extra),
       "class": "sa-ground" }));
-    var stem = svgEl("path", { d: stemPath(opening), "class": "sa-stem-line" });
-    art.appendChild(stem);
-    /* Right after login the sprout on the login plate grows into the school's stem. */
-    if (state.growStem) {
-      state.growStem = false;
-      growPath(stem, 0);
-    }
-    art.appendChild(svgEl("path", { d: "M420 40 C 440 26, 462 34, 452 50 C 446 58, 436 54, 438 46", "class": "sa-curl" }));
+    art.appendChild(svgEl("path", { d: stemPath(opening), "class": "sa-stem-line" }));
+    art.appendChild(svgEl("path", { d: CURL, "class": "sa-curl" }));
     var nodes = [];
     var stageMin = 360;
     BRANCHES.forEach(function (branch) {
@@ -651,17 +718,18 @@
       }
       var open = item.getAttribute("aria-expanded") === "true";
       var current = state.branch === branch.id;
-      art.appendChild(svgEl("path", {
-        d: "M" + anchor[0].toFixed(1) + " " + anchor[1].toFixed(1) + " Q " + ((anchor[0] + tx) / 2).toFixed(1) + " " +
-          ((anchor[1] + ty) / 2 - 8).toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1),
-        "class": "sa-twig" + (current || open ? " is-open" : "")
-      }));
+      art.appendChild(svgEl("path", { d: twigPath(anchor, tx, ty), "class": "sa-twig" + (current || open ? " is-open" : "") }));
       var count = branch.id === "todo" ? todoCount() : null;
       var icon = branch.icon === "bud" && branch.id === "todo" && count > 0 ? "bud-open" : branch.icon;
-      var mainIcon = iconGroup(icon, tx, ty, branch.icon === "leaf" || branch.icon === "tendril" ? (branch.twig[0] < 0 ? 200 : -20) : 0);
+      var mainIcon = iconGroup(icon, tx, ty, mainRotate(branch));
       mainIcon.setAttribute("data-node", branch.id);
       art.appendChild(mainIcon);
       placeNode(item, tx, ty, branch.side, LABEL_GAP[icon], height);
+      /* Right after login the same plant stands there; its labels come in one by one. */
+      if (popLabels && !reducedMotion.matches) {
+        item.style.animationDelay = (nodes.length * 0.07 - sinceLogin).toFixed(2) + "s";
+        item.classList.add("sa-pop");
+      }
       nodes.push(item);
       if (!open) return;
       /* Kid labels are 44px tall and sit step units apart: keep the stage wide enough that they never touch. */
@@ -1823,6 +1891,7 @@
     $("item-bar").hidden = true;
     $("item-backdrop").hidden = true;
     document.body.classList.remove("is-plant", "is-item");
+    document.body.classList.add("is-login");
     state.expanded = null;
     $("crumb").hidden = true;
     $("bar-count").hidden = true;
@@ -1836,11 +1905,13 @@
     closeMenu();
     document.title = "학교 학습 현황 | 생각쑥쑥";
     setLoginStatus(message || "", kind);
+    showLoginPlant();
   }
 
   async function enterDashboard(profile) {
     state.profile = profile || {};
     document.body.classList.add("is-signed-in");
+    document.body.classList.remove("is-login");
     $("login-panel").hidden = true;
     $("dashboard").hidden = false;
     $("plate").hidden = false;
@@ -1896,7 +1967,7 @@
       });
       $("login-form").reset();
       setLoginStatus("", "");
-      state.growStem = true;
+      state.loginAt = Date.now();
       await enterDashboard(profile);
     } catch (error) {
       setLoginStatus(error.message, "error");
@@ -1975,8 +2046,19 @@
     var resizeTimer = null;
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(drawPlate, 120);
+      resizeTimer = window.setTimeout(function () {
+        drawPlate();
+        drawLoginTwig();
+      }, 120);
     });
+    /* The login card grows with an error message, and fonts arrive late: keep the twig on its ring. */
+    if (window.ResizeObserver) {
+      var twigWatch = new ResizeObserver(function () { drawLoginTwig(); });
+      twigWatch.observe($("login-panel"));
+      twigWatch.observe(document.querySelector(".sa-login-body"));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLoginTwig);
+    showLoginPlant();
     document.addEventListener("thinkgrow-themechange", drawPlate);
     checkSession();
   });

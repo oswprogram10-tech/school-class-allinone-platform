@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/school-admin.css">
 <link rel="stylesheet" href="/학생용_프로그램/app-dialog.css">
 </head>
-<body class="sa-page">
+<body class="sa-page is-login">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <div class="sa-desk">
 <div class="sa-window" id="sa-window">
@@ -64,16 +64,13 @@
     <main id="main" class="sa-main" tabindex="-1">
 
       <section class="sa-login" id="login-panel" aria-labelledby="login-title">
-        <div class="sa-login-art" aria-hidden="true">
-          <svg viewBox="0 0 200 220" width="200" height="220" focusable="false">
-            <path class="sa-ground" d="M18 206 C 70 200, 130 202, 182 208" fill="none"/>
-            <path class="sa-stem-line" d="M100 206 C 96 170, 106 140, 100 96" fill="none"/>
-            <g class="sa-ic sa-ic-leaf" transform="translate(100 132) rotate(-150) scale(1.35)"><path d="M0 0 C 4 -7, 13 -11.5, 22 -8.5 C 26 -7, 29 -3.5, 31 0 C 27 5, 19 10, 10 9 C 5 8.5, 1.5 4.5, 0 0 Z" class="sa-leaf-shape"/><path d="M0.6 0.4 C 10 0.9, 21 0.7, 30.4 0.2 C 26.4 5, 18.8 9.4, 10 8.4 C 5.2 7.9, 2 4.4, 0.6 0.4 Z" class="sa-shade"/><path d="M0.5 -0.75 C 10 -1.1, 21 -0.6, 30.5 0 C 21 0.6, 10 1.1, 0.5 0.75 Z" class="sa-midrib"/><path d="M6 -0.8 C 8 -3.6, 10.6 -5.6, 13.6 -7.3 M12.6 -0.8 C 15 -3.6, 17.6 -5.6, 20.6 -6.8 M19 -0.6 C 21 -2.8, 23 -4, 25.6 -4.6 M5.6 0.8 C 7.6 3.6, 9.6 5.6, 12 7.6 M12 0.8 C 14.6 3.6, 17 5.6, 19.6 6.8 M18.6 0.6 C 21 2.8, 23 4, 25.6 4.4" class="sa-vein-side"/><path d="M5 -4.4 C 9.6 -8.2, 15.6 -9.8, 21 -8.2" class="sa-light"/></g>
-            <g class="sa-ic sa-ic-leaf" transform="translate(101 112) rotate(-35) scale(1.35)"><path d="M0 0 C 4 -7, 13 -11.5, 22 -8.5 C 26 -7, 29 -3.5, 31 0 C 27 5, 19 10, 10 9 C 5 8.5, 1.5 4.5, 0 0 Z" class="sa-leaf-shape"/><path d="M0.6 0.4 C 10 0.9, 21 0.7, 30.4 0.2 C 26.4 5, 18.8 9.4, 10 8.4 C 5.2 7.9, 2 4.4, 0.6 0.4 Z" class="sa-shade"/><path d="M0.5 -0.75 C 10 -1.1, 21 -0.6, 30.5 0 C 21 0.6, 10 1.1, 0.5 0.75 Z" class="sa-midrib"/><path d="M6 -0.8 C 8 -3.6, 10.6 -5.6, 13.6 -7.3 M12.6 -0.8 C 15 -3.6, 17.6 -5.6, 20.6 -6.8 M19 -0.6 C 21 -2.8, 23 -4, 25.6 -4.6 M5.6 0.8 C 7.6 3.6, 9.6 5.6, 12 7.6 M12 0.8 C 14.6 3.6, 17 5.6, 19.6 6.8 M18.6 0.6 C 21 2.8, 23 4, 25.6 4.4" class="sa-vein-side"/><path d="M5 -4.4 C 9.6 -8.2, 15.6 -9.8, 21 -8.2" class="sa-light"/></g>
-            <g class="sa-ic sa-ic-bud" transform="translate(100 90) scale(1.2)"><path d="M0 -15 C 4.6 -11, 7.6 -6, 7 -1 C 6.6 3.6, 3.6 5.6, 0 5.6 C -3.6 5.6, -6.6 3.6, -7 -1 C -7.6 -6, -4.6 -11, 0 -15 Z" class="sa-bud-shape"/><path d="M0.4 -14.2 C 4.6 -10.6, 7.2 -5.8, 6.6 -1 C 6.2 3.2, 3.4 5.2, 0.4 5.2 C 2.4 0.6, 2.6 -8, 0.4 -14.2 Z" class="sa-shade"/><path d="M0 -14.6 C -2.6 -9, -2.6 -2, -0.6 5 M0 -14.6 C 2.6 -8, 3.8 -2, 3.2 4.8" class="sa-bud-seam"/><path d="M-4.6 -5.6 C -4.4 -8.8, -3 -11.4, -1.4 -13" class="sa-light"/><path d="M0.4 6.6 C -4.4 7.2, -8.4 4.4, -9 -2.6 C -6.4 -0.4, -3.6 1.8, 0.4 3.2 Z M-0.4 6.6 C 4.4 7.2, 8.4 4.4, 9 -2.6 C 6.4 -0.4, 3.6 1.8, -0.4 3.2 Z" class="sa-sepal"/></g>
-          </svg>
-        </div>
+        <!-- 큰 식물 도판(그림은 스크립트가 그린다). 로그인 카드는 줄기에서 뻗은 가지 끝에 이름표처럼 매달린다. -->
+        <figure class="sa-login-figure">
+          <div class="sa-login-plant"><svg class="sa-login-art" id="login-art" viewBox="0 0 520 620" aria-hidden="true" focusable="false"></svg></div>
+          <figcaption class="sa-login-root">로그인하면 가지마다 이름이 붙습니다</figcaption>
+        </figure>
         <div class="sa-login-body">
+          <span class="sa-login-ring" id="login-ring" aria-hidden="true"></span>
           <p class="eyebrow">그림 1 · 학교 관리자</p>
           <h1 id="login-title">학교 학습 현황</h1>
           <p class="sa-lead">학교 단위로 승인된 관리자 계정만 이용할 수 있습니다. 학급 명단과 좌석은 읽기 전용이며 개별 답안·학습 기록은 표시하지 않습니다.</p>
@@ -92,6 +89,7 @@
             <a class="sa-btn sa-btn-wide" href="/school-apply.html">학교 이용 신청</a>
           </div>
         </div>
+        <svg class="sa-login-twig" id="login-twig" aria-hidden="true" focusable="false"></svg>
       </section>
 
       <!-- 항목 화면 머리: 식물 전체로 돌아가기 + 그림 번호 -->
