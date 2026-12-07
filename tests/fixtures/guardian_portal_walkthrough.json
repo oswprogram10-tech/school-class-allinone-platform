@@ -588,7 +588,7 @@
     ["button","gp-turn next","",{"aria-label":"다음 장: 주간 기록","data-turn":"1","type":"button"}],
     ["svg","","",{"aria-hidden":"true"}],
     ["path","","",{}],
-    ["p","gp-book-hint","화살표·점을 누르거나 ← → 키, 끝까지 굴리면 다음 장으로 넘어가요",{}]
+    ["p","gp-book-hint","화살표·점·← → 키로 넘기거나, 끝까지 굴리거나, 종이 바깥 가장자리를 잡고 끌어 넘겨요",{}]
   ],
   "menu-strip-me": [
     ["nav","gp-book-nav","",{"aria-label":"보호자 포털 메뉴"}],
@@ -610,10 +610,10 @@
     ["span","sr-only","05 내 정보",{}],
     ["p","gp-dots-now","내 정보",{"aria-hidden":"true"}],
     ["b","","05",{}],
-    ["button","gp-turn next","",{"aria-label":"다음 장","data-turn":"1","disabled":true,"type":"button"}],
+    ["button","gp-turn next","",{"aria-label":"다음 장: 뒤표지(책 덮기)","data-turn":"1","type":"button"}],
     ["svg","","",{"aria-hidden":"true"}],
     ["path","","",{}],
-    ["p","gp-book-hint","화살표·점을 누르거나 ← → 키, 끝까지 굴리면 다음 장으로 넘어가요",{}]
+    ["p","gp-book-hint","화살표·점·← → 키로 넘기거나, 끝까지 굴리거나, 종이 바깥 가장자리를 잡고 끌어 넘겨요",{}]
   ],
   "menu-strip-records": [
     ["nav","gp-book-nav","",{"aria-label":"보호자 포털 메뉴"}],
@@ -638,7 +638,7 @@
     ["button","gp-turn next","",{"aria-label":"다음 장: 메시지","data-turn":"1","type":"button"}],
     ["svg","","",{"aria-hidden":"true"}],
     ["path","","",{}],
-    ["p","gp-book-hint","화살표·점을 누르거나 ← → 키, 끝까지 굴리면 다음 장으로 넘어가요",{}]
+    ["p","gp-book-hint","화살표·점·← → 키로 넘기거나, 끝까지 굴리거나, 종이 바깥 가장자리를 잡고 끌어 넘겨요",{}]
   ],
   "messages-panel": [
     ["div","gp-in portal-panel","",{"id":"messages-panel"}],
@@ -823,7 +823,7 @@
     ["button","gp-turn next","",{"aria-label":"다음 장: 주간 기록","data-turn":"1","type":"button"}],
     ["svg","","",{"aria-hidden":"true"}],
     ["path","","",{}],
-    ["p","gp-book-hint","화살표·점을 누르거나 ← → 키, 끝까지 굴리면 다음 장으로 넘어가요",{}]
+    ["p","gp-book-hint","화살표·점·← → 키로 넘기거나, 끝까지 굴리거나, 종이 바깥 가장자리를 잡고 끌어 넘겨요",{}]
   ],
   "narrow-notice-panel": [
     ["dialog","gp-panel","",{"aria-labelledby":"gp-panel-title","id":"gp-panel","open":true}],

@@ -6,7 +6,7 @@ import {
   request, node, button, mark, say, hush, short, recentWeek, weekLabel, avatar, photoOf, setPhoto, homeLinks, inboxLinks,
   unreadOf, setHome, setInbox
 } from './guardian-core.js';
-import { goTo, maybeCover } from './guardian-book.js';
+import { goTo, maybeCover, isClosed, canClose } from './guardian-book.js';
 import { renderMessages, renderNotices, drawSheet, openThread, openNotice } from './guardian-inbox.js';
 import { schoolLifeBlock } from './guardian-school-life.js';
 
@@ -52,12 +52,15 @@ export function renderNav() {
     }
   });
   const prev = document.querySelector('.gp-turn.prev'), next = document.querySelector('.gp-turn.next');
-  prev.disabled = state.i === 0;
-  next.disabled = state.i === TABS.length - 1;
-  prev.setAttribute('aria-label', state.i === 0 ? '이전 장' : '이전 장: ' + TAB_NAMES[state.i - 1]);
-  next.setAttribute('aria-label', state.i === TABS.length - 1 ? '다음 장' : '다음 장: ' + TAB_NAMES[state.i + 1]);
+  // PC 펼친 책에서는 마지막 장 다음이 뒤표지(책 덮기)다. 덮인 뒤에는 이전 장만 누를 수 있다.
+  const last = state.i === TABS.length - 1, shut = isClosed(), closable = last && canClose();
+  prev.disabled = !shut && state.i === 0;
+  next.disabled = shut || (last && !closable);
+  prev.setAttribute('aria-label', shut ? '이전 장: ' + TAB_NAMES[state.i] + '(책 다시 펼치기)' : state.i === 0 ? '이전 장' : '이전 장: ' + TAB_NAMES[state.i - 1]);
+  next.setAttribute('aria-label', shut || (last && !closable) ? '다음 장' : last ? '다음 장: 뒤표지(책 덮기)' : '다음 장: ' + TAB_NAMES[state.i + 1]);
   const now = document.querySelector('.gp-dots-now');
-  now.replaceChildren(node('b', String(state.i + 1).padStart(2, '0')), ' ' + TAB_NAMES[state.i]);
+  if (shut) now.replaceChildren(node('b', '끝'), ' 뒤표지');
+  else now.replaceChildren(node('b', String(state.i + 1).padStart(2, '0')), ' ' + TAB_NAMES[state.i]);
 }
 
 function pickKid(id) {

@@ -2,7 +2,7 @@ import {
   $, authPanel, portal, loginForm, registerForm, acceptForm, status, portalStatus, panel, kidSheet, TABS,
   state, request, say, hush, setHome, setInbox
 } from './guardian-core.js';
-import { goTo, coverMark, setCoverShown } from './guardian-book.js';
+import { goTo, coverMark, setCoverShown, resetBook } from './guardian-book.js';
 import { loadPortal } from './guardian-menus.js';
 import { slStore } from './guardian-school-life.js';
 let mode = 'login';
@@ -114,6 +114,7 @@ $('logout').addEventListener('click', async () => {
     hush();
     coverMark(false);
     setCoverShown(false);
+    resetBook();
     goTo(0, {instant: true});
     document.body.classList.remove('gp-in-portal');
     portal.hidden = true; authPanel.hidden = false; loginForm.reset(); showMode('login');

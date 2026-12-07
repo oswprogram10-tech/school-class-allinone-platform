@@ -292,16 +292,42 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-mini { grid-template-columns: 1fr 1fr; }
 }
 
-/* ---------- 데스크톱: 펼친 책 ---------- */
+/* ---------- 데스크톱: 책상 위의 펼친 책 ---------- */
+/* 책 바깥(책상·하드커버·책상 그림자·나뭇잎 그림자)과 장 넘김에만 이 페이지 전용 색과 그림자를 쓴다.
+   빛은 왼쪽 위에서 온다: 책·표지·넘어가는 장의 그림자는 모두 오른쪽 아래로 진다. */
 @media (min-width: 960px) {
-  :root { --gp-top-h: 56px; --gp-gut: 88px; --gp-book-w: min(1200px, calc(100vw - 2 * var(--gp-gut))); --gp-side: 48px; --gp-bind: 56px; }
+  :root { --gp-top-h: 56px; --gp-side: 48px; --gp-bind: 56px; --gp-rim: 9px;
+    /* 책 폭: 노트북(1280px)에서 화면의 74%, 좁은 PC(960px)에서는 면 안 글 폭이 360px 아래로 내려가지 않게 830px, 큰 화면은 1100px까지 */
+    --gp-book-w: min(1100px, calc(479px + 36.6vw));
+    --gp-book-h: min(calc(100dvh - var(--gp-top-h) - 114px), calc(var(--gp-book-w) / 1.42));
+    --gp-book-top: calc(var(--gp-top-h) + 22px + (100dvh - var(--gp-top-h) - 114px - var(--gp-book-h)) / 2);
+    --gp-desk: #f1e3cb;               /* 따뜻한 크림 책상 */
+    --gp-desk-ink: 62 42 14;          /* 책상 위 그림자 색(RGB) */
+    --gp-cover: #1f3d2e;              /* 진한 숲색 하드커버 */
+    --gp-cover-edge: #142a1f;
+    --gp-cover-ink: #f4ecd8;          /* 표지 위 글자 */
+    /* 나뭇잎 그림자 두 겹(SVG 무늬, 한 번만 그린다) */
+    --gp-dapple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0061' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 7.5 0 0 0 -3.55'/%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.13'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --gp-dapple-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .0048' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 8 0 0 0 -4.1'/%3E%3CfeGaussianBlur stdDeviation='10'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.08'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+  :root[data-theme="dark"] { --gp-desk: #17140f; --gp-desk-ink: 0 0 0; --gp-cover: #23452f; --gp-cover-edge: #3a5e47;
+    --gp-dapple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0061' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 7.5 0 0 0 -3.55'/%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --gp-dapple-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .0048' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 8 0 0 0 -4.1'/%3E%3CfeGaussianBlur stdDeviation='10'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+  /* 책상: html 바탕에 크림색과 나뭇잎 그림자 두 겹을 함께 깐다. 그림자를 움직이게 해 보았더니 GPU가 없는 기기에서
+     장 넘김이 끊겨(평균 20ms → 30ms) 멈춘 그림으로 둔다. */
+  :root:has(> body.gp-in-portal) { background: var(--gp-dapple-2) 70% 30% / cover no-repeat, var(--gp-dapple) center / cover no-repeat, var(--gp-desk); }
+  body.gp-in-portal { background: transparent; }
+
   /* 위 띠: 가운데 로고, 오른쪽 끝 자녀 고르기 */
   .gp-top { height: var(--gp-top-h); padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; border-bottom: 0; background: transparent; }
   .gp-top .brand { grid-column: 2; }
   .gp-top .gp-kids { grid-column: 3; justify-self: end; }
-  /* 책 */
-  .gp-deck { left: 50%; right: auto; width: var(--gp-book-w); translate: -50% 0; top: calc(var(--gp-top-h) + 8px); bottom: 72px; border-radius: 6px; background: var(--tg-surface);
-    box-shadow: 0 24px 48px -28px rgba(0,0,0,.45), 0 2px 0 var(--tg-line), 0 4px 0 var(--tg-surface-2), 0 5px 0 var(--tg-line); }
+  /* 책: 펼친 책, 표지, 뒤표지, 책상 그림자는 모두 같은 자리에 놓인다 */
+  .gp-deck, .gp-cover, .gp-end, .gp-cast { position: fixed; left: 50%; right: auto; width: var(--gp-book-w); translate: -50% 0; top: var(--gp-book-top); bottom: auto; height: var(--gp-book-h); }
+  /* 종이: 아래쪽에 종이 묶음 선, 둘레에 하드커버, 책상에 떨어지는 부드러운 그림자와 닿는 곳의 짧은 그림자 */
+  .gp-deck { border-radius: 3px; background: var(--tg-surface);
+    box-shadow: 0 1px 0 var(--tg-line), 0 2px 0 var(--tg-surface), 0 3px 0 var(--tg-line), 0 4px 0 var(--tg-surface), 0 5px 0 var(--tg-line-strong),
+      0 0 0 var(--gp-rim) var(--gp-cover), 0 0 0 calc(var(--gp-rim) + 1px) var(--gp-cover-edge),
+      3px 5px 6px calc(var(--gp-rim) + 1px) rgb(var(--gp-desk-ink) / .28), 14px 26px 44px calc(var(--gp-rim) - 2px) rgb(var(--gp-desk-ink) / .3); }
   .gp-track { translate: none; transition: none; }
   .gp-sec { position: absolute; inset: 0; height: auto; visibility: hidden; }
   .gp-sec.is-open { visibility: visible; }
@@ -314,14 +340,13 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   /* 면 안에 더 내려 볼 내용이 있으면 아래를 흐리게 하고 스크롤 막대를 보이게 */
   .gp-pl, .gp-pr { scrollbar-color: var(--tg-line-strong) transparent; }
   .gp-pl, .gp-pr { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), rgb(0 0 0 / var(--gp-tail, 1))); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), rgb(0 0 0 / var(--gp-tail, 1))); }
-  /* 가운데 제본선(장식) */
-  .gp-gutter { display: block; position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; width: 48px; translate: -50% 0; pointer-events: none;
-    background: linear-gradient(var(--tg-line), var(--tg-line)) center / 1px 100% no-repeat,
-      linear-gradient(to right, transparent, rgba(0,0,0,.10) 48%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.10) 52%, transparent); }
-  /* 어두운 화면: 검은 그림자가 바탕에 묻히므로 책 둘레 선과 더 진한 제본선으로 구분한다 */
-  :root[data-theme="dark"] .gp-deck { box-shadow: 0 0 0 1px var(--tg-line), 0 24px 48px -28px rgba(0,0,0,.8), 0 3px 0 var(--tg-line), 0 5px 0 var(--tg-surface-2), 0 6px 0 var(--tg-line); }
-  :root[data-theme="dark"] .gp-gutter { background: linear-gradient(var(--tg-line), var(--tg-line)) center / 1px 100% no-repeat,
-      linear-gradient(to right, transparent, rgba(0,0,0,.35) 46%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.35) 54%, transparent); }
+  /* 가운데 제본선(장식): 넓고 옅은 그늘 */
+  .gp-gutter { display: block; position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; width: 72px; translate: -50% 0; pointer-events: none;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,.05) 38%, rgba(0,0,0,.12) 49.5%, rgba(0,0,0,.12) 50.5%, rgba(0,0,0,.05) 62%, transparent); }
+  /* 어두운 화면: 검은 그림자가 바탕에 묻히므로 하드커버 둘레를 밝은 선으로 구분하고 제본선을 더 진하게 */
+  :root[data-theme="dark"] .gp-deck { box-shadow: 0 1px 0 var(--tg-line), 0 2px 0 var(--tg-surface), 0 3px 0 var(--tg-line), 0 4px 0 var(--tg-surface), 0 5px 0 var(--tg-line-strong),
+      0 0 0 var(--gp-rim) var(--gp-cover), 0 0 0 calc(var(--gp-rim) + 1px) var(--gp-cover-edge), 14px 26px 44px calc(var(--gp-rim) - 2px) rgb(0 0 0 / .7); }
+  :root[data-theme="dark"] .gp-gutter { background: linear-gradient(to right, transparent, rgba(0,0,0,.25) 40%, rgba(0,0,0,.5) 50%, rgba(0,0,0,.25) 60%, transparent); }
   /* 면 위 머리글·쪽 번호: 스크롤 칸 바깥 띠에 있어 글을 가리지 않는다 */
   .gp-fold { display: block; position: absolute; inset: 0; pointer-events: none; font-size: 12px; line-height: 1; color: var(--tg-text-muted); }
   .gp-fold span { position: absolute; }
@@ -338,19 +363,19 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-toast { bottom: 84px; }
   .gp-kids { max-width: 100%; }
 
-  /* 양옆 화살표·아래 점 줄 */
-  .gp-book-nav { display: block; position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+  /* 양옆 화살표·아래 점 줄: 책 양옆 책상 가운데, 책 아래 */
+  .gp-book-nav { display: block; position: fixed; inset: 0; z-index: 20; pointer-events: none; transition: opacity .5s var(--tg-ease); }
   .gp-book-nav > * { pointer-events: auto; }
-  .gp-turn { position: absolute; top: calc(var(--gp-top-h) + 8px + (100dvh - var(--gp-top-h) - 80px) / 2); translate: 0 -50%; width: 48px; height: 48px; display: grid; place-items: center; color: var(--tg-text); border-radius: 50%; }
-  .gp-turn.prev { left: calc((100vw - var(--gp-book-w)) / 2 - (var(--gp-gut) + 48px) / 2); }
-  .gp-turn.next { right: calc((100vw - var(--gp-book-w)) / 2 - (var(--gp-gut) + 48px) / 2); }
+  .gp-turn { position: absolute; top: calc(var(--gp-book-top) + var(--gp-book-h) / 2); translate: 0 -50%; width: 48px; height: 48px; display: grid; place-items: center; color: var(--tg-text); border-radius: 50%; }
+  .gp-turn.prev { left: calc(((100vw - var(--gp-book-w)) / 2 - var(--gp-rim) - 48px) / 2); }
+  .gp-turn.next { right: calc(((100vw - var(--gp-book-w)) / 2 - var(--gp-rim) - 48px) / 2); }
   .gp-turn:hover:not(:disabled) svg { translate: 0 0; scale: 1.12; }
   .gp-turn:disabled { opacity: .25; cursor: default; }
   .gp-turn svg { transition: scale .2s var(--tg-ease); }
   .gp-dots { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; display: flex; }
   .gp-dots button { position: relative; width: 44px; height: 44px; margin: 0; display: grid; place-items: center; border-radius: 50%; }
   .gp-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); transition: width .2s var(--tg-ease), height .2s var(--tg-ease); }
-  .gp-dots button[aria-current="true"]::before { width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--tg-bg), 0 0 0 4px var(--tg-text); }
+  .gp-dots button[aria-current="true"]::before { width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--gp-desk), 0 0 0 4px var(--tg-text); }
   .gp-dots button::after { content: attr(data-name); position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; padding: 4px 10px; border-radius: var(--tg-radius-pill); background: var(--tg-text); color: var(--gp-on-ink); font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
   .gp-dots button:hover::after, .gp-dots button:focus-visible::after { opacity: 1; }
   .gp-dots .gp-count { position: absolute; top: 2px; left: calc(50% + 3px); min-width: 18px; height: 18px; padding: 0 4px; font-size: 13px; border-radius: 9px; }
@@ -358,41 +383,73 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-dots-now b { color: var(--tg-text); font-variant-numeric: tabular-nums; }
   .gp-book-hint { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; margin: 0; font-size: 13px; line-height: 1; color: var(--tg-text-muted); white-space: nowrap; }
 
-  /* 장 넘김: 넘어가는 장 .gp-leaf(앞면·뒷면은 면 바탕과 안쪽 여백이 실제 면과 같다) */
-  .gp-deck { perspective: 2400px; }
+  /* 장 넘김: 넘어가는 장 .gp-leaf = 제본선부터 이어 붙인 세로 띠 .gp-strip(띠마다 앞면·뒷면 복제와 그늘) */
+  .gp-deck { perspective: 1700px; }
   .gp-deck.is-turning { overflow: visible; }
   .gp-sec.is-turning-out { visibility: visible; }
-  .gp-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; transform-style: preserve-3d; pointer-events: none; }
-  .gp-leaf.dir-fwd { left: 50%; transform-origin: left center; }
-  .gp-leaf.dir-back { left: 0; transform-origin: right center; }
-  .gp-face { position: absolute; inset: 0; overflow: hidden; background: var(--tg-surface); backface-visibility: hidden; }
+  .gp-flips { position: absolute; inset: 0; z-index: 1; transform-style: preserve-3d; pointer-events: none; }
+  .gp-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; pointer-events: none; }
+  .gp-leaf.dir-fwd { left: 50%; }
+  .gp-leaf.dir-back { left: 0; }
+  .gp-strip { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; will-change: transform; }
+  .dir-fwd .gp-strip { left: 0; transform-origin: left center; }
+  .dir-fwd .gp-strip .gp-strip { left: 100%; }
+  .dir-back .gp-strip { right: 0; transform-origin: right center; }
+  .dir-back .gp-strip .gp-strip { right: 100%; }
+  .gp-face { position: absolute; inset: 0 -.75px; overflow: hidden; background: var(--tg-surface); backface-visibility: hidden; }
   .gp-face.f-back { transform: rotateY(180deg); }
-  .gp-face .gp-sec { position: absolute; inset: 0 auto 0 0; width: 200%; visibility: visible; clip-path: none; }
-  .gp-face.show-r .gp-sec { left: -100%; }
-  .gp-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .dir-fwd .gp-shade { background: linear-gradient(to left, rgba(0,0,0,0), rgba(0,0,0,.18)); }
-  .dir-back .gp-shade { background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.18)); }
+  .gp-face .gp-sec { position: absolute; top: 0; bottom: 0; visibility: visible; }
+  .gp-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgb(var(--gp-desk-ink) / 1); }
   .gp-floor { position: absolute; top: 0; bottom: 0; z-index: 0; opacity: 0; pointer-events: none; }
-  .gp-floor.dir-fwd { left: 50%; right: 0; background: linear-gradient(to right, rgba(0,0,0,.24), rgba(0,0,0,0) 70%); }
-  .gp-floor.dir-back { left: 0; right: 50%; background: linear-gradient(to left, rgba(0,0,0,.24), rgba(0,0,0,0) 70%); }
+  .gp-floor.f-under.dir-fwd, .gp-floor.f-land.dir-back { left: 50%; right: 0; background: linear-gradient(to right, rgb(var(--gp-desk-ink) / .3), rgb(var(--gp-desk-ink) / .08) 45%, transparent 85%); }
+  .gp-floor.f-under.dir-back, .gp-floor.f-land.dir-fwd { left: 0; right: 50%; background: linear-gradient(to left, rgb(var(--gp-desk-ink) / .3), rgb(var(--gp-desk-ink) / .08) 45%, transparent 85%); }
+  .gp-cast { pointer-events: none; }
+  .gp-cast i { position: absolute; top: 2%; bottom: -1%; width: 50%; border-radius: 8px; background: rgb(var(--gp-desk-ink) / .55); filter: blur(14px); opacity: 0; }
+  .gp-cast.dir-fwd i { left: 50%; transform-origin: left center; }
+  .gp-cast.dir-back i { right: 50%; transform-origin: right center; }
 
-  /* 표지: 닫힌 책이 가운데에 있다가 제본선을 축으로 펼쳐진다 */
-  .gp-deck.gp-covering { background: transparent; box-shadow: none !important; }
-  .gp-deck.gp-covering .gp-track, .gp-deck.gp-covering .gp-gutter { visibility: hidden; }
-  .gp-cover { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; z-index: 5; transform-style: preserve-3d; transform: translateX(-50%); }
-  .gp-cover-book { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: left center; }
-  .gp-cover-face { position: absolute; inset: 0; border-radius: 6px; backface-visibility: hidden; box-shadow: 0 24px 48px -28px rgba(0,0,0,.45), 0 2px 0 var(--tg-line), 0 4px 0 var(--tg-surface-2), 0 5px 0 var(--tg-line); }
-  .gp-cover-face.c-front { background: var(--tg-text); color: var(--gp-on-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
-  .gp-cover-face.c-front::before { content: ""; position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--gp-on-ink) 40%, transparent); border-radius: 4px; pointer-events: none; }
-  .gp-cover-face.c-back { background: var(--tg-surface); transform: rotateY(180deg); }
-  .gp-cover-sprout { width: 72px; height: 72px; fill: none; stroke: var(--gp-mark-yellow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  /* 하드커버 한 장(표지·뒤표지): 제본선을 축으로 돈다. 종이 면은 테두리만큼 안쪽에 놓인다. */
+  .gp-cover, .gp-end { z-index: 6; perspective: 2400px; pointer-events: none; }
+  .gp-board { position: absolute; top: calc(-1 * var(--gp-rim)); bottom: calc(-1 * var(--gp-rim)); left: 50%; right: calc(-1 * var(--gp-rim)); transform-style: preserve-3d; transform-origin: left center; }
+  .gp-board-a, .gp-board-b { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; background: var(--gp-cover); }
+  .gp-board-a { border-radius: 0 10px 10px 0; box-shadow: inset 0 0 0 1px var(--gp-cover-edge); }
+  /* 닫힌 책의 두께: 표지 아래로 종이 묶음 가장자리와 뒤 판이 살짝 보인다 */
+  .gp-cover .gp-board-a { overflow: visible; box-shadow: inset 0 0 0 1px var(--gp-cover-edge), 1px 2px 0 -1px var(--tg-surface), 2px 3px 0 -1px var(--tg-line), 3px 4px 0 -1px var(--tg-surface), 4px 6px 0 0 var(--gp-cover-edge); }
+  .gp-cover .gp-board-a > .gp-cover-out { border-radius: inherit; overflow: hidden; }
+  /* 덮인 책(뒤표지): 오른쪽 끝이 책등이다. 둥근 책등과 책상 그림자 */
+  .gp-end .gp-board-b { overflow: visible; border-radius: 10px 5px 5px 10px; box-shadow: inset 0 0 0 1px var(--gp-cover-edge), inset -6px 0 8px -4px rgb(0 0 0 / .35), 3px 5px 6px rgb(var(--gp-desk-ink) / .28), 14px 26px 44px -2px rgb(var(--gp-desk-ink) / .3); }
+  .gp-end .gp-board-b > .gp-cover-out { border-radius: inherit; overflow: hidden; }
+  .gp-board-b { border-radius: 10px 0 0 10px; transform: rotateY(180deg); box-shadow: inset 0 0 0 1px var(--gp-cover-edge); }
+  .gp-board .gp-face.b-page { inset: var(--gp-rim) var(--gp-rim) var(--gp-rim) 0; border-radius: 0 3px 3px 0; }
+  .gp-board-b .gp-face.b-page { inset: var(--gp-rim) 0 var(--gp-rim) var(--gp-rim); border-radius: 3px 0 0 3px; }
+  .gp-board .gp-shade { z-index: 2; border-radius: inherit; background: rgb(0 0 0 / 1); }
+  /* 표지 바깥: 숲색 천 위에 형광 노랑 새싹, 안쪽 테두리 선, 제본선 쪽 홈 */
+  .gp-cover-out { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; color: var(--gp-cover-ink);
+    background: linear-gradient(to right, rgb(0 0 0 / .28), rgb(0 0 0 / .05) 14px, transparent 26px, rgb(255 255 255 / .05) 30px, transparent 40px), var(--gp-cover); }
+  .gp-cover-out.is-back { background: linear-gradient(to left, rgb(0 0 0 / .28), rgb(0 0 0 / .05) 14px, transparent 26px, rgb(255 255 255 / .05) 30px, transparent 40px), var(--gp-cover); }
+  .gp-cover-out::before { content: ""; position: absolute; inset: 22px 22px 22px 36px; border: 1px solid color-mix(in srgb, var(--gp-mark-yellow) 45%, transparent); border-radius: 4px; pointer-events: none; }
+  .gp-cover-out.is-back::before { inset: 22px 36px 22px 22px; }
+  .gp-cover-sprout { width: 76px; height: 76px; fill: none; stroke: var(--gp-mark-yellow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .gp-cover-title { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; }
   .gp-cover-kind { margin: 0; font-size: 20px; font-weight: 800; }
-  .gp-cover-name { position: absolute; left: 24px; right: 24px; bottom: 40px; margin: 0; font-size: 14px; color: color-mix(in srgb, var(--gp-on-ink) 75%, transparent); }
+  .gp-cover-name { position: absolute; left: 40px; right: 24px; bottom: 44px; margin: 0; font-size: 14px; color: color-mix(in srgb, var(--gp-cover-ink) 80%, transparent); }
+  .is-back .gp-cover-sprout { width: 44px; height: 44px; }
+  .is-back .gp-cover-title { font-size: 22px; }
+  .is-back .gp-cover-name { left: 24px; right: 40px; }
+  /* 표지가 열리는 동안: 펼친 책의 왼쪽 반은 아직 없고(표지가 내려앉으며 덮는다), 화살표·점은 다 열린 뒤 나타난다 */
+  .gp-opening .gp-deck { clip-path: inset(-120px -120px -120px 50%); }
+  .gp-opening .gp-book-nav { opacity: 0; transition: none; }
+  /* 뒤표지: 오른쪽 면이 뒤표지와 함께 왼쪽으로 덮이고, 오른쪽 책상에 끝 인사와 버튼이 놓인다 */
+  .gp-closed .gp-deck { clip-path: inset(-120px 50% -120px -120px); }
+  .gp-end-text { position: absolute; top: 50%; left: calc(50% + 56px); right: 0; translate: 0 -50%; pointer-events: auto; }
+  .gp-end-text h3 { margin: 0 0 12px; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -.04em; }
+  .gp-end-text h3:focus { outline: none; }
+  .gp-end-lede { margin: 0 0 24px; max-width: 30ch; color: var(--tg-text-muted); }
+  .gp-end-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 }
-/* 좁은 PC(960~1100px): 화살표 자리와 면 안쪽 여백을 줄여 한 면의 글 폭이 360px 아래로 내려가지 않게 */
+/* 좁은 PC(960~1100px): 면 안쪽 여백을 줄여 한 면의 글 폭이 360px 아래로 내려가지 않게 */
 @media (min-width: 960px) and (max-width: 1100px) {
-  :root { --gp-gut: 56px; --gp-side: 28px; --gp-bind: 36px; }
+  :root { --gp-side: 22px; --gp-bind: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

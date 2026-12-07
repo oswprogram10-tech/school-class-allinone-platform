@@ -662,7 +662,9 @@ test('menu moves: a #hash address, the arrows, the dots and the left/right keys 
     await expectAt('#records', '주간 기록');
     await dot(page, 'me').click();
     await expectAt('#me', '내 정보');
-    assert.equal(await page.locator('.gp-turn.next').isDisabled(), true);
+    // PC 펼친 책: 마지막 장 다음은 뒤표지(책 덮기)
+    assert.equal(await page.locator('.gp-turn.next').isDisabled(), false);
+    assert.equal(await page.locator('.gp-turn.next').getAttribute('aria-label'), '다음 장: 뒤표지(책 덮기)');
     await dot(page, 'home').click();
     await expectAt('#home', '홈');
     assert.equal(await page.locator('.gp-turn.prev').isDisabled(), true);
