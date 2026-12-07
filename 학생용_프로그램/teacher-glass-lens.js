@@ -2,7 +2,8 @@
 /*
  * Teacher glass lens (docs/design/liquid-glass-reference-analysis-2026-12-07.md B2).
  *
- * On Chromium only, the floating toolkit button bends the page behind it like a small convex lens, with a faint
+ * On Chromium only, the floating toolkit button (and, while held, the switch and slider thumbs of
+ * teacher-controls.js through attach/detach) bends the page behind it like a small convex lens, with a faint
  * red/blue fringe at the rim. Only parts that float over page content get it: the menu lens sits behind the menu
  * labels (nothing to bend there), and putting it above them fringed and softened the labels, so it stays as it is.
  *
@@ -71,6 +72,7 @@
   let svg = null, defs = null, serial = 0, ro = null, timer = 0, observer = null, query = null;
   const filters = new Map();   // "w×h×r" → filter id (oldest first)
   const applied = new Map();   // element → key it was given
+  const pinned = new Set();    // parts lensed only while held (attach/detach), kept by scan()
 
   function ensureSvg() {
     if (svg && svg.isConnected) return;
@@ -150,6 +152,7 @@
   function scan() {
     if (document.hidden) return;
     const seen = new Set(document.querySelectorAll(SELECTOR));
+    pinned.forEach(node => { if (node.isConnected) seen.add(node); else pinned.delete(node); });
     for (const node of [...applied.keys()]) if (!seen.has(node)) { release(node); ro?.unobserve(node); }
     seen.forEach(node => { if (!applied.has(node)) { ro?.observe(node); apply(node); } });
   }
@@ -174,18 +177,38 @@
     return true;
   }
 
+  /**
+   * Lens one more part for as long as it is held (teacher-controls.js: the lifted switch and slider thumbs).
+   * Same rules as the toolkit button: Chromium only, and only while the stylesheet gives it a backdrop-filter.
+   */
+  function attach(node) {
+    if (!ro || !node) return false;
+    pinned.add(node);
+    ro.observe(node);
+    apply(node);
+    return applied.has(node);
+  }
+
+  function detach(node) {
+    if (!node) return;
+    pinned.delete(node);
+    release(node);
+    ro?.unobserve(node);
+  }
+
   function stop() {
     clearInterval(timer);
     observer?.disconnect();
     ro?.disconnect();
     query?.removeEventListener?.('change', refreshAll);
     [...applied.keys()].forEach(release);
+    pinned.clear();
     svg?.remove();
     svg = defs = ro = observer = query = null;
     filters.clear();
   }
 
-  window.TeacherGlassLens = { displacement, chromium, start, stop, refresh: refreshAll, get active() { return applied.size; } };
+  window.TeacherGlassLens = { displacement, chromium, start, stop, attach, detach, refresh: refreshAll, get active() { return applied.size; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
