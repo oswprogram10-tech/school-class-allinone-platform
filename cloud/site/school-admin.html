@@ -11,196 +11,114 @@
 <link rel="stylesheet" href="/school-admin.css">
 <link rel="stylesheet" href="/학생용_프로그램/app-dialog.css">
 </head>
-<body>
+<body class="sa-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-<header class="topbar">
-  <a class="brand" href="/">생각쑥쑥</a>
-  <div class="topbar-actions">
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">어두운 화면</button>
-    <a class="secondary topbar-link" href="/apps.html">앱 목록</a>
-    <span class="school-label" id="school-label" hidden></span>
-    <button class="secondary" type="button" id="logout-button" hidden>로그아웃</button>
-  </div>
-</header>
+<div class="sa-desk">
+<div class="sa-window" id="sa-window">
 
-<main id="main" class="shell">
-  <section class="panel login-panel" id="login-panel" aria-labelledby="login-title">
-    <p class="eyebrow">학교 관리자</p>
-    <h1 id="login-title">학교 학습 현황</h1>
-    <p class="login-copy">학교 단위로 승인된 관리자 계정만 이용할 수 있습니다. 학급 명단과 좌석은 읽기 전용이며 개별 답안·학습 기록은 표시하지 않습니다.</p>
-    <form id="login-form" class="form-stack" novalidate>
-      <label for="login-email">이메일
-        <input id="login-email" name="login" type="email" autocomplete="username" required maxlength="254">
-      </label>
-      <label for="login-password">비밀번호
-        <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200">
-      </label>
-      <button class="primary" type="submit">로그인</button>
-      <p class="status" id="login-status" role="status" aria-live="polite"></p>
-      <p class="form-help">학교 관리자 계정은 학교 이용 신청이 승인되면 발급합니다. 아직 학교가 등록되지 않았다면 <a href="/school-apply.html">학교 이용 신청</a>을 해 주세요.</p>
-    </form>
-  </section>
-
-  <section id="dashboard" hidden aria-labelledby="dashboard-title">
-    <div class="page-heading">
-      <div>
-        <p class="eyebrow">학교 현황</p>
-        <h1 id="dashboard-title">학교 학습 현황</h1>
-        <p class="heading-meta" id="period-meta"></p>
-      </div>
-      <div class="period-control">
-        <label for="period-select">집계 기간</label>
-        <select id="period-select">
-          <option value="7">최근 7일</option>
-          <option value="28" selected>최근 28일</option>
-          <option value="90">최근 90일</option>
-        </select>
-        <button class="secondary" type="button" id="refresh-button">새로고침</button>
-      </div>
+  <!-- 창 머리줄: 레퍼런스 도판 창의 경로줄. 앱 목록은 메뉴(휴대폰)와 도판 아래(노트북 이상)로 옮겼다. -->
+  <header class="sa-bar">
+    <div class="sa-bar-id">
+      <a class="sa-brand" href="/">생각쑥쑥</a>
+      <span class="sa-bar-school" id="bar-school" hidden></span>
     </div>
+    <nav class="sa-crumb" id="crumb" aria-label="현재 위치" hidden>
+      <span id="crumb-school"></span><span class="sa-crumb-sep" aria-hidden="true">/</span><span id="crumb-trail"></span>
+    </nav>
+    <span class="sa-bar-count" id="bar-count" hidden></span>
+    <button class="sa-btn sa-menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="bar-actions" hidden>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 5h12M3 9h12M3 13h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>메뉴
+    </button>
+    <div class="sa-bar-actions" id="bar-actions">
+      <button id="theme-toggle" class="sa-btn theme-toggle" type="button" aria-pressed="false">어두운 화면</button>
+      <a class="sa-btn sa-menu-only" href="/apps.html" id="menu-apps-link" hidden>앱 목록</a>
+      <button class="sa-btn" type="button" id="logout-button" hidden>로그아웃</button>
+    </div>
+  </header>
 
-    <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
-    <p class="warning-note" id="completeness-note" role="status" aria-live="polite" hidden></p>
+  <div class="sa-maintenance" id="maintenance-banner" role="status" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2 L19 18 L1 18 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8 L10 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="15" r="1.1" fill="currentColor"/></svg>
+    <p><strong>지금은 점검 중입니다.</strong> <span id="maintenance-text">교사 가입 승인·반려는 할 수 있고, 교사 비활성화와 외부 사이트 승인은 점검이 끝난 뒤에 할 수 있습니다.</span></p>
+  </div>
 
-    <section class="panel overview-panel" aria-labelledby="overview-title">
-      <h2 id="overview-title" class="visually-hidden">학교 요약과 학급별 현황</h2>
-      <div class="metric-grid" id="metric-grid" aria-label="학교 전체 요약 지표"></div>
+  <div class="sa-body" id="sa-body">
 
-      <div class="overview-block">
-        <div class="section-heading">
-          <div>
-            <h3 id="class-title">학급별 현황</h3>
-            <p>학급을 고르면 학생 명단과 좌석 배치를 볼 수 있습니다. 명단과 좌석은 담임 교사만 고칠 수 있습니다.</p>
+    <!-- 도판: 화면 전체의 이동 메뉴. 목록(ul role="tree")이 기준이고 줄기·잎 그림은 뒤에 그리는 장식이다. -->
+    <nav class="sa-plate" id="plate" aria-labelledby="plate-title" hidden>
+      <div class="sa-plate-head">
+        <h2 class="sa-fig" id="plate-title"><span class="eyebrow" id="fig-no">그림 1</span> <span class="sa-fig-name" id="fig-name">할 일</span></h2>
+        <button class="sa-plate-toggle" type="button" id="plate-toggle" aria-expanded="true" aria-controls="plate-stage">
+          <span id="plate-toggle-text">가지 접기</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 9 L7 5 L11 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sa-stage" id="plate-stage">
+        <svg class="sa-art" id="plate-art" aria-hidden="true" focusable="false"></svg>
+        <ul class="sa-tree" id="plate-tree" role="tree" aria-label="학교 관리자 메뉴"></ul>
+        <span class="sa-plate-root" id="plate-root" aria-hidden="true"></span>
+      </div>
+      <p class="sa-plate-foot"><a href="/apps.html">앱 목록</a></p>
+    </nav>
+
+    <main id="main" class="sa-main" tabindex="-1">
+
+      <section class="sa-login" id="login-panel" aria-labelledby="login-title">
+        <div class="sa-login-art" aria-hidden="true">
+          <svg viewBox="0 0 200 220" width="200" height="220" focusable="false">
+            <path class="sa-ground" d="M18 206 C 70 200, 130 202, 182 208" fill="none"/>
+            <path class="sa-stem-line" d="M100 206 C 96 170, 106 140, 100 96" fill="none"/>
+            <g transform="translate(100 132) rotate(-150)"><path class="sa-leaf-shape" d="M0 0 C 10 -13, 30 -14, 42 0 C 30 14, 10 13, 0 0 Z"/><path class="sa-leaf-vein" d="M3 0 L 38 0"/></g>
+            <g transform="translate(101 112) rotate(-35)"><path class="sa-leaf-shape" d="M0 0 C 10 -13, 30 -14, 42 0 C 30 14, 10 13, 0 0 Z"/><path class="sa-leaf-vein" d="M3 0 L 38 0"/></g>
+            <g transform="translate(100 90)"><path class="sa-bud-cup" d="M-8 7 C -4 2, -2 2, 0 5 C 2 2, 4 2, 8 7"/><ellipse class="sa-bud-shape" cx="0" cy="-4" rx="9" ry="12"/></g>
+          </svg>
+        </div>
+        <div class="sa-login-body">
+          <p class="eyebrow">그림 1 · 학교 관리자</p>
+          <h1 id="login-title">학교 학습 현황</h1>
+          <p class="sa-lead">학교 단위로 승인된 관리자 계정만 이용할 수 있습니다. 학급 명단과 좌석은 읽기 전용이며 개별 답안·학습 기록은 표시하지 않습니다.</p>
+          <div class="sa-alert" id="login-status" role="status" aria-live="polite" hidden></div>
+          <form id="login-form" class="sa-form" novalidate>
+            <label class="sa-field" for="login-email"><span>이메일</span>
+              <input id="login-email" name="login" type="email" autocomplete="username" required maxlength="254">
+            </label>
+            <label class="sa-field" for="login-password"><span>비밀번호</span>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+            </label>
+            <button class="sa-btn is-primary sa-btn-wide" type="submit" id="login-submit">로그인</button>
+          </form>
+          <div class="sa-login-apply">
+            <p>학교 관리자 계정은 학교 이용 신청이 승인되면 발급합니다. 아직 학교가 등록되지 않았다면 먼저 신청해 주세요.</p>
+            <a class="sa-btn sa-btn-wide" href="/school-apply.html">학교 이용 신청</a>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <caption>학급별 학생 수·게시 과제·게임 활동 기록</caption>
-            <thead>
-              <tr>
-                <th scope="col">학급</th>
-                <th scope="col">학생 수</th>
-                <th scope="col">게시 과제</th>
-                <th scope="col">게임 활동 기록</th>
-                <th scope="col">명단·좌석</th>
-              </tr>
-            </thead>
-            <tbody id="class-table-body"></tbody>
-          </table>
-        </div>
-        <p class="empty-state" id="class-empty" hidden>활성 학급이 없습니다.</p>
+      </section>
+
+      <div class="sa-panels" id="dashboard" hidden>
+        <section class="sa-panel" id="panel-todo" data-branch="todo" aria-labelledby="todo-title" hidden></section>
+        <section class="sa-panel" id="panel-sites" data-branch="sites" aria-labelledby="sites-title" hidden></section>
+        <section class="sa-panel" id="panel-teachers" data-branch="teachers" aria-labelledby="teachers-title" hidden></section>
+        <section class="sa-panel" id="panel-classes" data-branch="classes" aria-labelledby="classes-title" hidden></section>
+        <section class="sa-panel" id="panel-stats" data-branch="stats" aria-labelledby="stats-title" hidden></section>
       </div>
+    </main>
+  </div>
 
-      <div class="overview-block">
-        <div class="section-heading">
-          <div>
-            <h3 id="trend-title">주별 게시 과제</h3>
-            <p>과제를 게시한 날을 기준으로 7일씩 묶었습니다.</p>
-          </div>
-        </div>
-        <figure class="trend-figure">
-          <figcaption id="trend-caption" class="visually-hidden">7일 구간별 게시 과제 수 막대 그래프</figcaption>
-          <div class="trend-chart" id="trend-chart" role="img" aria-labelledby="trend-caption trend-summary"></div>
-          <p class="trend-summary" id="trend-summary"></p>
-        </figure>
-        <div class="table-wrap">
-          <table>
-            <caption>7일 구간별 게시 과제</caption>
-            <thead>
-              <tr><th scope="col">구간</th><th scope="col">게시 과제</th></tr>
-            </thead>
-            <tbody id="trend-table-body"></tbody>
-          </table>
-        </div>
-      </div>
+  <footer class="sa-foot">
+    <span id="foot-counts"></span>
+    <span>개별 답안과 학습 기록은 보여 주지 않습니다.</span>
+  </footer>
+</div>
+</div>
 
-      <p class="disclaimer" id="disclaimer"></p>
-    </section>
-
-    <section class="panel class-detail-panel" id="class-detail" hidden aria-labelledby="class-detail-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="class-detail-title">학급 명단과 좌석</h2>
-          <p id="class-detail-meta"></p>
-        </div>
-        <button class="secondary" type="button" id="class-detail-close">닫기</button>
-      </div>
-      <p class="status" id="class-detail-status" role="status" aria-live="polite"></p>
-      <p class="privacy-note">읽기 전용입니다. 열람 기록이 남습니다. 학생 명단과 좌석은 학교 업무에만 사용해 주세요.</p>
-      <div class="class-detail-grid">
-        <div>
-          <h3>학생 명단</h3>
-          <div class="table-wrap">
-            <table>
-              <caption>번호와 이름</caption>
-              <thead><tr><th scope="col">번호</th><th scope="col">이름</th></tr></thead>
-              <tbody id="roster-body"></tbody>
-            </table>
-          </div>
-        </div>
-        <div>
-          <h3>좌석 배치</h3>
-          <p class="empty-state" id="seating-empty" hidden>담임 교사가 저장한 좌석 배치가 없습니다.</p>
-          <div class="seat-grid" id="seat-grid" role="grid" aria-label="좌석 배치(교탁 쪽이 위)"></div>
-          <ul class="seat-groups" id="seat-groups"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel teacher-panel" aria-labelledby="teacher-request-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="teacher-request-title">교사 가입 신청</h2>
-          <p>학교 초대 코드로 가입을 신청한 교사를 승인하거나 반려합니다. 승인한 교사는 정해진 기간 안에 비밀번호를 정해 가입을 마칩니다.</p>
-        </div>
-        <div class="period-control">
-          <label for="teacher-request-status">상태</label>
-          <select id="teacher-request-status">
-            <option value="pending" selected>승인 대기</option>
-            <option value="approved">승인됨(가입 전)</option>
-            <option value="completed">가입 완료</option>
-            <option value="rejected">반려됨</option>
-            <option value="revoked">승인 취소</option>
-          </select>
-          <button class="secondary" type="button" id="teacher-request-refresh">새로고침</button>
-        </div>
-      </div>
-      <p class="status" id="teacher-request-status-text" role="status" aria-live="polite"></p>
-      <div id="teacher-request-list"></div>
-    </section>
-
-    <section class="panel teacher-panel" aria-labelledby="teacher-list-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="teacher-list-title">교사 목록</h2>
-          <p>비활성화하면 그 교사는 로그인할 수 없고 학교 소속이 끝납니다. 학급·학생·과제 자료는 지우지 않습니다.</p>
-        </div>
-        <button class="secondary" type="button" id="teacher-list-refresh">새로고침</button>
-      </div>
-      <p class="status" id="teacher-list-status" role="status" aria-live="polite"></p>
-      <div id="teacher-list"></div>
-    </section>
-
-    <section class="panel definitions-panel" aria-labelledby="external-host-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="external-host-title">학급 외부 수업 링크 사이트 승인</h2>
-          <p>교사가 요청한 사이트의 호스트를 검토합니다. 승인은 이 학교의 모든 학급에 적용되며, 승인만으로 학급 링크가 자동 게시되지는 않습니다.</p>
-        </div>
-        <button class="secondary" type="button" id="external-host-refresh">새로고침</button>
-      </div>
-      <p class="status" id="external-host-status" role="status" aria-live="polite"></p>
-      <p class="privacy-note">승인은 입력한 호스트와 정확히 일치하는 주소에만 적용됩니다. 와일드카드·하위 주소·부분 일치는 허용하지 않습니다. 생각쑥쑥은 사이트 내용을 불러오거나 검사하지 않습니다.</p>
-      <div id="external-host-pending"></div>
-      <div id="external-host-active"></div>
-    </section>
-
-  </section>
-</main>
-
-<footer>
-  <p>생각쑥쑥 학교 학습 현황 · 개별 답안과 학습 기록은 제공하지 않습니다.</p>
-</footer>
+<!-- 처리 결과 알림 띠: 목록을 다시 불러와도 지워지지 않는다. -->
+<div class="sa-toast" id="toast" hidden>
+  <svg class="sa-toast-ok" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="sa-toast-error" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 5 L9 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="13" r="1.1" fill="currentColor"/></svg>
+  <p id="toast-text"></p>
+  <button class="sa-btn" type="button" id="toast-close">닫기</button>
+</div>
+<div class="visually-hidden" id="toast-live" role="status" aria-live="polite"></div>
+<div class="visually-hidden" id="toast-alert" role="alert"></div>
 
 <script src="/학생용_프로그램/app-dialog.js" defer></script>
 <script src="/school-admin.js" defer></script>

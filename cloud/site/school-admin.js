@@ -1,7 +1,13 @@
-/* School administrator dashboard (B05).
- * Renders school and class counts from /api/essay/school-admin/*, and a
- * read-only roster and seating plan for one class on request. No answers or
- * individual learning records are requested or shown.
+/* School administrator pages (B05), redesigned 2026-12-07 as a "school plant plate".
+ *
+ * The left plate is the whole navigation menu: a real WAI-ARIA tree (ul role="tree")
+ * is the source of truth for keyboard and screen readers; the stem, twigs and leaves
+ * are an aria-hidden SVG drawn behind it. Only the APG Tree View keyboard rules are
+ * followed (no APG example code is copied). No new dependency: the branches are few,
+ * so hand-written cubic Bezier curves place them.
+ *
+ * Data comes from /api/essay/school-admin/* only. Counts, a read-only roster and the
+ * seating plan are shown; answers and individual learning records are never requested.
  */
 (function () {
   "use strict";
@@ -17,34 +23,100 @@
     teacherDecision: "/api/essay/school-admin/teacher-requests/decision",
     teachers: "/api/essay/school-admin/teachers",
     teacherDeactivate: "/api/essay/school-admin/teachers/deactivate",
-    teacherReactivate: "/api/essay/school-admin/teachers/reactivate"
+    teacherReactivate: "/api/essay/school-admin/teachers/reactivate",
+    status: "/api/cloud/status"
   };
 
-  var METRIC_LABELS = {
-    active_classes: "활성 학급",
-    active_teachers: "활성 교사",
-    active_students: "활성 학생",
-    assignments_published: "게시 과제",
-    game_events: "게임 활동 기록"
-  };
+  var METRICS = [
+    { key: "active_classes", label: "운영 중인 학급" },
+    { key: "active_teachers", label: "로그인할 수 있는 교사" },
+    { key: "active_students", label: "등록된 학생" },
+    { key: "assignments_published", label: "게시한 과제" },
+    { key: "game_events", label: "게임 활동 기록" }
+  ];
 
-  var CLASS_COLUMNS = ["student_count", "assignments_published", "game_events"];
+  var REQUEST_STATUSES = [
+    { id: "pending", label: "대기" },
+    { id: "approved", label: "승인됨" },
+    { id: "completed", label: "가입 완료" },
+    { id: "rejected", label: "반려" },
+    { id: "revoked", label: "승인 취소" }
+  ];
+
+  var WITHHELD = "집계를 끝까지 하지 못해 값을 표시하지 않습니다.";
+  var MAINTENANCE_BLOCKED = "점검 중에는 할 수 없습니다.";
+
+  /* Plate geometry, in a 520 x 620 drawing. Branch order is the figure order. */
+  var STEM = [
+    [120, 600, 150, 500, 150, 430, 220, 360],
+    [220, 360, 290, 290, 330, 250, 350, 170],
+    [350, 170, 365, 110, 380, 70, 420, 40]
+  ];
+  var BRANCHES = [
+    { id: "todo", name: "할 일", fig: 1, icon: "bud", seg: 2, t: 0.15, twig: [-54, -24], side: "l",
+      dir: [-0.6, -0.8], step: 54, kidSide: "l", kidIcon: "bud" },
+    { id: "sites", name: "외부 사이트", fig: 2, icon: "tendril", seg: 0, t: 0.75, twig: [60, 10], side: "r" },
+    { id: "teachers", name: "교사", fig: 3, icon: "leaf", seg: 1, t: 0.12, twig: [56, -2], side: "r",
+      dir: [0.45, -0.89], step: 42, kidSide: "r", kidIcon: "leaf" },
+    { id: "classes", name: "학급", fig: 4, icon: "bud", seg: 1, t: 0.3, twig: [-62, 12], side: "l",
+      dir: [-0.36, -0.93], step: 44, kidSide: "l", kidIcon: "round" },
+    { id: "stats", name: "학교 현황", fig: 5, icon: "fruit", seg: 0, t: 0.35, twig: [62, 6], side: "r" }
+  ];
+  /* How far a label sits from its icon, so leaves pointing at the label do not run under it. */
+  var LABEL_GAP = { leaf: 38, "leaf-muted": 38, round: 30, tendril: 28, bud: 16, "bud-open": 16, fruit: 18 };
+  var MAX_TEACHER_LEAVES = 4;
 
   var state = {
+    profile: null,
     period: 28,
-    loading: false
+    branch: null,
+    classId: null,
+    classTab: "seats",
+    expanded: null,
+    plateOpen: true,
+    maintenance: false,
+    requestStatus: "pending",
+    rejecting: {},
+    data: { dashboard: null, requests: null, pendingRequests: null, teachers: null, hosts: null, classDetail: null },
+    errors: {},
+    loading: {}
   };
+  var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: true };
+  var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var toastTimer = null;
+  var lastDrawnExpanded = null;
 
   function $(id) {
     return document.getElementById(id);
   }
 
-  function setStatus(element, message, kind) {
-    if (!element) return;
-    element.textContent = message || "";
-    element.classList.toggle("is-error", kind === "error");
-    element.classList.toggle("is-ok", kind === "ok");
+  /* Small element builder: text always goes through textContent. */
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (name) {
+      var value = attrs[name];
+      if (value === null || value === undefined || value === false) return;
+      if (name === "text") node.textContent = value;
+      else if (name === "className") node.className = value;
+      else if (name === "on") Object.keys(value).forEach(function (type) { node.addEventListener(type, value[type]); });
+      else if (name === "hidden") node.hidden = !!value;
+      else if (name === "disabled") node.disabled = !!value;
+      else node.setAttribute(name, value === true ? "" : String(value));
+    });
+    (children || []).forEach(function (child) {
+      if (child === null || child === undefined || child === false) return;
+      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    });
+    return node;
   }
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (name) { node.setAttribute(name, String(attrs[name])); });
+    return node;
+  }
+
+  /* ------------------------------------------------------------------ requests */
 
   async function request(url, options) {
     var response = await fetch(url, Object.assign({
@@ -58,388 +130,13 @@
       payload = null;
     }
     if (!response.ok) {
-      var message = payload && payload.error ? payload.error : "요청을 처리하지 못했습니다.";
+      var message = payload && payload.error ? payload.error : "요청을 처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
       var failure = new Error(message);
       failure.status = response.status;
       failure.code = payload && payload.code;
       throw failure;
     }
     return payload;
-  }
-
-  function showLogin() {
-    $("login-panel").hidden = false;
-    $("dashboard").hidden = true;
-    $("class-detail").hidden = true;
-    $("roster-body").textContent = "";
-    $("seat-grid").textContent = "";
-    $("seat-groups").textContent = "";
-    $("teacher-request-list").textContent = "";
-    $("teacher-list").textContent = "";
-    $("logout-button").hidden = true;
-    $("school-label").hidden = true;
-    $("school-label").textContent = "";
-  }
-
-  function showDashboard(profile) {
-    $("login-panel").hidden = true;
-    $("dashboard").hidden = false;
-    $("logout-button").hidden = false;
-    if (profile && profile.school_name) {
-      $("school-label").textContent = profile.school_name;
-      $("school-label").hidden = false;
-    }
-  }
-
-  function formatNumber(value) {
-    if (typeof value !== "number" || !isFinite(value)) return null;
-    return value.toLocaleString("ko-KR");
-  }
-
-  function monthDay(value) {
-    var date = new Date(value);
-    if (isNaN(date.getTime())) return value || "";
-    return (date.getMonth() + 1) + "/" + date.getDate();
-  }
-
-  function withheldCell(td, title) {
-    td.textContent = "표시 안 함";
-    td.className = "is-suppressed";
-    td.title = title || "집계를 완전히 처리하지 못해 값을 표시하지 않습니다.";
-  }
-
-  function renderMetrics(metrics, definitions) {
-    var grid = $("metric-grid");
-    grid.textContent = "";
-    Object.keys(METRIC_LABELS).forEach(function (key) {
-      var wrapper = document.createElement("dl");
-      wrapper.className = "metric";
-      var term = document.createElement("dt");
-      term.textContent = METRIC_LABELS[key];
-      var detail = document.createElement("dd");
-      var formatted = formatNumber(metrics[key]);
-      if (formatted === null) {
-        detail.textContent = "표시 안 함";
-        detail.className = "is-suppressed";
-        detail.title = "집계를 완전히 처리하지 못해 값을 표시하지 않습니다.";
-      } else {
-        detail.textContent = formatted;
-      }
-      wrapper.appendChild(term);
-      wrapper.appendChild(detail);
-      if (definitions && definitions[key]) {
-        var note = document.createElement("dd");
-        note.className = "metric-note";
-        note.textContent = definitions[key];
-        wrapper.appendChild(note);
-      }
-      grid.appendChild(wrapper);
-    });
-  }
-
-  function renderTrend(trend) {
-    var chart = $("trend-chart");
-    var body = $("trend-table-body");
-    chart.textContent = "";
-    body.textContent = "";
-
-    var max = 1;
-    trend.forEach(function (bucket) {
-      if (typeof bucket.assignments_published === "number") {
-        max = Math.max(max, bucket.assignments_published);
-      }
-    });
-
-    trend.forEach(function (bucket) {
-      var assignments = typeof bucket.assignments_published === "number"
-        ? bucket.assignments_published : null;
-
-      var group = document.createElement("div");
-      group.className = "trend-group";
-      var bars = document.createElement("div");
-      bars.className = "trend-bars";
-      var bar = document.createElement("div");
-      bar.className = "trend-bar assignment" + (assignments ? "" : " is-empty");
-      bar.style.height = assignments
-        ? Math.max(2, Math.round((assignments / max) * 150)) + "px" : "2px";
-      bar.title = assignments === null
-        ? "게시 과제: 집계를 완전히 처리하지 못해 표시하지 않음"
-        : "게시 과제 " + assignments + "개";
-      bars.appendChild(bar);
-      var label = document.createElement("span");
-      label.className = "trend-label";
-      label.textContent = monthDay(bucket.start);
-      group.appendChild(bars);
-      group.appendChild(label);
-      chart.appendChild(group);
-
-      var row = document.createElement("tr");
-      var range = document.createElement("td");
-      range.textContent = monthDay(bucket.start) + " ~ " + monthDay(bucket.end);
-      row.appendChild(range);
-      var published = document.createElement("td");
-      if (assignments === null) withheldCell(published);
-      else published.textContent = String(assignments);
-      row.appendChild(published);
-      body.appendChild(row);
-    });
-
-    var known = trend.every(function (bucket) {
-      return typeof bucket.assignments_published === "number";
-    });
-    var total = trend.reduce(function (sum, bucket) {
-      return sum + (typeof bucket.assignments_published === "number" ? bucket.assignments_published : 0);
-    }, 0);
-    $("trend-summary").textContent = known
-      ? "선택한 기간에 과제 " + total + "개를 게시했습니다."
-      : "선택한 기간의 게시 과제 수는 집계를 완전히 처리하지 못해 표시하지 않습니다.";
-  }
-
-  function className(row) {
-    var parts = [row.grade, row.section].filter(function (part) {
-      return typeof part === "string" && part.trim();
-    });
-    return (row.name || "학급") + (parts.length ? " (" + parts.join(" ") + ")" : "");
-  }
-
-  function renderClasses(classes) {
-    var body = $("class-table-body");
-    var empty = $("class-empty");
-    body.textContent = "";
-    empty.hidden = classes.length > 0;
-    classes.forEach(function (row) {
-      var tr = document.createElement("tr");
-      var name = document.createElement("td");
-      name.textContent = className(row);
-      tr.appendChild(name);
-      CLASS_COLUMNS.forEach(function (key) {
-        var td = document.createElement("td");
-        var formatted = formatNumber(row[key]);
-        if (formatted === null) withheldCell(td);
-        else td.textContent = formatted;
-        tr.appendChild(td);
-      });
-      var actionCell = document.createElement("td");
-      var open = document.createElement("button");
-      open.type = "button";
-      open.className = "secondary small";
-      open.textContent = "보기";
-      open.setAttribute("aria-label", className(row) + " 명단과 좌석 보기");
-      open.addEventListener("click", function () {
-        loadClassDetail(row);
-      });
-      actionCell.appendChild(open);
-      tr.appendChild(actionCell);
-      body.appendChild(tr);
-    });
-  }
-
-  function renderDashboard(data) {
-    var period = data.period || {};
-    $("period-meta").textContent =
-      "최근 " + (period.days || state.period) + "일 · " +
-      monthDay(period.start) + " ~ " + monthDay(period.end) +
-      (data.generated_at ? " · " + new Date(data.generated_at).toLocaleString("ko-KR") + " 기준" : "");
-
-    renderMetrics(data.metrics || {}, data.definitions || {});
-    renderClasses(data.classes || []);
-    renderTrend(data.trend || []);
-
-    var completeness = $("completeness-note");
-    var warnings = Array.isArray(data.warnings) ? data.warnings.filter(Boolean) : [];
-    if (warnings.length) {
-      completeness.textContent = warnings.join(" ");
-      completeness.hidden = false;
-    } else {
-      completeness.textContent = "";
-      completeness.hidden = true;
-    }
-    $("disclaimer").textContent = data.disclaimer ||
-      "게임 이용 기록은 출결·학습 성취·평가 결과가 아닙니다.";
-  }
-
-  function seatLabel(seat) {
-    return (seat.number !== "" && seat.number != null ? seat.number + "번 " : "") + seat.name;
-  }
-
-  function renderClassDetail(data) {
-    var room = data.class || {};
-    var students = Array.isArray(data.students) ? data.students : [];
-    $("class-detail-title").textContent = className(room) + " 명단과 좌석";
-    $("class-detail-meta").textContent = "학생 " + students.length + "명";
-
-    var body = $("roster-body");
-    body.textContent = "";
-    students.forEach(function (student) {
-      var tr = document.createElement("tr");
-      var number = document.createElement("td");
-      number.textContent = student.number !== "" && student.number != null ? String(student.number) : "-";
-      var name = document.createElement("td");
-      name.textContent = student.name;
-      tr.appendChild(number);
-      tr.appendChild(name);
-      body.appendChild(tr);
-    });
-
-    var grid = $("seat-grid");
-    var groups = $("seat-groups");
-    grid.textContent = "";
-    groups.textContent = "";
-    var seating = data.seating;
-    $("seating-empty").hidden = !!seating;
-    grid.hidden = !seating;
-    if (!seating) return;
-
-    var layout = seating.layout || { rows: 0, cols: 0, blocked: [] };
-    var blocked = {};
-    (layout.blocked || []).forEach(function (key) { blocked[key] = true; });
-    var bySeat = {};
-    (seating.seats || []).forEach(function (seat) { bySeat[seat.row + "-" + seat.col] = seat; });
-    grid.style.gridTemplateColumns = "repeat(" + layout.cols + ", minmax(64px, 1fr))";
-    for (var r = 1; r <= layout.rows; r += 1) {
-      for (var c = 1; c <= layout.cols; c += 1) {
-        var key = r + "-" + c;
-        var seatCell = document.createElement("div");
-        seatCell.setAttribute("role", "gridcell");
-        if (blocked[key]) {
-          seatCell.className = "seat is-blocked";
-          seatCell.textContent = "";
-          seatCell.setAttribute("aria-label", r + "행 " + c + "열 빈 자리");
-        } else if (bySeat[key]) {
-          seatCell.className = "seat";
-          seatCell.textContent = seatLabel(bySeat[key]);
-        } else {
-          seatCell.className = "seat is-empty";
-          seatCell.textContent = "-";
-          seatCell.setAttribute("aria-label", r + "행 " + c + "열 배정 없음");
-        }
-        grid.appendChild(seatCell);
-      }
-    }
-    (seating.groups || []).forEach(function (group) {
-      var item = document.createElement("li");
-      var title = document.createElement("strong");
-      title.textContent = group.name || "모둠";
-      item.appendChild(title);
-      item.appendChild(document.createTextNode(" " + (group.members || []).map(seatLabel).join(", ")));
-      groups.appendChild(item);
-    });
-  }
-
-  async function loadClassDetail(row) {
-    var panel = $("class-detail");
-    panel.hidden = false;
-    setStatus($("class-detail-status"), "명단을 불러오는 중입니다.", "");
-    try {
-      var data = await request(ENDPOINTS.classDetail + "?class_id=" + encodeURIComponent(row.id));
-      renderClassDetail(data);
-      setStatus($("class-detail-status"), "", "");
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (error) {
-      setStatus($("class-detail-status"), error.message, "error");
-    }
-  }
-
-  function hostText(value, fallback) {
-    return typeof value === "string" && value ? value : (fallback || "");
-  }
-
-  function hostActionButton(label, kind, host, className) {
-    var action = document.createElement("button");
-    action.type = "button";
-    action.textContent = label;
-    if (className) action.className = className;
-    action.addEventListener("click", function () {
-      handleHostAction(kind, host, action);
-    });
-    return action;
-  }
-
-  function renderHosts(data) {
-    var pending = $("external-host-pending");
-    var active = $("external-host-active");
-    pending.textContent = "";
-    active.textContent = "";
-    var hosts = Array.isArray(data.hosts) ? data.hosts : [];
-    var waiting = hosts.filter(function (host) { return host.status === "pending"; });
-    var approved = hosts.filter(function (host) { return host.status === "active"; });
-
-    var pendingTitle = document.createElement("h3");
-    pendingTitle.textContent = "승인 대기 " + waiting.length + "건";
-    pending.appendChild(pendingTitle);
-    if (!waiting.length) {
-      var pendingEmpty = document.createElement("p");
-      pendingEmpty.className = "empty-state";
-      pendingEmpty.textContent = "승인을 기다리는 요청이 없습니다.";
-      pending.appendChild(pendingEmpty);
-    }
-    waiting.forEach(function (host) {
-      var row = document.createElement("div");
-      row.className = "host-row";
-      var info = document.createElement("div");
-      var name = document.createElement("strong");
-      name.textContent = hostText(host.host, "호스트 확인 필요");
-      var meta = document.createElement("p");
-      meta.className = "host-meta";
-      meta.textContent = "요청: " + hostText(host.requested_by_name, "교사") +
-        (host.requested_at ? " · " + new Date(host.requested_at).toLocaleString("ko-KR") : "");
-      var purpose = document.createElement("p");
-      purpose.className = "host-meta";
-      purpose.textContent = "목적: " + hostText(host.purpose, "입력 없음");
-      info.appendChild(name);
-      info.appendChild(meta);
-      info.appendChild(purpose);
-      row.appendChild(info);
-      var actions = document.createElement("div");
-      actions.className = "host-actions";
-      actions.appendChild(hostActionButton("승인", "approve", host));
-      actions.appendChild(hostActionButton("반려", "reject", host, "secondary"));
-      row.appendChild(actions);
-      pending.appendChild(row);
-    });
-
-    var activeTitle = document.createElement("h3");
-    activeTitle.textContent = "승인된 사이트 " + approved.length + "개";
-    active.appendChild(activeTitle);
-    if (!approved.length) {
-      var activeEmpty = document.createElement("p");
-      activeEmpty.className = "empty-state";
-      activeEmpty.textContent = "승인된 사이트가 없습니다.";
-      active.appendChild(activeEmpty);
-    }
-    approved.forEach(function (host) {
-      var row = document.createElement("div");
-      row.className = "host-row";
-      var info = document.createElement("div");
-      var name = document.createElement("strong");
-      name.textContent = hostText(host.host, "호스트 확인 필요");
-      var meta = document.createElement("p");
-      meta.className = "host-meta";
-      meta.textContent = "승인: " + (host.decided_at ? new Date(host.decided_at).toLocaleString("ko-KR") : "기록 없음") +
-        (host.decision_note ? " · " + host.decision_note : "");
-      info.appendChild(name);
-      info.appendChild(meta);
-      row.appendChild(info);
-      var actions = document.createElement("div");
-      actions.className = "host-actions";
-      actions.appendChild(hostActionButton("사용 중지", "revoke", host));
-      row.appendChild(actions);
-      active.appendChild(row);
-    });
-  }
-
-  var REQUEST_STATUS_LABELS = {
-    pending: "승인 대기",
-    approved: "승인됨(가입 전)",
-    completed: "가입 완료",
-    rejected: "반려됨",
-    revoked: "승인 취소"
-  };
-
-  function shortDate(value) {
-    if (!value) return "";
-    var date = new Date(value);
-    return isNaN(date.getTime()) ? "" : date.toLocaleString("ko-KR");
   }
 
   function postJson(path, payload) {
@@ -450,185 +147,872 @@
     });
   }
 
-  function renderTeacherRequests(data) {
-    var list = $("teacher-request-list");
-    list.textContent = "";
-    var rows = Array.isArray(data.requests) ? data.requests : [];
-    if (!rows.length) {
-      var empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = (REQUEST_STATUS_LABELS[data.status] || "해당") + " 상태의 신청이 없습니다.";
-      list.appendChild(empty);
+  /* ------------------------------------------------------------------ formats */
+
+  function formatNumber(value) {
+    if (typeof value !== "number" || !isFinite(value)) return null;
+    return value.toLocaleString("ko-KR");
+  }
+
+  function clock(date) {
+    var hours = date.getHours();
+    var minutes = date.getMinutes();
+    return (hours < 12 ? "오전 " : "오후 ") + (hours % 12 === 0 ? 12 : hours % 12) + ":" + (minutes < 10 ? "0" : "") + minutes;
+  }
+
+  function dayLabel(date, now) {
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    var diff = Math.round((start - day) / 86400000);
+    if (diff === 0) return "오늘";
+    if (diff === 1) return "어제";
+    var text = (date.getMonth() + 1) + "월 " + date.getDate() + "일";
+    return date.getFullYear() === now.getFullYear() ? text : date.getFullYear() + "년 " + text;
+  }
+
+  /* "오늘 오후 2:35", "어제 오전 9:02", "12월 5일 오후 12:32" — never seconds. */
+  function when(value) {
+    if (!value) return "";
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+    return dayLabel(date, new Date()) + " " + clock(date);
+  }
+
+  /* "12월 5일" (with the year only when it is not this year). */
+  function dateOnly(value) {
+    if (!value) return "";
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+    var now = new Date();
+    var text = (date.getMonth() + 1) + "월 " + date.getDate() + "일";
+    return date.getFullYear() === now.getFullYear() ? text : date.getFullYear() + "년 " + text;
+  }
+
+  function gradeLabel(grade) {
+    var text = typeof grade === "string" ? grade.trim() : (typeof grade === "number" ? String(grade) : "");
+    if (!text) return "학년 정보 없음";
+    return /^[0-9]+$/.test(text) ? text + "학년" : text;
+  }
+
+  function gradeOrder(grade) {
+    var number = parseInt(grade, 10);
+    return isNaN(number) ? 99 : number;
+  }
+
+  function classTitle(room) {
+    var name = typeof room.name === "string" && room.name.trim() ? room.name.trim() : "";
+    if (name) return name;
+    var parts = [];
+    if (room.grade) parts.push(gradeLabel(room.grade));
+    if (room.section) parts.push(/^[0-9]+$/.test(String(room.section)) ? room.section + "반" : String(room.section));
+    return parts.join(" ") || "이름 없는 학급";
+  }
+
+  /* ------------------------------------------------------------------ toast */
+
+  function closeToast() {
+    clearTimeout(toastTimer);
+    $("toast").hidden = true;
+  }
+
+  function toast(message, kind) {
+    var box = $("toast");
+    clearTimeout(toastTimer);
+    $("toast-text").textContent = message;
+    box.classList.toggle("is-error", kind === "error");
+    box.hidden = false;
+    var live = $(kind === "error" ? "toast-alert" : "toast-live");
+    live.textContent = "";
+    window.setTimeout(function () { live.textContent = message; }, 30);
+    if (kind !== "error") toastTimer = window.setTimeout(closeToast, 6000);
+  }
+
+  /* ------------------------------------------------------------------ counts */
+
+  function pendingHosts() {
+    var hosts = state.data.hosts && Array.isArray(state.data.hosts.hosts) ? state.data.hosts.hosts : null;
+    return hosts ? hosts.filter(function (host) { return host.status === "pending"; }) : null;
+  }
+
+  function activeHosts() {
+    var hosts = state.data.hosts && Array.isArray(state.data.hosts.hosts) ? state.data.hosts.hosts : null;
+    return hosts ? hosts.filter(function (host) { return host.status === "active"; }) : null;
+  }
+
+  function pendingRequestCount() {
+    var data = state.data.pendingRequests;
+    if (!data) return null;
+    if (typeof data.pending_count === "number") return data.pending_count;
+    return Array.isArray(data.requests) ? data.requests.length : null;
+  }
+
+  function teacherRows() {
+    return state.data.teachers && Array.isArray(state.data.teachers.teachers) ? state.data.teachers.teachers : null;
+  }
+
+  function classRows() {
+    return state.data.dashboard && Array.isArray(state.data.dashboard.classes) ? state.data.dashboard.classes : null;
+  }
+
+  function todoCount() {
+    var requests = pendingRequestCount();
+    var hosts = pendingHosts();
+    if (requests === null && hosts === null) return null;
+    return (requests || 0) + (hosts ? hosts.length : 0);
+  }
+
+  function studentTotal() {
+    var rows = classRows();
+    if (!rows) return null;
+    return rows.reduce(function (sum, row) { return sum + (typeof row.student_count === "number" ? row.student_count : 0); }, 0);
+  }
+
+  function gradeGroups() {
+    var rows = classRows() || [];
+    var groups = {};
+    rows.forEach(function (row) {
+      var key = gradeLabel(row.grade);
+      if (!groups[key]) groups[key] = { label: key, order: gradeOrder(row.grade), classes: [] };
+      groups[key].classes.push(row);
+    });
+    return Object.keys(groups).map(function (key) { return groups[key]; }).sort(function (a, b) {
+      return a.order - b.order || a.label.localeCompare(b.label, "ko");
+    });
+  }
+
+  function branchCount(id) {
+    var teachers = teacherRows();
+    var classes = classRows();
+    var active = activeHosts();
+    if (id === "todo") {
+      var count = todoCount();
+      return count === null ? null : { text: count + "건", alert: count > 0, spoken: "대기 " + count + "건" };
+    }
+    if (id === "teachers" && teachers) return { text: teachers.length + "명", spoken: teachers.length + "명" };
+    if (id === "classes" && classes) return { text: classes.length + "개", spoken: classes.length + "개" };
+    if (id === "sites" && active) return { text: active.length + "개", spoken: "승인된 사이트 " + active.length + "개" };
+    return null;
+  }
+
+  /* Children shown on the plate for one branch. */
+  function branchKids(id) {
+    if (id === "todo") {
+      var requests = pendingRequestCount();
+      var hosts = pendingHosts();
+      return [
+        { id: "todo:requests", text: "교사 가입 신청", count: requests, alert: requests > 0, target: "requests" },
+        { id: "todo:sites", text: "외부 사이트 승인", count: hosts ? hosts.length : null, alert: hosts && hosts.length > 0, target: "host-requests" }
+      ];
+    }
+    if (id === "teachers") {
+      var rows = teacherRows() || [];
+      var kids = rows.slice(0, MAX_TEACHER_LEAVES).map(function (row) {
+        return { id: "teacher:" + row.teacher_id, text: row.name || "이름 없음", muted: row.state !== "active",
+          suffix: row.state !== "active" ? "비활성" : "", target: "teacher:" + row.teacher_id };
+      });
+      if (rows.length > MAX_TEACHER_LEAVES) {
+        kids.push({ id: "teacher:more", text: "외 " + (rows.length - MAX_TEACHER_LEAVES) + "명", target: "teacher-table" });
+      }
+      return kids;
+    }
+    if (id === "classes") {
+      return gradeGroups().map(function (group) {
+        return { id: "grade:" + group.label, text: group.label, count: group.classes.length, countUnit: "개",
+          target: "grade:" + group.label };
+      });
+    }
+    return [];
+  }
+
+  /* ------------------------------------------------------------------ tree */
+
+  function branchById(id) {
+    for (var i = 0; i < BRANCHES.length; i += 1) if (BRANCHES[i].id === id) return BRANCHES[i];
+    return BRANCHES[0];
+  }
+
+  function countBadge(count, alert, unit) {
+    if (count === null || count === undefined) return null;
+    var text = typeof count === "number" ? String(count) + (unit || "") : count;
+    return el("span", { className: "sa-count" + (alert ? " is-alert" : ""), text: text, "aria-hidden": "true" });
+  }
+
+  function buildTree() {
+    var tree = $("plate-tree");
+    var focusedId = document.activeElement && document.activeElement.getAttribute
+      ? document.activeElement.getAttribute("data-node") : null;
+    tree.textContent = "";
+    BRANCHES.forEach(function (branch) {
+      var kids = branchKids(branch.id);
+      var count = branchCount(branch.id);
+      var expanded = state.expanded === branch.id && kids.length > 0;
+      var current = state.branch === branch.id;
+      var label = branch.name + (count ? ", " + count.spoken : "");
+      var item = el("li", {
+        role: "treeitem", "data-node": branch.id, "data-branch": branch.id, "aria-label": label,
+        "aria-current": current ? "page" : null, "aria-expanded": kids.length ? String(expanded) : null,
+        tabindex: "-1", className: "sa-ti is-main" + (current ? " is-current" : "")
+      }, [
+        el("span", { className: "sa-node", "data-side": branch.side }, [
+          el("span", { className: "sa-node-icon", "data-icon": branch.icon, "aria-hidden": "true" }),
+          el("span", { className: "sa-node-text", text: branch.name }),
+          count ? countBadge(count.text, count.alert) : null
+        ])
+      ]);
+      if (kids.length) {
+        var group = el("ul", { role: "group", className: "sa-tg", hidden: !expanded });
+        kids.forEach(function (kid) {
+          var kidLabel = kid.text + (kid.suffix ? ", " + kid.suffix : "") +
+            (kid.count !== null && kid.count !== undefined ? ", " + kid.count + (kid.countUnit || "건") : "");
+          group.appendChild(el("li", {
+            role: "treeitem", "data-node": kid.id, "data-branch": branch.id, "data-target": kid.target,
+            "aria-label": kidLabel, tabindex: "-1", className: "sa-ti is-kid" + (kid.muted ? " is-muted" : "")
+          }, [
+            el("span", { className: "sa-node", "data-side": branch.kidSide }, [
+              el("span", { className: "sa-node-icon", "data-icon": branch.kidIcon, "aria-hidden": "true" }),
+              el("span", { className: "sa-node-text", text: kid.text }),
+              kid.suffix ? el("span", { className: "sa-node-note", text: kid.suffix, "aria-hidden": "true" }) : null,
+              countBadge(kid.count, kid.alert, kid.countUnit)
+            ])
+          ]));
+        });
+        item.appendChild(group);
+      }
+      tree.appendChild(item);
+    });
+    var focusable = (focusedId && tree.querySelector('[data-node="' + cssEscape(focusedId) + '"]')) ||
+      tree.querySelector('[aria-current="page"]') || tree.querySelector('[role="treeitem"]');
+    if (focusable) focusable.tabIndex = 0;
+    if (focusedId && focusable && focusable.getAttribute("data-node") === focusedId) focusable.focus({ preventScroll: true });
+    drawPlate();
+  }
+
+  function cssEscape(value) {
+    return window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
+  }
+
+  function visibleItems() {
+    return Array.prototype.filter.call($("plate-tree").querySelectorAll('[role="treeitem"]'), function (item) {
+      var group = item.parentElement && item.parentElement.closest('[role="group"]');
+      return !group || !group.hidden;
+    });
+  }
+
+  function focusItem(item) {
+    if (!item) return;
+    Array.prototype.forEach.call($("plate-tree").querySelectorAll('[role="treeitem"]'), function (other) {
+      other.tabIndex = other === item ? 0 : -1;
+    });
+    item.focus();
+  }
+
+  function setExpanded(id, open) {
+    state.expanded = open ? id : (state.expanded === id ? null : state.expanded);
+    buildTree();
+  }
+
+  function activateItem(item) {
+    var branch = item.getAttribute("data-branch");
+    var target = item.getAttribute("data-target");
+    navigate(branch, { target: target || null, focusContent: true });
+  }
+
+  function onTreeKey(event) {
+    var item = event.target.closest('[role="treeitem"]');
+    if (!item) return;
+    var items = visibleItems();
+    var index = items.indexOf(item);
+    var isMain = item.classList.contains("is-main");
+    var expandable = item.hasAttribute("aria-expanded");
+    var handled = true;
+    switch (event.key) {
+      case "ArrowDown": focusItem(items[Math.min(items.length - 1, index + 1)]); break;
+      case "ArrowUp": focusItem(items[Math.max(0, index - 1)]); break;
+      case "Home": focusItem(items[0]); break;
+      case "End": focusItem(items[items.length - 1]); break;
+      case "ArrowRight":
+        if (expandable && item.getAttribute("aria-expanded") === "false") {
+          setExpanded(item.getAttribute("data-node"), true);
+          focusItem($("plate-tree").querySelector('[data-node="' + cssEscape(item.getAttribute("data-node")) + '"]'));
+        } else if (expandable) {
+          focusItem(item.querySelector('[role="group"] [role="treeitem"]'));
+        }
+        break;
+      case "ArrowLeft":
+        if (expandable && item.getAttribute("aria-expanded") === "true") {
+          setExpanded(item.getAttribute("data-node"), false);
+          focusItem($("plate-tree").querySelector('[data-node="' + cssEscape(item.getAttribute("data-node")) + '"]'));
+        } else if (!isMain) {
+          focusItem(item.parentElement.closest('[role="treeitem"]'));
+        }
+        break;
+      case "Enter":
+      case " ":
+        activateItem(item);
+        break;
+      default:
+        handled = false;
+    }
+    if (handled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
+  function onTreeClick(event) {
+    var item = event.target.closest('[role="treeitem"]');
+    if (!item || !event.target.closest(".sa-node")) return;
+    event.stopPropagation();
+    activateItem(item);
+  }
+
+  /* ------------------------------------------------------------------ plate drawing */
+
+  function bezier(points, t) {
+    var u = 1 - t;
+    return [
+      u * u * u * points[0] + 3 * u * u * t * points[2] + 3 * u * t * t * points[4] + t * t * t * points[6],
+      u * u * u * points[1] + 3 * u * u * t * points[3] + 3 * u * t * t * points[5] + t * t * t * points[7]
+    ];
+  }
+
+  function pct(value, total) {
+    return (value / total * 100).toFixed(2) + "%";
+  }
+
+  function iconGroup(type, x, y, rotate, extra) {
+    var group = svgEl("g", { transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (rotate || 0) + ")" + (extra || ""),
+      "class": "sa-ic sa-ic-" + type });
+    if (type === "leaf" || type === "leaf-muted") {
+      group.appendChild(svgEl("path", { d: "M0 0 C 8 -10, 22 -11, 30 0 C 22 11, 8 10, 0 0 Z", "class": "sa-leaf-shape" }));
+      group.appendChild(svgEl("path", { d: "M2 0 L 26 0", "class": "sa-leaf-vein" }));
+    } else if (type === "round") {
+      group.appendChild(svgEl("path", { d: "M0 0 C 4 -13, 22 -14, 22 0 C 22 12, 4 12, 0 0 Z", "class": "sa-round-shape" }));
+      group.appendChild(svgEl("path", { d: "M2 0 L 18 0", "class": "sa-leaf-vein" }));
+    } else if (type === "bud" || type === "bud-open") {
+      group.appendChild(svgEl("path", { d: "M-7 6 C -4 2, -2 2, 0 4 C 2 2, 4 2, 7 6", "class": "sa-bud-cup" }));
+      group.appendChild(svgEl("ellipse", { cx: 0, cy: -3, rx: 8, ry: 10, "class": type === "bud-open" ? "sa-bud-shape is-alert" : "sa-bud-shape" }));
+    } else if (type === "fruit") {
+      group.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 10, "class": "sa-fruit-shape" }));
+      group.appendChild(svgEl("circle", { cx: -3, cy: -3, r: 2.6, "class": "sa-fruit-shine" }));
+    } else if (type === "tendril") {
+      group.appendChild(svgEl("path", { d: "M0 0 C 12 -6, 22 4, 14 12 C 9 17, 2 12, 6 7", "class": "sa-tendril" }));
+    }
+    return group;
+  }
+
+  function growPath(path, delay) {
+    if (reducedMotion.matches || typeof path.getTotalLength !== "function") return;
+    var length = path.getTotalLength();
+    path.style.strokeDasharray = length + " " + length;
+    path.style.strokeDashoffset = String(length);
+    path.getBoundingClientRect();
+    path.style.transition = "stroke-dashoffset 0.6s ease-out " + (delay || 0) + "s";
+    path.style.strokeDashoffset = "0";
+  }
+
+  function drawPlate() {
+    var tree = $("plate-tree");
+    if ($("plate").hidden) return;
+    if (wideQuery.matches) drawWidePlate(tree);
+    else drawListPlate(tree);
+  }
+
+  /* Wide screens: the botanical plate. Labels are placed in % of the 520 x 620 stage. */
+  function drawWidePlate(tree) {
+    var art = $("plate-art");
+    art.textContent = "";
+    art.setAttribute("viewBox", "0 0 520 620");
+    art.removeAttribute("width");
+    art.removeAttribute("height");
+    var grow = state.expanded !== lastDrawnExpanded;
+    lastDrawnExpanded = state.expanded;
+    art.appendChild(svgEl("path", { d: "M40 604 C 160 598, 300 600, 470 606", "class": "sa-ground" }));
+    art.appendChild(svgEl("path", { d: "M120 600 C150 500 150 430 220 360 C290 290 330 250 350 170 C365 110 380 70 420 40", "class": "sa-stem-line" }));
+    art.appendChild(svgEl("path", { d: "M420 40 C 440 26, 462 34, 452 50 C 446 58, 436 54, 438 46", "class": "sa-curl" }));
+    var nodes = [];
+    BRANCHES.forEach(function (branch) {
+      var item = tree.querySelector('[data-node="' + branch.id + '"]');
+      if (!item) return;
+      var anchor = bezier(STEM[branch.seg], branch.t);
+      var tx = anchor[0] + branch.twig[0];
+      var ty = anchor[1] + branch.twig[1];
+      var open = item.getAttribute("aria-expanded") === "true";
+      var current = state.branch === branch.id;
+      art.appendChild(svgEl("path", {
+        d: "M" + anchor[0].toFixed(1) + " " + anchor[1].toFixed(1) + " Q " + ((anchor[0] + tx) / 2).toFixed(1) + " " +
+          ((anchor[1] + ty) / 2 - 8).toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1),
+        "class": "sa-twig" + (current || open ? " is-open" : "")
+      }));
+      var count = branch.id === "todo" ? todoCount() : null;
+      var icon = branch.icon === "bud" && branch.id === "todo" && count > 0 ? "bud-open" : branch.icon;
+      art.appendChild(iconGroup(icon, tx, ty, branch.icon === "leaf" || branch.icon === "tendril" ? (branch.twig[0] < 0 ? 200 : -20) : 0));
+      placeNode(item, tx, ty, branch.side, LABEL_GAP[icon]);
+      nodes.push(item);
+      if (!open) return;
+      var kids = item.querySelectorAll('[role="group"] > [role="treeitem"]');
+      var d = "M" + tx.toFixed(1) + " " + ty.toFixed(1);
+      var px = tx;
+      var py = ty;
+      var kidIcons = [];
+      Array.prototype.forEach.call(kids, function (kid, index) {
+        var kx = tx + branch.dir[0] * branch.step * (index + 1);
+        var ky = ty + branch.dir[1] * branch.step * (index + 1);
+        d += " Q " + ((px + kx) / 2 + 6).toFixed(1) + " " + ((py + ky) / 2 + 4).toFixed(1) + " " + kx.toFixed(1) + " " + ky.toFixed(1);
+        px = kx;
+        py = ky;
+        var type = branch.kidIcon;
+        if (kid.classList.contains("is-muted")) type = "leaf-muted";
+        if (branch.kidIcon === "bud") type = kid.querySelector(".sa-count.is-alert") ? "bud-open" : "bud";
+        kidIcons.push(iconGroup(type, kx, ky, type === "bud" || type === "bud-open" ? 0 : (branch.kidSide === "r" ? -25 : 205)));
+        placeNode(kid, kx, ky, branch.kidSide, LABEL_GAP[type]);
+      });
+      var twig = svgEl("path", { d: d, "class": "sa-twig sa-kid-twig" });
+      art.appendChild(twig);
+      kidIcons.forEach(function (icon, index) {
+        if (grow && !reducedMotion.matches) {
+          icon.style.animationDelay = (0.12 + index * 0.08) + "s";
+          icon.classList.add("sa-pop");
+        }
+        art.appendChild(icon);
+      });
+      if (grow) {
+        growPath(twig, 0);
+        Array.prototype.forEach.call(kids, function (kid, index) {
+          if (reducedMotion.matches) return;
+          kid.style.animationDelay = (0.12 + index * 0.08) + "s";
+          kid.classList.add("sa-pop");
+        });
+      }
+    });
+    var root = $("plate-root");
+    root.textContent = state.profile && state.profile.school_name ? state.profile.school_name : "";
+  }
+
+  function placeNode(item, x, y, side, gap) {
+    var node = item.querySelector(".sa-node");
+    gap = gap || 16;
+    node.style.left = pct(side === "r" ? x + gap : x - gap, 520);
+    node.style.top = pct(y, 620);
+  }
+
+  /* Narrow screens: a vertical stem down the left edge, measured from the list rows. */
+  function drawListPlate(tree) {
+    var art = $("plate-art");
+    var stage = $("plate-stage");
+    Array.prototype.forEach.call(tree.querySelectorAll(".sa-node"), function (node) {
+      node.style.left = "";
+      node.style.top = "";
+    });
+    art.textContent = "";
+    if (stage.hidden) return;
+    var height = Math.max(40, tree.offsetHeight + 12);
+    art.setAttribute("viewBox", "0 0 64 " + height);
+    art.setAttribute("width", "64");
+    art.setAttribute("height", String(height));
+    var top = tree.offsetTop;
+    var mains = tree.querySelectorAll(".is-main > .sa-node");
+    var ys = Array.prototype.map.call(mains, function (node) { return top + node.offsetTop + node.offsetHeight / 2; });
+    if (!ys.length) return;
+    var d = "M26 " + (height - 2);
+    var previous = height - 2;
+    for (var i = ys.length - 1; i >= 0; i -= 1) {
+      var y = ys[i] - 12;
+      var wobble = i % 2 ? 6 : -6;
+      d += " C " + (26 + wobble) + " " + (previous - (previous - y) * 0.35).toFixed(1) + ", " + (26 - wobble) + " " +
+        (previous - (previous - y) * 0.7).toFixed(1) + ", 26 " + y.toFixed(1);
+      previous = y;
+    }
+    d += " C 22 " + (previous - 10).toFixed(1) + ", 28 " + (previous - 18).toFixed(1) + ", 34 " + Math.max(4, previous - 24).toFixed(1);
+    art.appendChild(svgEl("path", { d: d, "class": "sa-stem-line is-thin" }));
+    BRANCHES.forEach(function (branch, index) {
+      var item = tree.querySelector('[data-node="' + branch.id + '"]');
+      if (!item) return;
+      var y = ys[index];
+      var count = branch.id === "todo" ? todoCount() : null;
+      var icon = branch.id === "todo" && count > 0 ? "bud-open" : branch.icon;
+      art.appendChild(iconGroup(icon, 26, y, icon === "leaf" ? -25 : 0));
+      if (item.getAttribute("aria-expanded") !== "true") return;
+      var kids = item.querySelectorAll('[role="group"] > [role="treeitem"] > .sa-node');
+      var kidYs = Array.prototype.map.call(kids, function (node) { return top + node.offsetTop + node.offsetHeight / 2; });
+      if (!kidYs.length) return;
+      var last = kidYs[kidYs.length - 1];
+      art.appendChild(svgEl("path", { d: "M28 " + (y + 8) + " C 40 " + (y + 22) + ", 44 " + (y + 30) + ", 46 " + kidYs[0].toFixed(1) +
+        " L 46 " + last.toFixed(1), "class": "sa-twig is-thin" }));
+      kidYs.forEach(function (ky, kidIndex) {
+        var kid = kids[kidIndex].parentElement;
+        var type = branch.kidIcon === "bud" ? (kid.querySelector(".sa-count.is-alert") ? "bud-open" : "bud")
+          : (kid.classList.contains("is-muted") ? "leaf-muted" : branch.kidIcon);
+        art.appendChild(iconGroup(type, 46, ky, type.indexOf("leaf") === 0 || type === "round" ? -25 : 0, " scale(0.75)"));
+      });
+    });
+  }
+
+  function setPlateOpen(open) {
+    state.plateOpen = open;
+    $("plate-stage").hidden = !open && !wideQuery.matches;
+    $("plate-toggle").setAttribute("aria-expanded", String(open));
+    $("plate-toggle-text").textContent = open ? "가지 접기" : "가지 펼치기";
+    drawPlate();
+  }
+
+  /* ------------------------------------------------------------------ navigation */
+
+  function hashFor(branch, classId) {
+    return "#" + branch + (classId ? "/" + encodeURIComponent(classId) : "");
+  }
+
+  function parseHash() {
+    var raw = (window.location.hash || "").replace(/^#/, "");
+    var parts = raw.split("/");
+    var branch = parts[0];
+    var known = BRANCHES.some(function (item) { return item.id === branch; });
+    if (!known) return null;
+    var classId = null;
+    if (branch === "classes" && parts[1]) {
+      try { classId = decodeURIComponent(parts.slice(1).join("/")); } catch (error) { classId = null; }
+    }
+    return { branch: branch, classId: classId };
+  }
+
+  function defaultBranch() {
+    var count = todoCount();
+    return count && count > 0 ? "todo" : "stats";
+  }
+
+  function navigate(branch, options) {
+    options = options || {};
+    var classId = branch === "classes" ? (options.classId || null) : null;
+    var hash = hashFor(branch, classId);
+    if (window.location.hash !== hash) {
+      if (options.replace) history.replaceState(null, "", hash);
+      else history.pushState(null, "", hash);
+    }
+    show(branch, classId, options);
+  }
+
+  function show(branch, classId, options) {
+    options = options || {};
+    var changed = state.branch !== branch || state.classId !== classId;
+    state.branch = branch;
+    state.classId = classId;
+    if (branchKids(branch).length) state.expanded = branch;
+    else if (changed) state.expanded = null;
+    if (classId && (!state.data.classDetail || state.data.classDetail.id !== classId)) loadClassDetail(classId);
+    Array.prototype.forEach.call(document.querySelectorAll(".sa-panel"), function (panel) {
+      panel.hidden = panel.getAttribute("data-branch") !== branch;
+    });
+    renderPanel(branch);
+    renderChrome();
+    buildTree();
+    if (options.target) revealTarget(options.target);
+    else if (options.focusContent) focusHeading();
+  }
+
+  function focusHeading() {
+    var panel = $("panel-" + state.branch);
+    var heading = panel && panel.querySelector("h1");
+    if (!heading) return;
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    scrollToContent(heading);
+  }
+
+  function scrollToContent(node) {
+    var behavior = reducedMotion.matches ? "auto" : "smooth";
+    if (wideQuery.matches && node.getBoundingClientRect().top >= 0 && node.getBoundingClientRect().top < window.innerHeight - 80) return;
+    node.scrollIntoView({ behavior: behavior, block: "start" });
+  }
+
+  function revealTarget(target) {
+    var node = null;
+    if (target === "requests") node = $("requests-title");
+    else if (target === "host-requests") node = $("host-requests-title");
+    else if (target === "teacher-table") node = $("teachers-title");
+    else if (target.indexOf("teacher:") === 0) node = document.querySelector('[data-teacher="' + cssEscape(target.slice(8)) + '"]');
+    else if (target.indexOf("grade:") === 0) node = document.querySelector('[data-grade="' + cssEscape(target.slice(6)) + '"]');
+    if (!node) {
+      focusHeading();
       return;
     }
-    rows.forEach(function (row) {
-      var item = document.createElement("div");
-      item.className = "host-row";
-      var info = document.createElement("div");
-      var name = document.createElement("strong");
-      name.textContent = (row.name || "이름 없음") + " · " + (row.email || "");
-      var meta = document.createElement("p");
-      meta.className = "host-meta";
-      meta.textContent = "신청: " + shortDate(row.created_at) +
-        (row.approval_expires_at && row.status === "approved" ? " · 가입 기한: " + shortDate(row.approval_expires_at) : "") +
-        (row.public_reason ? " · 사유: " + row.public_reason : "");
-      info.appendChild(name);
-      info.appendChild(meta);
-      item.appendChild(info);
+    node.setAttribute("tabindex", "-1");
+    node.classList.add("is-flash");
+    window.setTimeout(function () { node.classList.remove("is-flash"); }, 1600);
+    node.focus({ preventScroll: true });
+    scrollToContent(node);
+  }
 
-      var actions = document.createElement("div");
-      actions.className = "host-actions";
-      if (row.status === "pending") {
-        var reason = document.createElement("input");
-        reason.type = "text";
-        reason.maxLength = 500;
-        reason.placeholder = "반려 사유(선택, 신청자에게 표시)";
-        reason.setAttribute("aria-label", (row.name || "") + " 반려 사유");
-        actions.appendChild(teacherRequestButton("승인", "approve", row, null, ""));
-        actions.appendChild(reason);
-        actions.appendChild(teacherRequestButton("반려", "reject", row, reason, "secondary"));
-      } else if (row.status === "approved") {
-        actions.appendChild(teacherRequestButton("승인 취소", "revoke", row, null, "secondary"));
-      }
-      item.appendChild(actions);
-      list.appendChild(item);
+  function renderChrome() {
+    var branch = branchById(state.branch);
+    var school = state.profile && state.profile.school_name ? state.profile.school_name : "우리 학교";
+    $("fig-no").textContent = "그림 " + branch.fig;
+    $("fig-name").textContent = branch.name;
+    $("crumb-school").textContent = school;
+    var trail = $("crumb-trail");
+    trail.textContent = "";
+    if (state.classId) {
+      trail.appendChild(el("a", { href: "#classes", text: "학급" }));
+      trail.appendChild(el("span", { className: "sa-crumb-sep", "aria-hidden": "true", text: "/" }));
+      var room = state.data.classDetail && state.data.classDetail.id === state.classId && state.data.classDetail.data
+        ? classTitle(state.data.classDetail.data["class"] || {}) : "학급 보기";
+      trail.appendChild(el("strong", { text: room, "aria-current": "page" }));
+    } else {
+      trail.appendChild(el("strong", { text: branch.name, "aria-current": "page" }));
+    }
+    var count = branchCount(state.branch);
+    $("bar-count").textContent = count ? count.spoken : "";
+    $("bar-count").hidden = !count;
+    document.title = branch.name + " | 학교 학습 현황 | 생각쑥쑥";
+
+    var parts = [];
+    var teachers = teacherRows();
+    var classes = classRows();
+    var todo = todoCount();
+    if (teachers) parts.push("교사 " + teachers.length + "명");
+    if (classes) parts.push("학급 " + classes.length + "개");
+    if (classes) parts.push("학생 " + studentTotal() + "명");
+    if (todo !== null) parts.push("대기 " + todo + "건");
+    $("foot-counts").textContent = parts.join(" · ");
+  }
+
+  /* ------------------------------------------------------------------ panel parts */
+
+  function panelHead(id, title, extra, lead) {
+    return el("header", { className: "sa-panel-head" }, [
+      el("div", { className: "sa-title-row" }, [el("h1", { id: id, text: title })].concat(extra || [])),
+      lead ? el("p", { className: "sa-lead", text: lead }) : null
+    ]);
+  }
+
+  function stamp(text) {
+    return el("span", { className: "sa-stamp", text: text });
+  }
+
+  function button(label, kind, onClick, attrs) {
+    return el("button", Object.assign({
+      type: "button", className: "sa-btn" + (kind ? " is-" + kind : ""), text: label, on: { click: onClick }
+    }, attrs || {}));
+  }
+
+  function blockedNote() {
+    return el("p", { className: "sa-blocked-note", text: MAINTENANCE_BLOCKED });
+  }
+
+  function maintenanceAttrs() {
+    return state.maintenance ? { disabled: true, "aria-describedby": "maintenance-text" } : {};
+  }
+
+  /* Empty branch: a dashed stem with one pale leaf, one line, and what happens next. */
+  function emptyState(text, next) {
+    var art = svgEl("svg", { viewBox: "0 0 64 64", width: 56, height: 56, "aria-hidden": "true", focusable: "false", "class": "sa-empty-art" });
+    art.appendChild(svgEl("path", { d: "M8 58 C 22 56, 42 56, 56 58", "class": "sa-ground" }));
+    art.appendChild(svgEl("path", { d: "M32 57 C 30 44, 34 34, 32 22", "class": "sa-stem-line is-dashed" }));
+    art.appendChild(svgEl("path", { d: "M32 30 C 40 24, 48 24, 52 28 C 46 34, 38 34, 32 30 Z", "class": "sa-leaf-shape is-pale" }));
+    return el("div", { className: "sa-empty" }, [
+      art,
+      el("div", {}, [
+        el("p", { className: "sa-empty-text", text: text }),
+        next ? el("p", { className: "sa-empty-next", text: next }) : null
+      ])
+    ]);
+  }
+
+  function errorState(message, retry) {
+    var box = el("div", { className: "sa-error", role: "alert" }, [
+      el("p", { className: "sa-error-title", text: "불러오지 못했습니다." }),
+      el("p", { className: "sa-error-text", text: message || "잠시 뒤 다시 시도해 주세요." }),
+      button("다시 시도", "", retry)
+    ]);
+    var art = svgEl("svg", { viewBox: "0 0 40 40", width: 36, height: 36, "aria-hidden": "true", focusable: "false", "class": "sa-error-art" });
+    art.appendChild(svgEl("path", { d: "M20 36 C 19 28, 21 22, 20 14", "class": "sa-stem-line is-withered" }));
+    art.appendChild(svgEl("path", { d: "M20 18 C 26 12, 34 14, 36 20 C 30 24, 24 22, 20 18 Z", "class": "sa-leaf-shape is-withered" }));
+    box.insertBefore(art, box.firstChild);
+    return box;
+  }
+
+  function loadingState(text) {
+    return el("p", { className: "sa-loading", role: "status", text: text || "불러오는 중입니다." });
+  }
+
+  function card(children, attrs) {
+    return el("article", Object.assign({ className: "sa-card" }, attrs || {}), children);
+  }
+
+  /* ------------------------------------------------------------------ todo panel */
+
+  function renderTodo() {
+    var panel = $("panel-todo");
+    panel.textContent = "";
+    var count = todoCount();
+    panel.appendChild(panelHead("todo-title", "처리할 일", count !== null ? [stamp("대기 " + count + "건")] : [],
+      "승인하면 그 선생님은 정해진 기간 안에 비밀번호를 정해 가입을 마칩니다. 반려 사유를 쓰면 신청한 분에게 보입니다."));
+    panel.appendChild(renderRequestsSection());
+    panel.appendChild(renderHostRequestsSection());
+  }
+
+  function renderRequestsSection() {
+    var section = el("section", { className: "sa-section", "aria-labelledby": "requests-title" });
+    var pending = pendingRequestCount();
+    section.appendChild(el("h2", { id: "requests-title" }, [
+      "교사 가입 신청 ",
+      pending !== null ? el("span", { className: "sa-h-count", text: pending + "건 대기" }) : null
+    ]));
+    var tabs = el("div", { className: "sa-filter", role: "group", "aria-label": "신청 상태" });
+    REQUEST_STATUSES.forEach(function (status) {
+      var selected = state.requestStatus === status.id;
+      tabs.appendChild(el("button", {
+        type: "button", id: "request-filter-" + status.id, className: "sa-filter-btn", "aria-pressed": String(selected),
+        text: status.label + (status.id === "pending" && pending !== null ? " " + pending : ""),
+        on: { click: function () {
+          if (state.requestStatus === status.id) return;
+          state.requestStatus = status.id;
+          loadTeacherRequests();
+        } }
+      }));
     });
-  }
-
-  function teacherRequestButton(label, decision, row, reasonInput, className) {
-    var button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    if (className) button.className = className;
-    button.addEventListener("click", async function () {
-      if (decision === "revoke" && !(await window.appConfirm(
-        "이 교사의 가입 승인을 취소할까요? 아직 가입을 마치지 않은 경우에만 취소됩니다.",
-        { title: "승인 취소", okLabel: "승인 취소", danger: true }))) return;
-      button.disabled = true;
-      var payload = { request_id: row.request_id, decision: decision, expected_revision: row.revision };
-      if (reasonInput) payload.public_reason = reasonInput.value.trim();
-      try {
-        await postJson(ENDPOINTS.teacherDecision, payload);
-        setStatus($("teacher-request-status-text"),
-          decision === "approve" ? "가입 신청을 승인했습니다."
-            : decision === "reject" ? "가입 신청을 반려했습니다." : "승인을 취소했습니다.", "ok");
-        await loadTeacherRequests();
-      } catch (error) {
-        button.disabled = false;
-        setStatus($("teacher-request-status-text"), error.message, "error");
+    section.appendChild(tabs);
+    var list = el("div", { className: "sa-list", id: "teacher-request-list" });
+    section.appendChild(list);
+    if (state.loading.requests && !state.data.requests) list.appendChild(loadingState("가입 신청을 불러오는 중입니다."));
+    else if (state.errors.requests) list.appendChild(errorState(state.errors.requests, loadTeacherRequests));
+    else if (state.data.requests) {
+      var rows = Array.isArray(state.data.requests.requests) ? state.data.requests.requests : [];
+      if (!rows.length) {
+        var label = REQUEST_STATUSES.filter(function (item) { return item.id === state.requestStatus; })[0];
+        list.appendChild((emptyState(
+          state.requestStatus === "pending" ? "기다리는 가입 신청이 없습니다." : "「" + label.label + "」 상태인 신청이 없습니다.",
+          state.requestStatus === "pending" ? "선생님이 학교 초대 코드로 가입을 신청하면 여기에 봉오리가 생깁니다." : null)));
       }
-    });
-    return button;
+      rows.forEach(function (row) { list.appendChild(requestCard(row)); });
+    }
+    return section;
   }
 
-  async function loadTeacherRequests() {
-    var status = $("teacher-request-status").value || "pending";
-    setStatus($("teacher-request-status-text"), "가입 신청을 불러오는 중입니다.", "");
+  function requestCard(row) {
+    var name = (row.name || "이름 없음") + " 선생님";
+    var meta = [];
+    if (row.created_at) meta.push(when(row.created_at) + " 신청");
+    if (row.status === "approved" && row.approval_expires_at) meta.push("가입 기한 " + when(row.approval_expires_at));
+    if (row.status !== "pending" && row.status !== "approved" && row.decided_at) meta.push(when(row.decided_at) + " 처리");
+    var info = el("div", { className: "sa-card-info" }, [
+      el("h3", { text: name }),
+      el("p", { className: "sa-card-mail", text: row.email || "" }),
+      el("p", { className: "sa-card-meta", text: meta.join(" · ") }),
+      row.public_reason ? el("p", { className: "sa-card-meta", text: "반려 사유: " + row.public_reason }) : null
+    ]);
+    var actions = el("div", { className: "sa-actions" });
+    var article = card([info, actions], { "data-request": row.request_id });
+
+    if (row.status === "pending" && state.rejecting[row.request_id] !== undefined) {
+      article.classList.add("is-rejecting");
+      var inputId = "reject-reason-" + row.request_id;
+      var input = el("input", { id: inputId, type: "text", maxlength: "500", value: state.rejecting[row.request_id] || "",
+        on: { input: function (event) { state.rejecting[row.request_id] = event.target.value; } } });
+      var field = el("label", { className: "sa-field", "for": inputId }, [
+        el("span", { text: "반려 사유 (선택, 신청한 분에게 보입니다)" }), input
+      ]);
+      article.insertBefore(field, actions);
+      actions.appendChild(button("반려 확정", "danger", function (event) {
+        decideRequest(row, "reject", event.currentTarget, input.value.trim());
+      }));
+      actions.appendChild(button("취소", "", function () {
+        delete state.rejecting[row.request_id];
+        renderPanel("todo");
+        var again = document.querySelector('[data-request="' + cssEscape(row.request_id) + '"] .sa-btn');
+        if (again) again.focus();
+      }));
+      window.setTimeout(function () { if (document.body.contains(input) && !input.dataset.focused) { input.dataset.focused = "1"; input.focus(); } }, 0);
+    } else if (row.status === "pending") {
+      actions.appendChild(button("승인", "primary", async function (event) {
+        var target = event.currentTarget;
+        var ok = await window.appConfirm(
+          name + " (" + (row.email || "이메일 없음") + ")의 가입 신청을 승인할까요?\n승인하면 정해진 기간 안에 비밀번호를 정해 가입을 마칩니다.",
+          { title: "가입 신청 승인", okLabel: "승인" });
+        if (ok) decideRequest(row, "approve", target);
+      }, { "aria-label": name + " 가입 승인" }));
+      actions.appendChild(button("반려", "", function () {
+        state.rejecting[row.request_id] = "";
+        renderPanel("todo");
+      }, { "aria-label": name + " 가입 반려" }));
+    } else if (row.status === "approved") {
+      actions.appendChild(button("승인 취소", "danger", async function (event) {
+        var target = event.currentTarget;
+        var ok = await window.appConfirm(
+          name + "의 가입 승인을 취소할까요? 아직 가입을 마치지 않은 경우에만 취소됩니다.",
+          { title: "승인 취소", okLabel: "승인 취소", danger: true });
+        if (ok) decideRequest(row, "revoke", target);
+      }, { "aria-label": name + " 승인 취소" }));
+    } else {
+      var label = REQUEST_STATUSES.filter(function (item) { return item.id === row.status; })[0];
+      actions.appendChild(el("span", { className: "sa-state", text: label ? label.label : row.status }));
+    }
+    return article;
+  }
+
+  async function decideRequest(row, decision, control, reason) {
+    if (control) control.disabled = true;
+    var payload = { request_id: row.request_id, decision: decision, expected_revision: row.revision };
+    if (decision === "reject") payload.public_reason = reason || "";
+    var name = (row.name || "이름 없음") + " 선생님";
     try {
-      var data = await request(ENDPOINTS.teacherRequests + "?status=" + encodeURIComponent(status));
-      renderTeacherRequests(data);
-      setStatus($("teacher-request-status-text"), "", "");
+      await postJson(ENDPOINTS.teacherDecision, payload);
+      delete state.rejecting[row.request_id];
+      toast(decision === "approve" ? name + "의 가입 신청을 승인했습니다."
+        : decision === "reject" ? name + "의 가입 신청을 반려했습니다." : name + "의 가입 승인을 취소했습니다.", "ok");
+      await Promise.all([loadTeacherRequests(), loadPendingCount()]);
     } catch (error) {
-      $("teacher-request-list").textContent = "";
-      setStatus($("teacher-request-status-text"), error.message, "error");
+      if (control) control.disabled = false;
+      handleActionError(error);
     }
   }
 
-  function renderTeachers(data) {
-    var list = $("teacher-list");
-    list.textContent = "";
-    var rows = Array.isArray(data.teachers) ? data.teachers : [];
-    if (!rows.length) {
-      var empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = "이 학교에 소속된 교사가 없습니다.";
-      list.appendChild(empty);
-      return;
-    }
-    rows.forEach(function (row) {
-      var item = document.createElement("div");
-      item.className = "host-row";
-      var info = document.createElement("div");
-      var name = document.createElement("strong");
-      name.textContent = row.name + (row.email ? " · " + row.email : "");
-      var meta = document.createElement("p");
-      meta.className = "host-meta";
-      meta.textContent = row.state === "active" ? "활성"
-        : "비활성" + (row.deactivated_at ? " · " + shortDate(row.deactivated_at) : "");
-      info.appendChild(name);
-      info.appendChild(meta);
-      item.appendChild(info);
-      var actions = document.createElement("div");
-      actions.className = "host-actions";
-      if (row.state === "active") {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "secondary";
-        button.textContent = "비활성화";
-        button.addEventListener("click", async function () {
-          if (!(await window.appConfirm(
-            row.name + " 교사를 비활성화할까요? 이 교사는 로그인할 수 없게 됩니다. 학급과 학생 자료는 남습니다.",
-            { title: "교사 비활성화", okLabel: "비활성화", danger: true }))) return;
-          button.disabled = true;
-          try {
-            await postJson(ENDPOINTS.teacherDeactivate, { teacher_id: row.teacher_id });
-            setStatus($("teacher-list-status"), row.name + " 교사를 비활성화했습니다.", "ok");
-            await loadTeachers();
-          } catch (error) {
-            button.disabled = false;
-            setStatus($("teacher-list-status"), error.message, "error");
-          }
-        });
-        actions.appendChild(button);
-      } else {
-        var restore = document.createElement("button");
-        restore.type = "button";
-        restore.className = "secondary";
-        restore.textContent = "다시 활성화";
-        restore.addEventListener("click", async function () {
-          if (!(await window.appConfirm(
-            row.name + " 교사를 다시 활성화할까요? 이 교사는 다시 로그인해 기존 학급을 쓸 수 있습니다.",
-            { title: "교사 다시 활성화", okLabel: "다시 활성화" }))) return;
-          restore.disabled = true;
-          try {
-            await postJson(ENDPOINTS.teacherReactivate, { teacher_id: row.teacher_id });
-            setStatus($("teacher-list-status"), row.name + " 교사를 다시 활성화했습니다.", "ok");
-            await loadTeachers();
-          } catch (error) {
-            restore.disabled = false;
-            setStatus($("teacher-list-status"), error.message, "error");
-          }
-        });
-        actions.appendChild(restore);
-      }
-      item.appendChild(actions);
-      list.appendChild(item);
-    });
+  function renderHostRequestsSection() {
+    var section = el("section", { className: "sa-section", "aria-labelledby": "host-requests-title" });
+    var waiting = pendingHosts();
+    section.appendChild(el("h2", { id: "host-requests-title" }, [
+      "외부 수업 사이트 승인 ",
+      waiting ? el("span", { className: "sa-h-count", text: waiting.length + "건 대기" }) : null
+    ]));
+    section.appendChild(el("p", { className: "sa-note", text: "승인은 이 학교의 모든 학급에 적용되고, 입력한 주소와 정확히 같은 사이트에만 적용됩니다. 승인만으로 학급 링크가 게시되지는 않습니다." }));
+    var list = el("div", { className: "sa-list" });
+    section.appendChild(list);
+    if (state.errors.hosts) list.appendChild(errorState(state.errors.hosts, loadExternalHosts));
+    else if (!waiting) list.appendChild(loadingState("사이트 승인 요청을 불러오는 중입니다."));
+    else if (!waiting.length) list.appendChild((emptyState("기다리는 사이트 승인 요청이 없습니다.",
+      "선생님이 학급 링크에 쓸 외부 사이트를 요청하면 여기에 표시됩니다.")));
+    else waiting.forEach(function (host) { list.appendChild(hostRequestCard(host)); });
+    return section;
   }
 
-  async function loadTeachers() {
-    setStatus($("teacher-list-status"), "교사 목록을 불러오는 중입니다.", "");
-    try {
-      renderTeachers(await request(ENDPOINTS.teachers));
-      setStatus($("teacher-list-status"), "", "");
-    } catch (error) {
-      $("teacher-list").textContent = "";
-      setStatus($("teacher-list-status"), error.message, "error");
-    }
+  function hostName(host) {
+    return typeof host.host === "string" && host.host ? host.host : "주소 확인 필요";
   }
 
-  async function loadExternalHosts() {
-    setStatus($("external-host-status"), "사이트 승인 목록을 불러오는 중입니다.", "");
-    try {
-      var data = await request(ENDPOINTS.hosts, { method: "GET" });
-      renderHosts(data);
-      setStatus($("external-host-status"), "사이트 승인 목록을 갱신했습니다.", "ok");
-    } catch (error) {
-      setStatus($("external-host-status"), error.message, "error");
-    }
+  function hostRequestCard(host) {
+    var info = el("div", { className: "sa-card-info" }, [
+      el("h3", { className: "sa-host", text: hostName(host) }),
+      el("p", { className: "sa-card-meta", text: (host.requested_by_name ? host.requested_by_name + " 선생님 요청" : "요청한 선생님 정보 없음") +
+        (host.requested_at ? " · " + when(host.requested_at) : "") }),
+      el("p", { className: "sa-card-meta", text: "목적: " + (host.purpose || "입력 없음") })
+    ]);
+    var actions = el("div", { className: "sa-actions" });
+    actions.appendChild(button("승인", "primary", async function (event) {
+      var target = event.currentTarget;
+      var ok = await window.appConfirm(hostName(host) + " 사이트를 승인할까요?\n이 학교 학급에서 이 주소의 링크를 쓸 수 있게 됩니다.",
+        { title: "외부 사이트 승인", okLabel: "승인" });
+      if (ok) hostAction("approve", host, target);
+    }, Object.assign({ "aria-label": hostName(host) + " 승인" }, maintenanceAttrs())));
+    actions.appendChild(button("반려", "", async function (event) {
+      var target = event.currentTarget;
+      var ok = await window.appConfirm(hostName(host) + " 사이트 요청을 반려할까요?", { title: "외부 사이트 반려", okLabel: "반려" });
+      if (ok) hostAction("reject", host, target);
+    }, Object.assign({ "aria-label": hostName(host) + " 반려" }, maintenanceAttrs())));
+    var article = card([info, actions]);
+    if (state.maintenance) article.appendChild(blockedNote());
+    return article;
   }
 
-  async function handleHostAction(kind, host, button) {
+  async function hostAction(kind, host, control) {
     if (!host || !host.id) return;
     var payload = { host_id: host.id };
     var path = ENDPOINTS.hosts;
@@ -636,55 +1020,609 @@
       payload.decision = kind;
       path += "/decision";
     } else {
-      if (!(await window.appConfirm("이 사이트를 사용 중지할까요? 같은 학교의 관련 학급 링크도 더 이상 열 수 없습니다.", { title: "사이트 사용 중지", okLabel: "사용 중지", danger: true }))) return;
       payload.reason = "학교 관리자 사용 중지";
       path += "/revoke";
     }
-    button.disabled = true;
+    if (control) control.disabled = true;
     try {
-      await request(path, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      setStatus($("external-host-status"), kind === "approve" ? "사이트를 승인했습니다."
-        : kind === "reject" ? "사이트 요청을 반려했습니다." : "사이트 사용을 중지했습니다.", "ok");
+      await postJson(path, payload);
+      toast(kind === "approve" ? hostName(host) + " 사이트를 승인했습니다."
+        : kind === "reject" ? hostName(host) + " 사이트 요청을 반려했습니다." : hostName(host) + " 사이트 사용을 중지했습니다.", "ok");
       await loadExternalHosts();
     } catch (error) {
-      button.disabled = false;
-      setStatus($("external-host-status"), error.message, "error");
+      if (control) control.disabled = false;
+      handleActionError(error);
     }
   }
 
-  async function loadDashboard() {
-    if (state.loading) return;
-    state.loading = true;
-    setStatus($("dashboard-status"), "집계를 불러오는 중입니다.", "");
-    try {
-      var data = await request(ENDPOINTS.dashboard + "?days=" + encodeURIComponent(state.period));
-      renderDashboard(data);
-      setStatus($("dashboard-status"), "집계를 갱신했습니다.", "ok");
-    } catch (error) {
-      if (error.status === 401 || error.status === 403) {
-        showLogin();
-        setStatus($("login-status"), "로그인이 만료되었거나 권한이 없습니다. 다시 로그인해 주세요.", "error");
-      } else {
-        setStatus($("dashboard-status"), error.message, "error");
-      }
-    } finally {
-      state.loading = false;
+  /* ------------------------------------------------------------------ sites panel */
+
+  function renderSites() {
+    var panel = $("panel-sites");
+    panel.textContent = "";
+    var active = activeHosts();
+    panel.appendChild(panelHead("sites-title", active ? "승인된 외부 사이트 " + active.length + "개" : "승인된 외부 사이트", [],
+      "입력한 주소와 정확히 같은 사이트에만 적용됩니다. 사용을 중지하면 그 사이트로 가는 학급 링크도 열리지 않습니다. 생각쑥쑥은 사이트 내용을 불러오거나 검사하지 않습니다."));
+    var list = el("div", { className: "sa-list" });
+    panel.appendChild(list);
+    if (state.errors.hosts) {
+      list.appendChild(errorState(state.errors.hosts, loadExternalHosts));
+      return;
     }
+    if (!active) {
+      list.appendChild(loadingState("승인된 사이트를 불러오는 중입니다."));
+      return;
+    }
+    if (!active.length) {
+      list.appendChild((emptyState("승인된 사이트가 없습니다.", "「할 일」에서 선생님이 요청한 사이트를 승인하면 여기에 덩굴이 뻗습니다.")));
+    }
+    active.forEach(function (host) {
+      var info = el("div", { className: "sa-card-info" }, [
+        el("h3", { className: "sa-host", text: hostName(host) }),
+        el("p", { className: "sa-card-meta", text: [
+          host.decided_at ? dateOnly(host.decided_at) + " 승인" : "승인일 기록 없음",
+          host.requested_by_name ? host.requested_by_name + " 선생님 요청" : ""
+        ].filter(Boolean).join(" · ") }),
+        host.purpose ? el("p", { className: "sa-card-meta", text: "목적: " + host.purpose }) : null
+      ]);
+      var actions = el("div", { className: "sa-actions" }, [
+        button("사용 중지", "danger", async function (event) {
+          var target = event.currentTarget;
+          var ok = await window.appConfirm(hostName(host) + " 사이트를 사용 중지할까요?\n이 학교 학급의 관련 링크도 더 이상 열 수 없습니다.",
+            { title: "사이트 사용 중지", okLabel: "사용 중지", danger: true });
+          if (ok) hostAction("revoke", host, target);
+        }, Object.assign({ "aria-label": hostName(host) + " 사용 중지" }, maintenanceAttrs()))
+      ]);
+      var article = card([info, actions]);
+      if (state.maintenance) article.appendChild(blockedNote());
+      list.appendChild(article);
+    });
+    var hosts = state.data.hosts && Array.isArray(state.data.hosts.hosts) ? state.data.hosts.hosts : [];
+    var past = hosts.filter(function (host) { return host.status === "rejected" || host.status === "revoked"; });
+    if (past.length) {
+      var details = el("details", { className: "sa-history" }, [el("summary", { text: "반려·사용 중지한 사이트 " + past.length + "개" })]);
+      var ul = el("ul", {});
+      past.forEach(function (host) {
+        ul.appendChild(el("li", {}, [
+          el("span", { className: "sa-host", text: hostName(host) }),
+          el("span", { className: "sa-card-meta", text: (host.status === "rejected" ? "반려" : "사용 중지") +
+            (host.revoked_at || host.decided_at ? " · " + dateOnly(host.revoked_at || host.decided_at) : "") })
+        ]));
+      });
+      details.appendChild(ul);
+      panel.appendChild(details);
+    }
+  }
+
+  /* ------------------------------------------------------------------ teachers panel */
+
+  function renderTeachers() {
+    var panel = $("panel-teachers");
+    panel.textContent = "";
+    var rows = teacherRows();
+    var active = rows ? rows.filter(function (row) { return row.state === "active"; }).length : 0;
+    panel.appendChild(panelHead("teachers-title", rows ? "교사 " + rows.length + "명" : "교사",
+      rows && rows.length ? [el("span", { className: "sa-title-note", text: "활성 " + active + " · 비활성 " + (rows.length - active) })] : [],
+      "비활성화하면 그 선생님은 로그인할 수 없고 학교 소속이 끝납니다. 학급·학생·과제 자료는 그대로 남습니다."));
+    if (state.errors.teachers) {
+      panel.appendChild(errorState(state.errors.teachers, loadTeachers));
+      return;
+    }
+    if (!rows) {
+      panel.appendChild(loadingState("교사 목록을 불러오는 중입니다."));
+      return;
+    }
+    if (!rows.length) {
+      panel.appendChild((emptyState("이 학교에 소속된 교사가 없습니다.",
+        "선생님이 학교 초대 코드로 가입을 신청하고, 「할 일」에서 승인하면 여기에 잎이 돋습니다.")));
+      return;
+    }
+    var table = el("table", { className: "sa-table" }, [
+      el("caption", { className: "visually-hidden", text: "교사 목록" }),
+      el("thead", {}, [el("tr", {}, [
+        el("th", { scope: "col", text: "이름" }),
+        el("th", { scope: "col", text: "이메일" }),
+        el("th", { scope: "col", text: "상태" }),
+        el("th", { scope: "col" }, [el("span", { className: "visually-hidden", text: "동작" })])
+      ])])
+    ]);
+    var body = el("tbody", {});
+    rows.forEach(function (row) {
+      var isActive = row.state === "active";
+      var name = row.name || "이름 없음";
+      var action = isActive
+        ? button("비활성화", "danger", async function (event) {
+          var target = event.currentTarget;
+          var ok = await window.appConfirm(name + " 선생님을 비활성화할까요?\n이 선생님은 로그인할 수 없게 됩니다. 학급과 학생 자료는 남습니다.",
+            { title: "교사 비활성화", okLabel: "비활성화", danger: true });
+          if (ok) teacherAction("deactivate", row, target);
+        }, Object.assign({ "aria-label": name + " 비활성화" }, maintenanceAttrs()))
+        : button("다시 활성화", "", async function (event) {
+          var target = event.currentTarget;
+          var ok = await window.appConfirm(name + " 선생님을 다시 활성화할까요?\n다시 로그인해 기존 학급을 쓸 수 있습니다.",
+            { title: "교사 다시 활성화", okLabel: "다시 활성화" });
+          if (ok) teacherAction("reactivate", row, target);
+        }, Object.assign({ "aria-label": name + " 다시 활성화" }, maintenanceAttrs()));
+      body.appendChild(el("tr", { "data-teacher": row.teacher_id, className: isActive ? "" : "is-inactive" }, [
+        el("th", { scope: "row", "data-label": "이름", text: name }),
+        el("td", { "data-label": "이메일", className: "sa-mail", text: row.email || "" }),
+        el("td", { "data-label": "상태" }, [el("span", { className: "sa-badge" + (isActive ? " is-on" : "") }, [
+          el("span", { className: "sa-dot", "aria-hidden": "true" }),
+          isActive ? "활성" : "비활성" + (row.deactivated_at ? " · " + dateOnly(row.deactivated_at) + "부터" : "")
+        ])]),
+        el("td", { className: "sa-cell-action" }, [action, state.maintenance ? blockedNote() : null])
+      ]));
+    });
+    table.appendChild(body);
+    panel.appendChild(el("div", { className: "sa-table-wrap" }, [table]));
+  }
+
+  async function teacherAction(kind, row, control) {
+    if (control) control.disabled = true;
+    var name = (row.name || "이름 없음") + " 선생님";
+    try {
+      await postJson(kind === "deactivate" ? ENDPOINTS.teacherDeactivate : ENDPOINTS.teacherReactivate, { teacher_id: row.teacher_id });
+      toast(kind === "deactivate" ? name + "을 비활성화했습니다." : name + "을 다시 활성화했습니다.", "ok");
+      await loadTeachers();
+    } catch (error) {
+      if (control) control.disabled = false;
+      handleActionError(error);
+    }
+  }
+
+  /* ------------------------------------------------------------------ classes panel */
+
+  function renderClasses() {
+    var panel = $("panel-classes");
+    panel.textContent = "";
+    if (state.classId) {
+      renderClassDetail(panel);
+      return;
+    }
+    var rows = classRows();
+    var students = studentTotal();
+    panel.appendChild(panelHead("classes-title", rows ? "학급 " + rows.length + "개 · 학생 " + students + "명" : "학급", [],
+      "학급을 고르면 좌석 배치와 명단을 볼 수 있습니다. 읽기 전용이며 열람 기록이 남습니다."));
+    if (state.errors.dashboard) {
+      panel.appendChild(errorState(state.errors.dashboard, loadDashboard));
+      return;
+    }
+    if (!rows) {
+      panel.appendChild(loadingState("학급을 불러오는 중입니다."));
+      return;
+    }
+    if (!rows.length) {
+      panel.appendChild((emptyState("운영 중인 학급이 없습니다.", "선생님이 학급을 만들면 여기에 학년별 봉오리가 생깁니다.")));
+      return;
+    }
+    gradeGroups().forEach(function (group) {
+      var section = el("section", { className: "sa-section sa-grade", "data-grade": group.label, "aria-label": group.label });
+      section.appendChild(el("h2", {}, [group.label + " ", el("span", { className: "sa-h-note", text: group.classes.length + "개 학급" })]));
+      var grid = el("div", { className: "sa-class-grid" });
+      group.classes.forEach(function (row) {
+        var title = classTitle(row);
+        var tasks = formatNumber(row.assignments_published);
+        var studentsText = formatNumber(row.student_count);
+        grid.appendChild(card([
+          el("h3", { text: title }),
+          el("p", { className: "sa-card-meta", text: "학생 " + (studentsText === null ? "-" : studentsText) + "명 · 게시한 과제 " +
+            (tasks === null ? "표시 안 함" : tasks + "개") }),
+          row.incomplete ? el("p", { className: "sa-card-meta", text: "과제 자료가 많아 게시 과제 수를 다 세지 못했습니다." }) : null,
+          el("a", { className: "sa-btn", href: hashFor("classes", row.id), "aria-label": title + " 좌석과 명단 보기", text: "좌석·명단 보기",
+            on: { click: function (event) {
+              event.preventDefault();
+              navigate("classes", { classId: row.id, focusContent: true });
+            } } })
+        ], { className: "sa-card sa-class-card" }));
+      });
+      section.appendChild(grid);
+      panel.appendChild(section);
+    });
+  }
+
+  function seatLabel(seat) {
+    return (seat.number !== "" && seat.number != null ? seat.number + "번 " : "") + (seat.name || "");
+  }
+
+  function renderClassDetail(panel) {
+    var entry = state.data.classDetail;
+    var back = el("a", { className: "sa-back", href: "#classes", text: "학급 목록으로" });
+    panel.appendChild(back);
+    if (!entry || entry.id !== state.classId || (!entry.data && !entry.error)) {
+      panel.appendChild(panelHead("classes-title", "학급 보기", [], null));
+      panel.appendChild(loadingState("명단과 좌석을 불러오는 중입니다."));
+      return;
+    }
+    if (entry.error) {
+      panel.appendChild(panelHead("classes-title", "학급 보기", [], null));
+      panel.appendChild(errorState(entry.error, function () { loadClassDetail(state.classId); }));
+      return;
+    }
+    var data = entry.data;
+    var room = data["class"] || {};
+    var students = Array.isArray(data.students) ? data.students : [];
+    panel.appendChild(panelHead("classes-title", classTitle(room), [el("span", { className: "sa-title-note", text: "학생 " + students.length + "명" })],
+      "읽기 전용입니다. 열람 기록이 남습니다. 학생 명단과 좌석은 학교 업무에만 사용해 주세요."));
+
+    var tabs = el("div", { className: "sa-tabs", role: "tablist", "aria-label": "학급 보기 방식" });
+    var seatsPanel = el("div", { className: "sa-tabpanel", id: "class-tab-seats", role: "tabpanel", "aria-labelledby": "class-tabbtn-seats" });
+    var rosterPanel = el("div", { className: "sa-tabpanel", id: "class-tab-roster", role: "tabpanel", "aria-labelledby": "class-tabbtn-roster" });
+    [["seats", "좌석"], ["roster", "명단"]].forEach(function (pair) {
+      var selected = state.classTab === pair[0];
+      tabs.appendChild(el("button", {
+        type: "button", role: "tab", id: "class-tabbtn-" + pair[0], "aria-controls": "class-tab-" + pair[0],
+        "aria-selected": String(selected), tabindex: selected ? "0" : "-1", className: "sa-tab", text: pair[1],
+        on: {
+          click: function () { selectClassTab(pair[0]); },
+          keydown: function (event) {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "Home" || event.key === "End") {
+              event.preventDefault();
+              selectClassTab(state.classTab === "seats" ? "roster" : "seats");
+              var next = $("class-tabbtn-" + state.classTab);
+              if (next) next.focus();
+            }
+          }
+        }
+      }));
+    });
+    panel.appendChild(tabs);
+    seatsPanel.hidden = state.classTab !== "seats";
+    rosterPanel.hidden = state.classTab !== "roster";
+
+    var seating = data.seating;
+    if (!seating) {
+      seatsPanel.appendChild((emptyState("좌석 배치가 아직 없습니다.", "담임 선생님이 좌석을 정하면 여기에 보입니다.")));
+    } else {
+      var layout = seating.layout || { rows: 0, cols: 0, blocked: [] };
+      var blocked = {};
+      (layout.blocked || []).forEach(function (key) { blocked[key] = true; });
+      var bySeat = {};
+      (seating.seats || []).forEach(function (seat) { bySeat[seat.row + "-" + seat.col] = seat; });
+      var room2 = el("div", { className: "sa-room" });
+      room2.appendChild(el("div", { className: "sa-desk-band", text: "교탁" }));
+      var grid = el("div", { className: "sa-seats", role: "table", "aria-label": "좌석 배치(교탁 쪽이 위)" });
+      grid.style.setProperty("--cols", String(Math.max(1, layout.cols || 1)));
+      for (var r = 1; r <= layout.rows; r += 1) {
+        var line = el("div", { role: "row", className: "sa-seat-row" });
+        for (var c = 1; c <= layout.cols; c += 1) {
+          var key = r + "-" + c;
+          var seat = bySeat[key];
+          if (blocked[key]) line.appendChild(el("div", { role: "cell", className: "sa-seat is-blocked", "aria-label": r + "줄 " + c + "번째 자리: 쓰지 않는 자리" }));
+          else if (seat) line.appendChild(el("div", { role: "cell", className: "sa-seat", "aria-label": r + "줄 " + c + "번째 자리: " + seatLabel(seat) }, [
+            seat.number !== "" && seat.number != null ? el("span", { className: "sa-seat-no", text: String(seat.number), "aria-hidden": "true" }) : null,
+            el("span", { className: "sa-seat-name", text: seat.name || "", "aria-hidden": "true" })
+          ]));
+          else line.appendChild(el("div", { role: "cell", className: "sa-seat is-empty", "aria-label": r + "줄 " + c + "번째 자리: 배정 없음" }));
+        }
+        grid.appendChild(line);
+      }
+      room2.appendChild(grid);
+      seatsPanel.appendChild(el("div", { className: "sa-room-wrap" }, [room2]));
+      if (Array.isArray(seating.groups) && seating.groups.length) {
+        var groups = el("ul", { className: "sa-groups", "aria-label": "모둠" });
+        seating.groups.forEach(function (group) {
+          groups.appendChild(el("li", {}, [el("strong", { text: group.name || "모둠" }), " " + (group.members || []).map(seatLabel).join(", ")]));
+        });
+        seatsPanel.appendChild(el("h2", { className: "sa-sub", text: "모둠" }));
+        seatsPanel.appendChild(groups);
+      }
+    }
+
+    if (!students.length) rosterPanel.appendChild((emptyState("이 학급에 등록된 학생이 없습니다.", null)));
+    else {
+      var roster = el("ol", { className: "sa-roster" });
+      students.forEach(function (student) {
+        roster.appendChild(el("li", {}, [
+          el("span", { className: "sa-roster-no", text: student.number !== "" && student.number != null ? String(student.number) : "-" }),
+          el("span", { text: student.name || "" })
+        ]));
+      });
+      rosterPanel.appendChild(roster);
+    }
+    panel.appendChild(seatsPanel);
+    panel.appendChild(rosterPanel);
+  }
+
+  function selectClassTab(tab) {
+    state.classTab = tab;
+    renderPanel("classes");
+  }
+
+  /* ------------------------------------------------------------------ stats panel */
+
+  function renderStats() {
+    var panel = $("panel-stats");
+    panel.textContent = "";
+    var select = el("select", { id: "period-select", on: { change: function (event) {
+      var days = parseInt(event.target.value, 10);
+      if (days === 7 || days === 28 || days === 90) {
+        state.period = days;
+        loadDashboard();
+      }
+    } } }, [[28, "최근 28일"], [7, "최근 7일"], [90, "최근 90일"]].map(function (pair) {
+      return el("option", { value: String(pair[0]), text: pair[1], selected: state.period === pair[0] });
+    }));
+    panel.appendChild(el("header", { className: "sa-panel-head" }, [
+      el("div", { className: "sa-title-row is-spread" }, [
+        el("h1", { id: "stats-title", text: "학교 현황" }),
+        el("label", { className: "sa-inline-field", "for": "period-select" }, [el("span", { text: "기간" }), select])
+      ])
+    ]));
+    var data = state.data.dashboard;
+    if (state.errors.dashboard) {
+      panel.appendChild(errorState(state.errors.dashboard, loadDashboard));
+      return;
+    }
+    if (!data) {
+      panel.appendChild(loadingState("학교 현황을 불러오는 중입니다."));
+      return;
+    }
+    var period = data.period || {};
+    panel.appendChild(el("p", { className: "sa-lead", text: dateOnly(period.start) + " ~ " + dateOnly(period.end) +
+      (data.generated_at ? " · " + when(data.generated_at) + " 기준" : "") }));
+    var grid = el("div", { className: "sa-metrics" });
+    var metrics = data.metrics || {};
+    var definitions = data.definitions || {};
+    METRICS.forEach(function (metric) {
+      var value = formatNumber(metrics[metric.key]);
+      grid.appendChild(el("div", { className: "sa-metric" }, [
+        el("p", { className: "sa-metric-label", text: metric.label }),
+        el("p", { className: "sa-metric-value" + (value === null ? " is-withheld" : ""), text: value === null ? "표시 안 함" : value,
+          title: value === null ? WITHHELD : null }),
+        definitions[metric.key] ? el("p", { className: "sa-metric-note", text: definitions[metric.key] }) : null
+      ]));
+    });
+    panel.appendChild(grid);
+    var warnings = Array.isArray(data.warnings) ? data.warnings.filter(Boolean) : [];
+    warnings.forEach(function (text) { panel.appendChild(el("p", { className: "sa-callout is-warn", text: text })); });
+    panel.appendChild(renderTrend(Array.isArray(data.trend) ? data.trend : []));
+    panel.appendChild(el("p", { className: "sa-callout", text: data.disclaimer || "게임 이용 기록은 출결·학습 성취·평가 결과가 아닙니다." }));
+  }
+
+  function shortDay(value) {
+    var date = new Date(value);
+    return isNaN(date.getTime()) ? "" : (date.getMonth() + 1) + "/" + date.getDate();
+  }
+
+  function renderTrend(trend) {
+    var section = el("section", { className: "sa-section", "aria-labelledby": "trend-title" });
+    section.appendChild(el("h2", { id: "trend-title", text: "주별 게시한 과제" }));
+    var known = trend.length && trend.every(function (bucket) { return typeof bucket.assignments_published === "number"; });
+    var total = trend.reduce(function (sum, bucket) {
+      return sum + (typeof bucket.assignments_published === "number" ? bucket.assignments_published : 0);
+    }, 0);
+    if (!trend.length) {
+      section.appendChild((emptyState("이 기간에는 표시할 주별 기록이 없습니다.", null)));
+      return section;
+    }
+    section.appendChild(el("p", { className: "sa-note", text: known ? "이 기간에 과제를 " + total + "개 게시했습니다."
+      : "게시 과제 수를 다 세지 못한 주가 있어 일부 막대를 표시하지 않습니다." }));
+    if (known && total === 0) {
+      section.appendChild((emptyState("이 기간에 게시한 과제가 없습니다.", "선생님이 과제를 게시하면 주별 막대가 자랍니다.")));
+      return section;
+    }
+    var max = 1;
+    trend.forEach(function (bucket) {
+      if (typeof bucket.assignments_published === "number") max = Math.max(max, bucket.assignments_published);
+    });
+    var chart = el("div", { className: "sa-chart", "aria-hidden": "true" });
+    trend.forEach(function (bucket) {
+      var value = typeof bucket.assignments_published === "number" ? bucket.assignments_published : null;
+      var bar = el("div", { className: "sa-chart-bar" + (value === null ? " is-withheld" : "") });
+      bar.style.setProperty("--h", value === null ? "0" : String(Math.max(value ? 4 : 0, Math.round(value / max * 100))));
+      chart.appendChild(el("div", { className: "sa-chart-col" }, [
+        el("span", { className: "sa-chart-value", text: value === null ? "-" : String(value) }),
+        bar,
+        el("span", { className: "sa-chart-label", text: shortDay(bucket.start) })
+      ]));
+    });
+    section.appendChild(chart);
+    var table = el("table", { className: "sa-table is-compact" }, [
+      el("thead", {}, [el("tr", {}, [el("th", { scope: "col", text: "주" }), el("th", { scope: "col", text: "게시한 과제" })])])
+    ]);
+    var body = el("tbody", {});
+    trend.forEach(function (bucket) {
+      var value = typeof bucket.assignments_published === "number" ? bucket.assignments_published : null;
+      body.appendChild(el("tr", {}, [
+        el("th", { scope: "row", text: dateOnly(bucket.start) + " ~ " + dateOnly(bucket.end) }),
+        el("td", { text: value === null ? "표시 안 함" : value + "개" })
+      ]));
+    });
+    table.appendChild(body);
+    section.appendChild(el("details", { className: "sa-history" }, [el("summary", { text: "표로 보기" }), table]));
+    return section;
+  }
+
+  /* ------------------------------------------------------------------ render dispatch */
+
+  /* Re-rendering replaces the panel's nodes: keep keyboard focus on the same control (by id),
+     or on the panel heading when the focused node is gone. */
+  function renderPanel(branch) {
+    var panel = $("panel-" + branch);
+    var active = document.activeElement;
+    var inside = panel && active && active !== document.body && panel.contains(active);
+    var focusId = inside ? active.id : null;
+    drawPanel(branch);
+    if (!inside || !panel || panel.hidden) return;
+    var again = focusId ? document.getElementById(focusId) : null;
+    if (!again || !panel.contains(again)) again = panel.querySelector("h1");
+    if (again) {
+      if (again.tagName === "H1" || again.tagName === "H2") again.setAttribute("tabindex", "-1");
+      again.focus({ preventScroll: true });
+    }
+  }
+
+  function drawPanel(branch) {
+    if (branch === "todo") renderTodo();
+    else if (branch === "sites") renderSites();
+    else if (branch === "teachers") renderTeachers();
+    else if (branch === "classes") renderClasses();
+    else if (branch === "stats") renderStats();
+  }
+
+  function refreshView(branches) {
+    if (!state.branch) return;
+    if (!branches || branches.indexOf(state.branch) !== -1) renderPanel(state.branch);
+    renderChrome();
+    buildTree();
+  }
+
+  /* ------------------------------------------------------------------ loaders */
+
+  function handleAuthError(error) {
+    if (error && (error.status === 401 || error.status === 403)) {
+      showLogin("로그인이 만료되었거나 권한이 없습니다. 다시 로그인해 주세요.", "error");
+      return true;
+    }
+    return false;
+  }
+
+  function handleActionError(error) {
+    if (handleAuthError(error)) return;
+    if (error && (error.code === "MAINTENANCE_READ_ONLY" || error.status === 503)) {
+      setMaintenance(true);
+    }
+    toast(error && error.message ? error.message : "처리하지 못했습니다.", "error");
+  }
+
+  async function load(key, url, branches, after) {
+    state.loading[key] = true;
+    try {
+      state.data[key] = await request(url);
+      delete state.errors[key];
+      if (after) after();
+    } catch (error) {
+      if (handleAuthError(error)) throw error;
+      state.errors[key] = error.message;
+    } finally {
+      state.loading[key] = false;
+    }
+    refreshView(branches);
+  }
+
+  function loadDashboard() {
+    return load("dashboard", ENDPOINTS.dashboard + "?days=" + encodeURIComponent(state.period), ["classes", "stats"]);
+  }
+
+  function loadTeacherRequests() {
+    state.data.requests = null;
+    refreshView(["todo"]);
+    return load("requests", ENDPOINTS.teacherRequests + "?status=" + encodeURIComponent(state.requestStatus), ["todo"], function () {
+      if (state.requestStatus === "pending") state.data.pendingRequests = state.data.requests;
+      else if (state.data.requests && typeof state.data.requests.pending_count === "number") {
+        state.data.pendingRequests = { pending_count: state.data.requests.pending_count };
+      }
+    });
+  }
+
+  function loadPendingCount() {
+    if (state.requestStatus === "pending") return Promise.resolve();
+    return load("pendingRequests", ENDPOINTS.teacherRequests + "?status=pending", ["todo"]);
+  }
+
+  function loadTeachers() {
+    return load("teachers", ENDPOINTS.teachers, ["teachers"]);
+  }
+
+  function loadExternalHosts() {
+    return load("hosts", ENDPOINTS.hosts, ["todo", "sites"]);
+  }
+
+  async function loadClassDetail(classId) {
+    state.data.classDetail = { id: classId, data: null, error: null };
+    refreshView(["classes"]);
+    try {
+      var data = await request(ENDPOINTS.classDetail + "?class_id=" + encodeURIComponent(classId));
+      if (state.classId !== classId) return;
+      state.data.classDetail = { id: classId, data: data, error: null };
+    } catch (error) {
+      if (handleAuthError(error)) return;
+      state.data.classDetail = { id: classId, data: null, error: error.message };
+    }
+    refreshView(["classes"]);
+  }
+
+  async function loadServiceState() {
+    try {
+      var status = await request(ENDPOINTS.status);
+      setMaintenance(!!status && status.service_state === "maintenance");
+    } catch (error) {
+      /* The status endpoint is optional for this page: keep the current view. */
+    }
+  }
+
+  function setMaintenance(on) {
+    if (state.maintenance === on) return;
+    state.maintenance = on;
+    $("maintenance-banner").hidden = !on;
+    if (state.branch) renderPanel(state.branch);
+  }
+
+  /* ------------------------------------------------------------------ session */
+
+  function setLoginStatus(message, kind) {
+    var box = $("login-status");
+    box.textContent = message || "";
+    box.hidden = !message;
+    box.classList.toggle("is-error", kind === "error");
+    box.classList.toggle("is-ok", kind === "ok");
+  }
+
+  function showLogin(message, kind) {
+    document.body.classList.remove("is-signed-in");
+    state.profile = null;
+    state.branch = null;
+    state.classId = null;
+    state.data = { dashboard: null, requests: null, pendingRequests: null, teachers: null, hosts: null, classDetail: null };
+    state.errors = {};
+    state.rejecting = {};
+    $("login-panel").hidden = false;
+    $("dashboard").hidden = true;
+    $("plate").hidden = true;
+    $("crumb").hidden = true;
+    $("bar-count").hidden = true;
+    $("bar-school").hidden = true;
+    $("logout-button").hidden = true;
+    $("menu-button").hidden = true;
+    $("menu-apps-link").hidden = true;
+    $("foot-counts").textContent = "";
+    $("plate-tree").textContent = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".sa-panel"), function (panel) { panel.textContent = ""; panel.hidden = true; });
+    closeMenu();
+    document.title = "학교 학습 현황 | 생각쑥쑥";
+    setLoginStatus(message || "", kind);
+  }
+
+  async function enterDashboard(profile) {
+    state.profile = profile || {};
+    document.body.classList.add("is-signed-in");
+    $("login-panel").hidden = true;
+    $("dashboard").hidden = false;
+    $("plate").hidden = false;
+    $("crumb").hidden = false;
+    $("logout-button").hidden = false;
+    $("menu-button").hidden = false;
+    $("menu-apps-link").hidden = false;
+    var school = state.profile.school_name || "";
+    $("bar-school").textContent = school;
+    $("bar-school").hidden = !school;
+    setPlateOpen(true);
+    var first = parseHash();
+    show(first ? first.branch : "todo", first ? first.classId : null, {});
+    try {
+      await Promise.all([loadTeacherRequests(), loadExternalHosts(), loadTeachers(), loadDashboard(), loadServiceState()]);
+    } catch (error) {
+      return;
+    }
+    if (!first) navigate(defaultBranch(), { replace: true });
   }
 
   async function checkSession() {
+    loadServiceState();
     try {
       var profile = await request(ENDPOINTS.session, { method: "GET" });
       if (profile && profile.role === "school_admin") {
-        showDashboard(profile);
-        await loadDashboard();
-        await loadTeacherRequests();
-        await loadTeachers();
-        await loadExternalHosts();
+        await enterDashboard(profile);
         return;
       }
       showLogin();
@@ -698,10 +1636,13 @@
     var email = $("login-email").value.trim();
     var password = $("login-password").value;
     if (!email || !password) {
-      setStatus($("login-status"), "이메일과 비밀번호를 입력해 주세요.", "error");
+      setLoginStatus("이메일과 비밀번호를 모두 입력해 주세요.", "error");
+      (!email ? $("login-email") : $("login-password")).focus();
       return;
     }
-    setStatus($("login-status"), "로그인 중입니다.", "");
+    var submit = $("login-submit");
+    submit.disabled = true;
+    setLoginStatus("로그인 중입니다.", "");
     try {
       var profile = await request(ENDPOINTS.login, {
         method: "POST",
@@ -709,52 +1650,89 @@
         body: JSON.stringify({ login: email, password: password })
       });
       $("login-form").reset();
-      setStatus($("login-status"), "", "");
-      showDashboard(profile);
-      await loadDashboard();
-      await loadTeacherRequests();
-      await loadTeachers();
-      await loadExternalHosts();
+      setLoginStatus("", "");
+      await enterDashboard(profile);
     } catch (error) {
-      setStatus($("login-status"), error.message, "error");
+      setLoginStatus(error.message, "error");
+    } finally {
+      submit.disabled = false;
     }
   }
 
   async function handleLogout() {
     try {
-      await request(ENDPOINTS.logout, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({})
-      });
+      await postJson(ENDPOINTS.logout, {});
     } catch (error) {
       /* Clear the view even when the server session already expired. */
     }
-    showLogin();
-    setStatus($("login-status"), "로그아웃했습니다.", "ok");
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    showLogin("로그아웃했습니다.", "ok");
   }
+
+  /* ------------------------------------------------------------------ phone menu */
+
+  function closeMenu() {
+    $("menu-button").setAttribute("aria-expanded", "false");
+    $("bar-actions").classList.remove("is-open");
+  }
+
+  function toggleMenu() {
+    var open = $("menu-button").getAttribute("aria-expanded") !== "true";
+    $("menu-button").setAttribute("aria-expanded", String(open));
+    $("bar-actions").classList.toggle("is-open", open);
+    if (open) {
+      var first = $("bar-actions").querySelector("button, a");
+      if (first) first.focus();
+    }
+  }
+
+  /* ------------------------------------------------------------------ start */
 
   document.addEventListener("DOMContentLoaded", function () {
     $("login-form").addEventListener("submit", handleLogin);
     $("logout-button").addEventListener("click", handleLogout);
-    $("refresh-button").addEventListener("click", loadDashboard);
-    $("class-detail-close").addEventListener("click", function () {
-      $("class-detail").hidden = true;
-      $("roster-body").textContent = "";
-      $("seat-grid").textContent = "";
-      $("seat-groups").textContent = "";
-    });
-    $("external-host-refresh").addEventListener("click", loadExternalHosts);
-    $("teacher-request-refresh").addEventListener("click", loadTeacherRequests);
-    $("teacher-request-status").addEventListener("change", loadTeacherRequests);
-    $("teacher-list-refresh").addEventListener("click", loadTeachers);
-    $("period-select").addEventListener("change", function (event) {
-      var days = parseInt(event.target.value, 10);
-      if (days === 7 || days === 28 || days === 90) {
-        state.period = days;
-        loadDashboard();
+    $("toast-close").addEventListener("click", closeToast);
+    $("menu-button").addEventListener("click", toggleMenu);
+    $("plate-toggle").addEventListener("click", function () { setPlateOpen(!state.plateOpen); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && $("menu-button").getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        $("menu-button").focus();
       }
     });
+    document.addEventListener("click", function (event) {
+      if ($("menu-button").getAttribute("aria-expanded") === "true" &&
+          !event.target.closest("#bar-actions") && !event.target.closest("#menu-button")) closeMenu();
+    });
+    var tree = $("plate-tree");
+    tree.addEventListener("keydown", onTreeKey);
+    tree.addEventListener("click", onTreeClick);
+    tree.addEventListener("focusin", function (event) {
+      var item = event.target.closest('[role="treeitem"]');
+      if (item) Array.prototype.forEach.call(tree.querySelectorAll('[role="treeitem"]'), function (other) {
+        other.tabIndex = other === item ? 0 : -1;
+      });
+    });
+    window.addEventListener("popstate", function () {
+      if (!state.profile) return;
+      var target = parseHash();
+      if (target) show(target.branch, target.classId, { focusContent: true });
+    });
+    window.addEventListener("hashchange", function () {
+      if (!state.profile) return;
+      var target = parseHash();
+      if (target && (target.branch !== state.branch || target.classId !== state.classId)) show(target.branch, target.classId, { focusContent: true });
+    });
+    var onResize = function () {
+      setPlateOpen(state.plateOpen);
+    };
+    if (wideQuery.addEventListener) wideQuery.addEventListener("change", onResize);
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(drawPlate, 120);
+    });
+    document.addEventListener("thinkgrow-themechange", drawPlate);
     checkSession();
   });
 })();
