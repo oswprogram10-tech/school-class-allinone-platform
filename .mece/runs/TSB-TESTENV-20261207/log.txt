@@ -1,0 +1,5 @@
+[0m
+> build · gpt-6.1-sol
+[0m
+timestamp=2026-12-07T02:25:50.637Z level=WARN run=5ce64080 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
+timestamp=2026-12-07T02:25:51.322Z level=ERROR run=5ce64080 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1ada55affe5PYbP0LoYV4Z5B small=true agent=title mode=primary error.error="AI_APICallError: insufficient dedicated balance for this group"

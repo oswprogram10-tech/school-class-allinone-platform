@@ -1,0 +1,8 @@
+{
+ "id": "TSB-TESTENV-20261207",
+ "model": "xingchi/gpt-6.1-sol",
+ "code": null,
+ "mins": 0,
+ "report": false,
+ "fatal": "insufficient dedicated balance"
+}
