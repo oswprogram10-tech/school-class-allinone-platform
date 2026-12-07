@@ -890,8 +890,8 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.json": {
-    "mtime": 1796605640.902272,
-    "seen": 1796607222.4672236,
+    "mtime": 1796655103.5652103,
+    "seen": 1796659743.287554,
     "ast_hash": "177aa48f1bf1cabd57f0acdb66ca46b2",
     "semantic_hash": ""
   },
@@ -42747,8 +42747,8 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.md": {
-    "mtime": 1796605640.902272,
-    "seen": 1796607222.7351084,
+    "mtime": 1796655103.5652103,
+    "seen": 1796659743.4619977,
     "ast_hash": "388baed7f2e24883af365a96771221a8",
     "semantic_hash": ""
   },
@@ -48519,9 +48519,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.html": {
-    "mtime": 1796654178.5766146,
-    "seen": 1796654823.6813865,
-    "ast_hash": "7e746534a3951b3ed5dd7d92cdced854",
+    "mtime": 1796659537.9127326,
+    "seen": 1796659743.4858925,
+    "ast_hash": "741a694564ff8f1a26ced7bc2dae632e",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.html": {
@@ -122589,26 +122589,26 @@
     "semantic_hash": ""
   },
   "docs/ui-screens/UI-PLT-04/school-admin-dark-1280.png": {
-    "mtime": 1796616937.7835605,
-    "seen": 1796617011.0392308,
+    "mtime": 1796654845.0372012,
+    "seen": 1796659743.5021129,
     "ast_hash": "728341fbb59a4838c654f523003afcf6",
     "semantic_hash": ""
   },
   "docs/ui-screens/UI-PLT-04/school-admin-dark-390.png": {
-    "mtime": 1796616937.7835605,
-    "seen": 1796617011.0392325,
+    "mtime": 1796654845.0372012,
+    "seen": 1796659743.5021148,
     "ast_hash": "dc69af381382728fba0aa1bf3addf086",
     "semantic_hash": ""
   },
   "docs/ui-screens/UI-PLT-04/school-admin-light-1280.png": {
-    "mtime": 1796616937.7835605,
-    "seen": 1796617011.0392358,
+    "mtime": 1796654845.0372012,
+    "seen": 1796659743.5021174,
     "ast_hash": "7af59ae5b12d5b97442db9c32dee2f9f",
     "semantic_hash": ""
   },
   "docs/ui-screens/UI-PLT-04/school-admin-light-390.png": {
-    "mtime": 1796616937.7875605,
-    "seen": 1796617011.0392387,
+    "mtime": 1796654845.041201,
+    "seen": 1796659743.50212,
     "ast_hash": "24708cdfc1ebd95890f91f33f36ef33f",
     "semantic_hash": ""
   },
@@ -124215,9 +124215,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1796654773.9184744,
-    "seen": 1796654823.6612582,
-    "ast_hash": "54e4f6949d47bf8aa0654fe4b3c3f008",
+    "mtime": 1796659693.035534,
+    "seen": 1796659743.4663758,
+    "ast_hash": "408d5286692df9eba483d13fbdaaa1ed",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
@@ -124575,8 +124575,8 @@
     "semantic_hash": ""
   },
   "cloud/site/game-sdk/validate.mjs": {
-    "mtime": 1796605518.244634,
-    "seen": 1796607222.4757671,
+    "mtime": 1796655007.0796607,
+    "seen": 1796659743.2929895,
     "ast_hash": "a0152ad2fdcea1300425ba101377b618",
     "semantic_hash": ""
   },
@@ -126135,8 +126135,8 @@
     "semantic_hash": ""
   },
   "docs/design/screens/prod-bugfix-2026-11-18/A-attendance-meadow-on-1280.png": {
-    "mtime": 1796616937.6515605,
-    "seen": 1796617011.027358,
+    "mtime": 1796654845.0372012,
+    "seen": 1796659743.4931028,
     "ast_hash": "bbf8957b0d7384fc8802ccc486ae0f4d",
     "semantic_hash": ""
   },
@@ -128349,9 +128349,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.css": {
-    "mtime": 1796653552.441155,
-    "seen": 1796654823.6507115,
-    "ast_hash": "8c06efdccc9f866fe95a0595a3750463",
+    "mtime": 1796659537.8915098,
+    "seen": 1796659743.4563823,
+    "ast_hash": "46c7a99911826d1626aac9ab3028b471",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/inquiry.css": {
@@ -130302,6 +130302,18 @@
     "mtime": 1796654773.916971,
     "seen": 1796654823.6587656,
     "ast_hash": "20f5f2ceac55146a44f1095b9c3f0180",
+    "semantic_hash": ""
+  },
+  "tests/test_teacher_header_fit.js": {
+    "mtime": 1796659674.4075146,
+    "seen": 1796659743.4515467,
+    "ast_hash": "18fc1ee40872947a2ce71966d2aa7b58",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-header-fit.js": {
+    "mtime": 1796659537.8955097,
+    "seen": 1796659743.4567475,
+    "ast_hash": "e00510829f714346879c2bf04c93a4cd",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
