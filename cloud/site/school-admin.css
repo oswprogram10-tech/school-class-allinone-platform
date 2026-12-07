@@ -964,7 +964,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   margin: 40px auto;
   border: 1px solid var(--sa-line);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--sa-paper-3) 96%, transparent);
+  background: var(--sa-paper-3);
   box-shadow: 0 12px 40px rgba(36, 33, 26, .12);
 }
 .sa-main.is-arriving { animation: sa-arrive .45s ease-out both; }
