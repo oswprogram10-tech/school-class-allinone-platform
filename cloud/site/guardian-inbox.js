@@ -33,7 +33,7 @@ export function renderMessages() {
     const row = button(null, 'gp-row' + (unread ? ' unread' : ''));
     const text = node('span');
     const name = node('b', (link.student_name || '학생') + ' 담당 교사');
-    text.append(name, node('span', last ? last.body || '' : '아직 주고받은 메시지가 없어요. 눌러서 먼저 보낼 수 있어요.', 'sub'));
+    text.append(name, node('span', last ? last.body || '' : '아직 주고받은 메시지가 없어요. 눌러서 먼저 보낼 수 있어요.', last ? 'sub' : 'sub is-hint'));
     const side = node('span', null, 'side');
     side.append(node('span', last ? short(last.created_at) : link.class_name || ''));
     if (unread) side.append(node('span', '새 ' + unread, 'pill o'));

@@ -15,7 +15,9 @@
   --gp-radius-input: 28px;
   --gp-top-h: 64px;
   --gp-dock-h: 76px;
-  font-family: var(--tg-font);
+  /* 글꼴(guardian-fonts.css): 본문은 IBM Plex Sans KR, 제목·큰 숫자·표지는 고운바탕. 못 받으면 원래 글꼴로 */
+  --gp-font: "IBM Plex Sans KR", var(--tg-font);
+  --gp-font-display: "Gowun Batang", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
   color: var(--tg-text);
   background: var(--tg-bg);
   font-synthesis: none;
@@ -24,16 +26,19 @@
 :root[data-theme="dark"] { --gp-pen-orange: #ff8a66; --gp-pen-blue: #5cc0ff; }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: var(--tg-bg); color: var(--tg-text); font-size: var(--tg-text-base); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+body { margin: 0; min-height: 100vh; background: var(--tg-bg); color: var(--tg-text); font-family: var(--gp-font); font-size: var(--tg-text-base); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 body.gp-in-portal { overflow: hidden; height: 100dvh; }
 button, input, textarea { font: inherit; color: inherit; }
+/* 제목 글꼴: 책 제목처럼 고운바탕. 명조는 글자 사이를 덜 좁힌다. */
+.brand, .manuscript, .gp-head h3, .gp-next b, .gp-stat b, .gp-mini b, .child-heading h3, .gp-sheet h2, .gp-panel-head h2, .card-title,
+.gp-cover-title, .gp-end-text h3 { font-family: var(--gp-font-display); }
 /* tokens.css가 모든 버튼에 주는 초록 알약 모양을 이 화면에서는 걷어 내고, 아래 class마다 따로 정한다 */
 button { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--tg-focus); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
 
-.brand { display: inline-flex; align-items: baseline; padding: 7px 0; gap: 8px; font-weight: 800; font-size: 20px; letter-spacing: -.05em; color: var(--tg-text); text-decoration: none; }
+.brand { display: inline-flex; align-items: baseline; padding: 7px 0; gap: 8px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: var(--tg-text); text-decoration: none; }
 .brand small { font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--tg-text-muted); }
 .eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); }
 
@@ -48,7 +53,7 @@ button.secondary:hover { background: var(--tg-surface-2); }
 .gp-login { min-height: 100dvh; display: grid; place-items: center; padding: 28px 16px; }
 .gp-login-in { width: min(780px, 100%); }
 .gp-login .brand { margin-bottom: clamp(18px, 4vh, 40px); }
-.manuscript { margin: 0; font-size: clamp(22px, 3.3vw, 38px); line-height: 1.62; font-weight: 700; letter-spacing: -.035em; }
+.manuscript { margin: 0; font-size: clamp(22px, 3.3vw, 38px); line-height: 1.62; font-weight: 700; letter-spacing: -.02em; }
 .manuscript .soft { color: var(--tg-text-muted); font-weight: 600; }
 
 .tabs { display: inline-flex; gap: 4px; margin: clamp(22px, 5vh, 44px) 0 14px; padding: 4px; border: 1.5px solid var(--tg-text); border-radius: var(--tg-radius-pill); }
@@ -146,12 +151,12 @@ button.secondary:hover { background: var(--tg-surface-2); }
 .gp-idx b { color: var(--tg-text); font-variant-numeric: tabular-nums; }
 .gp-idx::after { content: ""; order: 1; flex: 0 0 40px; height: 1.5px; background: var(--tg-text); }
 .gp-idx span { order: 2; }
-.gp-head h3 { margin: 0; font-size: clamp(32px, 6.2vw, 72px); line-height: 1.08; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+.gp-head h3 { margin: 0; font-size: clamp(32px, 6.2vw, 72px); line-height: 1.08; letter-spacing: -.02em; font-weight: 800; text-wrap: balance; }
 .gp-head h3:focus { outline: none; }
 .gp-head p { margin: 14px 0 0; max-width: 640px; font-size: 17px; color: var(--tg-text-muted); }
 .gp-next { margin-top: 44px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 0; border: 0; border-top: 1.5px solid var(--tg-text); background: none; text-align: left; }
 .gp-next span { font-size: var(--tg-text-sm); font-weight: 700; color: var(--tg-text-muted); }
-.gp-next b { display: block; font-size: clamp(24px, 4vw, 40px); letter-spacing: -.04em; line-height: 1.15; color: var(--tg-text); }
+.gp-next b { display: block; font-size: clamp(24px, 4vw, 40px); letter-spacing: -.02em; line-height: 1.15; color: var(--tg-text); }
 .gp-next .arrow { font-size: 32px; line-height: 1; color: var(--tg-text); }
 .gp-next:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
@@ -173,14 +178,14 @@ button.secondary:hover { background: var(--tg-surface-2); }
 /* ---------- 공통 조각 ---------- */
 .card { background: var(--tg-surface); border: 1px solid var(--tg-line); border-radius: 12px; padding: 20px; }
 .card + .card { margin-top: 12px; }
-.card-title { margin: 0 0 12px; font-size: var(--tg-text-lg); letter-spacing: -.03em; }
+.card-title { margin: 0 0 12px; font-size: var(--tg-text-lg); letter-spacing: -.02em; }
 .empty-state { margin: 0; padding: 14px 0; color: var(--tg-text-muted); font-size: var(--tg-text-sm); }
 .muted { color: var(--tg-text-muted); }
 
 /* 홈 */
 .gp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .gp-stat { display: grid; gap: 2px; justify-items: start; padding: 16px; border: 1px solid var(--tg-line); border-radius: 12px; background: var(--tg-surface); text-align: left; }
-.gp-stat b { font-size: clamp(30px, 5vw, 48px); line-height: 1; letter-spacing: -.05em; font-weight: 800; }
+.gp-stat b { font-size: clamp(30px, 5vw, 48px); line-height: 1; letter-spacing: -.02em; font-weight: 800; }
 .gp-stat span { font-size: 13px; font-weight: 700; color: var(--tg-text-muted); }
 .gp-stat.zero b { color: var(--tg-line-strong); font-size: clamp(24px, 3.4vw, 32px); }
 .gp-stat:hover { border-color: var(--tg-text); }
@@ -205,7 +210,7 @@ button.secondary:hover { background: var(--tg-surface-2); }
 .gp-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
 .gp-mini .card { margin: 0; padding: 14px 16px; }
 .gp-mini span { font-size: 13px; font-weight: 700; color: var(--tg-text-muted); }
-.gp-mini b { display: block; margin-top: 2px; font-size: 36px; letter-spacing: -.05em; line-height: 1.1; }
+.gp-mini b { display: block; margin-top: 2px; font-size: 36px; letter-spacing: -.02em; line-height: 1.1; }
 .gp-mini .zero b { font-size: 26px; color: var(--tg-line-strong); }
 .gp-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 20px; }
 .gp-jump .sub { margin-right: 4px; font-size: 13px; font-weight: 700; color: var(--tg-text-muted); }
@@ -221,7 +226,7 @@ button.secondary:hover { background: var(--tg-surface-2); }
 .children-list { display: grid; gap: 28px; }
 .child-card { display: grid; gap: 12px; }
 .child-heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.child-heading h3 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+.child-heading h3 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
 .child-heading h3:focus { outline: none; }
 .child-heading p { margin: 0; color: var(--tg-text-muted); font-weight: 600; }
 .badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: var(--tg-radius-pill); font-size: 13px; font-weight: 800; border: 1.5px dashed var(--tg-line-strong); color: var(--tg-text-muted); }
@@ -277,7 +282,7 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
 .gp-sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; border-radius: 20px 20px 0 0; background: var(--tg-bg); color: var(--tg-text); }
 .gp-sheet::backdrop { background: rgba(0,0,0,.35); }
 .gp-sheet-in { padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
-.gp-sheet h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.04em; }
+.gp-sheet h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.02em; }
 .gp-pick { width: 100%; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border: 0; border-bottom: 1px solid var(--tg-line); background: none; text-align: left; }
 .gp-pick:last-child { border-bottom: 0; }
 .gp-pick .gp-av { width: 44px; height: 44px; font-size: 16px; }
@@ -312,10 +317,14 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   :root[data-theme="dark"] { --gp-desk: #17140f; --gp-desk-ink: 0 0 0; --gp-cover: #23452f; --gp-cover-edge: #3a5e47;
     --gp-dapple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0061' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 7.5 0 0 0 -3.55'/%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
     --gp-dapple-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .0048' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 8 0 0 0 -4.1'/%3E%3CfeGaussianBlur stdDeviation='10'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
-  /* 책상: html 바탕에 크림색과 나뭇잎 그림자 두 겹을 함께 깐다. 그림자를 움직이게 해 보았더니 GPU가 없는 기기에서
-     장 넘김이 끊겨(평균 20ms → 30ms) 멈춘 그림으로 둔다. */
-  :root:has(> body.gp-in-portal) { background: var(--gp-dapple-2) 70% 30% / cover no-repeat, var(--gp-dapple) center / cover no-repeat, var(--gp-desk); }
+  /* 책상: html 바탕은 크림색, 그 위 한 겹(::before)에 나뭇잎 그림자 두 무늬를 겹쳐 아주 천천히 흐르게 한다.
+     움직임은 transform만 쓰고(다시 그리지 않음), 장을 넘기거나 표지가 열리거나 뒤표지가 덮이는 동안에는 멈춘다. '동작 줄이기'면 멈춘 그림이다. */
+  :root:has(> body.gp-in-portal) { background: var(--gp-desk); }
   body.gp-in-portal { background: transparent; }
+  .portal-content::before { content: ""; position: fixed; inset: -8%; z-index: -1; pointer-events: none; will-change: transform;
+    background: var(--gp-dapple-2) 70% 30% / cover no-repeat, var(--gp-dapple) center / cover no-repeat; animation: gp-drift 56s ease-in-out infinite alternate; }
+  .portal-content:is(:has(.gp-deck.is-turning), .gp-opening, .gp-shutting)::before { animation-play-state: paused; }
+  @keyframes gp-drift { 0% { transform: translate3d(-3%, -2%, 0) rotate(-.6deg); } 50% { transform: translate3d(1%, 2.5%, 0) rotate(.4deg); } 100% { transform: translate3d(3.5%, -1%, 0) rotate(.8deg); } }
 
   /* 위 띠: 가운데 로고, 오른쪽 끝 자녀 고르기 */
   .gp-top { height: var(--gp-top-h); padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; border-bottom: 0; background: transparent; }
@@ -430,7 +439,7 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   .gp-cover-out::before { content: ""; position: absolute; inset: 22px 22px 22px 36px; border: 1px solid color-mix(in srgb, var(--gp-mark-yellow) 45%, transparent); border-radius: 4px; pointer-events: none; }
   .gp-cover-out.is-back::before { inset: 22px 36px 22px 22px; }
   .gp-cover-sprout { width: 76px; height: 76px; fill: none; stroke: var(--gp-mark-yellow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .gp-cover-title { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; }
+  .gp-cover-title { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
   .gp-cover-kind { margin: 0; font-size: 20px; font-weight: 800; }
   .gp-cover-name { position: absolute; left: 40px; right: 24px; bottom: 44px; margin: 0; font-size: 14px; color: color-mix(in srgb, var(--gp-cover-ink) 80%, transparent); }
   .is-back .gp-cover-sprout { width: 44px; height: 44px; }
@@ -442,7 +451,7 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
   /* 뒤표지: 오른쪽 면이 뒤표지와 함께 왼쪽으로 덮이고, 오른쪽 책상에 끝 인사와 버튼이 놓인다 */
   .gp-closed .gp-deck { clip-path: inset(-120px 50% -120px -120px); }
   .gp-end-text { position: absolute; top: 50%; left: calc(50% + 56px); right: 0; translate: 0 -50%; pointer-events: auto; }
-  .gp-end-text h3 { margin: 0 0 12px; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -.04em; }
+  .gp-end-text h3 { margin: 0 0 12px; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -.02em; }
   .gp-end-text h3:focus { outline: none; }
   .gp-end-lede { margin: 0 0 24px; max-width: 30ch; color: var(--tg-text-muted); }
   .gp-end-actions { display: flex; flex-wrap: wrap; gap: 10px; }

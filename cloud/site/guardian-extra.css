@@ -9,6 +9,8 @@
 .gp-row .sub { display: block; margin-top: 2px; font-size: var(--tg-text-sm); color: var(--tg-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gp-row .side { display: grid; justify-items: end; gap: 6px; font-size: 13px; color: var(--tg-text-muted); }
 .gp-row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+/* 아직 메시지가 없을 때의 안내는 미리보기가 아니라 줄이지 않는다. */
+.gp-row .sub.is-hint { white-space: normal; }
 .gp-row.unread .sub { color: var(--tg-text); font-weight: 600; }
 .gp-dot { display: inline-block; width: 9px; height: 9px; margin: 0 7px 0 1px; border-radius: 50%; background: var(--gp-mark-orange); vertical-align: .18em; }
 .gp-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -21,7 +23,7 @@
 .gp-panel::backdrop { background: rgba(0,0,0,.35); }
 .gp-panel-in { display: flex; flex-direction: column; height: 100%; }
 .gp-panel-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--tg-line); }
-.gp-panel-head h2 { flex: 1; margin: 0; font-size: 20px; letter-spacing: -.04em; min-width: 0; }
+.gp-panel-head h2 { flex: 1; margin: 0; font-size: 20px; letter-spacing: -.02em; min-width: 0; }
 .gp-panel-head .sub { display: block; font-size: 13px; font-weight: 600; color: var(--tg-text-muted); }
 .gp-close { width: 44px; height: 44px; border: 1.5px solid var(--tg-text); border-radius: 50%; background: transparent; font-size: 18px; font-weight: 700; flex: none; }
 .gp-panel-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px; }

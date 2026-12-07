@@ -757,3 +757,52 @@ test('drag: pulling the outer edge of the right page past half turns it; letting
     assert.deepEqual(await visibleSecs(page), ['records-panel']);
   }, { motion: true });
 });
+
+// ---------------------------------------------------------------- 책상 나뭇잎 그림자, 글꼴
+
+const deskShadow = page => page.evaluate(() => {
+  const style = getComputedStyle(document.querySelector('.portal-content'), '::before');
+  return { name: style.animationName, state: style.animationPlayState, image: style.backgroundImage.startsWith('url(') };
+});
+
+test('desk: the leaf shadows drift slowly on PC, pause while a page turns, and stay still with reduced motion', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await leafGone(page);
+    assert.deepEqual(await deskShadow(page), { name: 'gp-drift', state: 'running', image: true });
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('.gp-leaf');
+    assert.equal((await deskShadow(page)).state, 'paused', 'paused during the turn');
+    await leafGone(page);
+    assert.equal((await deskShadow(page)).state, 'running', 'moves again afterwards');
+  }, { motion: true });
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    const still = await deskShadow(page);
+    assert.equal(still.name, 'none');
+    assert.equal(still.image, true, 'the shadows are still there, only not moving');
+  });
+});
+
+test('fonts: body text uses IBM Plex Sans KR and headings Gowun Batang, both served from this site', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.evaluate(() => document.fonts.ready);
+    const fonts = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).fontFamily,
+      head: getComputedStyle(document.querySelector('.gp-sec.is-open .gp-head h3')).fontFamily,
+      loaded: [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replace(/"/g, '')),
+    }));
+    assert.match(fonts.body, /^"?IBM Plex Sans KR"?,/);
+    assert.match(fonts.head, /^"?Gowun Batang"?,/);
+    assert.ok(fonts.loaded.includes('IBM Plex Sans KR') && fonts.loaded.includes('Gowun Batang'), 'both fonts loaded');
+  });
+  const css = fs.readFileSync(path.join(root, 'cloud/site/guardian-fonts.css'), 'utf8');
+  const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map(match => match[1]);
+  assert.ok(urls.length > 0);
+  for (const url of urls) {
+    assert.match(url, /^\/vendor\/fonts\/(gowun-batang|ibm-plex-sans-kr)\/[\w.-]+\.woff2$/);
+    assert.ok(fs.existsSync(path.join(root, 'cloud/site', url)), url);
+  }
+  assert.match(css, /SIL OPEN FONT LICENSE Version 1\.1/, 'the licence text ships with the fonts');
+});

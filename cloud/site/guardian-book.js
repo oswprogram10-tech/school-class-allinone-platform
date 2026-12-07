@@ -413,9 +413,17 @@ function closeBook(instant) {
       back.shadeA.animate(BOARD_SHADE_A, timing), back.shadeB.animate(BOARD_SHADE_B, timing),
       text.animate([{opacity: 0, transform: 'translateX(-12px)'}, {opacity: 0, transform: 'translateX(-12px)', offset: .6}, {opacity: 1, transform: 'none'}], {duration: CLOSE_MS + 250, fill: 'both', easing: 'ease-out'}),
     ];
+    hush(closed.anims[0]);
   }
   else back.item.style.transform = 'rotateY(-180deg)';
   title.focus({preventScroll: true});
+}
+
+// 뒤표지가 덮이거나 펴지는 동안 책상의 나뭇잎 그림자를 멈춘다(그만큼 가볍게)
+function hush(anim) {
+  portal.classList.add('gp-shutting');
+  const done = () => portal.classList.remove('gp-shutting');
+  anim.finished.then(done, done);
 }
 
 function reopen(instant, then) {
@@ -437,6 +445,7 @@ function reopen(instant, then) {
   const flip = back.item.animate([{transform: 'rotateY(-180deg)'}, {transform: 'rotateY(0deg)'}], timing);
   back.shadeA.animate([...BOARD_SHADE_A].reverse(), timing);
   back.shadeB.animate([...BOARD_SHADE_B].reverse(), timing);
+  hush(flip);
   flip.onfinish = finish;
 }
 // 로그아웃하거나 휴대폰 크기로 바뀌면 덮인 책을 바로 편다
