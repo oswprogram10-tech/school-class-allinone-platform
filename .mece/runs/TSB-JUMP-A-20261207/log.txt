@@ -1,0 +1,5 @@
+[0m
+> build · gpt-6.1-sol
+[0m
+timestamp=2026-12-07T02:50:01.890Z level=WARN run=94081d15 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
+timestamp=2026-12-07T02:50:06.841Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=true agent=title mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
