@@ -147,12 +147,15 @@ test('el(label, text, control) misuse is gone: controls are appended inside the 
   const skip = new Set(['cloud-adaptive-diagnostics-ui.js']); // card C owns this file
   const files = fs.readdirSync('cloud/site').filter(name => name.endsWith('.js') && !skip.has(name)).map(name => 'cloud/site/' + name)
     .concat(fs.readdirSync('학생용_프로그램').filter(name => name.endsWith('.js')).map(name => '학생용_프로그램/' + name));
-  // These files define their own el(tag, className, text) helper.
+  // These files define their own el(tag, className, text) helper, where a third argument is the text.
   const ownEl = new Set(['migration-connect.js', 'help-request-widget.js', 'login-leaf.js']);
+  // Later files with the same helper (games hall, games collage, popular marketplace) are recognised by it.
+  const ownHelper = /(?:function\s+el\s*|(?:const|let)\s+el\s*=\s*)\(\s*tag\s*,\s*className\s*,\s*text\s*\)/;
   const bad = [];
   for (const file of files) {
     if (ownEl.has(path.basename(file))) continue;
     const source = read(file);
+    if (ownHelper.test(source)) continue;
     const pattern = /\bel\(\s*'(?:label|div|p|span|section|fieldset|button|a)'\s*,\s*(?:'[^']*'|"[^"]*"|`[^`]*`|[\w.$]+)\s*,\s*([^{\s][^\n]{0,30})/g;
     let match;
     while ((match = pattern.exec(source))) bad.push(file + ': ' + match[0]);

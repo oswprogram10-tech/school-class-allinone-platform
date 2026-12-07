@@ -213,6 +213,10 @@ test('teacher-calendar.js defines dateOfKey once', () => {
   assert.equal(count(calendarSource, 'function dateOfKey('), 1);
 });
 
-test('the differently written pad in essay.js is left alone', () => {
-  assert.equal(count(essaySource, "const pad = number => String(number).padStart(2,'0');"), 1);
+test('the differently written pad (essay.js, now in essay-weekly-calendar.js) is left alone', () => {
+  // weeklyCalendarView() moved out of essay.js byte for byte into essay-weekly-calendar.js (plan 5-3), pad included.
+  const weekly = fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-weekly-calendar.js'), 'utf8');
+  const pad = "const pad = number => String(number).padStart(2,'0');";
+  assert.equal(count(essaySource, pad), 0);
+  assert.equal(count(weekly, pad), 1);
 });
