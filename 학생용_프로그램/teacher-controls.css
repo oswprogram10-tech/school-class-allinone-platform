@@ -10,7 +10,8 @@
  *     move 1000/80 → .51s, lift 2000/80 → .21s, menu open 417.6/29.2 → .42s with a 3% overshoot;
  *   - a browser without linear() keeps the cubic-bezier fallbacks (the linear() curves sit in @supports).
  *
- * teacher-controls.js builds the switch and slider markup and runs the press spring, the drag and the menu.
+ * teacher-controls.js builds the switch, slider and −/+ markup and runs the press spring, the drag and the menu;
+ * teacher-glass-parts.js runs the segment lens (H1), the student search (H2) and the grading sheet (H4).
  * Teacher pages only (only 교사용_프로그램/essay.html links this file) and every rule starts with
  * body[data-role="teacher"]. The app's high contrast theme (Q1) gets none of the glass: there the native
  * controls show, the slider copy is hidden and the menu is solid black and white.
@@ -171,8 +172,37 @@ body[data-role="teacher"].theme-high-contrast .tg-switch { width: auto; height: 
 body[data-role="teacher"].theme-high-contrast .tg-switch > :not(input) { display: none; }
 
 /* ---- Slider (G3): a 6px rail and a 36×24 thumb that lifts to a 60×40 lens; it follows a score field ---- */
-body[data-role="teacher"] .tg-score-row { display: flex; align-items: center; gap: 14px; }
-body[data-role="teacher"] .tg-score-row > input[type="number"] { flex: 0 0 84px; width: 84px; }
+body[data-role="teacher"] .tg-score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+body[data-role="teacher"] .tg-score-row > input[type="number"] { flex: 0 0 64px; width: 64px; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+body[data-role="teacher"] .tg-score-row > input[type="number"]::-webkit-inner-spin-button,
+body[data-role="teacher"] .tg-score-row > input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+body[data-role="teacher"] .tg-score-row > .tg-slider { margin-left: 8px; }
+/* −/+ stepper (H3): 44px round glass keys, big enough for a finger on a Chromebook or tablet */
+body[data-role="teacher"] .tg-score-row > .tc-step {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+body[data-role="teacher"] .tg-score-row > .tc-step[aria-disabled="true"] { opacity: .4; cursor: default; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tg-score-row > .tc-step {
+  border: 0;
+  background: var(--tc-field);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .27), inset 0 -1px 0 rgb(255 255 255 / .08), 0 0 0 .5px rgb(0 0 0 / .2);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 0 0 / .3);
+}
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tg-score-row > .tc-step:not([aria-disabled="true"]):hover { background: var(--tc-field-active); }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tg-score-row > .tc-step:not([aria-disabled="true"]):active { background: rgb(150 150 150 / .48); }
 body[data-role="teacher"] .tg-slider {
   --tc-p: 0;
   position: relative;
@@ -347,23 +377,185 @@ body[data-role="teacher"] .tc-menu-item:disabled { color: rgb(235 235 245 / .4);
 body[data-role="teacher"] .tc-menu-item.is-danger { color: var(--tc-danger-text); }
 body[data-role="teacher"] .tc-menu-sep { height: 1px; margin: 5px 10px; border: 0; background: rgb(255 255 255 / .14); }
 
+/* ---- Segment lens (H1, teacher-glass-parts.js): one glass lens slides to the chosen tab; a press lifts it ---- */
+body[data-role="teacher"] .tc-seg { position: relative; isolation: isolate; }
+body[data-role="teacher"] .tc-seg-lens { display: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tc-seg-lens.is-placed {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: var(--tc-seg-w);
+  height: var(--tc-seg-h);
+  translate: var(--tc-seg-x) var(--tc-seg-y);
+  border-radius: 999px;
+  background: rgb(255 255 255 / .14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 0 0 1px rgb(255 255 255 / .22);
+  pointer-events: none;
+  transition: translate .51s var(--tc-ease-move), width .51s var(--tc-ease-move), height .51s var(--tc-ease-move), scale .21s var(--tc-ease-lift), background-color .2s ease, box-shadow .2s ease;
+}
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tc-seg-lens.is-instant { transition: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tc-seg-lens.is-lifted {
+  scale: 1.12;
+  background: rgb(255 255 255 / .06);
+  box-shadow: var(--tc-thumb-shadow);
+  -webkit-backdrop-filter: blur(.5px) brightness(1.15) saturate(1.5);
+  backdrop-filter: blur(.5px) brightness(1.15) saturate(1.5);
+}
+/* the chosen item drops its own fill: the lens is the fill now */
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tc-seg > [aria-selected="true"],
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .tc-seg > [aria-checked="true"] { background: transparent; box-shadow: none; }
+
+/* ---- Student search (H2): a search box over the hidden student <select> ---- */
+body[data-role="teacher"] .tc-combo { position: relative; display: block; }
+body[data-role="teacher"] .tc-combo > input[role="combobox"] { width: 100%; box-sizing: border-box; padding-right: 40px; }
+body[data-role="teacher"] select.tc-combo-native { display: none; }
+body[data-role="teacher"] .tc-combo-caret {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  opacity: .7;
+  pointer-events: none;
+  transition: rotate .21s var(--tc-ease-lift), margin-top .21s var(--tc-ease-lift);
+}
+body[data-role="teacher"] .tc-combo.is-open .tc-combo-caret { rotate: 225deg; margin-top: -2px; }
+body[data-role="teacher"] .tc-combo-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 950;
+  box-sizing: border-box;
+  max-height: 300px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--tc-surface);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .38), inset 0 1px 0 rgb(255 255 255 / .16), 0 0 0 .5px rgb(0 0 0 / .3);
+  color: #fff;
+  animation: tc-menu-fade .14s ease-out both;
+}
+body[data-role="teacher"] .tc-combo-list[hidden] { display: none; }
+body[data-role="teacher"] .tc-combo-option { box-sizing: border-box; min-height: 40px; margin: 0; padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+body[data-role="teacher"] .tc-combo-option[aria-selected="true"] { background: rgb(255 255 255 / .14); }
+body[data-role="teacher"] .tc-combo-option.is-current { font-weight: 700; }
+body[data-role="teacher"] .tc-combo-option.is-current::after { content: " ✓"; color: var(--tc-on); }
+body[data-role="teacher"] .tc-combo-empty { padding: 9px 12px; color: rgb(235 235 245 / .6); }
+body[data-role="teacher"].theme-high-contrast .tc-combo-list { background: #000; border: 2px solid #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; animation: none; }
+body[data-role="teacher"].theme-high-contrast .tc-combo-option[aria-selected="true"] { background: yellow; color: #000; }
+body[data-role="teacher"].theme-high-contrast .tc-combo-option.is-current::after { color: inherit; }
+
+/* ---- Grading sheet (H4): at 760px and narrower the grading panel is a sheet at the bottom of the screen ---- */
+body[data-role="teacher"] .tc-sheet-handle { display: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  top: auto;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  box-sizing: border-box;
+  height: var(--tc-sheet-h, 64px);
+  max-height: calc(100vh - 16px);
+  margin: 0;
+  padding: 0 16px 16px;
+  border: 0;
+  border-radius: 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(28 28 31 / .9);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 -8px 40px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .16), 0 0 0 .5px rgb(0 0 0 / .3);
+  transition: height .42s var(--tc-ease-open);
+}
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet:is(.is-dragging, .is-instant) { transition: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet[data-detent="peek"] { overflow: hidden; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet > .tc-sheet-handle {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  width: calc(100% + 32px);
+  height: 64px;
+  min-height: 64px;
+  margin: 0 -16px 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: rgb(30 30 33);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .08);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: none;
+  cursor: grab;
+  touch-action: none;
+}
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet[data-detent="peek"] > .tc-sheet-handle { border-radius: 26px; box-shadow: none; }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet > .tc-sheet-handle::after { content: attr(data-title); }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast).teacher-work-view #workspace .grading-rubric-pane.tc-sheet > .tc-sheet-handle:focus-visible { outline: 2px solid var(--tc-ring); outline-offset: -4px; }
+body[data-role="teacher"] .tc-sheet-grip { display: block; width: 40px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .4); }
+/* the answer and the save buttons above stay reachable over the folded sheet */
+body[data-role="teacher"].teacher-app-view.teacher-work-view.tc-sheet-on:not(.theme-high-contrast) #workspace { padding-bottom: 112px; }
+/* #workspace's own backdrop-filter (and the transform of its entry animation) would make it the box the fixed sheet
+   is placed in, so the folded sheet sat below the screen. As essay.css Z1 does for the 함께 탐구실 dialog, they are
+   dropped while the sheet is on; here the same blur moves to a ::before (same glass tokens), so the panel looks the same. */
+body[data-role="teacher"].teacher-app-view.teacher-work-view.tc-sheet-on:not(.theme-high-contrast) #workspace {
+  position: relative;
+  isolation: isolate;
+  transform: none !important;
+  animation: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-role="teacher"].teacher-app-view.teacher-work-view.tc-sheet-on:not(.theme-high-contrast) #workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+  backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
+}
+
 /* High contrast (Q1): the menu is solid black with white lines; nothing is see-through. */
 body[data-role="teacher"].theme-high-contrast .tc-menu { background: #000; border: 2px solid #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 body[data-role="teacher"].theme-high-contrast .tc-menu-title { color: #fff; }
 body[data-role="teacher"].theme-high-contrast .tc-menu-item:not(:disabled):is(:hover, :focus-visible) { background: yellow; color: #000; }
 body[data-role="teacher"].theme-high-contrast .tc-menu-item.is-danger { color: #fff; text-decoration: underline; }
 
+/* The two blocks below use !important on purpose: they must beat every state rule above (held, dragging, the sheet's
+   #workspace rule) whatever its weight, and they only ever take motion or see-through glass away. */
 @media (prefers-reduced-motion: reduce) {
-  body[data-role="teacher"] .tg-switch *,
-  body[data-role="teacher"] .tg-slider *,
+  body[data-role="teacher"] :is(.tg-switch-track, .tg-switch-fill, .tg-switch-thumb, .tg-switch-face, .tg-slider-fill, .tg-slider-thumb, .tg-slider-face, .tc-seg-lens, .tc-combo-caret, .grading-rubric-pane.tc-sheet),
   body[data-role="teacher"] input[type="checkbox"],
-  body[data-role="teacher"] input[type="radio"] { transition: none; }
-  body[data-role="teacher"] .tc-menu,
-  body[data-role="teacher"] .tc-menu.is-closing { animation: none; }
-  body[data-role="teacher"] :is(#workspace, dialog) button[data-busy="true"]::after { animation: tc-busy-show 0s linear .3s forwards; }
+  body[data-role="teacher"] input[type="radio"] { transition: none !important; }
+  body[data-role="teacher"] :is(.tc-menu, .tc-menu.is-closing, .tc-combo-list) { animation: none !important; }
+  body[data-role="teacher"] :is(#workspace, dialog) button[data-busy="true"]::after { animation: tc-busy-show 0s linear .3s forwards !important; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  body[data-role="teacher"] .tc-menu { background: #1c1c1f; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  body[data-role="teacher"] :is(.tg-switch-thumb, .tg-slider-thumb) { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  body[data-role="teacher"] :is(.tg-switch, .tg-slider).is-held :is(.tg-switch-face, .tg-slider-face) { opacity: 1; }
+  body[data-role="teacher"] :is(.tc-menu, .tc-combo-list, .grading-rubric-pane.tc-sheet) { background: #1c1c1f !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body[data-role="teacher"] :is(.tg-switch-thumb, .tg-slider-thumb, .tc-seg-lens) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body[data-role="teacher"] :is(.tg-switch-face, .tg-slider-face) { opacity: 1 !important; }
+  body[data-role="teacher"] .tc-seg-lens.is-lifted { background: rgb(255 255 255 / .22) !important; }
+  body[data-role="teacher"].tc-sheet-on #workspace::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }

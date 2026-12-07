@@ -66,6 +66,18 @@ function fakeButton(text, { cls = '', aria = null, disabled = false, hidden = fa
   };
 }
 
+test('H3: the −/+ buttons move one step and stay inside the range', () => {
+  const r = { min: 0, max: 5, step: 1 };
+  assert.equal(TC.stepValue('3', r, 1), 4);
+  assert.equal(TC.stepValue('3', r, -1), 2);
+  assert.equal(TC.stepValue('5', r, 1), 5);
+  assert.equal(TC.stepValue('0', r, -1), 0);
+  assert.equal(TC.stepValue('', r, 1), 1, 'an empty field starts one above the bottom');
+  assert.equal(TC.stepValue('', r, -1), 0);
+  assert.equal(TC.stepValue('10', r, 1), 5, 'a value already over the top is brought back');
+  assert.equal(TC.stepValue('4', { min: 0, max: 10, step: 2 }, 1), 6);
+});
+
 test('G4: the menu lists a row\'s visible buttons once each, in order, with their state', () => {
   const row = {
     querySelectorAll: () => [

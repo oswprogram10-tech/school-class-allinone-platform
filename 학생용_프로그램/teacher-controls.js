@@ -6,7 +6,7 @@
  *      then springs back. Mouse grows 6px on the longer side, a finger 15px (glisse's POINTER / TOUCH feel).
  *  G2  Setting checkboxes (label.check-field) become switches (role="switch"); a held thumb lifts into a glass
  *      lens and can be dragged. Checkboxes that confirm something ("…확인했습니다", "…합니다") stay checkboxes.
- *  G3  A score field with a small whole-number range (the rubric scores) gets a slider beside it. The number
+ *  G3  A score field with a small whole-number range (the rubric scores) gets −/+ buttons (H3) and a slider beside it. The number
  *      field stays the one real control: the slider is a pointer shortcut (aria-hidden, out of the tab order)
  *      and writes the field, firing its input event, so the page's own handlers run as if typed.
  *  G4  Context menu: right-click, or press and hold for 500ms, on a row or card that has buttons. The row grows
@@ -63,6 +63,13 @@
     return { min, max, step };
   }
 
+  /** The value a −/+ press gives: one step down or up, kept inside the range; an empty field starts at the bottom. */
+  function stepValue(value, range, dir) {
+    const v = parseFloat(value);
+    const next = isFinite(v) ? v + dir * range.step : (dir > 0 ? range.min + range.step : range.min);
+    return clamp(next, range.min, range.max);
+  }
+
   /** Where the value sits along the slider, 0…1 (an empty field sits at the start). */
   function fraction(value, range) {
     const v = parseFloat(value);
@@ -93,7 +100,7 @@
     const out = [];
     for (const node of container.querySelectorAll(ACTION)) {
       if (!visible(node)) continue;
-      if (node.matches?.('.tg-switch *, .tg-slider *, summary')) continue;
+      if (node.matches?.('.tg-switch *, .tg-slider *, summary, .tc-step, .tc-sheet-handle')) continue;
       const label = actionLabel(node);
       if (!label || seen.has(label)) continue;
       seen.add(label);
@@ -110,7 +117,7 @@
   /** The row or card a press at `start` belongs to, and its buttons; null where the browser's menu stays. */
   function menuTarget(start) {
     if (!start || !start.closest) return null;
-    if (start.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], a[href], .tc-menu, .tg-switch, .tg-slider')) return null;
+    if (start.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], a[href], .tc-menu, .tg-switch, .tg-slider, .tg-score-row, .tc-combo, .tc-sheet-handle, .tc-seg')) return null;
     const root = start.closest(ROOTS);
     if (!root) return null;
     for (let node = start.closest(ITEM); node; node = node.parentElement && node.parentElement.closest(ITEM)) {
@@ -341,7 +348,43 @@
     if (!empty) s.input.value = s.number.value;
     s.box.style.setProperty('--tc-p', fraction(s.number.value, range).toFixed(4));
     s.box.classList.toggle('is-empty', empty);
-    s.box.classList.toggle('is-disabled', !!(s.number.disabled || s.number.readOnly));
+    const off = !!(s.number.disabled || s.number.readOnly);
+    s.box.classList.toggle('is-disabled', off);
+    const v = parseFloat(s.number.value);
+    // aria-disabled, not disabled: a button that loses focus under the keyboard would drop it on the page
+    s.minus.setAttribute('aria-disabled', String(off || (isFinite(v) && v <= range.min)));
+    s.plus.setAttribute('aria-disabled', String(off || (isFinite(v) && v >= range.max)));
+  }
+
+  // H3 stepper: −/+ beside the score field. A press steps once, a held press keeps stepping (after 400ms, every 110ms).
+  function stepper(s, dir) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tc-step';
+    b.textContent = dir < 0 ? '−' : '+';
+    b.setAttribute('aria-label', dir < 0 ? '1 줄이기' : '1 늘리기');
+    if (s.number.id) b.setAttribute('aria-controls', s.number.id);
+    const once = () => {
+      if (b.getAttribute('aria-disabled') === 'true') return false;
+      const range = sliderRange(s.number) || s.range;
+      const next = String(stepValue(s.number.value, range, dir));
+      if (next === s.number.value) return false;
+      s.number.value = next;
+      fire(s.number, ['input', 'change']);
+      syncSlider(s);
+      return true;
+    };
+    let timer = 0;
+    const stop = () => { clearTimeout(timer); clearInterval(timer); timer = 0; };
+    b.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      once();
+      stop();
+      timer = setTimeout(() => { timer = setInterval(() => { if (!once()) stop(); }, 110); }, 400);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(t => b.addEventListener(t, stop));
+    b.addEventListener('click', e => { if (e.detail === 0) once(); });   // Enter / Space; a pointer already stepped on pointerdown
+    return b;
   }
   function makeSlider(number) {
     if (number.dataset.tc) return;
@@ -361,8 +404,10 @@
     thumb.append(face);
     box.append(input, rail, fillEl, thumb);
     number.before(row);
-    row.append(number, box);
     const s = { number, input, box, range };
+    s.minus = stepper(s, -1);
+    s.plus = stepper(s, 1);
+    row.append(s.minus, number, s.plus, box);
     sliders.add(s);
     syncSlider(s);
     input.addEventListener('input', () => {
@@ -583,7 +628,7 @@
   }
 
   window.TeacherControls = {
-    isConfirmation, isDestructive, sliderRange, fraction, actionLabel, collectActions, menuTarget,
+    isConfirmation, isDestructive, sliderRange, stepValue, fraction, actionLabel, collectActions, menuTarget,
     scan, openMenu, closeMenu, get menuOpen() { return !!menu; },
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
