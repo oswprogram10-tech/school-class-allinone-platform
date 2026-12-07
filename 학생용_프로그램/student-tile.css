@@ -410,6 +410,18 @@ body.student-tile.student-page:not(.theme-high-contrast) a.video-open-link { dis
   body.student-tile * { scroll-behavior: auto !important; }
 }
 
+/* 답 고르기 단추(참/거짓·번호·이해도 신호등)와 탐구실 카드 종류: 먹색 주 단추 색을 물려받아
+   마우스를 올렸을 때 글자와 바탕이 같은 색이 되던 것을 막는다. */
+body.student-tile:not(.theme-high-contrast) :is(.tf-btn, .mc-option-btn, .traffic-light-btn, .category-filter-chip):not(.selected):not(.active):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tile-ink) 8%, var(--tile-paper));
+  border-color: var(--tile-ink);
+  color: var(--tile-ink);
+  filter: none;
+}
+body.student-tile:not(.theme-high-contrast) .category-filter-chip { min-height: 44px; padding: 0 14px; border: 2px solid var(--tile-ink); border-radius: 0; background: var(--tile-paper); color: var(--tile-ink); font-weight: 700; }
+body.student-tile:not(.theme-high-contrast) .category-filter-chip.selected,
+body.student-tile:not(.theme-high-contrast) .category-filter-chip.selected:hover { background: var(--tile-ink); border-color: var(--tile-ink); color: var(--tile-paper); }
+
 /* ── 단추 선 아이콘 움직임(student-icons.js) ──────────────────────────────
    마우스를 단추에 올렸을 때(마우스가 있는 기기만)와 누를 때(.sicon-play) 한 번만 움직인다.
    아이콘 자체(svg)는 자리 잡기에 transform을 쓰는 곳이 있어, 움직임은 안쪽 선(path 등)에 준다.

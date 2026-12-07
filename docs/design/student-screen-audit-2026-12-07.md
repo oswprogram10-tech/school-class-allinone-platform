@@ -36,13 +36,14 @@
 
 | 기기 | 찍은 화면 | 14px 미만 글자 수 (전→후) | 44px 미만 터치 영역 (전→후) | 대비 부족 글자 (전→후) | 가로 스크롤 |
 |---|---|---|---|---|---|
-| phone | 67→68 | 421→357 | 115→24 | 45→19 | 0→0 |
-| tablet | 67→68 | 439→417 | 101→11 | 34→10 | 0→0 |
-| laptop | 67→68 | 443→415 | 97→7 | 38→11 | 0→0 |
-| desktop | 67→68 | 443→328 | 97→7 | 38→11 | 0→0 |
+| phone | 67→67 | 421→353 | 115→18 | 45→14 | 0→0 |
+| tablet | 67→67 | 439→415 | 101→11 | 34→5 | 0→0 |
+| laptop | 67→67 | 443→413 | 97→7 | 38→6 | 0→0 |
+| desktop | 67→67 | 443→326 | 97→7 | 38→6 | 0→0 |
 
-- '찍은 화면' 68은 '더 많은 활동' 화면(12)을 새로 찍어서입니다. 가로 스크롤은 전과 같이 0입니다.
-- 남은 44px 미만 터치 영역은 대부분 탐구실 안쪽·주간 일정 칸 안의 작은 링크와 기존 학급·게임 화면의 게임 창 단추입니다. 남은 대비 부족은 탐구실 본문·앱 목록 본문(교사와 함께 쓰는 CSS)의 연한 글씨입니다.
+- 단추 아이콘을 바꾼 뒤(3차) 모든 화면을 다시 찍고 다시 잰 값입니다. '찍은 화면' 수는 같지만, '더 많은 활동'(12)이 새로 생기고 메뉴에서 뺀 '기존 학급·게임 화면'(51)이 빠졌습니다. 가로 스크롤은 전과 같이 0입니다.
+- 3차에서 함께 고친 것: 탐구실 '카드 종류' 단추 글자가 흰 바탕에 흰 글자로 안 보이던 것, 참/거짓·번호 고르기·이해도 신호등 단추에 마우스를 올리면 글자가 바탕과 같은 색이 되던 것(둘 다 2차 색 타일 작업에서 생긴 문제).
+- 남은 44px 미만 터치 영역은 대부분 탐구실 안쪽·주간 일정 칸 안의 작은 링크입니다. 남은 대비 부족은 탐구실 본문·앱 목록 본문(교사와 함께 쓰는 CSS)의 연한 글씨입니다.
 - 바꾼 뒤 모아 보기: [휴대폰](student-screens-2026-12-07-after/_overview-phone.webp) · [태블릿](student-screens-2026-12-07-after/_overview-tablet.webp) · [노트북](student-screens-2026-12-07-after/_overview-laptop.webp) · [큰 화면](student-screens-2026-12-07-after/_overview-desktop.webp)
 - 대표 화면: [시작 판](student-screens-2026-12-07-after/10-start-tiles--laptop--1.webp) · [더 많은 활동](student-screens-2026-12-07-after/12-start-more--laptop--1.webp) · [설정](student-screens-2026-12-07-after/50-settings-hub--laptop--1.webp) · [과제 목록](student-screens-2026-12-07-after/20-home-assignments--laptop--1.webp) · [휴대폰 과제 풀이 단추](student-screens-2026-12-07-after/22-assign-true-false--phone--2.webp) · [동료 피드백 안내](student-screens-2026-12-07-after/21-assign-essay-result--phone--4.webp) · [서버 오류 띠](student-screens-2026-12-07-after/73-api-error--laptop--1.webp) · [어두운 로그인](student-screens-2026-12-07-after/09-login-dark--laptop--1.webp) · [함께 탐구실](student-screens-2026-12-07-after/47-inquiry--laptop--1.webp) · [빈 할 일](student-screens-2026-12-07-after/84-empty-tasks--phone--1.webp)
 - 화면 이름의 'settings-'는 바꾸기 전 이름을 그대로 쓴 것입니다. 52~54·62~67번은 이제 '설정'이 아니라 '더 많은 활동' 타일에서 엽니다.
