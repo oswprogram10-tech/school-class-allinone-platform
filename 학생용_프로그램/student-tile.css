@@ -260,8 +260,10 @@ body.student-tile:not(.theme-high-contrast) #workspace .card > h2 + p.muted:last
 }
 
 /* ------------------------------------------------------------------ 과제 풀이 아래 단추 묶음 (H1) */
-/* 넓은 화면: 한 줄짜리 바닥 띠(높이 약 68px). 휴대폰: 띠를 붙이지 않고 본문 끝에 둔다. */
+/* 화면 아래에 붙이지 않고 답 쓰는 칸 바로 뒤에 둔다(붙여 두면 참/거짓 단추·도움 요청 단추를 가렸다).
+   넓은 화면은 한 줄, 휴대폰은 '제출하기' 한 줄 + 나머지 두 단추 한 줄. */
 body.student-tile:not(.theme-high-contrast) #workspace .student-answer-actions {
+  position: static;
   margin: 20px 0 0;
   padding: 10px 0;
   border-top: 2px solid var(--tile-ink);
@@ -273,11 +275,8 @@ body.student-tile:not(.theme-high-contrast) #workspace .student-answer-actions {
   justify-content: flex-end;
 }
 body.student-tile:not(.theme-high-contrast) #workspace .student-answer-actions > button { flex: 0 0 auto; min-width: 0; }
-/* 제출이 끝나 제출 단추가 잠기면 띠를 붙여 둘 까닭이 없다 */
-body.student-tile:not(.theme-high-contrast) #workspace .student-answer-actions:has(> button:first-child:disabled) { position: static; }
 @media (max-width: 600px) {
   body.student-tile:not(.theme-high-contrast) #workspace .student-answer-actions {
-    position: static;
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 14px 0 0;
