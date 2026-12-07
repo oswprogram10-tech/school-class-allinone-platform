@@ -41421,9 +41421,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.js": {
-    "mtime": 1796615470.6185107,
-    "seen": 1796617010.9773133,
-    "ast_hash": "dffa97fa9d0ad847f791f113f64a52cd",
+    "mtime": 1796626357.7492948,
+    "seen": 1796627027.4980226,
+    "ast_hash": "a1158cc2be076f52884758e7299ce3f6",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.js": {
@@ -48519,9 +48519,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.html": {
-    "mtime": 1796604386.5181975,
-    "seen": 1796607222.770435,
-    "ast_hash": "f8d94b5e93914076acdea0a594035830",
+    "mtime": 1796625467.265944,
+    "seen": 1796627027.5372326,
+    "ast_hash": "73b55e7b3921c80d0d3e9e81359cd84a",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.html": {
@@ -123627,15 +123627,15 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/meadow-scene.js": {
-    "mtime": 1796600551.0115144,
-    "seen": 1796603568.502812,
-    "ast_hash": "9b99ced55d2d1c7178c709cc6e82cb53",
+    "mtime": 1796626309.339492,
+    "seen": 1796627027.498253,
+    "ast_hash": "34e6b52101f2a6c694404fcc91402fd1",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-meadow.js": {
-    "mtime": 1796624258.813276,
-    "seen": 1796624441.4565213,
-    "ast_hash": "fd2fcd240230cf84e09f15df9adf4852",
+    "mtime": 1796626342.7765422,
+    "seen": 1796627027.498362,
+    "ast_hash": "7e060b6b1cdca0209ec146ca43541e62",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/vendor/three/addons/math/ImprovedNoise.js": {
@@ -124215,9 +124215,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1796624258.809276,
-    "seen": 1796624441.4702294,
-    "ast_hash": "c1aa630828f7fe4adbc96df21d8578d0",
+    "mtime": 1796626966.9482942,
+    "seen": 1796627027.5110784,
+    "ast_hash": "721a5b2b6913649c0083a6ce22d74364",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
@@ -125595,9 +125595,9 @@
     "semantic_hash": ""
   },
   "docs/design/meadow-glass-weather-card.md": {
-    "mtime": 1796600539.2588623,
-    "seen": 1796603568.5035126,
-    "ast_hash": "d157857476979da9d8315706ee40a31e",
+    "mtime": 1796626973.6921902,
+    "seen": 1796627027.5081327,
+    "ast_hash": "ef9d67b638d5310248ca6315eebbf33a",
     "semantic_hash": ""
   },
   "docs/design/paper-card-qr-fallback-card-2026-11-19.md": {
@@ -128349,9 +128349,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.css": {
-    "mtime": 1796624258.813276,
-    "seen": 1796624441.4561331,
-    "ast_hash": "e049a31233a5384debb2c769d7b1f507",
+    "mtime": 1796626134.4045098,
+    "seen": 1796627027.49802,
+    "ast_hash": "9adc6d7d4fe76fdd82fa60c9cfd50ddb",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/inquiry.css": {
@@ -128367,9 +128367,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/login-leaf.css": {
-    "mtime": 1796624258.813276,
-    "seen": 1796624441.4563522,
-    "ast_hash": "873e4b70eccac72b4b11d49b5562fd70",
+    "mtime": 1796626350.1854005,
+    "seen": 1796627027.498209,
+    "ast_hash": "dca453c515e6391fbfd2d514d5e93955",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/student-launch.css": {
@@ -130239,9 +130239,9 @@
     "semantic_hash": ""
   },
   "docs/design/liquid-glass-reference-analysis-2026-12-07.md": {
-    "mtime": 1796624258.809276,
-    "seen": 1796624441.4667897,
-    "ast_hash": "4e255a189fad9993cc7d7a308e16467a",
+    "mtime": 1796626966.9442625,
+    "seen": 1796627027.5079615,
+    "ast_hash": "866062d058d8e372184e055ff557bc99",
     "semantic_hash": ""
   },
   "scripts/make_test_hangul_font.py": {
@@ -130260,6 +130260,24 @@
     "mtime": 1796620471.586434,
     "seen": 1796620702.538747,
     "ast_hash": "e2030ddd0cd5d89da9ba613762a8663a",
+    "semantic_hash": ""
+  },
+  "tests/test_meadow_glass_wipe.js": {
+    "mtime": 1796626893.7681816,
+    "seen": 1796627027.4899714,
+    "ast_hash": "ddd8d998a87d9370dd6a5c658b43e4d9",
+    "semantic_hash": ""
+  },
+  "tests/test_teacher_glass_lens.js": {
+    "mtime": 1796625785.437367,
+    "seen": 1796627027.4915752,
+    "ast_hash": "3e3db9c966fa85ab59a5bf8425da7ce7",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-glass-lens.js": {
+    "mtime": 1796625690.7048798,
+    "seen": 1796627027.4983585,
+    "ast_hash": "00e2e9fd7039299a85fa6383695545d8",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
