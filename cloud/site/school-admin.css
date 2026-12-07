@@ -169,6 +169,8 @@
 /* ---------------------------------------------------------------- 창 */
 
 .sa-desk { min-height: 100vh; padding: 24px; }
+/* 아래 알림 띠가 마지막 버튼을 가리지 않게 바닥에 여유를 둔다. */
+.is-signed-in .sa-desk { padding-bottom: 88px; }
 
 .sa-window {
   max-width: 1440px;
@@ -769,6 +771,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 @media (max-width: 1023.98px) {
   .is-signed-in .sa-body { display: block; }
   .sa-desk { padding: 16px; }
+  .is-signed-in .sa-desk { padding-bottom: 88px; }
   .sa-plate {
     position: static;
     padding: 0;
@@ -811,7 +814,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 
 /* 휴대폰: 머리줄은 이름 + 「메뉴」 하나. */
 @media (max-width: 767.98px) {
-  .sa-desk { padding: 0; }
+  .sa-desk, .is-signed-in .sa-desk { padding: 0; }
   .sa-window { border: 0; border-radius: 0; box-shadow: none; }
   .sa-bar { padding: 8px 12px 8px 16px; flex-wrap: nowrap; }
   .is-signed-in .sa-bar-id { flex: 1 1 auto; }

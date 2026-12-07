@@ -1500,12 +1500,12 @@
       delete state.errors[key];
       if (after) after();
     } catch (error) {
-      if (handleAuthError(error)) throw error;
+      if (handleAuthError(error)) return;
       state.errors[key] = error.message;
     } finally {
       state.loading[key] = false;
     }
-    refreshView(branches);
+    if (state.profile) refreshView(branches);
   }
 
   function loadDashboard() {
@@ -1617,11 +1617,8 @@
     setPlateOpen(true);
     var first = parseHash();
     show(first ? first.branch : "todo", first ? first.classId : null, {});
-    try {
-      await Promise.all([loadTeacherRequests(), loadExternalHosts(), loadTeachers(), loadDashboard(), loadServiceState()]);
-    } catch (error) {
-      return;
-    }
+    await Promise.all([loadTeacherRequests(), loadExternalHosts(), loadTeachers(), loadDashboard(), loadServiceState()]);
+    if (!state.profile) return;   /* the session ended while loading: the login view is already shown */
     if (!first) navigate(defaultBranch(), { replace: true });
   }
 
