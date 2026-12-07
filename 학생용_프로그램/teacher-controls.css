@@ -559,3 +559,63 @@ body[data-role="teacher"].theme-high-contrast .tc-menu-item.is-danger { color: #
   body[data-role="teacher"] .tc-seg-lens.is-lifted { background: rgb(255 255 255 / .22) !important; }
   body[data-role="teacher"].tc-sheet-on #workspace::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
+
+/* ---------- K1 "/" mark and K2 clear button (teacher-fields.js) ----------
+   One of each moves to the field it serves and sits just after it, absolutely placed at the field's right end, so
+   the page does not move. The ID in :is() lets these win over the general button rules in essay.css (TGLASS). */
+body[data-role="teacher"] :is(#workspace, dialog, main) .tc-slash {
+  position: absolute;
+  z-index: 2;
+  min-width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: center;
+  opacity: .55;
+  pointer-events: none;
+}
+body[data-role="teacher"] :is(#workspace, dialog, main) button.tc-clear {
+  position: absolute;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  min-width: 0;
+  height: 26px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(120 120 128 / .55);
+  color: #fff;
+  box-shadow: none;
+  font: 700 12px/1 inherit;
+  cursor: pointer;
+  transform: none;
+}
+body[data-role="teacher"] :is(#workspace, dialog, main) button.tc-clear::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-role="teacher"] :is(#workspace, dialog, main) button.tc-clear:hover { background: rgb(120 120 128 / .75); }
+body[data-role="teacher"] :is(#workspace, dialog, main) button.tc-clear.is-undo { width: auto; padding: 0 10px; background: #16804f; font-size: 12px; }
+body[data-role="teacher"] :is(#workspace, dialog, main) button.tc-clear.is-undo::before { content: none; }
+body[data-role="teacher"] :is(#workspace, dialog, main) input.tc-clearing { padding-inline-end: 42px !important; }
+body[data-role="teacher"] :is(#workspace, dialog, main) input.tc-clearing::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+body[data-role="teacher"].theme-high-contrast :is(#workspace, dialog, main) button.tc-clear { background: #000; color: #fff; outline: 2px solid #fff; }
+body[data-role="teacher"].theme-high-contrast :is(#workspace, dialog, main) .tc-slash { opacity: 1; }
+
+/* A touch screen has no "/" key to press: no mark there. */
+@media (hover: none) and (pointer: coarse) {
+  body[data-role="teacher"] .tc-slash { display: none !important; }
+}

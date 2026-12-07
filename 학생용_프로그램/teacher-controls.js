@@ -100,7 +100,7 @@
     const out = [];
     for (const node of container.querySelectorAll(ACTION)) {
       if (!visible(node)) continue;
-      if (node.matches?.('.tg-switch *, .tg-slider *, summary, .tc-step, .tc-sheet-handle')) continue;
+      if (node.matches?.('.tg-switch *, .tg-slider *, summary, .tc-step, .tc-sheet-handle, .tc-clear')) continue;
       const label = actionLabel(node);
       if (!label || seen.has(label)) continue;
       seen.add(label);
