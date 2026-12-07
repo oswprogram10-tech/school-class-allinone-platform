@@ -380,7 +380,8 @@ body:not(.is-signed-in) .sa-bar { justify-content: space-between; }
 .sa-ti:focus-visible > .sa-node { outline: 3px solid var(--sa-focus); outline-offset: 2px; background: var(--sa-hover); }
 .sa-ti.is-current:focus-visible > .sa-node { background: var(--sa-select); }
 .sa-ti.is-kid > .sa-node { font-size: 14px; font-weight: 500; }
-.sa-ti.is-kid .sa-node-text { max-width: 124px; overflow: hidden; text-overflow: ellipsis; }
+.sa-ti.is-kid .sa-node-text { min-width: 0; max-width: 124px; overflow: hidden; text-overflow: ellipsis; }
+.sa-node > .sa-count { flex-shrink: 0; }
 .sa-ti.is-kid[data-branch="teachers"] .sa-node-text { max-width: 88px; }
 .sa-ti.is-muted > .sa-node { color: var(--sa-muted); }
 .sa-node-note { display: none; font-size: 13px; font-weight: 500; color: var(--sa-muted); }
@@ -975,6 +976,9 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .is-plant .sa-window { min-height: 100vh; }
   .is-plant .sa-foot { padding-bottom: 16px; }
   /* 휴대폰도 큰 식물 도판. 키 큰 휴대폰에서는 머리줄과 숫자 줄 사이 가운데에 놓는다. */
+  /* 작은 가지 이름표는 화면 끝까지 남은 폭(스크립트가 정함)만큼만 쓰고 넘치면 「…」 */
+  .sa-ti.is-kid .sa-node-text,
+  .sa-ti.is-kid[data-branch="teachers"] .sa-node-text { max-width: none; }
   .is-signed-in.is-plant .sa-body { display: flex; flex-direction: column; }
   .is-plant .sa-plate { padding: 0; flex: 1 0 auto; align-self: stretch; display: flex; flex-direction: column; }
   .is-plant .sa-stage { width: 100%; max-width: 640px; margin: auto; }

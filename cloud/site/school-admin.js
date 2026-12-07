@@ -82,8 +82,9 @@
     loading: {},
     zooming: false
   };
-  /* Every screen draws the big plate. Phones are too narrow for the small kid labels to sit apart,
-     so there the plate shows only the main branches and a tap goes straight to the item. */
+  /* Every screen draws the big plate. Phones are too narrow for kids to fan out along a twig, so there
+     the stem grows a straight piece under the open branch and the kids hang in a column, one row each. */
+  var PHONE_KID_ROW = 48;
   var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 767.98px)") : { matches: false };
   var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var toastTimer = null;
@@ -347,7 +348,7 @@
       ? document.activeElement.getAttribute("data-node") : null;
     tree.textContent = "";
     BRANCHES.forEach(function (branch) {
-      var kids = phoneQuery.matches ? [] : branchKids(branch.id);
+      var kids = branchKids(branch.id);
       var count = branchCount(branch.id);
       var expanded = state.expanded === branch.id && kids.length > 0;
       var current = state.branch === branch.id;
@@ -565,17 +566,70 @@
     drawWidePlate(tree);
   }
 
-  /* Wide screens: the botanical plate. Labels are placed in % of the 520 x 620 stage. */
+  /* Phones: where the stem grows a straight piece for the open branch's kids (null when nothing is open). */
+  function phoneOpening(tree, unit) {
+    var opening = null;
+    BRANCHES.forEach(function (branch) {
+      var item = tree.querySelector('[data-node="' + branch.id + '"]');
+      if (!item || item.getAttribute("aria-expanded") !== "true") return;
+      var anchor = bezier(STEM[branch.seg], branch.t);
+      var ty = anchor[1] + branch.twig[1];
+      var count = item.querySelectorAll('[role="group"] > [role="treeitem"]').length;
+      opening = { id: branch.id, cut: Math.max(ty + 26 * unit, anchor[1] + 4), rows: count,
+        extra: count * PHONE_KID_ROW * unit + 8 * unit };
+    });
+    return opening;
+  }
+
+  /* The stem as a polyline; below the cut it is moved down by extra, joined by a straight upright piece. */
+  function stemPath(opening) {
+    if (!opening) return "M120 600 C150 500 150 430 220 360 C290 290 330 250 350 170 C365 110 380 70 420 40";
+    var cut = opening.cut;
+    var extra = opening.extra;
+    var d = "";
+    var prev = null;
+    STEM.forEach(function (seg, segIndex) {
+      for (var i = segIndex ? 1 : 0; i <= 24; i += 1) {
+        var point = bezier(seg, i / 24);
+        if (prev && (prev[1] > cut) !== (point[1] > cut)) {
+          var k = (prev[1] - cut) / (prev[1] - point[1]);
+          var x = prev[0] + (point[0] - prev[0]) * k;
+          var low = (cut + extra).toFixed(1);
+          var high = cut.toFixed(1);
+          /* The new piece of stem sways a little instead of standing as a ruler-straight line. */
+          var sway = " C" + (x + 7).toFixed(1) + " " + (cut + extra * 0.66).toFixed(1) + " " + (x - 7).toFixed(1) + " " +
+            (cut + extra * 0.33).toFixed(1) + " ";
+          d += prev[1] > cut ? " L" + x.toFixed(1) + " " + low + sway + x.toFixed(1) + " " + high
+            : " L" + x.toFixed(1) + " " + high + " C" + (x - 7).toFixed(1) + " " + (cut + extra * 0.33).toFixed(1) + " " +
+              (x + 7).toFixed(1) + " " + (cut + extra * 0.66).toFixed(1) + " " + x.toFixed(1) + " " + low;
+        }
+        d += (d ? " L" : "M") + point[0].toFixed(1) + " " + (point[1] > cut ? point[1] + extra : point[1]).toFixed(1);
+        prev = point;
+      }
+    });
+    return d;
+  }
+
+  /* The botanical plate. Labels are placed in % of the 520 x 620 stage (taller on a phone with an open branch). */
   function drawWidePlate(tree) {
     var art = $("plate-art");
+    var stage = $("plate-stage");
+    var phone = phoneQuery.matches;
+    var stageWidth = stage.getBoundingClientRect().width || window.innerWidth;
+    var unit = 520 / stageWidth;
+    var opening = phone ? phoneOpening(tree, unit) : null;
+    var extra = opening ? opening.extra : 0;
+    var height = 620 + extra;
     art.textContent = "";
-    art.setAttribute("viewBox", "0 0 520 620");
+    art.setAttribute("viewBox", "0 0 520 " + height.toFixed(1));
     art.removeAttribute("width");
     art.removeAttribute("height");
+    stage.style.aspectRatio = opening ? "520 / " + height.toFixed(1) : "";
     var grow = state.expanded !== lastDrawnExpanded;
     lastDrawnExpanded = state.expanded;
-    art.appendChild(svgEl("path", { d: "M40 604 C 160 598, 300 600, 470 606", "class": "sa-ground" }));
-    var stem = svgEl("path", { d: "M120 600 C150 500 150 430 220 360 C290 290 330 250 350 170 C365 110 380 70 420 40", "class": "sa-stem-line" });
+    art.appendChild(svgEl("path", { d: "M40 " + (604 + extra) + " C 160 " + (598 + extra) + ", 300 " + (600 + extra) + ", 470 " + (606 + extra),
+      "class": "sa-ground" }));
+    var stem = svgEl("path", { d: stemPath(opening), "class": "sa-stem-line" });
     art.appendChild(stem);
     /* Right after login the sprout on the login plate grows into the school's stem. */
     if (state.growStem) {
@@ -591,6 +645,10 @@
       var anchor = bezier(STEM[branch.seg], branch.t);
       var tx = anchor[0] + branch.twig[0];
       var ty = anchor[1] + branch.twig[1];
+      if (opening && branch.id !== opening.id && anchor[1] > opening.cut) {
+        anchor = [anchor[0], anchor[1] + extra];
+        ty += extra;
+      }
       var open = item.getAttribute("aria-expanded") === "true";
       var current = state.branch === branch.id;
       art.appendChild(svgEl("path", {
@@ -603,11 +661,11 @@
       var mainIcon = iconGroup(icon, tx, ty, branch.icon === "leaf" || branch.icon === "tendril" ? (branch.twig[0] < 0 ? 200 : -20) : 0);
       mainIcon.setAttribute("data-node", branch.id);
       art.appendChild(mainIcon);
-      placeNode(item, tx, ty, branch.side, LABEL_GAP[icon]);
+      placeNode(item, tx, ty, branch.side, LABEL_GAP[icon], height);
       nodes.push(item);
       if (!open) return;
       /* Kid labels are 44px tall and sit step units apart: keep the stage wide enough that they never touch. */
-      stageMin = Math.max(stageMin, Math.ceil(KID_LABEL_ROOM * 520 / (Math.abs(branch.dir[1]) * branch.step)));
+      if (!phone) stageMin = Math.max(stageMin, Math.ceil(KID_LABEL_ROOM * 520 / (Math.abs(branch.dir[1]) * branch.step)));
       var kids = item.querySelectorAll('[role="group"] > [role="treeitem"]');
       var d = "M" + tx.toFixed(1) + " " + ty.toFixed(1);
       var px = tx;
@@ -616,7 +674,15 @@
       Array.prototype.forEach.call(kids, function (kid, index) {
         var kx = tx + branch.dir[0] * branch.step * (index + 1);
         var ky = ty + branch.dir[1] * branch.step * (index + 1);
-        d += " Q " + ((px + kx) / 2 + 6).toFixed(1) + " " + ((py + ky) / 2 + 4).toFixed(1) + " " + kx.toFixed(1) + " " + ky.toFixed(1);
+        var room = null;
+        if (opening) {
+          /* Phone: a column straight under the branch, one 48px row per kid, labels kept on screen. */
+          kx = tx;
+          ky = opening.cut + 4 * unit + PHONE_KID_ROW * unit * (index + 0.5);
+          d += " Q " + (kx + 7).toFixed(1) + " " + ((py + ky) / 2).toFixed(1) + " " + kx.toFixed(1) + " " + ky.toFixed(1);
+        } else {
+          d += " Q " + ((px + kx) / 2 + 6).toFixed(1) + " " + ((py + ky) / 2 + 4).toFixed(1) + " " + kx.toFixed(1) + " " + ky.toFixed(1);
+        }
         px = kx;
         py = ky;
         var type = branch.kidIcon;
@@ -625,7 +691,11 @@
         var kidIcon = iconGroup(type, kx, ky, type === "bud" || type === "bud-open" ? 0 : (branch.kidSide === "r" ? -25 : 205));
         kidIcon.setAttribute("data-node", kid.getAttribute("data-node"));
         kidIcons.push(kidIcon);
-        placeNode(kid, kx, ky, branch.kidSide, LABEL_GAP[type]);
+        if (opening) {
+          var gap = LABEL_GAP[type] || 16;
+          room = Math.floor(branch.kidSide === "r" ? stageWidth - (kx + gap) / unit - 6 : (kx - gap) / unit - 6);
+        }
+        placeNode(kid, kx, ky, branch.kidSide, LABEL_GAP[type], height, room);
       });
       var twig = svgEl("path", { d: d, "class": "sa-twig sa-kid-twig" });
       art.appendChild(twig);
@@ -645,16 +715,18 @@
         });
       }
     });
-    $("plate-stage").style.setProperty("--sa-stage-min", stageMin + "px");
+    stage.style.setProperty("--sa-stage-min", stageMin + "px");
     var root = $("plate-root");
     root.textContent = state.profile && state.profile.school_name ? state.profile.school_name : "";
+    root.style.top = opening ? pct(591.5 + extra, height) : "";
   }
 
-  function placeNode(item, x, y, side, gap) {
+  function placeNode(item, x, y, side, gap, height, room) {
     var node = item.querySelector(".sa-node");
     gap = gap || 16;
     node.style.left = pct(side === "r" ? x + gap : x - gap, 520);
-    node.style.top = pct(y, 620);
+    node.style.top = pct(y, height || 620);
+    node.style.maxWidth = room ? room + "px" : "";
   }
 
 
