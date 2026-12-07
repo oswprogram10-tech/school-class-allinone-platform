@@ -1,0 +1,1599 @@
+{
+ "phone": {
+  "01-login": {
+   "viewport": 390,
+   "pageHeight": 844,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 288x35"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "28.0": 1,
+    "13.0": 2,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "02-login-empty-submit": {
+   "viewport": 390,
+   "pageHeight": 844,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 288x35"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "28.0": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "03-login-wrong-password": {
+   "viewport": 390,
+   "pageHeight": 844,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 288x35"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "28.0": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "04-dashboard-first-screen": {
+   "viewport": 390,
+   "pageHeight": 5170,
+   "docOverflowX": 81,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=471",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=471",
+    "p#dashboard-status \"집계를 갱신했습니다.\" right=471",
+    "section.panel.overview-panel \"학교 요약과 학급별 현황 활성 학급4집계 시점에 a\" right=471",
+    "div#metric-grid \"학교 전체 요약 지표\" right=448",
+    "dl.metric \"활성 교사3해당 학교의 schoolMembershi\" right=448",
+    "dt \"활성 교사\" right=427",
+    "dd \"3\" right=427",
+    "dd.metric-note \"해당 학교의 schoolMemberships.sta\" right=427",
+    "dl.metric \"게시 과제16집계 기간에 created_at이 있고\" right=448",
+    "dt \"게시 과제\" right=427"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "05-dashboard-full": {
+   "viewport": 390,
+   "pageHeight": 5170,
+   "docOverflowX": 81,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=471",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=471",
+    "p#dashboard-status \"집계를 갱신했습니다.\" right=471",
+    "section.panel.overview-panel \"학교 요약과 학급별 현황 활성 학급4집계 시점에 a\" right=471",
+    "div#metric-grid \"학교 전체 요약 지표\" right=448",
+    "dl.metric \"활성 교사3해당 학교의 schoolMembershi\" right=448",
+    "dt \"활성 교사\" right=427",
+    "dd \"3\" right=427",
+    "dd.metric-note \"해당 학교의 schoolMemberships.sta\" right=427",
+    "dl.metric \"게시 과제16집계 기간에 created_at이 있고\" right=448",
+    "dt \"게시 과제\" right=427"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "07-class-detail-with-seating": {
+   "viewport": 390,
+   "pageHeight": 6899,
+   "docOverflowX": 90,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9882",
+    "header.topbar \"생각쑥쑥 어두운 화면 앱 목록 가상초등학교 로그아웃\" right=342",
+    "a.brand \"생각쑥쑥\" right=27",
+    "main#main \"학교 관리자 학교 학습 현황 학교 단위로 승인된 관\" right=322",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=432",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=432",
+    "div \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=294",
+    "p.eyebrow \"학교 현황\" right=294",
+    "h1#dashboard-title \"학교 학습 현황\" right=294",
+    "p#period-meta \"최근 28일 · 11/9 ~ 12/7 · 2026.\" right=294",
+    "div.period-control \"집계 기간 최근 7일 최근 28일 최근 90일 새로\" right=248",
+    "label \"집계 기간\" right=28"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 5,
+    "14.0": 24,
+    "13.0": 120,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 23,
+    "26.0": 5,
+    "17.0": 4,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "09-teacher-requests-pending": {
+   "viewport": 390,
+   "pageHeight": 5170,
+   "docOverflowX": 81,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9877",
+    "header.topbar \"생각쑥쑥 어두운 화면 앱 목록 가상초등학교 로그아웃\" right=347",
+    "a.brand \"생각쑥쑥\" right=32",
+    "main#main \"학교 관리자 학교 학습 현황 학교 단위로 승인된 관\" right=327",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=428",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=428",
+    "div \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=299",
+    "p.eyebrow \"학교 현황\" right=299",
+    "h1#dashboard-title \"학교 학습 현황\" right=299",
+    "p#period-meta \"최근 28일 · 11/9 ~ 12/7 · 2026.\" right=299",
+    "div.period-control \"집계 기간 최근 7일 최근 28일 최근 90일 새로\" right=253",
+    "label \"집계 기간\" right=33"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "14-dialog-revoke-approval": {
+   "viewport": 390,
+   "pageHeight": 4706,
+   "docOverflowX": 81,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9877",
+    "header.topbar \"생각쑥쑥 어두운 화면 앱 목록 가상초등학교 로그아웃\" right=347",
+    "a.brand \"생각쑥쑥\" right=32",
+    "main#main \"학교 관리자 학교 학습 현황 학교 단위로 승인된 관\" right=327",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=428",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=428",
+    "div \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=299",
+    "p.eyebrow \"학교 현황\" right=299",
+    "h1#dashboard-title \"학교 학습 현황\" right=299",
+    "p#period-meta \"최근 28일 · 11/9 ~ 12/7 · 2026.\" right=299",
+    "div.period-control \"집계 기간 최근 7일 최근 28일 최근 90일 새로\" right=253",
+    "label \"집계 기간\" right=33"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"승인 취소\""
+    ]
+   }
+  },
+  "16-dialog-deactivate-teacher": {
+   "viewport": 390,
+   "pageHeight": 4706,
+   "docOverflowX": 81,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9877",
+    "header.topbar \"생각쑥쑥 어두운 화면 앱 목록 가상초등학교 로그아웃\" right=347",
+    "a.brand \"생각쑥쑥\" right=32",
+    "main#main \"학교 관리자 학교 학습 현황 학교 단위로 승인된 관\" right=327",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=428",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=428",
+    "div \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=299",
+    "p.eyebrow \"학교 현황\" right=299",
+    "h1#dashboard-title \"학교 학습 현황\" right=299",
+    "p#period-meta \"최근 28일 · 11/9 ~ 12/7 · 2026.\" right=299",
+    "div.period-control \"집계 기간 최근 7일 최근 28일 최근 90일 새로\" right=253",
+    "label \"집계 기간\" right=33"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"비활성화\""
+    ]
+   }
+  },
+  "23-dark-first-screen": {
+   "viewport": 390,
+   "pageHeight": 5170,
+   "docOverflowX": 81,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=471",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=471",
+    "p#dashboard-status \"집계를 갱신했습니다.\" right=471",
+    "section.panel.overview-panel \"학교 요약과 학급별 현황 활성 학급4집계 시점에 a\" right=471",
+    "div#metric-grid \"학교 전체 요약 지표\" right=448",
+    "dl.metric \"활성 교사3해당 학교의 schoolMembershi\" right=448",
+    "dt \"활성 교사\" right=427",
+    "dd \"3\" right=427",
+    "dd.metric-note \"해당 학교의 schoolMemberships.sta\" right=427",
+    "dl.metric \"게시 과제16집계 기간에 created_at이 있고\" right=448",
+    "dt \"게시 과제\" right=427"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"밝은 화면\" 90x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "27-empty-school-full": {
+   "viewport": 390,
+   "pageHeight": 3383,
+   "docOverflowX": 7,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834",
+    "section#dashboard \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=397",
+    "div.page-heading \"학교 현황 학교 학습 현황 최근 28일 · 11/9\" right=397",
+    "p#dashboard-status \"집계를 갱신했습니다.\" right=397",
+    "section.panel.overview-panel \"학교 요약과 학급별 현황 활성 학급0집계 시점에 a\" right=397",
+    "section.panel.teacher-panel \"교사 가입 신청 학교 초대 코드로 가입을 신청한 교\" right=397",
+    "section.panel.teacher-panel \"교사 목록 비활성화하면 그 교사는 로그인할 수 없고\" right=397",
+    "section.panel.definitions-panel \"학급 외부 수업 링크 사이트 승인 교사가 요청한 사\" right=397"
+   ],
+   "innerScrollers": [],
+   "truncated": [
+    "span#school-label \"빈가상초등학교\""
+   ],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 1,
+    "20.0": 4,
+    "14.0": 7,
+    "13.0": 27,
+    "11.0": 5,
+    "28.0": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "30-apply-form": {
+   "viewport": 390,
+   "pageHeight": 1066,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "28.0": 1,
+    "13.0": 5,
+    "12.0": 1
+   },
+   "lowContrast": {}
+  }
+ },
+ "tablet": {
+  "01-login": {
+   "viewport": 768,
+   "pageHeight": 1024,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "30.7": 1,
+    "13.0": 2,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "02-login-empty-submit": {
+   "viewport": 768,
+   "pageHeight": 1024,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "30.7": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "03-login-wrong-password": {
+   "viewport": 768,
+   "pageHeight": 1024,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "30.7": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "04-dashboard-first-screen": {
+   "viewport": 768,
+   "pageHeight": 4059,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "05-dashboard-full": {
+   "viewport": 768,
+   "pageHeight": 4059,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "07-class-detail-with-seating": {
+   "viewport": 768,
+   "pageHeight": 5406,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 5,
+    "14.0": 24,
+    "13.0": 120,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 23,
+    "26.0": 5,
+    "17.0": 4,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "09-teacher-requests-pending": {
+   "viewport": 768,
+   "pageHeight": 4059,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "14-dialog-revoke-approval": {
+   "viewport": 768,
+   "pageHeight": 3699,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"승인 취소\""
+    ]
+   }
+  },
+  "16-dialog-deactivate-teacher": {
+   "viewport": 768,
+   "pageHeight": 3699,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"비활성화\""
+    ]
+   }
+  },
+  "23-dark-first-screen": {
+   "viewport": 768,
+   "pageHeight": 4059,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"밝은 화면\" 90x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "27-empty-school-full": {
+   "viewport": 768,
+   "pageHeight": 2746,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 1,
+    "20.0": 4,
+    "14.0": 7,
+    "13.0": 27,
+    "11.0": 5,
+    "30.7": 1,
+    "12.0": 20,
+    "26.0": 5,
+    "17.0": 2,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "30-apply-form": {
+   "viewport": 768,
+   "pageHeight": 1024,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "30.7": 1,
+    "13.0": 5,
+    "12.0": 1
+   },
+   "lowContrast": {}
+  }
+ },
+ "laptop": {
+  "01-login": {
+   "viewport": 1280,
+   "pageHeight": 824,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 2,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "02-login-empty-submit": {
+   "viewport": 1280,
+   "pageHeight": 825,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "03-login-wrong-password": {
+   "viewport": 1280,
+   "pageHeight": 825,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "04-dashboard-first-screen": {
+   "viewport": 1280,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "05-dashboard-full": {
+   "viewport": 1280,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "07-class-detail-with-seating": {
+   "viewport": 1280,
+   "pageHeight": 4940,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 5,
+    "14.0": 24,
+    "13.0": 120,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 23,
+    "34.0": 5,
+    "17.0": 4,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "09-teacher-requests-pending": {
+   "viewport": 1280,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "14-dialog-revoke-approval": {
+   "viewport": 1280,
+   "pageHeight": 3410,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"승인 취소\""
+    ]
+   }
+  },
+  "16-dialog-deactivate-teacher": {
+   "viewport": 1280,
+   "pageHeight": 3410,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"비활성화\""
+    ]
+   }
+  },
+  "23-dark-first-screen": {
+   "viewport": 1280,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"밝은 화면\" 90x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "27-empty-school-full": {
+   "viewport": 1280,
+   "pageHeight": 2517,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 1,
+    "20.0": 4,
+    "14.0": 7,
+    "13.0": 27,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "30-apply-form": {
+   "viewport": 1280,
+   "pageHeight": 1040,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 5,
+    "12.0": 1
+   },
+   "lowContrast": {}
+  }
+ },
+ "desktop": {
+  "01-login": {
+   "viewport": 1920,
+   "pageHeight": 1080,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 2,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "02-login-empty-submit": {
+   "viewport": 1920,
+   "pageHeight": 1080,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "03-login-wrong-password": {
+   "viewport": 1920,
+   "pageHeight": 1080,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "targetsUnder24": [
+    "a \"학교 이용 신청\" 79x15"
+   ],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 3,
+    "12.0": 3
+   },
+   "lowContrast": {}
+  },
+  "04-dashboard-first-screen": {
+   "viewport": 1920,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "05-dashboard-full": {
+   "viewport": 1920,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "07-class-detail-with-seating": {
+   "viewport": 1920,
+   "pageHeight": 4940,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 5,
+    "14.0": 24,
+    "13.0": 120,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 23,
+    "34.0": 5,
+    "17.0": 4,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "09-teacher-requests-pending": {
+   "viewport": 1920,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "14-dialog-revoke-approval": {
+   "viewport": 1920,
+   "pageHeight": 3410,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"승인 취소\""
+    ]
+   }
+  },
+  "16-dialog-deactivate-teacher": {
+   "viewport": 1920,
+   "pageHeight": 3410,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 13,
+    "20.0": 4,
+    "14.0": 18,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 11,
+    "15.0": 2,
+    "18.4": 1
+   },
+   "lowContrast": {
+    "rgb(3, 23, 13) on rgb(180,49,42) 3.01:1": [
+     "button#app-dialog-ok \"비활성화\""
+    ]
+   }
+  },
+  "23-dark-first-screen": {
+   "viewport": 1920,
+   "pageHeight": 3579,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"밝은 화면\" 90x38",
+    "button \"사용 중지\" 98x36",
+    "button \"사용 중지\" 98x36"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 12,
+    "20.0": 4,
+    "14.0": 23,
+    "13.0": 42,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "12.5": 13,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "27-empty-school-full": {
+   "viewport": 1920,
+   "pageHeight": 2517,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 1,
+    "20.0": 4,
+    "14.0": 7,
+    "13.0": 27,
+    "11.0": 5,
+    "40.0": 1,
+    "12.0": 20,
+    "34.0": 5,
+    "17.0": 2,
+    "15.0": 2
+   },
+   "lowContrast": {}
+  },
+  "30-apply-form": {
+   "viewport": 1920,
+   "pageHeight": 1080,
+   "docOverflowX": 0,
+   "offViewport": [
+    "a.skip-link \"본문으로 건너뛰기\" right=-9834"
+   ],
+   "innerScrollers": [],
+   "truncated": [],
+   "targetsUnder44": [
+    "a.brand \"생각쑥쑥\" 77x32",
+    "button#theme-toggle \"어두운 화면\" 104x38"
+   ],
+   "targetsUnder24": [],
+   "overlaps": [],
+   "fontSizes": {
+    "16.0": 2,
+    "20.0": 1,
+    "14.0": 3,
+    "11.0": 1,
+    "40.0": 1,
+    "13.0": 5,
+    "12.0": 1
+   },
+   "lowContrast": {}
+  }
+ }
+}

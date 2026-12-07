@@ -11,42 +11,101 @@
 <link rel="stylesheet" href="/school-admin.css">
 <script defer src="/school-apply.js"></script>
 </head>
-<body>
+<body class="sa-page sa-apply-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-<header class="topbar">
-  <a class="brand" href="/">생각쑥쑥</a>
-  <div class="topbar-actions">
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">어두운 화면</button>
-    <a class="secondary topbar-link" href="/school-admin.html">학교 관리자 로그인</a>
-  </div>
-</header>
+<div class="sa-desk">
+<div class="sa-window">
+  <header class="sa-bar">
+    <div class="sa-bar-id"><a class="sa-brand" href="/">생각쑥쑥</a></div>
+    <div class="sa-bar-actions">
+      <button id="theme-toggle" class="sa-btn theme-toggle" type="button" aria-pressed="false">어두운 화면</button>
+      <a class="sa-btn" href="/school-admin.html">학교 관리자 로그인</a>
+    </div>
+  </header>
 
-<main id="main" class="shell">
-  <section class="panel login-panel" aria-labelledby="apply-title">
-    <p class="eyebrow">학교 이용 신청</p>
-    <h1 id="apply-title">우리 학교 등록하기</h1>
-    <p class="login-copy">학교를 대표해 신청해 주세요. 운영자가 확인하고 승인하면 학교가 등록되고, 신청한 분이 학교 관리자가 됩니다. 학교 관리자는 소속 교사의 가입을 직접 승인합니다.</p>
-    <form id="apply-form" class="form-stack" novalidate>
-      <label for="apply-school">학교 이름
-        <input id="apply-school" name="school_name" type="text" autocomplete="organization" required maxlength="120">
-      </label>
-      <label for="apply-region">지역 (시·군·구)
-        <input id="apply-region" name="region" type="text" autocomplete="address-level2" required maxlength="80">
-      </label>
-      <label for="apply-code">학교 기관 코드 (선택)
-        <input id="apply-code" name="institution_code" type="text" inputmode="text" maxlength="40" pattern="[0-9A-Za-z\-]{1,40}">
-      </label>
-      <label for="apply-name">신청자 이름
-        <input id="apply-name" name="applicant_name" type="text" autocomplete="name" required maxlength="50">
-      </label>
-      <label for="apply-email">신청자 이메일
-        <input id="apply-email" name="applicant_email" type="email" autocomplete="email" required maxlength="254">
-      </label>
-      <button class="primary" type="submit" id="apply-submit">신청하기</button>
-      <p class="status" id="apply-status" role="status" aria-live="polite"></p>
-      <p class="form-help">비밀번호는 여기서 받지 않습니다. 승인되면 운영자가 학교 관리자 비밀번호 설정 링크를 이메일 주소로 따로 알려 드립니다. 신청 내용은 운영자 검토에만 씁니다.</p>
-    </form>
-  </section>
-</main>
+  <div class="sa-maintenance" id="maintenance-banner" role="status" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2 L19 18 L1 18 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8 L10 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="15" r="1.1" fill="currentColor"/></svg>
+    <p><strong>지금은 점검 중입니다.</strong> 학교 이용 신청은 받을 수 있지만, 운영자 확인은 점검이 끝난 뒤에 진행됩니다.</p>
+  </div>
+
+  <main id="main" class="sa-main sa-apply" tabindex="-1">
+    <!-- 「씨앗 심기」 도판: 신청 → 운영자 확인 → 관리자 계정 안내 메일 -->
+    <section class="sa-seed" aria-labelledby="seed-title">
+      <h2 class="sa-fig" id="seed-title"><span class="eyebrow">그림 1</span> <span class="sa-fig-name">씨앗 심기</span></h2>
+      <!-- 큰 도판: 씨앗 → 새싹 → 우리 학교 식물(로그인 화면과 같은 그림)이 한 땅 위에 차례로 선다. -->
+      <svg class="sa-seed-art" id="seed-art" viewBox="0 0 700 620" aria-hidden="true" focusable="false">
+        <path class="sa-ground" d="M16 602 C 200 596, 480 598, 690 604"/>
+        <path class="sa-twig is-thin" d="M84 594 C 84 584, 88 578, 94 575"/>
+        <ellipse class="sa-seed-shape" cx="80" cy="600" rx="17" ry="11" transform="rotate(-20 80 600)"/>
+        <path class="sa-stem-line" d="M232 601 C 229 578, 235 556, 231 522"/>
+        <g class="sa-ic sa-ic-leaf" transform="translate(232 566) rotate(-150) scale(1.35)"><path d="M0 0 C 4 -7, 13 -11.5, 22 -8.5 C 26 -7, 29 -3.5, 31 0 C 27 5, 19 10, 10 9 C 5 8.5, 1.5 4.5, 0 0 Z" class="sa-leaf-shape"/><path d="M0.6 0.4 C 10 0.9, 21 0.7, 30.4 0.2 C 26.4 5, 18.8 9.4, 10 8.4 C 5.2 7.9, 2 4.4, 0.6 0.4 Z" class="sa-shade"/><path d="M0.5 -0.75 C 10 -1.1, 21 -0.6, 30.5 0 C 21 0.6, 10 1.1, 0.5 0.75 Z" class="sa-midrib"/><path d="M6 -0.8 C 8 -3.6, 10.6 -5.6, 13.6 -7.3 M12.6 -0.8 C 15 -3.6, 17.6 -5.6, 20.6 -6.8 M19 -0.6 C 21 -2.8, 23 -4, 25.6 -4.6 M5.6 0.8 C 7.6 3.6, 9.6 5.6, 12 7.6 M12 0.8 C 14.6 3.6, 17 5.6, 19.6 6.8 M18.6 0.6 C 21 2.8, 23 4, 25.6 4.4" class="sa-vein-side"/><path d="M5 -4.4 C 9.6 -8.2, 15.6 -9.8, 21 -8.2" class="sa-light"/></g>
+        <g class="sa-ic sa-ic-leaf" transform="translate(232 546) rotate(-30) scale(1.35)"><path d="M0 0 C 4 -7, 13 -11.5, 22 -8.5 C 26 -7, 29 -3.5, 31 0 C 27 5, 19 10, 10 9 C 5 8.5, 1.5 4.5, 0 0 Z" class="sa-leaf-shape"/><path d="M0.6 0.4 C 10 0.9, 21 0.7, 30.4 0.2 C 26.4 5, 18.8 9.4, 10 8.4 C 5.2 7.9, 2 4.4, 0.6 0.4 Z" class="sa-shade"/><path d="M0.5 -0.75 C 10 -1.1, 21 -0.6, 30.5 0 C 21 0.6, 10 1.1, 0.5 0.75 Z" class="sa-midrib"/><path d="M6 -0.8 C 8 -3.6, 10.6 -5.6, 13.6 -7.3 M12.6 -0.8 C 15 -3.6, 17.6 -5.6, 20.6 -6.8 M19 -0.6 C 21 -2.8, 23 -4, 25.6 -4.6 M5.6 0.8 C 7.6 3.6, 9.6 5.6, 12 7.6 M12 0.8 C 14.6 3.6, 17 5.6, 19.6 6.8 M18.6 0.6 C 21 2.8, 23 4, 25.6 4.4" class="sa-vein-side"/><path d="M5 -4.4 C 9.6 -8.2, 15.6 -9.8, 21 -8.2" class="sa-light"/></g>
+        <g id="seed-plant" transform="translate(277 84) scale(0.86)"><path d="M120 600 C150 500 150 430 220 360 C290 290 330 250 350 170 C365 110 380 70 420 40" class="sa-stem-line"/><path d="M420 40 C 440 26, 462 34, 452 50 C 446 58, 436 54, 438 46" class="sa-curl"/><path d="M356.8 144.3 Q 329.8 124.3 302.8 120.3" class="sa-twig"/><g transform="translate(302.8 120.3) rotate(0)" class="sa-ic sa-ic-bud"><path d="M0 -15 C 4.6 -11, 7.6 -6, 7 -1 C 6.6 3.6, 3.6 5.6, 0 5.6 C -3.6 5.6, -6.6 3.6, -7 -1 C -7.6 -6, -4.6 -11, 0 -15 Z" class="sa-bud-shape"/><path d="M0.4 -14.2 C 4.6 -10.6, 7.2 -5.8, 6.6 -1 C 6.2 3.2, 3.4 5.2, 0.4 5.2 C 2.4 0.6, 2.6 -8, 0.4 -14.2 Z" class="sa-shade"/><path d="M0 -14.6 C -2.6 -9, -2.6 -2, -0.6 5 M0 -14.6 C 2.6 -8, 3.8 -2, 3.2 4.8" class="sa-bud-seam"/><path d="M-4.6 -5.6 C -4.4 -8.8, -3 -11.4, -1.4 -13" class="sa-light"/><path d="M0.4 6.6 C -4.4 7.2, -8.4 4.4, -9 -2.6 C -6.4 -0.4, -3.6 1.8, 0.4 3.2 Z M-0.4 6.6 C 4.4 7.2, 8.4 4.4, 9 -2.6 C 6.4 -0.4, 3.6 1.8, -0.4 3.2 Z" class="sa-sepal"/></g><path d="M179.1 413.0 Q 209.1 410.0 239.1 423.0" class="sa-twig"/><g transform="translate(239.1 423.0) rotate(-20)" class="sa-ic sa-ic-tendril"><path d="M2.6 -1.2 C 1.6 -5.8, 4.2 -9.4, 8 -10.6 C 8.8 -6.8, 6.6 -3.2, 2.6 -1.2 Z" class="sa-leaf-shape is-tiny"/><path d="M3 -1.8 C 4.4 -4.6, 5.8 -7, 7.6 -9.4" class="sa-vein-side"/><path d="M0 0 C 12 -6, 22 4, 14 12" class="sa-tendril"/><path d="M14 12 C 9 17, 2 12, 6 7 C 8 4.6, 11 6, 9.6 8.4" class="sa-tendril is-fine"/></g><path d="M243.9 336.0 Q 271.9 327.0 299.9 334.0" class="sa-twig"/><g transform="translate(299.9 334.0) rotate(-20)" class="sa-ic sa-ic-leaf"><path d="M-5.5 1.8 C -3.4 0.9, -1.6 0.2, 0 0" class="sa-petiole"/><path d="M0 0 C 4 -7, 13 -11.5, 22 -8.5 C 26 -7, 29 -3.5, 31 0 C 27 5, 19 10, 10 9 C 5 8.5, 1.5 4.5, 0 0 Z" class="sa-leaf-shape"/><path d="M0.6 0.4 C 10 0.9, 21 0.7, 30.4 0.2 C 26.4 5, 18.8 9.4, 10 8.4 C 5.2 7.9, 2 4.4, 0.6 0.4 Z" class="sa-shade"/><path d="M0.5 -0.75 C 10 -1.1, 21 -0.6, 30.5 0 C 21 0.6, 10 1.1, 0.5 0.75 Z" class="sa-midrib"/><path d="M6 -0.8 C 8 -3.6, 10.6 -5.6, 13.6 -7.3 M12.6 -0.8 C 15 -3.6, 17.6 -5.6, 20.6 -6.8 M19 -0.6 C 21 -2.8, 23 -4, 25.6 -4.6 M5.6 0.8 C 7.6 3.6, 9.6 5.6, 12 7.6 M12 0.8 C 14.6 3.6, 17 5.6, 19.6 6.8 M18.6 0.6 C 21 2.8, 23 4, 25.6 4.4" class="sa-vein-side"/><path d="M5 -4.4 C 9.6 -8.2, 15.6 -9.8, 21 -8.2" class="sa-light"/></g><path d="M275.2 303.2 Q 244.2 301.2 213.2 315.2" class="sa-twig"/><g transform="translate(213.2 315.2) rotate(0)" class="sa-ic sa-ic-bud"><path d="M0 -15 C 4.6 -11, 7.6 -6, 7 -1 C 6.6 3.6, 3.6 5.6, 0 5.6 C -3.6 5.6, -6.6 3.6, -7 -1 C -7.6 -6, -4.6 -11, 0 -15 Z" class="sa-bud-shape"/><path d="M0.4 -14.2 C 4.6 -10.6, 7.2 -5.8, 6.6 -1 C 6.2 3.2, 3.4 5.2, 0.4 5.2 C 2.4 0.6, 2.6 -8, 0.4 -14.2 Z" class="sa-shade"/><path d="M0 -14.6 C -2.6 -9, -2.6 -2, -0.6 5 M0 -14.6 C 2.6 -8, 3.8 -2, 3.2 4.8" class="sa-bud-seam"/><path d="M-4.6 -5.6 C -4.4 -8.8, -3 -11.4, -1.4 -13" class="sa-light"/><path d="M0.4 6.6 C -4.4 7.2, -8.4 4.4, -9 -2.6 C -6.4 -0.4, -3.6 1.8, 0.4 3.2 Z M-0.4 6.6 C 4.4 7.2, 8.4 4.4, 9 -2.6 C 6.4 -0.4, 3.6 1.8, -0.4 3.2 Z" class="sa-sepal"/></g><path d="M144.8 504.7 Q 175.8 499.7 206.8 510.7" class="sa-twig"/><g transform="translate(206.8 510.7) rotate(0)" class="sa-ic sa-ic-fruit"><path d="M0 -9.4 C 0 -12, 0.8 -13.8, 2.8 -14.8" class="sa-petiole"/><path d="M2.4 -13.8 C 4.4 -16.4, 8 -16.6, 10 -15 C 8 -12.8, 4.6 -12.6, 2.4 -13.8 Z" class="sa-leaf-shape is-tiny"/><circle cx="0" cy="0.6" r="9.6" class="sa-fruit-shape"></circle><path d="M6.6 -5.6 C 10.6 -1, 9.6 7, 3 9.6 C -2 11.4, -7 9.4, -8.4 5.4 C -3.6 8.4, 3.4 7.4, 6.6 -5.6 Z" class="sa-shade"/><path d="M0 -6.4 L -3.8 -8.4 L -1.2 -8.9 L -1.6 -11.4 L 0 -9.6 L 1.6 -11.4 L 1.2 -8.9 L 3.8 -8.4 Z" class="sa-calyx"/><path d="M-5.8 -2.4 C -5.4 -5, -3.6 -6.6, -1.6 -7" class="sa-fruit-gloss"/><path d="M-2.6 3.6 h0.01 M2.2 5.4 h0.01 M3.6 0.4 h0.01" class="sa-fruit-dots"/></g></g>
+      </svg>
+      <ol class="sa-seed-steps">
+        <li><strong>① 신청</strong><span>학교와 신청하는 분을 적어 보냅니다.</span></li>
+        <li><strong>② 운영자 확인</strong><span>운영자가 학교 정보를 확인하고 승인합니다.</span></li>
+        <li><strong>③ 관리자 계정 안내 메일</strong><span>승인되면 신청한 분에게 비밀번호 설정 링크를 보냅니다.</span></li>
+      </ol>
+    </section>
+
+    <section class="sa-apply-body sa-apply-card" id="apply-panel" aria-labelledby="apply-title">
+      <span class="sa-apply-ring" aria-hidden="true"></span>
+      <p class="eyebrow">학교 이용 신청</p>
+      <h1 id="apply-title">우리 학교 등록하기</h1>
+      <p class="sa-lead">학교를 대표해 신청해 주세요. 운영자가 확인하고 승인하면 학교가 등록되고, 신청한 분이 학교 관리자가 됩니다. 학교 관리자는 소속 선생님의 가입을 직접 승인합니다.</p>
+      <div class="sa-alert" id="apply-status" role="status" aria-live="polite" hidden></div>
+      <form id="apply-form" class="sa-form" novalidate>
+        <p class="sa-form-note"><span class="sa-req">필수</span> 표시가 있는 칸은 꼭 적어 주세요.</p>
+        <div class="sa-field">
+          <label for="apply-school">학교 이름 <span class="sa-req">필수</span></label>
+          <input id="apply-school" name="school_name" type="text" autocomplete="organization" required maxlength="120" aria-describedby="apply-school-error">
+          <p class="sa-field-error" id="apply-school-error" hidden></p>
+        </div>
+        <div class="sa-field">
+          <label for="apply-region">지역 (시·군·구) <span class="sa-req">필수</span></label>
+          <input id="apply-region" name="region" type="text" autocomplete="address-level2" required maxlength="80" aria-describedby="apply-region-error">
+          <p class="sa-field-error" id="apply-region-error" hidden></p>
+        </div>
+        <div class="sa-field">
+          <label for="apply-code">학교 기관 코드 <span class="sa-opt">선택</span></label>
+          <input id="apply-code" name="institution_code" type="text" inputmode="text" maxlength="40" pattern="[0-9A-Za-z\-]{1,40}" aria-describedby="apply-code-help apply-code-error">
+          <p class="sa-field-help" id="apply-code-help">영문·숫자·붙임표(-)만 씁니다. 모르면 비워 두세요.</p>
+          <p class="sa-field-error" id="apply-code-error" hidden></p>
+        </div>
+        <div class="sa-field">
+          <label for="apply-name">신청자 이름 <span class="sa-req">필수</span></label>
+          <input id="apply-name" name="applicant_name" type="text" autocomplete="name" required maxlength="50" aria-describedby="apply-name-error">
+          <p class="sa-field-error" id="apply-name-error" hidden></p>
+        </div>
+        <div class="sa-field">
+          <label for="apply-email">신청자 이메일 <span class="sa-req">필수</span></label>
+          <input id="apply-email" name="applicant_email" type="email" autocomplete="email" required maxlength="254" aria-describedby="apply-email-error">
+          <p class="sa-field-error" id="apply-email-error" hidden></p>
+        </div>
+        <button class="sa-btn is-primary sa-btn-wide" type="submit" id="apply-submit">신청하기</button>
+        <p class="sa-field-help">비밀번호는 여기서 받지 않습니다. 승인되면 운영자가 학교 관리자 비밀번호 설정 링크를 이메일 주소로 따로 알려 드립니다. 신청 내용은 운영자 검토에만 씁니다.</p>
+      </form>
+    </section>
+
+    <section class="sa-apply-done sa-apply-card" id="apply-done" aria-labelledby="done-title" hidden>
+      <span class="sa-apply-ring" aria-hidden="true"></span>
+      <p class="eyebrow">그림 2 · 새싹</p>
+      <h1 id="done-title" tabindex="-1">신청을 받았습니다</h1>
+      <p class="sa-lead">운영자가 확인한 뒤 <strong id="done-email"></strong> 주소로 결과를 알려 드립니다. 같은 학교를 다시 신청하지 않아도 됩니다.</p>
+      <div class="sa-done-actions">
+        <a class="sa-btn is-primary" href="/school-admin.html">학교 관리자 로그인 화면으로</a>
+        <a class="sa-btn" href="/">처음 화면으로</a>
+      </div>
+    </section>
+    <svg class="sa-apply-twig" id="apply-twig" aria-hidden="true" focusable="false"></svg>
+  </main>
+
+  <footer class="sa-foot">
+    <span>생각쑥쑥 학교 이용 신청</span>
+    <span>신청 내용은 운영자 검토에만 씁니다.</span>
+  </footer>
+</div>
+</div>
 </body>
 </html>
