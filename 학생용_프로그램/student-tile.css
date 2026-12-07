@@ -303,6 +303,8 @@ body.student-tile #notice.student-band {
   white-space: normal;
 }
 body.student-tile #notice.student-band.is-server { background: #c8aff0; color: #2b0f1d; }
+/* 시작 판이 화면 전체를 덮고 있을 때는 띠를 화면 아래쪽에 띄운다 */
+body.student-tile:has(#workspace:not([hidden]) .launch-board) #notice.student-band { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 45; margin: 0; padding: 12px 20px; }
 body.student-tile.theme-high-contrast #notice.student-band { position: static; margin: 0; padding: 12px; }
 
 /* ------------------------------------------------------------------ 대화상자 */

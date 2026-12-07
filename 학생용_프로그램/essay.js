@@ -46,6 +46,11 @@ let appNoticeDialog = null;
 let appNoticeMessage = null;
 function showError(error) {
   if (error?.noticeShown) return;
+  // 학생 화면: 인터넷이 끊겨 요청이 실패하면 브라우저 원문(Failed to fetch 등) 대신 막지 않는 위쪽 띠로 알린다.
+  if (role === 'student' && error instanceof TypeError && !error.status && /fetch|network|load failed/i.test(error.message || '')) {
+    studentBandNotice('인터넷에 연결되지 않아 열지 못했어요. 연결을 확인한 뒤 다시 눌러 주세요. 쓰던 답안은 이 기기에 저장돼 있어요.', 'offline');
+    return;
+  }
   const message = error.message || String(error);
   const dialog = getAppNoticeDialog();
   if (!dialog || typeof dialog.showModal !== 'function' || !appNoticeMessage) {
