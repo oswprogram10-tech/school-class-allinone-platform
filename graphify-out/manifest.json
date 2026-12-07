@@ -890,9 +890,9 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.json": {
-    "mtime": 1796655103.5652103,
-    "seen": 1796659743.287554,
-    "ast_hash": "177aa48f1bf1cabd57f0acdb66ca46b2",
+    "mtime": 1796675506.9046352,
+    "seen": 1796675599.6734564,
+    "ast_hash": "51e21fef1b5dc8080400bfc5d127960d",
     "semantic_hash": ""
   },
   ".mece/runs/public-home-20261024/codex-behavior.cjs": {
@@ -2019,9 +2019,9 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-backup-ui.js": {
-    "mtime": 1796600539.1276152,
-    "seen": 1796603568.4885755,
-    "ast_hash": "2cfd558f82ff08301501edbef45e30e6",
+    "mtime": 1796675050.3316708,
+    "seen": 1796675599.678336,
+    "ast_hash": "c2bff7f9fb4383412008607b55d45842",
     "semantic_hash": ""
   },
   "cloud/site/cloud-class-academic-ui.js": {
@@ -39465,9 +39465,9 @@
     "semantic_hash": ""
   },
   "tests/run_firebase_preview.js": {
-    "mtime": 1796600550.9179695,
-    "seen": 1796603568.501633,
-    "ast_hash": "b9d621d39335fa0c0b4aac3313ba44b7",
+    "mtime": 1796675109.3076043,
+    "seen": 1796675599.8361151,
+    "ast_hash": "282c7889e11987f0c10f0142080cf625",
     "semantic_hash": ""
   },
   "tests/run_foundation_browser.js": {
@@ -42747,9 +42747,9 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.md": {
-    "mtime": 1796655103.5652103,
-    "seen": 1796659743.4619977,
-    "ast_hash": "388baed7f2e24883af365a96771221a8",
+    "mtime": 1796675506.905061,
+    "seen": 1796675599.852329,
+    "ast_hash": "333c85b8ff810a2e650e2fcbb752ddc5",
     "semantic_hash": ""
   },
   ".mece/runs/marketplace-auth-fix-20261026/REPORT.md": {
@@ -123567,9 +123567,9 @@
     "semantic_hash": ""
   },
   "tests/test_cloud_backup_settings_home.js": {
-    "mtime": 1796600550.9219694,
-    "seen": 1796603568.5017922,
-    "ast_hash": "1723a11436e9ebb3eb7dcdb51e5377a4",
+    "mtime": 1796675145.7166855,
+    "seen": 1796675599.837022,
+    "ast_hash": "5a5f34ef4c9eaec23c3836709180f153",
     "semantic_hash": ""
   },
   "cloud/weather.py": {
@@ -124575,8 +124575,8 @@
     "semantic_hash": ""
   },
   "cloud/site/game-sdk/validate.mjs": {
-    "mtime": 1796655007.0796607,
-    "seen": 1796659743.2929895,
+    "mtime": 1796675456.6556766,
+    "seen": 1796675599.6789415,
     "ast_hash": "a0152ad2fdcea1300425ba101377b618",
     "semantic_hash": ""
   },
@@ -130023,9 +130023,9 @@
     "semantic_hash": ""
   },
   "tests/test_teacher_sidebar.js": {
-    "mtime": 1796671268.9190207,
-    "seen": 1796671339.9293237,
-    "ast_hash": "d7de0e5371acc87b842572032504dbe4",
+    "mtime": 1796675109.3123655,
+    "seen": 1796675599.8413646,
+    "ast_hash": "379ab198bdb1130fadf3b8722cf27eb5",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.css": {
@@ -130035,15 +130035,15 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.js": {
-    "mtime": 1796671268.918503,
-    "seen": 1796671339.9347324,
-    "ast_hash": "11110bbd6bb48a92b58d391fdb189ced",
+    "mtime": 1796674907.458775,
+    "seen": 1796675599.8469365,
+    "ast_hash": "289c1fc8a2c1fa0901e80138d5cbd0db",
     "semantic_hash": ""
   },
   "docs/design/teacher-sidebar-card-2026-12-07.md": {
-    "mtime": 1796667512.3691704,
-    "seen": 1796667702.8489542,
-    "ast_hash": "f9e024a86c3b3c3d281f44ea6a8499ab",
+    "mtime": 1796675541.1480453,
+    "seen": 1796675599.8558202,
+    "ast_hash": "41b6ca2f280fec0d5cabbcc14c8fe14c",
     "semantic_hash": ""
   },
   "docs/design/teacher-sidebar-2026-12-07/flow-grading.webp": {
@@ -130287,8 +130287,8 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-controls.css": {
-    "mtime": 1796671415.0029128,
-    "seen": 1796671494.8636935,
+    "mtime": 1796674777.895389,
+    "seen": 1796675599.8467917,
     "ast_hash": "f1975839024a44f27dc35be7850af546",
     "semantic_hash": ""
   },
@@ -130323,8 +130323,8 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-glass-parts.js": {
-    "mtime": 1796671415.0032654,
-    "seen": 1796671494.8637478,
+    "mtime": 1796674777.895634,
+    "seen": 1796675599.8468478,
     "ast_hash": "76a3a5e4bf95cc0f70b9c099789580ec",
     "semantic_hash": ""
   },
