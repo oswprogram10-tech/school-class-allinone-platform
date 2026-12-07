@@ -152,6 +152,7 @@
   font-weight: 700;
 }
 .skip-link:focus { left: 8px; top: 8px; }
+.sa-page .skip-link, .sa-page .skip-link:hover { color: var(--sa-paper); }
 
 .visually-hidden {
   position: absolute !important;
@@ -198,6 +199,9 @@
   letter-spacing: -0.02em;
   text-decoration: none;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .sa-bar-school { display: none; font-size: 13px; color: var(--sa-muted); }
 .sa-crumb {
@@ -212,7 +216,7 @@
   color: var(--sa-muted);
 }
 .sa-crumb strong { color: var(--sa-ink); font-weight: 700; }
-.sa-crumb a { color: var(--sa-muted); }
+.sa-crumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; color: var(--sa-muted); }
 .sa-crumb-sep { color: var(--sa-faint); }
 #crumb-trail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 body:not(.is-signed-in) .sa-bar { justify-content: space-between; }
@@ -811,6 +815,7 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-window { border: 0; border-radius: 0; box-shadow: none; }
   .sa-bar { padding: 8px 12px 8px 16px; flex-wrap: nowrap; }
   .is-signed-in .sa-bar-id { flex: 1 1 auto; }
+  .is-signed-in .sa-brand { min-height: 30px; }
   .is-signed-in .sa-bar-school { display: block; }
   .sa-crumb, .sa-bar-count { display: none !important; }
   .is-signed-in .sa-menu-button:not([hidden]) { display: inline-flex !important; }

@@ -371,7 +371,7 @@
           }, [
             el("span", { className: "sa-node", "data-side": branch.kidSide }, [
               el("span", { className: "sa-node-icon", "data-icon": branch.kidIcon, "aria-hidden": "true" }),
-              el("span", { className: "sa-node-text", text: kid.text }),
+              el("span", { className: "sa-node-text", text: kid.text, title: kid.text }),
               kid.suffix ? el("span", { className: "sa-node-note", text: kid.suffix, "aria-hidden": "true" }) : null,
               countBadge(kid.count, kid.alert, kid.countUnit)
             ])
