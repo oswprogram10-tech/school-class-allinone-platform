@@ -134,11 +134,13 @@ class EssayStage4Tests(unittest.TestCase):
         img = Image.new('RGB', (600, 150), color=(255, 255, 255))
         d = ImageDraw.Draw(img)
         font_path = next((p for p in (
+            # The small Hangul font kept with the tests (tests/fixtures/fonts/README.md); system fonts after it.
+            str(Path(__file__).resolve().parent / 'fixtures' / 'fonts' / 'ThinkGrowTestHangul.ttf'),
             'C:/Windows/Fonts/malgun.ttf',
             '/usr/share/fonts/truetype/nanum/NanumGothic.ttf',
             '/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf',
         ) if Path(p).is_file()), None)
-        self.assertIsNotNone(font_path, '합성 한글 OCR 시험에는 맑은 고딕 또는 fonts-nanum의 NanumGothic 한글 글꼴이 필요합니다.')
+        self.assertIsNotNone(font_path, '합성 한글 OCR 시험 글꼴(tests/fixtures/fonts/ThinkGrowTestHangul.ttf)이 없습니다.')
         font = ImageFont.truetype(font_path, 32)
         d.text((30, 50), text, fill=(0, 0, 0), font=font)
         buf = BytesIO()

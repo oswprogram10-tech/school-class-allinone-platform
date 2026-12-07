@@ -336,3 +336,9 @@
 - 관련 자동 시험: `tests/test_marketplace_ui.js`, `test_games_collage.js`, `test_games_hall_ui.js`, `test_games_door.js`, `test_cloud_game_console_browser.js`, `test_cloud_game_console_boot.js`, `test_marketplace_popular_ui.js`, `test_marketplace_cover_ui.js`, `test_marketplace_poster.js`, `test_loading_feel.js`, `test_login_next.js` 170개 통과, `tests/test_design_tokens.py` 31개 통과. 시험 중 바뀐 이름을 확인하던 3곳(마켓 '더 보기'·메뉴 시트, 화면 읽기 안내 문구)은 새 이름으로 고쳤습니다.
 - 이 문서 3~7장의 스크린샷과 표는 **고치기 전** 상태입니다.
 
+
+### 2026-12-07 · 교사 화면 항목 메뉴(옆 메뉴) (사용자 요청: "기존 메뉴는 유지하고 세부 메뉴만 옆에, 누르면 그 내용만")
+
+위쪽 메뉴는 그대로 두고, 카드가 여러 개 이어진 교사 화면 옆에 **그 화면의 카드 목록**을 더했습니다. 목록에서 고른 카드만 보이고 나머지는 숨겨져, 아래로 내려 다음 카드를 찾지 않아도 됩니다. 옆 메뉴는 밝은 서리 유리, 본 화면은 지금의 어두운 유리라 둘이 구분됩니다(glisse Sidebar·Glass 참고, MIT, 코드는 가져오지 않음). 노트북·큰 화면은 왼쪽 판, 태블릿·휴대폰은 본 화면 위 가로 칩 줄입니다. 교사 페이지만 읽는 새 파일(`학생용_프로그램/teacher-sidebar.js`, `teacher-sidebar.css`)과 `essay.js`의 교사 분기 두 줄만 바꿔 학생·학부모 화면에는 영향이 없습니다. 자세한 내용·스크린샷·제한은 [교사 화면 항목 메뉴 설계 메모](teacher-sidebar-card-2026-12-07.md).
+
+- 이 문서 3~7장의 스크린샷과 표(특히 '페이지 길이')는 **고치기 전** 상태입니다. 예: 노트북 학생 명단·로그인 약 3,700px → 고친 뒤 첫 카드 1,133px.

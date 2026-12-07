@@ -1,3 +1,21 @@
+# Teacher card menu: hidden-card jump audit (2026-12-07)
+
+Done on 2026-12-07 with a new xingchi key (the first key's group had no balance). Findings and how each was
+handled: `.mece/SYNTHESIS.md` (top section).
+
+| Cell | Scope (read only; writes only its REPORT.md) | Status |
+| --- | --- | --- |
+| `TSB-JUMP-A-20261207` | `학생용_프로그램/essay.js` | 완료 |
+| `TSB-JUMP-B-20261207` | essay-dashboard / weekly-calendar / problem / ai-authoring / extra / toolkit / setup / foundation / curriculum / stage2·3·4 | 완료 |
+| `TSB-JUMP-C-20261207` | `교사용_프로그램/inquiry.js`, `cloud/site/cloud-learning-ui.js`, `cloud/site/cloud-class-showcase-ui.js` | 완료 |
+| `TSB-JUMP-D-20261207` | the other cloud/site scripts of the teacher bundle (`scripts/firebase_prepare.py`) | 완료 |
+| `TSB-TESTENV-20261207` | read-only cross-check of the two Python test failures (fixed meanwhile by the CI setup steps) | 완료 |
+
+Run (from the repo root, once the account works):
+`node .mece/tools/oc-cell-runner.mjs 5 TSB-JUMP-A-20261207 TSB-JUMP-B-20261207 TSB-JUMP-C-20261207 TSB-JUMP-D-20261207 TSB-TESTENV-20261207`
+(OpenCode 1.19.6, `.mece/tools/opencode.xingchi.json`; the key is added by the session proxy, never stored.)
+An account error stops the runner at once (exit 2); upstream/rate-limit/stall errors retry up to 4 times.
+
 # Teacher and student navigation refresh
 
 Active cell: none. `EW-CITY-EDITOR-20261028` and `EW-CITY-WORLD-ANTIGRAVITY-20261028` — teacher map editing improvements and full city-world/roads/bridges/draft/demo integration by Antigravity — are implemented and verified below. Earlier waves remain as documented; this work is scoped to the EduWorld 3D prototype and does not modify student or teacher records, deployment, or existing saved lessons.

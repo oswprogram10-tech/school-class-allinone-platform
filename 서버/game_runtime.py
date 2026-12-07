@@ -192,6 +192,16 @@ def process_metrics(proc):
     except (OSError, ValueError, AttributeError, IndexError):
         return {"rssBytes": None, "cpuSeconds": None}
 
+# Games whose Node libraries are not in the school ZIP and are installed on the first START.bat run
+# (launch.py). Without them the rest of the app runs; the game reports phase "not_ready" and refuses
+# to start, with a message that says how to install them. Same list as launch.py's require check.
+RUNTIME_LIBRARIES = {
+    "edu-runner-3d": ("express", "qrcode", "socket.io", "socket.io-client", "three", "@prisma/client"),
+}
+NOT_READY_MESSAGE = ("에듀런 3D 라이브러리가 아직 설치되지 않아 이 게임만 쓸 수 없습니다. "
+                     "인터넷이 되는 상태에서 START.bat을 다시 실행하면 설치합니다.")
+
+
 class GameRuntime:
     def __init__(self, root, secret, environment, protocol, client_context, scope_store=None, registry=None):
         self.root, self.secret, self.environment = Path(root), secret, environment
@@ -347,6 +357,15 @@ class GameRuntime:
             raise RuntimeErrorResponse("게임 결과의 출처를 확인할 수 없습니다.", 502)
         return data
 
+    def missing_libraries(self, key):
+        """Names in RUNTIME_LIBRARIES[key] with no node_modules/<name>/package.json in the game's folder."""
+        names = RUNTIME_LIBRARIES.get(key)
+        if not names:
+            return []
+        desc = self._get_descriptor(key)
+        folder = (desc.module_dir if desc and desc.module_dir else self.root / "교사용_프로그램" / key) / "node_modules"
+        return [name for name in names if not (folder / name / "package.json").is_file()]
+
     def status(self, key):
         self._ensure_game(key)
         if key not in self.locks:
@@ -380,6 +399,9 @@ class GameRuntime:
             elapsed = round((time.monotonic() - began) * 1000, 2)
             occupied = self.occupied(key) if not alive else False
             phase = "healthy" if health else "unhealthy" if alive else "port_conflict" if occupied else "stopped"
+            missing = [] if alive else self.missing_libraries(key)
+            if missing:
+                phase = "not_ready"
             teacher_rel = spec.teacher if spec else (desc.teacher if desc else "/teacher/")
             student_rel = spec.student if spec else (desc.student if desc else "/student/")
             studio_rel = "/studio" if (key == "pico" or (desc and desc.studio)) else None
@@ -393,6 +415,7 @@ class GameRuntime:
                     "teacherPath": f"/play/{key}{teacher_rel}" if teacher_rel else None,
                     "studentPath": f"/play/{key}{student_rel}",
                     "studioPath": f"/play/{key}{studio_rel}" if studio_rel else None,
+                    "missingLibraries": missing,
                     "events": list(state["events"])}
 
     def statuses(self):
@@ -450,6 +473,10 @@ class GameRuntime:
 
             if not (cwd / entry_file).is_file():
                 raise RuntimeErrorResponse("게임 실행 파일이 없습니다.", 503)
+            if self.missing_libraries(key):
+                # Refuse before a port, class link or child process is made.
+                self.event(key, "start", "not_ready")
+                raise RuntimeErrorResponse(NOT_READY_MESSAGE, 503)
 
             port = spec.port if spec else (desc.port if desc else None)
             if not port and desc and desc.runtime_type in ("node_builtin", "node_packaged") and self.registry:

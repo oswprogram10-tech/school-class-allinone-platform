@@ -152,6 +152,7 @@
           duration_minutes: parseInt(durInput.value, 10) || 30
         });
         notice('수업 집중 모드를 시작했습니다!');
+        globalThis.TeacherSidebar?.choose('현재 집중 상태');
         await loadStatus();
       } catch (e) { showError(e); }
     }, true);

@@ -102,7 +102,12 @@ class TeacherGlassButtonTests(unittest.TestCase):
         self.assertIn("a.button:not(.secondary)", self.block)
         self.assertIn("button.secondary.danger-action", self.block)
 
-    def test_primary_is_tinted_glass_with_white_text_and_no_important(self):
+    def test_primary_is_a_filled_pill_with_white_text_and_no_important(self):
+        # glisse-style rebuild: primary and danger are filled with colours dark enough for 4.5:1 white text
+        self.assertIn("--tgl-fill: #16804f", self.block)
+        self.assertIn("--tgl-danger: #d92d2f", self.block)
+        self.assertIn("background: var(--tgl-fill)", self.block)
+        self.assertIn("border-radius: 999px", self.block)
         self.assertIn("--tgl-primary-a: .32", self.block)
         self.assertIn("--tgl-green: 56 201 138", self.block)
         self.assertNotIn("!important", self.block)

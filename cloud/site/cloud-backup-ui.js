@@ -145,10 +145,11 @@ async function cloudBackupPanel(parent){
  if(teacherSetup?.cloud?.data_access_allowed){await Promise.all([refreshRuns(),refreshExpiryReview()]);}
 }
 // The backup settings card now lives only in 설정 → 계정·데이터·백업 (recordsView calls
-// cloudBackupPanel). Onboarding keeps one pointer so a new teacher still finds it.
+// cloudBackupPanel). Onboarding keeps one pointer so a new teacher still finds it; it opens that screen at the
+// '기록·백업' card (the teacher card menu shows that card, as it shows one card at a time).
 const cloudOriginalOnboarding=onboardingView;
 onboardingView=async function(parent){
  await cloudOriginalOnboarding(parent);
  const box=card(parent,'온라인 백업·이메일 인증');
- box.append(el('p','온라인 백업 설정과 내 이메일 인증은 설정 → 계정·데이터·백업 한곳에서 합니다.',{className:'muted'}),button('계정·데이터·백업 열기',()=>render('records'),true));
+ box.append(el('p','온라인 백업 설정과 내 이메일 인증은 설정 → 계정·데이터·백업 한곳에서 합니다.',{className:'muted'}),button('계정·데이터·백업 열기',async()=>{await render('records');document.getElementById('settings-records')?.scrollIntoView({block:'start'});},true));
 };

@@ -1,0 +1,180 @@
+[0m
+> build · gpt-6.1-sol
+[0m
+timestamp=2026-12-07T02:25:50.637Z level=WARN run=5ce64080 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
+timestamp=2026-12-07T02:25:51.322Z level=ERROR run=5ce64080 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1ada55affe5PYbP0LoYV4Z5B small=true agent=title mode=primary error.error="AI_APICallError: insufficient dedicated balance for this group"
+[0m
+> build · gpt-6.1-sol
+[0m
+timestamp=2026-12-07T02:50:21.607Z level=WARN run=3b533dd4 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
+이 셀의 지침과 프로젝트 규칙을 먼저 확인한 뒤, 코드와 CI 설정을 읽기 전용으로 대조하겠습니다. 마지막에 지정된 `REPORT.md`만 작성하겠습니다.
+[0m# [0mTodos
+[•] 프로젝트 지침과 셀 작업 지시 확인
+[ ] graphify와 지정된 코드·CI·문서 근거 조사
+[ ] 시험별 판단을 정리해 REPORT.md 작성
+[0m
+프로젝트의 graphify 지침을 적용합니다. 먼저 셀 작업 지시와 README, graphify 안내를 확인하고, 그래프가 있으면 원본 코드 검색 전에 질문으로 관련 위치를 찾겠습니다.
+[0m→ [0mSkill "graphify"
+[0m✱ [0mGlob "graphify-out/graph.json"[90m in . · 1 match[0m
+[0m✱ [0mGlob ".github/workflows/*"[90m in . · 0 matches[0m
+[0m→ [0mRead README.md
+[0m→ [0mRead .mece/WAVE.md
+[0m→ [0mRead .mece/cells/TSB-TESTENV-20261207/TASK.md
+[0m
+[0m$ [0mecho "[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context." ; graphify query "CI workflow setup for Python tests: vote service express npm ci and essay stage4 OCR Tesseract Korean kor language data Nanum fonts, plus OCR server code requirements"
+[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context.
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ["Checks if verified offline local OCR engine AND Korean language data ('kor')…", 'Local Korean OCR and transcript draft workflows for Firebase evaluation.', 'Verifies real local Tesseract execution on synthetic Korean image.', 'express', '_language()', 'stage4', '.vote()', 'ESSAY', 'SETUP()', 'server', 'code()', 'service()', 'data()', 'tests', 'npm', 'korean_roof()', 'FontSelector', "OCR operations that retain the evaluation service's auth and data scope.", 'workflow_dispatch', 'python-version', 'furniture-200x3/source/build_furniture_plus.py', 'validate_hashed_requirements()', '.get_tesseract_cmd()'] | 575 nodes found
+
+[!] TRUNCATED: showing 59 of 575 nodes (~2000-token budget). The answer may be among the 516 cut nodes — raise the token budget to 19692 to get all 575 (CLI: --budget 19692, MCP: token_budget=19692). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE Checks if verified offline local OCR engine AND Korean language data ('kor')… [src=서버/essay_stage4.py loc=L308 community=.get_tesseract_cmd]
+NODE .get_tesseract_cmd() [src=서버/essay_stage4.py loc=L268 community=.get_tesseract_cmd]
+NODE Local Korean OCR and transcript draft workflows for Firebase evaluation. [src=cloud/evaluation_ocr.py loc=L1 community=IdentityError]
+NODE OCR operations that retain the evaluation service's auth and data scope. [src=cloud/evaluation_ocr.py loc=L15 community=audit_log_doc]
+NODE Verifies real local Tesseract execution on synthetic Korean image. [src=tests/test_essay_stage4.py loc=L162 community=EssayStage4Tests]
+NODE express [src=교사용_프로그램/edu-runner-3d/server.js loc=L2 community=교사용_프로그램/edu-runner-3d/server.js]
+NODE stage4 [src=tests/test_z3_observation_form.js loc=L13 community=test_z3_observation_form.js]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE SETUP() [src=tests/test_setup_wizard_y3.js loc=L18 community=test_setup_wizard_y3.js]
+NODE tests [src=tests/test_cross_screen_x3.js loc=L44 community=test_cross_screen_x3.js]
+NODE korean_roof() [src=experiments/eduworld-3d-prototype/assets/library/buildings/landmarks-64/source/build_pilot.py loc=L249 community=build_phase2.py]
+NODE server [src=교사용_프로그램/donut/server.js loc=L97 community=classroom_security.js]
+NODE code() [src=tests/fixtures/sdk-game/game.js loc=L9 community=thinkgrow-game-sdk.js]
+NODE service() [src=tests/test_class_roster.py loc=L57 community=pathlib]
+NODE data() [src=tests/run_game_hub_browser.js loc=L11 community=run_game_stack.js]
+NODE furniture-200x3/source/build_furniture_plus.py [src=experiments/eduworld-3d-prototype/assets/library/interior-props/furniture-200x3/source/build_furniture_plus.py loc=L1 community=furniture-200x3/source/build_furniture_plus.py]
+NODE validate_hashed_requirements() [src=cloud/server_game_package.py loc=L26 community=IdentityError]
+NODE .vote() [src=cloud/service_container.py loc=L157 community=CloudServices]
+NODE _language() [src=cloud/guardian_engagement.py loc=L80 community=GuardianEngagementService]
+NODE npm [src=.mece/tools/opencode.xingchi.json loc=L5 community=xingchi]
+NODE FontSelector [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L42598 community=XhtmlObject]
+NODE workflow_dispatch [src=.github/workflows/essay-regression.yml loc=L6 community=run_foundation_browser.js]
+NODE python-version [src=.github/workflows/essay-regression.yml loc=L19 community=publish_release]
+NODE .get_tesseract_languages() [src=서버/essay_stage4.py loc=L289 community=.get_tesseract_cmd]
+NODE Queries tesseract for installed languages without external network calls. [src=서버/essay_stage4.py loc=L290 community=.get_tesseract_cmd]
+NODE Executes real local Tesseract OCR on a private student worksheet image. Re-uses… [src=서버/essay_stage4.py loc=L316 community=.get_tesseract_cmd]
+NODE EssayStage4Mixin [src=서버/essay_stage4.py loc=L106 community=json]
+NODE essay_stage4.py [src=서버/essay_stage4.py loc=L1 community=json]
+NODE Locates the tesseract executable across standard locations and PATH. [src=서버/essay_stage4.py loc=L269 community=.get_tesseract_cmd]
+NODE .is_local_ocr_available() [src=서버/essay_stage4.py loc=L307 community=.get_tesseract_cmd]
+NODE .perform_ocr() [src=서버/essay_stage4.py loc=L315 community=.get_tesseract_cmd]
+NODE .execute_retention_deletion() [src=서버/essay_stage4.py loc=L1703 community=EssayStage4Mixin]
+NODE .preview_retention_deletion() [src=서버/essay_stage4.py loc=L1506 community=EssayStage4Mixin]
+NODE .create_observation() [src=서버/essay_stage4.py loc=L908 community=json]
+NODE .restore_from_backup() [src=서버/essay_stage4.py loc=L1963 community=.restore_from_backup]
+NODE .save_school_record_draft() [src=서버/essay_stage4.py loc=L1217 community=json]
+NODE .ai_deliberation_preview() [src=서버/essay_stage4.py loc=L592 community=json]
+NODE .confirm_retention_policy() [src=서버/essay_stage4.py loc=L1472 community=EssayStage4Mixin]
+NODE .export_education_office_csv() [src=서버/essay_stage4.py loc=L1335 community=.export_education_office_csv]
+NODE .preview_education_office_csv() [src=서버/essay_stage4.py loc=L1269 community=.export_education_office_csv]
+NODE ._retention_delete_expired_answers() [src=서버/essay_stage4.py loc=L1880 community=EssayStage4Mixin]
+NODE ._retention_delete_expired_game_content() [src=서버/essay_stage4.py loc=L1936 community=EssayStage4Mixin]
+NODE ._retention_media_plan() [src=서버/essay_stage4.py loc=L1680 community=EssayStage4Mixin]
+NODE ._retention_verify_second_approver() [src=서버/essay_stage4.py loc=L1829 community=EssayStage4Mixin]
+NODE .save_growth_portfolio() [src=서버/essay_stage4.py loc=L1074 community=json]
+NODE .save_retention_policy() [src=서버/essay_stage4.py loc=L1412 community=json]
+NODE .verify_user_password() [src=서버/essay_stage4.py loc=L1368 community=EssayStage4Mixin]
+NODE .ai_batch_propose() [src=서버/essay_stage4.py loc=L740 community=EssayFeatureMixin]
+NODE .ai_confirm_deliberation() [src=서버/essay_stage4.py loc=L703 community=EssayFeatureMixin]
+NODE .ai_provider_test_connection() [src=서버/essay_stage4.py loc=L882 community=EssayFeatureMixin]
+NODE .ai_providers_list() [src=서버/essay_stage4.py loc=L875 community=EssayFeatureMixin]
+NODE .generate_growth_portfolio() [src=서버/essay_stage4.py loc=L967 community=EssayFeatureMixin]
+NODE .generate_school_record_draft() [src=서버/essay_stage4.py loc=L1101 community=EssayFeatureMixin]
+NODE .get_ai_cost_observability() [src=서버/essay_stage4.py loc=L832 community=EssayFeatureMixin]
+NODE .get_retention_policy() [src=서버/essay_stage4.py loc=L1386 community=EssayFeatureMixin]
+NODE .list_observations() [src=서버/essay_stage4.py loc=L934 community=EssayFeatureMixin]
+NODE .register_local_evidence() [src=서버/essay_stage4.py loc=L548 community=EssayFeatureMixin]
+NODE ._retention_pre_deletion_backup() [src=서버/essay_stage4.py loc=L1858 community=EssayStage4Mixin]
+NODE ._retention_preview_gradings() [src=서버/essay_stage4.py loc=L1658 community=EssayStage4Mixin]
+... (truncated — 516 more nodes cut by ~2000-token budget)
+[0m
+README에는 시험 관련 준비가 일부 명시돼 있습니다(Python 시험은 Pillow, 실제 OCR은 Tesseract·`kor` 언어팩·한글 글꼴 필요). 이제 지정된 시험 코드와 CI 워크플로에서 실제 실패 조건 및 설치 단계를 확인하고, 관련 문서 안내가 충분한지도 대조하겠습니다.
+[0m→ [0mRead .github/workflows
+[0m✱ [0mGrep "(npm ci|vote|tesseract|fonts-nanum|apt-get|test_essay_stage4|unittest discover)"[90m in .github/workflows · 0 matches[0m
+[0m✱ [0mGrep "(npm ci|vote|tesseract|fonts-nanum|apt-get|test_essay_stage4|unittest discover)"[90m in .github/workflows · 14 matches[0m
+[0m→ [0mRead tests/test_essay_stage4.py
+[0m→ [0mRead 교사용_프로그램/vote/package.json
+[0m→ [0mRead tests/test_vote_service.py
+[0m→ [0mRead 서버/essay_stage4.py[90m [offset=250, limit=115][0m
+[0m✱ [0mGrep "(npm ci.*vote|fonts-nanum|tesseract-ocr-kor|Tesseract|tesseract|한국어 OCR|실제 OCR|언어팩)"[90m in . · 30 matches[0m
+[0m✱ [0mGlob "*"[90m in 교사용_프로그램/vote · 100 matches[0m
+[0m✱ [0mGrep "VoteRuntime|npm ci|node_modules|server.js|vote"[90m in 서버 · 78 matches[0m
+[0m→ [0mRead .github/workflows/firebase-foundation.yml
+[0m→ [0mRead docs/maintenance/validation.md
+[0m→ [0mRead .github/workflows/essay-regression.yml
+[0m→ [0mRead docs/3.0/installation.md[90m [offset=88, limit=22][0m
+[0m✱ [0mGrep "(투표.*(설치|의존성|npm)|vote.*(install|dependency|npm)|npm.*(vote|투표)|node_modules.*(vote|투표))"[90m in . · 18 matches[0m
+[0m→ [0mRead launch.py[90m [offset=55, limit=85][0m
+[0m→ [0mRead 서버/vote_runtime.py[90m [offset=100, limit=75][0m
+[0m→ [0mRead docs/maintenance/report-template.md[90m [offset=55, limit=20][0m
+[0m→ [0mRead docs/maintenance/stabilization-followup-2026-11-09.md[90m [offset=35, limit=20][0m
+[0m→ [0mRead 교사용_프로그램/vote/server.js[90m [limit=35][0m
+코드상 두 증상은 모두 선언된 외부 의존성에 해당합니다. 투표 시험은 서버를 직접 띄우며 의존성을 자동 설치하지 않고, OCR 시험은 합성 이미지를 만들 한글 글꼴과 Tesseract `kor` 데이터를 별도로 확인합니다. CI 단계는 이 준비를 모두 포함합니다. 문서에는 요구 조건이 적혀 있지만, Python 시험을 직접 실행하기 전 수행할 투표 설치 명령은 분명히 안내되지 않은 점을 보고서에 구분해 적겠습니다.
+[0m✗ [0mRead .mece/cells/TSB-TESTENV-20261207/REPORT.md failed
+[91m[1mError: [0mFile not found: /home/user/school-class-allinone-platform/.mece/cells/TSB-TESTENV-20261207/REPORT.md
+[0m✱ [0mGlob "package-lock.json"[90m in 교사용_프로그램/vote · 1 match[0m
+[0m→ [0mRead scripts/ci/apt_install.sh
+[0m→ [0mRead README.md[90m [offset=41, limit=8][0m
+[0m→ [0mRead docs/maintenance/validation.md[90m [offset=8, limit=4][0m
+[0m
+[0m# [0mTodos
+[✓] 프로젝트 지침과 셀 작업 지시 확인
+[✓] graphify와 지정된 코드·CI·문서 근거 조사
+[•] 시험별 판단을 정리해 REPORT.md 작성
+[0m
+[0m% [0mPatch 1 file
+[0m→ [0mRead .mece/cells/TSB-TESTENV-20261207/REPORT.md
+[0m
+[0m$ [0mgit status --short
+M .mece/runs/TSB-JUMP-A-20261207/log.txt
+ M .mece/runs/TSB-JUMP-B-20261207/log.txt
+ M .mece/runs/TSB-TESTENV-20261207/log.txt
+ M graphify-out/cache/last_query_stamp
+?? .mece/cells/TSB-TESTENV-20261207/REPORT.md
+?? .mece/runs/TSB-JUMP-C-20261207/
+?? .mece/runs/TSB-JUMP-D-20261207/
+[0m
+보고서는 작성했습니다. 상태 확인에서 graphify 조회로 바뀐 조회 기록 파일도 보였으므로, 그 변경이 조회 과정에서 생긴 것인지 diff로 확인해 원래 상태를 복원하고 지정 외 파일은 남기지 않겠습니다.
+[0m$ [0mgit diff -- graphify-out/cache/last_query_stamp
+diff --git a/graphify-out/cache/last_query_stamp b/graphify-out/cache/last_query_stamp
+index 74e34ec9..a1c4f08b 100644
+--- a/graphify-out/cache/last_query_stamp
++++ b/graphify-out/cache/last_query_stamp
+@@ -1 +1 @@
+-1796610891.8782313
+\ No newline at end of file
++1796612008.2302577
+\ No newline at end of file
+[0m
+[0m→ [0mRead graphify-out/cache/last_query_stamp
+[0m
+[0m$ [0mgit status --short -- graphify-out/cache/last_query_stamp
+M graphify-out/cache/last_query_stamp
+[0m
+[0m% [0mPatch 1 file
+[0m
+[0m$ [0mgit diff -- graphify-out/cache/last_query_stamp && git status --short -- graphify-out/cache/last_query_stamp .mece/cells/TSB-TESTENV-20261207/REPORT.md
+diff --git a/graphify-out/cache/last_query_stamp b/graphify-out/cache/last_query_stamp
+index 74e34ec9..a5a50302 100644
+--- a/graphify-out/cache/last_query_stamp
++++ b/graphify-out/cache/last_query_stamp
+@@ -1 +1 @@
+-1796610891.8782313
+\ No newline at end of file
++1796610891.8782313
+ M graphify-out/cache/last_query_stamp
+?? .mece/cells/TSB-TESTENV-20261207/REPORT.md
+[0m
+timestamp=2026-12-07T02:55:56.594Z level=ERROR run=3b533dd4 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1973473ffeB8yzVF6WQ2KLj3 small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m$ [0mpython -c 'from pathlib import Path; Path("graphify-out/cache/last_query_stamp").write_bytes(b"1796610891.8782313")'
+(no output)
+[0m
+[0m$ [0mgit diff --exit-code -- graphify-out/cache/last_query_stamp && git status --short -- graphify-out/cache/last_query_stamp .mece/cells/TSB-TESTENV-20261207/REPORT.md
+?? .mece/cells/TSB-TESTENV-20261207/REPORT.md
+[0m
+[0m# [0mTodos
+[✓] 프로젝트 지침과 셀 작업 지시 확인
+[✓] graphify와 지정된 코드·CI·문서 근거 조사
+[✓] 시험별 판단을 정리해 REPORT.md 작성
+[0m
+지정된 [REPORT.md](/home/user/school-class-allinone-platform/.mece/cells/TSB-TESTENV-20261207/REPORT.md)를 작성했습니다. 두 시험 모두 코드 결함 근거 없이 환경 준비 누락으로 판단했고, CI 설정과 문서 안내의 범위 및 보완 제안을 기록했습니다. 지시대로 시험 실행과 패키지 설치는 하지 않았습니다.

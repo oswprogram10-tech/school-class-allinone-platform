@@ -283,3 +283,17 @@ test('a press on a trigger that is not under the lens does not start a drag', ()
   t.wraps[1].trigger.emit('pointerdown', mouse({ clientX: 200, clientY: 20 }));
   assert.equal(t.document.count('pointermove'), 1);
 });
+
+test('Q8: the slide moves transform only; the width is set once and the squash stays centred', () => {
+  const t = setup();
+  t.api.attach(t.nav, t.hooks);
+  t.nav.emit('pointerenter', mouse());
+  t.wraps[3].emit('pointerenter', mouse());
+  const anim = t.lens().animations[0];
+  assert.ok(anim.frames.every(f => !('width' in f) && /^translateX\([-\d.]+px\) scale\([\d.]+, [\d.]+\)$/.test(f.transform)), 'no width keyframes');
+  const last = anim.frames[anim.frames.length - 1].transform;
+  assert.equal(last, 'translateX(' + t.place().x + 'px) scale(1, 1)');
+  assert.equal(t.lens().style.transition, 'opacity .18s ease', 'the CSS width transition is off while sliding');
+  anim.onfinish();
+  assert.equal(t.lens().style.transition, '', 'and back afterwards');
+});

@@ -47,8 +47,9 @@ async function unusedPort() {
     const gameOriginMatch=/GAME_ORIGIN\s*=\s*"([^"]*)"/.exec(fs.readFileSync(path.join(root,'dist/firebase/hosting/game-origin-config.mjs'),'utf8'));
     const gameOrigin=gameOriginMatch&&/^https:\/\/[^/]+$/.test(gameOriginMatch[1])?gameOriginMatch[1]:'';
     if(gameOrigin)await context.route(gameOrigin+'/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>합성 게임 사이트</h1>'}));
-    // Keep the optional 3D backdrop out of this functional preview check.
-    await context.addInitScript(expectedOrigin=>{if(window.origin===expectedOrigin)localStorage.setItem('thinkgrow-meadow','off');},origin);
+    // Keep the optional 3D backdrop out of this functional preview check. The teacher flows cross many cards of one
+    // screen; they run with the card menu's '전체 보기' (all cards shown), as the foundation and 35-device runners do.
+    await context.addInitScript(expectedOrigin=>{if(window.origin===expectedOrigin){localStorage.setItem('thinkgrow-meadow','off');localStorage.setItem('thinkgrow-teacher-cards','all');}},origin);
     let ready = false;
     for (let attempt = 0; attempt < 40; attempt++) {
       if (server.exitCode !== null) throw new Error('Owned preview exited: ' + log);

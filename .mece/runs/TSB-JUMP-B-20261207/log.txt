@@ -1,0 +1,555 @@
+[0m
+> build · gpt-6.1-sol
+[0m
+timestamp=2026-12-07T02:50:06.261Z level=WARN run=474df9d7 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
+timestamp=2026-12-07T02:50:07.280Z level=ERROR run=474df9d7 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1976f23ffeTVHNBySIb3kLOy small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+읽기 전용 조사로 진행하고 결과는 지정된 `REPORT.md`에만 기록하겠습니다. 먼저 graphify 안내와 작업 지침을 확인한 뒤, 지정된 12개 파일에서 카드 간 이동·표시 동작을 추적하겠습니다.
+[0m# [0mTodos
+[•] graphify 및 저장소·셀 지침 확인
+[ ] 지정된 파일에서 카드 생성 위치와 카드 간 이동·결과 표시 동작 조사
+[ ] 근거와 줄 번호를 정리해 지정된 REPORT.md 작성
+[0m
+timestamp=2026-12-07T02:50:33.890Z level=ERROR run=474df9d7 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1976f23ffeTVHNBySIb3kLOy small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m→ [0mSkill "graphify"
+[0m✱ [0mGlob ".mece/WAVE.md"[90m in . · 0 matches[0m
+[0m✱ [0mGlob "graphify-out/graph.json"[90m in . · 1 match[0m
+[0m✱ [0mGlob "README.md"[90m in . · 38 matches[0m
+[0m✱ [0mGlob ".mece/cells/TSB-JUMP-B-20261207/TASK.md"[90m in . · 0 matches[0m
+[0m→ [0mRead README.md
+[0m→ [0mRead .mece/WAVE.md
+[0m→ [0mRead .mece/cells/TSB-JUMP-B-20261207/TASK.md
+[0m
+[0m$ [0mecho "[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context." ; graphify query "teacher essay screens cards and interactions that move to or reveal elements in another top-level card"
+[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context.
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['reveal()', 'elements', 'Level', 'card()', 'move()', 'Teacher', 'screens', 'ESSAY', 'cardsIn()', 'TopHUD.tsx', 'Another rehearsal namespace and a second active teacher, added after the backup.', 'All-or-nothing scoring for interactions whose order matters.'] | 351 nodes found
+
+[!] TRUNCATED: showing 70 of 351 nodes (~2000-token budget). The answer may be among the 281 cut nodes — raise the token budget to 12169 to get all 351 (CLI: --budget 12169, MCP: token_budget=12169). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE reveal() [src=학생용_프로그램/teacher-sidebar.js loc=L112 community=teacher-sidebar.js]
+NODE cardsIn() [src=학생용_프로그램/teacher-sidebar.js loc=L61 community=teacher-sidebar.js]
+NODE elements [src=experiments/eduworld-3d-prototype/assets/library/animals/research/face-deformation-plan-2026-10-27/verify_plan.cjs loc=L12 community=ref_node_vm]
+NODE Level [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L50216 community=ConfigNamespace]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE move() [src=학생용_프로그램/teacher-nav-morph.js loc=L105 community=teacher-nav-morph.js]
+NODE Teacher [src=교사용_프로그램/edu-runner-3d/client/src/types.ts loc=L2 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE screens [src=tests/capture_ui_screens_edge.cjs loc=L20 community=capture_ui_screens_edge.cjs]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE All-or-nothing scoring for interactions whose order matters. [src=cloud/qti_export.py loc=L224 community=qti_export.py]
+NODE Another rehearsal namespace and a second active teacher, added after the backup. [src=tests/golden_backup_rehearse_restore.py loc=L461 community=golden_backup_rehearse_restore.py]
+NODE TopHUD.tsx [src=게임_서버/source_games/drawer-sort/src/components/hud/TopHUD.tsx loc=L1 community=ref_react]
+NODE sameCards() [src=학생용_프로그램/teacher-sidebar.js loc=L133 community=teacher-sidebar.js]
+NODE revealHash() [src=학생용_프로그램/teacher-sidebar.js loc=L127 community=teacher-sidebar.js]
+NODE cardBox() [src=학생용_프로그램/teacher-sidebar.js loc=L72 community=teacher-sidebar.js]
+NODE teacher-sidebar.js [src=학생용_프로그램/teacher-sidebar.js loc=L1 community=teacher-sidebar.js]
+NODE body() [src=학생용_프로그램/teacher-sidebar.js loc=L48 community=teacher-sidebar.js]
+NODE collect() [src=학생용_프로그램/teacher-sidebar.js loc=L79 community=teacher-sidebar.js]
+NODE show() [src=학생용_프로그램/teacher-sidebar.js loc=L93 community=teacher-sidebar.js]
+NODE watch() [src=학생용_프로그램/teacher-sidebar.js loc=L197 community=teacher-sidebar.js]
+NODE headingText() [src=학생용_프로그램/teacher-sidebar.js loc=L52 community=teacher-sidebar.js]
+NODE visible() [src=학생용_프로그램/teacher-sidebar.js loc=L56 community=teacher-sidebar.js]
+NODE .scrollIntoView() [src=학생용_프로그램/teacher-sidebar.js loc=L126 community=teacher-sidebar.js]
+NODE .focus() [src=학생용_프로그램/teacher-sidebar.js loc=L125 community=teacher-sidebar.js]
+NODE paint() [src=학생용_프로그램/teacher-sidebar.js loc=L143 community=teacher-sidebar.js]
+NODE ensureShell() [src=학생용_프로그램/teacher-sidebar.js loc=L210 community=teacher-sidebar.js]
+NODE measureBar() [src=학생용_프로그램/teacher-sidebar.js loc=L189 community=teacher-sidebar.js]
+NODE release() [src=학생용_프로그램/teacher-sidebar.js loc=L136 community=teacher-sidebar.js]
+NODE schedule() [src=학생용_프로그램/teacher-sidebar.js loc=L193 community=teacher-sidebar.js]
+NODE workspace() [src=학생용_프로그램/teacher-sidebar.js loc=L49 community=teacher-sidebar.js]
+NODE make() [src=학생용_프로그램/teacher-sidebar.js loc=L42 community=teacher-sidebar.js]
+NODE render() [src=학생용_프로그램/teacher-sidebar.js loc=L227 community=teacher-sidebar.js]
+NODE hide() [src=학생용_프로그램/teacher-sidebar.js loc=L237 community=teacher-sidebar.js]
+NODE readAll() [src=학생용_프로그램/teacher-sidebar.js loc=L89 community=teacher-sidebar.js]
+NODE writeAll() [src=학생용_프로그램/teacher-sidebar.js loc=L90 community=teacher-sidebar.js]
+NODE .level() [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L50995 community=ConfigNamespace]
+NODE AdobeExtensionLevel [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L49865 community=ConfigNamespace]
+NODE showCodeCards() [src=학생용_프로그램/essay.js loc=L2254 community=essay.js]
+NODE foldCard() [src=학생용_프로그램/essay.js loc=L1423 community=essay.js]
+NODE coteacherReceivedInvites() [src=학생용_프로그램/essay.js loc=L1672 community=essay.js]
+NODE coteacherSharedClasses() [src=학생용_프로그램/essay.js loc=L1789 community=essay.js]
+NODE coteacherClassBody() [src=학생용_프로그램/essay.js loc=L1698 community=essay.js]
+NODE coteacherPermissionText() [src=학생용_프로그램/essay.js loc=L1623 community=essay.js]
+NODE coteacherDateText() [src=학생용_프로그램/essay.js loc=L1633 community=essay.js]
+NODE essay.js [src=학생용_프로그램/essay.js loc=L1 community=essay.js]
+NODE teacherSetupDone() [src=학생용_프로그램/essay.js loc=L216 community=onboardingView]
+NODE el() [src=학생용_프로그램/essay.js loc=L28 community=essay.js]
+NODE classView() [src=학생용_프로그램/essay.js loc=L2584 community=essay.js]
+NODE assignmentView() [src=학생용_프로그램/essay.js loc=L2965 community=essay.js]
+NODE recordsView() [src=학생용_프로그램/essay.js loc=L3253 community=essay.js]
+NODE openReport() [src=학생용_프로그램/essay.js loc=L3031 community=essay.js]
+NODE gradeView() [src=학생용_프로그램/essay.js loc=L3126 community=essay.js]
+NODE studentPicturePasswordView() [src=학생용_프로그램/essay.js loc=L2285 community=essay.js]
+NODE section() [src=학생용_프로그램/essay.js loc=L1873 community=essay.js]
+NODE openUtilityPanel() [src=학생용_프로그램/essay.js loc=L1195 community=openUtilityPanel]
+NODE render() [src=학생용_프로그램/essay.js loc=L2298 community=essay.js]
+NODE api() [src=학생용_프로그램/essay.js loc=L1300 community=essay.js]
+NODE showError() [src=학생용_프로그램/essay.js loc=L47 community=essay.js]
+NODE button() [src=학생용_프로그램/essay.js loc=L35 community=essay.js]
+NODE isCloudMode() [src=학생용_프로그램/essay.js loc=L207 community=essay.js]
+NODE notice() [src=학생용_프로그램/essay.js loc=L40 community=essay.js]
+NODE beforeNavigate() [src=학생용_프로그램/essay.js loc=L15 community=teacherNavGroups]
+NODE leaveCurrentView() [src=학생용_프로그램/essay.js loc=L22 community=openUtilityPanel]
+NODE add() [src=학생용_프로그램/essay.js loc=L34 community=essay.js]
+NODE navigateTo() [src=학생용_프로그램/essay.js loc=L1110 community=essay.js]
+NODE assignmentHubView() [src=학생용_프로그램/essay.js loc=L2931 community=essay.js]
+NODE refresh() [src=학생용_프로그램/essay.js loc=L1911 community=essay.js]
+NODE field() [src=학생용_프로그램/essay.js loc=L1402 community=essay.js]
+NODE draw() [src=학생용_프로그램/essay.js loc=L3074 community=essay.js]
+NODE credentialModal() [src=학생용_프로그램/essay.js loc=L1243 community=essay.js]
+... (truncated — 281 more nodes cut by ~2000-token budget)
+[0m
+셀 지침과 범위를 확인했습니다. 지정된 코드는 읽기만 하며, 화면 전환 헬퍼나 카드 제목 생성 방식이 필요한 경우에만 공통 파일을 참고하겠습니다. 우선 후보 이동·상태 변경 호출 위치를 전부 모은 뒤 실제 DOM 경로를 따라 카드 경계를 판정하겠습니다.
+[0m✗ [0mTodos failed
+[91m[1mError: [0mThe todowrite tool was called with invalid arguments: SchemaError(Missing key
+  at ["todos"][0]["status"]).
+Please rewrite the input so it satisfies the expected schema.
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo\s*\(|location\.hash|href\s*=\s*['"`]#"[90m in 학생용_프로그램 · 16 matches[0m
+[0m✱ [0mGrep "\.open\s*=\s*true|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.remove\s*\(\s*['"]hidden"[90m in 학생용_프로그램 · 9 matches[0m
+[0m✱ [0mGrep "querySelector\s*\(|getElementById\s*\(|\.click\s*\(|\.value\s*=|dispatchEvent\s*\("[90m in 학생용_프로그램 · 100 matches[0m
+[0m✱ [0mGrep "<h2|UI\.card\s*\(|\bcard\s*\("[90m in 학생용_프로그램 · 100 matches[0m
+[0m
+[0m$ [0mgraphify query "In essay-dashboard.js, essay-weekly-calendar.js, essay-problem.js, essay-ai-authoring.js, essay-extra.js, essay-toolkit.js, essay-setup.js, essay-foundation.js, essay-curriculum.js, essay-stage2.js, essay-stage3.js, essay-stage4.js, identify view builders, card headings (h2), and handlers that target an element elsewhere in the same rendered screen"
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['essay-weekly-calendar.js', 'weeklyCalendarView()', 'essay_stage3.py', 'dashboard()', '$extra', 'problem()', 'card()', '.setup()', 'View', 'stage4', 'TARGET', 'Element', 'ESSAY', 'CalendarSymbols', 'CurriculumDataService', 'authoring_items.py', '.toolkit_timer()', 'ScreenAnnotation', 'sameOrigin()', 'foundation.test.js', 'EssayStage3Mixin', 'EssayStage2Mixin', '.waitForEditorsRendered()', '.test_reassignment_retires_legacy_identifying_pairs_without_blocking_new_reviews()', 'Shaped like the Mock handlers of tests/test_class_signals.py: path, command,…', 'CASE_BUILDERS()'] | 1298 nodes found
+
+[!] TRUNCATED: showing 60 of 1298 nodes (~2000-token budget). The answer may be among the 1238 cut nodes — raise the token budget to 43117 to get all 1298 (CLI: --budget 43117, MCP: token_budget=43117). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE essay-weekly-calendar.js [src=학생용_프로그램/essay-weekly-calendar.js loc=L1 community=weeklyCalendarView]
+NODE weeklyCalendarView() [src=학생용_프로그램/essay-weekly-calendar.js loc=L4 community=weeklyCalendarView]
+NODE EssayStage3Mixin [src=서버/essay_stage3.py loc=L137 community=EssayStage3Mixin]
+NODE essay_stage3.py [src=서버/essay_stage3.py loc=L1 community=json]
+NODE EssayStage2Mixin [src=서버/essay_stage2.py loc=L121 community=EssayStage2Mixin]
+NODE dashboard() [src=학생용_프로그램/essay-dashboard.js loc=L4 community=dashboard]
+NODE CurriculumDataService [src=cloud/curriculum_data.py loc=L24 community=audit_log_doc]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE .toolkit_timer() [src=cloud/classroom_toolkit.py loc=L221 community=ClassroomToolkitService]
+NODE .waitForEditorsRendered() [src=cloud/site/vendor/pdfjs/pdf.mjs loc=L2890 community=warn]
+NODE authoring_items.py [src=cloud/authoring_items.py loc=L1 community=assessment_data.py]
+NODE problem() [src=cloud/site/marketplace-poster.js loc=L155 community=marketplace-poster.js]
+NODE $extra [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L42093 community=pdf.worker.mjs]
+NODE .setup() [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L64205 community=.createDocumentHandler]
+NODE CalendarSymbols [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L51439 community=XFAObject]
+NODE ScreenAnnotation [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L56384 community=warn]
+NODE View [src=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx loc=L15 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE .test_reassignment_retires_legacy_identifying_pairs_without_blocking_new_reviews() [src=tests/test_firebase_learning_extensions.py loc=L3135 community=LearningSecurityUnitTests]
+NODE TARGET [src=tests/test_week_calendar_dates.js loc=L9 community=ref_playwright]
+NODE stage4 [src=tests/test_z3_observation_form.js loc=L13 community=test_z3_observation_form.js]
+NODE Shaped like the Mock handlers of tests/test_class_signals.py: path, command,… [src=tests/golden_game_api_local.py loc=L229 community=RecordingHandler]
+NODE Element [src=tests/test_firebase_cloud_ui.js loc=L10 community=Element]
+NODE CASE_BUILDERS() [src=tests/golden_lesson_flows.py loc=L397 community=golden_lesson_flows.py]
+NODE foundation.test.js [src=apps/b21-school-operations/tests/foundation.test.js loc=L1 community=ref_node_path]
+NODE sameOrigin() [src=서버/classroom_security.js loc=L53 community=classroom_security.js]
+NODE eventCard() [src=학생용_프로그램/essay-weekly-calendar.js loc=L530 community=weeklyCalendarView]
+NODE renderView() [src=학생용_프로그램/essay-weekly-calendar.js loc=L651 community=weeklyCalendarView]
+NODE renderMonthView() [src=학생용_프로그램/essay-weekly-calendar.js loc=L676 community=weeklyCalendarView]
+NODE setView() [src=학생용_프로그램/essay-weekly-calendar.js loc=L585 community=weeklyCalendarView]
+NODE renderYearView() [src=학생용_프로그램/essay-weekly-calendar.js loc=L720 community=weeklyCalendarView]
+NODE saveCalView() [src=학생용_프로그램/essay-weekly-calendar.js loc=L547 community=weeklyCalendarView]
+NODE buildEvents() [src=학생용_프로그램/essay-weekly-calendar.js loc=L372 community=weeklyCalendarView]
+NODE load() [src=학생용_프로그램/essay-weekly-calendar.js loc=L466 community=weeklyCalendarView]
+NODE renderWeek() [src=학생용_프로그램/essay-weekly-calendar.js loc=L808 community=weeklyCalendarView]
+NODE openScheduleEditor() [src=학생용_프로그램/essay-weekly-calendar.js loc=L219 community=weeklyCalendarView]
+NODE openWeekOf() [src=학생용_프로그램/essay-weekly-calendar.js loc=L644 community=weeklyCalendarView]
+NODE renderSide() [src=학생용_프로그램/essay-weekly-calendar.js loc=L768 community=weeklyCalendarView]
+NODE openMonthOf() [src=학생용_프로그램/essay-weekly-calendar.js loc=L634 community=weeklyCalendarView]
+NODE plainEvents() [src=학생용_프로그램/essay-weekly-calendar.js loc=L522 community=weeklyCalendarView]
+NODE refreshScheduleClassOptions() [src=학생용_프로그램/essay-weekly-calendar.js loc=L182 community=weeklyCalendarView]
+NODE renderTimetable() [src=학생용_프로그램/essay-weekly-calendar.js loc=L322 community=weeklyCalendarView]
+NODE resetScheduleEditor() [src=학생용_프로그램/essay-weekly-calendar.js loc=L199 community=weeklyCalendarView]
+NODE saveSchedule() [src=학생용_프로그램/essay-weekly-calendar.js loc=L243 community=weeklyCalendarView]
+NODE fadeIn() [src=학생용_프로그램/essay-weekly-calendar.js loc=L577 community=weeklyCalendarView]
+NODE renderMonthNotes() [src=학생용_프로그램/essay-weekly-calendar.js loc=L748 community=weeklyCalendarView]
+NODE scheduleClassList() [src=학생용_프로그램/essay-weekly-calendar.js loc=L121 community=weeklyCalendarView]
+NODE addEvent() [src=학생용_프로그램/essay-weekly-calendar.js loc=L366 community=weeklyCalendarView]
+NODE classNameFor() [src=학생용_프로그램/essay-weekly-calendar.js loc=L93 community=weeklyCalendarView]
+NODE dayTagsFor() [src=학생용_프로그램/essay-weekly-calendar.js loc=L523 community=weeklyCalendarView]
+NODE deleteSchedule() [src=학생용_프로그램/essay-weekly-calendar.js loc=L305 community=weeklyCalendarView]
+NODE scheduleAcademicLabel() [src=학생용_프로그램/essay-weekly-calendar.js loc=L118 community=weeklyCalendarView]
+NODE scheduleKindLabel() [src=학생용_프로그램/essay-weekly-calendar.js loc=L115 community=weeklyCalendarView]
+NODE syncScheduleFields() [src=학생용_프로그램/essay-weekly-calendar.js loc=L190 community=weeklyCalendarView]
+NODE weekOffsetFor() [src=학생용_프로그램/essay-weekly-calendar.js loc=L573 community=weeklyCalendarView]
+NODE announcementStatusLabel() [src=학생용_프로그램/essay-weekly-calendar.js loc=L109 community=weeklyCalendarView]
+NODE assignmentStatusLabel() [src=학생용_프로그램/essay-weekly-calendar.js loc=L97 community=weeklyCalendarView]
+NODE buildCalSwitch() [src=학생용_프로그램/essay-weekly-calendar.js loc=L550 community=weeklyCalendarView]
+NODE generalTaskStatusLabel() [src=학생용_프로그램/essay-weekly-calendar.js loc=L102 community=weeklyCalendarView]
+NODE loadClassScoped() [src=학생용_프로그램/essay-weekly-calendar.js loc=L453 community=weeklyCalendarView]
+... (truncated — 1238 more nodes cut by ~2000-token budget)
+[0m
+[0m→ [0mRead 학생용_프로그램/essay-dashboard.js[90m [offset=1, limit=180][0m
+[0m→ [0mRead 학생용_프로그램/essay-weekly-calendar.js[90m [offset=1, limit=70][0m
+[0m→ [0mRead 학생용_프로그램/essay-dashboard.js[90m [offset=760, limit=140][0m
+[0m→ [0mRead 학생용_프로그램/essay-weekly-calendar.js[90m [offset=180, limit=100][0m
+[0m→ [0mRead 학생용_프로그램/essay-weekly-calendar.js[90m [offset=520, limit=160][0m
+[0m→ [0mRead 학생용_프로그램/essay-weekly-calendar.js[90m [offset=790, limit=120][0m
+[0m→ [0mRead 학생용_프로그램/essay-problem.js[90m [offset=220, limit=60][0m
+[0m→ [0mRead 학생용_프로그램/essay-problem.js[90m [offset=350, limit=100][0m
+[0m→ [0mRead 학생용_프로그램/essay-problem.js[90m [offset=1, limit=140][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=1, limit=185][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=240, limit=210][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage3.js[90m [offset=250, limit=340][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage3.js[90m [offset=580, limit=180][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage4.js[90m [offset=1, limit=210][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage3.js[90m [offset=1, limit=230][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage4.js[90m [offset=230, limit=390][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=600, limit=210][0m
+[0m✱ [0mGrep "renderOcrPhotoComponent|renderVoiceInputComponent|renderTouchCanvas|renderStage3TeacherTools|renderStage2TeacherTools|videoActivityView|gradeView\(|problemView\(|statisticsView\("[90m in 학생용_프로그램 · 6 matches[0m
+[0m✱ [0mGrep "^function |^async function |scrollIntoView|\.focus|\.click|\.open\s*=|classList\.remove\('hidden|render\(|append\(|replaceChildren\("[90m in 학생용_프로그램 · 100 matches[0m
+[0m✱ [0mGrep "^function |^async function |scrollIntoView|\.focus|\.click|\.open\s*=|hidden\s*=\s*false|querySelector|\.value\s*=|dispatchEvent|await render|render\('"[90m in 학생용_프로그램 · 48 matches[0m
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo\s*\(|location\.hash|href\s*:|\.open\s*=\s*true|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.remove\s*\(\s*['"]hidden|querySelector|\.click\s*\(|dispatchEvent|render\(|openUtilityPanel"[90m in 학생용_프로그램 · 20 matches[0m
+[0m→ [0mRead 학생용_프로그램/teacher-sidebar.js[90m [offset=35, limit=115][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage2.js[90m [offset=600, limit=190][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage2.js[90m [offset=300, limit=360][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage2.js[90m [offset=240, limit=80][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1080, limit=200][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1400, limit=40][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2280, limit=80][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=3020, limit=260][0m
+[0m→ [0mRead 학생용_프로그램/essay-curriculum.js[90m [offset=1, limit=190][0m
+[0m→ [0mRead 학생용_프로그램/essay-setup.js[90m [offset=1, limit=115][0m
+[0m→ [0mRead 학생용_프로그램/essay-foundation.js[90m [offset=1, limit=80][0m
+[0m→ [0mRead 학생용_프로그램/essay-toolkit.js[90m [offset=1, limit=180][0m
+[0m→ [0mRead 학생용_프로그램/essay-toolkit.js[90m [offset=440, limit=65][0m
+[0m→ [0mRead 학생용_프로그램/teacher-sidebar.js[90m [offset=143, limit=75][0m
+[0m→ [0mRead 학생용_프로그램/essay-ai-authoring.js[90m [offset=1, limit=410][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage3.js[90m [offset=730, limit=115][0m
+[0m✱ [0mGrep "openReport\s*=|function openReport|render\('records'\)|recordsView\("[90m in 학생용_프로그램 · 2 matches[0m
+[0m✗ [0mGrep "renderOcrPhotoComponent|renderVoiceInputComponent|renderTouchCanvas|renderPeerReviewCard|renderStage3TeacherTools" failed[90m in .[0m
+[91m[1mError: [0mRipgrep JSON record exceeded 65536 bytes
+[0m→ [0mRead 학생용_프로그램/essay-weekly-calendar.js[90m [offset=70, limit=115][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=848, limit=170][0m
+[0m✱ [0mGrep "renderOcrPhotoComponent"[90m in 학생용_프로그램 · 5 matches[0m
+[0m✱ [0mGrep "renderVoiceInputComponent"[90m in 학생용_프로그램 · 5 matches[0m
+[0m✱ [0mGrep "renderTouchCanvas"[90m in 학생용_프로그램 · 5 matches[0m
+[0m✱ [0mGrep "textarea\.answer|renderLearningCriteria|renderWritingScaffold|renderSelfReflection"[90m in 학생용_프로그램 · 0 matches[0m
+[0m✱ [0mGrep "renderStage3TeacherTools|renderTeacherPeerReviewsPanel"[90m in 학생용_프로그램 · 5 matches[0m
+현재 소스의 카드 메뉴에는 작업 지시의 전제와 다른 처리가 있습니다. 메뉴 코드는 `focus()`·`scrollIntoView()` 대상을 숨긴 카드 안에서 찾으면 그 카드를 선택하도록 감싸고 있고, `<details>` 열림도 관찰합니다. 보고서에는 조사 항목을 빠짐없이 적되 이 동작 차이도 별도 근거로 기록하겠습니다.
+[0m✱ [0mGlob "REPORT.md"[90m in .mece/cells/TSB-JUMP-B-20261207 · 0 matches[0m
+[0m
+[0m$ [0mrg -n 'querySelector(All)?\s*\(|getElementById\s*\(|\.closest\s*\(' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-extra.js:148:      candidateBox.querySelectorAll('input[type="checkbox"]').forEach(input => { input.checked = true; });
+학생용_프로그램/essay-extra.js:205:    const selected = Array.from(candidateBox.querySelectorAll('input[type="checkbox"]'))
+학생용_프로그램/essay-extra.js:647:    if(!results.querySelector('table')&&!results.querySelector('.choice-distribution'))empty(results,'선택한 기간·학생에 확정된 평가 기록이 없습니다.');
+학생용_프로그램/essay-extra.js:1018:    item.querySelector('h2')?.append(badge);
+학생용_프로그램/essay-dashboard.js:673:    const buttons=row?Array.from(row.querySelectorAll('button')):[trigger];
+학생용_프로그램/essay-toolkit.js:114:      var node = document.getElementById(selectors[i]);
+학생용_프로그램/essay-toolkit.js:154:    if (document.getElementById('toolkit-launcher')) return;
+학생용_프로그램/essay-toolkit.js:495:    if (document.getElementById('toolkit-guide')) return;
+학생용_프로그램/essay-stage3.js:468:    const ansBox = parent.parentElement.querySelector('textarea.answer[name="body"]');
+학생용_프로그램/essay-stage3.js:575:      const problemBody = document.querySelector('.problem-body')?.textContent || '';
+학생용_프로그램/essay-ai-authoring.js:381:    const focusable = Array.from(dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+[0m
+[0m$ [0mrg -n 'dispatchEvent\s*\(|\.click\s*\(|\.value\s*=' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:43:  const link=el('a',null,{href:url,download:'curriculum-example.json'});document.body.append(link);link.click();link.remove();
+학생용_프로그램/essay-extra.js:59:    }finally{file.value='';draw();}
+학생용_프로그램/essay-extra.js:70:    const a=await api('attachment-add',{problem_id:problem.id,name,mime,base64});renderAttachments(parent,[{...a,mime}],undefined,problem.id);file.value='';await refresh();notice('첨부했습니다. 이미 배포된 과제의 첨부는 바꾸지 않습니다. 새 배포에 반영됩니다.');
+학생용_프로그램/essay-extra.js:141:      check.value = candidate.student_id;
+학생용_프로그램/essay-extra.js:155:  minutes.value = String(limits.default_minutes || 45);
+학생용_프로그램/essay-extra.js:279:      text.value = row.prompt || '';
+학생용_프로그램/essay-extra.js:307:    editingId = ''; title.value = ''; url.value = ''; rights.checked = false; promptRows = [{ position: 0, prompt: '' }]; drawPrompts();
+학생용_프로그램/essay-extra.js:334:        editingId = item.id; title.value = item.title || ''; url.value = item.video_url || ''; rights.checked = true;
+학생용_프로그램/essay-extra.js:337:          title.value = detail.activity.title || '';
+학생용_프로그램/essay-extra.js:338:          url.value = detail.activity.video_url || '';
+학생용_프로그램/essay-extra.js:406:  phraseCard.append(button('문구를 피드백에 추가',()=>{const p=phrases.find(p=>p.id===select.value);if(!p)return;feedback.value=(feedback.value+'\n'+p.document.body).trim();feedback.oninput();},true));
+학생용_프로그램/essay-extra.js:418:  const modified=original=>({...original,feedback:feedback.value,level:level.value||null,scores:original.scores.map(s=>{const f=fields[report.problem.rubrics[Number(s.criterion.slice(1))-1]?.id];if(f&&f.value==='')throw Error('모든 평가 항목의 점수를 입력해 주세요.');return {...s,score:f?Number(f.value):s.score};})});
+학생용_프로그램/essay-extra.js:799:  targetType.onchange=()=>{studentSelectorBox.style.display=targetType.value==='selected'?'block':'none';};
+학생용_프로그램/essay-extra.js:810:      target_student_ids:targetType.value==='selected'?[...selectedStudentIds]:[],
+학생용_프로그램/essay-dashboard.js:53:      if(launcher){launcher.click();return;}
+학생용_프로그램/essay-dashboard.js:787:    sortSelect.value=actionSortMode;
+학생용_프로그램/essay-toolkit.js:525:      osc.frequency.value = 880; gain.gain.value = 0.05;
+학생용_프로그램/essay-weekly-calendar.js:188:    editorClass.value = list.some(room => room.id === current) ? current : (list[0]?.id || '');
+학생용_프로그램/essay-weekly-calendar.js:191:    const isTimetable = editorKind.value === 'timetable';
+학생용_프로그램/essay-weekly-calendar.js:192:    const isAcademic = editorKind.value === 'academic';
+학생용_프로그램/essay-weekly-calendar.js:203:    editorKind.value = 'timetable';
+학생용_프로그램/essay-weekly-calendar.js:204:    editorName.value = '';
+학생용_프로그램/essay-weekly-calendar.js:205:    editorWeekday.value = '1';
+학생용_프로그램/essay-weekly-calendar.js:206:    editorPeriod.value = '1';
+학생용_프로그램/essay-weekly-calendar.js:207:    editorStartTime.value = '';
+학생용_프로그램/essay-weekly-calendar.js:208:    editorEndTime.value = '';
+학생용_프로그램/essay-weekly-calendar.js:209:    editorStartsAt.value = '';
+학생용_프로그램/essay-weekly-calendar.js:210:    editorEndsAt.value = '';
+학생용_프로그램/essay-weekly-calendar.js:211:    editorActivity.value = '';
+학생용_프로그램/essay-weekly-calendar.js:212:    editorAcademicType.value = 'vacation';
+학생용_프로그램/essay-weekly-calendar.js:213:    editorStartsOn.value = '';
+학생용_프로그램/essay-weekly-calendar.js:214:    editorEndsOn.value = '';
+학생용_프로그램/essay-weekly-calendar.js:216:    editorNotes.value = '';
+학생용_프로그램/essay-weekly-calendar.js:224:    editorClass.value = entry?.class_id || editorClass.value;
+학생용_프로그램/essay-weekly-calendar.js:225:    editorKind.value = entry?.kind || 'timetable';
+학생용_프로그램/essay-weekly-calendar.js:226:    editorName.value = entry?.title || '';
+학생용_프로그램/essay-weekly-calendar.js:227:    editorWeekday.value = String(entry?.weekday || 1);
+학생용_프로그램/essay-weekly-calendar.js:228:    editorPeriod.value = String(entry?.period || 1);
+학생용_프로그램/essay-weekly-calendar.js:229:    editorStartTime.value = entry?.start_time || '';
+학생용_프로그램/essay-weekly-calendar.js:230:    editorEndTime.value = entry?.end_time || '';
+학생용_프로그램/essay-weekly-calendar.js:231:    editorStartsAt.value = scheduleLocalInput(entry?.starts_at);
+학생용_프로그램/essay-weekly-calendar.js:232:    editorEndsAt.value = scheduleLocalInput(entry?.ends_at);
+학생용_프로그램/essay-weekly-calendar.js:233:    editorActivity.value = entry?.activity_id || '';
+학생용_프로그램/essay-weekly-calendar.js:234:    editorAcademicType.value = entry?.academic_type || 'vacation';
+학생용_프로그램/essay-weekly-calendar.js:235:    editorStartsOn.value = entry?.starts_on || '';
+학생용_프로그램/essay-weekly-calendar.js:236:    editorEndsOn.value = entry?.ends_on && entry.ends_on !== entry.starts_on ? entry.ends_on : '';
+학생용_프로그램/essay-weekly-calendar.js:238:    editorNotes.value = entry?.notes || '';
+학생용_프로그램/essay-setup.js:26:    [['not_tested','아직 시험하지 않음'],['passed','직접 확인함 (자가 보고)'],['needs_attention','문제가 있어 보완 필요']].forEach(([v,t])=>option(state,v,t));state.value=saved.status;
+학생용_프로그램/essay-setup.js:34:    network.state.value=result.status;network.day.value=result.date;network.notes.value=result.notes;
+학생용_프로그램/essay-setup.js:35:    networkCount.value=String(result.tested_devices);dirty=true;
+학생용_프로그램/essay-setup.js:59:    provider.onchange=()=>{const selected=activeProvider();model.value=selected?.model||selected?.default_model||'';keyInput.value='';remove.checked=false;aiEnabled.checked=!!selected?.has_key;};
+학생용_프로그램/essay-setup.js:77:  async function save(complete){teacherSetup=await api('teacher-setup-save',payload(complete));if(keyInput)keyInput.value='';beforeNavigate=async()=>{};await render('dashboard');notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.');}
+학생용_프로그램/essay-problem.js:76:    fields.grade.value=savedGrade;
+학생용_프로그램/essay-problem.js:85:    fields.question_type.value=p.question_type||'essay';
+학생용_프로그램/essay-problem.js:115:        sel.value = currentConfig.correct_answer === false ? 'false' : 'true';
+학생용_프로그램/essay-problem.js:116:        sel.onchange = () => { currentConfig.correct_answer = sel.value === 'true'; };
+학생용_프로그램/essay-problem.js:117:        currentConfig.correct_answer = sel.value === 'true';
+학생용_프로그램/essay-problem.js:252:            bodyEl.value = val.substring(0, start) + blankText + val.substring(end);
+학생용_프로그램/essay-problem.js:256:              try { bodyEl.dispatchEvent(new Event('input')); } catch(e) {}
+학생용_프로그램/essay-problem.js:311:    fields.evaluation_mode.value=p.evaluation_mode||'score';
+학생용_프로그램/essay-problem.js:330:    toolsBody.append(button('템플릿 적용',()=>{const selected=templates.find(t=>t.id===template.value);if(!selected)return;rubricFields.splice(0);rubricBox.replaceChildren();selected.document.rubrics.forEach(rubric);if(selected.document.evaluation_mode)fields.evaluation_mode.value=selected.document.evaluation_mode;learning?.invalidate();},true));
+학생용_프로그램/essay-problem.js:334:        rubricFields.splice(0);rubricBox.replaceChildren();rubric({label:'근거로 설명하기',description:'수업 목표에 맞는 관찰 가능한 판단 근거로 수정하세요.',student_description:'내가 살펴본 것과 내 생각을 연결해 설명해 보아요.',max_score:count-1,level_guide:guide});fields.evaluation_mode.value='score';learning.invalidate();
+학생용_프로그램/essay-problem.js:379:          fields.body.value = problem.body;
+학생용_프로그램/essay-foundation.js:15:  function draw(){const r=chosen();state.value=r?.state||'unknown';evidence.value=r?.evidence||'';effective.textContent=r?.effective?'현재 정책에 연결된 허용 기록':'미확인·미허용 또는 학교 정책 변경으로 재확인 필요';}
+학생용_프로그램/essay-ai-authoring.js:70:  qTypeField.value = 'short_answer';
+학생용_프로그램/essay-ai-authoring.js:74:  difficultyField.value = '중';
+학생용_프로그램/essay-stage2.js:49:  presetField.value = current.gradePreset;
+학생용_프로그램/essay-stage2.js:56:  fontField.value = current.fontSize;
+학생용_프로그램/essay-stage2.js:62:  lineField.value = current.lineHeight;
+학생용_프로그램/essay-stage2.js:76:    meadowField.value = meadow.preference();
+학생용_프로그램/essay-stage2.js:83:    if (presetField.value === 'grade_1_2') {
+학생용_프로그램/essay-stage2.js:84:      fontField.value = 'large';
+학생용_프로그램/essay-stage2.js:85:      lineField.value = 'spacious';
+학생용_프로그램/essay-stage2.js:86:    } else if (presetField.value === 'grade_3_4') {
+학생용_프로그램/essay-stage2.js:87:      fontField.value = 'normal';
+학생용_프로그램/essay-stage2.js:88:      lineField.value = 'spacious';
+학생용_프로그램/essay-stage2.js:89:    } else if (presetField.value === 'grade_5_6') {
+학생용_프로그램/essay-stage2.js:90:      fontField.value = 'normal';
+학생용_프로그램/essay-stage2.js:91:      lineField.value = 'normal';
+학생용_프로그램/essay-stage2.js:113:    presetField.value = def.gradePreset;
+학생용_프로그램/essay-stage2.js:114:    fontField.value = def.fontSize;
+학생용_프로그램/essay-stage2.js:115:    lineField.value = def.lineHeight;
+학생용_프로그램/essay-stage2.js:118:    if (meadowField) { meadowField.value = 'on'; meadow.setPreference('on'); }
+학생용_프로그램/essay-stage2.js:205:    const isSelected = c.value === selected;
+학생용_프로그램/essay-stage2.js:289:    notice(studentName + ' 학생의 ' + (modeField.value === 'proxy_paper' ? '지필' : '구술') + ' 답안을 대리 입력했습니다.');
+학생용_프로그램/essay-stage2.js:356:    if (kind.value === 'assignment') {
+학생용_프로그램/essay-stage2.js:361:    } else if (kind.value === 'game') {
+학생용_프로그램/essay-stage2.js:687:    a.click();
+학생용_프로그램/essay-stage3.js:157:    opt.value = val;
+학생용_프로그램/essay-stage3.js:205:    if (parsed.alt) altText.value = parsed.alt;
+학생용_프로그램/essay-stage3.js:319:            transcriptBox.value = full;
+학생용_프로그램/essay-stage3.js:423:      fileInput.value = '';
+학생용_프로그램/essay-stage3.js:431:      fileInput.value = '';
+학생용_프로그램/essay-stage3.js:470:      ansBox.value = ansBox.value ? ansBox.value + '\n' + txt : txt;
+학생용_프로그램/essay-stage3.js:471:      ansBox.dispatchEvent(new Event('input', { bubbles: true }));
+학생용_프로그램/essay-stage3.js:500:      resultTextarea.value = res.raw_transcript || '';
+학생용_프로그램/essay-stage4.js:107:      choiceSelect.onchange=()=>{fbText.value=choiceSelect.value==='perspective_a'?res.perspective_a.feedback:res.perspective_b.feedback;};
+[0m
+[0m$ [0mrg -n 'scrollIntoView|\.focus\s*\(|scrollTo\s*\(|location\.hash|href\s*[:=]|\.open\s*=\s*true|setAttribute\s*\(\s*["\x27]open|hidden\s*=\s*false|classList\.remove\s*\(\s*["\x27]hidden|classList\.remove\s*\(\s*["\x27]is-hidden' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:43:  const link=el('a',null,{href:url,download:'curriculum-example.json'});document.body.append(link);link.click();link.remove();
+학생용_프로그램/essay-curriculum.js:67:  links.append(el('a','교육부 교육과정 원문 안내',{href:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404',target:'_blank',rel:'noopener noreferrer'}),
+학생용_프로그램/essay-curriculum.js:82:      el('a','원문 출처 열기',{href:r.source_url,target:'_blank',rel:'noopener noreferrer'}),el('p','이용 조건: '+r.license_name),
+학생용_프로그램/essay-curriculum.js:83:      el('a','이용 조건 확인',{href:r.license_url,target:'_blank',rel:'noopener noreferrer'}),el('p','검수 기록: '+r.review_note));
+학생용_프로그램/essay-extra.js:17:    box.append(el('a',a.name,{href:url,target:'_blank',rel:'noopener noreferrer'}));
+학생용_프로그램/essay-extra.js:23:      const open=el('a','활동지 주석 열기',{href:'/학생용_프로그램/worksheet.html?'+query.toString(),target:'_blank',rel:'noopener noreferrer'});
+학생용_프로그램/essay-extra.js:223:    const link = el('a', '큰 화면 열기', { href: url, target: '_blank', rel: 'noopener noreferrer' });
+학생용_프로그램/essay-extra.js:329:      if (item.video_url) linkCell.append(el('a', '영상 열기', { href: item.video_url, target: '_blank', rel: 'noopener noreferrer' }));
+학생용_프로그램/essay-extra.js:341:          editorCard.scrollIntoView?.({ block: 'start' });
+학생용_프로그램/essay-extra.js:378:        link.append(el('a', '학생에게 제공된 영상 주소 열기', { href: detail.activity.video_url, target: '_blank', rel: 'noopener noreferrer' }));
+학생용_프로그램/essay-dashboard.js:866:        const badge=button('도움 요청 '+row.help,()=>{actionCard.scrollIntoView?.({behavior:'smooth',block:'start'});},true);
+학생용_프로그램/essay-stage2.js:459:  panel.scrollIntoView({ behavior: 'smooth' });
+학생용_프로그램/essay-stage2.js:511:  panel.scrollIntoView({ behavior: 'smooth' });
+학생용_프로그램/essay-stage2.js:596:  panel.scrollIntoView({ behavior: 'smooth' });
+학생용_프로그램/essay-stage2.js:639:        modal.scrollIntoView({ behavior: 'smooth' });
+학생용_프로그램/essay-stage2.js:685:    const a = el('a', '', { href: url, download: 'think-grow-problem-' + probSelect.value + '.json' });
+학생용_프로그램/essay-weekly-calendar.js:240:    editor.hidden = false;
+학생용_프로그램/essay-weekly-calendar.js:241:    editor.scrollIntoView?.({behavior:'smooth',block:'nearest'});
+학생용_프로그램/essay-weekly-calendar.js:568:      calItems[target].focus();
+학생용_프로그램/essay-weekly-calendar.js:657:    controls.hidden = false;
+학생용_프로그램/essay-weekly-calendar.js:658:    summary.hidden = false;
+학생용_프로그램/essay-toolkit.js:476:    panelRefs.overlay.hidden = false;
+학생용_프로그램/essay-foundation.js:40:    lesson.cards.forEach(c=>{const row=el('section',null,{className:'entry-card'}),url=new URL(entryBase);url.hash='token='+encodeURIComponent(c.token);add(row,el('h3',c.number+' · '+c.name));const qr=el('div');row.append(qr);if(typeof QRCode!=='undefined')new QRCode(qr,{text:url.href,width:128,height:128,correctLevel:QRCode.CorrectLevel.M});row.append(el('a','학생 입장 카드 열기',{href:url.href}));cards.append(row);});
+학생용_프로그램/essay-foundation.js:50:if(document.body.dataset.role==='student'&&location.hash.startsWith('#token=')){
+학생용_프로그램/essay-foundation.js:51:  const token=new URLSearchParams(location.hash.slice(1)).get('token');history.replaceState(null,'',location.pathname);
+학생용_프로그램/essay-problem.js:65:    editorBox.hidden=false;
+학생용_프로그램/essay-problem.js:98:      qtypeBox.hidden = false;
+학생용_프로그램/essay-problem.js:254:            bodyEl.focus();
+학생용_프로그램/essay-problem.js:416:    editorBox.scrollIntoView?.({block:'start'});
+학생용_프로그램/essay-ai-authoring.js:169:    previewBox.hidden = false;
+학생용_프로그램/essay-ai-authoring.js:221:      resultBox.hidden = false;
+학생용_프로그램/essay-ai-authoring.js:304:              resultBox.hidden = false;
+학생용_프로그램/essay-ai-authoring.js:328:              resultBox.scrollIntoView({behavior: 'smooth'});
+학생용_프로그램/essay-ai-authoring.js:370:    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+학생용_프로그램/essay-ai-authoring.js:387:      focusable[focusable.length - 1].focus();
+학생용_프로그램/essay-ai-authoring.js:390:      focusable[0].focus();
+학생용_프로그램/essay-stage4.js:437:            href: item.origin_path,
+학생용_프로그램/essay-stage4.js:479:    href: 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&boardSeq=105372&lev=0&m=0302&opType=N&page=1&s=moe',
+학생용_프로그램/essay-stage4.js:573:        window.location.href = '/api/essay/education-office-csv-download?class_id=' + encodeURIComponent(currentClassId);
+[0m
+[0m$ [0mrg -c 'scrollIntoView|\.focus\s*\(|scrollTo\s*\(|location\.hash|href\s*[:=]' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:4
+학생용_프로그램/essay-stage2.js:5
+학생용_프로그램/essay-stage4.js:3
+학생용_프로그램/essay-foundation.js:3
+학생용_프로그램/essay-extra.js:6
+학생용_프로그램/essay-weekly-calendar.js:2
+학생용_프로그램/essay-ai-authoring.js:4
+학생용_프로그램/essay-problem.js:2
+학생용_프로그램/essay-dashboard.js:1
+[0m
+[0m→ [0mRead 학생용_프로그램/essay-student-answer.js[90m [offset=72, limit=95][0m
+[0m✱ [0mGrep "function problemShareSections|async function problemShareSections"[90m in 학생용_프로그램 · 0 matches[0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=774, limit=75][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage2.js[90m [offset=440, limit=170][0m
+[0m→ [0mRead 학생용_프로그램/essay-dashboard.js[90m [offset=640, limit=50][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2340, limit=55][0m
+[0m
+[0m$ [0mrg --count-matches 'scrollIntoView|\.focus\s*\(|scrollTo\s*\(|location\.hash|href\s*[:=]' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:4
+학생용_프로그램/essay-extra.js:6
+학생용_프로그램/essay-dashboard.js:1
+학생용_프로그램/essay-weekly-calendar.js:2
+학생용_프로그램/essay-problem.js:2
+학생용_프로그램/essay-foundation.js:3
+학생용_프로그램/essay-stage2.js:5
+학생용_프로그램/essay-ai-authoring.js:4
+학생용_프로그램/essay-stage4.js:3
+[0m
+[0m$ [0mrg --count-matches 'querySelector(All)?\s*\(|getElementById\s*\(' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-toolkit.js:3
+학생용_프로그램/essay-extra.js:5
+학생용_프로그램/essay-dashboard.js:1
+학생용_프로그램/essay-stage3.js:2
+학생용_프로그램/essay-ai-authoring.js:1
+[0m
+[0m$ [0mrg --count-matches 'dispatchEvent\s*\(|\.click\s*\(|\.value\s*=' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:1
+학생용_프로그램/essay-extra.js:15
+학생용_프로그램/essay-dashboard.js:2
+학생용_프로그램/essay-toolkit.js:2
+학생용_프로그램/essay-weekly-calendar.js:30
+학생용_프로그램/essay-stage2.js:22
+학생용_프로그램/essay-setup.js:8
+학생용_프로그램/essay-problem.js:11
+학생용_프로그램/essay-ai-authoring.js:2
+학생용_프로그램/essay-foundation.js:2
+학생용_프로그램/essay-stage4.js:2
+학생용_프로그램/essay-stage3.js:8
+[0m
+[0m$ [0mrg --count-matches '\.open\s*=\s*true|setAttribute\s*\(\s*["\x27]open|hidden\s*=\s*(true|false)|classList\.remove\s*\(\s*["\x27]hidden' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-dashboard.js:1
+학생용_프로그램/essay-toolkit.js:5
+학생용_프로그램/essay-weekly-calendar.js:5
+학생용_프로그램/essay-problem.js:6
+학생용_프로그램/essay-ai-authoring.js:5
+[0m
+[0m$ [0mrg --count-matches 'card\s*\(|el\s*\(\s*["\x27]h2|<h2' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-stage2.js:20
+학생용_프로그램/essay-stage3.js:7
+학생용_프로그램/essay-toolkit.js:1
+학생용_프로그램/essay-setup.js:3
+학생용_프로그램/essay-weekly-calendar.js:1
+학생용_프로그램/essay-foundation.js:2
+학생용_프로그램/essay-problem.js:3
+학생용_프로그램/essay-ai-authoring.js:5
+학생용_프로그램/essay-stage4.js:14
+학생용_프로그램/essay-extra.js:35
+학생용_프로그램/essay-curriculum.js:11
+학생용_프로그램/essay-dashboard.js:10
+[0m
+[0m$ [0mrg --count-matches 'replaceChildren\s*\(|\.textContent\s*=|innerHTML\s*=|function draw|const draw\s*=|render[A-Z]\w*\s*\(' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:8
+학생용_프로그램/essay-stage3.js:34
+학생용_프로그램/essay-setup.js:4
+학생용_프로그램/essay-extra.js:41
+학생용_프로그램/essay-problem.js:17
+학생용_프로그램/essay-dashboard.js:43
+학생용_프로그램/essay-foundation.js:5
+학생용_프로그램/essay-ai-authoring.js:13
+학생용_프로그램/essay-toolkit.js:22
+학생용_프로그램/essay-stage4.js:16
+학생용_프로그램/essay-stage2.js:23
+학생용_프로그램/essay-weekly-calendar.js:54
+[0m
+[0m→ [0mRead 학생용_프로그램/essay-stage2.js[90m [offset=1, limit=240][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage4.js[90m [offset=618, limit=180][0m
+[0m→ [0mRead 학생용_프로그램/essay-weekly-calendar.js[90m [offset=280, limit=240][0m
+[0m→ [0mRead 학생용_프로그램/essay-dashboard.js[90m [offset=180, limit=470][0m
+[0m→ [0mRead 학생용_프로그램/essay-dashboard.js[90m [offset=900, limit=170][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=180, limit=70][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=428, limit=170][0m
+[0m→ [0mRead 학생용_프로그램/essay-problem.js[90m [offset=140, limit=210][0m
+[0m→ [0mRead 학생용_프로그램/essay-dashboard.js[90m [offset=687, limit=85][0m
+[0m✗ [0mTodos failed
+[91m[1mError: [0mThe todowrite tool was called with invalid arguments: SchemaError(Missing key
+  at ["todos"][0]["status"]).
+Please rewrite the input so it satisfies the expected schema.
+[0m
+[0m$ [0mrg --count-matches '\.hidden\s*=|\.open\s*=|setAttribute\s*\(\s*["\x27]open|classList\.remove\s*\(\s*["\x27]hidden' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-curriculum.js:2
+학생용_프로그램/essay-dashboard.js:2
+학생용_프로그램/essay-weekly-calendar.js:15
+학생용_프로그램/essay-problem.js:7
+학생용_프로그램/essay-toolkit.js:8
+학생용_프로그램/essay-setup.js:5
+학생용_프로그램/essay-ai-authoring.js:5
+[0m
+[0m$ [0mrg --count-matches 'href\s*[:=]\s*["\x27]#' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+(no output)
+[0m
+[0m$ [0mrg --count-matches 'setAttribute\s*\(\s*["\x27]open|classList\.remove\s*\(\s*["\x27]hidden|classList\.remove\s*\(\s*["\x27]is-hidden' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+(no output)
+[0m
+timestamp=2026-12-07T03:10:30.121Z level=ERROR run=474df9d7 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1976f23ffeTVHNBySIb3kLOy small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m$ [0mrg --count-matches 'scrollIntoView' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-extra.js:1
+학생용_프로그램/essay-stage2.js:4
+학생용_프로그램/essay-dashboard.js:1
+학생용_프로그램/essay-problem.js:1
+학생용_프로그램/essay-weekly-calendar.js:1
+학생용_프로그램/essay-ai-authoring.js:1
+[0m
+[0m$ [0mrg --count-matches 'scrollTo\s*\(' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+(no output)
+[0m
+[0m$ [0mrg --count-matches '\.focus\s*\(' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-weekly-calendar.js:1
+학생용_프로그램/essay-problem.js:1
+학생용_프로그램/essay-ai-authoring.js:3
+[0m
+[0m$ [0mrg --count-matches 'location\.hash|href\s*[:=]' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-foundation.js:3
+학생용_프로그램/essay-stage4.js:3
+학생용_프로그램/essay-extra.js:5
+학생용_프로그램/essay-curriculum.js:4
+학생용_프로그램/essay-stage2.js:1
+[0m
+[0m$ [0mrg --count-matches 'hidden\s*=|\.open\s*=|setAttribute\s*\(\s*["\x27]open|classList\.remove\s*\(\s*["\x27]hidden' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+학생용_프로그램/essay-setup.js:5
+학생용_프로그램/essay-problem.js:7
+학생용_프로그램/essay-ai-authoring.js:5
+학생용_프로그램/essay-dashboard.js:3
+학생용_프로그램/essay-curriculum.js:2
+학생용_프로그램/essay-toolkit.js:8
+학생용_프로그램/essay-weekly-calendar.js:15
+[0m
+[0m$ [0mrg --count-matches 'href\s*[:=]\s*["\x27]#' "학생용_프로그램/essay-dashboard.js" "학생용_프로그램/essay-weekly-calendar.js" "학생용_프로그램/essay-problem.js" "학생용_프로그램/essay-ai-authoring.js" "학생용_프로그램/essay-extra.js" "학생용_프로그램/essay-toolkit.js" "학생용_프로그램/essay-setup.js" "학생용_프로그램/essay-foundation.js" "학생용_프로그램/essay-curriculum.js" "학생용_프로그램/essay-stage2.js" "학생용_프로그램/essay-stage3.js" "학생용_프로그램/essay-stage4.js"
+(no output)
+[0m
+[0m# [0mTodos
+[✓] 지침과 셀 작업 범위 확인
+[✓] 12개 지정 파일의 카드 경계와 상호작용 전수 조사
+[•] 지정된 REPORT.md에 한국어 결과 작성
+[0m
+[0m% [0mPatch 1 file
+[0m% [0mPatch 1 file
+조사 결과를 지정된 보고서에 정리했습니다. 교사 메뉴가 실제로 적용되는 다른 카드 경로는 7개이며, ‘오늘’ 대시보드의 내부 이동은 카드 메뉴 적용 범위에서 제외해 별도 표기했습니다. 이제 보고서 형식과 행 수를 확인하겠습니다.
+[0m→ [0mRead .mece/cells/TSB-JUMP-B-20261207/REPORT.md
+[0m
+[0m$ [0mgit status --short -- ".mece/cells/TSB-JUMP-B-20261207/REPORT.md"
+?? .mece/cells/TSB-JUMP-B-20261207/REPORT.md
+[0m
+[0m✗ [0mTodos failed
+[91m[1mError: [0mThe todowrite tool was called with invalid arguments: SchemaError(Missing key
+  at ["todos"][0]["status"]).
+Please rewrite the input so it satisfies the expected schema.
+[0m
+[0m# [0mTodos
+[✓] REPORT.md 작성 및 확인
+[0m
+조사를 마치고 [REPORT.md](/home/user/school-class-allinone-platform/.mece/cells/TSB-JUMP-B-20261207/REPORT.md)에 기록했습니다.
+
+다른 맨 바깥 카드로 이어지는 동작은 7건, 해당 없음은 22개 판정 묶음, 확인 필요는 1건입니다. 확인 필요 항목은 현재 `teacher-sidebar.js`가 `focus()`와 `scrollIntoView()`로 숨겨진 카드를 선택하는 동작이 작업 배경의 설명과 다른 점입니다.
+
+지정된 보고서 파일만 작성했습니다. 시험은 실행하지 않았습니다.

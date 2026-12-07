@@ -4,7 +4,9 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import subprocess
+import tempfile
 import zipfile
 
 ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json"}
@@ -45,6 +47,71 @@ def eligible(path):
         return False
     return True
 
+# Node libraries shipped inside the ZIP so the app starts without the internet (a school network
+# may block npm). Installed at build time from the committed package-lock.json only (npm ci,
+# production dependencies, no install scripts); never taken from a working tree.
+VENDORED_APPS = ("교사용_프로그램/pico", "교사용_프로그램/vote")
+PERMISSIVE_LICENSES = {"MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "0BSD"}
+
+def vendored(path):
+    """A file of a shipped library: <app>/node_modules/... for an app in VENDORED_APPS."""
+    p = PurePosixPath(path)
+    if p.is_absolute() or ".." in p.parts or "\\" in path:
+        raise ValueError("Unsafe vendored path")
+    for app in VENDORED_APPS:
+        head = PurePosixPath(app).parts + ("node_modules",)
+        if p.parts[:len(head)] == head and len(p.parts) > len(head):
+            rest = p.parts[len(head):]
+            # No hidden files (npm's own cache, editor files) and no link folder (.bin).
+            return not any(part.startswith(".") for part in rest) and p.suffix.lower() not in PRIVATE_EXTS
+    return False
+
+def install_vendored(root, app, modules=None):
+    """Return [(zip path, bytes)] for app's node_modules and a notice of the packages and licences.
+
+    modules: an existing node_modules folder already installed from this lock (tests, offline builds);
+    otherwise `npm ci --omit=dev --ignore-scripts` runs in a temporary folder."""
+    lock = json.loads(git(root, "show", "HEAD:" + app + "/package-lock.json"))
+    wanted = {k: v for k, v in lock.get("packages", {}).items() if k and not v.get("dev")}
+    with tempfile.TemporaryDirectory() as work:
+        if modules is None:
+            for name in ("package.json", "package-lock.json"):
+                (Path(work) / name).write_bytes(git(root, "show", "HEAD:" + app + "/" + name))
+            npm = shutil.which("npm.cmd") or shutil.which("npm")
+            if not npm:
+                raise ValueError("npm is needed to put " + app + " libraries in the package")
+            subprocess.run([npm, "ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=work, check=True,
+                           stdout=subprocess.DEVNULL)
+            modules = Path(work) / "node_modules"
+        modules = Path(modules)
+        installed = json.loads((modules / ".package-lock.json").read_text(encoding="utf-8")).get("packages", {})
+        for key, meta in wanted.items():
+            if installed.get(key, {}).get("version") != meta.get("version"):
+                raise ValueError("Installed " + app + " libraries differ from package-lock.json: " + key)
+        notices = []
+        for key, meta in sorted(wanted.items()):
+            licence = meta.get("license", "")
+            if licence not in PERMISSIVE_LICENSES:
+                raise ValueError("Unreviewed licence in " + app + ": " + key + " " + repr(licence))
+            notices.append(key[len("node_modules/"):] + "@" + meta["version"] + "  " + licence)
+        entries = []
+        for file in sorted(modules.rglob("*")):
+            if file.is_symlink():
+                continue
+            if not file.is_file():
+                continue
+            path = app + "/node_modules/" + file.relative_to(modules).as_posix()
+            if not vendored(path):
+                continue
+            content = file.read_bytes()
+            if KEY_PATTERN.search(content):
+                raise ValueError("Possible API key in a vendored file; publication refused")
+            entries.append((path, content))
+    notice = ("Libraries shipped in " + app + "/node_modules (from package-lock.json; each package keeps its own\n"
+              "LICENSE file in its folder). name@version  licence\n\n" + "\n".join(notices) + "\n")
+    entries.append((app + "/THIRD-PARTY-NOTICES.txt", notice.encode("utf-8")))
+    return entries
+
 def git(root, *args):
     return subprocess.run(["git", *args], cwd=root, check=True, stdout=subprocess.PIPE).stdout
 
@@ -67,7 +134,8 @@ def validate_release_identity(version):
         raise ValueError("Release identity mismatch")
     return version
 
-def build(root, output):
+def build(root, output, vendored_modules=None):
+    """vendored_modules: {app: node_modules folder} to use instead of installing (tests, offline builds)."""
     root, output = Path(root).resolve(), Path(output).resolve()
     head = git(root, "rev-parse", "HEAD").decode().strip()
     version = validate_release_identity(json.loads(git(root, "show", "HEAD:version.json")))
@@ -92,6 +160,8 @@ def build(root, output):
         if KEY_PATTERN.search(content):
             raise ValueError("Possible API key in a deployment file; publication refused")
         entries.append((path, content))
+    for app in VENDORED_APPS:
+        entries.extend(install_vendored(root, app, (vendored_modules or {}).get(app)))
     required=REQUIRED|{'docs/releases/RELEASE_NOTES_'+value.split('-')[0]+'.md'}
     if not required.issubset({p for p, _ in entries}):
         raise ValueError("Required release entry point or documentation missing")
@@ -111,13 +181,17 @@ def build(root, output):
         if archive.testzip() is not None:
             raise ValueError("ZIP integrity failed")
         for item in archive.namelist():
-            if item != prefix+"release-manifest.json" and not eligible(item[len(prefix):]):
+            name = item[len(prefix):]
+            if item != prefix+"release-manifest.json" and not eligible(name) and not vendored(name):
                 raise ValueError("Unexpected private entry in package")
     return {"version":version["version"], "commit":head, "sha256":digest, "files":len(entries), "zip":str(paths[0])}
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",default="dist")
+    parser.add_argument("--node-modules",action="append",default=[],metavar="APP=DIR",
+                        help="ship an installed node_modules for APP (e.g. 교사용_프로그램/vote=...) instead of running npm ci")
     args=parser.parse_args()
-    print(json.dumps(build(Path(__file__).resolve().parents[1],args.output),ensure_ascii=False))
+    modules=dict(item.split("=",1) for item in args.node_modules) or None
+    print(json.dumps(build(Path(__file__).resolve().parents[1],args.output,modules),ensure_ascii=False))
 

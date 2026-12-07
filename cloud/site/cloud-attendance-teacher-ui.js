@@ -84,7 +84,7 @@
     const row=el('div',null,{className:'attendance-controls'});controls.append(row);
     const dateInput=el('input',null,{type:'date',value:todayKst(),max:todayKst()});
     row.append(labelled('날짜',dateInput));
-    const loadButton=button('출결 불러오기',()=>load().catch(showError),true);row.append(loadButton);
+    const loadButton=button('출결 불러오기',()=>{globalThis.TeacherSidebar?.choose('학생별 출결');return load().catch(showError);},true);row.append(loadButton);
     const listCard=card(root,'학생별 출결');const list=el('div',null,{className:'attendance-list'});listCard.append(list);
     const noticeBox=el('div',null,{className:'utility-notice'});
     noticeBox.textContent='이 화면은 교사가 직접 입력하는 내부 참고 자료입니다. 학교의 공식 출결 시스템을 대체하지 않으며, 앱의 로그인·제출·게임 기록은 출결 근거로 사용하지 않습니다.';
@@ -188,6 +188,7 @@
       await loadNotices();
       dateInput.value=item.date;
       invalidateView();
+      globalThis.TeacherSidebar?.choose('학생별 출결');
       await load();
     }
 

@@ -1683,12 +1683,22 @@ export async function createMeadowScene(canvas, opts = {}) {
   // 방울·송이·서리가 하나도 없으면 합성을 통째로 건너뛰고 renderer.render 한 번만 한다(맑은 날 비용 0).
   const GLASS_VERT = 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const GLASS_FRAG = `
-    uniform sampler2D uWater, uSnow;
+    uniform sampler2D uWater, uSnow, uWipe;
     #ifdef REFRACT
     uniform sampler2D uScene;
     #endif
     uniform vec2 uRefr, uRes, uLight2;
-    uniform float uGlass, uFrost, uLight;
+    uniform float uGlass, uFrost, uLight, uMist, uFog;
+    #ifdef REFRACT
+    // B1 유리판 굴절: 화면 위 유리판(둥근 사각형, CSS px, 위가 0) 최대 8개. 판 가장자리 띠에서만 배경을 바깥쪽에서 끌어와 휘게 그린다
+    uniform vec4 uPanels[8];
+    uniform float uPanelR[8];
+    uniform int uPanelN;
+    uniform float uPanelK, uPanelPx;
+    // B5 물결: 퍼지는 고리 최대 4개 (중심 x, y CSS px, 반지름 px, 세기 0~1)
+    uniform vec4 uRip[4];
+    uniform int uRipN;
+    #endif
     varying vec2 vUv;
     vec4 acc;
     const mat2 rot = mat2(0.8, -0.6, 0.6, 0.8);
@@ -1718,14 +1728,75 @@ export async function createMeadowScene(canvas, opts = {}) {
         frostK = clamp(0.7 + (vnoise(rot * px / 5.0 + 3.0) - 0.5) * 0.7, 0.4, 1.1);
         fj = (vec2(vnoise(px / 17.0), vnoise(px / 13.0 + 7.0)) - 0.5) * 0.010 * frost;
       }
-    #ifdef REFRACT
-      vec2 uv = clamp(vUv - n * th * 16.0 * cov * uRefr + fj, 0.001, 0.999); // 방울 안은 반지름에 비례해 뒤집혀 비친다
-      vec3 base = texture2D(uScene, uv).rgb; // 렌더 타깃에는 이미 톤 매핑·sRGB 변환까지 끝난 색이 들어 있다
-      if (frost > 0.0) { // 서리 부분은 장면이 살짝 흐려진다(근처 몇 점 평균)
-        vec2 bd = vec2(1.0) * frost * 3.5 / uRes;
-        base = (base * 2.0 + texture2D(uScene, clamp(uv + vec2(bd.x, 0.0), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - vec2(bd.x, 0.0), 0.001, 0.999)).rgb
-          + texture2D(uScene, clamp(uv + vec2(0.0, bd.y), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - vec2(0.0, bd.y), 0.001, 0.999)).rgb) / 6.0;
+      // B4 안개 낀 날 결로: 유리 전체에 뿌연 김. 교사가 빈 배경을 끌어 닦은 자리(uWipe, 위가 0인 지도)는 맑고 천천히 다시 낀다
+      float fogA = 0.0, wp = 0.0;
+      if (uFog > 0.0) {
+        wp = texture2D(uWipe, vec2(vUv.x, 1.0 - vUv.y)).r;
+        vec2 fp = vUv * uRes;
+        float g = vnoise(fp / 3.0) * 0.45 + vnoise(fp / 27.0) * 0.55; // 고운 알갱이 + 넓은 얼룩
+        fogA = uFog * (0.8 + 0.4 * (g - 0.5)) * (1.0 - smoothstep(0.15, 1.0, wp)) * (1.0 - cov);
       }
+    #ifdef REFRACT
+      // B3 방울 렌즈: 방울 안은 풍경이 뒤집혀 비친다. 큰 방울일수록 더 넓은 풍경을 작게 담는다(작은 방울 1.2배 → 큰 방울 약 4배 넓이)
+      float rad = th * 16.0;
+      float zoom = mix(1.0, 2.3, smoothstep(3.0, 9.0, rad)) * step(0.12, th); // 비치는 넓이 = 2.2 × zoom − 1 배
+      vec2 uv = clamp(vUv - n * th * 16.0 * cov * uRefr * max(zoom, 1.0) + fj, 0.001, 0.999);
+      // B5 물결: 고리 자리에서 배경이 바깥·안쪽으로 한 번씩 밀린다(가우스 미분 모양, 마루 하나·골 하나)
+      float ripL = 0.0;
+      if (uRipN > 0) {
+        vec2 sp = vec2(vUv.x, 1.0 - vUv.y) * uRes, ro = vec2(0.0);
+        for (int i = 0; i < 4; i++) {
+          if (i >= uRipN) break;
+          vec2 d = sp - uRip[i].xy;
+          float L = length(d), k = (L - uRip[i].z) / 22.0, e = exp(-k * k) * uRip[i].w;
+          ro += d / max(L, 1.0) * (-k) * e * 14.0;
+          ripL += max(-k, 0.0) * e;
+        }
+        uv = clamp(uv - ro / uRes * vec2(1.0, -1.0), 0.001, 0.999);
+      }
+      // B1 유리판 가장자리 굴절 (둥근 사각형 거리 함수, 띠 폭 = 짧은 변의 30%, 최대 28px, 가장자리일수록 세게)
+      vec2 pd = vec2(0.0);
+      if (uPanelK > 0.0) {
+        vec2 px = vec2(vUv.x, 1.0 - vUv.y) * uRes;
+        for (int i = 0; i < 8; i++) {
+          if (i >= uPanelN) break;
+          vec4 P = uPanels[i];
+          vec2 hs = P.zw * 0.5, rel = px - (P.xy + hs);
+          float r = min(uPanelR[i], min(hs.x, hs.y));
+          vec2 q = abs(rel) - hs + r;
+          float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+          float bw = min(min(P.z, P.w) * 0.3, 28.0);
+          if (sd > 0.0 || -sd >= bw) continue;
+          vec2 g = (q.x > 0.0 && q.y > 0.0) ? normalize(q) : (q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0));
+          g *= sign(rel + 0.0001);
+          float t = 1.0 + sd / bw; // 띠 안쪽 끝 0 → 가장자리 1
+          pd += g * pow(t, 2.2);
+        }
+      }
+      vec2 pdUv = pd * uPanelPx * uPanelK / uRes * vec2(1.0, -1.0);
+      vec3 base;
+      if (dot(pd, pd) > 0.0) { // 가장자리에서는 빨강·파랑이 2~3%만 다르게 휜다(색 번짐)
+        base.r = texture2D(uScene, clamp(uv + pdUv * 1.03, 0.001, 0.999)).r;
+        base.g = texture2D(uScene, clamp(uv + pdUv, 0.001, 0.999)).g;
+        base.b = texture2D(uScene, clamp(uv + pdUv * 0.97, 0.001, 0.999)).b;
+        float sheen = clamp(dot(normalize(pd), vec2(-0.7071, -0.7071)), 0.0, 1.0) * min(length(pd), 1.0);
+        base = mix(base, vec3(1.0), 0.07 * sheen * uPanelK); // 왼쪽 위 가장자리 띠는 빛을 받아 살짝 밝다
+        uv = clamp(uv + pdUv, 0.001, 0.999);
+      } else base = texture2D(uScene, uv).rgb; // 렌더 타깃에는 이미 톤 매핑·sRGB 변환까지 끝난 색이 들어 있다
+      if (frost > 0.0 || fogA > 0.0) { // 서리·결로 부분은 장면이 흐려진다(근처 몇 점 평균. 결로는 두 겹 고리로 더 넓게)
+        vec2 bd = vec2(1.0) * (frost * 3.5 + fogA * 30.0) / uRes;
+        vec3 sum = base * 2.0 + texture2D(uScene, clamp(uv + vec2(bd.x, 0.0), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - vec2(bd.x, 0.0), 0.001, 0.999)).rgb
+          + texture2D(uScene, clamp(uv + vec2(0.0, bd.y), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - vec2(0.0, bd.y), 0.001, 0.999)).rgb;
+        float wsum = 6.0;
+        if (fogA > 0.0) {
+          vec2 bh = bd * 0.55;
+          sum += texture2D(uScene, clamp(uv + bh, 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - bh, 0.001, 0.999)).rgb
+            + texture2D(uScene, clamp(uv + vec2(bh.x, -bh.y), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv + vec2(-bh.x, bh.y), 0.001, 0.999)).rgb;
+          wsum = 10.0;
+        }
+        base = sum / wsum;
+      }
+      base = mix(base, vec3(1.0), clamp(ripL * 0.10, 0.0, 0.12)); // 물결 마루는 빛을 받아 살짝 밝다
       float inner = cov * (1.0 - smoothstep(0.5, 1.0, length(n)));
       base = mix(base, clamp((base - 0.5) * 1.18 + 0.5, 0.0, 1.0), inner); // 방울 안 장면은 약간 대비를 올린다
       acc = vec4(base, 1.0);
@@ -1741,13 +1812,27 @@ export async function createMeadowScene(canvas, opts = {}) {
       float spec = pow(max(dot(n3, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 70.0) * cov * drop;
       over(vec3(1.0, 0.99, 0.96), clamp(spec * (0.6 + 0.6 * uLight) * 1.6, 0.0, 1.0));
       over(vec3(1.0), cov * (1.0 - drop) * clamp(-n.x, 0.0, 1.0) * 0.5 * uGlass); // 물줄기 자국: 빛 쪽 가장자리가 밝다
+      over(vec3(0.86, 0.89, 0.92), uMist * (1.0 - cov) * (0.75 + 0.25 * vnoise(vUv * uRes / 90.0))); // B3 비 오는 날 유리에 낀 아주 옅은 김(방울 자리는 맑다)
+      if (uFog > 0.0) {
+        over(vec3(0.90, 0.92, 0.94), fogA * 0.55);
+        over(vec3(1.0), uFog * smoothstep(0.1, 0.3, wp) * (1.0 - smoothstep(0.3, 0.6, wp)) * 0.16 * (1.0 - cov)); // 닦인 자리 테두리에 맺힌 물기
+      }
       vec4 sn = texture2D(uSnow, vUv);
       over(sn.rgb, sn.a * 0.96);
       over(vec3(0.9, 0.94, 0.98), frost * uFrost * frostK * 1.6);
       gl_FragColor = acc;
     }`;
   const glass = { on: false, force: false, mode: 'off', sim: null, wc: null, sc: null, wx: null, sx: null, wTex: null, sTex: null,
-    mat: null, matMode: '', quad: null, scene: null, cam: null, rt: null, frost: 0, active: false, hadFlakes: false, ms: 0, snowScale: 1, tick: 0 };
+    mat: null, matMode: '', quad: null, scene: null, cam: null, rt: null, frost: 0, active: false, hadFlakes: false, ms: 0, snowScale: 1, tick: 0,
+    mist: 0, simWas: false,
+    // B1: 유리판 목록을 주는 함수(teacher-meadow.js). 판이 움직이는 동안(스크롤·등장 효과)은 굴절을 줄였다가 멈추면 되살린다
+    panelSrc: null, panelK: 0, panelSig: '', panelAt: 0, panelN: 0, panelMs: 0,
+    // B4: 결로(fog)·닦은 자리 지도(8 CSS px 한 칸, 값 0~WIPE_HOLD, 1 이상이면 맑음). condense: 교사 대시보드에서만 켠다(teacher-meadow.js)
+    fog: 0, condense: false, wipe: null, wipeW: 0, wipeH: 0, wipeBuf: null, wipeTex: null, wipeLive: false, wipeLast: null,
+    // B5: 퍼지는 물결 [{ x, y, t }] (high 'refract'에서만 셰이더로 그린다)
+    ripples: [] };
+  const WIPE_CELL = 8, WIPE_R = 34, WIPE_HOLD = 1.4, WIPE_BACK = 9; // 칸 크기, 닦는 반지름(px), 닦은 직후 값(1.4 → 약 3.6초 맑음), 다시 끼는 데 걸리는 초
+  const RIPPLE_S = 1.3, RIPPLE_SPEED = 520;
   const _gv = new THREE.Vector3(), _gs = new THREE.Vector2();
 
   function releaseGlass() {
@@ -1758,6 +1843,9 @@ export async function createMeadowScene(canvas, opts = {}) {
     glass.wc = glass.sc = glass.wx = glass.sx = null;
     glass.sim?.clear(); glass.sim = null;
     glass.mode = 'off'; glass.frost = 0; glass.active = false; glass.hadFlakes = false;
+    glass.mist = 0; glass.simWas = false; glass.panelK = 0; glass.panelSig = ''; glass.panelN = 0;
+    glass.wipeTex?.dispose(); glass.wipeTex = null; glass.wipe = glass.wipeBuf = null; glass.wipeW = glass.wipeH = 0;
+    glass.fog = 0; glass.wipeLive = false; glass.wipeLast = null; glass.ripples.length = 0;
   }
 
   function buildGlass() {
@@ -1783,7 +1871,10 @@ export async function createMeadowScene(canvas, opts = {}) {
       glass.mat = new THREE.ShaderMaterial({
         vertexShader: GLASS_VERT, fragmentShader: GLASS_FRAG, defines: refract ? { REFRACT: '' } : {},
         uniforms: { uWater: { value: glass.wTex }, uSnow: { value: glass.sTex }, uScene: { value: null }, uRefr: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
-          uLight2: { value: new THREE.Vector2(0.3, 0.6) }, uGlass: { value: 1 }, uFrost: { value: 0 }, uLight: { value: 0.5 } },
+          uLight2: { value: new THREE.Vector2(0.3, 0.6) }, uGlass: { value: 1 }, uFrost: { value: 0 }, uLight: { value: 0.5 }, uMist: { value: 0 },
+          uFog: { value: 0 }, uWipe: { value: glass.wipeTex },
+          ...(refract ? { uRip: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) }, uRipN: { value: 0 }, uPanels: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uPanelR: { value: new Array(8).fill(0) },
+            uPanelN: { value: 0 }, uPanelK: { value: 0 }, uPanelPx: { value: 24 } } : {}) },
         depthTest: false, depthWrite: false, toneMapped: false,
         transparent: !refract, premultipliedAlpha: !refract, blending: refract ? THREE.NoBlending : THREE.NormalBlending,
       });
@@ -1820,9 +1911,99 @@ export async function createMeadowScene(canvas, opts = {}) {
       const cut = Math.min(1, Math.sqrt(2560 * 1440 / (_gs.x * _gs.y)));
       glass.rt.setSize(Math.max(1, Math.round(_gs.x * cut)), Math.max(1, Math.round(_gs.y * cut)));
     }
+    const ww = Math.max(1, Math.ceil(w / WIPE_CELL)), wh = Math.max(1, Math.ceil(h / WIPE_CELL));
+    if (glass.wipeW !== ww || glass.wipeH !== wh) { // 크기가 바뀌면 닦은 자리는 버린다(다시 낀 것으로)
+      glass.wipeTex?.dispose();
+      glass.wipeW = ww; glass.wipeH = wh;
+      glass.wipe = new Float32Array(ww * wh);
+      glass.wipeBuf = new Uint8Array(ww * wh * 4);
+      glass.wipeTex = new THREE.DataTexture(glass.wipeBuf, ww, wh, THREE.RGBAFormat, THREE.UnsignedByteType);
+      glass.wipeTex.magFilter = glass.wipeTex.minFilter = THREE.LinearFilter;
+      glass.wipeTex.generateMipmaps = false;
+      glass.wipeTex.needsUpdate = true;
+      glass.wipeLive = false; glass.wipeLast = null;
+    }
     const u = glass.mat.uniforms;
+    u.uWipe.value = glass.wipeTex;
     u.uRes.value.set(w, h);
     u.uRefr.value.set(2.2 / w, 2.2 / h); // 방울 반지름 1px당 굴절 오프셋(CSS px). 반지름의 약 2.2배
+  }
+
+  function panelSig(list) {
+    let sig = '';
+    for (let i = 0; i < Math.min(8, list.length); i++) { const p = list[i]; sig += Math.round(p.x) + ',' + Math.round(p.y) + ',' + Math.round(p.w) + ',' + Math.round(p.h) + ';'; }
+    return sig;
+  }
+
+  /** B1: 유리판 목록을 읽어 합성 셰이더에 넘긴다. 위치가 바뀐 뒤 0.15초 동안 그대로면 굴절을 되살리고, 움직이는 동안은 빠르게 줄인다.
+   *  high('refract')에서만. 판이 없거나 세기가 0이면 0을 돌려준다(맑은 날 합성 생략 그대로) */
+  function readPanels(dt, still) {
+    if (!glass.panelSrc || glass.mode !== 'refract' || !glass.mat) { glass.panelK = 0; glass.panelN = 0; return 0; }
+    const t0 = performance.now();
+    let list = [];
+    try { list = glass.panelSrc() || []; } catch (e) { list = []; }
+    const n = Math.min(8, list.length), u = glass.mat.uniforms;
+    for (let i = 0; i < n; i++) {
+      const p = list[i];
+      u.uPanels.value[i].set(p.x, p.y, p.w, p.h);
+      u.uPanelR.value[i] = p.r || 0;
+    }
+    const sig = panelSig(list);
+    const now = performance.now();
+    if (sig !== glass.panelSig) { glass.panelSig = sig; glass.panelAt = now; }
+    const want = n > 0 && now - glass.panelAt >= 150 ? 1 : 0;
+    if (still) glass.panelK = want;
+    else glass.panelK += (want - glass.panelK) * (1 - Math.exp(-dt * (want ? 7 : 30)));
+    if (!want && glass.panelK < 0.02) glass.panelK = 0;
+    glass.panelN = n;
+    u.uPanelN.value = n;
+    u.uPanelK.value = glass.panelK;
+    u.uPanelPx.value = 24;
+    glass.panelMs += (performance.now() - t0 - glass.panelMs) * 0.1;
+    return glass.panelK > 0 ? n : 0;
+  }
+
+  /** B4: 닦은 자리 지도에 반지름 WIPE_R 원을 찍는다(가장자리는 부드럽게). 지도 값은 큰 쪽을 남긴다 */
+  function stampWipe(x, y) {
+    const W = glass.wipeW, H = glass.wipeH, a = glass.wipe, R = WIPE_R / WIPE_CELL;
+    const cx = x / WIPE_CELL, cy = y / WIPE_CELL;
+    for (let j = Math.max(0, Math.floor(cy - R)); j <= Math.min(H - 1, Math.ceil(cy + R)); j++) {
+      for (let i = Math.max(0, Math.floor(cx - R)); i <= Math.min(W - 1, Math.ceil(cx + R)); i++) {
+        const d = Math.hypot(i + 0.5 - cx, j + 0.5 - cy) / R;
+        if (d >= 1) continue;
+        const v = WIPE_HOLD * (d < 0.6 ? 1 : 1 - (d - 0.6) / 0.4);
+        if (v > a[j * W + i]) a[j * W + i] = v;
+      }
+    }
+    glass.wipeLive = true;
+  }
+
+  /** B4: 닦은 자리가 천천히 다시 낀다. 바뀐 칸이 있으면 질감을 올린다 */
+  function stepWipe(dt) {
+    if (!glass.wipeLive || !glass.wipe) return;
+    const a = glass.wipe, b = glass.wipeBuf, dec = dt / WIPE_BACK;
+    let live = false;
+    for (let i = 0; i < a.length; i++) {
+      let v = a[i];
+      if (v > 0) { v = Math.max(0, v - dec); a[i] = v; if (v > 0) live = true; }
+      b[i * 4] = Math.min(255, Math.round(v * 255));
+    }
+    glass.wipeTex.needsUpdate = true;
+    glass.wipeLive = live;
+  }
+
+  /** B5: 물결 고리 목록을 셰이더에 넘긴다(오래된 것은 뺀다). 남은 고리 수를 돌려준다 */
+  function readRipples(now) {
+    const list = glass.ripples;
+    for (let i = list.length - 1; i >= 0; i--) if ((now - list[i].t) / 1000 > RIPPLE_S) list.splice(i, 1);
+    if (glass.mode !== 'refract' || !glass.mat) { list.length = 0; return 0; }
+    const u = glass.mat.uniforms;
+    list.forEach((r, i) => {
+      const age = (now - r.t) / 1000, k = 1 - age / RIPPLE_S;
+      u.uRip.value[i].set(r.x, r.y, 40 + age * RIPPLE_SPEED, k * k);
+    });
+    u.uRipN.value = list.length;
+    return list.length;
   }
 
   /** 장면 그리기 + (효과가 있을 때만) 유리 합성. 맑은 날은 renderer.render 한 번 */
@@ -1836,8 +2017,21 @@ export async function createMeadowScene(canvas, opts = {}) {
     const frostT = Math.min(1, snowV) * 0.35;
     glass.frost += (frostT - glass.frost) * (still ? 1 : 1 - Math.exp(-dt * 0.18));
     if (frostT === 0 && glass.frost < 0.004) glass.frost = 0;
-    glass.active = glass.force || !sim.empty() || glass.frost > 0;
-    if (glass.active) {
+    // B3: 비 오는 날·흐린 날 유리에 아주 옅은 김 (비 0.06, 흐림 0.03 정도까지)
+    const mistT = Math.min(0.06, 0.04 * Math.min(rainV, 1.5)) + (cur.cover > 0.9 && !rainV ? 0.02 : 0);
+    glass.mist += (mistT - glass.mist) * (still ? 1 : 1 - Math.exp(-dt * 0.25));
+    if (mistT === 0 && glass.mist < 0.002) glass.mist = 0;
+    // B4: 안개 낀 날(먼 안개 짙음) 교사 대시보드에서만 결로. 움직임 줄이기·정지면 닦기 없이 옅게 고정
+    const fogDay = M.smoothstep(still ? target.fogD : cur.fogD, 0.025, 0.04);
+    const fogT = glass.condense ? fogDay * (still ? 0.12 : 0.3) : 0;
+    glass.fog += (fogT - glass.fog) * (still ? 1 : 1 - Math.exp(-dt * 0.2));
+    if (fogT === 0 && glass.fog < 0.003) glass.fog = 0;
+    if (glass.fog > 0) stepWipe(dt);
+    const simOn = glass.force || !sim.empty() || glass.frost > 0 || glass.mist > 0 || glass.fog > 0;
+    const panelsOn = readPanels(dt, still) > 0;
+    const ripOn = readRipples(performance.now()) > 0;
+    glass.active = simOn || panelsOn || ripOn;
+    if (simOn || glass.simWas) { // 판만 있는 날은 물 지도를 그리지 않는다(방울이 막 사라진 프레임에 한 번 지운다)
       const flakes = sim.flakes.length > 0;
       sim.draw(glass.wx, glass.sx, glass.snowScale);
       glass.wTex.needsUpdate = true;
@@ -1845,6 +2039,7 @@ export async function createMeadowScene(canvas, opts = {}) {
       if ((flakes && (glass.tick === 0 || still)) || (glass.hadFlakes && !flakes) || glass.force) glass.sTex.needsUpdate = true;
       glass.hadFlakes = flakes;
     }
+    glass.simWas = simOn;
     glass.ms += (performance.now() - t0 - glass.ms) * 0.1;
     if (!glass.active) { renderer.render(scene, camera); return; }
     const refract = glass.mode === 'refract';
@@ -1853,6 +2048,8 @@ export async function createMeadowScene(canvas, opts = {}) {
     const u = glass.mat.uniforms;
     u.uGlass.value = Math.min(1, 0.55 + 0.45 * Math.max(Math.min(rainV, 1), snowV));
     u.uFrost.value = glass.frost;
+    u.uMist.value = glass.mist;
+    u.uFog.value = glass.fog;
     u.uLight.value = Math.min(1, 0.15 + sun.intensity / 3);
     _gv.copy(U.uSunDir.value).transformDirection(camera.matrixWorldInverse);
     if (Math.hypot(_gv.x, _gv.y) > 0.05) u.uLight2.value.set(_gv.x, _gv.y).normalize(); else u.uLight2.value.set(0.3, 0.6);
@@ -2248,7 +2445,8 @@ export async function createMeadowScene(canvas, opts = {}) {
 
   function info() {
     return { fps: stats.fps, tier, weather: weatherKey, hour: sunState().h, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, autoTier,
-      glass: { mode: glass.on ? glass.mode : 'off', drops: glass.sim ? glass.sim.drops.length : 0, flakes: glass.sim ? glass.sim.flakes.length : 0, active: glass.active, ms: glass.ms } };
+      glass: { mode: glass.on ? glass.mode : 'off', drops: glass.sim ? glass.sim.drops.length : 0, flakes: glass.sim ? glass.sim.flakes.length : 0, active: glass.active, ms: glass.ms, mist: glass.mist, panels: glass.panelN, panelK: glass.panelK, panelMs: glass.panelMs,
+        fog: glass.fog, wiped: glass.wipeLive, ripples: glass.ripples.length } };
   }
 
   function loopState() {
@@ -2288,7 +2486,43 @@ export async function createMeadowScene(canvas, opts = {}) {
     setHour(h) { hourOverride = h; if (paused) frame(); },
     setTier(t) { if (t === 'auto') { autoTier = true; stats.measureFrames = 0; stats.measureAcc = 0; return; } autoTier = false; tier = t; applyTier(); if (paused) frame(); },
     setFpsCap(n) { fpsCap = n || 0; },
+    /** B1: 멈춘 배경(움직임 줄이기·'정지')에서 판이 움직였는지 보고, 바뀌었으면(또는 멈춘 뒤 굴절을 되살릴 때) 한 장만 다시 그린다 */
+    checkPanels() {
+      if (!paused || !glass.panelSrc || glass.mode !== 'refract') return;
+      let list = [];
+      try { list = glass.panelSrc() || []; } catch (e) { list = []; }
+      const now = performance.now();
+      if (panelSig(list) !== glass.panelSig || (list.length && glass.panelK === 0 && now - glass.panelAt >= 150) || (!list.length && glass.panelK > 0)) frame();
+    },
+    /** B1: 화면 위 유리판 목록을 주는 함수 () => [{ x, y, w, h, r }] (뷰포트 CSS px). null 이면 판 굴절 끔. high 단계에서만 쓴다 */
+    setPanels(fn) { glass.panelSrc = typeof fn === 'function' ? fn : null; if (!glass.panelSrc) { glass.panelK = 0; glass.panelSig = ''; } if (paused) frame(); },
     setPaused(p) { paused = !!p; loopState(); },
+    /** B4: 결로를 낄 수 있는 화면인지(교사 대시보드). 끄면 닦은 자리도 버린다 */
+    setCondense(on) {
+      on = !!on;
+      if (glass.condense === on) return;
+      glass.condense = on;
+      if (!on && glass.wipe) { glass.wipe.fill(0); glass.wipeBuf.fill(0); if (glass.wipeTex) glass.wipeTex.needsUpdate = true; glass.wipeLive = false; }
+      if (paused) frame();
+    },
+    /** B4: 끄는 자리(뷰포트 CSS px)의 결로를 닦는다. start: 새 획의 첫 점. 결로가 없거나 멈춘 배경이면 false */
+    wipe(x, y, start = false) {
+      if (paused || reduced || glass.fog < 0.02 || !glass.wipe) { glass.wipeLast = null; return false; }
+      const last = start ? null : glass.wipeLast;
+      if (last && Math.hypot(x - last.x, y - last.y) < 240) { // 빠르게 끌어도 띄엄띄엄 찍히지 않게 6px마다 찍는다
+        const n = Math.ceil(Math.hypot(x - last.x, y - last.y) / 6);
+        for (let k = 1; k <= n; k++) stampWipe(last.x + (x - last.x) * k / n, last.y + (y - last.y) * k / n);
+      } else stampWipe(x, y);
+      glass.wipeLast = { x, y };
+      return true;
+    },
+    /** B5: (x, y) 뷰포트 CSS px에서 물결 한 번. high 'refract'에서만 그린다(아니면 false: 부르는 쪽이 CSS 고리로 대신) */
+    ripple(x, y) {
+      if (reduced || paused || !glass.on || glass.mode !== 'refract' || !glass.mat) return false;
+      if (glass.ripples.length >= 4) glass.ripples.shift();
+      glass.ripples.push({ x, y, t: performance.now() });
+      return true;
+    },
     /** 창유리 효과(물방울·눈송이·서리) 켜기/끄기. 기본은 꺼짐. force: 효과가 없어도 합성 경로를 그대로 탄다(확인용) */
     setGlass(on, { force = false } = {}) {
       glass.on = !!on; glass.force = glass.on && !!force;

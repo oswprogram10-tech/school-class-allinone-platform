@@ -40,7 +40,7 @@ Firebase 온라인 시범판은 교사 PC판과 별도로 배포·운영하며, 
 
 온라인 시범판의 서버형 게임 5종(골목, 도넛, 피코, 에듀런 3D, EduWorld 3D)은 교사가 마켓에서 설치하고, 방을 열 때만 그 게임 서버가 켜집니다. 교사 PC판은 지금처럼 내장 사본을 씁니다. 계획과 전환 기록은 [서버형 게임 5종 분리 계획](docs/game-modules/server-games-separation-plan-2026-11-20.md)과 [전환 실행 설명서](docs/game-modules/runbooks/server-games-separation.md)에 있습니다.
 
-Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 게임 서버 라이브러리가 없는 PC는 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치하므로 초기 설치에는 인터넷 연결이 필요합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
+Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 배포 ZIP에는 피코 파크와 익명 투표·룰렛의 Node 라이브러리가 들어 있어 따로 내려받지 않습니다. 에듀런 3D 라이브러리는 아직 들어 있지 않아 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치합니다. 인터넷이 막혀 설치하지 못해도 앱은 그대로 켜지고, 게임 관제실에서 에듀런 3D만 ‘준비 안 됨’으로 표시되어 시작할 수 없습니다. 인터넷이 되는 상태에서 START.bat을 다시 실행하면 설치합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
 
 ~~~powershell
 python -m pip install -r requirements.txt
@@ -85,7 +85,7 @@ node tests/run_edge_offline_service_worker.js
 
 Foundation·교육과정 브라우저 검사는 OS 임시 폴더에 고유한 합성 DB와 프로필을 만듭니다. 결과는 기본 `tests/device-results/`에 저장하며, 이전 결과를 보존하려면 `TEST_RESULT_DIRECTORY`로 별도 경로를 지정합니다.
 
-Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. `run_edge_offline_service_worker.js`는 Microsoft Edge가 설치된 Windows에서 실행하며, 루프백 서버·임시 프로필·합성 수업만 사용해 오프라인 새로고침을 확인합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.
+Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩이 필요합니다(시험용 한글 글꼴은 `tests/fixtures/fonts/`에 들어 있습니다). 브라우저 시험에는 Playwright가 필요합니다. `run_edge_offline_service_worker.js`는 Microsoft Edge가 설치된 Windows에서 실행하며, 루프백 서버·임시 프로필·합성 수업만 사용해 오프라인 새로고침을 확인합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.
 
 ## 새 화면 파일을 더할 때
 

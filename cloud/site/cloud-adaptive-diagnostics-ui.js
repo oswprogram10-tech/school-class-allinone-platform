@@ -427,6 +427,7 @@
 
     const editorHost = el('div');
     const savedAndReload = async saved => {
+      globalThis.TeacherSidebar?.choose('진단 현황 및 추천 검토');
       root.replaceChildren();
       await renderTeacher(root, saved?.id);
       notice('진단 경로를 저장했습니다.');
@@ -435,12 +436,13 @@
     const hasPaths = safeList(paths).length > 0;
     let emptyBox = null;
     const editorOpened = open => { if (emptyBox) emptyBox.hidden = open; };
-    const openCreate = async () => { await openPathEditor(editorHost, null, savedAndReload, () => editorOpened(false)); editorOpened(true); };
+    const openCreate = async () => { await openPathEditor(editorHost, null, savedAndReload, () => editorOpened(false)); editorOpened(true); globalThis.TeacherSidebar?.choose('진단 경로 만들기'); };
     pathButtons.append(button('진단 경로 만들기', openCreate, hasPaths));
     if (hasPaths) {
       pathButtons.append(button('선택한 경로 수정', async () => {
         const detail = await api('adaptive-path-detail?path_id=' + encodeURIComponent(pathSelect.value));
         await openPathEditor(editorHost, detail, savedAndReload, () => editorOpened(false));
+        globalThis.TeacherSidebar?.choose('진단 경로 수정');
       }, true));
     }
     pickerBox.append(pathButtons);
@@ -630,6 +632,8 @@
     }
 
     pathSelect.addEventListener('change', loadState);
+    // Teacher card menu: a new path's results are in the next card; show it.
+    pathSelect.addEventListener('change', () => globalThis.TeacherSidebar?.choose('진단 현황 및 추천 검토'));
     await loadState();
   }
 

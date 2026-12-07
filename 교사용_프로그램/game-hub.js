@@ -1,4 +1,6 @@
 'use strict';
+// A game whose Node libraries are not installed yet (서버/game_runtime.py RUNTIME_LIBRARIES): the rest of the app runs.
+const gameHubNotReady='준비 안 됨: 라이브러리가 아직 설치되지 않았습니다. 인터넷이 되는 상태에서 START.bat을 다시 실행하면 설치합니다.';
 // A full-page control surface; game engines and their existing auth stay separate.
 const gameHubTabs=['minigame','alley8','donut','pico','modules'];
 const gameHubPage=()=>document.body.dataset.gameHubPage==='true';
@@ -79,7 +81,7 @@ async function checkGameHubEngine(tab){
   const label=gameHubNode(prefix+'ServerStatusText'),toggle=gameHubNode('btn'+prefix[0].toUpperCase()+prefix.slice(1)+'ToggleServer'),overlay=gameHubNode(prefix+'OfflineOverlay'),frame=gameHubNode(prefix+'TeacherFrame'),url=gameHubNode(prefix+'StudentUrlText'),dot=gameHubNode('tabDot_'+tab),code=gameHubNode('alley8RoomCodeBadge');
   try{
     const data=await gameHubRequest('/api/'+prefix+'/status');gameHubRunning[tab]=data.running===true;gameHubProblems.delete(tab);
-    if(label)label.textContent=data.running?'호스트 서버 실행 중 (Port '+engine.port+')'+(tab==='alley8'?' · 룸 코드: '+(data.roomCode||'생성됨'):''):data.phase==='port_conflict'?'다른 프로그램이 포트를 사용 중입니다 (제어하지 않음)':'서버 중지됨 (학생 플레이 차단 상태)';
+    if(label)label.textContent=data.running?'호스트 서버 실행 중 (Port '+engine.port+')'+(tab==='alley8'?' · 룸 코드: '+(data.roomCode||'생성됨'):''):data.phase==='port_conflict'?'다른 프로그램이 포트를 사용 중입니다 (제어하지 않음)':data.phase==='not_ready'?gameHubNotReady:'서버 중지됨 (학생 플레이 차단 상태)';
     gameHubRuntime.set(tab,data);renderGameHubManagement();
     if(url)url.textContent=data.running?data.studentUrl:'서버 대기 중';if(tab==='alley8'&&code)code.textContent=data.running?data.roomCode||'----':'----';
     if(frame&&!data.running)frame.src='about:blank';if(overlay)overlay.style.display=data.running?'none':'flex';
@@ -128,7 +130,7 @@ function renderGameHubManagement(){
   if(!data){node.textContent='기초 연산/어휘는 기존 공유 교실 방식입니다. 아래 학급 연결은 골목·도넛·피코에 적용됩니다.';if(log)log.textContent='';return;}
   const memory=data.metrics?.rssBytes==null?'측정 불가':(data.metrics.rssBytes/1048576).toFixed(1)+' MB';
   const cpu=data.metrics?.cpuSeconds==null?'측정 불가':data.metrics.cpuSeconds.toFixed(2)+'초 (누적)';
-  const phases={healthy:'정상',unhealthy:'응답 없음',stopped:'중지',port_conflict:'외부 포트 충돌',missing_entry:'게임 파일 없음'};
+  const phases={healthy:'정상',unhealthy:'응답 없음',stopped:'중지',port_conflict:'외부 포트 충돌',missing_entry:'게임 파일 없음',not_ready:'준비 안 됨 (라이브러리 미설치)'};
   node.textContent=(phases[data.phase]||'확인 중')+' · '+(data.owned?'이 앱이 실행한 서버':'소유한 실행 서버 없음')+' · '+(data.scope?'생각쑥쑥 학급 제한 모드':'기존 공유 교실 모드')+' · 메모리 '+memory+' · CPU '+cpu;
   if(data.scope&&select)select.value=data.scope.class_id;
   if(log)log.textContent=(data.events||[]).slice(-8).map(e=>new Date(e.time*1000).toLocaleTimeString()+' · '+e.action+' · '+e.outcome).join('\n')||'아직 운영 기록이 없습니다.';
@@ -147,7 +149,7 @@ function renderLessonGames(games){
   const keep=select.value;
   select.replaceChildren();
   const first=document.createElement('option');first.value='';first.textContent=lessonGames.length?'게임을 고르세요':'설치된 게임이 없습니다';select.append(first);
-  for(const game of lessonGames){if(game.phase==='reserved'||game.phase==='missing_entry')continue;const option=document.createElement('option');option.value=game.id;option.textContent=game.title||game.id;select.append(option);}
+  for(const game of lessonGames){if(game.phase==='reserved'||game.phase==='missing_entry')continue;const option=document.createElement('option');option.value=game.id;option.textContent=(game.title||game.id)+(game.phase==='not_ready'?' (준비 안 됨)':'');if(game.phase==='not_ready')option.disabled=true;select.append(option);}
   select.value=keep||'';
   renderLessonStatus();
 }
@@ -484,9 +486,10 @@ function renderInstalledModules(modules){
     strongStatus.textContent='상태: ';
     const spanStatus=document.createElement('span');
     spanStatus.style.fontWeight='600';
-    const missingEntry=mod.phase==='missing_entry';
-    spanStatus.style.color=isRunning?'#16a34a':missingEntry?'#b45309':'#4b5563';
-    spanStatus.textContent=isRunning?'🟢 실행 중':missingEntry?'⚠ 게임 파일 없음':'⚪ 대기 중';
+    const missingEntry=mod.phase==='missing_entry',notReady=mod.phase==='not_ready';
+    spanStatus.style.color=isRunning?'#16a34a':(missingEntry||notReady)?'#b45309':'#4b5563';
+    spanStatus.textContent=isRunning?'🟢 실행 중':missingEntry?'⚠ 게임 파일 없음':notReady?'⚠ 준비 안 됨':'⚪ 대기 중';
+    if(notReady)spanStatus.title=gameHubNotReady;
     row2.append(strongStatus,spanStatus);
     if(mod.port){
       const textPort=document.createTextNode(` (Port ${mod.port})`);

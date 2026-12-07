@@ -78,6 +78,7 @@
   let wantPhoto = false;     // 3D를 못 써서 사진으로 대신할 때
   let dashboardReady = false; // 대시보드 배경까지 내려왔는지 (설정·고대비를 곧바로 반영할 때 씀)
   let watchTimer = 0;
+  let panelTimer = 0;        // 멈춘 배경에서 유리판 위치를 살피는 타이머 (B1)
   let slowCount = 0;
   let landingAbort = null;   // 착륙 연출 도중 장면이 걷힐 때 그 연출의 타이머·리스너를 정리하는 함수
   let starting = false;
@@ -216,6 +217,89 @@
     return rects;
   }
 
+  /** B1 유리판 굴절: 들판 위에 놓인 교사 화면의 유리판(작업 영역, 메뉴 막대, 옆 메뉴, 대시보드 창)의 뷰포트 사각형.
+   *  고대비·투명도 줄이기·대비 높이기·배경이 아닐 때는 빈 목록(굴절 끔). 둥근 모서리는 요소마다 한 번만 읽는다 */
+  const PANEL_SELECTOR = 'body.teacher-app-view #workspace, body.teacher-app-view.tsb-ready .tsb, header.app-header .header-inner, ' + CARD_SELECTOR;
+  const panelRadius = new WeakMap();
+  let solidQuery = null;
+  function radiusOf(el, b) {
+    let r = panelRadius.get(el);
+    if (r === undefined) {
+      const read = (cs) => parseFloat(cs?.borderTopLeftRadius) || 0;
+      r = Math.max(read(getComputedStyle(el, '::before')), read(getComputedStyle(el)));
+      panelRadius.set(el, r);
+    }
+    return Math.min(r, b.width / 2, b.height / 2);
+  }
+  function panelRects() {
+    const body = document.body;
+    if (!body.classList.contains('teacher-meadow-on') || body.classList.contains('theme-high-contrast') || !canvas?.classList.contains('is-background')) return [];
+    try { solidQuery = solidQuery || matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)'); if (solidQuery.matches) return []; } catch (e) { /* 지원하지 않으면 굴절 유지 */ }
+    const vw = innerWidth, vh = innerHeight, rects = [];
+    for (const el of document.querySelectorAll(PANEL_SELECTOR)) {
+      if (rects.length >= 8) break;
+      const b = el.getBoundingClientRect();
+      if (b.width < 24 || b.height < 24 || b.bottom <= 0 || b.top >= vh || b.right <= 0 || b.left >= vw) continue;
+      rects.push({ x: b.left, y: b.top, w: b.width, h: b.height, r: radiusOf(el, b) });
+    }
+    return rects;
+  }
+
+  /** B4 안개 날 결로: 대시보드 첫 화면에서 배경이 내려와 있을 때만 낀다(학생·다른 화면은 없음) */
+  function condenseOn() {
+    const body = document.body;
+    return !!(dashboardReady && canvas?.classList.contains('is-background') && body.classList.contains('dashboard-view')
+      && !body.classList.contains('theme-high-contrast'));
+  }
+
+  /** B4: 빈 배경(카드·머리글·옆 메뉴·글자·누를 수 있는 것이 아닌 곳)을 끌면 결로를 닦는다. 터치는 스크롤을 막지 않는다 */
+  const WIPE_BLOCK = CARD_SELECTOR + ', header, .tsb, .teacher-hero-top, .meadow-place, .toolkit-launcher, a, button, input, select, textarea, label, summary, '
+    + '[contenteditable], [role], [tabindex], h1, h2, h3, h4, p, li, span, strong, em, img, svg, canvas.meadow-card-glass, dialog';
+  let wiping = false;
+  function wipeTarget(t) {
+    return !!(t && t.nodeType === 1 && condenseOn() && !t.closest(WIPE_BLOCK));
+  }
+  function onWipeDown(e) {
+    wiping = false;
+    if (e.button !== 0 || !world?.wipe || !wipeTarget(e.target)) return;
+    if (!world.wipe(e.clientX, e.clientY, true)) return;
+    wiping = true;
+    if (e.pointerType === 'mouse') e.preventDefault(); // 끄는 동안 글자 선택이 생기지 않게
+  }
+  function onWipeMove(e) {
+    if (!wiping) return;
+    if (!(e.buttons & 1) || !world?.wipe || !world.wipe(e.clientX, e.clientY)) wiping = false;
+  }
+  function onWipeEnd() { wiping = false; }
+  document.addEventListener('pointerdown', onWipeDown);
+  document.addEventListener('pointermove', onWipeMove, { passive: true });
+  document.addEventListener('pointerup', onWipeEnd);
+  document.addEventListener('pointercancel', onWipeEnd);
+
+  /** B5 물결: 마지막으로 누른 자리(없으면 화면 가운데)에서 고리 하나. high 단계 들판은 배경까지 물결치고, 어디서나 유리 위에 옅은 고리(CSS).
+   *  움직임 줄이기·고대비·배경 '멈춰 두기'·'끄기'에서는 없다. 소리는 내지 않는다 */
+  let lastPress = null;
+  document.addEventListener('pointerdown', (e) => { lastPress = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { capture: true, passive: true });
+  function ripple(x, y) {
+    const body = document.body;
+    if (!body || body.getAttribute('data-role') !== 'teacher' || body.classList.contains('theme-high-contrast') || pref() !== 'on') return false;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (typeof x !== 'number' || typeof y !== 'number') {
+      const recent = lastPress && Date.now() - lastPress.t < 60000;
+      x = recent ? lastPress.x : innerWidth / 2; y = recent ? lastPress.y : innerHeight / 2;
+    }
+    if (backgroundShown()) world.ripple?.(x, y);
+    const ring = document.createElement('div');
+    ring.className = 'meadow-ripple';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.style.left = x + 'px';
+    ring.style.top = y + 'px';
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    setTimeout(() => ring.remove(), 2000); // 애니메이션이 돌지 않는 환경에서도 남지 않게
+    body.append(ring);
+    return true;
+  }
+
   /** 대시보드 배경이 내려와 있고 첫 화면(dashboard-view)이며 고대비가 아닐 때만 돌린다 */
   function syncCardGlass() {
     const body = document.body;
@@ -277,6 +361,7 @@
         return null;
       }
       world = made;
+      markGlassTier(made.info?.().tier);
       if (keepPaused) made.setPaused?.(true); // 장면을 보여 줄 때(playLanding)나 배경으로 내릴 때 다시 움직인다
       buildCardGlass(mod);
       return made;
@@ -484,6 +569,7 @@
   function removeWorld() {
     if (landingAbort) landingAbort(); // 연출 도중 걷히면 타이머·리스너를 정리하고 reveal/done을 푼다
     clearInterval(watchTimer);
+    clearInterval(panelTimer);
     removeCardGlass();
     if (buildToken) buildToken.cancelled = true; // 만드는 중이면 멈추고 걷어낸다
     buildToken = null;
@@ -495,6 +581,15 @@
     canvas = null;
   }
 
+  /** 유리 가볍게(리퀴드 글래스 Q6): 장면이 가장 낮은 성능 단계면 body에 data-glass-tier="low"를 달아
+   *  essay.css가 흐림 층을 줄이게 한다. 그 밖의 단계·배경을 걷을 때는 뗀다 */
+  function markGlassTier(tier) {
+    const data = document.body && document.body.dataset;
+    if (!data) return;
+    if (tier === 'low') data.glassTier = 'low';
+    else delete data.glassTier;
+  }
+
   /** 대시보드에서 프레임을 보고 성능 단계를 낮추고, 가장 낮은 단계도 버거우면 사진으로 바꾼다 */
   function startWatch() {
     clearInterval(watchTimer);
@@ -503,12 +598,13 @@
     watchTimer = setInterval(() => {
       if (!world || document.hidden || pref() !== 'on') { slowCount = 0; return; }
       const { fps, tier } = world.info();
+      markGlassTier(tier); // 장면이 스스로 단계를 바꿨을 때도 따라간다
       if (!fps) return;
       const limit = tier === 'low' ? 10 : 18;
       slowCount = fps < limit ? slowCount + 1 : 0;
       if (slowCount < 2) return;
       slowCount = 0;
-      if (tier !== 'low') { world.setTier(tier === 'high' ? 'medium' : 'low'); return; }
+      if (tier !== 'low') { const next = tier === 'high' ? 'medium' : 'low'; world.setTier(next); markGlassTier(next); return; }
       removeWorld();
       wantPhoto = true;
       showPhoto();
@@ -518,6 +614,7 @@
   /** 배경을 모두 걷는다 (끄기·고대비·로그인 취소) */
   function teardown() {
     clearInterval(weatherTimer);
+    markGlassTier('');
     document.body.classList.remove('teacher-meadow-on');
     removePlace();
     removeWorld();
@@ -561,6 +658,14 @@
       if (pref() === 'still') { world?.setPaused(true); cardGlass?.setReduced?.(true); }
       else world?.setPaused?.(false); // 미리 만들어 멈춰 둔 장면이 연출 없이 배경으로 올 때(움직임 줄이기·숨은 창)
       world?.setGlass?.(true); // 창유리 효과는 배경으로 내릴 때부터 (전환 중에는 끈 채로)
+      world?.setPanels?.(panelRects); // B1 유리판 가장자리 굴절 (high 단계에서만 그려진다)
+      clearInterval(panelTimer);
+      panelTimer = setInterval(() => { // 멈춘 배경의 판 위치(B1)와 결로를 낄 화면인지(B4)를 살핀다
+        if (document.hidden) return;
+        world?.setCondense?.(condenseOn());
+        world?.checkPanels?.();
+      }, 200);
+      world?.setCondense?.(condenseOn());
       if (placeholder) { // 캔버스가 자리 사진 위로 나타난 뒤 자리 사진을 지운다
         if (fade === true) { clearTimeout(placeholderTimer); placeholderTimer = setTimeout(removePlaceholder, PLACEHOLDER_FADE_MS); }
         else removePlaceholder();
@@ -702,6 +807,8 @@
       if (dashboardReady) startBackground();
     },
     preference: pref,
+    /** B5: 중요한 일을 마쳤을 때 물결 한 번 (x, y 뷰포트 CSS px, 없으면 마지막으로 누른 자리) */
+    ripple,
     get world() { return world; },
     /** 지금 배경: 'scene' | 'photo' | 'none' */
     get mode() { return world ? 'scene' : photo ? 'photo' : 'none'; },
