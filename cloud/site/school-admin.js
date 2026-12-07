@@ -255,6 +255,7 @@
   }
 
   function todoCount() {
+    if (state.errors.requests || state.errors.hosts) return null;
     var requests = pendingRequestCount();
     var hosts = pendingHosts();
     if (requests === null && hosts === null) return null;
