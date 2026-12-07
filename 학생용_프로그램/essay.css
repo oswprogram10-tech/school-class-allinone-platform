@@ -6307,6 +6307,17 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   /* The menu wraps to two lines here, so the pill becomes a rounded panel. */
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before { border-radius: 24px; }
 }
+/* Header fit (teacher-header-fit.js): above 1100px the menu sits between the logo and the right-hand buttons, and its
+   grid column (minmax(0, 1fr)) may end up narrower than the menu, so the last item ("설정") slid under the student QR
+   button. The script measures the menu: when it does not fit it first hides "교사 배움터" beside the logo (the logo link
+   keeps its full aria-label), and if it still does not fit it puts the menu on its own row, as the rule above does at
+   1100px and below. Measured rather than set by width, so a larger text size (화면 맞춤) is covered too.
+   :where() keeps these at the weight of the plain 1100px rule, so the glass rules still style the menu the same way. */
+:where(body[data-role="teacher"]) .header-inner.thdr-tight .brand-context { display: none; }
+:where(body[data-role="teacher"]) .header-inner.thdr-wrap { grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; padding-top: 8px; }
+:where(body[data-role="teacher"]) .header-inner.thdr-wrap .header-user { grid-column: 2; grid-row: 1; }
+:where(body[data-role="teacher"]) .header-inner.thdr-wrap .primary-nav { grid-column: 1 / -1; grid-row: 2; width: 100%; padding: 4px 0 9px; border-top: 1px solid var(--line); }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner.thdr-wrap::before { border-radius: 24px; }
 @media (max-width: 900px) {
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) header.app-header { position: relative; top: 0; padding: 8px 10px 0; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner { padding: 0 8px 0 14px; }
