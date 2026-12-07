@@ -40,7 +40,7 @@ Firebase 온라인 시범판은 교사 PC판과 별도로 배포·운영하며, 
 
 온라인 시범판의 서버형 게임 5종(골목, 도넛, 피코, 에듀런 3D, EduWorld 3D)은 교사가 마켓에서 설치하고, 방을 열 때만 그 게임 서버가 켜집니다. 교사 PC판은 지금처럼 내장 사본을 씁니다. 계획과 전환 기록은 [서버형 게임 5종 분리 계획](docs/game-modules/server-games-separation-plan-2026-11-20.md)과 [전환 실행 설명서](docs/game-modules/runbooks/server-games-separation.md)에 있습니다.
 
-Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 배포 ZIP에는 피코 파크와 익명 투표·룰렛의 Node 라이브러리가 들어 있어 따로 내려받지 않습니다. 에듀런 3D 라이브러리는 아직 들어 있지 않아, 없는 PC는 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치하므로 초기 설치에는 인터넷 연결이 필요합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
+Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 배포 ZIP에는 피코 파크와 익명 투표·룰렛의 Node 라이브러리가 들어 있어 따로 내려받지 않습니다. 에듀런 3D 라이브러리는 아직 들어 있지 않아 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치합니다. 인터넷이 막혀 설치하지 못해도 앱은 그대로 켜지고, 게임 관제실에서 에듀런 3D만 ‘준비 안 됨’으로 표시되어 시작할 수 없습니다. 인터넷이 되는 상태에서 START.bat을 다시 실행하면 설치합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
 
 ~~~powershell
 python -m pip install -r requirements.txt

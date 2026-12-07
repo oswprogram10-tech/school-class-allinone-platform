@@ -53,6 +53,43 @@ class GameRuntimeTests(unittest.TestCase):
             with self.assertRaises(RuntimeErrorResponse):self.runtime.start('pico')
             launch.assert_not_called()
 
+    def test_edu_runner_without_libraries_is_not_ready_and_refuses_to_start(self):
+        # Edu Runner 3D's libraries are installed on the first START.bat run, not shipped in the ZIP.
+        with tempfile.TemporaryDirectory() as folder:
+            modules = Path(folder) / "node_modules"
+            for name in ("express", "qrcode", "socket.io", "socket.io-client", "three"):
+                (modules / name).mkdir(parents=True)
+                (modules / name / "package.json").write_text("{}", encoding="utf-8")
+            with patch.object(self.runtime, "_get_descriptor", return_value=Mock(module_dir=Path(folder))):
+                self.assertEqual(self.runtime.missing_libraries("edu-runner-3d"), ["@prisma/client"])
+                (modules / "@prisma" / "client").mkdir(parents=True)
+                (modules / "@prisma" / "client" / "package.json").write_text("{}", encoding="utf-8")
+                self.assertEqual(self.runtime.missing_libraries("edu-runner-3d"), [])
+        self.assertEqual(self.runtime.missing_libraries("pico"), [])
+        scope = {"teacher_id": "t", "class_id": "synthetic-class"}
+        with patch.object(self.runtime, "missing_libraries", return_value=["three"]), \
+                patch.object(self.runtime, "occupied", return_value=False), \
+                patch.object(self.runtime, "health", return_value=None), \
+                patch("서버.game_runtime.subprocess.Popen") as popen:
+            status = self.runtime.status("edu-runner-3d")
+            self.assertEqual((status["running"], status["phase"], status["missingLibraries"]), (False, "not_ready", ["three"]))
+            with self.assertRaises(RuntimeErrorResponse) as caught:
+                self.runtime.start("edu-runner-3d", scope)
+            popen.assert_not_called()
+        self.assertEqual(caught.exception.status, 503)
+        self.assertIn("START.bat", str(caught.exception))
+        self.assertIsNone(self.runtime.states["edu-runner-3d"]["scope"])
+        self.assertEqual(self.runtime.states["edu-runner-3d"]["events"][-1]["outcome"], "not_ready")
+
+    def test_launcher_keeps_going_without_edu_runner_libraries(self):
+        source = (ROOT / "launch.py").read_text(encoding="utf-8")
+        block = source[source.index("runner_dir = ROOT"):source.index("[확인] 실행 환경 검사 완료.")]
+        self.assertNotRegex(block, r"\breturn\b")
+        self.assertIn("에듀런 3D만 쓸 수 없고 나머지는 그대로 실행합니다", block)
+        from 서버.game_runtime import RUNTIME_LIBRARIES
+        for name in RUNTIME_LIBRARIES["edu-runner-3d"]:
+            self.assertIn("require('" + name + "')", block)
+
     def test_cleanup_reaps_then_kills_only_owned_child_on_timeout(self):
         process=Mock(poll=Mock(return_value=None),wait=Mock(side_effect=[subprocess.TimeoutExpired('node',3),0]))
         self.runtime.states['pico']['proc']=process

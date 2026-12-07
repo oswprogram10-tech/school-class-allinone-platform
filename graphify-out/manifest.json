@@ -39219,9 +39219,9 @@
     "semantic_hash": ""
   },
   "launch.py": {
-    "mtime": 1796600550.9024968,
-    "seen": 1796603568.5013285,
-    "ast_hash": "039e9e25b0aecd0e6a01807c346072a5",
+    "mtime": 1796620928.8588052,
+    "seen": 1796621177.6425183,
+    "ast_hash": "e53ad25a9d4c60850a0c6b5f5f1d1548",
     "semantic_hash": ""
   },
   "scripts/activate_independent_app_integration.py": {
@@ -40035,9 +40035,9 @@
     "semantic_hash": ""
   },
   "tests/test_game_runtime.py": {
-    "mtime": 1796600550.9339695,
-    "seen": 1796603568.5019774,
-    "ast_hash": "0e6a7113b2953c3bdaaa1bae8d5550b1",
+    "mtime": 1796620976.646609,
+    "seen": 1796621177.6492941,
+    "ast_hash": "ba4222c05aafef139600adfb42119e2b",
     "semantic_hash": ""
   },
   "tests/test_game_security.js": {
@@ -40977,9 +40977,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-hub.js": {
-    "mtime": 1796600550.9732816,
-    "seen": 1796603568.5025833,
-    "ast_hash": "26fb52e189c969855fc6249634e32592",
+    "mtime": 1796620947.8660731,
+    "seen": 1796621177.6568792,
+    "ast_hash": "8f883c2e45b766f461a07c05d3dadf47",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/inquiry.js": {
@@ -41241,9 +41241,9 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_runtime.py": {
-    "mtime": 1796600550.982877,
-    "seen": 1796603568.502681,
-    "ast_hash": "be11a444bebe86fa0fa7923a7a7421c1",
+    "mtime": 1796620928.8585398,
+    "seen": 1796621177.6579719,
+    "ast_hash": "49bfe02b6130835f2fb9683a2067dbc2",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/growth_timeline.py": {
@@ -42807,9 +42807,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796620650.3321366,
-    "seen": 1796620702.5058997,
-    "ast_hash": "1c781ce1f73b8ab0d6d91e1ba3155763",
+    "mtime": 1796621093.9404974,
+    "seen": 1796621177.6669362,
+    "ast_hash": "3c976e8d66dd3b4a724665baf99f873f",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/README.md": {
@@ -43083,9 +43083,9 @@
     "semantic_hash": ""
   },
   "docs/3.0/installation.md": {
-    "mtime": 1796620646.119771,
-    "seen": 1796620702.5070972,
-    "ast_hash": "97ac890847253964302bf2b98a90d7cc",
+    "mtime": 1796621093.9411154,
+    "seen": 1796621177.6681304,
+    "ast_hash": "bf7c2eb63b9e5221d24f0f01c365b3a7",
     "semantic_hash": ""
   },
   "docs/3.0/operations.md": {
@@ -124209,9 +124209,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/packaging.md": {
-    "mtime": 1796620646.1184788,
-    "seen": 1796620702.5114906,
-    "ast_hash": "308354d93aea9eab718f466d43d58fbe",
+    "mtime": 1796621093.9415412,
+    "seen": 1796621177.672319,
+    "ast_hash": "f21f83c14c291e9e8180e543ca5fdef7",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
