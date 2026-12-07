@@ -481,24 +481,64 @@
     return (value / total * 100).toFixed(2) + "%";
   }
 
+  /* Plate symbols, drawn as a botanical plate: outline, a shaded lower half,
+   * midrib and side veins, a thin highlight, and a stalk. Origin = twig end,
+   * leaves point along +x. Sizes match the earlier plain symbols so label
+   * gaps (LABEL_GAP) still hold. */
+  var ICON_PARTS = {
+    leaf: [
+      ["path", { d: "M-5.5 1.8 C -3.4 0.9, -1.6 0.2, 0 0", "class": "sa-petiole" }],
+      ["path", { d: "M0 0 C 4 -7, 13 -11.5, 22 -8.5 C 26 -7, 29 -3.5, 31 0 C 27 5, 19 10, 10 9 C 5 8.5, 1.5 4.5, 0 0 Z", "class": "sa-leaf-shape" }],
+      ["path", { d: "M0.6 0.4 C 10 0.9, 21 0.7, 30.4 0.2 C 26.4 5, 18.8 9.4, 10 8.4 C 5.2 7.9, 2 4.4, 0.6 0.4 Z", "class": "sa-shade" }],
+      ["path", { d: "M0.5 -0.75 C 10 -1.1, 21 -0.6, 30.5 0 C 21 0.6, 10 1.1, 0.5 0.75 Z", "class": "sa-midrib" }],
+      ["path", { d: "M6 -0.8 C 8 -3.6, 10.6 -5.6, 13.6 -7.3 M12.6 -0.8 C 15 -3.6, 17.6 -5.6, 20.6 -6.8 M19 -0.6 C 21 -2.8, 23 -4, 25.6 -4.6 M5.6 0.8 C 7.6 3.6, 9.6 5.6, 12 7.6 M12 0.8 C 14.6 3.6, 17 5.6, 19.6 6.8 M18.6 0.6 C 21 2.8, 23 4, 25.6 4.4", "class": "sa-vein-side" }],
+      ["path", { d: "M5 -4.4 C 9.6 -8.2, 15.6 -9.8, 21 -8.2", "class": "sa-light" }]
+    ],
+    round: [
+      ["path", { d: "M-5 1.6 C -3.2 0.8, -1.5 0.2, 0 0", "class": "sa-petiole" }],
+      ["path", { d: "M0 0 C -0.4 -6.4, 5 -11.6, 11.6 -11.6 C 18.2 -11.6, 22.6 -6.4, 22.6 0 C 22.6 6.6, 17.6 11.6, 11 11.6 C 4.6 11.6, 0.4 6.2, 0 0 Z", "class": "sa-round-shape" }],
+      ["path", { d: "M0.5 0.4 L 22 0.4 C 21.8 6.4, 17.2 11, 11 11 C 5 11, 1 6, 0.5 0.4 Z", "class": "sa-shade" }],
+      ["path", { d: "M0.5 -0.65 C 8 -0.8, 15 -0.5, 21.6 0 C 15 0.5, 8 0.8, 0.5 0.65 Z", "class": "sa-midrib" }],
+      ["path", { d: "M1 -0.6 C 4 -4.4, 8 -7.6, 12.6 -9.4 M1 0.6 C 4 4.4, 8 7.6, 12.6 9.4 M8.6 -0.6 C 11.6 -3.2, 14.6 -5, 18.4 -6.2 M8.6 0.6 C 11.6 3.2, 14.6 5, 18.4 6.2", "class": "sa-vein-side" }],
+      ["path", { d: "M3.2 -5.6 C 5.2 -9, 8.6 -10.6, 12.6 -10.4", "class": "sa-light" }]
+    ],
+    bud: [
+      ["path", { d: "M0 -15 C 4.6 -11, 7.6 -6, 7 -1 C 6.6 3.6, 3.6 5.6, 0 5.6 C -3.6 5.6, -6.6 3.6, -7 -1 C -7.6 -6, -4.6 -11, 0 -15 Z", "class": "sa-bud-shape" }],
+      ["path", { d: "M0.4 -14.2 C 4.6 -10.6, 7.2 -5.8, 6.6 -1 C 6.2 3.2, 3.4 5.2, 0.4 5.2 C 2.4 0.6, 2.6 -8, 0.4 -14.2 Z", "class": "sa-shade" }],
+      ["path", { d: "M0 -14.6 C -2.6 -9, -2.6 -2, -0.6 5 M0 -14.6 C 2.6 -8, 3.8 -2, 3.2 4.8", "class": "sa-bud-seam" }],
+      ["path", { d: "M-4.6 -5.6 C -4.4 -8.8, -3 -11.4, -1.4 -13", "class": "sa-light" }],
+      ["path", { d: "M0.4 6.6 C -4.4 7.2, -8.4 4.4, -9 -2.6 C -6.4 -0.4, -3.6 1.8, 0.4 3.2 Z M-0.4 6.6 C 4.4 7.2, 8.4 4.4, 9 -2.6 C 6.4 -0.4, 3.6 1.8, -0.4 3.2 Z", "class": "sa-sepal" }]
+    ],
+    fruit: [
+      ["path", { d: "M0 -9.4 C 0 -12, 0.8 -13.8, 2.8 -14.8", "class": "sa-petiole" }],
+      ["path", { d: "M2.4 -13.8 C 4.4 -16.4, 8 -16.6, 10 -15 C 8 -12.8, 4.6 -12.6, 2.4 -13.8 Z", "class": "sa-leaf-shape is-tiny" }],
+      ["circle", { cx: 0, cy: 0.6, r: 9.6, "class": "sa-fruit-shape" }],
+      ["path", { d: "M6.6 -5.6 C 10.6 -1, 9.6 7, 3 9.6 C -2 11.4, -7 9.4, -8.4 5.4 C -3.6 8.4, 3.4 7.4, 6.6 -5.6 Z", "class": "sa-shade" }],
+      ["path", { d: "M0 -6.4 L -3.8 -8.4 L -1.2 -8.9 L -1.6 -11.4 L 0 -9.6 L 1.6 -11.4 L 1.2 -8.9 L 3.8 -8.4 Z", "class": "sa-calyx" }],
+      ["path", { d: "M-5.8 -2.4 C -5.4 -5, -3.6 -6.6, -1.6 -7", "class": "sa-fruit-gloss" }],
+      ["path", { d: "M-2.6 3.6 h0.01 M2.2 5.4 h0.01 M3.6 0.4 h0.01", "class": "sa-fruit-dots" }]
+    ],
+    tendril: [
+      ["path", { d: "M2.6 -1.2 C 1.6 -5.8, 4.2 -9.4, 8 -10.6 C 8.8 -6.8, 6.6 -3.2, 2.6 -1.2 Z", "class": "sa-leaf-shape is-tiny" }],
+      ["path", { d: "M3 -1.8 C 4.4 -4.6, 5.8 -7, 7.6 -9.4", "class": "sa-vein-side" }],
+      ["path", { d: "M0 0 C 12 -6, 22 4, 14 12", "class": "sa-tendril" }],
+      ["path", { d: "M14 12 C 9 17, 2 12, 6 7 C 8 4.6, 11 6, 9.6 8.4", "class": "sa-tendril is-fine" }]
+    ]
+  };
+  ICON_PARTS["leaf-muted"] = ICON_PARTS.leaf;
+  ICON_PARTS["bud-open"] = ICON_PARTS.bud.slice(0, 4).concat([
+    ["path", { d: "M-2.4 -12.6 C -1.8 -17, 1.8 -17, 2.4 -12.6 C 1.2 -11.6, -1.2 -11.6, -2.4 -12.6 Z", "class": "sa-bloom-tip" }]
+  ], ICON_PARTS.bud.slice(4));
+
   function iconGroup(type, x, y, rotate, extra) {
     var group = svgEl("g", { transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (rotate || 0) + ")" + (extra || ""),
       "class": "sa-ic sa-ic-" + type });
-    if (type === "leaf" || type === "leaf-muted") {
-      group.appendChild(svgEl("path", { d: "M0 0 C 8 -10, 22 -11, 30 0 C 22 11, 8 10, 0 0 Z", "class": "sa-leaf-shape" }));
-      group.appendChild(svgEl("path", { d: "M2 0 L 26 0", "class": "sa-leaf-vein" }));
-    } else if (type === "round") {
-      group.appendChild(svgEl("path", { d: "M0 0 C 4 -13, 22 -14, 22 0 C 22 12, 4 12, 0 0 Z", "class": "sa-round-shape" }));
-      group.appendChild(svgEl("path", { d: "M2 0 L 18 0", "class": "sa-leaf-vein" }));
-    } else if (type === "bud" || type === "bud-open") {
-      group.appendChild(svgEl("path", { d: "M-7 6 C -4 2, -2 2, 0 4 C 2 2, 4 2, 7 6", "class": "sa-bud-cup" }));
-      group.appendChild(svgEl("ellipse", { cx: 0, cy: -3, rx: 8, ry: 10, "class": type === "bud-open" ? "sa-bud-shape is-alert" : "sa-bud-shape" }));
-    } else if (type === "fruit") {
-      group.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 10, "class": "sa-fruit-shape" }));
-      group.appendChild(svgEl("circle", { cx: -3, cy: -3, r: 2.6, "class": "sa-fruit-shine" }));
-    } else if (type === "tendril") {
-      group.appendChild(svgEl("path", { d: "M0 0 C 12 -6, 22 4, 14 12 C 9 17, 2 12, 6 7", "class": "sa-tendril" }));
-    }
+    (ICON_PARTS[type] || []).forEach(function (part) {
+      var attrs = {};
+      Object.keys(part[1]).forEach(function (key) { attrs[key] = part[1][key]; });
+      if (type === "bud-open" && attrs["class"] === "sa-bud-shape") attrs["class"] += " is-alert";
+      group.appendChild(svgEl(part[0], attrs));
+    });
     return group;
   }
 
