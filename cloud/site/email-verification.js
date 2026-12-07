@@ -7,6 +7,17 @@
   const check = document.getElementById('verification-check');
   const status = document.getElementById('verification-status');
   let busy = false, lastSentEmail = '', nextSendAt = 0;
+  // 보호자 포털에서 온 경우(?from=guardian): 보호자에게 맞는 안내와 보호자 포털로 돌아가는 링크. 교사·학생 화면은 그대로.
+  const guardian = typeof URLSearchParams === 'function' && new URLSearchParams(location.search || '').get('from') === 'guardian';
+  if (guardian) {
+    const lead = document.getElementById('verification-lead');
+    const note = document.getElementById('verification-note');
+    const back = document.getElementById('verification-back');
+    if (lead) lead.textContent = '보호자 포털에 가입할 때 쓴 이메일과 비밀번호를 입력하면 인증 메일을 다시 보내거나 인증 상태를 확인할 수 있습니다.';
+    if (note) note.textContent = '이메일 인증을 마친 뒤 담임선생님이 자녀 연결을 승인하면 보호자 포털에서 자녀의 소식을 볼 수 있습니다.';
+    if (back) { back.href = '/guardian.html'; back.textContent = '보호자 포털로 돌아가기'; }
+    document.title = '생각쑥쑥 · 보호자 이메일 인증';
+  }
 
   async function request(url, payload) {
     const response = await fetch(url, {
@@ -62,7 +73,9 @@
         throw new Error('본인 계정을 확인하지 못했습니다. 다시 로그인해 주세요.');
       }
       if (user.emailVerified === true) {
-        status.textContent = '이메일 인증이 완료된 계정입니다. 가입 승인 또는 관리자 등록 절차를 이어서 진행해 주세요.';
+        status.textContent = guardian
+          ? '이메일 인증이 완료된 계정입니다. 보호자 포털로 돌아가 로그인해 주세요.'
+          : '이메일 인증이 완료된 계정입니다. 가입 승인 또는 관리자 등록 절차를 이어서 진행해 주세요.';
       } else if (!sendEmail) {
         status.textContent = '이메일 인증이 아직 완료되지 않았습니다. 받은 메일의 인증 링크를 누르거나 인증 메일 보내기를 선택해 주세요.';
       } else {

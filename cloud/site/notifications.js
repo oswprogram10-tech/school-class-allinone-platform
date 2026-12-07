@@ -47,6 +47,12 @@
     changingEmail = false;
     localPushSubscription = localSubscription;
     notice.textContent = `${data.role === 'teacher' ? '교사' : data.role === 'student' ? '학생' : '보호자'} 계정의 알림 설정입니다.`;
+    // 보호자는 사이트 첫 화면이 아니라 보호자 포털(내 정보)로 돌아간다
+    if (data.role === 'guardian' && typeof document.querySelectorAll === 'function') {
+      for (const link of document.querySelectorAll('.back-link, .topbar .brand')) link.href = '/guardian.html#me';
+      const back = document.querySelector('.back-link');
+      if (back) back.textContent = '보호자 포털로';
+    }
     if (data.push_available && pushSupported()) {
       pushState.textContent = localSubscription ? '이 기기에서 푸시 알림을 받고 있습니다.'
         : data.push_subscription_count ? `다른 기기 ${data.push_subscription_count}대에서 받고 있습니다.` : '이 기기에서 푸시 알림을 받을 수 있습니다.';

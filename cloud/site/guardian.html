@@ -8,6 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/tokens.css">
   <script src="/학생용_프로그램/theme.js"></script>
+  <link rel="stylesheet" href="/guardian-fonts.css">
   <link rel="stylesheet" href="/guardian.css">
   <link rel="stylesheet" href="/guardian-extra.css">
   <link rel="modulepreload" href="/guardian-core.js">
@@ -57,7 +58,7 @@
       </form>
       <p class="status" id="auth-status" role="status" aria-live="polite"></p>
       <div class="login-foot">
-        <a class="verification-link" href="/email-verification.html">인증 메일 다시 보내기 / 인증 확인</a>
+        <a class="verification-link" href="/email-verification.html?from=guardian">인증 메일 다시 보내기 / 인증 확인</a>
         <span class="intro-note"><span aria-hidden="true">✓</span><span>자녀 연결은 초대 코드, 이메일 인증, 교사 승인을 거칩니다.</span></span>
       </div>
       <p class="intro-text">교사가 직접 연결을 승인하고 공유한 주간 학습 기록만 보여드립니다. 성적 자동 공유와 외부 문자·메일 알림은 제공하지 않습니다.</p>
@@ -101,7 +102,7 @@
         <section class="gp-sec" aria-label="내 정보"><div class="gp-scroll"><div class="gp-in" id="me-panel">
           <div class="gp-pl" data-page="l">
             <div data-head="me"></div>
-            <div class="welcome-row card"><span class="gp-av gp-av-me" aria-hidden="true">보</span><div><p class="eyebrow">내 보호자 포털</p><p id="guardian-name"></p><p id="guardian-email"></p></div></div>
+            <div class="welcome-row card"><span class="gp-av gp-av-me" aria-hidden="true">보</span><div><p class="eyebrow">보호자 계정</p><p id="guardian-name"></p><p id="guardian-email"></p></div></div>
             <div class="card">
               <h3 class="card-title">연결된 자녀</h3>
               <div id="me-children"></div>
@@ -115,7 +116,7 @@
             <div class="card settings">
               <a class="set-row home-link" href="/notifications.html">알림 설정<span aria-hidden="true">→</span></a>
               <div class="set-row"><span>화면 밝기</span><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">어두운 화면</button></div>
-              <a class="set-row home-link" href="/">홈으로<span aria-hidden="true">→</span></a>
+              <button class="set-row home-link" id="gp-go-home" type="button">보호자 포털 첫 장(홈)으로<span aria-hidden="true">→</span></button>
               <div class="set-row"><span>이 기기에서 나가기</span><button class="secondary" id="logout" type="button">로그아웃</button></div>
             </div>
             <footer>궁금한 점이나 연결 정보 수정이 필요하면 담당 교사에게 문의해 주세요.</footer>
@@ -137,7 +138,7 @@
       </div>
       <p class="gp-dots-now" aria-hidden="true"><b>01</b> 홈</p>
       <button class="gp-turn next" type="button" data-turn="1" aria-label="다음 장"><svg viewBox="0 0 40 16" width="40" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h37M31 1.5 38 8l-7 6.5"/></svg></button>
-      <p class="gp-book-hint">화살표·점을 누르거나 ← → 키, 끝까지 굴리면 다음 장으로 넘어가요</p>
+      <p class="gp-book-hint">화살표·점·← → 키로 넘기거나, 끝까지 굴리거나, 종이 바깥 가장자리를 잡고 끌어 넘겨요</p>
     </nav>
     <nav class="gp-dock" id="gp-dock" aria-label="보호자 포털 메뉴">
       <button type="button" data-guardian-tab="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>홈</button>

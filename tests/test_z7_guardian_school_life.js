@@ -439,11 +439,17 @@ test('book: arrow key, arrows and dots turn the pages; the ends disable the arro
     assert.equal((await page.locator('.gp-dots-now').innerText()).replace(/\s+/g, ' ').trim(), '04 가정통신문');
     await next.click();
     assert.equal(await hashOf(page), '#me');
-    assert.equal(await next.isDisabled(), true, 'last page: no next');
-    assert.equal(await next.getAttribute('aria-label'), '다음 장');
+    assert.equal(await next.isDisabled(), false, 'last page on PC: next closes the book (back cover)');
+    assert.equal(await next.getAttribute('aria-label'), '다음 장: 뒤표지(책 덮기)');
     await headingFocused(page);
     await page.keyboard.press('ArrowRight');
-    assert.equal(await hashOf(page), '#me', 'the arrow key stops at the last page');
+    assert.equal(await hashOf(page), '#me', 'the arrow key closes the book on the last page');
+    assert.equal(await page.locator('#gp-back').count(), 1);
+    assert.equal(await next.isDisabled(), true, 'closed book: no next');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.locator('#gp-back').count(), 0, 'the left arrow key opens it again');
+    assert.equal(await hashOf(page), '#me');
+    await headingFocused(page);
     await page.keyboard.press('ArrowLeft');
     assert.equal(await hashOf(page), '#notices');
     // a focused text field keeps its own arrow keys
@@ -499,14 +505,14 @@ test('book: wheel over the desk outside the book follows the right page', async 
   });
 });
 
-test('phone: the home page orders the head, stats, latest message, then the to-do card; messages keep head, guide, list', async () => {
+test('phone: the home page orders the head, stats, the to-do card, then the latest message; messages keep head, guide, list', async () => {
   await withPortal(async ({ page }) => {
     await page.waitForFunction(() => document.querySelector('.gp-dock [data-guardian-tab="messages"] .gp-count'));
     await page.locator('.gp-dock [data-guardian-tab="home"]').click();
     await page.waitForFunction(() => location.hash === '#home');
     const tops = (page, selectors) => page.evaluate(list => list.map(selector => document.querySelector(selector).getBoundingClientRect().top), selectors);
-    const order = await tops(page, ['#home-panel .gp-head', '#home-panel .gp-stats', '#home-panel .gp-latest', '#home-panel .gp-home-grid']);
-    assert.deepEqual([...order].sort((a, b) => a - b), order, 'head, stats, latest message, to-do');
+    const order = await tops(page, ['#home-panel .gp-head', '#home-panel .gp-stats', '#home-panel .gp-todo', '#home-panel .gp-latest']);
+    assert.deepEqual([...order].sort((a, b) => a - b), order, 'head, stats, to-do, latest message');
     await page.locator('.gp-dock [data-guardian-tab="messages"]').click();
     await page.waitForFunction(() => location.hash === '#messages');
     const msg = await tops(page, ['#messages-panel .gp-head', '#messages-panel .gp-guide', '#messages-panel .gp-list']);
@@ -573,7 +579,12 @@ test('turn: the next arrow makes a .gp-leaf without ids that is gone within a se
     assert.equal(mid.inert, true);
     assert.equal(mid.hidden, 'true');
     assert.deepEqual(mid.dupIds, [], 'no id twice');
+    // 휘어 넘어가는 장: 제본선부터 이어 붙인 세로 띠 6개, 띠마다 앞면·뒷면
+    assert.equal(await page.locator('.gp-leaf .gp-strip').count(), 6);
+    assert.equal(await page.locator('.gp-leaf .gp-face.f-front').count(), 6);
+    assert.equal(await page.locator('.gp-leaf .gp-face.f-back').count(), 6);
     await leafGone(page);
+    assert.equal(await page.locator('.gp-floor, .gp-cast').count(), 0, 'shadows removed with the leaf');
     assert.equal(await hashOf(page), '#records');
     assert.deepEqual(await visibleSecs(page), ['records-panel']);
     assert.equal(await page.evaluate(() => document.querySelector('.gp-sec.is-open').style.clipPath), '', 'clip removed');
@@ -595,13 +606,15 @@ test('turn: pressing next again during a turn finishes it and starts the next; a
   }, { motion: true });
 });
 
-test('turn: a dot two pages away turns one leaf; going back mirrors it', async () => {
+test('turn: a dot three pages away riffles three leaves one after another; going back mirrors it', async () => {
   await withPortal(async ({ page }) => {
     await inboxReady(page);
     await page.locator('.gp-dots [data-guardian-tab="home"]').click();
     await leafGone(page);
     await page.locator('.gp-dots [data-guardian-tab="notices"]').click();
     await page.waitForSelector('.gp-leaf.dir-fwd');
+    assert.equal(await page.locator('.gp-flips > .gp-leaf').count(), 3, 'one leaf per page passed (home → notices is three)');
+    assert.equal(await page.locator('.gp-flips [id]').count(), 0);
     await leafGone(page);
     assert.equal(await hashOf(page), '#notices');
     await page.locator('.gp-turn.prev').click();
@@ -627,8 +640,12 @@ test('cover: shows on first open, goes away by itself, does not come back after 
     await page.waitForSelector('#gp-cover');
     assert.equal(await page.locator('#gp-cover').getAttribute('aria-hidden'), 'true');
     assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), true, 'portal is inert while the cover is up');
-    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 1500 });
+    // 레퍼런스 속도: 내려앉기 0.45초 + 멈춤 0.3초 + 열림 1.7초 = 약 2.45초. 그 전에는 아직 열리는 중이다.
+    await page.waitForTimeout(1500);
+    assert.equal(await page.locator('#gp-cover').count(), 1, 'still opening at 1.5s');
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 2500 });
     assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), false);
+    assert.equal(await page.evaluate(() => document.getElementById('portal-content').classList.contains('gp-opening')), false);
     assert.equal(await page.evaluate(() => sessionStorage.getItem('gp-cover-seen')), '1');
     await page.reload();
     await page.locator('[data-sl-block]').first().waitFor({ state: 'visible', timeout: 15000 });
@@ -638,12 +655,13 @@ test('cover: shows on first open, goes away by itself, does not come back after 
 
 test('cover: a click skips it at once; the guardian name is shown as plain text', async () => {
   await withPortal(async ({ page }) => {
-    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 1500 });
+    await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 4000 });
     await page.evaluate(() => sessionStorage.clear());
     await overrideHome(page, body => ({ ...body, guardian: { ...body.guardian, name: '<b>박민수</b>' } }));
     await page.waitForSelector('#gp-cover');
-    assert.equal(await page.locator('#gp-cover b').count(), 0, 'no real tag');
-    assert.ok((await page.locator('#gp-cover').innerText()).includes('<b>박민수</b>님의 배움 책'));
+    assert.equal(await page.locator('#gp-cover .gp-cover-out b').count(), 0, 'no real tag');
+    assert.equal(await page.locator('#gp-cover .gp-cover-name').innerText(), '<b>박민수</b>님의 배움 책');
+    assert.equal(await page.locator('#gp-cover [id]').count(), 0, 'the inside page copy has no ids');
     await page.mouse.click(300, 400);
     await page.waitForFunction(() => !document.querySelector('#gp-cover'), null, { timeout: 500 });
     assert.equal(await page.evaluate(() => document.getElementById('portal-content').inert), false);
@@ -664,4 +682,127 @@ test('phone: changing pages makes no leaf and no cover appears', async () => {
     assert.equal(await page.locator('.gp-leaf').count(), 0);
     assert.equal(await hashOf(page), '#messages');
   }, { width: 390, motion: true, cover: true });
+});
+
+test('back cover: one more turn after the last page closes the book; the left arrow, Esc or a button opens it again', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="me"]').click();
+    await leafGone(page);
+    assert.equal(await page.locator('.gp-turn.next').isDisabled(), false, 'next is the back cover on PC');
+    assert.equal(await page.locator('.gp-turn.next').getAttribute('aria-label'), '다음 장: 뒤표지(책 덮기)');
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('#gp-back .gp-end-text');
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), '마지막 장까지 넘기셨어요');
+    assert.equal(await page.evaluate(() => document.getElementById('gp-deck').inert), true, 'the hidden book cannot take focus');
+    assert.equal(await page.locator('.gp-turn.next').isDisabled(), true);
+    assert.equal(await page.locator('#gp-back [id]').count(), 0, 'only the wrapper has an id');
+    assert.equal(await hashOf(page), '#me');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.getElementById('gp-back'), null, { timeout: 1500 });
+    assert.equal(await page.evaluate(() => document.getElementById('gp-deck').inert), false);
+    assert.deepEqual(await visibleSecs(page), ['me-panel']);
+    // 다시 덮고, '첫 장(홈)부터 다시 보기'로 펴면 홈까지 넘어간다
+    await page.keyboard.press('ArrowRight');
+    await page.waitForSelector('#gp-back .gp-end-text');
+    await page.waitForTimeout(1200);
+    await page.getByRole('button', { name: '첫 장(홈)부터 다시 보기' }).click();
+    await page.waitForFunction(() => !document.getElementById('gp-back'), null, { timeout: 1500 });
+    await leafGone(page);
+    await page.waitForFunction(() => location.hash === '#home');
+    assert.deepEqual(await visibleSecs(page), ['home-panel']);
+  }, { motion: true });
+});
+
+test('back cover: reduced motion closes and opens at once; phones have no back cover', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="me"]').click();
+    await page.locator('.gp-turn.next').click();
+    assert.equal(await page.locator('#gp-back').count(), 1);
+    await page.locator('.gp-turn.prev').click();
+    assert.equal(await page.locator('#gp-back').count(), 0);
+    assert.deepEqual(await visibleSecs(page), ['me-panel']);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.gp-dock [data-guardian-tab="me"]').click();
+    assert.equal(await page.locator('.gp-turn.next').isDisabled(), true);
+  });
+});
+
+test('drag: pulling the outer edge of the right page past half turns it; letting go early puts it back', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.locator('.gp-dots [data-guardian-tab="home"]').click();
+    await leafGone(page);
+    const box = await page.locator('#gp-deck').boundingBox();
+    const y = box.y + box.height * .5, edge = box.x + box.width - 20;
+    // 조금만 끌고 놓으면 제자리
+    await page.mouse.move(edge, y);
+    await page.mouse.down();
+    await page.mouse.move(edge - 60, y, { steps: 4 });
+    assert.equal(await page.locator('.gp-leaf').count(), 1, 'the leaf follows the hand');
+    await page.waitForTimeout(200);          // 손을 멈췄다가 놓는다(빠르게 밀어 던지기가 아님)
+    await page.mouse.up();
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#home');
+    assert.deepEqual(await visibleSecs(page), ['home-panel']);
+    // 절반을 넘겨 끌고 놓으면 넘어간다
+    await page.waitForTimeout(450);
+    await page.mouse.move(edge, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * .3, y, { steps: 8 });
+    await page.mouse.up();
+    await leafGone(page);
+    assert.equal(await hashOf(page), '#records');
+    assert.deepEqual(await visibleSecs(page), ['records-panel']);
+  }, { motion: true });
+});
+
+// ---------------------------------------------------------------- 책상 나뭇잎 그림자, 글꼴
+
+const deskShadow = page => page.evaluate(() => {
+  const style = getComputedStyle(document.querySelector('.portal-content'), '::before');
+  return { name: style.animationName, state: style.animationPlayState, image: style.backgroundImage.startsWith('url(') };
+});
+
+test('desk: the leaf shadows drift slowly on PC, pause while a page turns, and stay still with reduced motion', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await leafGone(page);
+    assert.deepEqual(await deskShadow(page), { name: 'gp-drift', state: 'running', image: true });
+    await page.locator('.gp-turn.next').click();
+    await page.waitForSelector('.gp-leaf');
+    assert.equal((await deskShadow(page)).state, 'paused', 'paused during the turn');
+    await leafGone(page);
+    assert.equal((await deskShadow(page)).state, 'running', 'moves again afterwards');
+  }, { motion: true });
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    const still = await deskShadow(page);
+    assert.equal(still.name, 'none');
+    assert.equal(still.image, true, 'the shadows are still there, only not moving');
+  });
+});
+
+test('fonts: body text uses IBM Plex Sans KR and headings Gowun Batang, both served from this site', async () => {
+  await withPortal(async ({ page }) => {
+    await inboxReady(page);
+    await page.evaluate(() => document.fonts.ready);
+    const fonts = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).fontFamily,
+      head: getComputedStyle(document.querySelector('.gp-sec.is-open .gp-head h3')).fontFamily,
+      loaded: [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replace(/"/g, '')),
+    }));
+    assert.match(fonts.body, /^"?IBM Plex Sans KR"?,/);
+    assert.match(fonts.head, /^"?Gowun Batang"?,/);
+    assert.ok(fonts.loaded.includes('IBM Plex Sans KR') && fonts.loaded.includes('Gowun Batang'), 'both fonts loaded');
+  });
+  const css = fs.readFileSync(path.join(root, 'cloud/site/guardian-fonts.css'), 'utf8');
+  const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map(match => match[1]);
+  assert.ok(urls.length > 0);
+  for (const url of urls) {
+    assert.match(url, /^\/vendor\/fonts\/(gowun-batang|ibm-plex-sans-kr)\/[\w.-]+\.woff2$/);
+    assert.ok(fs.existsSync(path.join(root, 'cloud/site', url)), url);
+  }
+  assert.match(css, /SIL OPEN FONT LICENSE Version 1\.1/, 'the licence text ships with the fonts');
 });
