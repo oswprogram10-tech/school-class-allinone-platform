@@ -74,7 +74,6 @@
     classId: null,
     classTab: "seats",
     expanded: null,
-    plateOpen: true,
     maintenance: false,
     requestStatus: "pending",
     rejecting: {},
@@ -83,8 +82,9 @@
     loading: {},
     zooming: false
   };
-  /* The big plate drawing from tablet width up; phones get the vertical stem list. */
-  var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 768px)") : { matches: true };
+  /* Every screen draws the big plate. Phones are too narrow for the small kid labels to sit apart,
+     so there the plate shows only the main branches and a tap goes straight to the item. */
+  var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 767.98px)") : { matches: false };
   var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var toastTimer = null;
   var lastDrawnExpanded = null;
@@ -347,7 +347,7 @@
       ? document.activeElement.getAttribute("data-node") : null;
     tree.textContent = "";
     BRANCHES.forEach(function (branch) {
-      var kids = branchKids(branch.id);
+      var kids = phoneQuery.matches ? [] : branchKids(branch.id);
       var count = branchCount(branch.id);
       var expanded = state.expanded === branch.id && kids.length > 0;
       var current = state.branch === branch.id;
@@ -562,8 +562,7 @@
   function drawPlate() {
     var tree = $("plate-tree");
     if ($("plate").hidden) return;
-    if (wideQuery.matches) drawWidePlate(tree);
-    else drawListPlate(tree);
+    drawWidePlate(tree);
   }
 
   /* Wide screens: the botanical plate. Labels are placed in % of the 520 x 620 stage. */
@@ -658,70 +657,7 @@
     node.style.top = pct(y, 620);
   }
 
-  /* Narrow screens: a vertical stem down the left edge, measured from the list rows. */
-  function drawListPlate(tree) {
-    var art = $("plate-art");
-    var stage = $("plate-stage");
-    stage.style.removeProperty("--sa-stage-min");
-    Array.prototype.forEach.call(tree.querySelectorAll(".sa-node"), function (node) {
-      node.style.left = "";
-      node.style.top = "";
-    });
-    art.textContent = "";
-    if (stage.hidden) return;
-    var height = Math.max(40, tree.offsetHeight + 12);
-    art.setAttribute("viewBox", "0 0 64 " + height);
-    art.setAttribute("width", "64");
-    art.setAttribute("height", String(height));
-    var top = tree.offsetTop;
-    var mains = tree.querySelectorAll(".is-main > .sa-node");
-    var ys = Array.prototype.map.call(mains, function (node) { return top + node.offsetTop + node.offsetHeight / 2; });
-    if (!ys.length) return;
-    var d = "M26 " + (height - 2);
-    var previous = height - 2;
-    for (var i = ys.length - 1; i >= 0; i -= 1) {
-      var y = ys[i] - 12;
-      var wobble = i % 2 ? 6 : -6;
-      d += " C " + (26 + wobble) + " " + (previous - (previous - y) * 0.35).toFixed(1) + ", " + (26 - wobble) + " " +
-        (previous - (previous - y) * 0.7).toFixed(1) + ", 26 " + y.toFixed(1);
-      previous = y;
-    }
-    d += " C 22 " + (previous - 10).toFixed(1) + ", 28 " + (previous - 18).toFixed(1) + ", 34 " + Math.max(4, previous - 24).toFixed(1);
-    art.appendChild(svgEl("path", { d: d, "class": "sa-stem-line is-thin" }));
-    BRANCHES.forEach(function (branch, index) {
-      var item = tree.querySelector('[data-node="' + branch.id + '"]');
-      if (!item) return;
-      var y = ys[index];
-      var count = branch.id === "todo" ? todoCount() : null;
-      var icon = branch.id === "todo" && count > 0 ? "bud-open" : branch.icon;
-      var mainIcon = iconGroup(icon, 26, y, icon === "leaf" ? -25 : 0);
-      mainIcon.setAttribute("data-node", branch.id);
-      art.appendChild(mainIcon);
-      if (item.getAttribute("aria-expanded") !== "true") return;
-      var kids = item.querySelectorAll('[role="group"] > [role="treeitem"] > .sa-node');
-      var kidYs = Array.prototype.map.call(kids, function (node) { return top + node.offsetTop + node.offsetHeight / 2; });
-      if (!kidYs.length) return;
-      var last = kidYs[kidYs.length - 1];
-      art.appendChild(svgEl("path", { d: "M28 " + (y + 8) + " C 40 " + (y + 22) + ", 44 " + (y + 30) + ", 46 " + kidYs[0].toFixed(1) +
-        " L 46 " + last.toFixed(1), "class": "sa-twig is-thin" }));
-      kidYs.forEach(function (ky, kidIndex) {
-        var kid = kids[kidIndex].parentElement;
-        var type = branch.kidIcon === "bud" ? (kid.querySelector(".sa-count.is-alert") ? "bud-open" : "bud")
-          : (kid.classList.contains("is-muted") ? "leaf-muted" : branch.kidIcon);
-        var kidIcon = iconGroup(type, 46, ky, type.indexOf("leaf") === 0 || type === "round" ? -25 : 0, " scale(0.75)");
-        kidIcon.setAttribute("data-node", kid.getAttribute("data-node"));
-        art.appendChild(kidIcon);
-      });
-    });
-  }
 
-  function setPlateOpen(open) {
-    state.plateOpen = open;
-    $("plate-stage").hidden = !open && !wideQuery.matches;
-    $("plate-toggle").setAttribute("aria-expanded", String(open));
-    $("plate-toggle-text").textContent = open ? "가지 접기" : "가지 펼치기";
-    drawPlate();
-  }
 
   /* ------------------------------------------------------------------ navigation */
 
@@ -805,7 +741,6 @@
     state.classId = null;
     Array.prototype.forEach.call(document.querySelectorAll(".sa-panel"), function (panel) { panel.hidden = true; });
     setView(true);
-    setPlateOpen(true);
     renderChrome();
     buildTree();
     if (options.returning && !reducedMotion.matches) {
@@ -929,7 +864,7 @@
 
   function scrollToContent(node) {
     var behavior = reducedMotion.matches ? "auto" : "smooth";
-    if (wideQuery.matches && node.getBoundingClientRect().top >= 0 && node.getBoundingClientRect().top < window.innerHeight - 80) return;
+    if (node.getBoundingClientRect().top >= 0 && node.getBoundingClientRect().top < window.innerHeight - 80) return;
     node.scrollIntoView({ behavior: behavior, block: "start" });
   }
 
@@ -1844,7 +1779,6 @@
     var school = state.profile.school_name || "";
     $("bar-school").textContent = school;
     $("bar-school").hidden = !school;
-    setPlateOpen(true);
     var first = parseHash();
     show(first ? first.branch : null, first ? first.classId : null, {});
     await Promise.all([loadTeacherRequests(), loadExternalHosts(), loadTeachers(), loadDashboard(), loadServiceState()]);
@@ -1933,7 +1867,6 @@
     $("logout-button").addEventListener("click", handleLogout);
     $("toast-close").addEventListener("click", closeToast);
     $("menu-button").addEventListener("click", toggleMenu);
-    $("plate-toggle").addEventListener("click", function () { setPlateOpen(!state.plateOpen); });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && $("menu-button").getAttribute("aria-expanded") === "true") {
         closeMenu();
@@ -1966,10 +1899,7 @@
       else if (!target && state.branch) show(null, null, { returning: true });
     });
     $("back-to-plant").addEventListener("click", goPlant);
-    var onResize = function () {
-      setPlateOpen(state.plateOpen);
-    };
-    if (wideQuery.addEventListener) wideQuery.addEventListener("change", onResize);
+    if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", function () { if (state.profile) buildTree(); });
     var resizeTimer = null;
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);

@@ -330,7 +330,6 @@ body:not(.is-signed-in) .sa-bar { justify-content: space-between; }
 .sa-fig { margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 500; color: var(--sa-faint); }
 .sa-fig .eyebrow { font-size: 13px; font-weight: 500; color: var(--sa-faint); letter-spacing: 0; text-transform: none; }
 .sa-fig-name { font-family: var(--sa-serif); font-style: italic; font-size: 19px; font-weight: 500; color: var(--sa-ink); }
-.sa-plate-toggle { display: none !important; }
 
 .sa-stage {
   position: relative;
@@ -803,46 +802,6 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-main { padding: 24px 24px 32px; }
 }
 
-/* 휴대폰: 도판은 왼쪽 세로 줄기 목록. 태블릿 이상은 큰 도판 그림(첫 화면이 도판만이라 태블릿도 큰 그림이 들어간다). */
-@media (max-width: 767.98px) {
-  .sa-plate {
-    position: static;
-    padding: 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--sa-line);
-    background: radial-gradient(ellipse at 30% 40%, var(--sa-plate-glow) 0%, var(--sa-paper) 60%, var(--sa-plate-edge) 100%);
-  }
-  .sa-plate-head { padding: 2px 8px 2px 20px; background: var(--sa-paper-2); border-bottom: 1px solid var(--sa-line); }
-  .sa-page .sa-plate-toggle {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--sa-muted);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .sa-plate-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
-  .sa-stage { max-width: none; aspect-ratio: auto; margin: 0; padding: 8px 16px 12px 0; }
-  .sa-art { inset: 0 auto auto 0; width: 64px; height: auto; }
-  .sa-tree { position: relative; display: grid; gap: 2px; padding-left: 56px; }
-  .sa-tg { display: grid; gap: 2px; padding-left: 18px; margin-top: 2px; }
-  .sa-node,
-  .sa-node[data-side="l"] { position: static; transform: none; display: flex; width: 100%; }
-  .sa-ti.is-kid > .sa-node { font-size: 15px; }
-  .sa-ti.is-kid .sa-node-text,
-  .sa-ti.is-kid[data-branch="teachers"] .sa-node-text { max-width: none; }
-  .sa-node-note { display: inline; }
-  .sa-plate-root { display: none; }
-  .sa-plate-foot { margin: 0; padding: 0 20px 8px; }
-}
-
 /* 휴대폰: 머리줄은 이름 + 「메뉴」 하나. */
 @media (max-width: 767.98px) {
   .sa-desk, .is-signed-in .sa-desk { padding: 0; }
@@ -942,7 +901,6 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 }
 /* 화면 높이에 맞추되, 가지를 펼치면 잎 이름표(높이 44px)가 겹치지 않을 크기(--sa-stage-min)까지는 키운다. */
 .is-plant .sa-stage { max-width: min(680px, max(var(--sa-stage-min, 360px), calc((100vh - 285px) * 520 / 620))); }
-.sa-page.is-plant .sa-plate-toggle { display: none !important; }
 .sa-crumb.is-plant .sa-crumb-sep { display: none; }
 /* 첫 화면에서는 머리줄도 도판 안에 넣는다: 머리줄 배경과 경계선을 없애고 도판 빛이 창 전체에 퍼지게 */
 .is-plant .sa-window { background: var(--sa-paper) radial-gradient(ellipse at 50% 42%, var(--sa-plate-glow) 0%, var(--sa-paper) 70%); }
@@ -1016,8 +974,10 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .is-signed-in.is-plant .sa-desk { padding: 0; }
   .is-plant .sa-window { min-height: 100vh; }
   .is-plant .sa-foot { padding-bottom: 16px; }
-  .is-plant .sa-stage { max-width: 640px; margin: 0 auto; }
-  .is-plant .sa-plate { padding: 0; }
+  /* 휴대폰도 큰 식물 도판. 키 큰 휴대폰에서는 머리줄과 숫자 줄 사이 가운데에 놓는다. */
+  .is-signed-in.is-plant .sa-body { display: flex; flex-direction: column; }
+  .is-plant .sa-plate { padding: 0; flex: 1 0 auto; align-self: stretch; display: flex; flex-direction: column; }
+  .is-plant .sa-stage { width: 100%; max-width: 640px; margin: auto; }
   .is-signed-in.is-item .sa-main { margin: 12px 8px; border-radius: 12px; }
   .sa-item-bar { margin: -6px 0 14px; }
 }
