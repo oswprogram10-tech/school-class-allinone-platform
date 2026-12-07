@@ -43,6 +43,11 @@
 
   <div class="sa-body" id="sa-body">
 
+    <!-- 항목을 열면 그 항목의 잎(봉오리·열매)이 화면 가득 커져 내용 뒤에 남는다. 장식이다. -->
+    <div class="sa-backdrop" id="item-backdrop" aria-hidden="true" hidden>
+      <svg class="sa-backdrop-art" id="backdrop-art" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
+    </div>
+
     <!-- 도판: 화면 전체의 이동 메뉴. 목록(ul role="tree")이 기준이고 줄기·잎 그림은 뒤에 그리는 장식이다. -->
     <nav class="sa-plate" id="plate" aria-labelledby="plate-title" hidden>
       <div class="sa-plate-head">
@@ -92,6 +97,15 @@
           </div>
         </div>
       </section>
+
+      <!-- 항목 화면 머리: 식물 전체로 돌아가기 + 그림 번호 -->
+      <div class="sa-item-bar" id="item-bar" hidden>
+        <button class="sa-btn sa-plant-back" type="button" id="back-to-plant">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          전체 식물 보기
+        </button>
+        <p class="sa-fig sa-item-fig"><span class="eyebrow" id="item-fig-no">그림 1</span> <span class="sa-fig-name" id="item-fig-name">할 일</span></p>
+      </div>
 
       <div class="sa-panels" id="dashboard" hidden>
         <section class="sa-panel" id="panel-todo" data-branch="todo" aria-labelledby="todo-title" hidden></section>

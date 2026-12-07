@@ -79,7 +79,8 @@
     rejecting: {},
     data: { dashboard: null, requests: null, pendingRequests: null, teachers: null, hosts: null, classDetail: null },
     errors: {},
-    loading: {}
+    loading: {},
+    zooming: false
   };
   var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: true };
   var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
@@ -413,9 +414,13 @@
   }
 
   function activateItem(item) {
+    if (state.zooming) return;
     var branch = item.getAttribute("data-branch");
     var target = item.getAttribute("data-target");
-    navigate(branch, { target: target || null, focusContent: true });
+    var icon = $("plate-art").querySelector('[data-node="' + cssEscape(item.getAttribute("data-node")) + '"]');
+    zoomInto(icon, function () {
+      navigate(branch, { target: target || null, focusContent: true, arriving: true });
+    });
   }
 
   function onTreeKey(event) {
@@ -532,7 +537,7 @@
 
   function iconGroup(type, x, y, rotate, extra) {
     var group = svgEl("g", { transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (rotate || 0) + ")" + (extra || ""),
-      "class": "sa-ic sa-ic-" + type });
+      "class": "sa-ic sa-ic-" + type, "data-icon": type, "data-rotate": String(rotate || 0) });
     (ICON_PARTS[type] || []).forEach(function (part) {
       var attrs = {};
       Object.keys(part[1]).forEach(function (key) { attrs[key] = part[1][key]; });
@@ -593,7 +598,9 @@
       }));
       var count = branch.id === "todo" ? todoCount() : null;
       var icon = branch.icon === "bud" && branch.id === "todo" && count > 0 ? "bud-open" : branch.icon;
-      art.appendChild(iconGroup(icon, tx, ty, branch.icon === "leaf" || branch.icon === "tendril" ? (branch.twig[0] < 0 ? 200 : -20) : 0));
+      var mainIcon = iconGroup(icon, tx, ty, branch.icon === "leaf" || branch.icon === "tendril" ? (branch.twig[0] < 0 ? 200 : -20) : 0);
+      mainIcon.setAttribute("data-node", branch.id);
+      art.appendChild(mainIcon);
       placeNode(item, tx, ty, branch.side, LABEL_GAP[icon]);
       nodes.push(item);
       if (!open) return;
@@ -611,7 +618,9 @@
         var type = branch.kidIcon;
         if (kid.classList.contains("is-muted")) type = "leaf-muted";
         if (branch.kidIcon === "bud") type = kid.querySelector(".sa-count.is-alert") ? "bud-open" : "bud";
-        kidIcons.push(iconGroup(type, kx, ky, type === "bud" || type === "bud-open" ? 0 : (branch.kidSide === "r" ? -25 : 205)));
+        var kidIcon = iconGroup(type, kx, ky, type === "bud" || type === "bud-open" ? 0 : (branch.kidSide === "r" ? -25 : 205));
+        kidIcon.setAttribute("data-node", kid.getAttribute("data-node"));
+        kidIcons.push(kidIcon);
         placeNode(kid, kx, ky, branch.kidSide, LABEL_GAP[type]);
       });
       var twig = svgEl("path", { d: d, "class": "sa-twig sa-kid-twig" });
@@ -678,7 +687,9 @@
       var y = ys[index];
       var count = branch.id === "todo" ? todoCount() : null;
       var icon = branch.id === "todo" && count > 0 ? "bud-open" : branch.icon;
-      art.appendChild(iconGroup(icon, 26, y, icon === "leaf" ? -25 : 0));
+      var mainIcon = iconGroup(icon, 26, y, icon === "leaf" ? -25 : 0);
+      mainIcon.setAttribute("data-node", branch.id);
+      art.appendChild(mainIcon);
       if (item.getAttribute("aria-expanded") !== "true") return;
       var kids = item.querySelectorAll('[role="group"] > [role="treeitem"] > .sa-node');
       var kidYs = Array.prototype.map.call(kids, function (node) { return top + node.offsetTop + node.offsetHeight / 2; });
@@ -690,7 +701,9 @@
         var kid = kids[kidIndex].parentElement;
         var type = branch.kidIcon === "bud" ? (kid.querySelector(".sa-count.is-alert") ? "bud-open" : "bud")
           : (kid.classList.contains("is-muted") ? "leaf-muted" : branch.kidIcon);
-        art.appendChild(iconGroup(type, 46, ky, type.indexOf("leaf") === 0 || type === "round" ? -25 : 0, " scale(0.75)"));
+        var kidIcon = iconGroup(type, 46, ky, type.indexOf("leaf") === 0 || type === "round" ? -25 : 0, " scale(0.75)");
+        kidIcon.setAttribute("data-node", kid.getAttribute("data-node"));
+        art.appendChild(kidIcon);
       });
     });
   }
@@ -706,6 +719,7 @@
   /* ------------------------------------------------------------------ navigation */
 
   function hashFor(branch, classId) {
+    if (!branch) return "";
     return "#" + branch + (classId ? "/" + encodeURIComponent(classId) : "");
   }
 
@@ -722,29 +736,38 @@
     return { branch: branch, classId: classId };
   }
 
-  function defaultBranch() {
-    var count = todoCount();
-    return count && count > 0 ? "todo" : "stats";
-  }
-
   function navigate(branch, options) {
     options = options || {};
     var classId = branch === "classes" ? (options.classId || null) : null;
     var hash = hashFor(branch, classId);
     if (window.location.hash !== hash) {
-      if (options.replace) history.replaceState(null, "", hash);
-      else history.pushState(null, "", hash);
+      var url = hash || window.location.pathname + window.location.search;
+      if (options.replace) history.replaceState(null, "", url);
+      else history.pushState(null, "", url);
     }
     show(branch, classId, options);
   }
 
   function show(branch, classId, options) {
     options = options || {};
+    if (!branch) {
+      showPlant(options);
+      return;
+    }
     var changed = state.branch !== branch || state.classId !== classId;
+    var entering = !state.branch || state.branch !== branch;
     state.branch = branch;
     state.classId = classId;
     if (branchKids(branch).length) state.expanded = branch;
     else if (changed) state.expanded = null;
+    setView(false);
+    if (entering) setBackdrop(branch);
+    if (options.arriving && !reducedMotion.matches) {
+      var main = $("main");
+      main.classList.remove("is-arriving");
+      main.getBoundingClientRect();
+      main.classList.add("is-arriving");
+    }
     if (classId && (!state.data.classDetail || state.data.classDetail.id !== classId)) loadClassDetail(classId);
     Array.prototype.forEach.call(document.querySelectorAll(".sa-panel"), function (panel) {
       panel.hidden = panel.getAttribute("data-branch") !== branch;
@@ -756,13 +779,145 @@
     else if (options.focusContent) focusHeading();
   }
 
+  /* ------------------------------------------------------------------ plant view and zoom */
+
+  /* The first screen holds the plant alone. Opening an item hides it, and the
+   * item's leaf (or bud, fruit) stays enlarged behind the item's content. */
+  function setView(plant) {
+    document.body.classList.toggle("is-plant", plant);
+    document.body.classList.toggle("is-item", !plant);
+    $("plate").hidden = !plant;
+    $("item-bar").hidden = plant;
+    $("item-backdrop").hidden = plant;
+    if (plant) $("main").classList.remove("is-arriving");
+  }
+
+  function showPlant(options) {
+    var from = state.branch;
+    state.branch = null;
+    state.classId = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".sa-panel"), function (panel) { panel.hidden = true; });
+    setView(true);
+    setPlateOpen(true);
+    renderChrome();
+    buildTree();
+    if (options.returning && !reducedMotion.matches) {
+      var plate = $("plate");
+      plate.classList.remove("is-returning");
+      plate.getBoundingClientRect();
+      plate.classList.add("is-returning");
+    }
+    if (options.focusContent || options.returning) {
+      var tree = $("plate-tree");
+      var item = (from && tree.querySelector('[data-node="' + cssEscape(from) + '"]')) || tree.querySelector('[role="treeitem"]');
+      if (item) focusItem(item);
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function goPlant() {
+    if (state.zooming) return;
+    navigate(null, { returning: true });
+  }
+
+  function backdropIcon(branchId) {
+    var branch = branchById(branchId);
+    if (branch.id === "todo") return todoCount() > 0 ? "bud-open" : "bud";
+    return branch.icon;
+  }
+
+  function setBackdrop(branchId) {
+    var art = $("backdrop-art");
+    art.textContent = "";
+    var type = backdropIcon(branchId);
+    var rotate = type === "leaf" ? -18 : (type === "tendril" ? -10 : 0);
+    var outer = svgEl("g", {});
+    outer.appendChild(iconGroup(type, 0, 0, rotate));
+    art.appendChild(outer);
+    $("item-backdrop").setAttribute("data-icon", type);
+    var box = outer.getBBox();
+    if (!box.width) return;
+    /* Crop to the middle of the symbol so its body, not the empty corners, fills the screen. */
+    var cropX = box.width * 0.12;
+    var cropY = box.height * 0.12;
+    art.setAttribute("viewBox", [box.x + cropX, box.y + cropY, box.width - cropX * 2, box.height - cropY * 2].map(function (n) { return n.toFixed(2); }).join(" "));
+  }
+
+  /* The clicked leaf grows from where it sits on the plant until its colour
+   * fills the screen; then the item's content comes in on top of it. */
+  function zoomInto(icon, done) {
+    if (!icon || reducedMotion.matches || typeof document.body.animate !== "function") {
+      done();
+      return;
+    }
+    var from = icon.getBoundingClientRect();
+    if (!from.width || !from.height) {
+      done();
+      return;
+    }
+    state.zooming = true;
+    var ns = "http://www.w3.org/2000/svg";
+    var layer = el("div", { className: "sa-zoom", "aria-hidden": "true" });
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "sa-zoom-art");
+    var outer = svgEl("g", {});
+    var inner = svgEl("g", { transform: "rotate(" + (icon.getAttribute("data-rotate") || 0) + ")", "class": icon.getAttribute("class") || "" });
+    Array.prototype.forEach.call(icon.childNodes, function (child) { inner.appendChild(child.cloneNode(true)); });
+    outer.appendChild(inner);
+    svg.appendChild(outer);
+    var wash = el("div", { className: "sa-zoom-wash" });
+    var shape = icon.querySelector(".sa-leaf-shape, .sa-round-shape, .sa-bud-shape, .sa-fruit-shape, .sa-tendril");
+    var paint = shape ? getComputedStyle(shape) : null;
+    wash.style.background = paint ? (shape.classList.contains("sa-tendril") ? paint.stroke : paint.fill) : "";
+    layer.appendChild(svg);
+    document.body.appendChild(layer);
+    document.body.appendChild(wash);
+    var box = outer.getBBox();
+    svg.setAttribute("viewBox", [box.x, box.y, box.width, box.height].join(" "));
+    layer.style.left = from.left + "px";
+    layer.style.top = from.top + "px";
+    layer.style.width = from.width + "px";
+    layer.style.height = from.height + "px";
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var dx = vw / 2 - (from.left + from.width / 2);
+    var dy = vh / 2 - (from.top + from.height / 2);
+    var peak = Math.hypot(vw, vh) / Math.min(from.width, from.height) * 1.5;
+    var grow = layer.animate([
+      { transform: "translate(0px, 0px) scale(1)" },
+      { transform: "translate(" + dx + "px, " + dy + "px) scale(" + peak + ")" }
+    ], { duration: 560, easing: "cubic-bezier(.55, 0, .7, .2)", fill: "forwards" });
+    wash.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration: 560, easing: "ease-in", fill: "forwards" });
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      try {
+        done();
+      } finally {
+        state.zooming = false;
+        var fade = [{ opacity: 1 }, { opacity: 0 }];
+        layer.animate(fade, { duration: 200, fill: "forwards" });
+        var out = wash.animate(fade, { duration: 420, easing: "ease-out", fill: "forwards" });
+        out.onfinish = function () {
+          layer.remove();
+          wash.remove();
+        };
+        window.setTimeout(function () { layer.remove(); wash.remove(); }, 900);
+      }
+    };
+    grow.onfinish = finish;
+    window.setTimeout(finish, 900);
+  }
+
   function focusHeading() {
     var panel = $("panel-" + state.branch);
     var heading = panel && panel.querySelector("h1");
     if (!heading) return;
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
-    scrollToContent(heading);
+    /* The item view starts at the top of the page, with 「전체 식물 보기」 above the heading. */
+    window.scrollTo(0, 0);
   }
 
   function scrollToContent(node) {
@@ -790,13 +945,31 @@
   }
 
   function renderChrome() {
-    var branch = branchById(state.branch);
     var school = state.profile && state.profile.school_name ? state.profile.school_name : "우리 학교";
-    $("fig-no").textContent = "그림 " + branch.fig;
-    $("fig-name").textContent = branch.name;
-    $("crumb-school").textContent = school;
     var trail = $("crumb-trail");
+    var crumbSchool = $("crumb-school");
     trail.textContent = "";
+    crumbSchool.textContent = "";
+    renderFootCounts();
+    if (!state.branch) {
+      $("fig-no").textContent = "도판";
+      $("fig-name").textContent = school;
+      crumbSchool.appendChild(el("strong", { text: school, "aria-current": "page" }));
+      $("crumb").classList.add("is-plant");
+      $("bar-count").hidden = true;
+      document.title = "학교 학습 현황 | 생각쑥쑥";
+      return;
+    }
+    var branch = branchById(state.branch);
+    $("crumb").classList.remove("is-plant");
+    var home = el("a", { href: window.location.pathname + window.location.search, text: school, title: "전체 식물 보기" });
+    home.addEventListener("click", function (event) {
+      event.preventDefault();
+      goPlant();
+    });
+    crumbSchool.appendChild(home);
+    $("item-fig-no").textContent = "그림 " + branch.fig;
+    $("item-fig-name").textContent = branch.name;
     if (state.classId) {
       trail.appendChild(el("a", { href: "#classes", text: "학급" }));
       trail.appendChild(el("span", { className: "sa-crumb-sep", "aria-hidden": "true", text: "/" }));
@@ -810,7 +983,9 @@
     $("bar-count").textContent = count ? count.spoken : "";
     $("bar-count").hidden = !count;
     document.title = branch.name + " | 학교 학습 현황 | 생각쑥쑥";
+  }
 
+  function renderFootCounts() {
     var parts = [];
     var teachers = teacherRows();
     var classes = classRows();
@@ -1509,7 +1684,11 @@
   }
 
   function refreshView(branches) {
-    if (!state.branch) return;
+    if (!state.branch) {
+      renderChrome();
+      buildTree();
+      return;
+    }
     if (!branches || branches.indexOf(state.branch) !== -1) renderPanel(state.branch);
     renderChrome();
     buildTree();
@@ -1627,6 +1806,10 @@
     $("login-panel").hidden = false;
     $("dashboard").hidden = true;
     $("plate").hidden = true;
+    $("item-bar").hidden = true;
+    $("item-backdrop").hidden = true;
+    document.body.classList.remove("is-plant", "is-item");
+    state.expanded = null;
     $("crumb").hidden = true;
     $("bar-count").hidden = true;
     $("bar-school").hidden = true;
@@ -1656,10 +1839,14 @@
     $("bar-school").hidden = !school;
     setPlateOpen(true);
     var first = parseHash();
-    show(first ? first.branch : "todo", first ? first.classId : null, {});
+    show(first ? first.branch : null, first ? first.classId : null, {});
     await Promise.all([loadTeacherRequests(), loadExternalHosts(), loadTeachers(), loadDashboard(), loadServiceState()]);
     if (!state.profile) return;   /* the session ended while loading: the login view is already shown */
-    if (!first) navigate(defaultBranch(), { replace: true });
+    /* Waiting requests show as open buds on the first screen. */
+    if (!state.branch && state.expanded === null && todoCount() > 0) {
+      state.expanded = "todo";
+      buildTree();
+    }
   }
 
   async function checkSession() {
@@ -1763,12 +1950,15 @@
       if (!state.profile) return;
       var target = parseHash();
       if (target) show(target.branch, target.classId, { focusContent: true });
+      else if (state.branch) show(null, null, { returning: true });
     });
     window.addEventListener("hashchange", function () {
       if (!state.profile) return;
       var target = parseHash();
       if (target && (target.branch !== state.branch || target.classId !== state.classId)) show(target.branch, target.classId, { focusContent: true });
+      else if (!target && state.branch) show(null, null, { returning: true });
     });
+    $("back-to-plant").addEventListener("click", goPlant);
     var onResize = function () {
       setPlateOpen(state.plateOpen);
     };
