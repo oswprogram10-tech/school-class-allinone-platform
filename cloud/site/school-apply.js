@@ -74,6 +74,54 @@
     $("apply-done").hidden = false;
     $("done-email").textContent = email;
     $("done-title").focus();
+    drawTwig();
+  }
+
+  /* Wide screens: a twig from the school plant's stem to the ring on the open card, as on the login screen.
+     Below 1024px the drawing sits above the steps and the card, and no twig is drawn. */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var STEM_POINT = [318.0, 247.7];
+  var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: true };
+
+  function svgEl(name, attrs) {
+    var node = document.createElementNS(SVG_NS, name);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  function drawTwig() {
+    var main = $("main");
+    var svg = $("apply-twig");
+    var plant = $("seed-plant");
+    if (!svg || !plant) return;
+    svg.textContent = "";
+    var card = $("apply-done").hidden ? $("apply-panel") : $("apply-done");
+    var ring = card.querySelector(".sa-apply-ring");
+    var box = main.getBoundingClientRect();
+    var ctm = plant.getScreenCTM && plant.getScreenCTM();
+    if (!wideQuery.matches || !ring || !box.width || !ctm) return;
+    svg.setAttribute("viewBox", "0 0 " + box.width.toFixed(1) + " " + box.height.toFixed(1));
+    var point = plant.ownerSVGElement.createSVGPoint();
+    point.x = STEM_POINT[0];
+    point.y = STEM_POINT[1];
+    point = point.matrixTransform(ctm);
+    var px = point.x - box.left;
+    var py = point.y - box.top;
+    var spot = ring.getBoundingClientRect();
+    var rx = spot.left + spot.width / 2 - box.left;
+    var ry = spot.top + spot.height / 2 - box.top;
+    var twig = svgEl("path", { "class": "sa-twig sa-login-twig-line", d: "M" + px.toFixed(1) + " " + py.toFixed(1) +
+      " C " + (px + (rx - px) * 0.35).toFixed(1) + " " + (py - 60).toFixed(1) + ", " + (rx - (rx - px) * 0.5).toFixed(1) + " " +
+      (ry - 10).toFixed(1) + ", " + rx.toFixed(1) + " " + ry.toFixed(1) });
+    svg.appendChild(twig);
+    var leaf = document.querySelector("#seed-art .sa-ic-leaf");
+    if (leaf && typeof twig.getTotalLength === "function") {
+      var at = twig.getPointAtLength(twig.getTotalLength() * 0.42);
+      var copy = leaf.cloneNode(true);
+      copy.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ") rotate(-40) scale(0.85)");
+      svg.appendChild(copy);
+    }
+    svg.appendChild(svgEl("circle", { cx: rx.toFixed(1), cy: ry.toFixed(1), r: "6.5", "class": "sa-login-ring-dot" }));
   }
 
   async function submit(event) {
@@ -135,5 +183,18 @@
       if (event.target.getAttribute("aria-invalid") === "true") fieldError(event.target, "");
     });
     loadServiceState();
+    drawTwig();
+    var timer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(timer);
+      timer = window.setTimeout(drawTwig, 120);
+    });
+    /* Error lines make the form card longer, and fonts arrive late: keep the twig on its ring. */
+    if (window.ResizeObserver) {
+      var watch = new ResizeObserver(function () { drawTwig(); });
+      watch.observe($("main"));
+      watch.observe($("apply-panel"));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawTwig);
   });
 })();
