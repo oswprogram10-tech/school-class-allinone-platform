@@ -508,7 +508,7 @@
         if (doorReturn) {
           const here = indexList.querySelector('button[aria-current="true"]');
           if (here) here.focus({ preventScroll: true });
-          root.GamesDoor.say('수업 운영, ' + liveText(current, games[current]));
+          root.GamesDoor.say('게임 관제실, ' + liveText(current, games[current]));
           root.GamesDoor.arriving = null;
         }
       } else {

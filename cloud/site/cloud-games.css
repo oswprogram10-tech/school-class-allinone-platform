@@ -189,11 +189,12 @@ body.game-console.hall-on .hall-bar[hidden] { display: none; }
 
 /* 위쪽 막대: 왼쪽 이름, 오른쪽 알약 */
 .game-console .hall-bar { align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px max(20px, calc((100vw - 1360px) / 2)); box-sizing: border-box; }
-.game-console .hall-title { margin: 0; font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .28em; white-space: nowrap; }
+/* Korean labels keep normal letter spacing (user decision 2026-12-07); only digit counters such as '01 / 09' stay widely tracked. */
+.game-console .hall-title { margin: 0; font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: normal; white-space: nowrap; }
 .game-console .hall-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
-body.game-console .hall-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 999px; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-decoration: none; white-space: nowrap; cursor: pointer; }
+body.game-console .hall-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 999px; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: 13px; font-weight: 500; letter-spacing: normal; text-decoration: none; white-space: nowrap; cursor: pointer; }
 body.game-console .hall-pill-class { padding: 0 4px 0 14px; cursor: default; }
-body.game-console .hall-pill-class::before { content: '학급'; margin-right: 8px; font-size: 12px; letter-spacing: .12em; opacity: .8; }
+body.game-console .hall-pill-class::before { content: '학급'; margin-right: 8px; font-size: 12px; letter-spacing: normal; opacity: .8; }
 body.game-console .hall-pill-class select { max-width: 190px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: 13px; }
 body.game-console .hall-pill-class select option { color: var(--hall-black); background: var(--hall-door); }
 body.game-console .hall-pill:is(button, a):hover { background: color-mix(in srgb, currentColor 14%, transparent); }
@@ -240,17 +241,17 @@ body.game-console.hall-corridor {
 .hall-info.is-swap > p:nth-child(n+3) { animation-delay: .06s; }
 .hall-counter { margin-bottom: 10px; font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .32em; font-variant-numeric: tabular-nums; }
 .hall-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 18px; font-size: clamp(34px, 5.6vw, 80px); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; word-break: keep-all; overflow-wrap: anywhere; }
-.hall-meta { display: flex; align-items: center; gap: 10px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 500; letter-spacing: .1em; }
+.hall-meta { display: flex; align-items: center; gap: 10px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 500; letter-spacing: normal; }
 .hall-swatch { flex: none; width: 12px; height: 12px; background: var(--hall-kind-together); }
 .hall-swatch[data-kind="browser"] { background: var(--hall-kind-browser); }
 .hall-swatch[data-kind="content"] { background: var(--hall-kind-content); }
-.hall-room { margin-top: 8px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; }
+.hall-room { margin-top: 8px; font-family: var(--hall-mono); font-size: 12.5px; font-weight: 600; letter-spacing: normal; }
 .hall-room[hidden] { display: none; }
 .hall-room::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; animation: hall-pulse 2.4s ease-in-out infinite; }
 
 /* 오른쪽 목차 줄 */
 .hall-index { position: absolute; right: clamp(10px, 2vw, 28px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; max-width: 26vw; max-height: 74svh; margin: 0; padding: 0; list-style: none; overflow: hidden; }
-body.game-console .hall-index button { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; min-height: 28px; padding: 0 2px 0 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: white; font-family: var(--hall-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; cursor: pointer; }
+body.game-console .hall-index button { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; min-height: 28px; padding: 0 2px 0 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: white; font-family: var(--hall-mono); font-size: 12px; font-weight: 600; letter-spacing: normal; cursor: pointer; }
 body.game-console .hall-index button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .hall-index-line { flex: none; width: 16px; height: 2px; background: currentColor; opacity: .5; transition: width .2s ease, opacity .2s ease; }
 .hall-index button[aria-current="true"] .hall-index-line, .hall-index button:hover .hall-index-line { width: 42px; opacity: 1; }
@@ -260,9 +261,9 @@ body.game-console .hall-index button:focus-visible { outline: 2px solid white; o
 .hall-index-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hall-index button[aria-current="true"] .hall-index-text { position: static; width: auto; height: auto; max-width: 20ch; overflow: hidden; clip: auto; text-overflow: ellipsis; }
 .hall-index-door .hall-index-line { width: 8px; height: 8px; border-radius: 0; background: var(--hall-door); opacity: 1; }
-.hall-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 32px); text-align: center; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--console-muted); transition: opacity .3s ease; }
+.hall-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 32px); text-align: center; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: normal; color: var(--console-muted); transition: opacity .3s ease; }
 .hall-hint.is-gone { opacity: 0; }
-body.game-console .hall-door-btn { position: absolute; left: 50%; bottom: clamp(60px, 12vh, 120px); transform: translateX(-50%); min-height: 48px; padding: 0 26px; border: 1px solid var(--hall-door); border-radius: 999px; background: var(--hall-door); color: var(--hall-black); font-size: 15px; font-weight: 700; letter-spacing: .04em; cursor: pointer; box-shadow: none; }
+body.game-console .hall-door-btn { position: absolute; left: 50%; bottom: clamp(60px, 12vh, 120px); transform: translateX(-50%); min-height: 48px; padding: 0 26px; border: 1px solid var(--hall-door); border-radius: 999px; background: var(--hall-door); color: var(--hall-black); font-size: 15px; font-weight: 700; letter-spacing: normal; cursor: pointer; box-shadow: none; }
 .hall-door-btn[hidden] { display: none; }
 .hall-empty { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 18px; width: min(520px, calc(100% - 32px)); text-align: center; }
 .hall-empty[hidden] { display: none; }
@@ -273,12 +274,12 @@ body.game-console .hall-empty button { min-height: 48px; padding: 0 26px; border
 .hall-panel { position: absolute; top: 76px; right: clamp(12px, 2vw, 28px); bottom: 84px; z-index: 5; display: flex; flex-direction: column; gap: 14px; width: min(400px, calc(100% - 24px)); box-sizing: border-box; padding: 22px; overflow: auto; border: 1px solid color-mix(in srgb, white 34%, var(--hall-black)); background: color-mix(in srgb, var(--hall-black) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: white; animation: hall-panel-in .32s cubic-bezier(.2, .7, .2, 1) .12s both; }
 .hall-panel[hidden] { display: none; }
 .hall-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.hall-panel-kicker { display: flex; align-items: center; gap: 9px; margin: 0; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .12em; }
+.hall-panel-kicker { display: flex; align-items: center; gap: 9px; margin: 0; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: normal; }
 .hall-panel h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; word-break: keep-all; overflow-wrap: anywhere; }
 .hall-panel-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--console-muted); }
 .hall-spec { display: grid; grid-template-columns: max-content 1fr; gap: 0; margin: 0; border-top: 1px solid color-mix(in srgb, white 24%, var(--hall-black)); font-size: 13px; }
 .hall-spec dt, .hall-spec dd { margin: 0; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, white 24%, var(--hall-black)); }
-.hall-spec dt { padding-right: 18px; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--console-muted); }
+.hall-spec dt { padding-right: 18px; font-family: var(--hall-mono); font-size: 11.5px; letter-spacing: normal; color: var(--console-muted); }
 .hall-spec dd { overflow-wrap: anywhere; }
 .hall-panel-actions { display: grid; gap: 10px; margin-top: auto; }
 .hall-panel-actions p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--console-muted); }
@@ -313,12 +314,12 @@ body.game-console.hall-fallback:not(.theme-high-contrast) {
 .hall-fallback :is(.card, .browse-callout, .empty-state, .console-dialog, #console-feedback, .game-cover) { border: 1px solid color-mix(in srgb, var(--console-ink) 42%, transparent); border-radius: 2px; box-shadow: none; }
 .hall-fallback .game-cover { word-break: keep-all; background: color-mix(in srgb, var(--console-ink) 5%, var(--console-base)); }
 .hall-fallback .game-cover::before, .hall-fallback .game-cover::after { display: none; }
-.hall-fallback :is(.section-heading h2, .browse-callout h3) { font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.hall-fallback :is(.section-heading h2, .browse-callout h3) { font-family: var(--hall-mono); font-size: 13px; font-weight: 600; letter-spacing: normal; text-transform: uppercase; }
 .hall-fallback :is(.card h3, .game-title, .game-report-card h3) { font-family: inherit; font-size: 20px; letter-spacing: normal; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }
 .hall-fallback :is(.card p, .game-meta, .section-description) { letter-spacing: normal; }
 .hall-fallback :is(button, .button):not(.hall-pill) { border: 1px solid var(--console-ink); border-radius: 999px; background: transparent; box-shadow: none; letter-spacing: normal; text-transform: none; }
 .hall-fallback :is(button, .button):not(.hall-pill):hover { background: color-mix(in srgb, var(--console-ink) 10%, transparent); }
-.hall-fallback .game-badge { border: 1px solid currentColor; box-shadow: none; letter-spacing: .08em; }
+.hall-fallback .game-badge { border: 1px solid currentColor; box-shadow: none; letter-spacing: normal; }
 .hall-fallback :is(input, select, textarea) { border: 1px solid color-mix(in srgb, var(--console-ink) 55%, transparent); border-radius: 2px; box-shadow: none; }
 .hall-fallback .hall-pill-class select { border: 0; }
 .hall-fallback .game-tile > .game-cover { border-left: 4px solid var(--hall-kind-together); }
@@ -431,7 +432,7 @@ body.game-console .gm-cond [aria-expanded="true"], body.game-console #gm-cond-bt
 .game-console .gm-art { display: block; width: 100%; height: 100%; overflow: hidden; border: 1px solid var(--gm-line); background: color-mix(in srgb, var(--gm-ink) 8%, var(--gm-paper)); box-sizing: border-box; }
 .game-console .gm-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .game-console .gm-tags { position: absolute; right: 6px; top: 6px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: calc(100% - 12px); pointer-events: none; }
-.game-console .gm-tag { padding: 4px 6px; border: 1px solid var(--gm-ink); background: var(--gm-paper); color: var(--gm-ink); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; line-height: 1; word-break: keep-all; }
+.game-console .gm-tag { padding: 4px 6px; border: 1px solid var(--gm-ink); background: var(--gm-paper); color: var(--gm-ink); font-size: 10.5px; font-weight: 600; letter-spacing: normal; line-height: 1; word-break: keep-all; }
 .game-console .gm-tag-mine { background: var(--hall-kind-together); border-color: var(--gm-ink); color: var(--gm-ink); font-weight: 800; }
 .game-console .gm-item[data-kind="browser"] .gm-tag-mine { background: var(--hall-kind-browser); }
 .game-console .gm-item[data-kind="content"] .gm-tag-mine { background: var(--hall-kind-content); }
@@ -490,7 +491,7 @@ body.game-console.gm-light .console-context h1 { margin: 0; font-size: clamp(26p
 body.game-console.gm-light #console-subtitle, body.game-console.gm-light .console-eyebrow { letter-spacing: normal; }
 body.game-console.gm-light #panel-manage > section { margin: 0; padding: 28px 0 10px; border: 0; border-top: 1px solid var(--tg-line); border-radius: 0; background: transparent; box-shadow: none; }
 body.game-console.gm-light #panel-manage > section:first-child { border-top: 0; }
-body.game-console.gm-light #panel-manage > section > h2, body.game-console.gm-light :is(.section-heading h2, .browse-callout h3) { font-size: 13px; font-weight: 700; letter-spacing: .16em; }
+body.game-console.gm-light #panel-manage > section > h2, body.game-console.gm-light :is(.section-heading h2, .browse-callout h3) { font-size: 13px; font-weight: 700; letter-spacing: normal; }
 body.game-console.gm-light .grid > .card, body.game-console.gm-light .card .card, body.game-console.gm-light .gm-list-only .card { padding: 18px; border: 1px solid var(--tg-line); border-radius: 2px; background: transparent; box-shadow: none; }
 body.game-console.gm-light :is(.empty-state, .console-dialog, #console-feedback, .game-cover, .game-badge, pre) { border: 1px solid color-mix(in srgb, var(--console-ink) 42%, transparent); border-radius: 2px; box-shadow: none; }
 body.game-console.gm-light .game-cover { background: color-mix(in srgb, var(--console-ink) 5%, var(--console-base)); }
@@ -522,6 +523,10 @@ body.game-console.gm-light .submission-visibility-select p { color: var(--consol
   .game-console .gm-bar-center #share-search { max-width: none; }
   .game-console .gm-brand-text { display: none; }
   body.game-console .gm-pill { padding: 0 13px; font-size: 13px; }
+  /* The '교사 배움터' pill at the end of the bar is the way back on phones; the round logo would only repeat it and push the bar past 390px. */
+  .game-console .gm-brand { display: none; }
+  body.game-console .gm-bar-right { gap: 6px; }
+  body.game-console .gm-bar .gm-pill { padding: 0 11px; }
   .game-console .gm-foot { grid-template-columns: minmax(0, 1fr) auto; }
   .game-console .gm-foot-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--gm-ink); border-radius: 999px; background: transparent; color: var(--gm-ink); font-size: 13px; box-shadow: none; }
   .game-console .gm-foot :is(.gm-foot-left, .gm-foot-right) { display: none; grid-column: 1 / -1; text-align: left; }

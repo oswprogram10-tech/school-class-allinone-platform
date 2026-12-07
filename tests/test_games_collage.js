@@ -698,7 +698,7 @@ const toCollage = async page => {
   await page.waitForTimeout(300);
 };
 
-browserTest('door: "수업 운영" plays it backwards, ends at the corridor entrance with no entrance replay, the focus on the current game and one reading line', async () => {
+browserTest('door: "게임 관제실" plays it backwards, ends at the corridor entrance with no entrance replay, the focus on the current game and one reading line', async () => {
   await withPage(playwright, doorOn(), async (page, state) => {
     await ready(page);
     await toCollage(page);
@@ -722,7 +722,7 @@ browserTest('door: "수업 운영" plays it backwards, ends at the corridor entr
     assert.equal(await page.evaluate(() => document.getElementById('hall-class-slot').contains(document.getElementById('game-class-select'))), true);
     const focus = await page.evaluate(() => ({ aria: document.activeElement.getAttribute('aria-current'), inIndex: !!document.activeElement.closest('#hall-index') }));
     assert.deepEqual(focus, { aria: 'true', inIndex: true }, 'the focus is on the current game in the list');
-    await page.waitForFunction(() => window.__liveTexts.some(text => /^수업 운영, 1번째, /.test(text)));
+    await page.waitForFunction(() => window.__liveTexts.some(text => /^게임 관제실, 1번째, /.test(text)));
     assert.equal(await page.evaluate(() => window.__liveTexts.filter(text => text).length), 1, 'read once');
     assert.equal(await page.evaluate(() => window.__mounts), 1, 'the same scene came back');
     assert.deepEqual(state.errors, []);
