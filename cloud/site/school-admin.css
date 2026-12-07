@@ -939,6 +939,11 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
 .is-plant .sa-stage { max-width: min(680px, calc((100vh - 210px) * 520 / 620)); }
 .sa-page.is-plant .sa-plate-toggle { display: none !important; }
 .sa-crumb.is-plant .sa-crumb-sep { display: none; }
+/* 첫 화면에서는 머리줄도 도판 안에 넣는다: 머리줄 배경과 경계선을 없애고 도판 빛이 창 전체에 퍼지게 */
+.is-plant .sa-window { background: radial-gradient(ellipse at 50% 42%, var(--sa-plate-glow) 0%, var(--sa-paper) 70%); }
+.is-plant .sa-bar { background: transparent; border-bottom: 0; }
+.sa-page.is-plant .sa-plate,
+.sa-page.is-plant .sa-plate-head { background: transparent; border-bottom: 0; }
 .sa-plate.is-returning { animation: sa-return .45s ease-out both; }
 @keyframes sa-return { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
