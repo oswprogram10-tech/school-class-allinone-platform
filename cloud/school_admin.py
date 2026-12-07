@@ -398,11 +398,12 @@ class SchoolAdminDashboardService:
 
 
 METRIC_DEFINITIONS = {
-    "active_classes": "집계 시점에 active=true이고 학교 ID가 관리자 소속 학교와 같은 학급 수",
-    "active_teachers": "해당 학교의 schoolMemberships.state=active이고 teachers.active=true인 교사 수(중복 제거)",
-    "active_students": "해당 학교 활성 학급의 active classMemberships와 active students 문서가 모두 확인된 학생 수(중복 제거)",
-    "assignments_published": "집계 기간에 created_at이 있고 상태가 published·active·closed인 과제 수. 주별 추세는 과제 게시일 기준 7일 구간",
-    "game_events": "집계 기간 gameActivityLogs에 기록된 활동 이벤트 수(자기보고 기록, 출결·성취 아님)",
+    # 학교 관리자 화면에 그대로 보이는 쉬운 설명(2026-12-07 개편). 집계 기준 자체는 바꾸지 않았다.
+    "active_classes": "지금 운영 중인 우리 학교 학급 수입니다.",
+    "active_teachers": "지금 로그인할 수 있는 우리 학교 선생님 수입니다. 비활성 선생님은 빼고, 같은 분은 한 번만 셉니다.",
+    "active_students": "운영 중인 학급에 등록된 학생 수입니다. 두 학급에 있어도 한 번만 셉니다.",
+    "assignments_published": "이 기간에 게시한 과제 수입니다. 주별 막대는 과제를 게시한 날 기준 7일씩 묶었습니다.",
+    "game_events": "이 기간에 학생이 게임에서 남긴 활동 기록 수입니다. 학생 자기보고 기록이라 출결·성적과 관계없습니다.",
 }
 
 ACTIVITY_DISCLAIMER = ("게임 이용 기록은 학생이 남긴 활동 기록이며 출결·학습 성취·평가 결과로 "
