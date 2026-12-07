@@ -1,3 +1,4 @@
+@import url("vendor/fonts/asta-sans-5.3.1/asta-sans.css");
 /* 학생 화면 공통 '색 타일' 모양 (시작 타일 판과 같은 색·각진 모양).
    - 학생 페이지에만 연결한다: 학생용 essay.html, inquiry.html, video-activity.html, game-entry.html, index.html,
      그리고 학생이 시작 판에서 연 알림 설정·앱 목록(student-page.js가 ?from=student일 때만 붙임).
@@ -45,7 +46,12 @@ body.student-tile:not(.theme-high-contrast) {
   --tg-on-accent: var(--tile-paper);
   word-break: keep-all;
   overflow-wrap: break-word;
+  /* 글꼴: Asta Sans(저장소 안 vendor/fonts, 외부 서버 없음). 받기 전·실패하면 기존 시스템 글꼴 순서로 */
+  --tg-font: "Asta Sans", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-family: var(--tg-font);
 }
+/* 예전 학생 화면(student-legacy.css)과 시작 판(student-metro.css)이 따로 정한 글꼴도 같은 글꼴로 */
+body.student-tile:not(.theme-high-contrast) #workspace { font-family: var(--tg-font); }
 /* 긴 영문·주소는 칸 밖으로 넘치지 않게 */
 body.student-tile:not(.theme-high-contrast) :is(a, code, pre, .answer-text) { overflow-wrap: anywhere; }
 
@@ -337,7 +343,7 @@ body.student-tile:not(.theme-high-contrast) .app-dialog-actions :is(.danger, .bu
 .student-page-band { display: none; }
 body.student-tile:not(.theme-high-contrast) .student-page-band {
   display: block;
-  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-family: var(--tg-font);
   margin: 0 0 24px;
   padding: 10px 0 30px;
   background: var(--tone-bg);
