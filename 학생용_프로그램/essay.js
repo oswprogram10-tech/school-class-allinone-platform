@@ -922,6 +922,8 @@ function renderPrimaryNav(){
   if(role === 'teacher'){
     window.TeacherNavMorph?.attach(nav);
     bindTeacherNavLeave(nav);
+    // Teacher only: the side list of this screen's cards (teacher-sidebar.js); the top menu stays as it is.
+    window.TeacherSidebar?.render({context:navContext});
   }
 }
 // Teacher + morph panel (data-morph, set by teacher-nav-morph.js): the track and the panel are one piece,
@@ -1103,6 +1105,7 @@ function hidePrimaryNav(){
   closePrimaryNav({immediate:true});
   const nav = $('primary-nav');
   if(nav) nav.hidden = true;
+  if(role === 'teacher') window.TeacherSidebar?.hide();
 }
 async function navigateTo(href){
   try {

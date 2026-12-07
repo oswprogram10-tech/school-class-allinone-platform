@@ -890,8 +890,8 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.json": {
-    "mtime": 1796600539.0705254,
-    "seen": 1796603568.4880242,
+    "mtime": 1796605640.902272,
+    "seen": 1796607222.4672236,
     "ast_hash": "177aa48f1bf1cabd57f0acdb66ca46b2",
     "semantic_hash": ""
   },
@@ -39441,15 +39441,15 @@
     "semantic_hash": ""
   },
   "tests/run_browser_35.js": {
-    "mtime": 1796600550.9161434,
-    "seen": 1796603568.5016239,
-    "ast_hash": "e479982fc8410b94edf0f63c29a6b7ee",
+    "mtime": 1796606862.4456778,
+    "seen": 1796607222.7127588,
+    "ast_hash": "483f4648a3050d1474e055395d8d550a",
     "semantic_hash": ""
   },
   "tests/run_curriculum_browser.js": {
-    "mtime": 1796600550.9161434,
-    "seen": 1796603568.5016255,
-    "ast_hash": "ab7d3d193a5b021a74ff2f97d2647dd9",
+    "mtime": 1796606862.4467695,
+    "seen": 1796607222.712762,
+    "ast_hash": "51ae1b39359574b46a7dbcfeef5f5181",
     "semantic_hash": ""
   },
   "tests/run_edge_offline_service_worker.js": {
@@ -39471,9 +39471,9 @@
     "semantic_hash": ""
   },
   "tests/run_foundation_browser.js": {
-    "mtime": 1796600550.9179695,
-    "seen": 1796603568.5016346,
-    "ast_hash": "3bad5c0d4cec84a0619add5ebda3e354",
+    "mtime": 1796606862.4463713,
+    "seen": 1796607222.7128491,
+    "ast_hash": "726021897f571bc6922899ff608c8e65",
     "semantic_hash": ""
   },
   "tests/run_game_execution_browser.js": {
@@ -41421,9 +41421,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.js": {
-    "mtime": 1796600551.0035374,
-    "seen": 1796603568.502782,
-    "ast_hash": "d20516bc669d86501be6466f5d86e353",
+    "mtime": 1796605695.3946764,
+    "seen": 1796607222.7272532,
+    "ast_hash": "22e1ce3048f266db1546513b6b3cbfc9",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.js": {
@@ -42747,8 +42747,8 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.md": {
-    "mtime": 1796600539.0705254,
-    "seen": 1796603568.5032687,
+    "mtime": 1796605640.902272,
+    "seen": 1796607222.7351084,
     "ast_hash": "388baed7f2e24883af365a96771221a8",
     "semantic_hash": ""
   },
@@ -48519,9 +48519,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.html": {
-    "mtime": 1796600550.9732816,
-    "seen": 1796603568.5053787,
-    "ast_hash": "900953dde059060e623902ac987eeb6e",
+    "mtime": 1796604386.5181975,
+    "seen": 1796607222.770435,
+    "ast_hash": "f8d94b5e93914076acdea0a594035830",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.html": {
@@ -124215,9 +124215,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1796600539.3171232,
-    "seen": 1796603568.5037599,
-    "ast_hash": "39738009ee40a1b32801f735e184dad9",
+    "mtime": 1796606895.9694657,
+    "seen": 1796607222.7411993,
+    "ast_hash": "37e10c85a38b182a4fe4fb366cfdd157",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
@@ -124575,8 +124575,8 @@
     "semantic_hash": ""
   },
   "cloud/site/game-sdk/validate.mjs": {
-    "mtime": 1796600539.1355417,
-    "seen": 1796603568.488628,
+    "mtime": 1796605518.244634,
+    "seen": 1796607222.4757671,
     "ast_hash": "a0152ad2fdcea1300425ba101377b618",
     "semantic_hash": ""
   },
@@ -128415,9 +128415,9 @@
     "semantic_hash": ""
   },
   "docs/design/teacher-screen-audit-2026-12-07.md": {
-    "mtime": 1796603442.445603,
-    "seen": 1796603568.5035987,
-    "ast_hash": "c14635395b89800442784ad96218ed1c",
+    "mtime": 1796606467.2823212,
+    "seen": 1796607222.7392404,
+    "ast_hash": "3832b0e54814ae7fde1828b5548868d7",
     "semantic_hash": ""
   },
   "docs/game-modules/tasks/GAME-V15.md": {
@@ -130020,6 +130020,90 @@
     "mtime": 1796602437.6580815,
     "seen": 1796603568.506625,
     "ast_hash": "308fe95b9239b7f825e11ab72ef72738",
+    "semantic_hash": ""
+  },
+  "tests/test_teacher_sidebar.js": {
+    "mtime": 1796606874.9246454,
+    "seen": 1796607222.7194698,
+    "ast_hash": "28ea13d1ceb7166c7e0ecd3d0f2a9f45",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.css": {
+    "mtime": 1796606742.9797392,
+    "seen": 1796607222.7276962,
+    "ast_hash": "a473504b1316cbee9c0d9502acb1042c",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-sidebar.js": {
+    "mtime": 1796606720.0166821,
+    "seen": 1796607222.7276995,
+    "ast_hash": "a90125a9459168697003b063a6ab0ab9",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-card-2026-12-07.md": {
+    "mtime": 1796607172.5771675,
+    "seen": 1796607222.7392437,
+    "ast_hash": "483ee915c709a3256084cd9565130c06",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/flow-grading.webp": {
+    "mtime": 1796607171.9903631,
+    "seen": 1796607222.789736,
+    "ast_hash": "44d6633ff7313ef3ec375ed37586791a",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/laptop-assignments-3.webp": {
+    "mtime": 1796607171.882363,
+    "seen": 1796607222.789739,
+    "ast_hash": "53e58891d3d83caa1186da983d710caf",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/laptop-classes-3.webp": {
+    "mtime": 1796607171.770363,
+    "seen": 1796607222.7897408,
+    "ast_hash": "35f4b1badb0adf7b3a95a1cb15e6c869",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/laptop-classes.webp": {
+    "mtime": 1796607171.662363,
+    "seen": 1796607222.7897432,
+    "ast_hash": "839476cdc7d2e75dd96dec6da62afc40",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/laptop-problem-new.webp": {
+    "mtime": 1796607172.102363,
+    "seen": 1796607222.7897449,
+    "ast_hash": "8823a8e7c31a09771ccaee69e09a0950",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/large-assignments-3.webp": {
+    "mtime": 1796607172.334363,
+    "seen": 1796607222.7897477,
+    "ast_hash": "c5f85cbcca06ab1c01ac59dc6e538475",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/phone-classes-3.webp": {
+    "mtime": 1796607172.5423632,
+    "seen": 1796607222.789749,
+    "ast_hash": "872710ce659013ecae350add7adaaa89",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/phone-classes.webp": {
+    "mtime": 1796607172.5063632,
+    "seen": 1796607222.7897506,
+    "ast_hash": "16dfb1e82e997b34821dcc7d9917a850",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/tablet-assignments.webp": {
+    "mtime": 1796607172.402363,
+    "seen": 1796607222.7897522,
+    "ast_hash": "54cae03269d5e180b3eef06a69cc820b",
+    "semantic_hash": ""
+  },
+  "docs/design/teacher-sidebar-2026-12-07/tablet-classes-3.webp": {
+    "mtime": 1796607172.474363,
+    "seen": 1796607222.7897546,
+    "ast_hash": "bacbef111c46f11fcdb733cb37dcd07e",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

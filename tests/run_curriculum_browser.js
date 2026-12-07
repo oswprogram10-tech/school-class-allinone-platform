@@ -19,7 +19,8 @@ async function main(){
   browser=await chromium.launch(require('./browser_launch_options'));
   // Use supported reduced motion and disable the optional 3D background for teacher functional checks.
   const teacher=await browser.newContext({reducedMotion:'reduce'}),student=await browser.newContext();
-  await teacher.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
+  // These flows cross many cards of one screen; they run with the card menu's '전체 보기' (all cards shown).
+  await teacher.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');localStorage.setItem('thinkgrow-teacher-cards','all');},base);
   const page=await login(teacher,fixture.teacher,'teacher');await page.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
   await page.getByText('입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.',{exact:true}).waitFor();
   await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('heading',{name:'교육과정 자료',exact:true}).waitFor();assert.equal(await page.getByRole('heading',{name:'성취기준 검색',exact:true}).count(),0,'empty state hides the search card');await page.getByRole('button',{name:'예시 파일 받기',exact:true}).waitFor();

@@ -107,7 +107,8 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     // Turn the optional 3D background off for this teacher, as the foundation and curriculum runners do. On a slow
     // runner its WebGL frames take longer than about 200 ms, and Chromium then drops keyboard scrolling (Home) for
     // good. The first-run teacher further down (setupContext) still loads the dashboard with the background on.
-    await teacherContext.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
+    // These flows cross many cards of one screen; they run with the card menu's '전체 보기' (all cards shown).
+    await teacherContext.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');localStorage.setItem('thinkgrow-teacher-cards','all');},base);
     const teacher=await teacherContext.newPage();observe(teacher);await login(teacher,fixture.teacher,'teacher');
     await teacher.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
     await teacher.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
@@ -323,7 +324,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await comparison.getByText('경험에서 근거를 찾은 최초 답안',{exact:true}).waitFor();await comparison.getByText('근거를 보완한 수정 답안',{exact:true}).waitFor();await student.page.screenshot({path:path.join(out,'student-answer-comparison.png'),fullPage:true});
     report.stages.push('P1 whole-assignment no-regrade permission, preserved versions and comparison without automatic republication');
     // New-account first-run flow, private preferences, and honest target assessment.
-    const setupContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'}),setupPage=await setupContext.newPage();observe(setupPage);
+    const setupContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'});await setupContext.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-teacher-cards','all');},base);const setupPage=await setupContext.newPage();observe(setupPage);
     await setupPage.goto(base+'/교사용_프로그램/essay.html');await setupPage.getByText('교사 계정 만들기',{exact:true}).click();
     for(const [name,value] of Object.entries({name:'가상 설정 교사',login:'first-run-teacher',password:'synthetic-first-run-password'}))await setupPage.locator('#register-form input[name='+name+']').fill(value);
     await setupPage.locator('#register-form').getByRole('button',{name:'계정 만들기',exact:true}).click();await setupPage.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
