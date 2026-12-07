@@ -89,7 +89,7 @@ test('only top-level cards are split, and the page is left alone when nothing ch
   // A card this menu hid still counts when the cards are read again.
   assert.match(js, /!!h\.closest\('\.' \+ OFF\)/);
   // No class churn when the cards are the same (a timer redraw inside a card).
-  assert.match(js, /if \(sameCards\(next, blocks\) && body\(\)\.classList\.contains\('tsb-ready'\)\) return;/);
+  assert.match(js, /if \(sameCards\(next, blocks\) && body\(\)\.classList\.contains\('tsb-ready'\)\) \{ paintCounts\(\); return; \}/);
   // A card that just appeared on the same screen (an editor) is shown.
   assert.match(js, /if \(fresh >= 0\) show\(fresh, \{ scroll: true \}\);/);
   // The same card stays chosen when the screen redraws; '전체 보기' is kept in this browser.
@@ -142,4 +142,29 @@ test('an action whose result lands in another card shows that card', () => {
       assert.ok(/card\(|section\(|gCard\(/.test(source) && read(rel === 'cloud/site/cloud-learning-ui.js' && title === '문제은행' ? '학생용_프로그램/essay-problem.js' : rel === 'cloud/site/cloud-learning-ui.js' && title === '과제·제출 현황' ? '학생용_프로그램/essay.js' : rel).includes("'" + title + "'"), 'card title exists: ' + title);
     }
   }
+});
+
+test('rows end with a count and the wide panel folds to its icons (glisse Sidebar)', () => {
+  // The count comes from the heading's badge ('8명') or, for a few list cards, from their items; none when empty.
+  assert.match(js, /\[\/\^과제·제출 현황\$\/, ':scope > \.card', '개'\]/);
+  assert.match(js, /\[\/\^보호자 연결 요청\$\/, '\.guardian-share-link', '건'\]/);
+  assert.match(js, /return n \? \{ shown: String\(n\), said: n \+ rule\[2\] \} : null;/);
+  // Counts follow the page even when its cards stay the same (a new notice, a new problem).
+  assert.match(js, /\{ paintCounts\(\); return; \}/);
+  // Every row has an icon; two rows of one list never share one (the folded panel shows only icons).
+  assert.match(js, /if \(used\.has\(icon\)\) icon = '';/);
+  assert.match(js, /box\.classList\.add\('tsb-icon-letter'\)/);
+  // The fold button says what it does and is kept in this browser.
+  assert.match(js, /const RAIL_STORE = 'thinkgrow-teacher-card-rail';/);
+  assert.match(js, /foldButton\.setAttribute\('aria-expanded', String\(!on\)\);/);
+  assert.match(js, /on \? '카드 목록 펼치기' : '카드 목록 접기'/);
+  // Folded: a narrow column, the names hidden only from sight (screen readers still read them), the page wider.
+  assert.match(css, /body\[data-role="teacher"\]\.tsb-rail \{ --tsb-w: 68px; \}/);
+  assert.match(css, /\.tsb-rail \.tsb-label \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\);/);
+  // Narrow screens keep the chip row: no icons, no fold button, the count stays.
+  const narrow = css.slice(css.indexOf('@media (max-width: 1099.98px)'));
+  assert.match(narrow, /\.tsb-icon \{ display: none; \}/);
+  assert.match(css, /body\[data-role="teacher"\]\.teacher-app-view\.tsb-ready \.tsb-fold \{ display: none; \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\n  body\[data-role="teacher"\]\.teacher-app-view\.tsb-ready :is\(\.tsb, main\) \{ transition: none !important; \}/);
+  assert.match(css, /theme-high-contrast\.teacher-app-view\.tsb-ready :is\(\.tsb-count, \.tsb-icon-letter\)/);
 });

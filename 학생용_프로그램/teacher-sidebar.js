@@ -24,6 +24,14 @@
  * - Wide screens (1100px and up): a frosted glass panel at the left of the page.
  *   Narrower screens: the same list as a row of chips above the page.
  *
+ * Count and fold (glisse Sidebar: a count at the end of a row, a column that folds to its icons):
+ * - A card's row ends with its count: the badge in its heading ('8명'), or for a few list cards (assignments,
+ *   problems, lessons, notices, guardian requests) how many items they list. Nothing when there is none.
+ * - Each row has a small line icon picked from the card's title (학생, 새 …, 목록, 설정, 보호자 …); a title that
+ *   matches none gets its first letter. Wide screens only: the fold button narrows the panel to these icons, the
+ *   page widens, and the choice is kept in this browser. The names stay in the buttons for screen readers and show
+ *   as a tip on hover.
+ *
  * Teacher only: essay.js calls render() from renderPrimaryNav when role is teacher.
  * CSS: teacher-sidebar.css, loaded only by the teacher page. It shows only on
  * body.teacher-app-view (every screen but '오늘') with body.tsb-ready.
@@ -32,6 +40,8 @@
   const MAX_SECTIONS = 14;
   const OFF = 'tsb-off';
   const STORE = 'thinkgrow-teacher-cards';
+  const RAIL_STORE = 'thinkgrow-teacher-card-rail';
+  let foldButton = null;
   let aside = null, list = null, titleNode = null, groupNode = null;
   let context = { group: '', label: '' };
   let blocks = [];               // [{card, heading, full, text}]
@@ -54,6 +64,130 @@
     const own = Array.from(h.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
     return own || (h.textContent || '').replace(/\s+/g, ' ').trim();
   }
+  // Line icons (24px grid, drawn for this menu). The first title pattern that matches picks the icon.
+  const ICONS = {
+    plus: 'M12 5v14M5 12h14',
+    person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.9-3.6 3.8-5.5 7.5-5.5s6.6 1.9 7.5 5.5',
+    people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.7-3.3 3.1-5 6.5-5s5.8 1.7 6.5 5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 15.3c1.9.6 3.1 2.2 3.5 4.7',
+    list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+    gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+    search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20',
+    share: 'M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v7h14v-7',
+    spark: 'M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9-4.9-1.9 4.9-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+    bell: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5h4',
+    calendar: 'M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4',
+    shield: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',
+    chat: 'M4 5h16v11H9l-5 4z',
+    chart: 'M5 20V11M10.5 20V5M16 20v-6M3 20.5h18',
+    star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z',
+    play: 'M5 5h14v14H5zM10 9.5v5l4.5-2.5z',
+    seat: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    game: 'M7 8h10a4 4 0 0 1 0 8l-1.5-1.5h-7L7 16a4 4 0 0 1 0-8zM8.5 10.5v3M7 12h3M15.5 11h.01M17 13h.01',
+    target: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01',
+    book: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',
+    archive: 'M3.5 5h17v4h-17zM5 9v10h14V9M10 13h4',
+    lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+    fold: 'M4 4h16v16H4zM9.5 4v16M16 9.5 13.5 12l2.5 2.5',
+  };
+  const ICON_RULES = [
+    [/게임/, 'game'],
+    [/AI|튜터/, 'spark'],
+    [/보충|맞춤/, 'target'],
+    [/가져오기|내보내기|공유|이관/, 'share'],
+    [/백업|보관/, 'archive'],
+    [/로그인|QR|접속/, 'lock'],
+    [/근거|허용|보안|개인정보|인증|계정|삭제/, 'shield'],
+    [/^새 |만들기|작성|등록|배포|배정|추가/, 'plus'],
+    [/보호자|모둠|협의|지원 담당/, 'people'],
+    [/학생|명단|명부|동의/, 'person'],
+    [/알림|메시지|통신/, 'bell'],
+    [/검색|찾기|증거/, 'search'],
+    [/답변|답안|피드백|댓글|규칙/, 'chat'],
+    [/분석|성취|점수|평가|진단/, 'chart'],
+    [/포인트|보상|상점|교환/, 'star'],
+    [/영상|집중|활동|룰렛|투표/, 'play'],
+    [/좌석|자리|배치/, 'seat'],
+    [/날짜|달력|일정|시간|출결/, 'calendar'],
+    [/설정|관리|정리/, 'gear'],
+    [/목록|현황|기록|요약|문제|문항/, 'list'],
+    [/수업|단원|차시|교육과정/, 'book'],
+    [/학년|학급/, 'people'],
+  ];
+  function iconName(title) {
+    const rule = ICON_RULES.find(([pattern]) => pattern.test(title));
+    return rule ? rule[1] : '';
+  }
+  function iconFor(title, name = iconName(title)) {
+    const box = make('span', 'tsb-icon');
+    box.setAttribute('aria-hidden', 'true');
+    const path = name && ICONS[name];
+    if (!path || typeof document.createElementNS !== 'function') {
+      // No icon fits: the title's first letter, as a monogram.
+      box.classList.add('tsb-icon-letter');
+      box.textContent = Array.from(title.replace(/^[^0-9A-Za-z가-힣]+/, ''))[0] || '·';
+      return box;
+    }
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('focusable', 'false');
+    const line = document.createElementNS(ns, 'path');
+    line.setAttribute('d', path);
+    svg.append(line);
+    box.append(svg);
+    return box;
+  }
+  // Cards whose count is the number of things listed in them (checked against the screens' own markup).
+  const LISTS = [
+    [/^과제·제출 현황$/, ':scope > .card', '개'],
+    [/^문제은행$/, '.problem-row-main', '문항'],
+    [/^내 수업$/, ':scope > .card', '개'],
+    [/^게시된 알림장 목록$/, ':scope > .card', '개'],
+    [/^보호자 연결 요청$/, '.guardian-share-link', '건'],
+  ];
+  // The card's count: the badge in its heading ('8명'), or for the cards above how many items they list.
+  // { shown: '8', said: '8명' }; nothing for a card without one or an empty list.
+  function countOf(entry) {
+    const badge = Array.from(entry.heading.children).map(c => (c.textContent || '').replace(/\s+/g, ' ').trim())
+      .find(text => /^\d[\d,]*\s*[가-힣]{0,2}$/.test(text));
+    if (badge) return { shown: badge.match(/^[\d,]+/)[0], said: badge.replace(/\s+/g, '') };
+    const rule = LISTS.find(([title]) => title.test(entry.full));
+    if (!rule) return null;
+    let n = 0;
+    try { n = entry.card.querySelectorAll(rule[1]).length; } catch (e) { return null; }
+    return n ? { shown: String(n), said: n + rule[2] } : null;
+  }
+  function paintCount(link, entry) {
+    const count = countOf(entry);
+    const node = link.querySelector('.tsb-count');
+    const said = count ? count.said : '';
+    if (link.dataset.count === said) return;
+    link.dataset.count = said;
+    if (!count) { if (node) node.remove(); link.title = entry.full; return; }
+    const pill = node || make('span', 'tsb-count');
+    pill.textContent = count.shown;
+    pill.setAttribute('aria-label', count.said);
+    if (!node) link.append(pill);
+    link.title = entry.full + ' · ' + count.said;
+  }
+  function paintCounts() {
+    if (!list) return;
+    list.querySelectorAll('.tsb-sub-link:not(.tsb-all)').forEach((link, i) => { if (blocks[i]) paintCount(link, blocks[i]); });
+  }
+
+  // Wide screens: the panel folds to its icons. Kept in this browser.
+  function readRail() { try { return localStorage.getItem(RAIL_STORE) === '1'; } catch (e) { return false; } }
+  function writeRail(on) { try { if (on) localStorage.setItem(RAIL_STORE, '1'); else localStorage.removeItem(RAIL_STORE); } catch (e) { /* this visit only */ } }
+  function setRail(on) {
+    body().classList.toggle('tsb-rail', on);
+    if (!foldButton) return;
+    const label = on ? '카드 목록 펼치기' : '카드 목록 접기';
+    foldButton.setAttribute('aria-expanded', String(!on));
+    foldButton.setAttribute('aria-label', label);
+    foldButton.title = label;
+  }
+
   function visible(h) {
     if (h.closest('dialog, .page-context, .workspace-toolbar, [hidden]')) return false;
     // A card this menu hid still counts.
@@ -148,7 +282,7 @@
       const next = body().classList.contains('teacher-app-view') ? collect() : [];
       if (next.length < 2) { release(); return; }
       // Nothing changed about the cards (a status line, a redraw inside a card): leave the page alone.
-      if (sameCards(next, blocks) && body().classList.contains('tsb-ready')) return;
+      if (sameCards(next, blocks) && body().classList.contains('tsb-ready')) { paintCounts(); return; }
       // A card that was not there a moment ago on this screen (an editor just opened) is shown.
       const before = lastScreen === context.label ? lastTitles : [];
       const fresh = before.length ? next.findIndex(entry => !before.includes(entry.full)) : -1;
@@ -158,11 +292,18 @@
       lastTitles = next.map(entry => entry.full);
       measureBar();
       list.replaceChildren();
+      // Folded, only the icons are left, so two rows never share one: the second gets its first letter.
+      const used = new Set();
       blocks.forEach((entry, index) => {
         const li = make('li');
-        const link = make('button', 'tsb-sub-link', entry.text);
+        const link = make('button', 'tsb-sub-link');
         link.type = 'button';
-        if (entry.full !== entry.text) link.title = entry.full;
+        let icon = iconName(entry.full);
+        if (used.has(icon)) icon = '';
+        if (icon) used.add(icon);
+        link.append(iconFor(entry.full, icon), make('span', 'tsb-label', entry.text));
+        link.title = entry.full;
+        paintCount(link, entry);
         link.addEventListener('click', () => {
           show(index, { scroll: true });
           // A folded card (foldCard: section > details) opens when the teacher picks it.
@@ -173,8 +314,9 @@
         list.append(li);
       });
       const allRow = make('li', 'tsb-all-row');
-      const all = make('button', 'tsb-sub-link tsb-all', '전체 보기');
+      const all = make('button', 'tsb-sub-link tsb-all');
       all.type = 'button';
+      all.append(iconFor('전체 보기', 'all'), make('span', 'tsb-label', '전체 보기'));
       all.title = '이 화면의 카드를 모두 이어서 보기';
       all.addEventListener('click', () => show(-1, { scroll: true }));
       allRow.append(all);
@@ -224,7 +366,14 @@
     groupNode = make('span', 'tsb-group-name');
     titleNode = make('p', 'tsb-current');
     list = make('ul', 'tsb-sub');
-    aside.append(groupNode, titleNode, list);
+    list.id = 'teacher-sidebar-list';
+    foldButton = make('button', 'tsb-fold');
+    foldButton.type = 'button';
+    foldButton.setAttribute('aria-controls', list.id);
+    foldButton.append(iconFor('', 'fold'));
+    foldButton.addEventListener('click', () => { const on = !body().classList.contains('tsb-rail'); writeRail(on); setRail(on); });
+    aside.append(foldButton, groupNode, titleNode, list);
+    setRail(readRail());
     const main = document.querySelector('main');
     if (main && main.parentNode) main.parentNode.insertBefore(aside, main);
     else body().append(aside);
