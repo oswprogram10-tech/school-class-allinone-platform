@@ -194,11 +194,13 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('35 browser reloads restored server-confirmed answers');
 
     const first=clients[0];await first.context.setOffline(true);
-    // Going offline shows a non-blocking band for students; a failed save still opens a modal notice.
+    // Going offline, and a save that fails for lack of network, show a non-blocking band for students instead of a modal.
     await first.page.locator('#notice.student-band').getByText('인터넷 연결이 끊겼어요',{exact:false}).waitFor();
     await first.page.locator('textarea.answer').fill('통신 끊김 후 입력 보존');
     await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();
-    await first.page.getByText(/^저장 실패:/).waitFor();await acknowledgeNotice(first.page,'');
+    await first.page.getByText(/^저장 실패:/).waitFor();
+    await first.page.locator('#notice.student-band').getByText('인터넷에 연결되지 않아',{exact:false}).waitFor();
+    assert.equal(await first.page.evaluate(()=>Boolean(document.getElementById('app-notice-dialog')?.open)),false);
     assert.equal(await first.page.locator('textarea.answer').inputValue(),'통신 끊김 후 입력 보존');
     await first.context.setOffline(false);await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
     report.stages.push('offline error preserves input and recovers using real browser network offline mode');
