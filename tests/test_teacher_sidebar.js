@@ -92,6 +92,14 @@ test('only top-level cards are split, and the page is left alone when nothing ch
   assert.match(js, /if \(sameCards\(next, blocks\) && body\(\)\.classList\.contains\('tsb-ready'\)\) \{ paintCounts\(\); return; \}/);
   // A card that just appeared on the same screen (an editor) is shown.
   assert.match(js, /if \(fresh >= 0 && !readAll\(\)\) show\(fresh, \{ scroll: true \}\);/);
+  // Only after the teacher pressed something in the page since the screen was listed: a card the server fills in a
+  // moment after the screen loads only joins the list (the backup card on 처음 설정).
+  assert.match(js, /if \(lastScreen !== context\.label\) screenAt = now\(\);/);
+  assert.match(js, /const acted = actedAt > screenAt && now\(\) - actedAt < ACT_MS;/);
+  assert.match(js, /const fresh = before\.length && acted \? next\.findIndex/);
+  assert.match(js, /event\.target\.closest\('#workspace'\)\) actedAt = now\(\);/);
+  // Cards are sorted out in the mutation callback, before the browser draws them (no flash of a hidden card).
+  assert.match(js, /paint\(\);\n\s+schedule\(\);\n\s+\}\);/);
   // ...but not with '전체 보기' on: that would hide the other cards and turn '전체 보기' off (run_browser_35 regression).
   assert.match(js, /else if \(fresh >= 0 && !readAll\(\)\) show\(fresh, \{ scroll: true \}\);\n\s+else if \(readAll\(\)\) show\(-1\);/);
   // The same card stays chosen when the screen redraws; '전체 보기' is kept in this browser.

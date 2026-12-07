@@ -19,8 +19,12 @@
  *   as a form's parts, stay with their card and its buttons.
  * - The choice is kept per screen while the page is open. When the screen redraws its
  *   cards (a save, a class change, a timer) the card with the same title stays chosen.
- * - A card that appears on the same screen (an editor the teacher just opened) is shown; with '전체 보기' on,
- *   every card already is, and '전체 보기' stays on.
+ * - A card that appears on the same screen after the teacher pressed something in the page (an editor they just
+ *   opened) is shown; with '전체 보기' on, every card already is, and '전체 보기' stays on. A card that arrives
+ *   on its own while the screen loads (a box filled from the server a moment later) only joins the list, so it
+ *   does not take the screen away from the card the teacher was reading.
+ * - The cards are sorted out as soon as the page adds them, before the browser draws, so a card the menu
+ *   hides is never seen for a moment first.
  * - When nothing about the cards changed, the page is left alone (no flicker).
  * - Wide screens (1100px and up): a frosted glass panel at the left of the page.
  *   Narrower screens: the same list as a row of chips above the page.
@@ -50,6 +54,9 @@
   let lastScreen = null, lastTitles = [];
   let wanted = '', wantedTimer = 0;               // a card an action asked for; it wins over a fresh card once
   let watcher = null, watchTimer = 0, painting = false;
+  let actedAt = 0, screenAt = 0;                  // the teacher's last press in the page; this screen's first listing
+  const now = () => (window.performance && performance.now ? performance.now() : Date.now());
+  const ACT_MS = 10000;
 
   function make(tag, className, text) {
     const node = document.createElement(tag);
@@ -286,7 +293,9 @@
       if (sameCards(next, blocks) && body().classList.contains('tsb-ready')) { paintCounts(); return; }
       // A card that was not there a moment ago on this screen (an editor just opened) is shown.
       const before = lastScreen === context.label ? lastTitles : [];
-      const fresh = before.length ? next.findIndex(entry => !before.includes(entry.full)) : -1;
+      if (lastScreen !== context.label) screenAt = now();
+      const acted = actedAt > screenAt && now() - actedAt < ACT_MS;
+      const fresh = before.length && acted ? next.findIndex(entry => !before.includes(entry.full)) : -1;
       blocks.forEach(entry => { if (!next.some(n => n.card === entry.card)) entry.card.classList.remove(OFF); });
       blocks = next;
       lastScreen = context.label;
@@ -354,10 +363,19 @@
       if (painting) return;
       // A <details> opened by code inside a hidden card: show that card.
       records.forEach(r => { if (r.attributeName === 'open' && r.target.open) reveal(r.target); });
+      // Now, before the browser draws the new cards; once more when the page has finished redrawing.
+      paint();
       schedule();
     });
     // Class changes are not watched: this menu makes its own; real page changes add or remove nodes.
     watcher.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+    // A press in the page (a button, Enter or Space) is what may open an editor card.
+    const acting = event => {
+      if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      if (event.target && event.target.closest && event.target.closest('#workspace')) actedAt = now();
+    };
+    document.addEventListener('pointerdown', acting, true);
+    document.addEventListener('keydown', acting, true);
   }
 
   function ensureShell() {
