@@ -51,8 +51,8 @@
     box.replaceChildren();
     if (!activities.length) {
       const empty = document.createElement('p');
-      empty.className = 'muted';
-      empty.textContent = '배정된 영상 활동이 없습니다. 선생님이 활동을 만들면 여기에 표시됩니다.';
+      empty.className = 'muted student-empty';
+      empty.textContent = '아직 선생님이 낸 영상 활동이 없어요. 활동이 생기면 여기에 보여요.';
       box.append(empty);
       return;
     }
@@ -100,6 +100,7 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = '영상 열기 (' + clock(first) + '부터)';
+        link.className = 'button video-open-link';
         videoRow.append(link);
         const hint = document.createElement('span');
         hint.textContent = ' · 질문마다 위치를 다시 열 수 있습니다.';

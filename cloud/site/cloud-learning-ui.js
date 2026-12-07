@@ -1308,9 +1308,16 @@ const CloudLearningUI = (() => {
     },true));
     return load().catch(error => { empty(profile,error.message); });
   };
+  // Student answer screen only. A class without peer-sharing consent answers 403 PEER_CONSENT_REQUIRED:
+  // that is a teacher setting, so the student sees a plain "not used here" line instead of the raw error.
+  const peerQuiet=error => error && (error.code==='PEER_CONSENT_REQUIRED' || error.status===403);
+  const peerSection=(box,title,quiet,draw) => section(box,title,async target => {
+    try { await draw(target); }
+    catch (error) { if(!peerQuiet(error)) throw error; empty(target,quiet); }
+  });
   renderPeerReviewCard=async function(parent,assignmentId) {
     const box=card(parent,'동료 피드백');
-    await section(box,'내가 작성할 도움말',async target => {
+    await peerSection(box,'내가 작성할 도움말','이 과제에서는 친구 글에 도움말을 쓰지 않아요.',async target => {
       const task=await api(query('peer-review-task',{assignment_id:assignmentId}));
       if(!task.has_task) { empty(target,task.message||'배정된 동료 피드백이 없습니다.'); return; }
       target.append(el('p','내 별칭: '+task.reviewer_alias));
@@ -1322,8 +1329,8 @@ const CloudLearningUI = (() => {
         await api('peer-review-submit',{pair_id:task.pair_id,praise_text:praise.value.trim(),feedback_text:feedback.value.trim()}); notice('검토를 요청했습니다. 선생님 승인 후 친구에게 공개됩니다.');
       }));
     });
-    await section(box,'친구에게 받은 도움말',async target => {
-      const reviews=await api(query('peer-reviews-received',{assignment_id:assignmentId})); if(!reviews.length) empty(target,'공개된 도움말이 없습니다.');
+    await peerSection(box,'친구에게 받은 도움말','이 과제에서는 친구 도움말을 주고받지 않아요.',async target => {
+      const reviews=await api(query('peer-reviews-received',{assignment_id:assignmentId})); if(!reviews.length) empty(target,'아직 받은 도움말이 없어요.');
       reviews.forEach(review => {
         const row=card(target,review.reviewer_alias||'동료'); if(review.is_exemplary) row.append(el('p','선생님 추천 도움말'));
         add(row,el('p',review.praise_text||''),el('p',review.feedback_text),button('부적절한 말 신고하기',async () => {

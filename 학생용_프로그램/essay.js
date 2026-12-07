@@ -523,14 +523,24 @@ const METRO_ICONS = {
   home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   apps:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   back:'M15 5l-7 7 7 7',
-  gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'
+  gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1',
+  heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  seat:'M7 4h10v8H7zM5 12h14v3H5zM7 15v5M17 15v5',
+  star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+  image:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
+  target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11h.01',
+  stairs:'M4 20h5v-5h5v-5h5V5M4 20V5',
+  map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'
 };
 const METRO_TILES = {
   'student-home':['wide','task','green'], 'student-courses':['medium','book','teal'], calendar:['medium','cal','blue'],
   './':['small','home','slate'], 'inquiry.html':['wide','search','purple'], 'u:inquiry':['wide','search','purple'], inquiry:['wide','search','purple'], 'video-activity.html':['medium','video','magenta'],
   'game-entry.html':['medium','game','orange'], portfolio:['wide-short','sprout','olive'], tasks:['medium','bell','red'],
   privacy:['small','shield','slate'], '/notifications.html':['small','bell','teal'], picture:['small','lock','indigo'],
-  settings:['small','text','slate'], 'ai-tutoring':['medium','chat','indigo'], 'student-settings':['medium','gear','slate']
+  settings:['small','text','slate'], 'ai-tutoring':['medium','chat','indigo'], 'student-settings':['medium','gear','slate'],
+  'wellbeing-checkin':['small','heart','red'], seating:['small','seat','blue'], points:['small','star','orange'],
+  'adaptive-diagnostics':['small','stairs','teal'], 'interactive-materials':['small','map','purple'],
+  'class-showcase':['small','image','magenta'], 'class-focus':['small','target','green'], '/apps.html':['small','apps','slate']
 };
 const METRO_FALLBACK_COLORS = ['teal','blue','indigo','purple','magenta','orange','olive','slate'];
 let metroStack = [];
@@ -659,7 +669,13 @@ async function metroClose(go){
 function metroActivate(item, group){
   if(item.view) return render(item.view);
   if(item.utility) return openUtilityPanel(item.utility, group.label, item.label);
-  if(item.href) return navigateTo(item.href);
+  if(item.href) return navigateTo(studentPageHref(item.href));
+}
+// 알림 설정·앱 목록은 교사·보호자도 쓰는 공용 페이지다. 학생이 열 때만 표시를 붙여
+// student-page.js가 학생용 타일 모양과 '뒤로' 버튼을 그 페이지에 입힌다.
+function studentPageHref(href){
+  if(role !== 'student' || !['/notifications.html','/apps.html'].includes(href)) return href;
+  return href + '?from=student';
 }
 function metroPendingAssignments(){
   return (Array.isArray(assignments) ? assignments : []).filter(a =>
@@ -702,6 +718,7 @@ function metroTile(item, group, index){
   tile.title = item.label;
   tile.onclick = () => {
     if(tile.dataset.busy === 'true') return;
+    if(tile.dataset.tone) studentTone(tile.dataset.tone);
     tile.dataset.busy = 'true';
     const go = () => metroActivate(item, group), back = () => render('student-start');
     // 시작 타일 판(student-launch.js)이면 누른 타일이 먼저 화면 전체로 커지고, 그 색을 돌아올 때 쓴다.
@@ -743,22 +760,28 @@ const LAUNCH_ORDER = ['student-home','calendar','student-courses','video-activit
 function studentBoardMode(){
   return role === 'student' && !document.body?.classList?.contains?.('theme-high-contrast');
 }
+// '설정' 칸에는 앱·계정 설정만 둔다. 나머지 활동은 시작 화면 아래 '더 많은 활동' 타일로 나온다.
+const LAUNCH_SETTINGS = ['settings','/notifications.html','picture','privacy'];
 function launchMenus(){
   const all = [];
   studentNavGroups().forEach(group => (group.items || []).forEach(item => all.push({item, group})));
   const keyOf = entry => entry.item.view || entry.item.utility || entry.item.href || entry.item.label;
+  const isSetting = entry => LAUNCH_SETTINGS.includes(keyOf(entry));
   const main = [];
   LAUNCH_ORDER.forEach(key => { const entry = all.find(x => keyOf(x) === key); if(entry) main.push(entry); });
-  const rest = all.filter(entry => !main.includes(entry));
-  while(main.length < 8 && rest.length) main.push(rest.shift());
-  return {main, rest};
+  const more = all.filter(entry => !main.includes(entry) && !isSetting(entry));
+  // 예전 화면(./)은 맨 뒤로
+  more.sort((a, b) => (keyOf(a) === './') - (keyOf(b) === './'));
+  while(main.length < 8 && more.length) main.push(more.shift());
+  const rest = LAUNCH_SETTINGS.map(key => all.find(x => keyOf(x) === key)).filter(Boolean);
+  return {main, rest, more};
 }
 function studentBoard(root){
-  const {main, rest} = launchMenus();
+  const {main, rest, more} = launchMenus();
   const board = el('div', null, {className:'launch-board' + (rest.length ? ' has-hub' : '')});
   board.setAttribute('role', 'group');
   board.setAttribute('aria-label', '시작 메뉴');
-  const place = (tile, index) => { tile.className += ' launch-tile launch-t' + (index + 1); board.append(tile); };
+  const place = (tile, index) => { tile.className += ' launch-tile launch-t' + (index + 1); tile.dataset.tone = 't' + (index + 1); board.append(tile); };
   main.forEach((entry, index) => place(metroTile(entry.item, entry.group, index), index));
   if(rest.length){
     const hub = {view:'student-settings', label:'설정', description:rest.map(entry => entry.item.label).join(', ')};
@@ -766,28 +789,58 @@ function studentBoard(root){
   }
   const center = el('button', null, {type:'button', className:'launch-center'});
   center.setAttribute('aria-label', '내 메뉴');
+  center.title = '내 메뉴: 이름 · 화면 밝기 · 로그아웃';
   center.setAttribute('aria-expanded', 'false');
   board.append(center);
+  if(more.length){
+    board.className += ' has-more';
+    const section = el('section', null, {className:'launch-more'});
+    section.setAttribute('aria-labelledby', 'launch-more-title');
+    section.append(el('h2', '더 많은 활동', {className:'launch-more-title', id:'launch-more-title'}));
+    const grid = el('div', null, {className:'launch-more-grid'});
+    more.forEach((entry, index) => {
+      const tile = metroTile(entry.item, entry.group, index);
+      tile.className += ' launch-more-tile launch-x' + (index % 8 + 1);
+      tile.dataset.tone = 'x' + (index % 8 + 1);
+      grid.append(tile);
+    });
+    section.append(grid);
+    const cue = el('button', '더 많은 활동', {type:'button', className:'launch-more-cue'});
+    cue.setAttribute('aria-label', '더 많은 활동 보기 (' + more.length + '개)');
+    cue.onclick = () => { try { section.scrollIntoView({block:'start', behavior: metroMotion() ? 'smooth' : 'auto'}); } catch {} section.querySelector('button')?.focus?.({preventScroll:true}); };
+    board.append(cue, section);
+  }
   root.append(board);
   if(typeof StudentLaunch !== 'undefined' && StudentLaunch.board) StudentLaunch.board(board);
 }
 // '설정' 칸: 시작 판에 자리가 없는 메뉴(개인정보·알림·그림 비밀번호·화면 맞춤·기존 화면)를 모아 보여 준다.
 function studentSettings(root){
-  setNavContext('내 기록·설정', '설정');
+  setNavContext('시작', '설정');
   const context = el('div', null, {className:'page-context student-context'});
-  context.append(el('span', '내 기록·설정'), el('span', '/', {className:'context-separator'}), el('strong', '설정'));
+  context.append(el('span', '시작'), el('span', '/', {className:'context-separator'}), el('strong', '설정'));
   root.append(context);
   const list = el('div', null, {className:'launch-settings'});
   launchMenus().rest.forEach(({item, group}) => {
     const row = el('button', null, {type:'button', className:'launch-setting'});
     row.append(el('strong', item.label), el('span', item.description || ''));
-    row.onclick = () => Promise.resolve(metroActivate(item, group)).catch(showError);
+    row.onclick = () => { studentTone('t9'); return Promise.resolve(metroActivate(item, group)).catch(showError); };
     list.append(row);
   });
   root.append(list);
 }
+// 안쪽 화면의 색: 들어온 타일의 색을 머리 띠에 그대로 쓴다(student-tile.css의 --tone-*).
+// 타일을 거치지 않고 열린 화면은 화면 이름으로 정한다.
+const STUDENT_VIEW_TONES = {'student-home':'t1', calendar:'t2', 'student-courses':'t3', 'student-settings':'t9'};
+function studentTone(tone){
+  if(role !== 'student' || typeof document === 'undefined' || !document.body) return;
+  if(!tone) return;
+  document.body.dataset.studentTone = tone;
+  // 따로 열리는 학생 페이지(student-page.js)도 같은 색 띠를 쓰도록 이 탭에만 기억한다.
+  try { sessionStorage.setItem('thinkgrow-student-tone', tone); } catch {}
+}
 function studentMetroDecorate(){
   if(role !== 'student') return;
+  if(STUDENT_VIEW_TONES[currentView]) studentTone(STUDENT_VIEW_TONES[currentView]);
   const root = $('workspace');
   const context = root && typeof root.querySelector === 'function' ? root.querySelector('.page-context') : null;
   if(!context || context.dataset.metroStart === 'true' || context.querySelector('.metro-back')) return;
@@ -1382,9 +1435,18 @@ async function refreshOfflineCourses(){
 }
 function offlineConnectionNotice(){
   if(typeof navigator==='undefined'||navigator.onLine!==false)return;
+  // 학생 화면: 연결이 끊긴 것은 막는 대화상자 대신 화면 위쪽 띠로 알린다(확인을 누르지 않아도 계속 쓸 수 있게).
+  if(role==='student'){studentBandNotice('인터넷 연결이 끊겼어요. 저장한 수업 보기와 답안 쓰기는 계속할 수 있어요. 제출은 연결된 뒤에 해 주세요.','offline');return;}
   notice('오프라인 상태입니다. 저장한 수업 열람과 답안 초안 작성만 할 수 있습니다.',true);
 }
+function studentBandNotice(message,kind){
+  const box=$('notice');
+  if(!box)return;
+  box.textContent=message;
+  box.className='student-band is-'+kind;
+}
 window.addEventListener('online',()=>{
+  if(role==='student'&&$('notice')?.classList?.contains('is-offline'))notice('');
   Promise.resolve().then(reconnectOffline).then(reconnected=>{
     if(reconnected)return;
     return Promise.resolve().then(syncOfflineDrafts).then(()=>refreshOfflineCourses());
@@ -1965,7 +2027,7 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   }
   finishLoginView({animate:animateLogin,focus:focusAfter});
 }
-async function startOffline(resumed){
+async function startOffline(resumed,cause){
   user=resumed.user; offlineSession=true; classes=[];problems=[];assignments=[];
   if(role!=='student'){await EssayOffline.forgetDevice();offlineSession=false;throw new Error('오프라인 수업은 학생 화면에서만 열 수 있습니다.');}
   $('logout').hidden=false; $('identity').textContent=(user.name||'오프라인 학생')+' · 오프라인';
@@ -1973,7 +2035,12 @@ async function startOffline(resumed){
   currentView='student-courses';
   await render();
   finishLoginView({animate:false,focus:true});
-  notice('오프라인 모드입니다. 저장한 수업 열람과 답안 초안 작성만 할 수 있습니다. 서버 저장·제출은 연결 후 다시 시도해 주세요.');
+  if(studentServerTrouble(cause))studentBandNotice('서버에 잠시 연결할 수 없어 이 기기에 저장한 수업으로 열었어요. 인터넷 문제는 아니에요. 답안은 기기에 저장되고, 제출은 잠시 뒤 다시 해 주세요.','server');
+  else studentBandNotice('인터넷 연결이 끊겨 이 기기에 저장한 수업으로 열었어요. 답안은 기기에 저장되고, 제출은 연결된 뒤에 해 주세요.','offline');
+}
+// 서버가 답을 했지만 오류였던 경우(5xx) — 인터넷이 끊긴 것과 구분한다.
+function studentServerTrouble(error){
+  return !!error&&Number(error.status)>=500&&!(typeof navigator!=='undefined'&&navigator.onLine===false);
 }
 let reconnectingOffline=null;
 async function reconnectOffline(){
@@ -3450,14 +3517,15 @@ api('session').then(async r=>{user=r;if(r?.role==='teacher'&&typeof TeacherMeado
   if(role==='student'&&typeof EssayOffline!=='undefined'&&e.status!==401){
     try{
       const resumed=await EssayOffline.resumeOffline();
-      if(resumed){await startOffline(resumed);return;}
+      if(resumed){await startOffline(resumed,e);return;}
     }catch(offlineError){
       if(!offlineError.noticeShown)showError(offlineError);
       showLoginView({animate:true});
       return;
     }
   }
-  if(e.status!==401)showError(e);
+  if(role==='student'&&studentServerTrouble(e))showError(new Error('서버에 잠시 연결할 수 없어요. 인터넷은 연결되어 있어요. 잠시 뒤 화면을 새로 열어 주세요.'));
+  else if(e.status!==401)showError(e);
   showLoginView({animate:true});
 });
 

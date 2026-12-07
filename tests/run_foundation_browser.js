@@ -72,7 +72,7 @@ async function main(){
   await unprepared.close();unprepared=null;report.checks.push('unprepared/no-script authentication forms cannot submit credentials through a URL');
   let page=await restartStudent(fixture);await answer(page,assignment);
   await page.waitForFunction(()=>EssayOffline.ready());await student.setOffline(true);
-  await acknowledgeNotice(page,'오프라인 상태입니다.');
+  await page.locator('#notice.student-band').getByText('인터넷 연결이 끊겼어요',{exact:false}).waitFor();
   const original='오프라인에서 작성한 합성 답안입니다. 물이 증발합니다.';
   await page.locator('textarea.answer').fill(original);assert.equal(await page.locator('textarea.answer').inputValue(),original);
   await waitForAsync(page,id=>EssayOffline.list(id).then(rows=>rows.some(r=>r.body.includes('오프라인에서'))),assignment);

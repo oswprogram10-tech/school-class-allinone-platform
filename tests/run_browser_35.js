@@ -194,8 +194,8 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('35 browser reloads restored server-confirmed answers');
 
     const first=clients[0];await first.context.setOffline(true);
-    // Going offline and a failed save each open a modal notice; acknowledge them like a real student.
-    await acknowledgeNotice(first.page,'오프라인 상태입니다');
+    // Going offline shows a non-blocking band for students; a failed save still opens a modal notice.
+    await first.page.locator('#notice.student-band').getByText('인터넷 연결이 끊겼어요',{exact:false}).waitFor();
     await first.page.locator('textarea.answer').fill('통신 끊김 후 입력 보존');
     await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();
     await first.page.getByText(/^저장 실패:/).waitFor();await acknowledgeNotice(first.page,'');

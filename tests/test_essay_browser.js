@@ -270,7 +270,7 @@ test('FR14 an offline submit attempt keeps the draft and allows manual submissio
   assert.equal(answer.value,'오프라인에서 쓴 답안');
   assert.equal(answer.disabled,false,'the editor must stay usable for later manual submission');
   assert.equal(submit.disabled,false,'the submit button must be usable after reconnection');
-  assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('오프라인에서는 제출할 수 없습니다')));
+  assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('인터넷이 연결되면 제출할 수 있어요')));
   h.context.navigator.onLine=true;
   await submit.onclick();
   assert.equal(requests.length,1);
@@ -1255,7 +1255,7 @@ test('General Tasks & Announcements UI: teacher create/publish -> student comple
   await vm.runInContext("studentTasksView($('workspace'))", h.context);
   const sNodes1 = all(h.elements.workspace);
   assert.ok(sNodes1.some(n => (n.textContent || '').includes('사회과 우리 고장 탐방')));
-  assert.ok(sNodes1.some(n => (n.textContent || '').includes('미완료')));
+  assert.ok(sNodes1.some(n => (n.textContent || '').includes('아직 안 했어요')));
   const completeBtn = sNodes1.find(n => n.tagName === 'BUTTON' && n.textContent.includes('완료했어요'));
   assert.ok(completeBtn, 'found complete button');
   await completeBtn.onclick();
@@ -1283,7 +1283,7 @@ test('General Tasks & Announcements UI: teacher create/publish -> student comple
   h.context.document.body.dataset.role = 'student';
   await vm.runInContext("studentTasksView($('workspace'))", h.context);
   const sNodes2 = all(h.elements.workspace);
-  assert.ok(sNodes2.some(n => (n.textContent || '').includes('다시 확인 필요')));
+  assert.ok(sNodes2.some(n => (n.textContent || '').includes('다시 해 볼까요?')));
   assert.ok(sNodes2.some(n => (n.textContent || '').includes('사진 자료를 보완해 주세요.')));
   const reCompleteBtn = sNodes2.find(n => n.tagName === 'BUTTON' && n.textContent === '다시 완료했어요');
   assert.ok(reCompleteBtn, 'found re-complete button');

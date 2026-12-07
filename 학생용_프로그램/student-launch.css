@@ -23,6 +23,16 @@ body.student-launch:not(.theme-high-contrast) {
 @supports (height: 100dvh) {
   body.student-launch:not(.theme-high-contrast) { --launch-H: 100dvh; }
 }
+/* 어두운 화면: 로그인 판과 시작 판도 함께 어두워진다(단추 글자만 바뀌던 문제). 타일 색은 그대로. */
+html[data-theme="dark"] body.student-launch:not(.theme-high-contrast) {
+  --launch-ink: #f1f4f2;
+  --launch-paper: #121614;
+  --launch-line: #2c3b32;
+}
+html[data-theme="dark"] body.student-launch:not(.theme-high-contrast) #auth #login-form > label > input,
+html[data-theme="dark"] body.student-launch:not(.theme-high-contrast) #auth .login-panel-inner > details[open] { background: #1b211e; }
+html[data-theme="dark"] body.student-launch:not(.theme-high-contrast) #auth :is(.login-help, .login-lead) { opacity: .85; }
+html[data-theme="dark"] body.student-launch:not(.theme-high-contrast) #auth :is(.login-kicker, .login-panel h2) { color: #5fdca5; }
 @media (max-width: 991px) {
   body.student-launch:not(.theme-high-contrast) { --launch-b: 64px; --launch-g: 5px; }
 }
@@ -204,13 +214,14 @@ body.student-launch:not(.theme-high-contrast) #auth #login-form > button {
   margin-top: 4px;
   border: 0;
   border-radius: 0;
-  background: var(--launch-accent);
+  background: var(--launch-accent-deep);
   color: #fff;
   font-size: 16px;
   font-weight: 700;
   box-shadow: none;
 }
-body.student-launch:not(.theme-high-contrast) #auth #login-form > button:hover:not(:disabled) { background: var(--launch-accent-deep); }
+/* 흰 글씨 대비 4.5:1 이상이 되도록 짙은 초록(#14703f, 약 6.2:1) */
+body.student-launch:not(.theme-high-contrast) #auth #login-form > button:hover:not(:disabled) { background: #0f5a32; }
 body.student-launch:not(.theme-high-contrast) #auth .launch-error { color: var(--launch-bad); font-size: 13px; font-weight: 600; }
 body.student-launch:not(.theme-high-contrast) #auth .launch-error:empty { display: none; }
 
@@ -511,7 +522,7 @@ body.student-launch:not(.theme-high-contrast) #workspace .launch-tile .metro-fac
   right: 20px;
   bottom: 16px;
   left: 20px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-align: right;
   white-space: nowrap;
@@ -524,7 +535,7 @@ body.student-launch:not(.theme-high-contrast) #workspace .launch-tile .metro-fac
   body.student-launch:not(.theme-high-contrast) #workspace .launch-tile .metro-count { right: 12px; bottom: 46px; font-size: 56px; }
   /* 좁은 타일에서 "해야 할 과제가 1개 있어요"가 잘리지 않게 두 줄까지 나눠 쓴다 */
   body.student-launch:not(.theme-high-contrast) #workspace .launch-tile .metro-face-big {
-    right: 12px; left: 12px; bottom: 10px; font-size: 11px; line-height: 1.3;
+    right: 12px; left: 12px; bottom: 10px; font-size: 13px; line-height: 1.3;
     white-space: normal; word-break: keep-all;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   }
@@ -625,6 +636,106 @@ body.student-launch:not(.theme-high-contrast) #workspace .launch-tile.is-enlarge
 @media (max-width: 991px) {
   body.student-launch:not(.theme-high-contrast) #workspace .launch-tile.is-enlarged .metro-tile-label { transform: translateY(-50%) scale(2.5); }
 }
+
+/* '더 많은 활동': 첫 판 아래로 이어지는 타일 줄. 판은 첫 화면 높이에서 48px를 내려 안내 띠를 보여 준다. */
+body.student-launch:not(.theme-high-contrast) .launch-board.has-more { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; --launch-cue: 48px; --launch-H: calc(100vh - var(--launch-cue)); }
+@supports (height: 100dvh) {
+  body.student-launch:not(.theme-high-contrast) .launch-board.has-more { --launch-H: calc(100dvh - var(--launch-cue)); }
+}
+body.student-launch:not(.theme-high-contrast) .launch-board.has-more .launch-center,
+body.student-launch:not(.theme-high-contrast) .launch-board.has-more > .launch-frame { top: calc(var(--launch-H) / 2); }
+body.student-launch:not(.theme-high-contrast) .launch-board.has-more .launch-menu { top: calc(var(--launch-H) / 2 - var(--launch-b) / 2 - 10px); }
+body.student-launch:not(.theme-high-contrast) .launch-board.has-more .launch-ghosts { bottom: auto; height: var(--launch-H); }
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-tile.is-enlarged { top: var(--launch-scroll, 0px); height: calc(var(--launch-H) + var(--launch-cue, 0px)); }
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-more-cue {
+  position: absolute;
+  left: 0;
+  top: var(--launch-H);
+  width: 100%;
+  height: var(--launch-cue);
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--launch-paper);
+  color: var(--launch-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-more-cue::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-more-cue:focus-visible { outline: 3px solid var(--launch-ink); outline-offset: -6px; }
+.launch-board.is-entering .launch-more-cue, .launch-board.is-entering .launch-more,
+.launch-board.is-closing .launch-more-cue, .launch-board.is-closing .launch-more { opacity: 0; pointer-events: none; }
+body.student-launch:not(.theme-high-contrast) .launch-board .launch-more {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--launch-H) + var(--launch-cue));
+  padding: 0 var(--launch-g) var(--launch-g);
+  scroll-margin-top: 0;
+}
+body.student-launch:not(.theme-high-contrast) .launch-board .launch-more-title {
+  margin: 0;
+  padding: 18px 10px 14px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--launch-ink);
+  border-top: 2px solid var(--launch-ink);
+}
+.launch-more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--launch-g); }
+@media (max-width: 991px) { .launch-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-more-tile {
+  position: relative;
+  display: block;
+  width: auto;
+  height: clamp(120px, 18vw, 200px);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--launch-bg);
+  color: var(--launch-fg);
+  text-align: left;
+  grid-column: auto;
+  grid-row: auto;
+}
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-more-tile:hover { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--launch-fg) 35%, transparent); }
+body.student-launch:not(.theme-high-contrast) #workspace .launch-board .launch-more-tile:focus-visible { outline: 3px solid var(--launch-ink); outline-offset: -3px; }
+body.student-launch:not(.theme-high-contrast) #workspace .launch-more-tile .metro-tile-label {
+  position: absolute; left: 16px; top: 14px; right: 14px; font-size: clamp(15px, 1.4vw, 19px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; word-break: keep-all;
+}
+body.student-launch:not(.theme-high-contrast) #workspace .launch-more-tile > .metro-tile-icon {
+  position: absolute; left: auto; top: auto; right: 16px; bottom: 14px; width: clamp(32px, 4vw, 56px); height: clamp(32px, 4vw, 56px); transform: none;
+}
+/* 아래 줄 색: 첫 판과 같은 색 묶음을 다른 순서로 */
+.launch-x1 { --launch-bg: #3dd3ee; --launch-fg: #055463; }
+.launch-x2 { --launch-bg: #c8aff0; --launch-fg: #892055; }
+.launch-x3 { --launch-bg: #b4dc19; --launch-fg: #175641; }
+.launch-x4 { --launch-bg: #fad24b; --launch-fg: #1e1919; }
+.launch-x5 { --launch-bg: #892055; --launch-fg: #ffafa5; }
+.launch-x6 { --launch-bg: #ff8c19; --launch-fg: #1e1919; }
+.launch-x7 { --launch-bg: #283750; --launch-fg: #ffffff; }
+.launch-x8 { --launch-bg: #fa551e; --launch-fg: #1e1919; }
+
+/* 가운데 메뉴의 닫기 버튼은 다른 버튼과 구분 */
+body.student-launch .launch-menu button.launch-menu-close { text-align: center; border-color: transparent; background: rgba(255,255,255,.12); }
 
 /* 설정 모음 화면 */
 .launch-settings { display: grid; max-width: 760px; margin: 24px 0; }

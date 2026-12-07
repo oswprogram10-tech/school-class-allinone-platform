@@ -1002,20 +1002,21 @@ async function openAnnouncementReadsModal(announcementId) {
 
 async function studentTasksView(parent) {
   await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();
-  parent.append(button('← 서술형 과제 목록으로',async()=>{await refresh();render();},true));
+  parent.append(button('← 과제 목록으로',async()=>{await refresh();render();},true));
 
   // 1. 내 할 일 (일반 과제)
   const taskBox=card(parent,'내 할 일 (일반 과제)');
   const tasks=await api('general-tasks');
-  if(!tasks.length)empty(taskBox,'배정된 일반 과제가 없습니다.');
-  const stNames={assigned:'미완료',completed:'완료 (선생님 확인 대기)',verified:'확인 완료 ✅',needs_revision:'다시 확인 필요 ⚠️',exempted:'면제됨',cancelled:'취소됨'};
+  if(!tasks.length)empty(taskBox,'선생님이 낸 할 일이 아직 없어요.');
+  const stNames={assigned:'아직 안 했어요',completed:'다 했어요 · 선생님 확인 기다리는 중',verified:'선생님 확인 완료 ✅',needs_revision:'다시 해 볼까요? ⚠️',exempted:'안 해도 돼요',cancelled:'취소됐어요'};
 
   tasks.forEach(t=>{
     const rec=t.record||{};
     const item=card(taskBox,t.title);
-    const badgeColor={assigned:'#64748b',completed:'#2563eb',verified:'#16a34a',needs_revision:'#d97706',exempted:'#9333ea',cancelled:'#dc2626'}[rec.status]||'#64748b';
-    const badge=el('span',' ['+(stNames[rec.status]||statusText(rec.status))+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
-    item.querySelector('h2')?.append(badge);
+    // 상태 표시: 대괄호·파란 글씨 대신 제목 아래 작은 색 칸(student-tile.css)
+    const badge=el('span',stNames[rec.status]||statusText(rec.status),{className:'student-task-badge is-'+(rec.status||'assigned')});
+    const itemTitle=item.querySelector('h2');
+    if(itemTitle&&typeof itemTitle.after==='function')itemTitle.after(badge);else item.append(badge);
 
     if(t.description)add(item,el('p',t.description));
     if(t.due_at)add(item,el('p','마감: '+stamp(t.due_at),{className:'muted'}));
@@ -1043,7 +1044,7 @@ async function studentTasksView(parent) {
   // 2. 우리 반 알림장
   const annBox=card(parent,'우리 반 알림장');
   const anns=await api('announcements');
-  if(!anns.length)empty(annBox,'게시된 알림장이 없습니다.');
+  if(!anns.length)empty(annBox,'아직 올라온 알림장이 없어요.');
 
   anns.forEach(a=>{
     const item=card(annBox,a.title);

@@ -140,7 +140,7 @@ function renderWritingScaffold(parent, problem, assignmentId) {
   if (keywords.length === 0 && !graphic && starters.length === 0) return;
 
   const details = el('details', null, { className: 'scaffold-box' });
-  const summary = el('summary', '💡 글쓰기 도움 받기 (비계 단계)');
+  const summary = el('summary', role === 'student' ? '💡 글쓰기 도움 받기' : '💡 글쓰기 도움 받기 (비계 단계)');
   details.append(summary);
 
   const inner = el('div', null, { style: 'margin-top: 12px;' });
