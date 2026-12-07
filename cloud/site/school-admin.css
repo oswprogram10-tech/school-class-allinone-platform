@@ -799,6 +799,12 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .is-signed-in .sa-body { display: block; }
   .sa-desk { padding: 16px; }
   .is-signed-in .sa-desk { padding-bottom: 88px; }
+  .is-signed-in .sa-main { border-left: 0; }
+  .sa-main { padding: 24px 24px 32px; }
+}
+
+/* 휴대폰: 도판은 왼쪽 세로 줄기 목록. 태블릿 이상은 큰 도판 그림(첫 화면이 도판만이라 태블릿도 큰 그림이 들어간다). */
+@media (max-width: 767.98px) {
   .sa-plate {
     position: static;
     padding: 0;
@@ -833,10 +839,8 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-ti.is-kid .sa-node-text,
   .sa-ti.is-kid[data-branch="teachers"] .sa-node-text { max-width: none; }
   .sa-node-note { display: inline; }
-  .is-signed-in .sa-main { border-left: 0; }
   .sa-plate-root { display: none; }
   .sa-plate-foot { margin: 0; padding: 0 20px 8px; }
-  .sa-main { padding: 24px 24px 32px; }
 }
 
 /* 휴대폰: 머리줄은 이름 + 「메뉴」 하나. */
@@ -936,7 +940,8 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   padding: 20px 28px 12px;
   background: radial-gradient(ellipse at 50% 46%, var(--sa-plate-glow) 0%, var(--sa-paper) 68%);
 }
-.is-plant .sa-stage { max-width: min(680px, calc((100vh - 285px) * 520 / 620)); }
+/* 화면 높이에 맞추되, 가지를 펼치면 잎 이름표(높이 44px)가 겹치지 않을 크기(--sa-stage-min)까지는 키운다. */
+.is-plant .sa-stage { max-width: min(680px, max(var(--sa-stage-min, 360px), calc((100vh - 285px) * 520 / 620))); }
 .sa-page.is-plant .sa-plate-toggle { display: none !important; }
 .sa-crumb.is-plant .sa-crumb-sep { display: none; }
 /* 첫 화면에서는 머리줄도 도판 안에 넣는다: 머리줄 배경과 경계선을 없애고 도판 빛이 창 전체에 퍼지게 */
@@ -1004,8 +1009,6 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .sa-page { --sa-desk-pad: 16px; }
   .is-signed-in.is-plant .sa-desk { padding-bottom: 16px; }
   .is-plant .sa-window { min-height: calc(100vh - 32px); }
-  .is-plant .sa-stage { max-width: 640px; margin: 0 auto; }
-  .is-plant .sa-plate { padding: 0; }
   .is-signed-in.is-item .sa-main { margin: 20px 16px; }
 }
 @media (max-width: 767.98px) {
@@ -1013,6 +1016,8 @@ body:not(.is-signed-in) .sa-main { background: transparent; }
   .is-signed-in.is-plant .sa-desk { padding: 0; }
   .is-plant .sa-window { min-height: 100vh; }
   .is-plant .sa-foot { padding-bottom: 16px; }
+  .is-plant .sa-stage { max-width: 640px; margin: 0 auto; }
+  .is-plant .sa-plate { padding: 0; }
   .is-signed-in.is-item .sa-main { margin: 12px 8px; border-radius: 12px; }
   .sa-item-bar { margin: -6px 0 14px; }
 }

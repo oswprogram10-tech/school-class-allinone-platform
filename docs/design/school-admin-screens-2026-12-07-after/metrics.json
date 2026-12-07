@@ -2,6 +2,13 @@
  "phone": {
   "errors": [
    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
   ],
   "01-login": {
@@ -584,6 +591,13 @@
  "tablet": {
   "errors": [
    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
   ],
   "01-login": {
@@ -659,9 +673,9 @@
    "targetsUnder24": [],
    "overlaps": [],
    "fontSizes": {
-    "15.0": 5,
+    "15.0": 4,
     "17.0": 1,
-    "14.0": 4,
+    "14.0": 6,
     "13.0": 7,
     "19.0": 1,
     "16.0": 5
@@ -800,10 +814,7 @@
    "truncated": [],
    "targetsUnder44": [],
    "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn.is-primary \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\"",
-    "button.sa-btn \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\""
-   ],
+   "overlaps": [],
    "fontSizes": {
     "15.0": 17,
     "17.0": 5,
@@ -1140,6 +1151,13 @@
  "laptop": {
   "errors": [
    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
   ],
   "01-login": {
@@ -1204,7 +1222,7 @@
   },
   "00a-plant-first-screen": {
    "viewport": 1280,
-   "pageHeight": 800,
+   "pageHeight": 933,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1685,6 +1703,13 @@
  },
  "desktop": {
   "errors": [
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
   ],

@@ -65,6 +65,7 @@
   /* How far a label sits from its icon, so leaves pointing at the label do not run under it. */
   var LABEL_GAP = { leaf: 38, "leaf-muted": 38, round: 30, tendril: 28, bud: 16, "bud-open": 16, fruit: 18 };
   var MAX_TEACHER_LEAVES = 4;
+  var KID_LABEL_ROOM = 46;
 
   var state = {
     profile: null,
@@ -82,7 +83,8 @@
     loading: {},
     zooming: false
   };
-  var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: true };
+  /* The big plate drawing from tablet width up; phones get the vertical stem list. */
+  var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 768px)") : { matches: true };
   var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var toastTimer = null;
   var lastDrawnExpanded = null;
@@ -583,6 +585,7 @@
     }
     art.appendChild(svgEl("path", { d: "M420 40 C 440 26, 462 34, 452 50 C 446 58, 436 54, 438 46", "class": "sa-curl" }));
     var nodes = [];
+    var stageMin = 360;
     BRANCHES.forEach(function (branch) {
       var item = tree.querySelector('[data-node="' + branch.id + '"]');
       if (!item) return;
@@ -604,6 +607,8 @@
       placeNode(item, tx, ty, branch.side, LABEL_GAP[icon]);
       nodes.push(item);
       if (!open) return;
+      /* Kid labels are 44px tall and sit step units apart: keep the stage wide enough that they never touch. */
+      stageMin = Math.max(stageMin, Math.ceil(KID_LABEL_ROOM * 520 / (Math.abs(branch.dir[1]) * branch.step)));
       var kids = item.querySelectorAll('[role="group"] > [role="treeitem"]');
       var d = "M" + tx.toFixed(1) + " " + ty.toFixed(1);
       var px = tx;
@@ -641,6 +646,7 @@
         });
       }
     });
+    $("plate-stage").style.setProperty("--sa-stage-min", stageMin + "px");
     var root = $("plate-root");
     root.textContent = state.profile && state.profile.school_name ? state.profile.school_name : "";
   }
@@ -656,6 +662,7 @@
   function drawListPlate(tree) {
     var art = $("plate-art");
     var stage = $("plate-stage");
+    stage.style.removeProperty("--sa-stage-min");
     Array.prototype.forEach.call(tree.querySelectorAll(".sa-node"), function (node) {
       node.style.left = "";
       node.style.top = "";
