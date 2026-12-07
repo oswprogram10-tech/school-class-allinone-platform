@@ -227,9 +227,7 @@
     "a.sa-brand \"생각쑥쑥\" 258x30"
    ],
    "targetsUnder24": [],
-   "overlaps": [
-    "button.sa-btn \"가상교사 남궁다온 선생님 가입 반려\" ⟂ button#toast-close \"닫기\""
-   ],
+   "overlaps": [],
    "fontSizes": {
     "15.0": 17,
     "17.0": 5,
@@ -802,7 +800,10 @@
    "truncated": [],
    "targetsUnder44": [],
    "targetsUnder24": [],
-   "overlaps": [],
+   "overlaps": [
+    "button.sa-btn.is-primary \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\"",
+    "button.sa-btn \"very-long-subdomain-name-for\" ⟂ button#toast-close \"닫기\""
+   ],
    "fontSizes": {
     "15.0": 17,
     "17.0": 5,
@@ -1203,7 +1204,7 @@
   },
   "00a-plant-first-screen": {
    "viewport": 1280,
-   "pageHeight": 929,
+   "pageHeight": 800,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
@@ -1749,7 +1750,7 @@
   },
   "00a-plant-first-screen": {
    "viewport": 1920,
-   "pageHeight": 1150,
+   "pageHeight": 1080,
    "docOverflowX": 0,
    "offViewport": [
     "a.skip-link \"본문으로 건너뛰기\" right=-9843"
