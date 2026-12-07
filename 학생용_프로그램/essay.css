@@ -5816,6 +5816,11 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   --accent: var(--tg-accent-text);
   --glass: rgba(18, 20, 24, .56);
   --glass-line: rgba(229, 229, 229, .2);
+  /* Glass, 2026-12-07 (docs/design/liquid-glass-reference-analysis-2026-12-07.md Q3·Q4; glisse values as reference):
+     a thin rim lit from the top left, a faint reflection at the bottom right, and colour kept under the blur. */
+  --glass-edge: rgba(255, 255, 255, .1);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .26), inset 1px 0 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(255, 255, 255, .06), inset -1px 0 0 rgba(255, 255, 255, .04);
+  --glass-sat: saturate(150%);
   background: #1b2850;
   background-image: none;
   color: var(--tg-text);
@@ -5860,11 +5865,12 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid var(--glass-line);
+  border: 1px solid var(--glass-edge);
   border-radius: 9999px;
   background: rgba(22, 22, 22, .74);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px) var(--glass-sat);
+  -webkit-backdrop-filter: blur(14px) var(--glass-sat);
+  box-shadow: var(--glass-rim);
   pointer-events: none;
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .brand-name { color: #fff; font-weight: 600; letter-spacing: -0.02em; }
@@ -5893,12 +5899,6 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   background: rgba(18, 20, 24, .52);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .06);
 }
-@property --lens-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes nav-lens-spin { to { --lens-angle: 360deg; } }
 body[data-role="teacher"] .nav-lens { display: none; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens {
   display: block;
@@ -5927,12 +5927,12 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   inset: 0;
   padding: 1.2px;
   border-radius: inherit;
-  background: conic-gradient(from var(--lens-angle), rgba(150, 215, 255, .35), rgba(255, 175, 220, .35), rgba(255, 238, 150, .35), rgba(150, 215, 255, .35));
+  /* Light from the top left; a faint reflection at the bottom right. (Was a rainbow that spun all the time.) */
+  background: linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .16) 30%, rgba(255, 255, 255, .05) 60%, rgba(255, 255, 255, .3));
   -webkit-mask: linear-gradient(rgba(0, 0, 0, 1) 0 0) content-box, linear-gradient(rgba(0, 0, 0, 1) 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(rgba(0, 0, 0, 1) 0 0) content-box, linear-gradient(rgba(0, 0, 0, 1) 0 0);
   mask-composite: exclude;
-  animation: nav-lens-spin 6s linear infinite;
   pointer-events: none;
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens::after {
@@ -5944,18 +5944,17 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens::before { animation: none; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens { transition: none; }
 }
 body[data-role="teacher"].theme-high-contrast .nav-lens { display: none; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-group.is-active .nav-trigger::after { display: none; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner {
-  border: 1px solid var(--glass-line);
+  border: 1px solid var(--glass-edge);
   border-radius: 24px;
   background: rgba(22, 22, 22, .94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: none;
+  backdrop-filter: blur(14px) var(--glass-sat);
+  -webkit-backdrop-filter: blur(14px) var(--glass-sat);
+  box-shadow: var(--glass-rim);
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-item { border-radius: 10px; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-item[aria-current="page"] { background: rgba(255, 255, 255, .1); box-shadow: inset 2px 0 0 var(--tg-accent-text); }
@@ -5977,12 +5976,12 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 /* Workspace and panels: dark glass, radii 40 (workspace) / 24 (cards) / 10 (fields) / pill (buttons). */
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) main { max-width: 1180px; padding-top: 20px; }
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace {
-  border: 1px solid var(--glass-line);
+  border: 1px solid var(--glass-edge);
   border-radius: 40px;
   background: rgba(14, 16, 20, .5);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: none;
+  backdrop-filter: blur(16px) var(--glass-sat);
+  -webkit-backdrop-filter: blur(16px) var(--glass-sat);
+  box-shadow: var(--glass-rim);
 }
 body[data-role="teacher"].teacher-app-view.teacher-work-view:not(.theme-high-contrast) #workspace { padding: 20px 20px 88px; }
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace .card,
@@ -6207,6 +6206,8 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6);
   }
 }
+
+
 @media (prefers-reduced-motion: reduce) {
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) button.secondary,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .button.secondary,
@@ -6240,6 +6241,9 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .mkc-btn.primary:not(:disabled):active { transform: none; }
 }
 /* End of TGLASS */
+/* Theme switch on teacher pages: the stars twinkle only while it is pointed at or focused, not all the time
+   (liquid-glass-reference-analysis-2026-12-07.md Q2: no endless animation on school laptops). */
+body[data-role="teacher"] .tg-theme-switch[data-ts-rest="dark"]:not(:hover):not(:focus-visible) .tg-theme-switch-twinkle { animation: none; }
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace input:not([type=checkbox]):not([type=radio]):not([type=range]),
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace select,
 body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace textarea {
@@ -6289,7 +6293,7 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
    The toolkit drawing canvas stays white on purpose. */
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .diff del { background: rgba(255, 138, 125, .18); color: #ffb3a8; }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .diff ins { background: rgba(94, 224, 160, .16); color: #a6f0c9; }
-body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel { background: rgba(18, 20, 24, .94); border-left-color: var(--glass-line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel { background: rgba(18, 20, 24, .94); border-left-color: var(--glass-line); backdrop-filter: blur(16px) var(--glass-sat); -webkit-backdrop-filter: blur(16px) var(--glass-sat); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-section { border-color: var(--glass-line); border-radius: 24px; background: rgba(255, 255, 255, .04); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-notice.error { background: var(--tg-danger-soft); color: var(--tg-danger); }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-timer-display.done { color: var(--tg-danger); }
@@ -6454,8 +6458,8 @@ body.dashboard-view .teacher-hero-row.is-active::before {
   padding: 8px 32px;
   border-bottom: 1px solid var(--dusk-hair);
   background: linear-gradient(180deg, rgba(20, 30, 60, .55), rgba(20, 30, 60, .12));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
 }
 .teacher-hero-clock { color: var(--dusk-bone); font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
 body.dashboard-view .teacher-hero-status {
@@ -6515,8 +6519,9 @@ body.teacher-meadow-on .teacher-hero-demo-desc { color: #e8e8e8; }
   border: 1px solid var(--dusk-hair);
   border-radius: 24px;
   background: rgba(18, 20, 24, .52);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--glass-rim);
   opacity: .35;
   transform: translateY(40px) scale(.97);
   transition: opacity .7s ease, transform .7s ease;
@@ -6646,9 +6651,9 @@ body.dashboard-view #workspace .teacher-hero-more > .setup-callout {
   border: 1px solid var(--dusk-hair);
   border-radius: 24px;
   background: rgba(18, 20, 24, .52);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: none;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--glass-rim);
 }
 body.dashboard-view #workspace .teacher-hero-more > .dashboard-split > section.card { border: 0; border-radius: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.dashboard-view #workspace .teacher-hero-more > .dashboard-split > section.card + section.card { border-left: 1px solid var(--dusk-hair); }
@@ -6710,11 +6715,12 @@ body[data-role="teacher"].dashboard-view #workspace .teacher-hero-more .teacher-
     position: absolute;
     inset: 0;
     z-index: -1;
-    border: 1px solid rgba(229, 229, 229, .22);
+    border: 1px solid rgba(255, 255, 255, .1);
     border-radius: 9999px;
     background: rgba(22, 22, 22, .74);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    box-shadow: var(--glass-rim);
     pointer-events: none;
   }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .brand-name { font-size: 17px; font-weight: 600; }
@@ -6850,8 +6856,8 @@ body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child {
   border: 1px solid rgba(229, 229, 229, .22);
   border-radius: 18px;
   background: rgba(10, 10, 10, .28);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
 }
 body[data-role="teacher"]:not(.theme-high-contrast) .login-feature::before {
   content: "";
@@ -7295,6 +7301,44 @@ input[type=file]{max-width:100%;box-sizing:border-box}
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .logout-button { min-height: 44px; }
 }
 
+/* Q1 (liquid-glass-reference-analysis-2026-12-07.md, after glisse): a teacher who asks the system to reduce
+   transparency or raise contrast gets solid panels, not glass. No blur; the tint becomes an opaque dark of the
+   same hue; with more contrast the panels also get a light outline. The app's own high-contrast theme is separate.
+   It sits after the teacher glass and dock rules of equal specificity; the menu morph panel, defined later, is at the end of the file. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
+  body[data-role="teacher"] .teacher-hero-window,
+  body.dashboard-view #workspace .teacher-hero-more > .dashboard-intro,
+  body.dashboard-view #workspace .teacher-hero-more > section.card,
+  body.dashboard-view #workspace .teacher-hero-more > .dashboard-split,
+  body.dashboard-view #workspace .teacher-hero-more > .setup-callout,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner {
+    background: #15171c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before,
+  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) header.app-header .header-inner::before,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .toolkit-panel {
+    background: #18191d;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  body[data-role="teacher"] .teacher-hero-top { background: #172038; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child { background: #121212; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens { background: rgba(255, 255, 255, .22); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-dropdown-inner,
+  body[data-role="teacher"] .teacher-hero-window,
+  body.dashboard-view #workspace .teacher-hero-more > section.card,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner { border-color: rgba(255, 255, 255, .55); }
+}
+
 /* Morph panel (NAVMORPH, teacher-nav-morph.js): the track grows into the sub menu panel.
    .nav-morph is one glass sheet behind the menu text (z-index -1 inside the isolated .header-inner); the sub menus only carry
    content. It is a child of .header-inner, not of the strip, so the phone strip and its ancestors get no new
@@ -7311,12 +7355,12 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   height: 0;
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid rgba(229, 229, 229, .22);
+  border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 9999px;
   background: rgba(18, 20, 24, .92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--glass-rim), 0 18px 50px rgba(0, 0, 0, .35);
   opacity: 0;
   pointer-events: none;
 }
@@ -7788,4 +7832,13 @@ body.theme-high-contrast .teacher-tabs .teacher-tab:focus-visible { outline: 3px
   body.print-entry.dashboard-view .teacher-hero-panel { display: block; position: static; border: 0; padding: 0; }
   body.print-entry.dashboard-view #workspace .teacher-hero-more > section.card { position: static; max-width: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   body.print-entry.dashboard-view .entry-cards { color-scheme: light; color: CanvasText; }
+}
+
+/* Q1 for the menu morph panel (NAVMORPH above): solid when the system asks for less transparency or more contrast. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-morph {
+    background: #15171c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

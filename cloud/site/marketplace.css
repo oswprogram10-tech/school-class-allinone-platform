@@ -423,6 +423,12 @@ body.market-page .mk-scenelist .mk-rec .mk-pill[disabled] { opacity: .4; }
 
 body.market-page.theme-high-contrast .mk-scene-pill, body.market-page.theme-high-contrast .mk-rank { background: var(--tg-bg); color: var(--tg-text); border: 2px solid var(--tg-text); -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.market-page.theme-high-contrast .mk-scenelist { background: var(--tg-bg); color: var(--tg-text); border: 2px solid var(--tg-text); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Reduce transparency / more contrast (system settings): solid bars and lists, same colours without the see-through. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body.market-page:not(.theme-high-contrast) .mk-topbar { background: var(--tg-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.market-page:not(.theme-high-contrast) .mk-scene-pill { background: black; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.market-page:not(.theme-high-contrast) .mk-scenelist { background: color-mix(in srgb, black 94%, white); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 
 @media (max-width: 1023px) {
   .mk-fallback-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
