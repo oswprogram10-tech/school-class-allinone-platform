@@ -2385,6 +2385,11 @@ function teacherSiteHero(parent){
   top.append(clock, status);
   const picker = document.querySelector?.('#workspace .workspace-toolbar .class-picker');
   if(picker) top.append(picker);
+  // B6 liquid glass: a fading blur under the sticky bar (four layers, shown only after scrolling; essay.css)
+  const fade = el('div', null, {className:'teacher-hero-fade'});
+  fade.setAttribute('aria-hidden', 'true');
+  fade.append(el('i'), el('i'), el('i'), el('i'));
+  top.append(fade);
   const panel = el('div', null, {className:'teacher-hero-panel', id:'teacher-hero-panel'});
   const more = el('div', null, {className:'teacher-hero-more', id:'teacher-hero-more'});
   right.append(ruler, top, panel);
@@ -3021,7 +3026,7 @@ async function assignmentView(parent) {
     if(problems.some(p=>p.id===preset.problemId)){problem.value=preset.problemId;box.scrollIntoView?.({block:'start'});target.focus?.();}
     else notice('고른 문제를 찾지 못했습니다. 목록에서 다시 골라 주세요.');
   }
-  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);globalThis.TeacherSidebar?.choose('과제·제출 현황');await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
+  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);globalThis.TeacherSidebar?.choose('과제·제출 현황');await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');if(!draft)globalThis.TeacherMeadow?.ripple?.();/* B5 liquid glass ripple */}
   add(box,button('배포 임시 저장',()=>deploy(true),true),button('배포 확정',()=>deploy()));
   if(typeof selectedClassPermission==='function'&&!selectedClassPermission('assign')){
     box.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
@@ -3056,7 +3061,7 @@ async function openReport(parent,id,preset='',opts={}) {
     try{for(const s of targets){try{await api('publish',{grading_id:s.grade.id});done+=1;}catch(error){failed.push(s.name);}}}
     finally{bulkRunning=false;bulkPublish.textContent='결과 한꺼번에 공개';}
     await openReport(parent,id,preset);
-    notice(failed.length?done+'명 공개, '+failed.length+'명 실패: '+failed.join(', '):done+'명의 결과를 공개했습니다.');
+    notice(failed.length?done+'명 공개, '+failed.length+'명 실패: '+failed.join(', '):done+'명의 결과를 공개했습니다.');if(done)globalThis.TeacherMeadow?.ripple?.();
   },true);
   bulkBar.append(bulkPublish,el('span','채점 완료(공개 전) 학생의 결과를 차례로 공개합니다.',{className:'muted'}));
   box.append(bulkBar);
@@ -3227,7 +3232,7 @@ async function gradeView(parent,report,student) {
     gradeId=r.grading_id||r.id;dirty=false;
     const [nextClass,nextText]=stampState(confirm?'graded':'grading');
     gradingStamp.className=nextClass;gradingStamp.textContent=nextText;
-    notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');
+    notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');if(confirm)globalThis.TeacherMeadow?.ripple?.();
   }
   beforeNavigate=async()=>{if(dirty)await save(false);};
   const index=report.students.indexOf(student),hasNext=index+1<report.students.length;
@@ -3236,7 +3241,7 @@ async function gradeView(parent,report,student) {
   if(index>0)primaryActions.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
   primaryActions.append(button('채점 완료 저장',()=>save(true),hasNext));
   if(hasNext)primaryActions.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);}));
-  add(secondaryActions,button('채점 임시 저장',()=>save(false),true),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');},true),
+  add(secondaryActions,button('채점 임시 저장',()=>save(false),true),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');globalThis.TeacherMeadow?.ripple?.();},true),
     button('목록으로',()=>openReport(parent,report.assignment.id),true));
   add(gradingActions,primaryActions,secondaryActions);
   rubricPane.append(gradingActions);

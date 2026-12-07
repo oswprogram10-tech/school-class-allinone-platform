@@ -6470,9 +6470,31 @@ body.dashboard-view .teacher-hero-row.is-active::before {
   padding: 8px 32px;
   border-bottom: 1px solid var(--dusk-hair);
   background: linear-gradient(180deg, rgba(20, 30, 60, .55), rgba(20, 30, 60, .12));
+}
+/* The bar's frosted glass sits on ::before, so the bar itself is not a backdrop root and the fading blur under it
+   (B6, .teacher-hero-fade) can see the cards that scroll beneath. */
+.teacher-hero-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   backdrop-filter: blur(var(--glass-blur-thin, 8px)) var(--glass-sat, saturate(150%));
   -webkit-backdrop-filter: blur(var(--glass-blur-thin, 8px)) var(--glass-sat, saturate(150%));
 }
+/* B6 (liquid-glass-reference-analysis-2026-12-07.md, after glisse): under the sticky bar the cards that scroll beneath
+   blur more the nearer they are to it, over 32px, in four masked layers (8/5/3/1px). The layers fade in only once the
+   page has scrolled (scroll-driven; browsers without it never show them), so nothing is blurred at rest. */
+.teacher-hero-fade { position: absolute; left: 0; right: 0; top: 100%; height: 32px; pointer-events: none; }
+.teacher-hero-fade > i { position: absolute; inset: 0; opacity: 0; }
+.teacher-hero-fade > i:nth-child(1) { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%); }
+.teacher-hero-fade > i:nth-child(2) { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 75%); }
+.teacher-hero-fade > i:nth-child(3) { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0) 50%); }
+.teacher-hero-fade > i:nth-child(4) { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 25%); }
+@supports (animation-timeline: scroll()) {
+  .teacher-hero-fade > i { animation: teacher-hero-fade-in linear both; animation-timeline: scroll(nearest block); animation-range: 0 48px; }
+}
+@keyframes teacher-hero-fade-in { to { opacity: 1; } }
 .teacher-hero-clock { color: var(--dusk-bone); font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
 body.dashboard-view .teacher-hero-status {
   display: inline-flex;
@@ -6766,7 +6788,8 @@ body[data-role="teacher"].dashboard-view #workspace .teacher-hero-more .teacher-
   .teacher-hero-left { position: static; height: auto; padding: 28px 16px 8px; }
   .teacher-hero-right { border-left: 0; }
   .teacher-hero-ruler { display: none; }
-  .teacher-hero-top { position: static; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; }
+  .teacher-hero-top { position: relative; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; }
+  .teacher-hero-fade { display: none; } /* the bar does not stick here, so nothing scrolls beneath it */
   .teacher-hero-top .class-picker { margin-left: 0; }
   .teacher-hero-panel { padding: 24px 16px 80px; }
   .teacher-hero-section { min-height: 0; }
@@ -7278,9 +7301,11 @@ body:where([data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast
     backdrop-filter: none;
   }
   body[data-role="teacher"] .teacher-hero-top { background: #172038; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-role="teacher"] .teacher-hero-top::before, body[data-role="teacher"] .teacher-hero-fade { display: none; }
   body[data-role="teacher"]:not(.theme-high-contrast) .login-feature,
   body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child { background: #121212; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-lens { background: rgba(255, 255, 255, .22); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .tg-theme-switch-knob { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   body[data-role="teacher"].teacher-app-view:not(.theme-high-contrast) #workspace,
@@ -7307,10 +7332,12 @@ body[data-role="teacher"][data-glass-tier="low"]:is(.teacher-app-view, .dashboar
 body[data-role="teacher"][data-glass-tier="low"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner :is(.logout-button, .student-qr-button),
 body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .tg-theme-switch-knob,
 body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .teacher-hero-top,
+body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .teacher-hero-top::before,
 body[data-role="teacher"][data-glass-tier="low"]:not(.theme-high-contrast) .meadow-place-toggle {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+body[data-role="teacher"][data-glass-tier="low"] .teacher-hero-fade, body.theme-high-contrast .teacher-hero-fade { display: none; }
 
 /* Z4: shared SVG graphs (colours only through tokens) and the 06 student status card */
 .tg-svg-done { fill: var(--tg-accent); }
@@ -7866,6 +7893,7 @@ body.theme-high-contrast .teacher-tabs .teacher-tab:focus-visible { outline: 3px
   body.print-entry.dashboard-view .teacher-hero-left,
   body.print-entry.dashboard-view .teacher-hero-ruler,
   body.print-entry.dashboard-view .teacher-hero-top,
+  .teacher-hero-fade,
   body.print-entry.dashboard-view .teacher-hero-more > :not(:has(.entry-cards)) { display: none; }
   body.print-entry.dashboard-view .teacher-site-hero,
   body.print-entry.dashboard-view .teacher-hero-right,

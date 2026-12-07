@@ -70,6 +70,8 @@
 - 반환: `{ setWeather(preset, wind), setRunning(on), setReduced(on), dispose(), info() }`. `preset`은 `WEATHER` 키(비: light_rain=1, heavy_rain/thunderstorm=2, 눈: snow=1).
 - `getRects()`는 `[{ x, y, w, h, r }]`(뷰포트 CSS px)를 돌려준다. 프레임마다 부른다.
 
+> 2026-12-07 추가(리퀴드 글래스 B1·B3·B4·B5): 같은 합성 셰이더가 유리판 가장자리 굴절(high만), 방울 속 뒤집힌 풍경과 비·흐린 날의 옅은 김, 안개 날 대시보드 결로와 닦기, 완료 물결을 함께 그립니다. 판·결로·물결이 있으면 방울이 없어도 합성 단계가 돕니다. 자세한 값과 확인은 [리퀴드 글래스 분석 보고서](liquid-glass-reference-analysis-2026-12-07.md)의 "B1~B6 큰 단계".
+
 ### 2. `학생용_프로그램/teacher-meadow.js`
 - 장면을 대시보드 배경으로 내릴 때(`is-background`를 다는 곳) `world.setGlass?.(true)`. 전환(`is-intro`) 중에는 부르지 않는다.
 - 카드 오버레이: 3D 장면(`world`)이 있고 모듈에 `createCardGlass`가 있을 때만 만든다(사진 대체 화면·`off`·고대비에서는 만들지 않음).
