@@ -499,14 +499,14 @@ test('book: wheel over the desk outside the book follows the right page', async 
   });
 });
 
-test('phone: the home page orders the head, stats, latest message, then the to-do card; messages keep head, guide, list', async () => {
+test('phone: the home page orders the head, stats, the to-do card, then the latest message; messages keep head, guide, list', async () => {
   await withPortal(async ({ page }) => {
     await page.waitForFunction(() => document.querySelector('.gp-dock [data-guardian-tab="messages"] .gp-count'));
     await page.locator('.gp-dock [data-guardian-tab="home"]').click();
     await page.waitForFunction(() => location.hash === '#home');
     const tops = (page, selectors) => page.evaluate(list => list.map(selector => document.querySelector(selector).getBoundingClientRect().top), selectors);
-    const order = await tops(page, ['#home-panel .gp-head', '#home-panel .gp-stats', '#home-panel .gp-latest', '#home-panel .gp-home-grid']);
-    assert.deepEqual([...order].sort((a, b) => a - b), order, 'head, stats, latest message, to-do');
+    const order = await tops(page, ['#home-panel .gp-head', '#home-panel .gp-stats', '#home-panel .gp-todo', '#home-panel .gp-latest']);
+    assert.deepEqual([...order].sort((a, b) => a - b), order, 'head, stats, to-do, latest message');
     await page.locator('.gp-dock [data-guardian-tab="messages"]').click();
     await page.waitForFunction(() => location.hash === '#messages');
     const msg = await tops(page, ['#messages-panel .gp-head', '#messages-panel .gp-guide', '#messages-panel .gp-list']);

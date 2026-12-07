@@ -598,7 +598,7 @@ test('notice that needs a reply: read button, pick, cancel, reply; then the alre
     // a notice that was answered earlier
     await openRow(page, 'notices-panel', '학부모 상담 주간');
     expectRecord('notice-panel-replied', await snapshot(page, '#gp-panel'));
-    assert.equal(await page.locator('#gp-panel .notice-reply-state').textContent(), '내 회신: 동의 · ' + await page.evaluate(() => new Date('2026-10-10T04:00:00.000Z').toLocaleString('ko-KR')));
+    assert.equal(await page.locator('#gp-panel .notice-reply-state').textContent(), '내 회신: 동의 · ' + await page.evaluate(() => new Date('2026-10-10T04:00:00.000Z').toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
     assert.equal(await page.locator('#gp-panel legend').textContent(), '회신 바꾸기');
     assert.equal(sent(server, 'notice-read').length, 1, 'a notice that was already read has no read button');
   });
@@ -683,7 +683,7 @@ test('menu moves: a #hash address, the arrows, the dots and the left/right keys 
     await expectAt('#home', '홈');
 
     // the home stat buttons move too
-    await page.locator('#home-panel .gp-stat', { hasText: '회신할 가정통신문' }).click();
+    await page.locator('#home-panel .gp-stat', { hasText: '회신할 통신문' }).click();
     await expectAt('#notices', '가정통신문');
     assert.equal(names(server).length, total, 'no menu move sent a request');
   }, { url: '/guardian.html#messages' });

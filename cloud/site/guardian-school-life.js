@@ -41,6 +41,22 @@ function slLoad(linkId, key) {
     st.error[key] = error.message || '불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
   }).finally(() => { st.loading[key] = false; slRefresh(linkId); });
 }
+// 칸 안 오류 + '다시 시도'
+function slError(linkId, key, message) {
+  const box = node('div', null, 'gp-sl-error');
+  box.append(node('p', message));
+  const again = button('다시 시도', 'secondary');
+  again.dataset.slRetry = key;
+  again.addEventListener('click', () => {
+    const st = slState(linkId);
+    st.error[key] = '';
+    st[key] = null;
+    slLoad(linkId, key);
+    slRefresh(linkId);
+  });
+  box.append(again);
+  return box;
+}
 function slRefresh(linkId) {
   const host = [...document.querySelectorAll('[data-sl-block]')].find(item => item.dataset.slBlock === linkId);
   const child = (home?.links || []).find(link => link.id === linkId);
@@ -73,12 +89,13 @@ function slAttendance(child, st) {
   const [year, mon] = st.month.split('-').map(Number);
   nav.append(prev, node('b', year + '년 ' + mon + '월'), next);
   body.append(nav);
-  if (st.error.attendance) body.append(node('p', st.error.attendance, 'gp-sl-error'));
+  if (st.error.attendance) body.append(slError(child.id, 'attendance', st.error.attendance));
   else if (!st.attendance) body.append(node('p', '불러오는 중입니다.', 'empty-state'));
   else {
     const counts = st.attendance.counts || {};
     const summary = node('p', null, 'gp-sl-counts');
-    summary.append(node('span', '결석 ' + (counts.absent || 0), 'pill o'), node('span', '지각 ' + (counts.late || 0), 'pill fill-y'),
+    // 결석·지각·조퇴는 아래 목록과 같은 형광펜 색(주황·노랑·파랑)으로 칠한다
+    summary.append(node('span', '결석 ' + (counts.absent || 0), 'pill o'), node('span', '지각 ' + (counts.late || 0), 'pill y'),
       node('span', '조퇴 ' + (counts.early_leave || 0), 'pill b'), node('span', '출석 ' + (counts.present || 0) + '일', 'pill mute'));
     body.append(summary);
     const shown = (st.attendance.days || []).filter(item => item.status !== 'present');
@@ -100,7 +117,7 @@ function slAttendance(child, st) {
 
 function slNotes(child, st) {
   const body = node('div', null, 'gp-sl-body');
-  if (st.error.notes) { body.append(node('p', st.error.notes, 'gp-sl-error')); return body; }
+  if (st.error.notes) { body.append(slError(child.id, 'notes', st.error.notes)); return body; }
   if (!st.notes) { body.append(node('p', '불러오는 중입니다.', 'empty-state')); return body; }
   body.append(node('h5', '알림장', 'gp-sl-sub'));
   if (!st.notes.announcements?.length) body.append(node('p', '최근 30일 안에 올라온 알림장이 없어요.', 'empty-state'));
@@ -194,13 +211,13 @@ function slNotice(child, st) {
       say(result.message || '선생님께 알렸습니다. 선생님이 확인하면 상태가 바뀝니다.');
       st.notice = null;
       slLoad(child.id, 'notice');
-    } catch (error) { st.error.send = error.message; say(error.message); }
+    } catch (error) { st.error.send = error.message; say(error.message, {error: true}); }
     finally { st.sending = false; slRefresh(child.id); }
   });
   body.append(form);
 
   body.append(node('h5', '내가 보낸 알림', 'gp-sl-sub'));
-  if (st.error.notice) body.append(node('p', st.error.notice, 'gp-sl-error'));
+  if (st.error.notice) body.append(slError(child.id, 'notice', st.error.notice));
   else if (!st.notice) body.append(node('p', '불러오는 중입니다.', 'empty-state'));
   else if (!st.notice.notices?.length) body.append(node('p', '최근 60일 안에 보낸 알림이 없어요.', 'empty-state'));
   else {
@@ -221,7 +238,7 @@ function slNotice(child, st) {
           try {
             await request('absence-notice-cancel', {id: item.id, revision: item.revision});
             say('알림을 취소했습니다.');
-          } catch (error) { say(error.message); }
+          } catch (error) { say(error.message, {error: true}); }
           st.confirmCancel = null;
           st.notice = null;
           slLoad(child.id, 'notice');
