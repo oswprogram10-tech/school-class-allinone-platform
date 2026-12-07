@@ -1,3 +1,39 @@
+# Claude review — teacher card menu: buttons that lead into a hidden card (2026-12-07)
+
+Wave run with OpenCode 1.19.6 on xingchi `gpt-6.1-sol` (`.mece/tools/oc-cell-runner.mjs`, 5 slots; logs in
+`.mece/runs/TSB-*/`). Every cell wrote only its `REPORT.md`; `git status` after the run showed no other file
+changed by a cell. Run times: A 49 min, B 27, C 12, D 63 (one upstream retry), TEST-ENV 7.
+The first attempt stalled because OpenCode kept its data inside the repo and snapshotted itself; the runner now
+keeps it under the system temp folder.
+
+| Cell | Paths into another top-level card | Not applicable | To check |
+| --- | ---: | ---: | ---: |
+| `TSB-JUMP-A-20261207` (essay.js) | 11 | 10 kinds | 0 |
+| `TSB-JUMP-B-20261207` (12 essay-* files) | 7 | 22 groups | 1 (the sidebar already had reveal(); not a defect) |
+| `TSB-JUMP-C-20261207` (inquiry, learning-ui, showcase) | 4 | 68 | 1 (`marketplace-share=problem` start-up: covered by reveal()) |
+| `TSB-JUMP-D-20261207` (other cloud/site scripts) | 24 | 58 | 0 |
+| `TSB-TESTENV-20261207` | both Python failures = missing setup (vote `npm ci`; Tesseract `kor` + Nanum font), not code defects; matches CI | | |
+
+How each kind was handled (checked against the code; browser-checked where marked ✓):
+
+1. **Focus / scrollIntoView / `#anchor` / opened `<details>` into a hidden card** (A: 익명 비교 화면, settings
+   shortcuts ✓; B: problem edit ✓, video edit, template details; C: share auto-open) — general fix in
+   `teacher-sidebar.js`: `reveal()` wraps `focus()` and `scrollIntoView()`, handles `hashchange`, in-page
+   `#` link clicks and `open` set by code.
+2. **A pressed button whose result lands in another card's list** — the action names that card with
+   `TeacherSidebar.choose(title)` (shown now and after the redraw; wins over a fresh card once; '전체 보기' kept):
+   A: invite accept, class restore, class archive, CSV import, assignment deploy ✓; C: copy into problem bank,
+   reflection / remedial assignment, course create ✓; D: diagnostics path change / editor open / save, attendance
+   load ✓ / apply notice, focus start, guardian weekly share, quest copy / hand-out, new vote.
+3. **Left as is, by choice**: single student registration (the teacher usually registers several in a row; the
+   credentials dialog shows the result), automatic refreshes and polling (D10 diagnostics poll, D18 vote refresh,
+   attendance badges), date change, guardian approve/disconnect, quest share/unshare, wellbeing class change and
+   record saves/deletes (a notice confirms; the teacher stays where they were working).
+4. Also: picking a folded card (`foldCard`, e.g. 새 과제 배포) from the menu now opens it ✓.
+
+Not browser-checked: video activities, lesson-template details, guardian, wellbeing, vote, diagnostics and quest
+flows (no synthetic data for them in the local seed); covered by the static test in `tests/test_teacher_sidebar.js`.
+
 # Codex review — UI navigation refresh
 
 ## Teacher map editing — city-building workflow (2026-10-28)

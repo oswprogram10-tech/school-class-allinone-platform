@@ -725,6 +725,7 @@
           try {
             const res = await api('interactive-material-clone', {source_id: s.id});
             notice(`'${res.title}'을 내 자료실로 복제했습니다!`);
+            globalThis.TeacherSidebar?.choose('내 퀘스트');
             await loadMyMaterials();
           } catch (e) { showError(e); }
         }, true));
@@ -778,6 +779,7 @@
           await api('interactive-material-assign', {class_id: sel.value, material_id: materialId});
           notice('학급에 퀘스트를 냈습니다.');
           modal.remove();
+          globalThis.TeacherSidebar?.choose('이 학급에 낸 퀘스트');
           await loadRuns();
         } catch (e) { showError(e); }
       }, true));

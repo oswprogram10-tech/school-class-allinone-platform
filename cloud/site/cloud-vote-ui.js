@@ -147,6 +147,8 @@
         await callVote('/api/vote/create', {class_id: forClass, title: title.value, description: description.value,
           options, allow_multiple: multiple.checked});
         notice('새 투표를 열었습니다.');
+        // Teacher card menu: the new poll is drawn as its own card, titled with the poll's title.
+        globalThis.TeacherSidebar?.choose(title.value.trim());
         await refresh();
       }));
     create.append(form);

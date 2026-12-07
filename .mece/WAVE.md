@@ -1,15 +1,15 @@
 # Teacher card menu: hidden-card jump audit (2026-12-07)
 
-Prepared, **not run**: the xingchi account answers every call with `insufficient dedicated balance for this group`
-(gpt-6.1-sol and gpt-6-astra, api.xingchiapi.com and api.xingchi.com). Nothing in the cells has been done yet.
+Done on 2026-12-07 with a new xingchi key (the first key's group had no balance). Findings and how each was
+handled: `.mece/SYNTHESIS.md` (top section).
 
 | Cell | Scope (read only; writes only its REPORT.md) | Status |
 | --- | --- | --- |
-| `TSB-JUMP-A-20261207` | `학생용_프로그램/essay.js` | 대기 (xingchi 잔액) |
-| `TSB-JUMP-B-20261207` | essay-dashboard / weekly-calendar / problem / ai-authoring / extra / toolkit / setup / foundation / curriculum / stage2·3·4 | 대기 |
-| `TSB-JUMP-C-20261207` | `교사용_프로그램/inquiry.js`, `cloud/site/cloud-learning-ui.js`, `cloud/site/cloud-class-showcase-ui.js` | 대기 |
-| `TSB-JUMP-D-20261207` | the other cloud/site scripts of the teacher bundle (`scripts/firebase_prepare.py`) | 대기 |
-| `TSB-TESTENV-20261207` | read-only cross-check of the two Python test failures (fixed meanwhile by the CI setup steps) | 대기 |
+| `TSB-JUMP-A-20261207` | `학생용_프로그램/essay.js` | 완료 |
+| `TSB-JUMP-B-20261207` | essay-dashboard / weekly-calendar / problem / ai-authoring / extra / toolkit / setup / foundation / curriculum / stage2·3·4 | 완료 |
+| `TSB-JUMP-C-20261207` | `교사용_프로그램/inquiry.js`, `cloud/site/cloud-learning-ui.js`, `cloud/site/cloud-class-showcase-ui.js` | 완료 |
+| `TSB-JUMP-D-20261207` | the other cloud/site scripts of the teacher bundle (`scripts/firebase_prepare.py`) | 완료 |
+| `TSB-TESTENV-20261207` | read-only cross-check of the two Python test failures (fixed meanwhile by the CI setup steps) | 완료 |
 
 Run (from the repo root, once the account works):
 `node .mece/tools/oc-cell-runner.mjs 5 TSB-JUMP-A-20261207 TSB-JUMP-B-20261207 TSB-JUMP-C-20261207 TSB-JUMP-D-20261207 TSB-TESTENV-20261207`

@@ -1686,6 +1686,7 @@ async function coteacherReceivedInvites(parent){
     const buttons=el('div',null,{className:'coteacher-buttons'});
     buttons.append(button('수락',async()=>{
       await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
+      globalThis.TeacherSidebar?.choose('나와 공유된 학급');
       await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
     }, true),button('거절',async()=>{
       if(!await appConfirm('이 초대를 거절할까요? 거절하면 대표 선생님이 다시 초대해야 합니다.',{okLabel:'거절하기',danger:true}))return;
@@ -2594,7 +2595,7 @@ async function classView(parent) {
       const row=el('div',null,{className:'archived-class-row'});
       row.append(el('strong',c.name),button('복원',async()=>{
         await api('class-archive',{class_id:c.id,restore:true});
-        await refresh();setClassId(c.id);await render('classes');notice('「'+c.name+'」 학급을 복원했습니다.');
+        globalThis.TeacherSidebar?.choose('학생 목록');await refresh();setClassId(c.id);await render('classes');notice('「'+c.name+'」 학급을 복원했습니다.');
       },true));
       box.append(row);
     });
@@ -2624,7 +2625,7 @@ async function classView(parent) {
     keep.append(button('이 학급 보관',async()=>{
       if(!await appConfirm('「'+room.name+'」 학급을 보관할까요? 답안은 삭제되지 않으며 학생 접속이 중단됩니다.',{okLabel:'보관하기'}))return;
       await api('class-archive',{class_id:room.id});
-      setClassId('');await refresh();await render('classes');notice('학급을 보관했습니다.');
+      globalThis.TeacherSidebar?.choose('보관된 학급');setClassId('');await refresh();await render('classes');notice('학급을 보관했습니다.');
     },true));
     const archived=el('div',null,{className:'class-manage-section'});
     archived.append(el('h3','보관된 학급'));
@@ -2756,7 +2757,7 @@ async function classView(parent) {
         const result=await api('roster-import-apply',{class_id:classId,csv_text:csvText,mapping:mappingPayload(),confirm:true,preview_digest:preview.preview_digest});
         const lines=result.credentials.map(item=>`${item.number||'-'} · ${item.login} · ${item.code}`);
         preview=null;applyBtn.disabled=true;confirmBox.checked=false;
-        credentialModal('CSV 명부 반영 완료',`새 학생 ${result.created_count}명을 추가했습니다. 이미 있던 ${result.skipped_existing}명은 건너뛰었습니다.\n\n번호 · 학생 ID · 접속 코드\n`+lines.join('\n')+'\n\n접속 코드는 이 화면에서만 확인할 수 있습니다. 안전하게 전달한 뒤 닫아 주세요.',()=>render('classes'));
+        credentialModal('CSV 명부 반영 완료',`새 학생 ${result.created_count}명을 추가했습니다. 이미 있던 ${result.skipped_existing}명은 건너뛰었습니다.\n\n번호 · 학생 ID · 접속 코드\n`+lines.join('\n')+'\n\n접속 코드는 이 화면에서만 확인할 수 있습니다. 안전하게 전달한 뒤 닫아 주세요.',()=>{globalThis.TeacherSidebar?.choose('학생 목록');return render('classes');});
       }catch(error){importStatus.textContent=error.message||'명부를 반영하지 못했습니다.';}
       finally{loading=false;}
     }
@@ -3020,7 +3021,7 @@ async function assignmentView(parent) {
     if(problems.some(p=>p.id===preset.problemId)){problem.value=preset.problemId;box.scrollIntoView?.({block:'start'});target.focus?.();}
     else notice('고른 문제를 찾지 못했습니다. 목록에서 다시 골라 주세요.');
   }
-  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
+  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);globalThis.TeacherSidebar?.choose('과제·제출 현황');await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
   add(box,button('배포 임시 저장',()=>deploy(true),true),button('배포 확정',()=>deploy()));
   if(typeof selectedClassPermission==='function'&&!selectedClassPermission('assign')){
     box.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);

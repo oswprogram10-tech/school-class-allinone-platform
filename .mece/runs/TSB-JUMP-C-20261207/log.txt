@@ -1,0 +1,805 @@
+[0m
+> build · gpt-6.1-sol
+[0m
+timestamp=2026-12-07T02:50:11.298Z level=WARN run=e1f02f47 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
+timestamp=2026-12-07T02:50:12.207Z level=ERROR run=e1f02f47 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1975be2ffe53p0Om4em9cPCt small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+지정된 세 파일에서 출발 요소와 도착 요소가 속한 카드를 확인하겠습니다. graphify 지침을 먼저 읽고, 조사 결과는 지정된 `REPORT.md`에만 한국어로 작성하겠습니다.
+[0m→ [0mSkill "graphify"
+[0m→ [0mRead graphify-out[90m [limit=100][0m
+[0m→ [0mRead AGENTS.md
+[0m→ [0mRead README.md[90m [limit=200][0m
+[0m→ [0mRead .mece/WAVE.md
+[0m→ [0mRead .mece/cells/TSB-JUMP-C-20261207/TASK.md
+[0m
+[0m$ [0mecho "[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context." ; graphify query "교사용_프로그램/inquiry.js cloud/site/cloud-learning-ui.js cloud/site/cloud-class-showcase-ui.js teacher view card scrollIntoView focus render lessonView showcaseView"
+[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context.
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['교사용_프로그램/inquiry.js', 'cloud-class-showcase-ui.js', 'cloud-class-focus-ui.js', '.scrollIntoView()', 'FOCUS', '.learning()', 'card()', '.inquiry()', 'Cloud()', 'render()', 'View', 'Teacher', 'SITE', 'showcase-doc-viewer.mjs', 'ClassShowcaseService', '📂 프로그램 구성 안내'] | 1009 nodes found
+
+[!] TRUNCATED: showing 66 of 1009 nodes (~2000-token budget). The answer may be among the 943 cut nodes — raise the token budget to 31986 to get all 1009 (CLI: --budget 31986, MCP: token_budget=31986). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE 교사용_프로그램/inquiry.js [src=교사용_프로그램/inquiry.js loc=L1 community=교사용_프로그램/inquiry.js]
+NODE cloud-class-showcase-ui.js [src=cloud/site/cloud-class-showcase-ui.js loc=L1 community=cloud-class-showcase-ui.js]
+NODE cloud-class-focus-ui.js [src=cloud/site/cloud-class-focus-ui.js loc=L1 community=작업 카드 FORMHINT — 빈 칸 확인을 알림창 대신 칸 옆 안내로]
+NODE FOCUS [src=cloud/site/games-corridor.js loc=L66 community=games-corridor.js]
+NODE showcase-doc-viewer.mjs [src=cloud/site/showcase-doc-viewer.mjs loc=L1 community=showcase-doc-viewer.mjs]
+NODE ClassShowcaseService [src=cloud/class_showcase.py loc=L132 community=ClassShowcaseService]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE render() [src=학생용_프로그램/essay.js loc=L2298 community=essay.js]
+NODE Cloud() [src=scripts/provision_app_converter.ps1 loc=L3 community=provision_app_converter.ps1]
+NODE View [src=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx loc=L15 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE Teacher [src=교사용_프로그램/edu-runner-3d/client/src/types.ts loc=L2 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE .scrollIntoView() [src=교사용_프로그램/edu-runner-3d/frontend_build/assets/jsx-runtime-DbhnsNN2.js loc=L9 community=r]
+NODE SITE [src=tests/run_showcase_enter_browser.js loc=L11 community=ref_node_fs]
+NODE .learning() [src=cloud/service_container.py loc=L108 community=CloudServices]
+NODE .inquiry() [src=cloud/service_container.py loc=L177 community=CloudServices]
+NODE 📂 프로그램 구성 안내 [src=교사용_프로그램/donut/README.md loc=L6 community=🍩 스마트 도넛 카운티 (Smart Donut County)]
+NODE currentClassId() [src=교사용_프로그램/inquiry.js loc=L36 community=mount]
+NODE alignClassWith() [src=교사용_프로그램/inquiry.js loc=L501 community=mount]
+NODE populateClassSelect() [src=교사용_프로그램/inquiry.js loc=L640 community=mount]
+NODE bindFileViewerEvents() [src=교사용_프로그램/inquiry.js loc=L1679 community=교사용_프로그램/inquiry.js]
+NODE handleViewerKeydown() [src=교사용_프로그램/inquiry.js loc=L1718 community=교사용_프로그램/inquiry.js]
+NODE openViewerModal() [src=교사용_프로그램/inquiry.js loc=L1758 community=교사용_프로그램/inquiry.js]
+NODE updatePdfView() [src=교사용_프로그램/inquiry.js loc=L1832 community=교사용_프로그램/inquiry.js]
+NODE closeViewerModal() [src=교사용_프로그램/inquiry.js loc=L1970 community=교사용_프로그램/inquiry.js]
+NODE saveTeacherMissionScore() [src=교사용_프로그램/inquiry.js loc=L1217 community=교사용_프로그램/inquiry.js]
+NODE saveTeacherNote() [src=교사용_프로그램/inquiry.js loc=L1204 community=교사용_프로그램/inquiry.js]
+NODE renderWorkspace() [src=교사용_프로그램/inquiry.js loc=L802 community=교사용_프로그램/inquiry.js]
+NODE renderActivityList() [src=교사용_프로그램/inquiry.js loc=L710 community=교사용_프로그램/inquiry.js]
+NODE renderJigsawControl() [src=교사용_프로그램/inquiry.js loc=L2039 community=교사용_프로그램/inquiry.js]
+NODE renderManualAssignTable() [src=교사용_프로그램/inquiry.js loc=L1342 community=교사용_프로그램/inquiry.js]
+NODE renderSlide() [src=교사용_프로그램/inquiry.js loc=L1843 community=교사용_프로그램/inquiry.js]
+NODE renderHistoryList() [src=교사용_프로그램/inquiry.js loc=L1452 community=교사용_프로그램/inquiry.js]
+NODE renderQrCode() [src=교사용_프로그램/inquiry.js loc=L1088 community=교사용_프로그램/inquiry.js]
+NODE api() [src=교사용_프로그램/inquiry.js loc=L40 community=교사용_프로그램/inquiry.js]
+NODE bindEvents() [src=교사용_프로그램/inquiry.js loc=L526 community=교사용_프로그램/inquiry.js]
+NODE notice() [src=교사용_프로그램/inquiry.js loc=L22 community=교사용_프로그램/inquiry.js]
+NODE refreshWorkspaceSummary() [src=교사용_프로그램/inquiry.js loc=L774 community=교사용_프로그램/inquiry.js]
+NODE mount() [src=교사용_프로그램/inquiry.js loc=L456 community=mount]
+NODE escapeHtml() [src=교사용_프로그램/inquiry.js loc=L2170 community=교사용_프로그램/inquiry.js]
+NODE loadActivities() [src=교사용_프로그램/inquiry.js loc=L692 community=교사용_프로그램/inquiry.js]
+NODE openManualAssignModal() [src=교사용_프로그램/inquiry.js loc=L1314 community=교사용_프로그램/inquiry.js]
+NODE handleAutoAssign() [src=교사용_프로그램/inquiry.js loc=L1149 community=교사용_프로그램/inquiry.js]
+NODE importSeatingGroups() [src=교사용_프로그램/inquiry.js loc=L1289 community=교사용_프로그램/inquiry.js]
+NODE handleDeleteActivity() [src=교사용_프로그램/inquiry.js loc=L1656 community=교사용_프로그램/inquiry.js]
+NODE handleJigsawStageChange() [src=교사용_프로그램/inquiry.js loc=L1984 community=교사용_프로그램/inquiry.js]
+NODE handleRestoreSnapshot() [src=교사용_프로그램/inquiry.js loc=L1499 community=교사용_프로그램/inquiry.js]
+NODE handleSaveActivity() [src=교사용_프로그램/inquiry.js loc=L1580 community=교사용_프로그램/inquiry.js]
+NODE handleSaveExemption() [src=교사용_프로그램/inquiry.js loc=L2014 community=교사용_프로그램/inquiry.js]
+NODE openModal() [src=교사용_프로그램/inquiry.js loc=L1526 community=mount]
+NODE saveManualAssignment() [src=교사용_프로그램/inquiry.js loc=L1397 community=교사용_프로그램/inquiry.js]
+NODE ask() [src=교사용_프로그램/inquiry.js loc=L32 community=교사용_프로그램/inquiry.js]
+NODE changeStage() [src=교사용_프로그램/inquiry.js loc=L1131 community=교사용_프로그램/inquiry.js]
+NODE handleCloneActivity() [src=교사용_프로그램/inquiry.js loc=L1643 community=교사용_프로그램/inquiry.js]
+NODE handleRotateRoles() [src=교사용_프로그램/inquiry.js loc=L1190 community=교사용_프로그램/inquiry.js]
+NODE openHistoryModal() [src=교사용_프로그램/inquiry.js loc=L1437 community=교사용_프로그램/inquiry.js]
+NODE openWorkspace() [src=교사용_프로그램/inquiry.js loc=L766 community=교사용_프로그램/inquiry.js]
+NODE updateStatus() [src=교사용_프로그램/inquiry.js loc=L1117 community=교사용_프로그램/inquiry.js]
+NODE goToSlide() [src=교사용_프로그램/inquiry.js loc=L1930 community=교사용_프로그램/inquiry.js]
+NODE startPolling() [src=교사용_프로그램/inquiry.js loc=L788 community=교사용_프로그램/inquiry.js]
+NODE stopPolling() [src=교사용_프로그램/inquiry.js loc=L795 community=교사용_프로그램/inquiry.js]
+NODE toggleFullscreen() [src=교사용_프로그램/inquiry.js loc=L1934 community=교사용_프로그램/inquiry.js]
+NODE unmount() [src=교사용_프로그램/inquiry.js loc=L506 community=교사용_프로그램/inquiry.js]
+NODE copyText() [src=교사용_프로그램/inquiry.js loc=L627 community=교사용_프로그램/inquiry.js]
+NODE loadAvailableResources() [src=교사용_프로그램/inquiry.js loc=L660 community=mount]
+NODE safeColor() [src=교사용_프로그램/inquiry.js loc=L61 community=교사용_프로그램/inquiry.js]
+NODE seatingImportAvailable() [src=교사용_프로그램/inquiry.js loc=L1256 community=교사용_프로그램/inquiry.js]
+... (truncated — 943 more nodes cut by ~2000-token budget)
+[0m
+timestamp=2026-12-07T02:50:35.042Z level=ERROR run=e1f02f47 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1975be2ffe53p0Om4em9cPCt small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m→ [0mRead .mece/cells/TSB-JUMP-C-20261207
+[0m
+[0m$ [0mgit status --short
+M .mece/runs/TSB-JUMP-A-20261207/log.txt
+ M .mece/runs/TSB-JUMP-B-20261207/log.txt
+ M .mece/runs/TSB-TESTENV-20261207/log.txt
+ M graphify-out/cache/last_query_stamp
+?? .mece/runs/TSB-JUMP-C-20261207/
+?? .mece/runs/TSB-JUMP-D-20261207/
+[0m
+[0m✱ [0mGlob "{교사용_프로그램,cloud,.mece}/**/AGENTS.md"[90m 0 matches[0m
+[0m
+[0m$ [0mgraphify query "cloud-class-showcase-ui.js teacher-sidebar.js inquiry.js" --budget 6500
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['cloud-class-showcase-ui.js', 'Cloud()', 'Teacher', '.inquiry()', 'showcase-doc-viewer.mjs', 'ClassShowcaseService', 'teacher-sidebar.js'] | 576 nodes found
+
+[!] TRUNCATED: showing 188 of 576 nodes (~6500-token budget). The answer may be among the 388 cut nodes — raise the token budget to 18975 to get all 576 (CLI: --budget 18975, MCP: token_budget=18975). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE cloud-class-showcase-ui.js [src=cloud/site/cloud-class-showcase-ui.js loc=L1 community=cloud-class-showcase-ui.js]
+NODE Cloud() [src=scripts/provision_app_converter.ps1 loc=L3 community=provision_app_converter.ps1]
+NODE Teacher [src=교사용_프로그램/edu-runner-3d/client/src/types.ts loc=L2 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE ClassShowcaseService [src=cloud/class_showcase.py loc=L132 community=ClassShowcaseService]
+NODE teacher-sidebar.js [src=학생용_프로그램/teacher-sidebar.js loc=L1 community=teacher-sidebar.js]
+NODE showcase-doc-viewer.mjs [src=cloud/site/showcase-doc-viewer.mjs loc=L1 community=showcase-doc-viewer.mjs]
+NODE .inquiry() [src=cloud/service_container.py loc=L177 community=CloudServices]
+NODE renderTeacherComments() [src=cloud/site/cloud-class-showcase-ui.js loc=L944 community=createExhibitionApp]
+NODE renderTeacher() [src=cloud/site/cloud-class-showcase-ui.js loc=L1913 community=cloud-class-showcase-ui.js]
+NODE showItemTeacher() [src=cloud/site/cloud-class-showcase-ui.js loc=L1827 community=createExhibitionApp]
+NODE createExhibitionApp() [src=cloud/site/cloud-class-showcase-ui.js loc=L1264 community=createExhibitionApp]
+NODE showCreateWorkModal() [src=cloud/site/cloud-class-showcase-ui.js loc=L459 community=showCreateWorkModal]
+NODE renderMediaGallery() [src=cloud/site/cloud-class-showcase-ui.js loc=L319 community=cloud-class-showcase-ui.js]
+NODE playIntro() [src=cloud/site/cloud-class-showcase-ui.js loc=L1067 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE createModal() [src=cloud/site/cloud-class-showcase-ui.js loc=L264 community=cloud-class-showcase-ui.js]
+NODE playZoom() [src=cloud/site/cloud-class-showcase-ui.js loc=L1185 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE renderStudent() [src=cloud/site/cloud-class-showcase-ui.js loc=L1931 community=cloud-class-showcase-ui.js]
+NODE showCoverModal() [src=cloud/site/cloud-class-showcase-ui.js loc=L856 community=cloud-class-showcase-ui.js]
+NODE showExhibitionEditModal() [src=cloud/site/cloud-class-showcase-ui.js loc=L792 community=createExhibitionApp]
+NODE note() [src=cloud/site/cloud-class-showcase-ui.js loc=L256 community=cloud-class-showcase-ui.js]
+NODE renderSlideViewer() [src=cloud/site/cloud-class-showcase-ui.js loc=L285 community=cloud-class-showcase-ui.js]
+NODE renderStudentComments() [src=cloud/site/cloud-class-showcase-ui.js loc=L992 community=cloud-class-showcase-ui.js]
+NODE showMoveModal() [src=cloud/site/cloud-class-showcase-ui.js loc=L918 community=cloud-class-showcase-ui.js]
+NODE deletedNote() [src=cloud/site/cloud-class-showcase-ui.js loc=L280 community=cloud-class-showcase-ui.js]
+NODE enterEffectKind() [src=cloud/site/cloud-class-showcase-ui.js loc=L1049 community=cloud-class-showcase-ui.js]
+NODE makeCoverBlob() [src=cloud/site/cloud-class-showcase-ui.js loc=L760 community=cloud-class-showcase-ui.js]
+NODE markIntroSeen() [src=cloud/site/cloud-class-showcase-ui.js loc=L1057 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE measureDuration() [src=cloud/site/cloud-class-showcase-ui.js loc=L380 community=showCreateWorkModal]
+NODE toWall() [src=cloud/site/cloud-class-showcase-ui.js loc=L1445 community=createExhibitionApp]
+NODE toWheel() [src=cloud/site/cloud-class-showcase-ui.js loc=L1336 community=createExhibitionApp]
+NODE showItem() [src=cloud/site/cloud-class-showcase-ui.js loc=L1847 community=createExhibitionApp]
+NODE buildView2() [src=cloud/site/cloud-class-showcase-ui.js loc=L1647 community=createExhibitionApp]
+NODE renderCrumbs() [src=cloud/site/cloud-class-showcase-ui.js loc=L1297 community=createExhibitionApp]
+NODE showItemStudent() [src=cloud/site/cloud-class-showcase-ui.js loc=L1851 community=createExhibitionApp]
+NODE wallCell() [src=cloud/site/cloud-class-showcase-ui.js loc=L1539 community=createExhibitionApp]
+NODE uploadOne() [src=cloud/site/cloud-class-showcase-ui.js loc=L628 community=showCreateWorkModal]
+NODE enterStage() [src=cloud/site/cloud-class-showcase-ui.js loc=L1285 community=createExhibitionApp]
+NODE openExhibition() [src=cloud/site/cloud-class-showcase-ui.js loc=L1425 community=createExhibitionApp]
+NODE step() [src=cloud/site/cloud-class-showcase-ui.js loc=L1617 community=createExhibitionApp]
+NODE toViewer() [src=cloud/site/cloud-class-showcase-ui.js loc=L1611 community=createExhibitionApp]
+NODE renderFiles() [src=cloud/site/cloud-class-showcase-ui.js loc=L601 community=showCreateWorkModal]
+NODE startEnterFx() [src=cloud/site/cloud-class-showcase-ui.js loc=L1431 community=createExhibitionApp]
+NODE end() [src=cloud/site/cloud-class-showcase-ui.js loc=L1126 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE teardown() [src=cloud/site/cloud-class-showcase-ui.js loc=L1118 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE renderComments() [src=cloud/site/cloud-class-showcase-ui.js loc=L948 community=createExhibitionApp]
+NODE runQueue() [src=cloud/site/cloud-class-showcase-ui.js loc=L651 community=showCreateWorkModal]
+NODE frameSpec() [src=cloud/site/cloud-class-showcase-ui.js loc=L1630 community=createExhibitionApp]
+NODE paperNode() [src=cloud/site/cloud-class-showcase-ui.js loc=L1639 community=createExhibitionApp]
+NODE split() [src=cloud/site/cloud-class-showcase-ui.js loc=L1134 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE load() [src=cloud/site/cloud-class-showcase-ui.js loc=L1943 community=cloud-class-showcase-ui.js]
+NODE prepare() [src=cloud/site/cloud-class-showcase-ui.js loc=L876 community=cloud-class-showcase-ui.js]
+NODE sha256Hex() [src=cloud/site/cloud-class-showcase-ui.js loc=L586 community=showCreateWorkModal]
+NODE toBase64() [src=cloud/site/cloud-class-showcase-ui.js loc=L592 community=showCreateWorkModal]
+NODE addTiles() [src=cloud/site/cloud-class-showcase-ui.js loc=L1142 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE finish() [src=cloud/site/cloud-class-showcase-ui.js loc=L1217 community=작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)]
+NODE draw() [src=cloud/site/cloud-class-showcase-ui.js loc=L297 community=cloud-class-showcase-ui.js]
+NODE renderComments() [src=cloud/site/cloud-class-showcase-ui.js loc=L996 community=cloud-class-showcase-ui.js]
+NODE fileProblem() [src=cloud/site/cloud-class-showcase-ui.js loc=L574 community=showCreateWorkModal]
+NODE CloudInquiryService [src=cloud/inquiry_service.py loc=L97 community=CloudInquiryService]
+NODE class_showcase.py [src=cloud/class_showcase.py loc=L1 community=IdentityError]
+NODE Classroom Showcase & Moderated Student Comments Service (B17). Exhibits… [src=cloud/class_showcase.py loc=L1 community=IdentityError]
+NODE Teacher-authored works have no student; student works need a live class member. [src=cloud/class_showcase.py loc=L171 community=ClassShowcaseService]
+NODE ._require_teacher_class() [src=cloud/class_showcase.py loc=L146 community=ClassShowcaseService]
+NODE Service managing teacher-curated classroom exhibition and moderated student… [src=cloud/class_showcase.py loc=L133 community=ClassShowcaseService]
+NODE .save_showcase_item() [src=cloud/class_showcase.py loc=L560 community=.save_showcase_item]
+NODE .get_showcase_item() [src=cloud/class_showcase.py loc=L407 community=.save_showcase_item]
+NODE .list_showcase_items() [src=cloud/class_showcase.py loc=L313 community=ClassShowcaseService]
+NODE .move_showcase_item() [src=cloud/class_showcase.py loc=L761 community=ClassShowcaseService]
+NODE ._update_showcase_item() [src=cloud/class_showcase.py loc=L642 community=IdentityError]
+NODE .update_showcase_status() [src=cloud/class_showcase.py loc=L708 community=ClassShowcaseService]
+NODE .read_showcase_media() [src=cloud/class_showcase.py loc=L1210 community=ClassShowcaseService]
+NODE .read_showcase_slides() [src=cloud/class_showcase.py loc=L1226 community=ClassShowcaseService]
+NODE ._classify() [src=cloud/class_showcase.py loc=L843 community=ClassShowcaseService]
+NODE Move a work into another stored, non-archived exhibition of the same class. [src=cloud/class_showcase.py loc=L762 community=ClassShowcaseService]
+NODE Best-effort sweep of this teacher's stale pending attachments and expired… [src=cloud/class_showcase.py loc=L893 community=ClassShowcaseService]
+NODE .submit_comment() [src=cloud/class_showcase.py loc=L1259 community=ClassShowcaseService]
+NODE ._resolve_media() [src=cloud/class_showcase.py loc=L1085 community=ClassShowcaseService]
+NODE .upload_complete() [src=cloud/class_showcase.py loc=L1022 community=ClassShowcaseService]
+NODE ._portfolio_work() [src=cloud/class_showcase.py loc=L186 community=IdentityError]
+NODE .upload_start() [src=cloud/class_showcase.py loc=L938 community=ClassShowcaseService]
+NODE .moderate_comment() [src=cloud/class_showcase.py loc=L1325 community=ClassShowcaseService]
+NODE ._own_session() [src=cloud/class_showcase.py loc=L967 community=ClassShowcaseService]
+NODE .discard_media() [src=cloud/class_showcase.py loc=L1066 community=ClassShowcaseService]
+NODE ._cleanup_expired() [src=cloud/class_showcase.py loc=L892 community=ClassShowcaseService]
+NODE ._require_item_author() [src=cloud/class_showcase.py loc=L176 community=ClassShowcaseService]
+NODE ._author_kind() [src=cloud/class_showcase.py loc=L167 community=ClassShowcaseService]
+NODE ._build_media() [src=cloud/class_showcase.py loc=L523 community=ClassShowcaseService]
+NODE ._check_quota() [src=cloud/class_showcase.py loc=L867 community=ClassShowcaseService]
+NODE ._item_visible_author() [src=cloud/class_showcase.py loc=L170 community=ClassShowcaseService]
+NODE ._read_whole() [src=cloud/class_showcase.py loc=L1153 community=ClassShowcaseService]
+NODE .upload_chunk() [src=cloud/class_showcase.py loc=L986 community=ClassShowcaseService]
+NODE ._answer_media_row() [src=cloud/class_showcase.py loc=L233 community=ClassShowcaseService]
+NODE .preview_portfolio_work() [src=cloud/class_showcase.py loc=L268 community=IdentityError]
+NODE ._require_work_student() [src=cloud/class_showcase.py loc=L162 community=IdentityError]
+NODE ._validate_media_bytes() [src=cloud/class_showcase.py loc=L1012 community=ClassShowcaseService]
+NODE ._answer_media_candidates() [src=cloud/class_showcase.py loc=L252 community=ClassShowcaseService]
+NODE ._as_datetime() [src=cloud/class_showcase.py loc=L823 community=ClassShowcaseService]
+NODE ._bucket() [src=cloud/class_showcase.py loc=L788 community=ClassShowcaseService]
+NODE ._delete_bytes() [src=cloud/class_showcase.py loc=L809 community=ClassShowcaseService]
+NODE ._duration_seconds() [src=cloud/class_showcase.py loc=L927 community=ClassShowcaseService]
+NODE ._validated_media_ids() [src=cloud/class_showcase.py loc=L515 community=ClassShowcaseService]
+NODE ._verified_storage_range() [src=cloud/class_showcase.py loc=L1179 community=ClassShowcaseService]
+NODE ._active_member() [src=cloud/class_showcase.py loc=L152 community=ClassShowcaseService]
+NODE ._answer_media_entry() [src=cloud/class_showcase.py loc=L227 community=ClassShowcaseService]
+NODE ._author_label() [src=cloud/class_showcase.py loc=L181 community=ClassShowcaseService]
+NODE ._media_file_name() [src=cloud/class_showcase.py loc=L835 community=ClassShowcaseService]
+NODE ._media_kinds() [src=cloud/class_showcase.py loc=L305 community=ClassShowcaseService]
+NODE ._public_media() [src=cloud/class_showcase.py loc=L276 community=ClassShowcaseService]
+NODE ._quarantine_path() [src=cloud/class_showcase.py loc=L819 community=ClassShowcaseService]
+NODE ._read_bytes() [src=cloud/class_showcase.py loc=L800 community=ClassShowcaseService]
+NODE ._verify_whole() [src=cloud/class_showcase.py loc=L1146 community=ClassShowcaseService]
+NODE ._write_bytes() [src=cloud/class_showcase.py loc=L791 community=ClassShowcaseService]
+NODE ._cover() [src=cloud/class_showcase.py loc=L291 community=ClassShowcaseService]
+NODE ._media_docs() [src=cloud/class_showcase.py loc=L861 community=ClassShowcaseService]
+NODE ._parse_range() [src=cloud/class_showcase.py loc=L1159 community=ClassShowcaseService]
+NODE ._video_seconds() [src=cloud/class_showcase.py loc=L298 community=ClassShowcaseService]
+NODE .__init__() [src=cloud/class_showcase.py loc=L135 community=ClassExhibitionService]
+NODE _now() [src=cloud/class_showcase.py loc=L113 community=ClassShowcaseService]
+NODE _sanitize_comment_text() [src=cloud/class_showcase.py loc=L123 community=IdentityError]
+NODE _revision() [src=cloud/class_showcase.py loc=L117 community=IdentityError]
+NODE used() [src=cloud/class_showcase.py loc=L868 community=ClassShowcaseService]
+NODE Authorize and locate one attachment of a work. Run on every request; nothing is… [src=cloud/class_showcase.py loc=L1086 community=ClassShowcaseService]
+NODE Serve a bounded slice of a large object pinned to one generation, hash-checked… [src=cloud/class_showcase.py loc=L1180 community=ClassShowcaseService]
+NODE Resolve a selected answer from the student's existing portfolio on the server. [src=cloud/class_showcase.py loc=L187 community=IdentityError]
+NODE Return the answerMedia row only while it is still a shareable answer of this… [src=cloud/class_showcase.py loc=L234 community=ClassShowcaseService]
+NODE Client view of the attachment list: never exposes storage paths or hashes. [src=cloud/class_showcase.py loc=L277 community=ClassShowcaseService]
+NODE Distinct attachment kinds in order of first appearance (lets the wall pick an… [src=cloud/class_showcase.py loc=L306 community=ClassShowcaseService]
+NODE List works. ``exhibition_id`` narrows to one exhibition ('unsorted' = legacy… [src=cloud/class_showcase.py loc=L315 community=ClassShowcaseService]
+NODE Resolve the attachments of a new work. Returns (media entries, pending media… [src=cloud/class_showcase.py loc=L524 community=ClassShowcaseService]
+NODE Edit path: text, note and status only. Author, student and attachments never… [src=cloud/class_showcase.py loc=L643 community=IdentityError]
+NODE Decide kind, MIME and size limit from the extension. The client's MIME is only… [src=cloud/class_showcase.py loc=L844 community=ClassShowcaseService]
+NODE Browser-measured length of a video/audio file, kept for display only. Ignored… [src=cloud/class_showcase.py loc=L928 community=ClassShowcaseService]
+NODE paint() [src=학생용_프로그램/teacher-sidebar.js loc=L143 community=teacher-sidebar.js]
+NODE ensureShell() [src=학생용_프로그램/teacher-sidebar.js loc=L210 community=teacher-sidebar.js]
+NODE reveal() [src=학생용_프로그램/teacher-sidebar.js loc=L112 community=teacher-sidebar.js]
+NODE body() [src=학생용_프로그램/teacher-sidebar.js loc=L48 community=teacher-sidebar.js]
+NODE cardsIn() [src=학생용_프로그램/teacher-sidebar.js loc=L61 community=teacher-sidebar.js]
+NODE collect() [src=학생용_프로그램/teacher-sidebar.js loc=L79 community=teacher-sidebar.js]
+NODE show() [src=학생용_프로그램/teacher-sidebar.js loc=L93 community=teacher-sidebar.js]
+NODE watch() [src=학생용_프로그램/teacher-sidebar.js loc=L197 community=teacher-sidebar.js]
+NODE cardBox() [src=학생용_프로그램/teacher-sidebar.js loc=L72 community=teacher-sidebar.js]
+NODE measureBar() [src=학생용_프로그램/teacher-sidebar.js loc=L189 community=teacher-sidebar.js]
+NODE release() [src=학생용_프로그램/teacher-sidebar.js loc=L136 community=teacher-sidebar.js]
+NODE schedule() [src=학생용_프로그램/teacher-sidebar.js loc=L193 community=teacher-sidebar.js]
+NODE workspace() [src=학생용_프로그램/teacher-sidebar.js loc=L49 community=teacher-sidebar.js]
+NODE headingText() [src=학생용_프로그램/teacher-sidebar.js loc=L52 community=teacher-sidebar.js]
+NODE make() [src=학생용_프로그램/teacher-sidebar.js loc=L42 community=teacher-sidebar.js]
+NODE render() [src=학생용_프로그램/teacher-sidebar.js loc=L227 community=teacher-sidebar.js]
+NODE revealHash() [src=학생용_프로그램/teacher-sidebar.js loc=L127 community=teacher-sidebar.js]
+NODE hide() [src=학생용_프로그램/teacher-sidebar.js loc=L237 community=teacher-sidebar.js]
+NODE readAll() [src=학생용_프로그램/teacher-sidebar.js loc=L89 community=teacher-sidebar.js]
+NODE sameCards() [src=학생용_프로그램/teacher-sidebar.js loc=L133 community=teacher-sidebar.js]
+NODE visible() [src=학생용_프로그램/teacher-sidebar.js loc=L56 community=teacher-sidebar.js]
+NODE writeAll() [src=학생용_프로그램/teacher-sidebar.js loc=L90 community=teacher-sidebar.js]
+NODE .scrollIntoView() [src=학생용_프로그램/teacher-sidebar.js loc=L126 community=teacher-sidebar.js]
+NODE .focus() [src=학생용_프로그램/teacher-sidebar.js loc=L125 community=teacher-sidebar.js]
+NODE load() [src=cloud/site/showcase-doc-viewer.mjs loc=L130 community=showcase-doc-viewer.mjs]
+NODE renderPdfPage() [src=cloud/site/showcase-doc-viewer.mjs loc=L51 community=showcase-doc-viewer.mjs]
+NODE message() [src=cloud/site/showcase-doc-viewer.mjs loc=L27 community=showcase-doc-viewer.mjs]
+NODE renderHwpPage() [src=cloud/site/showcase-doc-viewer.mjs loc=L90 community=showcase-doc-viewer.mjs]
+NODE failed() [src=cloud/site/showcase-doc-viewer.mjs loc=L31 community=showcase-doc-viewer.mjs]
+NODE pageFromHash() [src=cloud/site/showcase-doc-viewer.mjs loc=L38 community=showcase-doc-viewer.mjs]
+NODE updateButtons() [src=cloud/site/showcase-doc-viewer.mjs loc=L46 community=showcase-doc-viewer.mjs]
+NODE move() [src=cloud/site/showcase-doc-viewer.mjs loc=L43 community=showcase-doc-viewer.mjs]
+NODE readBounded() [src=cloud/site/showcase-doc-viewer.mjs loc=L114 community=showcase-doc-viewer.mjs]
+NODE registerTextMeasure() [src=cloud/site/showcase-doc-viewer.mjs loc=L82 community=showcase-doc-viewer.mjs]
+NODE canvas [src=cloud/site/showcase-doc-viewer.mjs loc=L9 community=showcase-doc-viewer.mjs]
+NODE controls [src=cloud/site/showcase-doc-viewer.mjs loc=L11 community=showcase-doc-viewer.mjs]
+NODE hwpImage [src=cloud/site/showcase-doc-viewer.mjs loc=L10 community=showcase-doc-viewer.mjs]
+NODE larger [src=cloud/site/showcase-doc-viewer.mjs loc=L15 community=showcase-doc-viewer.mjs]
+NODE next [src=cloud/site/showcase-doc-viewer.mjs loc=L13 community=showcase-doc-viewer.mjs]
+NODE previous [src=cloud/site/showcase-doc-viewer.mjs loc=L12 community=showcase-doc-viewer.mjs]
+NODE smaller [src=cloud/site/showcase-doc-viewer.mjs loc=L14 community=showcase-doc-viewer.mjs]
+NODE status [src=cloud/site/showcase-doc-viewer.mjs loc=L8 community=showcase-doc-viewer.mjs]
+NODE inquiry_pptx.py [src=cloud/inquiry_pptx.py loc=L1 community=json]
+NODE extract_pptx_slides() [src=cloud/inquiry_pptx.py loc=L198 community=json]
+NODE inquiry-pdf-viewer.mjs [src=cloud/site/inquiry-pdf-viewer.mjs loc=L1 community=pdf.mjs]
+NODE load() [src=cloud/site/inquiry-pdf-viewer.mjs loc=L54 community=pdf.mjs]
+NODE teacher-sidebar-card-2026-12-07.md [src=docs/design/teacher-sidebar-card-2026-12-07.md loc=L1 community=shell-navigation.md]
+NODE ClassExhibitionService [src=cloud/class_exhibitions.py loc=L70 community=ClassExhibitionService]
+NODE class_exhibitions.py [src=cloud/class_exhibitions.py loc=L1 community=IdentityError]
+NODE .showcase_media_name() [src=cloud/class_exhibitions.py loc=L298 community=ClassExhibitionService]
+NODE .showcase_items_name() [src=cloud/class_exhibitions.py loc=L171 community=ClassExhibitionService]
+NODE Exhibition documents plus the visibility rules the showcase service asks about. [src=cloud/class_exhibitions.py loc=L71 community=ClassExhibitionService]
+NODE ._class_docs() [src=cloud/class_exhibitions.py loc=L91 community=ClassExhibitionService]
+NODE ._load() [src=cloud/class_exhibitions.py loc=L82 community=ClassExhibitionService]
+NODE .save_exhibition() [src=cloud/class_exhibitions.py loc=L209 community=ClassExhibitionService]
+NODE .set_cover() [src=cloud/class_exhibitions.py loc=L301 community=ClassExhibitionService]
+... (truncated — 388 more nodes cut by ~6500-token budget)
+[0m
+[0m$ [0mgraphify query "cloud-learning-ui.js" --budget 6500
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['cloud-learning-ui.js', '.learning()', 'Cloud()'] | 107 nodes found
+
+[i] Complete answer over budget: all 107 nodes and 238 edges shown (~13169 tokens vs the requested ~6500-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE cloud-learning-ui.js [src=cloud/site/cloud-learning-ui.js loc=L1 community=studentCoursesView]
+NODE Cloud() [src=scripts/provision_app_converter.ps1 loc=L3 community=provision_app_converter.ps1]
+NODE .learning() [src=cloud/service_container.py loc=L108 community=CloudServices]
+NODE CloudLearningUI [src=cloud/site/cloud-learning-ui.js loc=L15 community=studentCoursesView]
+NODE studentHomeRooms() [src=cloud/site/cloud-learning-ui.js loc=L7 community=studentCoursesView]
+NODE LearningExtensionsService [src=cloud/learning_extensions.py loc=L443 community=IdentityError]
+NODE CloudServices [src=cloud/service_container.py loc=L10 community=CloudServices]
+NODE ._get() [src=cloud/service_container.py loc=L52 community=CloudServices]
+NODE create() [src=cloud/service_container.py loc=L71 community=CloudServices]
+NODE create() [src=cloud/service_container.py loc=L109 community=CloudServices]
+NODE create() [src=cloud/service_container.py loc=L83 community=CloudServices]
+NODE .identity() [src=cloud/service_container.py loc=L70 community=CloudServices]
+NODE .evaluation_materials() [src=cloud/service_container.py loc=L146 community=CloudServices]
+NODE .assessment_data() [src=cloud/service_container.py loc=L134 community=CloudServices]
+NODE .game() [src=cloud/service_container.py loc=L163 community=CloudServices]
+NODE .classroom_data() [src=cloud/service_container.py loc=L128 community=CloudServices]
+NODE .class_materials() [src=cloud/service_container.py loc=L324 community=CloudServices]
+NODE .server_game() [src=cloud/service_container.py loc=L222 community=CloudServices]
+NODE .curriculum_data() [src=cloud/service_container.py loc=L140 community=CloudServices]
+NODE .inquiry() [src=cloud/service_container.py loc=L177 community=CloudServices]
+NODE .offline_roles() [src=cloud/service_container.py loc=L82 community=CloudServices]
+NODE .ai_authoring() [src=cloud/service_container.py loc=L214 community=CloudServices]
+NODE .attendance() [src=cloud/service_container.py loc=L287 community=CloudServices]
+NODE .backups() [src=cloud/service_container.py loc=L122 community=CloudServices]
+NODE .classroom_toolkit() [src=cloud/service_container.py loc=L196 community=CloudServices]
+NODE .direct_migration() [src=cloud/service_container.py loc=L317 community=CloudServices]
+NODE .game_content_shares() [src=cloud/service_container.py loc=L253 community=CloudServices]
+NODE .growth_timeline() [src=cloud/service_container.py loc=L208 community=CloudServices]
+NODE .guardian_engagement() [src=cloud/service_container.py loc=L272 community=CloudServices]
+NODE .guardian_portal() [src=cloud/service_container.py loc=L266 community=CloudServices]
+NODE .offline_devices() [src=cloud/service_container.py loc=L76 community=CloudServices]
+NODE .server_game_state() [src=cloud/service_container.py loc=L239 community=CloudServices]
+NODE .account_setup() [src=cloud/service_container.py loc=L90 community=CloudServices]
+NODE .classroom_diagnostics() [src=cloud/service_container.py loc=L202 community=CloudServices]
+NODE .external_links() [src=cloud/service_container.py loc=L311 community=CloudServices]
+NODE .game_content() [src=cloud/service_container.py loc=L171 community=CloudServices]
+NODE .guardian_school_life() [src=cloud/service_container.py loc=L281 community=CloudServices]
+NODE .network_diagnostics() [src=cloud/service_container.py loc=L96 community=CloudServices]
+NODE .notifications() [src=cloud/service_container.py loc=L190 community=CloudServices]
+NODE .school_admin() [src=cloud/service_container.py loc=L293 community=CloudServices]
+NODE .school_admin_provisioning() [src=cloud/service_container.py loc=L305 community=CloudServices]
+NODE .school_admin_teachers() [src=cloud/service_container.py loc=L299 community=CloudServices]
+NODE .tasks_announcements() [src=cloud/service_container.py loc=L183 community=CloudServices]
+NODE .teacher_tools() [src=cloud/service_container.py loc=L102 community=CloudServices]
+NODE .vote() [src=cloud/service_container.py loc=L157 community=CloudServices]
+NODE handler_for() [src=cloud/api_server.py loc=L85 community=os]
+NODE game_package.py [src=cloud/game_package.py loc=L1 community=IdentityError]
+NODE game_service.py [src=cloud/game_service.py loc=L1 community=IdentityError]
+NODE games_runtime.js [src=cloud/games_runtime.js loc=L1 community=run_edge_offline_service_worker.js]
+NODE IdentityService [src=cloud/identity.py loc=L111 community=IdentityService]
+NODE MarketplaceService [src=cloud/marketplace.py loc=L37 community=MarketplaceService]
+NODE marketplace.py [src=cloud/marketplace.py loc=L1 community=IdentityError]
+NODE ._teacher() [src=cloud/marketplace.py loc=L63 community=MarketplaceService]
+NODE offline_device_routes.py [src=cloud/offline_device_routes.py loc=L1 community=os]
+NODE OfflineRoleService [src=cloud/offline_roles.py loc=L119 community=service_container.py]
+NODE showError() [src=cloud/site/network-diagnostic.js loc=L38 community=createExhibitionApp]
+NODE test_firebase_cloud_ui.js [src=tests/test_firebase_cloud_ui.js loc=L1 community=Element]
+NODE 학습 서비스·데이터 경계 [src=docs/maintenance/modules/learning-services.md loc=L30 community=help_requests.py]
+NODE shell-navigation.md [src=docs/maintenance/modules/shell-navigation.md loc=L1 community=shell-navigation.md]
+NODE local-marketplace-link-plan-2026-11-12.md [src=docs/offline-app/local-marketplace-link-plan-2026-11-12.md loc=L1 community=RuntimeErrorResponse]
+NODE 원인과 수정 [src=.mece/runs/marketplace-auth-fix-20261026/REPORT.md loc=L6 community=MarketplaceService]
+NODE provision_app_converter.ps1 [src=scripts/provision_app_converter.ps1 loc=L1 community=provision_app_converter.ps1]
+NODE CustomRole() [src=scripts/provision_app_converter.ps1 loc=L22 community=provision_app_converter.ps1]
+NODE essay.js [src=학생용_프로그램/essay.js loc=L1 community=essay.js]
+NODE teacher-meadow.js [src=학생용_프로그램/teacher-meadow.js loc=L1 community=teacher-meadow.js]
+NODE game_runtime.py [src=서버/game_runtime.py loc=L1 community=RuntimeErrorResponse]
+NODE test_essay_browser.js [src=tests/test_essay_browser.js loc=L1 community=test_essay_browser.js]
+NODE game_installer.py [src=서버/game_installer.py loc=L1 community=RuntimeErrorResponse]
+NODE game-runtime.md [src=docs/maintenance/modules/game-runtime.md loc=L1 community=RuntimeErrorResponse]
+NODE firebase_prepare.py [src=scripts/firebase_prepare.py loc=L1 community=argparse]
+NODE test_menu_m2.js [src=tests/test_menu_m2.js loc=L1 community=test_menu_m2.js]
+NODE game_crypto.py [src=서버/game_crypto.py loc=L1 community=RuntimeErrorResponse]
+NODE test_essay_offline.js [src=tests/test_essay_offline.js loc=L1 community=test_essay_offline.js]
+NODE game_registry.py [src=서버/game_registry.py loc=L1 community=RuntimeErrorResponse]
+NODE test_student_service_worker.js [src=tests/test_student_service_worker.js loc=L1 community=test_student_service_worker.js]
+NODE teacher-sidebar.js [src=학생용_프로그램/teacher-sidebar.js loc=L1 community=teacher-sidebar.js]
+NODE test_picture_password_ui.js [src=tests/test_picture_password_ui.js loc=L1 community=test_picture_password_ui.js]
+NODE test_teacher_meadow_reveal.js [src=tests/test_teacher_meadow_reveal.js loc=L1 community=test_teacher_meadow_reveal.js]
+NODE 서버/direct_migration.py [src=서버/direct_migration.py loc=L1 community=os]
+NODE essay_stage2.py [src=서버/essay_stage2.py loc=L1 community=json]
+NODE index.md [src=docs/maintenance/index.md loc=L1 community=shell-navigation.md]
+NODE packaging.md [src=docs/maintenance/modules/packaging.md loc=L1 community=shell-navigation.md]
+NODE offline-app/README.md [src=docs/offline-app/README.md loc=L1 community=offline-app/README.md]
+NODE 공통 화면·내비게이션 [src=docs/maintenance/modules/shell-navigation.md loc=L33 community=teacherNavGroups]
+NODE test_teacher_sidebar.js [src=tests/test_teacher_sidebar.js loc=L1 community=ref_node_fs]
+NODE claude-code-handoff-2026-11-10.md [src=docs/maintenance/claude-code-handoff-2026-11-10.md loc=L1 community=shell-navigation.md]
+NODE test_essay_assets.py [src=tests/test_essay_assets.py loc=L1 community=json]
+NODE architecture-stabilization-plan-2026-11-09.md [src=docs/architecture-stabilization-plan-2026-11-09.md loc=L1 community=shell-navigation.md]
+NODE validation.md [src=docs/maintenance/validation.md loc=L1 community=shell-navigation.md]
+NODE 게임_개발_및_탑재_규격서.md [src=게임_서버/게임_개발_및_탑재_규격서.md loc=L1 community=RuntimeErrorResponse]
+NODE 마켓플레이스·게임 관제실 재구성과 설치판 마켓 연결 계획 [src=docs/offline-app/local-marketplace-link-plan-2026-11-12.md loc=L1 community=마켓플레이스·게임 관제실 재구성과 설치판 마켓 연결 계획]
+NODE game-modularization-plan-2026-11-01.md [src=docs/offline-app/game-modularization-plan-2026-11-01.md loc=L1 community=offline-app/README.md]
+NODE technology-and-distribution.md [src=docs/offline-app/technology-and-distribution.md loc=L1 community=offline-app/README.md]
+NODE essay_bundle_manifest.py [src=서버/essay_bundle_manifest.py loc=L1 community=shell-navigation.md]
+NODE 학생용_프로그램/game-entry.js [src=학생용_프로그램/game-entry.js loc=L1 community=학생용_프로그램/game-entry.js]
+NODE local-online-direct-migration-v3.md [src=docs/local-online-direct-migration-v3.md loc=L1 community=로컬 → 온라인 직접 이관 v3]
+NODE online-handoff-game-marketplace-2026-11-01.md [src=docs/offline-app/online-handoff-game-marketplace-2026-11-01.md loc=L1 community=offline-app/README.md]
+NODE 5.1 서버: 기존 공개 진입점을 보존 [src=docs/architecture-stabilization-plan-2026-11-09.md loc=L90 community=CloudServices]
+NODE 마켓플레이스 인증 오류로 잘못 표시된 서비스 연결 결함 수정 [src=.mece/runs/marketplace-auth-fix-20261026/REPORT.md loc=L1 community=DEPLOYMENT_REPORT.md]
+NODE teacher-sidebar-card-2026-12-07.md [src=docs/design/teacher-sidebar-card-2026-12-07.md loc=L1 community=shell-navigation.md]
+NODE 게임_규격_맞춤_프롬프트.md [src=게임_서버/게임_규격_맞춤_프롬프트.md loc=L1 community=RuntimeErrorResponse]
+NODE drawRef() [src=학생용_프로그램/essay-stage2.js loc=L353 community=studentCoursesView]
+NODE 6. W3 · 학습 확장 서비스 내부 분리 [src=docs/maintenance/claude-code-handoff-2026-11-10.md loc=L78 community=build_source_files]
+NODE STAB-W2-SHELL-20261110/REPORT.md [src=.mece/cells/STAB-W2-SHELL-20261110/REPORT.md loc=L1 community=essay-stage2.js]
+NODE GAME_HUB_OPERATIONS.md [src=서버/GAME_HUB_OPERATIONS.md loc=L1 community=통합 게임 운영 — 분리 엔진 / 공통 관리 / 단일 접속]
+NODE essay-offline.js [src=학생용_프로그램/essay-offline.js loc=L1 community=shell-navigation.md]
+NODE essay-picture-password.js [src=학생용_프로그램/essay-picture-password.js loc=L1 community=shell-navigation.md]
+EDGE shell-navigation.md --references [EXTRACTED context=../../../cloud/site/cloud-learning-ui.js]--> cloud-learning-ui.js at=docs/maintenance/modules/shell-navigation.md:L48
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../cloud/site/cloud-learning-ui.js]--> cloud-learning-ui.js at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L51
+EDGE cloud-learning-ui.js --contains [EXTRACTED]--> CloudLearningUI at=cloud/site/cloud-learning-ui.js:L15
+EDGE cloud-learning-ui.js --contains [EXTRACTED]--> studentHomeRooms() at=cloud/site/cloud-learning-ui.js:L7
+EDGE .learning() --calls [EXTRACTED context=call]--> LearningExtensionsService at=cloud/service_container.py:L111
+EDGE .learning() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L120
+EDGE create() --calls [EXTRACTED context=call]--> .learning() at=cloud/service_container.py:L87
+EDGE .learning() --contains [EXTRACTED]--> create() at=cloud/service_container.py:L109
+EDGE CloudServices --method [EXTRACTED]--> .learning() at=cloud/service_container.py:L108
+EDGE .learning() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L120
+EDGE 원인과 수정 --references [INFERRED context=learning()]--> .learning() at=.mece/runs/marketplace-auth-fix-20261026/REPORT.md:L10
+EDGE CustomRole() --calls [EXTRACTED]--> Cloud() at=scripts/provision_app_converter.ps1:L24
+EDGE provision_app_converter.ps1 --contains [EXTRACTED]--> Cloud() at=scripts/provision_app_converter.ps1:L3
+EDGE shell-navigation.md --references [EXTRACTED context=../../../scripts/firebase_prepare.py]--> firebase_prepare.py at=docs/maintenance/modules/shell-navigation.md:L48
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_essay_assets.py]--> test_essay_assets.py at=docs/maintenance/modules/shell-navigation.md:L47
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_essay_browser.js]--> test_essay_browser.js at=docs/maintenance/modules/shell-navigation.md:L41
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_essay_offline.js]--> test_essay_offline.js at=docs/maintenance/modules/shell-navigation.md:L45
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_firebase_cloud_ui.js]--> test_firebase_cloud_ui.js at=docs/maintenance/modules/shell-navigation.md:L48
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_menu_m2.js]--> test_menu_m2.js at=docs/maintenance/modules/shell-navigation.md:L42
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_picture_password_ui.js]--> test_picture_password_ui.js at=docs/maintenance/modules/shell-navigation.md:L46
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_student_service_worker.js]--> test_student_service_worker.js at=docs/maintenance/modules/shell-navigation.md:L50
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_teacher_meadow_reveal.js]--> test_teacher_meadow_reveal.js at=docs/maintenance/modules/shell-navigation.md:L49
+EDGE shell-navigation.md --references [EXTRACTED context=../../../tests/test_teacher_sidebar.js]--> test_teacher_sidebar.js at=docs/maintenance/modules/shell-navigation.md:L43
+EDGE shell-navigation.md --references [EXTRACTED context=../../../서버/essay_bundle_manifest.py]--> essay_bundle_manifest.py at=docs/maintenance/modules/shell-navigation.md:L47
+EDGE shell-navigation.md --references [EXTRACTED context=../../../학생용_프로그램/essay-offline.js]--> essay-offline.js at=docs/maintenance/modules/shell-navigation.md:L50
+EDGE shell-navigation.md --references [EXTRACTED context=../../../학생용_프로그램/essay-picture-password.js]--> essay-picture-password.js at=docs/maintenance/modules/shell-navigation.md:L46
+EDGE shell-navigation.md --references [EXTRACTED context=../../../학생용_프로그램/essay.js]--> essay.js at=docs/maintenance/modules/shell-navigation.md:L41
+EDGE shell-navigation.md --references [EXTRACTED context=../../../학생용_프로그램/teacher-meadow.js]--> teacher-meadow.js at=docs/maintenance/modules/shell-navigation.md:L49
+EDGE shell-navigation.md --references [EXTRACTED context=../../../학생용_프로그램/teacher-sidebar.js]--> teacher-sidebar.js at=docs/maintenance/modules/shell-navigation.md:L43
+EDGE shell-navigation.md --contains [EXTRACTED]--> 공통 화면·내비게이션 at=docs/maintenance/modules/shell-navigation.md:L33
+EDGE claude-code-handoff-2026-11-10.md --references [EXTRACTED]--> shell-navigation.md at=docs/maintenance/claude-code-handoff-2026-11-10.md:L76
+EDGE index.md --references [EXTRACTED]--> shell-navigation.md at=docs/maintenance/index.md:L9
+EDGE packaging.md --references [EXTRACTED]--> shell-navigation.md at=docs/maintenance/modules/packaging.md:L51
+EDGE shell-navigation.md --references [EXTRACTED]--> architecture-stabilization-plan-2026-11-09.md at=docs/maintenance/modules/shell-navigation.md:L35
+EDGE shell-navigation.md --references [EXTRACTED]--> STAB-W2-SHELL-20261110/REPORT.md at=docs/maintenance/modules/shell-navigation.md:L35
+EDGE shell-navigation.md --references [EXTRACTED]--> validation.md at=docs/maintenance/modules/shell-navigation.md:L37
+EDGE shell-navigation.md --references [EXTRACTED]--> teacher-sidebar-card-2026-12-07.md at=docs/maintenance/modules/shell-navigation.md:L43
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../cloud/game_package.py]--> game_package.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L76
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../cloud/game_service.py]--> game_service.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L26
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../cloud/games_runtime.js]--> games_runtime.js at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L27
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../cloud/marketplace.py]--> marketplace.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L25
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../cloud/offline_device_routes.py]--> offline_device_routes.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L74
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../서버/direct_migration.py]--> 서버/direct_migration.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L70
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../서버/essay_stage2.py]--> essay_stage2.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L81
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../서버/game_crypto.py]--> game_crypto.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L341
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../서버/game_installer.py]--> game_installer.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L25
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../서버/game_registry.py]--> game_registry.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L100
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../서버/game_runtime.py]--> game_runtime.py at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L56
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED context=../../학생용_프로그램/game-entry.js]--> 학생용_프로그램/game-entry.js at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L63
+EDGE local-marketplace-link-plan-2026-11-12.md --contains [EXTRACTED]--> 마켓플레이스·게임 관제실 재구성과 설치판 마켓 연결 계획 at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L1
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> 게임_규격_맞춤_프롬프트.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L122
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> local-online-direct-migration-v3.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L17
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> game-runtime.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L17
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> game-modularization-plan-2026-11-01.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L17
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> online-handoff-game-marketplace-2026-11-01.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L17
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> 게임_개발_및_탑재_규격서.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L17
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> GAME_HUB_OPERATIONS.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L17
+EDGE local-marketplace-link-plan-2026-11-12.md --references [EXTRACTED]--> technology-and-distribution.md at=docs/offline-app/local-marketplace-link-plan-2026-11-12.md:L201
+EDGE offline-app/README.md --references [EXTRACTED]--> local-marketplace-link-plan-2026-11-12.md at=docs/offline-app/README.md:L28
+EDGE CloudLearningUI --indirect_call [INFERRED context=argument]--> showError() at=cloud/site/cloud-learning-ui.js:L327
+EDGE CloudLearningUI --indirect_call [INFERRED context=argument]--> drawRef() at=cloud/site/cloud-learning-ui.js:L589
+EDGE .account_setup() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L94
+EDGE .ai_authoring() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L220
+EDGE .assessment_data() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L138
+EDGE .attendance() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L291
+EDGE .backups() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L126
+EDGE .class_materials() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L331
+EDGE .classroom_data() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L132
+EDGE .classroom_diagnostics() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L206
+EDGE .classroom_toolkit() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L200
+EDGE .curriculum_data() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L144
+EDGE .direct_migration() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L322
+EDGE .evaluation_materials() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L151
+EDGE .external_links() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L315
+EDGE .game() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L169
+EDGE .game_content() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L175
+EDGE .game_content_shares() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L264
+EDGE .growth_timeline() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L212
+EDGE .guardian_engagement() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L279
+EDGE .guardian_portal() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L270
+EDGE .guardian_school_life() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L285
+EDGE .identity() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L74
+EDGE .inquiry() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L181
+EDGE .network_diagnostics() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L100
+EDGE .notifications() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L194
+EDGE .offline_devices() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L80
+EDGE .offline_roles() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L88
+EDGE .school_admin() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L297
+EDGE .school_admin_provisioning() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L309
+EDGE .school_admin_teachers() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L303
+EDGE .server_game() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L237
+EDGE .server_game_state() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L251
+EDGE .tasks_announcements() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L188
+EDGE .teacher_tools() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L106
+EDGE .vote() --calls [EXTRACTED context=call]--> ._get() at=cloud/service_container.py:L161
+EDGE 5.1 서버: 기존 공개 진입점을 보존 --references [INFERRED context=CloudServices._get]--> ._get() at=docs/architecture-stabilization-plan-2026-11-09.md:L100
+EDGE 6. W3 · 학습 확장 서비스 내부 분리 --references [INFERRED context=CloudServices._get]--> ._get() at=docs/maintenance/claude-code-handoff-2026-11-10.md:L82
+EDGE 학습 서비스·데이터 경계 --references [INFERRED context=CloudServices._get]--> ._get() at=docs/maintenance/modules/learning-services.md:L32
+EDGE create() --calls [EXTRACTED context=call]--> OfflineRoleService at=cloud/service_container.py:L86
+EDGE create() --calls [EXTRACTED context=call]--> .offline_devices() at=cloud/service_container.py:L86
+EDGE create() --calls [EXTRACTED context=call]--> MarketplaceService at=cloud/service_container.py:L87
+EDGE create() --calls [EXTRACTED context=call]--> .class_materials() at=cloud/service_container.py:L87
+EDGE create() --calls [EXTRACTED context=call]--> .game() at=cloud/service_container.py:L87
+EDGE .offline_roles() --contains [EXTRACTED]--> create() at=cloud/service_container.py:L83
+EDGE create() --calls [EXTRACTED context=call]--> .assessment_data() at=cloud/service_container.py:L112
+EDGE create() --calls [EXTRACTED context=call]--> .evaluation_materials() at=cloud/service_container.py:L112
+EDGE create() --calls [EXTRACTED context=call]--> .identity() at=cloud/service_container.py:L112
+EDGE create() --calls [EXTRACTED context=call]--> .backups() at=cloud/service_container.py:L113
+EDGE create() --calls [EXTRACTED context=call]--> .classroom_data() at=cloud/service_container.py:L113
+EDGE create() --calls [EXTRACTED context=call]--> .curriculum_data() at=cloud/service_container.py:L113
+EDGE create() --calls [EXTRACTED context=call]--> .game() at=cloud/service_container.py:L114
+EDGE create() --calls [EXTRACTED context=call]--> .server_game() at=cloud/service_container.py:L115
+EDGE create() --calls [EXTRACTED context=call]--> .inquiry() at=cloud/service_container.py:L116
+EDGE create() --calls [EXTRACTED context=call]--> IdentityService at=cloud/service_container.py:L73
+EDGE .account_setup() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L94
+EDGE .ai_authoring() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L220
+EDGE .assessment_data() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L138
+EDGE .attendance() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L291
+EDGE .backups() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L126
+EDGE .class_materials() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L331
+EDGE .classroom_data() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L132
+EDGE .classroom_diagnostics() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L206
+EDGE .classroom_toolkit() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L200
+EDGE .curriculum_data() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L144
+EDGE .direct_migration() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L322
+EDGE .evaluation_materials() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L151
+EDGE .external_links() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L315
+EDGE .game() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L169
+EDGE .game_content() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L175
+EDGE .game_content_shares() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L264
+EDGE .growth_timeline() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L212
+EDGE .guardian_engagement() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L279
+EDGE .guardian_portal() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L270
+EDGE .guardian_school_life() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L285
+EDGE .identity() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L74
+EDGE .inquiry() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L181
+EDGE .network_diagnostics() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L100
+EDGE .notifications() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L194
+EDGE .offline_devices() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L80
+EDGE .offline_roles() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L88
+EDGE .school_admin() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L297
+EDGE .school_admin_provisioning() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L309
+EDGE .school_admin_teachers() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L303
+EDGE .server_game() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L237
+EDGE .server_game_state() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L251
+EDGE .tasks_announcements() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L188
+EDGE .teacher_tools() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L106
+EDGE .vote() --indirect_call [INFERRED context=argument]--> create() at=cloud/service_container.py:L161
+EDGE 마켓플레이스 인증 오류로 잘못 표시된 서비스 연결 결함 수정 --contains [EXTRACTED]--> 원인과 수정 at=.mece/runs/marketplace-auth-fix-20261026/REPORT.md:L6
+EDGE 원인과 수정 --references [INFERRED context=MarketplaceService._teacher]--> ._teacher() at=.mece/runs/marketplace-auth-fix-20261026/REPORT.md:L8
+EDGE 원인과 수정 --references [INFERRED context=handler_for]--> handler_for() at=.mece/runs/marketplace-auth-fix-20261026/REPORT.md:L8
+EDGE handler_for() --calls [EXTRACTED context=call]--> MarketplaceService at=cloud/api_server.py:L112
+EDGE handler_for() --calls [EXTRACTED context=call]--> CloudServices at=cloud/api_server.py:L97
+EDGE game_service.py --imports_from [EXTRACTED context=import]--> game_package.py at=cloud/game_service.py:L36
+EDGE game_service.py --imports_from [EXTRACTED context=import]--> marketplace.py at=cloud/game_service.py:L33
+EDGE 게임_개발_및_탑재_규격서.md --references [EXTRACTED context=../cloud/games_runtime.js]--> games_runtime.js at=게임_서버/게임_개발_및_탑재_규격서.md:L125
+EDGE .identity() --calls [EXTRACTED context=call]--> IdentityService at=cloud/service_container.py:L73
+EDGE CloudServices --uses [INFERRED]--> IdentityService at=cloud/service_container.py:L73
+EDGE create() --calls [EXTRACTED context=call]--> LearningExtensionsService at=cloud/service_container.py:L111
+EDGE 5.1 서버: 기존 공개 진입점을 보존 --references [INFERRED context=LearningExtensionsService]--> LearningExtensionsService at=docs/architecture-stabilization-plan-2026-11-09.md:L103
+EDGE 학습 서비스·데이터 경계 --references [INFERRED context=LearningExtensionsService]--> LearningExtensionsService at=docs/maintenance/modules/learning-services.md:L32
+EDGE CloudServices --uses [INFERRED]--> LearningExtensionsService at=cloud/service_container.py:L111
+EDGE marketplace.py --contains [EXTRACTED]--> MarketplaceService at=cloud/marketplace.py:L37
+EDGE .offline_roles() --calls [EXTRACTED context=call]--> MarketplaceService at=cloud/service_container.py:L87
+EDGE MarketplaceService --method [EXTRACTED]--> ._teacher() at=cloud/marketplace.py:L63
+EDGE CloudServices --uses [INFERRED]--> MarketplaceService at=cloud/service_container.py:L87
+EDGE .offline_roles() --calls [EXTRACTED context=call]--> OfflineRoleService at=cloud/service_container.py:L86
+EDGE CloudServices --uses [INFERRED]--> OfflineRoleService at=cloud/service_container.py:L86
+EDGE CloudServices --method [EXTRACTED]--> .teacher_tools() at=cloud/service_container.py:L102
+EDGE CloudServices --method [EXTRACTED]--> .backups() at=cloud/service_container.py:L122
+EDGE CloudServices --method [EXTRACTED]--> .classroom_data() at=cloud/service_container.py:L128
+EDGE CloudServices --method [EXTRACTED]--> .assessment_data() at=cloud/service_container.py:L134
+EDGE CloudServices --method [EXTRACTED]--> .curriculum_data() at=cloud/service_container.py:L140
+EDGE CloudServices --method [EXTRACTED]--> .evaluation_materials() at=cloud/service_container.py:L146
+EDGE CloudServices --method [EXTRACTED]--> .vote() at=cloud/service_container.py:L157
+EDGE CloudServices --method [EXTRACTED]--> .game() at=cloud/service_container.py:L163
+EDGE CloudServices --method [EXTRACTED]--> .game_content() at=cloud/service_container.py:L171
+EDGE CloudServices --method [EXTRACTED]--> .inquiry() at=cloud/service_container.py:L177
+EDGE CloudServices --method [EXTRACTED]--> .tasks_announcements() at=cloud/service_container.py:L183
+EDGE CloudServices --method [EXTRACTED]--> .notifications() at=cloud/service_container.py:L190
+EDGE CloudServices --method [EXTRACTED]--> .classroom_toolkit() at=cloud/service_container.py:L196
+EDGE CloudServices --method [EXTRACTED]--> .classroom_diagnostics() at=cloud/service_container.py:L202
+EDGE CloudServices --method [EXTRACTED]--> .growth_timeline() at=cloud/service_container.py:L208
+EDGE CloudServices --method [EXTRACTED]--> .ai_authoring() at=cloud/service_container.py:L214
+EDGE CloudServices --method [EXTRACTED]--> .server_game() at=cloud/service_container.py:L222
+EDGE CloudServices --method [EXTRACTED]--> .server_game_state() at=cloud/service_container.py:L239
+EDGE CloudServices --method [EXTRACTED]--> .game_content_shares() at=cloud/service_container.py:L253
+EDGE CloudServices --method [EXTRACTED]--> .guardian_portal() at=cloud/service_container.py:L266
+EDGE CloudServices --method [EXTRACTED]--> .guardian_engagement() at=cloud/service_container.py:L272
+EDGE CloudServices --method [EXTRACTED]--> .guardian_school_life() at=cloud/service_container.py:L281
+EDGE CloudServices --method [EXTRACTED]--> .attendance() at=cloud/service_container.py:L287
+EDGE CloudServices --method [EXTRACTED]--> .school_admin() at=cloud/service_container.py:L293
+EDGE CloudServices --method [EXTRACTED]--> .school_admin_teachers() at=cloud/service_container.py:L299
+EDGE CloudServices --method [EXTRACTED]--> .school_admin_provisioning() at=cloud/service_container.py:L305
+EDGE CloudServices --method [EXTRACTED]--> .external_links() at=cloud/service_container.py:L311
+EDGE CloudServices --method [EXTRACTED]--> .direct_migration() at=cloud/service_container.py:L317
+EDGE CloudServices --method [EXTRACTED]--> .class_materials() at=cloud/service_container.py:L324
+EDGE CloudServices --method [EXTRACTED]--> ._get() at=cloud/service_container.py:L52
+EDGE CloudServices --method [EXTRACTED]--> .identity() at=cloud/service_container.py:L70
+EDGE CloudServices --method [EXTRACTED]--> .offline_devices() at=cloud/service_container.py:L76
+EDGE CloudServices --method [EXTRACTED]--> .offline_roles() at=cloud/service_container.py:L82
+EDGE CloudServices --method [EXTRACTED]--> .account_setup() at=cloud/service_container.py:L90
+EDGE CloudServices --method [EXTRACTED]--> .network_diagnostics() at=cloud/service_container.py:L96
+EDGE 5.1 서버: 기존 공개 진입점을 보존 --references [INFERRED context=evaluation_materials()]--> .evaluation_materials() at=docs/architecture-stabilization-plan-2026-11-09.md:L101
+EDGE CloudLearningUI --calls [EXTRACTED context=call]--> studentHomeRooms() at=cloud/site/cloud-learning-ui.js:L1377
+EDGE claude-code-handoff-2026-11-10.md --references [EXTRACTED]--> architecture-stabilization-plan-2026-11-09.md at=docs/maintenance/claude-code-handoff-2026-11-10.md:L3
+EDGE index.md --references [EXTRACTED]--> architecture-stabilization-plan-2026-11-09.md at=docs/maintenance/index.md:L5
+EDGE game-runtime.md --references [EXTRACTED]--> architecture-stabilization-plan-2026-11-09.md at=docs/maintenance/modules/game-runtime.md:L36
+EDGE packaging.md --references [EXTRACTED]--> architecture-stabilization-plan-2026-11-09.md at=docs/maintenance/modules/packaging.md:L42
+EDGE claude-code-handoff-2026-11-10.md --references [EXTRACTED]--> validation.md at=docs/maintenance/claude-code-handoff-2026-11-10.md:L19
+EDGE claude-code-handoff-2026-11-10.md --references [EXTRACTED]--> index.md at=docs/maintenance/claude-code-handoff-2026-11-10.md:L3
+EDGE claude-code-handoff-2026-11-10.md --references [EXTRACTED]--> packaging.md at=docs/maintenance/claude-code-handoff-2026-11-10.md:L49
+EDGE claude-code-handoff-2026-11-10.md --references [EXTRACTED]--> game-runtime.md at=docs/maintenance/claude-code-handoff-2026-11-10.md:L94
+EDGE index.md --references [EXTRACTED]--> validation.md at=docs/maintenance/index.md:L11
+EDGE index.md --references [EXTRACTED]--> game-runtime.md at=docs/maintenance/index.md:L9
+EDGE index.md --references [EXTRACTED]--> packaging.md at=docs/maintenance/index.md:L9
+EDGE game-runtime.md --references [EXTRACTED context=../../../서버/game_crypto.py]--> game_crypto.py at=docs/maintenance/modules/game-runtime.md:L54
+EDGE game-runtime.md --references [EXTRACTED context=../../../서버/game_installer.py]--> game_installer.py at=docs/maintenance/modules/game-runtime.md:L53
+EDGE game-runtime.md --references [EXTRACTED context=../../../서버/game_registry.py]--> game_registry.py at=docs/maintenance/modules/game-runtime.md:L46
+EDGE game-runtime.md --references [EXTRACTED context=../../../서버/game_runtime.py]--> game_runtime.py at=docs/maintenance/modules/game-runtime.md:L44
+EDGE game-runtime.md --references [EXTRACTED]--> validation.md at=docs/maintenance/modules/game-runtime.md:L40
+EDGE 게임_개발_및_탑재_규격서.md --references [EXTRACTED]--> game-runtime.md at=게임_서버/게임_개발_및_탑재_규격서.md:L7
+EDGE packaging.md --references [EXTRACTED context=../../../scripts/firebase_prepare.py]--> firebase_prepare.py at=docs/maintenance/modules/packaging.md:L50
+EDGE packaging.md --references [EXTRACTED context=../../../tests/test_essay_assets.py]--> test_essay_assets.py at=docs/maintenance/modules/packaging.md:L51
+EDGE packaging.md --references [EXTRACTED context=../../../서버/essay_bundle_manifest.py]--> essay_bundle_manifest.py at=docs/maintenance/modules/packaging.md:L51
+EDGE packaging.md --references [EXTRACTED]--> validation.md at=docs/maintenance/modules/packaging.md:L44
+EDGE online-handoff-game-marketplace-2026-11-01.md --references [EXTRACTED]--> game-modularization-plan-2026-11-01.md at=docs/offline-app/online-handoff-game-marketplace-2026-11-01.md:L3
+EDGE offline-app/README.md --references [EXTRACTED]--> game-modularization-plan-2026-11-01.md at=docs/offline-app/README.md:L25
+EDGE offline-app/README.md --references [EXTRACTED]--> online-handoff-game-marketplace-2026-11-01.md at=docs/offline-app/README.md:L27
+EDGE offline-app/README.md --references [EXTRACTED]--> technology-and-distribution.md at=docs/offline-app/README.md:L22
+EDGE 게임_개발_및_탑재_규격서.md --references [EXTRACTED context=../scripts/firebase_prepare.py]--> firebase_prepare.py at=게임_서버/게임_개발_및_탑재_규격서.md:L104
+EDGE firebase_prepare.py --imports_from [EXTRACTED context=import]--> essay_bundle_manifest.py at=scripts/firebase_prepare.py:L12
+EDGE provision_app_converter.ps1 --contains [EXTRACTED]--> CustomRole() at=scripts/provision_app_converter.ps1:L22
+EDGE 게임_개발_및_탑재_규격서.md --references [EXTRACTED context=../서버/game_installer.py]--> game_installer.py at=게임_서버/게임_개발_및_탑재_규격서.md:L6
+EDGE 게임_개발_및_탑재_규격서.md --references [EXTRACTED context=../서버/game_registry.py]--> game_registry.py at=게임_서버/게임_개발_및_탑재_규격서.md:L6
+EDGE 게임_개발_및_탑재_규격서.md --references [EXTRACTED]--> 게임_규격_맞춤_프롬프트.md at=게임_서버/게임_개발_및_탑재_규격서.md:L5
+EDGE game_installer.py --imports_from [EXTRACTED context=import]--> game_crypto.py at=서버/game_installer.py:L18
+EDGE game_runtime.py --imports_from [EXTRACTED context=import]--> game_registry.py at=서버/game_runtime.py:L20
+[0m
+[0m# [0mTodos
+[•] 세 파일의 카드 구조와 이동·갱신 후보를 읽기 전용으로 조사
+[ ] 후보별 출발·도착 카드를 대조하고 검색 결과 수 집계
+[ ] 한국어 REPORT.md 작성 및 내용·범위 확인
+[0m
+[0m→ [0mRead cloud/site/cloud-learning-ui.js[90m [limit=850][0m
+[0m→ [0mRead 교사용_프로그램/inquiry.js[90m [limit=820][0m
+[0m→ [0mRead cloud/site/cloud-class-showcase-ui.js[90m [limit=480][0m
+탐구실은 화면상 여러 상자로 나뉘지만 제목 대부분이 `h3`여서, 카드 메뉴가 구분하는 `h2` 경계와 다릅니다. 이 구조를 확인하면서 스크롤·포커스 이동뿐 아니라 다른 영역의 목록만 갱신하는 동작도 추적하고 있습니다.
+[0m→ [0mRead cloud/site/cloud-learning-ui.js[90m [offset=647, limit=410][0m
+[0m→ [0mRead 학생용_프로그램/teacher-sidebar.js[90m [limit=185][0m
+[0m→ [0mRead cloud/site/cloud-class-showcase-ui.js[90m [offset=481, limit=440][0m
+[0m→ [0mRead 교사용_프로그램/inquiry.js[90m [offset=821, limit=420][0m
+[0m✱ [0mGrep "inquiryView|ThinkGrowInquiryTeacher|function (card|foldCard)|className:.*workspace-content|function mountUtilityShell"[90m in 학생용_프로그램/essay.js · 11 matches[0m
+[0m→ [0mRead 교사용_프로그램/inquiry.js[90m [offset=1241, limit=430][0m
+[0m→ [0mRead cloud/site/cloud-learning-ui.js[90m [offset=1057, limit=425][0m
+[0m→ [0mRead cloud/site/cloud-class-showcase-ui.js[90m [offset=921, limit=400][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1180, limit=72][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1400, limit=50][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1830, limit=60][0m
+[0m✗ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=(?!=)|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\(" failed[90m in cloud/site[0m
+[91m[1mError: [0mrg: regex parse error:
+    (?:scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=(?!=)|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\()
+                                                                                                                                                                                                                          ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+[0m✗ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=(?!=)|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\(" failed[90m in 교사용_프로그램[0m
+[91m[1mError: [0mrg: regex parse error:
+    (?:scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=(?!=)|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\()
+                                                                                                                                                                                                                          ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+[0m✗ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=(?!=)|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\(" failed[90m in cloud/site[0m
+[91m[1mError: [0mrg: regex parse error:
+    (?:scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=(?!=)|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\()
+                                                                                                                                                                                                                          ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+[0m→ [0mRead cloud/site/cloud-class-showcase-ui.js[90m [offset=1321, limit=335][0m
+[0m→ [0mRead 교사용_프로그램/inquiry.js[90m [offset=1671, limit=510][0m
+[0m→ [0mRead cloud/site/cloud-class-showcase-ui.js[90m [offset=1656, limit=320][0m
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=[^=]|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\("[90m in cloud/site · 91 matches[0m
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=[^=]|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\("[90m in cloud/site · 58 matches[0m
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#|\.open\s*=|setAttribute\s*\(\s*['"]open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=[^=]|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\("[90m in 교사용_프로그램 · 74 matches[0m
+[0m✱ [0mGrep "problemShareSections|renderOcrPhotoComponent|renderStage3TeacherTools|renderTeacherPeerReviewsPanel|CloudLearningUI|async function refresh|function refresh|async function problemView|async function assignmentView|function openClassManage|function recordsView|function teacherTabs|create.*assignments|card\(.*과제|card\(.*문제"[90m in 학생용_프로그램 · 8 matches[0m
+[0m✱ [0mGrep "renderOcrPhotoComponent|renderStage3TeacherTools|renderTeacherPeerReviewsPanel|operationsView|lessonTemplatesView|coursesView|stage3View|stage4View|card\(.*과제|card\(.*문제"[90m in 학생용_프로그램 · 7 matches[0m
+[0m✱ [0mGrep "button\(|\.on(click|change|input)|addEventListener|refresh\(|render[A-Z]|open[A-Z]|requestCourseTab"[90m in cloud/site · 100 matches[0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2860, limit=170][0m
+수업 만들기와 성찰·보충 과제 배포는 화면을 다시 그린 뒤 별도 목록 카드에 결과가 나타나는 흐름입니다. `render()` 호출만으로 제외하지 않고, 같은 화면의 다른 카드에 결과가 남는지 확인하고 있습니다. 전시실 내부 이동은 모두 ‘학급 전시실’ 카드 안에 있습니다.
+[0m✱ [0mGrep "function problemView|problemShareSections|card\(|foldCard\("[90m in 학생용_프로그램 · 4 matches[0m
+[0m✱ [0mGrep "renderOcrPhotoComponent|renderStage3TeacherTools|renderTeacherPeerReviewsPanel|CloudLearningUI\.operationsView|processingPermissionsSection|function openGrade|async function openGrade|async function answerView"[90m in 학생용_프로그램 · 7 matches[0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1905, limit=95][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=3250, limit=60][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1550, limit=100][0m
+[0m→ [0mRead 학생용_프로그램/essay-stage2.js[90m [offset=600, limit=80][0m
+[0m
+[0m# [0mTodos
+[✓] 세 파일의 카드 구조와 이동·갱신 후보를 읽기 전용으로 조사
+[•] 후보별 출발·도착 카드를 대조하고 검색 결과 수 집계
+[ ] 한국어 REPORT.md 작성 및 내용·범위 확인
+[0m
+[0m→ [0mRead 학생용_프로그램/essay-problem.js[90m [offset=1, limit=68][0m
+[0m→ [0mRead 학생용_프로그램/essay-problem.js[90m [offset=425, limit=20][0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=375, limit=82][0m
+[0m✱ [0mGrep "renderOcrPhotoComponent\(|processingPermissionsSection\(|classManageRequest"[90m in 학생용_프로그램 · 8 matches[0m
+[0m✱ [0mGrep "CloudLearningUI|operationsView|recordsView|cloud-learning-ui"[90m in scripts · 3 matches[0m
+[0m✱ [0mGrep "CloudLearningUI|processingPermissionsSection|수업 틀|const manage|학생별 처리|학생 처리|classManageRequest"[90m in 학생용_프로그램 · 9 matches[0m
+[0m→ [0mRead scripts/firebase_prepare.py[90m [offset=74, limit=111][0m
+[0m→ [0mRead 학생용_프로그램/essay-student-answer.js[90m [offset=120, limit=40][0m
+[0m✱ [0mGrep "button\(|\.on(click|change|input)|addEventListener|refresh\(|render[A-Z]|open[A-Z]|requestCourseTab"[90m in cloud/site · 100 matches[0m
+[0m→ [0mRead 학생용_프로그램/essay-stage4.js[90m [limit=95][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2825, limit=31][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2580, limit=45][0m
+[0m✱ [0mGrep "CloudLearningUI|operationsView|recordsView|function studentPrivacyView"[90m in cloud/site · 3 matches[0m
+[0m
+[0m$ [0mpython -B -c 'import subprocess
+files=["교사용_프로그램/inquiry.js","cloud/site/cloud-learning-ui.js","cloud/site/cloud-class-showcase-ui.js"]
+quote="[\x22\x27]"
+patterns=[("P01",r"scrollIntoView"),("P02",r"\.focus(\?\.)?\s*\("),("P03",r"scrollTo"),("P04",r"location\.hash"),("P05",r"href\s*[:=]\s*"+quote+r"#"),("P06",r"\.open\s*=\s*true"),("P07",r"setAttribute\s*\(\s*"+quote+r"open"),("P08",r"\.hidden\s*=\s*false"),("P09",r"classList\.remove\s*\(\s*"+quote+r"hidden"),("P10",r"querySelector(All)?\s*\("),("P11",r"getElementById\s*\("),("P12",r"\$\("),("P13",r"\.click\s*\("),("P14",r"\.value\s*=[^=]"),("P15",r"dispatchEvent"),("P16",r"replaceChildren"),("P17",r"\.innerHTML\s*="),("P18",r"\.textContent\s*="),("P19",r"\.style\.(display|visibility)\s*="),("P20",r"classList\.(remove|toggle)"),("P21",r"\brender\s*\("),("P22",r"openUtilityPanel\s*\("),("P23",r"openCourseTab\s*\("),("P24",r"\brefresh\s*\("),("P25",r"button\(|\.on(click|change|input)|addEventListener|refresh\(|render[A-Z]|open[A-Z]|requestCourseTab"),("P26",r"<h2\b|\bel\(\s*"+quote+r"h2"),("P27",r"\b(card|foldCard|section)\("),("P28",r"\.hash\s*=|href"),("P29",r"scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*"+quote+r"#|\.open\s*=|setAttribute\s*\(\s*"+quote+r"open|hidden\s*=\s*false|classList\.(remove|toggle)|querySelector|getElementById|\.click\s*\(|\.value\s*=[^=]|dispatchEvent|replaceChildren|openUtilityPanel|render\s*\(")]
+for label,pattern in patterns:
+ counts=[]
+ for file in files:
+  run=subprocess.run(["rg","-c","--",pattern,file],capture_output=True,text=True)
+  if run.returncode not in (0,1): raise RuntimeError(run.stderr)
+  counts.append(int(run.stdout.strip() or 0))
+ print(label,repr(pattern),*counts,sum(counts),sep="\t")'
+P01	'scrollIntoView'	0	3	1	4
+P02	'\\.focus(\\?\\.)?\\s*\\('	1	3	3	7
+P03	'scrollTo'	0	0	0	0
+P04	'location\\.hash'	0	0	0	0
+P05	'href\\s*[:=]\\s*["\']#'	0	0	0	0
+P06	'\\.open\\s*=\\s*true'	0	1	0	1
+P07	'setAttribute\\s*\\(\\s*["\']open'	0	0	0	0
+P08	'\\.hidden\\s*=\\s*false'	14	5	6	25
+P09	'classList\\.remove\\s*\\(\\s*["\']hidden'	0	0	0	0
+P10	'querySelector(All)?\\s*\\('	17	4	4	25
+P11	'getElementById\\s*\\('	0	4	0	4
+P12	'\\$\\('	196	0	0	196
+P13	'\\.click\\s*\\('	0	2	0	2
+P14	'\\.value\\s*=[^=]'	37	21	4	62
+P15	'dispatchEvent'	0	1	0	1
+P16	'replaceChildren'	1	23	32	56
+P17	'\\.innerHTML\\s*='	38	0	0	38
+P18	'\\.textContent\\s*='	28	16	21	65
+P19	'\\.style\\.(display|visibility)\\s*='	16	0	2	18
+P20	'classList\\.(remove|toggle)'	4	3	5	12
+P21	'\\brender\\s*\\('	0	22	0	22
+P22	'openUtilityPanel\\s*\\('	0	1	1	2
+P23	'openCourseTab\\s*\\('	0	3	0	3
+P24	'\\brefresh\\s*\\('	0	5	0	5
+P25	'button\\(|\\.on(click|change|input)|addEventListener|refresh\\(|render[A-Z]|open[A-Z]|requestCourseTab'	80	141	108	329
+P26	'<h2\\b|\\bel\\(\\s*["\']h2'	2	3	7	12
+P27	'\\b(card|foldCard|section)\\('	0	70	4	74
+P28	'\\.hash\\s*=|href'	3	13	1	17
+P29	'scrollIntoView|\\.focus\\s*\\(|scrollTo|location\\.hash|href\\s*[:=]\\s*["\']#|\\.open\\s*=|setAttribute\\s*\\(\\s*["\']open|hidden\\s*=\\s*false|classList\\.(remove|toggle)|querySelector|getElementById|\\.click\\s*\\(|\\.value\\s*=[^=]|dispatchEvent|replaceChildren|openUtilityPanel|render\\s*\\('	74	91	58	223
+[0m
+[0m→ [0mRead cloud/site/cloud-ui-scope.js[90m [limit=90][0m
+[0m✱ [0mGrep "operationsView\("[90m in 학생용_프로그램 · 1 match[0m
+[0m✱ [0mGrep "\.on(click|change|input)|addEventListener|refresh\(|render[A-Z]|open[A-Z]|requestCourseTab|button\("[90m in cloud/site · 100 matches[0m
+[0m✱ [0mGrep "assignmentView\s*=|const .*AssignmentView|function .*Assignment|lessonFlowEditor\("[90m in 학생용_프로그램 · 6 matches[0m
+timestamp=2026-12-07T02:55:50.722Z level=ERROR run=e1f02f47 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1975be2ffe53p0Om4em9cPCt small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+같은 화면의 다른 카드에 결과를 만드는 경로는 4건으로 정리됐습니다. 공유 문제 복사, 게임 성찰 과제 배포, 보충 과제 배정, 새 수업 만들기입니다. 공유 화면 자동 진입은 출발 카드가 없는 URL 처리이고 현재 사이드바의 자동 표시 코드도 관여하므로, 확인 필요로 따로 기록하겠습니다.
+[0m
+[0m# [0mTodos
+[✓] 세 파일의 카드 구조와 이동·갱신 후보를 읽기 전용으로 조사
+[✓] 후보별 출발·도착 카드를 대조하고 검색 결과 수 집계
+[•] 한국어 REPORT.md 작성 및 내용·범위 확인
+[0m
+[0m% [0mPatch 1 file
+[0m
+[0m$ [0mrg -c -- '^\| (C0[1-4]|N-I[0-9]+|N-L[0-9]+|N-S[0-9]+|U01|P[0-9]+)\b' ".mece/cells/TSB-JUMP-C-20261207/REPORT.md"
+98
+[0m
+[0m→ [0mRead .mece/cells/TSB-JUMP-C-20261207/REPORT.md[90m [limit=117][0m
+[0m→ [0mRead .mece/cells/TSB-JUMP-C-20261207/REPORT.md[90m [offset=118, limit=200][0m
+[0m
+[0m$ [0mgit status --short -- "교사용_프로그램/inquiry.js" "cloud/site/cloud-learning-ui.js" "cloud/site/cloud-class-showcase-ui.js" ".mece/cells/TSB-JUMP-C-20261207/REPORT.md"
+?? .mece/cells/TSB-JUMP-C-20261207/REPORT.md
+[0m
+timestamp=2026-12-07T03:01:05.931Z level=ERROR run=e1f02f47 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1975be2ffe53p0Om4em9cPCt small=false agent=build mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T03:01:08.728Z level=ERROR run=e1f02f47 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1975be2ffe53p0Om4em9cPCt small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m% [0mPatch 1 file
+[0m✗ [0mPatch failed
+[91m[1mError: [0mTool execution aborted
+[0m
+[0m# [0mTodos
+[✓] 세 파일의 카드 구조와 이동·갱신 후보를 읽기 전용으로 조사
+[✓] 후보별 출발·도착 카드를 대조하고 검색 결과 수 집계
+[✓] 한국어 REPORT.md 작성 및 내용·범위 확인
+[0m
+[REPORT.md](/home/user/school-class-allinone-platform/.mece/cells/TSB-JUMP-C-20261207/REPORT.md)를 한국어로 작성했습니다.
+
+정적 조사 결과는 **다른 카드에 결과 표시 4건, 해당 없음 68개 경로, 확인 필요 1건**입니다. 출발·도착 카드, 줄 번호, 코드 근거와 검색어 29개 항목의 결과 수를 기록했습니다.

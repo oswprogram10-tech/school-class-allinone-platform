@@ -816,6 +816,7 @@ const CloudLearningUI = (() => {
           if(!reviewed.checked) throw new Error('문제 내용과 이용 범위를 검토한 뒤 확인해 주세요.');
           await api('package-import',{package:checked.package,preview_hash:checked.preview_hash,reviewed:true,share_id:item.id});
           notice(checked.question_count?'문제 묶음을 내 문제은행에 복사했습니다. 각 문제의 학습 연결과 비계는 다시 검토해 주세요.':'문제를 내 문제은행에 복사했습니다. 학습 연결과 비계는 다시 검토해 주세요.');
+          globalThis.TeacherSidebar?.choose('문제은행');
           await refresh(); await render('problems');
         },true));
       },true));
@@ -849,6 +850,7 @@ const CloudLearningUI = (() => {
             prompt: gPrompt.value.trim()
           });
           notice('학급에 게임 연계 성찰 과제를 배포했습니다.');
+          globalThis.TeacherSidebar?.choose('과제·제출 현황');
           await refresh(); await render('assignments');
         }, true));
 
@@ -875,6 +877,7 @@ const CloudLearningUI = (() => {
               student_ids: chosenSids
             });
             notice((res.student_count || chosenSids.length) + '명의 학생에게 보충 과제를 배정했습니다.');
+            globalThis.TeacherSidebar?.choose('과제·제출 현황');
             await refresh(); await render('assignments');
           }, true));
         });
@@ -946,6 +949,7 @@ const CloudLearningUI = (() => {
         title:newTitle.value.trim(),subject:newSubject.value.trim(),grade_band:newGrade.value.trim()
       });
       notice('수업을 만들었습니다. 단원과 차시를 구성해 주세요.');
+      globalThis.TeacherSidebar?.choose('내 수업');
       await render('courses');
       return result;
     },true));

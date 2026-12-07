@@ -1,24 +1,24 @@
 # Graph Report - school-class-allinone-platform  (2026-12-07)
 
 ## Corpus Check
-- 8728 files · ~10,120,300 words
+- 8739 files · ~10,166,680 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 44094 file(s) not represented in the graph (top: (none) 37675, .glb 6070, .bcmap 168)
-- WARNING: 44094 of 65791 files seen (67%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 6342 file(s) not represented in the graph (top: .glb 6070, .bcmap 168, .csv 28)
+- WARNING: 6342 of 28050 files seen (23%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 54819 nodes · 117256 edges · 2245 communities (1788 shown, 457 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 10500 edges (avg confidence: 0.87)
+- 54879 nodes · 117362 edges · 2246 communities (1792 shown, 454 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 10549 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a1198c2`
+- Built from commit: `c8877a73`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - XFAObject
-- os
+- handler_for
 - DecodeStream
 - getStringFromWasm0
 - passStringToWasm0
@@ -34,7 +34,7 @@
 - tn
 - b
 - vendor/three.min.js
-- parseObject
+- test_guardian_engagement_attendance.py
 - FormatError
 - three/three.min.js
 - js/three.min.js
@@ -45,9 +45,9 @@
 - AnnotationEditorUIManager
 - unreachable
 - 학생용_프로그램/vendor/three/three.module.min.js
-- Kn
+- .parseObject
 - AnnotationEditor
-- es
+- Ci
 - Lt
 - vt
 - Lt
@@ -63,7 +63,7 @@
 - index-CHw6lM-O.js
 - parseObject
 - index-CRx_yBfk.js
-- Ce
+- se
 - W0
 - vt
 - Ce
@@ -71,11 +71,11 @@
 - PsNode
 - vt
 - .checkAndRepair
-- run_step
+- Ce
 - .createDocumentHandler
 - ColorSpace
 - GuardianEngagementService
-- audit_log_doc
+- EvaluationMaterialsService
 - _clear_room_cache
 - index-CkIdl2av.js
 - sr
@@ -84,7 +84,7 @@
 - DrawingEditor
 - frontend_build/js/game.js
 - ContentObject
-- Ci
+- ._write_classroom_actions
 - e
 - es
 - .publish
@@ -96,7 +96,7 @@
 - .save
 - essay.js
 - shadow
-- test_email_verification_ui.js
+- ref_node_path
 - run_foundation_browser.js
 - essay-toolkit.js
 - InkDrawOutline
@@ -127,7 +127,7 @@
 - sn
 - sn
 - St
-- math
+- broadleaves-130/source/build_educational_expansion.py
 - _Ref
 - validate_phase2.cjs
 - yt
@@ -137,7 +137,7 @@
 - qti_export.py
 - b21-school-operations/public/app.js
 - FreeTextEditor
-- test_inquiry_teacher_x5.js
+- .read
 - zu
 - furniture-expansion-48/source/build_educational_expansion.py
 - ref_lucide_react
@@ -149,19 +149,19 @@
 - .setAttribute
 - Lr
 - golden_api_dispatch_routes.py
-- Li
+- bh
 - index-D_tSFk2z.js
 - gateway.test.cjs
 - 교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx
 - i
-- golden_save_answer.py
+- GameSharesMixin
 - cs
 - JpegStream
 - At
 - run_game_execution_live.js
-- .seed_problem_share
+- bp
 - test_server_game_gateway.js
-- al
+- hl
 - gt
 - AnnotationEditorLayer
 - Ne
@@ -177,7 +177,7 @@
 - c
 - zu
 - DEPLOYMENT_REPORT.md
-- MarketplaceCollectionsMixin
+- Bn
 - SignatureEditor
 - PDFPageProxy
 - yt
@@ -190,12 +190,12 @@
 - LearningSecurityUnitTests
 - TasksAnnouncementsService
 - test_menu_m6.js
-- ManifestError
-- help_requests.py
+- golden_problem_packages.py
+- test_lesson_flows.py
 - edu-runner-3d/package.json
 - Kr
 - paper-card-scan.js
-- character132_parts.py
+- numpy
 - 사용자 요청 모음 — 계획만 (2026-11-22~)
 - Jn
 - essay-stage2.js
@@ -205,7 +205,7 @@
 - golden_game_report.py
 - yc
 - .ref
-- golden_game_api_local.py
+- character132_parts.py
 - test_games_collage.js
 - ref_path
 - Jn
@@ -214,7 +214,7 @@
 - At
 - dashboard
 - EssayStage4Tests
-- 2. 서버 (`cloud/class_showcase.py` 중심)
+- mh
 - i
 - ou
 - de
@@ -259,7 +259,7 @@
 - NotificationService
 - marketplace.js
 - PopupElement
-- _e
+- ku
 - furniture-200x3/source/build_educational_expansion.py
 - ClassroomToolkitService
 - MockBlob
@@ -270,14 +270,14 @@
 - openUtilityPanel
 - OidcFlowTests
 - FakeFirestore
-- GuardianNoticeTests
+- .assert_error
 - hl
 - golden_inquiry_routes_cloud.py
 - _LogDocument
 - validate_urban.cjs
 - shape-clippers/package.json
 - Z
-- golden_retention_deletion_local.py
+- _base
 - CanvasDependencyTracker
 - ml
 - WorldView
@@ -331,15 +331,15 @@
 - run_game_stack.js
 - 생각쑥쑥 3.0 온라인 게임 실행 범위·검증 보고서
 - golden_lesson_flows.py
-- parseObject
+- qh
 - RecordingHandler
 - qd
 - rhwp.js
 - .constructor
 - build_urban.py
-- thinkgrow-oidc.js
+- b22-transition-support/src/server.js
 - $
-- Bl
+- qh
 - weeklyCalendarView
 - Pd
 - jc
@@ -352,7 +352,7 @@
 - service_container.py
 - EssayStage2Mixin
 - test_menu_m4.js
-- t
+- fp
 - jc
 - .setAttribute
 - Pt
@@ -368,11 +368,11 @@
 - CoTeacherInviteTests
 - vo
 - xc
-- studentAnswer
+- WellbeingService
 - game_content_shares.py
-- IdentityService
+- GameEmulatorFixture
 - OfflineDeviceTests
-- ServerGameService
+- Any
 - glb-loader.js
 - 온라인 통합 반영 — 2단계 검증 결과
 - validate_facilities.cjs
@@ -384,12 +384,12 @@
 - vote_ops.py
 - 생각쑥쑥 게임 모듈화 0단계 조사 보고서: 현재 구조와 기준선 전수 조사
 - test_menu_m7.js
-- pico/server.js
+- InteractiveMaterialsService
 - np
 - AnnotationStorage
 - test_menu_m2.js
 - pd
-- oe
+- jh
 - test_student_service_worker.js
 - be
 - go
@@ -402,7 +402,7 @@
 - 동물별 계획
 - Lc
 - BackupConsistencyTests
-- pathlib
+- MockFirestore
 - EnhancedCollection
 - alley8/manifest.json
 - donut/manifest.json
@@ -446,8 +446,8 @@
 - edu-road/manifest.json
 - ht
 - shape-clippers/manifest.json
-- i
-- CloudHelpRequestQueueTests
+- np
+- TestQuestionPackageSharing
 - MockHandler
 - Hh
 - Node
@@ -461,20 +461,20 @@
 - 학생용_프로그램/inquiry.js
 - furniture-expansion-48/source/build_furniture_plus.py
 - golden_retention_deletion_local.py
-- yo
-- vec
+- nc
+- landscape-wetland-expansion/source/build_educational_expansion.py
 - create
 - 생각쑥쑥 온라인 잔여 차이 통합 구현 계획
-- argparse
+- builtin_products.py
 - Kn
 - test_essay_api_local_golden.py
 - EngineTests
 - MockCollectionReference
-- CloudSharedNotesConcurrencyTests
+- FakeIdentityService
 - test_student_inquiry_home.js
 - Util
 - furniture-200x3/source/build_furniture_plus.py
-- parseObject
+- OfflineSubmissionTests
 - capture_ui_screens_edge_student.cjs
 - syncControls
 - school-admin.js
@@ -499,7 +499,7 @@
 - Ri
 - MockCollection
 - update
-- run_preview
+- us
 - Model
 - Ri
 - test_menu_m11.js
@@ -516,14 +516,14 @@
 - run_game_sandbox_browser.js
 - ClassExhibitionService
 - TestShowcaseMedia
-- cloud/README.md
+- Firebase 전환 기준선 — 2026-10-16
 - MockDoc
 - Bv
 - guardian-menus.js
 - renderTouchCanvas
 - GAME-S1 — 게임 자료 나눔: 앱 API와 저장
 - build_conifers.py
-- golden_learning_analysis_local.py
+- EssayService
 - compilerOptions
 - compilerOptions
 - b21-school-operations/package.json
@@ -569,7 +569,7 @@
 - compilerOptions
 - rm
 - compilerOptions
-- golden_marketplace_search.py
+- le
 - test_thinkgrow_ui_bundle.js
 - 2. Firestore 데이터 모델 및 스키마 설계
 - Kn
@@ -605,20 +605,20 @@
 - test_essay_screen_split.js
 - rm
 - FoundationTests
-- verify_market_certificate
+- GameSubmissionsMixin
 - Ls
 - mount
 - 4. 소품별 세부 조형 및 재질 사양
 - .assert_error
 - ref_node_crypto
 - LOGIN-SCREEN-20261023 report
-- createAppDialog
+- 구현 결정
 - EduWorld 3D 0.4.0 · 독립 학급 개발본
 - EduWorld 3D 0.4.0 · 독립 학급 개발본
-- bm
+- Element
 - CurriculumTests
 - SchoolAdminTeacherService
-- test_evaluation_growth.py
+- ClassFocusModeService
 - .get_class_game_report
 - SoundEngine
 - js/teacher.js
@@ -627,12 +627,12 @@
 - test_retention_preview_orphans.py
 - cloud-wellbeing-ui.js
 - renderNav
-- Xe
+- market-confirm.js
 - mix_popular
-- test_game_routes_golden.py
+- golden_game_routes.py
 - 생각쑥쑥 기능 보존형 구조 안정화 설계
 - EssayStage4Mixin
-- B12 교사 제어 좌석 배치·모둠 구현 기록 (2026-10-27)
+- Oo
 - 랜드마크 64개 구현 계획
 - RecDocRef
 - drawTeacher
@@ -650,10 +650,10 @@
 - vote/package.json
 - vote/public/app.js
 - ProbabilityRoulette
-- STAB-W0B-GRAPH-20261109 보고서
+- server.cjs
 - renderTeacher
 - test_server_install_progress_browser.js
-- ps
+- ws
 - class-game-signal.js
 - offline-app/README.md
 - users
@@ -661,7 +661,7 @@
 - 서버형 게임 5종 전환 실행 설명서 (GAME-V13)
 - 랜드마크64개 · 전체 계획 제작 완료
 - furniture-expansion-48/manifest.json
-- FirebaseStage4Tests
+- test_release.py
 - EssayCurriculumMixin
 - .constructor
 - EduWorld 3D: 도시형 월드·도로·교량·교사 체험 및 공유 시연 구현 보고서 (최종 보완 완료)
@@ -681,7 +681,7 @@
 - P0
 - properties
 - ad
-- 10. 게임 관제실: 처음은 Corridor, 전체 메뉴는 Collage
+- 구현 결정
 - ref_node_path
 - Hh
 - cloud/package.json
@@ -696,7 +696,7 @@
 - server_game_assets.js
 - 오픈코드 전달용 프롬프트 — 전체 게임 실행 보완 1차
 - eduworld_asset_pack.py
-- 1. 새 서버 모듈 `cloud/guardian_school_life.py` (`GuardianSchoolLifeService`)
+- run_step
 - GameSdkSchemaSyncTests
 - document
 - 다섯 분야 추가 제작 후보 조사
@@ -715,14 +715,14 @@
 - public/student.js
 - .build
 - 생각쑥쑥 — P0 보완·35개 브라우저 세션 시험 결과
-- 게임 에셋 라이브러리 반영 보고
+- EduWorld 3D 0.4.0 · 독립 학급 개발본
 - 생각쑥쑥 — Gemini 제안 보고서와 현행 기능의 차이 분석
 - Dv
 - thinkgrow-game-sdk.js
 - GuardianTranslationTests
 - 3. 구현
 - Gl
-- game_service_report.py
+- landscape-wetland-expansion/source/build_flowers.py
 - RateLimitPrivacyTests
 - js
 - B19 앱 내부 수업 집중 모드 구현 기록 (2026-10-28)
@@ -733,7 +733,7 @@
 - InteriorView
 - A10 엣지 제한
 - _LogDocument
-- build_furniture200.py
+- CloudHelpRequestQueueTests
 - test_login_leaf_motion.js
 - TOOLKIT-DASHBOARD-OVERLAP-20261023 report
 - UI-PLT-02 작업 보고서
@@ -749,8 +749,8 @@
 - mount
 - help-request-widget.js
 - Ig
-- MarketplaceRankingMixin
-- LocalMigrationBridge
+- test_cloud_game_console_browser.js
+- Database
 - bulk_building_entry.test.cjs
 - UI-PLT-10 작업 보고
 - offline-register.js
@@ -779,8 +779,8 @@
 - paper-card-scan-core.js
 - 3.0 첫 개발 묶음 W01~W06
 - 학생용_프로그램/game-content.js
-- ec
-- teacherSiteHero
+- Element
+- 카드 MENU-M9 — 수업 열고 마치기를 '오늘' 화면으로, 진행 중인 탐구 활동 바로가기
 - 로컬 Firebase 에뮬레이터 안전 사용 안내 (Windows, demo 전용)
 - cloud-game-content-student.js
 - ColorConverters
@@ -801,7 +801,7 @@
 - alley8/server.js
 - core.js
 - .setUp
-- test_retention_preview_matches_deletion_local.py
+- roundtrip
 - b22-transition-support/tests/auth.test.js
 - 『단어와 사물의 서랍장』 엔트리(Entry) 블록 코딩 프로토타입 구현 가이드
 - GAME-V3 — 상태 보관 계약
@@ -816,7 +816,7 @@
 - test_meadow_glass_drops.js
 - test_essay_browser.js
 - test_z5_seating_drag.js
-- 8. 마켓플레이스 첫 페이지를 인기 자료 소개 페이지로
+- extract_pptx_slides
 - facility-expansion-20261027/manifest.json
 - 주거 건물 후속 제작에 관한 사용자 결정
 - 상업·생활 / 문화·여가 / 교통 건물 제작 후보 분류
@@ -824,7 +824,7 @@
 - 동네 도서관 3D 에셋 — 사양서 v1.0.0
 - 최종 통합·출시 확인 순서
 - A05 — 검수된 공식 교육과정 데이터
-- validate_collection.cjs
+- 리퀴드 글라스(물유리) 화면 개선 조사 보고서
 - A17-COEDITOR-MATERIALS-20261025 — implementation report
 - golden_backup_restore_missing.py
 - EssaySetupTests
@@ -881,7 +881,7 @@
 - EduWorld 건물 3D 에셋 사양서 — 마을 초등학교 (Town Elementary School & Basketball Court)
 - EduWorld 건물 3D 에셋 사양서 — 물레방아 목공소 (Town Watermill & Carpentry Workshop)
 - 독립 학급 개발본 검증
-- MockHttpHandler
+- walk.test.cjs
 - A03 — 교사·학생 주간 달력 (저장된 일정만)
 - A10 — 학생 홈의 배정된 탐구 활동 표시 및 바로 열기
 - A12-WORKSHEET-USABILITY-20261025 — implementation report
@@ -921,14 +921,14 @@
 - 🍩 스마트 도넛 카운티 (Smart Donut County)
 - 교육과정 자료와 이중 기준 — 3.0-alpha.2
 - AESBaseCipher
-- golden_student_support.py
+- migrate_game_products.py
 - 🍩 스마트 도넛 카운티 (Smart Donut County)
 - process_lessons.test.cjs
 - 프로젝트 지침
 - openPathEditor
 - cloud-classroom-diagnostics-ui.js
 - GAME-TP — T단계 준비: SDK manifest 받기, 업로드 게임을 게임 사이트에서 강한 CSP로
-- fr
+- .constructor
 - log
 - InternalRouteTests
 - Bundled game browser verification — phase 2
@@ -957,7 +957,7 @@
 - B21/B22 production SSO and Firestore readiness
 - TASK: EduWorld stage 8 — Thinkgrow integration and release preparation
 - _put
-- B15 학생과 직접 대화하는 소크라테스식 AI 튜터 구현 기록 (2026-10-28)
+- safe_id
 - LOGIN-SCREEN-20261023
 - Marketplace follow-up report — 2026-10-24
 - TOOLKIT-DASHBOARD-OVERLAP-20261023
@@ -984,7 +984,7 @@
 - test_z6_coteacher_view.js
 - merge_environment
 - lesson-entry.js
-- GameEmulatorFixture
+- _record
 - cloud-games-ui.js
 - nm
 - 이메일 인증 메일 발송·재전송
@@ -1090,10 +1090,10 @@
 - RecordingHandler
 - MarketplaceCovers
 - 5. 카드 목록
-- test_cross_screen_x3.js
+- TeacherReadinessOnlineTests
 - 구현 결정
 - EduWorld 3D: 도시형 월드·도로·교량·교사 체험 및 공유 시연 구현
-- createGameSdk
+- retention_deletion_preview_hash
 - test_retention_preview_media_count_cloud.py
 - _Handler
 - 랜드마크 시범8개 제작 완료
@@ -1695,7 +1695,7 @@
 - HER-10/DESIGN.md
 - HER-11/DESIGN.md
 - HER-12/DESIGN.md
-- hl
+- Element
 - INF-01/DESIGN.md
 - INF-02/DESIGN.md
 - INF-03/DESIGN.md
@@ -1762,11 +1762,11 @@
 - EduWorld 추가 모델 유형·제작 규칙 v1
 - Hp
 - ClassroomDataService
-- createExhibitionApp
+- cloud-class-showcase-ui.js
 - B09 단일 과제 오프라인 열기 구현
 - Handler
 - 교사 로그인 → 대시보드 전환: 잎사귀 + 3D 나무 장면 구현 계획 (2026-11-08 개정)
-- session_token
+- A09-HELP-REQUEST-QUEUE-20261025 report
 - teacher-sidebar.js
 - UI-PLT-15 작업 보고
 - meadow-3d/vendor/three/addons/utils/BufferGeometryUtils.js
@@ -1778,7 +1778,7 @@
 - 문서에 들어갈 것 (순서대로)
 - test_teacher_calendar.js
 - transition-service.js
-- gameHubNode
+- test_server_game_permissions_browser.js
 - envelope.schema.json
 - TestQuestionRulesGoldenContract
 - teacher-meadow.js
@@ -1790,7 +1790,7 @@
 - RemovedGameTests
 - FirebaseFoundationTests
 - test_app_launcher.js
-- rr
+- gr
 - createServer
 - load.schema.json
 - pause.schema.json
@@ -1806,7 +1806,7 @@
 - Zp
 - A04 — 여러 활동을 묶는 수업 흐름 저장·재실행
 - Assessment
-- cloud-class-showcase-ui.js
+- renderMediaGallery
 - games-door.js
 - GameRuntime
 - meadow-3d/vendor/three/addons/math/ImprovedNoise.js
@@ -1814,17 +1814,17 @@
 - RoomStopEmulatorTests
 - getArrayU8FromWasm0
 - f
-- MarketplacePaymentTests
+- c0
 - A10 rate-limit privacy and retention follow-up — report
-- test_migration_bundle.py
+- renderReceiver
 - yp
 - 카드 X4 — 개발용 말·이모지·긴 글
 - build_animal160.py
-- GAME-S1 — 게임 자료 나눔: 앱 API와 저장
+- capture_z2.js
 - ClamAvTests
-- MarketplaceService
+- _iso_text
 - A12 — PDF·활동지 주석: implementation report
-- UI-NAV-REFRESH-20261023 report
+- 10. 게임 관제실: 처음은 Corridor, 전체 메뉴는 Collage
 - Antigravity 작업 결과 보고서 — 3단계 — 직소학습·참여 과정 근거
 - run_online_stage2_browser.js
 - GameHTTPHandler
@@ -1834,11 +1834,11 @@
 - 게임 플랫폼 계획 — 스팀처럼 다루기 (2026-11-15)
 - Ji
 - GameContentAccessEmulatorTests
-- ResultsApiTests
+- digest
 - actor
 - test_school_applications_public.py
 - test_z1_screen_cleanup.js
-- DASHBOARD-OVERVIEW-20261023 report
+- test_backup_rehearse_restore_golden.py
 - test_z3_observation_form.js
 - EssayPolishTests
 - GlassDrops
@@ -1859,7 +1859,7 @@
 - run_post_deploy_check.js
 - mount
 - World
-- jr
+- RecFirestore
 - MarketplaceBuiltinGameTests
 - stage6.test.cjs
 - MockBatch
@@ -1867,14 +1867,14 @@
 - ObservationRules
 - GAME-V5 — 자료 묶음을 실행 화면이 대신 받는다
 - Antigravity 작업 결과 보고서 — 2단계 — 학생별 성장 근거 통합
-- capture_public_screens_edge.cjs
+- ge
 - JigsawInquiryMixin
 - TgLass3Tests
 - JsonFileStorageAdapter
 - renderAttendance
-- cloudNetworkDiagnosticsPanel
+- Zp
 - search
-- JBig2
+- new_service
 - Y1 — 금방 고칠 것 6가지
 - 작업 카드 THEMESW — 교사 밝은/어두운 화면 스위치 (점 그림 달·해)
 - 4. 순차 실행 계획
@@ -1884,21 +1884,20 @@
 - FaultBlob
 - _LogTransaction
 - 온라인 게임 실행 검증 작업 보고서 (2026-10-29, 2026-10-30 갱신)
-- 생각쑥쑥 Firebase 전환 7단계: 최초 설정·배포 게이트
+- MockFirestoreRef
 - NetworkDiagnosticsService
 - upgrade
 - VerdictTests
-- 작업 카드 FORMHINT — 빈 칸 확인을 알림창 대신 칸 옆 안내로
 - 작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)
 - test_backup_ui_y2.js
 - 구현 결정
-- ClassSignalApiTests
+- GameScopeStore
 - GAME-S2 — 게임 자료 나눔: 관문 연결
 - GAME-V12 — EduWorld 자료 묶음 도구
 - GAME-V2 — 관문 권한 확인을 3초 캐시한다
 - Database
 - 작업 카드 MKTRANS — 인기 자료 장면 ↔ 본 메뉴 넘어가기: '포스터 모아 쥐기 + 일어서기'
-- 작업 카드 SHOWVIEW — 전시실 작품 하나 보기: 왼쪽 목록 탭 + 오른쪽 큰 액자 (교사만)
+- server_game_cloud.py
 - B17 학급 작품 전시와 승인 댓글 구현 기록 (2026-10-28)
 - TestQuestionWorkflowIntegration
 - RecordingRef
@@ -1912,7 +1911,7 @@
 - GAME-T4 — 기본 게임 6개를 플랫폼 제품으로 돌리기 (복사본은 되돌아갈 곳으로 남김)
 - YaraTests
 - .definition
-- 3. 목표 구조
+- Antigravity 구현 결과 보고서 — 미전환 학습 기능의 Firestore 구현
 - _FakeDb
 - 카드 MENU-M12 — 달력의 학기 날짜와 학생 명단의 학기 정보 잇기
 - Y1 — 금방 고칠 것 6가지
@@ -1920,7 +1919,7 @@
 - pico/package.json
 - e
 - lexer_Lexer
-- frontend.test.cjs
+- B. 운영·비교·분석
 - MockBatch
 - GAME-T1 — drawer-sort를 게임 저장소 패키지로 옮겨 전 과정 통과
 - 구현 결정
@@ -1930,15 +1929,15 @@
 - TeacherCopyX4Test
 - ec
 - theme-switch.js
-- popularEnv
+- 카드 B22-open — 앱 목록에서 B22가 열리지 않는 문제 (2026-11-20)
 - 게임 전용 사이트(게임 출처) 만들기·배포·되돌리기
 - update_view.js
 - tu
 - TeacherNavLensStaticTests
 - TeacherNavMorphStaticTests
-- GuardianMessageTests
-- .authorize_gateway
-- B13 감정 체크인·지원 후속 관리·보호자 요약 구현 기록 (2026-10-27)
+- webp_bytes
+- _Shares
+- B12 교사 제어 좌석 배치·모둠 구현 기록 (2026-10-27)
 - create_library_model.py
 - load-data.schema.json
 - Follow-up audit wave (2026-10-25)
@@ -1953,12 +1952,12 @@
 - DurationTests
 - ThemeSwitchStaticTests
 - ShowcaseMediaBackupTests
-- FakeService
+- Reader
 - GuardianClassNotesTests
 - makeEl
 - _parse_content_grant_path
 - Firebase 전환: 인증·명부·문제은행·교육과정·서술형 평가·평가 자료·실시간 게임/투표 단계
-- DirectMigrationEmulatorTests
+- cloud_modules
 - RecDB
 - 생각쑥쑥 3.0 설치·업그레이드·복구 안내
 - _RecBlob
@@ -1966,21 +1965,21 @@
 - 작업 카드 STUCLASS — 학생 화면 5개가 학급을 못 찾는 버그
 - 교사 버튼을 유리 느낌으로 — 계획만 (2026-11-23)
 - fix_classroom_proper.js
-- TestCloudJigsawInquiry
+- AiPromiseStatusTests
 - fix_view_proper.js
 - StudentQrButtonStaticTests
-- Read-only inventory: teacher cloud build (no edits made)
-- blob_factory
+- inline_script_findings
+- EduWorld 3D 단계 4 보고 — 해저·동굴 시각화 심화
 - GamePackageInspectionTests
 - LanStudentNumberTests
 - 구현 결정
 - test_theme_switch.js
-- src/teacher.js
+- apply_setup
 - 1. B20 화상수업·통화방·화면 공유
 - public/js/game-rules.js
 - 5. 예행 (가짜 게임 하나로 끝까지)
-- [최종 통합 명세서 구현체] 초등 맞춤형 다교과 AI 피드백 & 실시간 학급 진단 시스템
-- OnlineUpdateClassTests
+- FakeTransaction
+- thinkgrow-oidc.test.js
 - 6-5. 전환 기록
 - Sl
 - VideoActivityListTests
@@ -1988,7 +1987,7 @@
 - 4B 후속 검증 및 GitHub·Firebase 반영 가능 여부
 - createCardGlass
 - apply_demo_actions.js
-- 작업 카드 MKCOVER — 마켓플레이스 자료 표지 올리기 + 자동 포스터 부품
+- expansion-160/source/plant_geometry.py
 - FakeHandler
 - test_setup_wizard_y3.js
 - ServerGameRoomSnapshotV1Tests
@@ -2004,7 +2003,7 @@
 - RetireTests
 - ack-data.schema.json
 - LanUpdateClassTests
-- run_showcase_media_browser.js
+- queue_retired_service
 - expansion-160/source/asset_paths.py
 - Sl
 - expansion-132x2/source/asset_paths.py
@@ -2014,15 +2013,15 @@
 - run_game_scan_container.sh
 - TLSIntegrationTests
 - ScopeAndDeployTests
-- gameHubRequest
+- _Ref
 - school-apply.js
 - search_blob
 - 학급 전시실 '미술관형' 디자인 참고 (Refero, 2026-11-19)
 - content-data.schema.json
 - 업로드 게임 악성코드 검사 도구 (GAME-M)
 - playLanding
-- .save_showcase_item
-- switchGameHubTab
+- load_cases
+- bindFileViewerEvents
 - SGASYNC — 서버형 게임 빌드·배포를 기다리지 않게 바꾸기 (2026-11-28)
 - 게임 제품·버전 이전 실행 절차서 (GAME-P2)
 - B14 성취기준 연계 적응형 진단·개인 학습 경로 구현 기록 (2026-10-28)
@@ -2030,8 +2029,8 @@
 - patched_game_modules
 - frame
 - .set_student_jigsaw_exemption
-- jn
-- B13 감정 체크인·지원 후속 관리·보호자 요약 구현 기록 (2026-10-27)
+- T1
+- EssayError
 - Handler
 - _InlineScriptParser
 - check-data.schema.json
@@ -2044,34 +2043,34 @@
 - 2. Implemented contract
 - _GameGlobalPatch
 - _Query
-- RecordingHandler
+- run_case
 - ManifestRuntimeTests
 - IntegrationSurfaceTests
 - InternalAuthTests
-- GamePackageEmulatorTests
-- OverviewApiTests
+- _run_case
+- BackupSplitModuleTests
 - bindFileViewerEvents
-- s
-- b22-transition-support/tests/oidc-firestore-config.test.js
-- showCreateWorkModal
+- PHASE3 계약 인벤토리 — 서술형 평가 API·데이터 계약과 Firebase 전환 범위
+- 앱 모듈 변환·검토·실행 운영
+- A. 수업·공동 운영
 - test_teacher_nav_lens.js
 - 작업 카드 GUARDPC — 보호자 포털 PC 빈 띠·내 정보 이름
-- verify_app_converter_ui.mjs
+- fix_both_crlf.js
 - 3. B22 상급학교 진로·대학 지원·실습 관리
 - 동네 박물관 3D 에셋 — 사양서 v1.0.0
 - A15-CLASSROOM-FIT-SEARCH-20261025 report
 - TEST-PLT-01 작업 보고
-- checkGameHubEngine
+- Stage 5–6 implementation wave (2026-10-25)
 - animal_face_style.py
 - .home
-- MarketplaceFitMixin
+- FakeSock
 - .get_growth_timeline
 - LearningExtensionsSplitTests
 - TeacherCMS
 - SingleIntersector
 - 프로젝트 구조와 데이터 경계
 - FakeResponse
-- normalize_search_text
+- FakeDB
 - 기술·배포 선택
 - B20~B22 기능 검토: 화상수업, 학교 행정, 상급학교 진로
 - 2. B21 수납·급식·건강·차량·학교 행정
@@ -2086,28 +2085,28 @@
 - vn
 - Pool
 - MockBlob
-- GatewayLibraryEndToEndTests
+- test_edu_runner_build_copy.py
 - AdminReviewServiceTests
 - MockIdentityService
 - BackupSharedExportTests
-- EngineExportTests
+- validate_media_content
 - 카드 MENU-M10 — 탐구실 '자리 배치 모둠 가져오기', 게임 문항 세트의 '문제은행에서 만들기'
-- br
 - 저장·계정·전송 공통 계약 v0.1
 - MarketplaceSharedExportTests
 - MockTransaction
 - draw
-- GAME-V3c — 운영 복원이 서버형 게임 저장본을 되살린다
+- FakeTranslationAI
 - WebGPU
 - 서버형 게임 옛 서비스 정리 (GAME-V4b)
 - hh
 - EduWorld 침엽수 85종류 × 2변형
 - A07 — 문항별 공통 오답·재지도 묶음
-- apply_room_fix.js
-- _RecordingDb
+- ApprovalIssuesCertificateTests
+- golden_extensions_write.py
 - Collection
 - .test_14_cloud_route_dispatch
-- Kh
+- scripts
+- MemoryBlobStore
 - dm
 - Giant Oak Canopy Treehouse & Rope-Bridge Lookout (`ew3d-bld-res-treehouse-001`)
 - Master Carpentry & Traditional Furniture Atelier (`ew3d-bld-ind-carpentry-001`)
@@ -2137,10 +2136,10 @@
 - Cozy Windmill Cottage & Country Bakery Home (`ew3d-bld-res-windmillhouse-001`)
 - _m
 - A04-FLOW-RESUME-20261025
-- expansion-96x3/source/plant_geometry.py
-- run
+- fix_if_else.js
+- _Sqlite3Proxy
 - getFilenameFromContentDispositionHeader
-- 바꿀 방향 (2026-11-22 사용자 요청)
+- run_server_game_library_browser.js
 - ArtifactBucket
 - GameServiceSharedTests
 - RetentionDeletionCloudGoldenTests
@@ -2149,73 +2148,76 @@
 - Element
 - Interner
 - InquiryPdfRendererTests
-- ItemCategory
+- harness
 - 생각쑥쑥 3.0 운영자 사용설명서
-- 생각쑥쑥 3.0 학생 사용설명서
+- 7. 주간 시간표·달력에 월간·연간 보기 넣기
 - TeacherListButtonsAreSecondaryTests
-- STAB-HEALTH-STATIC-20261111 · 정적 게임 health가 엔트리 파일 없이도 정상으로 나옴
-- test_marketplace_search_golden.py
+- 3. 엔드포인트별 실제 계약 및 동작 명세
+- applyTier
 - CloudInquirySubjectTimelineTests
 - blob_factory
 - JoinRoomCodeTests
 - ctl
 - g
-- M
+- It
 - textOf
+- export_v2.js
 - 통합 게임 운영 — 분리 엔진 / 공통 관리 / 단일 접속
 - mm
-- furniture-expansion-48/source/plant_geometry.py
+- fix_adjacent.js
 - 생각쑥쑥 온라인·설치형 앱 설계
-- PortOneClient
+- fix_root_adjacent.js
 - 650개 후보 × 2 모델 제작 완료
 - apply_map_editor_road_tools_proper.js
 - 전체 게임 실행 보완 — 2차 묶음 검증 보고서
-- update_demo_section.js
+- update_classroom.js
 - RecCursor
 - .test_17_cloud_route_dispatch_and_origin
-- FakeStorageBlob
-- EduWorld 3D 단계 5 보고 — 학급 운영과 회차 복구
-- _LogDocument
+- update_map_editor_road_tools.js
+- Final feature-gap audit A01–A17 (2026-10-25 follow-up wave)
+- InjectedFault
 - 과제 내기·채점 화면 개선 계획 (ASSIGN-UI)
-- 기본 게임 6개를 플랫폼 제품으로 돌리기 실행 절차서 (GAME-T4, GAME-T5)
+- cardsIn
 - 기능 대응표
 - UI-PLT-06 교사 작업 화면 정리: 설계도 스타일, 목록 먼저, 버튼 위계
-- GameProductEmulatorTests
-- GameServiceSplitTests
+- 카드 B — 관리실 (thinkgrow-admin)
+- 사용자 답변에 따른 현행 설계 결정
+- 15. OpenCode 후속 보존·충돌 조사 검토 (2026-11-01)
 - bv
-- bc
+- constructor
 - 학생용_프로그램/game-entry.js
-- updateGameHubUI
+- 사용자 결정·준비 상태 질문 목록
 - 생각쑥쑥 설치형 오프라인 앱 조사·설계
 - B08–B10 Codex review — 2026-10-27
 - 전체 게임 무료 선택 설치·독립 수정 가능성 조사
-- apply_add_runtime_exact.js
+- flowers-groundcovers/source/flower_profiles.py
 - update_student_move.js
-- Oh
+- landscape-wetland-expansion/source/flower_profiles.py
 - FakeRegistry
 - FakeSlots
 - FakeTime
 - TSB-TESTENV-20261207 Python 시험 2개 실패 원인 교차 확인 (읽기 전용 진단)
 - LLM으로 게임을 규격에 맞추는 프롬프트
 - FillInBlankMissingTokenTest
-- UI-PLT-12 작업 보고
-- .restore_from_backup
-- FakeHandler
-- IdentityErrorHandlerTests
-- landingFrame
+- SYNTHESIS.md
+- Codex review — dashboard overview and split login
+- Findings
+- FakeIdentity
+- _FakeUuid
 - 설치판 등록·학생 수업 준비 후속 구현 — 2026-11-03
-- fix_map_slope_exact.js
-- fix_window_listener.js
-- update_css.js
+- FakeIdentity
+- InquirySubjectListTests
+- settle
 - update_map_editor.js
 - update_teacher.js
-- STAB-W0B-HTTP-20261109 보고서
+- Oh
 - RecIdentity
+- Android·iPad·iPhone·Mac 검수 대체 조사
 - _m
-- FakePortOne
-- XhtmlNamespace
-- .lookAt
-- RecWriter
+- Normalizer
+- CollectionInventoryTests
+- RuleTableParityTests
+- SchoolApplicationPageTests
 
 ## God Nodes (most connected - your core abstractions)
 1. `IdentityError` - 1726 edges
@@ -2230,16 +2232,16 @@
 10. `IdentityService` - 206 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `4. 변경과 패키징 규칙` --references--> `Classroom`  [INFERRED]
-  .mece/runs/EW-BUILDING-ENTRY-20261026/package/EduWorld_3D_STAGE0_CONTRACT_0.4.0.md → experiments/eduworld-3d-prototype/server/classroom.cjs
-- `4. 변경과 패키징 규칙` --references--> `Classroom`  [INFERRED]
-  .mece/runs/EW-BULK-ENTRY-20261026/package/EduWorld_3D_STAGE0_CONTRACT_0.4.0.md → experiments/eduworld-3d-prototype/server/classroom.cjs
-- `1. 결정 요약` --references--> `LearningExtensionsService`  [INFERRED]
-  docs/architecture-stabilization-plan-2026-11-09.md → cloud/learning_extensions.py
-- `주요 경로` --references--> `LearningExtensionsService`  [INFERRED]
-  docs/architecture.md → cloud/learning_extensions.py
-- `3. 구현 인터페이스와 보안` --references--> `LearningExtensionsService`  [INFERRED]
-  docs/firebase-completion/ANTIGRAVITY_LEARNING.md → cloud/learning_extensions.py
+- `범위 (나)` --references--> `showAuthorModal()`  [INFERRED]
+  docs/design/teacher-menu-m11-card-2026-11-24.md → cloud/site/cloud-interactive-materials-ui.js
+- `Navigation guard behavior` --references--> `beforeNavigate()`  [INFERRED]
+  .mece/cells/UI-NAV-REFRESH-20261023/REPORT.md → 학생용_프로그램/essay.js
+- `Successful login/registration` --references--> `finishLoginView()`  [INFERRED]
+  .mece/cells/LOGIN-SCREEN-20261023/REPORT.md → 학생용_프로그램/essay.js
+- `Teacher login timing` --references--> `finishLoginView()`  [INFERRED]
+  .mece/cells/LOGIN-SCREEN-20261023/REPORT.md → 학생용_프로그램/essay.js
+- `1. 개발용 말 (조사 4절)` --references--> `isCloudMode()`  [INFERRED]
+  docs/design/cross-screen-x4-card-2026-11-19.md → 학생용_프로그램/essay.js
 
 ## Import Cycles
 - 2-file cycle: `서버/essay_service.py -> 서버/essay_stage3.py -> 서버/essay_service.py`
@@ -2248,15 +2250,15 @@
 - 2-file cycle: `cloud/site/guardian-book.js -> cloud/site/guardian-menus.js -> cloud/site/guardian-book.js`
 - 2-file cycle: `cloud/site/guardian-inbox.js -> cloud/site/guardian-menus.js -> cloud/site/guardian-inbox.js`
 
-## Communities (2245 total, 457 thin omitted)
+## Communities (2246 total, 454 thin omitted)
 
 ### Community 0 - "XFAObject"
 Cohesion: 0.01
 Nodes (188): Acrobat, addHTML(), Agent, AppearanceFilter, applyAssist(), Arc, Area, ariaLabel() (+180 more)
 
-### Community 1 - "os"
+### Community 1 - "handler_for"
 Cohesion: 0.01
-Nodes (163): dispatch_account_setup_route(), dispatch_admin_directory_route(), dispatch_admin_game_review_route(), dispatch_ai_authoring_route(), handler_for(), account_setup_route(), admin_directory_route(), ai_authoring_route() (+155 more)
+Nodes (139): dispatch_account_setup_route(), dispatch_admin_directory_route(), _dispatch_membership_link(), commit(), _inactive(), _invalid_request(), _validate_membership_body(), dispatch_admin_game_review_route() (+131 more)
 
 ### Community 2 - "DecodeStream"
 Cohesion: 0.04
@@ -2268,11 +2270,11 @@ Nodes (378): A, $acceptWhitespace, addChildren(), $addHTML, adjustTrueTypeToUnic
 
 ### Community 7 - "json"
 Cohesion: 0.01
-Nodes (351): run(), script(), stop_build_processes(), extract_pptx_slides(), _extract_slide_images(), _extract_slide_text(), _order_slide_filenames(), _read_slide_rels_and_notes() (+343 more)
+Nodes (453): run(), script(), stop_build_processes(), canonical_body(), _log_session_timing(), 건드리지 말 것, 목표, 완료 조건 (+445 more)
 
 ### Community 8 - "meadow-3d/vendor/three/three.module.min.js"
 Cohesion: 0.01
-Nodes (240): $a, aa, ac, Ai, al(), Am, ao(), ar (+232 more)
+Nodes (244): $a, aa, ac, Ai, al(), Am, ao(), ar (+236 more)
 
 ### Community 9 - "ConfigNamespace"
 Cohesion: 0.01
@@ -2292,11 +2294,11 @@ Nodes (131): canvas, failed(), load(), message(), render(), status, AbortExcepti
 
 ### Community 13 - "IdentityError"
 Cohesion: 0.01
-Nodes (102): _normalize_path_standards(), MockSocraticTutor, _now(), _revision(), StudentAiTutoringService, _now(), ClassPointStoreService, run() (+94 more)
+Nodes (245): AccountSetupService, commit(), data_allowed(), normalize_approvals(), normalize_document(), normalize_policy(), _normalize_path_standards(), AssessmentDataService (+237 more)
 
 ### Community 14 - "tn"
-Cohesion: 0.04
-Nodes (14): _a, Do, dt(), $e(), fl, gl, Ho, Ke() (+6 more)
+Cohesion: 0.03
+Nodes (19): Ah, dt(), $e(), fa, fl, gl, Ke(), $l (+11 more)
 
 ### Community 15 - "b"
 Cohesion: 0.06
@@ -2304,11 +2306,11 @@ Nodes (90): Rr(), I(), Nt(), A(), b(), ae(), Ar(), b() (+82 more)
 
 ### Community 16 - "vendor/three.min.js"
 Cohesion: 0.02
-Nodes (109): _allocateTargets(), ao(), _applyPMREM(), as(), Ba, bc, bind(), bindSkeletons() (+101 more)
+Nodes (108): _allocateTargets(), ao(), _applyPMREM(), as(), Ba, bc, bind(), bindSkeletons() (+100 more)
 
-### Community 17 - "parseObject"
-Cohesion: 0.07
-Nodes (9): fa, gs, $l, parseObject(), tc, Ts, Wl, xa (+1 more)
+### Community 17 - "test_guardian_engagement_attendance.py"
+Cohesion: 0.04
+Nodes (36): AttendanceService, apply(), _iso(), _now(), _parse_date(), _record_id(), today_kst(), collection_literals() (+28 more)
 
 ### Community 18 - "FormatError"
 Cohesion: 0.02
@@ -2316,23 +2318,23 @@ Nodes (51): addHex(), ARCFourCipher, Ascii85Stream, AsciiHexStream, BaseExceptio
 
 ### Community 19 - "three/three.min.js"
 Cohesion: 0.02
-Nodes (98): _allocateTargets(), _applyPMREM(), as(), Ba, bi(), bind(), bindSkeletons(), _blur() (+90 more)
+Nodes (99): _a, _allocateTargets(), ao(), _applyPMREM(), as(), Ba, bind(), bindSkeletons() (+91 more)
 
 ### Community 20 - "js/three.min.js"
 Cohesion: 0.02
-Nodes (114): _allocateTargets(), ao(), _applyPMREM(), as(), Ba, bc, bind(), bindSkeletons() (+106 more)
+Nodes (110): _allocateTargets(), ao(), _applyPMREM(), as(), Ba, bind(), bindSkeletons(), _blur() (+102 more)
 
 ### Community 21 - "index-wU9_0S8S.js"
-Cohesion: 0.02
-Nodes (122): a(), ad, Ad(), ah, Ah(), An(), B0(), bd (+114 more)
+Cohesion: 0.03
+Nodes (95): a(), ad, ah, B0(), bd, bh(), Cc, cd (+87 more)
 
 ### Community 22 - "EssayError"
-Cohesion: 0.07
-Nodes (11): flaky_step(), EssayStoreTests, date(), digest(), _EssayCore, EssayError, ident(), _is_migration_sensitive_field() (+3 more)
+Cohesion: 0.06
+Nodes (17): 1.1 SQLite 핵심 테이블 (12개, `서버/essay_store.py:59-183` `_initialize`에 정의), 1.2 SQLite 부가 운영 테이블 (코드에 정의된 것만, DB 내용 미확인), 1.3 Firebase 컬렉션 (코드에 확인되는 15개), 1. 데이터 위치 (경로만, 내용 미열람), FakeService, method(), flaky_step(), EssayStoreTests (+9 more)
 
 ### Community 24 - "Lt"
-Cohesion: 0.03
-Nodes (9): ne(), Ea(), hs, Lt, re, rh, update(), w() (+1 more)
+Cohesion: 0.02
+Nodes (13): Be(), ke(), ne(), Ea(), hs, je, jn(), Lt (+5 more)
 
 ### Community 26 - "unreachable"
 Cohesion: 0.02
@@ -2340,35 +2342,35 @@ Nodes (23): BasePdfManager, BasePDFStreamRangeReader, BasePDFStreamReader, BaseS
 
 ### Community 27 - "학생용_프로그램/vendor/three/three.module.min.js"
 Cohesion: 0.01
-Nodes (243): $a, aa, ac, Ai, al(), Am, ao(), ar (+235 more)
+Nodes (240): $a, aa, ac, Ai, al(), Am, ao(), ar (+232 more)
 
-### Community 28 - "Kn"
+### Community 28 - ".parseObject"
 Cohesion: 0.04
-Nodes (9): Kn, Ma(), oh, qs, ra, ti, vh, ya() (+1 more)
+Nodes (18): ba, Bc, bp, s(), r(), ei(), ep, fp (+10 more)
 
 ### Community 29 - "AnnotationEditor"
 Cohesion: 0.02
 Nodes (3): AnnotationEditor, bindEvents(), FakeEditor
 
-### Community 30 - "es"
+### Community 30 - "Ci"
 Cohesion: 0.02
-Nodes (26): Ah, cd(), cm, du, ed, es, fh, Fm (+18 more)
+Nodes (22): cd(), Ci, Dh, du, ed, es, g(), a() (+14 more)
 
 ### Community 31 - "Lt"
-Cohesion: 0.03
-Nodes (8): hs, je, Lo, Lt, rh, update(), w(), wh()
+Cohesion: 0.02
+Nodes (10): hs, je, jn(), Jt, Lo, Lt, rh, update() (+2 more)
 
 ### Community 32 - "vt"
 Cohesion: 0.02
 Nodes (12): bl, dc, dl, eh, Fo, Ml(), No, Oo (+4 more)
 
 ### Community 33 - "Lt"
-Cohesion: 0.02
-Nodes (9): Ea(), hs, je, Lo, Lt, re, rh, update() (+1 more)
+Cohesion: 0.03
+Nodes (7): hs, je, jn(), Lt, rh, update(), w()
 
 ### Community 34 - "ga"
 Cohesion: 0.08
-Nodes (133): ga(), $a(), Aa(), ab(), Ac(), ad(), ae(), _b() (+125 more)
+Nodes (135): ga(), $a(), Aa(), ab(), Ac(), ad(), ae(), _b() (+127 more)
 
 ### Community 35 - "Arctic Igloo Dome & Polar Research Station (`ew3d-bld-sci-igloostation-001`)"
 Cohesion: 0.40
@@ -2376,7 +2378,7 @@ Nodes (4): 1. Overview & Rationale, 2. Technical Specifications, 3. Key Silhouet
 
 ### Community 36 - "lv"
 Cohesion: 0.05
-Nodes (71): lv(), ah(), Ai(), bf(), Ca(), cf(), Cl(), Co() (+63 more)
+Nodes (83): lv(), Ac(), bf(), bn(), Ca(), Cc(), cf(), ci() (+75 more)
 
 ### Community 37 - "jsx-runtime-DbhnsNN2.js"
 Cohesion: 0.03
@@ -2387,12 +2389,12 @@ Cohesion: 0.03
 Nodes (26): AnnotationElement, AnnotationElementFactory, CaretAnnotationElement, CheckboxWidgetAnnotationElement, ChoiceWidgetAnnotationElement, CircleAnnotationElement, FileAttachmentAnnotationElement, FreeTextAnnotationElement (+18 more)
 
 ### Community 39 - "za"
-Cohesion: 0.08
-Nodes (127): B(), D(), i(), m(), s(), u(), w(), x() (+119 more)
+Cohesion: 0.07
+Nodes (127): XhtmlNamespace, B(), D(), i(), m(), s(), u(), w() (+119 more)
 
 ### Community 40 - "W0"
-Cohesion: 0.04
-Nodes (89): W0(), ai(), As(), Bf(), br(), Bs(), bu(), ca() (+81 more)
+Cohesion: 0.05
+Nodes (73): W0(), _0(), Bl(), br(), bu(), cn(), cu(), dl() (+65 more)
 
 ### Community 41 - "CanvasGraphics"
 Cohesion: 0.03
@@ -2403,32 +2405,32 @@ Cohesion: 0.03
 Nodes (108): abort(), ack(), add(), addEventListeners(), _addToQueue(), An(), At(), Bt() (+100 more)
 
 ### Community 43 - "index-CHw6lM-O.js"
-Cohesion: 0.02
-Nodes (131): a(), ad, Ad(), ah, Ah(), An(), B0(), bd (+123 more)
+Cohesion: 0.03
+Nodes (99): a(), ad, ah, B0(), bd, bh(), Cc, cd (+91 more)
 
 ### Community 44 - "parseObject"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (5): fs, gs, Kn, oi(), ys
 
 ### Community 45 - "index-CRx_yBfk.js"
 Cohesion: 0.03
-Nodes (94): ah(), analyzeCircuit(), ap(), Ar(), bh(), bt(), ch(), cn() (+86 more)
+Nodes (103): af(), ah(), analyzeCircuit(), Ar(), bh(), bt(), cf(), ch() (+95 more)
 
-### Community 46 - "Ce"
-Cohesion: 0.02
-Nodes (21): ch(), le(), oe(), Ce, r(), en, t(), ge (+13 more)
+### Community 46 - "se"
+Cohesion: 0.03
+Nodes (14): le(), r(), en, t(), l(), o(), ia, a() (+6 more)
 
 ### Community 47 - "W0"
 Cohesion: 0.04
-Nodes (104): Rr(), W0(), _0(), a(), As(), au(), Ba(), be() (+96 more)
+Nodes (107): jt(), W0(), _0(), a(), As(), Ba(), be(), Bf() (+99 more)
 
 ### Community 48 - "vt"
 Cohesion: 0.03
-Nodes (10): bl, dc, eh, Fo, No, Oo, Vs, vt (+2 more)
+Nodes (7): bl, dc, eh, No, Oo, vt, zo
 
 ### Community 49 - "Ce"
 Cohesion: 0.03
-Nodes (8): Ce, ia, qn, $s, se, sh, ts(), Vl
+Nodes (11): Ce, r(), hh, ia, qn, $s, se, sh (+3 more)
 
 ### Community 50 - "._call"
 Cohesion: 0.07
@@ -2440,15 +2442,15 @@ Nodes (19): ast_Parser, _binaryValueType(), _evalBinaryConst(), _evalUnaryConst(
 
 ### Community 52 - "vt"
 Cohesion: 0.03
-Nodes (7): bl, dc, eh, Fo, No, Oo, vt
+Nodes (10): bl, dc, dl, eh, Fo, Ml(), No, Oo (+2 more)
 
 ### Community 53 - ".checkAndRepair"
 Cohesion: 0.03
 Nodes (44): adjustMapping(), CompositeGlyph, Contour, convertCidString(), createCmapTable(), createNameTable(), createOS2Table(), createPostscriptName() (+36 more)
 
-### Community 54 - "run_step"
-Cohesion: 0.22
-Nodes (12): capture(), default_upstream(), error_text(), RecReader, run_step(), fake_actor(), fake_select(), scrub() (+4 more)
+### Community 54 - "Ce"
+Cohesion: 0.04
+Nodes (9): ch(), oe(), Ce, hh, qn, $s, sh, ts() (+1 more)
 
 ### Community 55 - ".createDocumentHandler"
 Cohesion: 0.05
@@ -2459,20 +2461,20 @@ Cohesion: 0.03
 Nodes (28): AlternateCS, buildPostScriptJsFunction(), CalGrayCS, CalRGBCS, Color, ColorSpace, ColorSpaceUtils, DeviceCmykCS (+20 more)
 
 ### Community 57 - "GuardianEngagementService"
-Cohesion: 0.09
-Nodes (15): _body_hash(), GuardianEngagementService, create(), mark(), publish(), reply(), save(), _id() (+7 more)
+Cohesion: 0.06
+Nodes (28): _body_hash(), GuardianEngagementService, create(), mark(), publish(), reply(), save(), _id() (+20 more)
 
-### Community 58 - "audit_log_doc"
-Cohesion: 0.01
-Nodes (76): AssessmentDataService, persist(), persist(), persist(), persist(), persist(), persist(), persist() (+68 more)
+### Community 58 - "EvaluationMaterialsService"
+Cohesion: 0.03
+Nodes (27): _iso(), EvaluationExportsMixin, EvaluationGrowthMixin, validate_school_record_guidelines(), _classroom_diagnostic_record_ids(), EvaluationMaterialsService, _expired_classroom_diagnostic_records(), _expired_game_content_records() (+19 more)
 
 ### Community 59 - "_clear_room_cache"
 Cohesion: 0.09
 Nodes (4): BuiltinProductBase, NoProductUnavailableTests, ProductFlowTests, ScriptTests
 
 ### Community 60 - "index-CkIdl2av.js"
-Cohesion: 0.04
-Nodes (91): ah(), Ar(), Be(), bn(), Br(), bt(), bu(), ch() (+83 more)
+Cohesion: 0.03
+Nodes (104): ah(), Ar(), Be(), bm(), bn(), Bp(), Br(), bu() (+96 more)
 
 ### Community 61 - "sr"
 Cohesion: 0.05
@@ -2498,21 +2500,21 @@ Nodes (94): ambientGeo, ambientGroup, ambientMat, ambientParticles, applyTheme()
 Cohesion: 0.02
 Nodes (22): AlwaysEmbed, BehaviorOverride, BooleanElement, ContentObject, DateElement, DateTime, Decimal, DefaultTypeface (+14 more)
 
-### Community 67 - "Ci"
-Cohesion: 0.03
-Nodes (4): Ci, Il(), Jh, ul()
+### Community 67 - "._write_classroom_actions"
+Cohesion: 0.07
+Nodes (14): ClassPointStoreService, run(), run(), run(), run(), run(), _now(), _request_id() (+6 more)
 
 ### Community 68 - "e"
 Cohesion: 0.03
-Nodes (32): ap, bd(), bp, s(), r(), _d, e, n() (+24 more)
+Nodes (28): ap, bd(), _d, dp, e, n(), t(), ip (+20 more)
 
 ### Community 69 - "es"
 Cohesion: 0.02
-Nodes (36): ah, Ah, bh, cd(), cm, du, ed, es (+28 more)
+Nodes (26): Ah, cd(), cm, dh(), du, ed, es, fh (+18 more)
 
 ### Community 70 - ".publish"
 Cohesion: 0.07
-Nodes (12): __init__(), BodyIntegrityTests, corrupt(), Clock, IdempotencyTests, run(), LimitTests, ListAndDetailTests (+4 more)
+Nodes (13): __init__(), BodyIntegrityTests, corrupt(), Clock, GatewayLibraryEndToEndTests, IdempotencyTests, run(), LimitTests (+5 more)
 
 ### Community 71 - "colorful-lab/src/App.tsx"
 Cohesion: 0.10
@@ -2520,7 +2522,7 @@ Nodes (37): App(), CanvasRendererProps, Particle, GuideModal(), GuideModalProps,
 
 ### Community 72 - "Ce"
 Cohesion: 0.03
-Nodes (12): Ce, r(), hh, ia, parseSkeletons(), qn, $s, se (+4 more)
+Nodes (10): Ce, r(), ia, qn, $s, se, sh, ta (+2 more)
 
 ### Community 73 - "교사용_프로그램/edu-runner-3d/public/js/game.js"
 Cohesion: 0.02
@@ -2528,59 +2530,55 @@ Nodes (94): ambientGeo, ambientGroup, ambientMat, ambientParticles, applyTheme()
 
 ### Community 74 - "build_phase2.py"
 Cohesion: 0.03
-Nodes (122): scale_review(), blob(), geometry_hash(), lance(), tint(), intersections(), main(), annulus() (+114 more)
+Nodes (106): annulus(), bands_on_triangle(), bank_china(), base(), castillo(), cctv(), chrysler(), cn_tower() (+98 more)
 
 ### Community 75 - "pt"
 Cohesion: 0.05
-Nodes (44): bi(), bs, ei, Ei(), Et, fi(), gi(), mi() (+36 more)
+Nodes (45): bi(), bs, ei, Ei(), Et, fi(), gi(), mi() (+37 more)
 
 ### Community 76 - ".save"
-Cohesion: 0.10
+Cohesion: 0.08
 Nodes (8): b64(), CoverBase, ListRowTests, ReadAndModerationTests, RouteTests, SaveTests, webp(), WithdrawTests
 
 ### Community 77 - "essay.js"
 Cohesion: 0.03
-Nodes (217): 1. 문제와 원인, 3번 → 5번 연결, 5번 자체, 6. 카드별 구현 결정, F. 3번 → 과제 내기, G. 채점·공개, H. 표기 정리·달력 버그·4번 작은 것, 3. `?view=problems` 받기와 돌아가기 띠 (`essay.js`) (+209 more)
+Nodes (224): 1. 문제와 원인, 3번 → 5번 연결, 5번 자체, 6. 카드별 구현 결정, F. 3번 → 과제 내기, G. 채점·공개, H. 표기 정리·달력 버그·4번 작은 것, 3. `?view=problems` 받기와 돌아가기 띠 (`essay.js`) (+216 more)
 
 ### Community 78 - "shadow"
 Cohesion: 0.04
 Nodes (12): ColorScheme, CssFontInfo, FeatureTest, FontInfo, ImageManager, InfoUtils, KeyboardManager, PageViewport (+4 more)
 
-### Community 79 - "test_email_verification_ui.js"
-Cohesion: 0.15
-Nodes (8): assert, fs, harness(), path, root, source, { test }, vm
+### Community 79 - "ref_node_path"
+Cohesion: 0.01
+Nodes (165): createNotConfiguredAuth(), appRoot, makeClient(), login(), request(), startApp(), withApp(), assert (+157 more)
 
 ### Community 80 - "run_foundation_browser.js"
-Cohesion: 0.03
-Nodes (74): 검증 결과, 남은 경계, 안정화 후속 실행·검수 기록, 확인한 원인과 변경, name, on, pull_request, push (+66 more)
+Cohesion: 0.04
+Nodes (58): 검증 결과, 남은 경계, 안정화 후속 실행·검수 기록, 확인한 원인과 변경, waitForFixture(), api(), assert, {chromium} (+50 more)
 
 ### Community 81 - "essay-toolkit.js"
-Cohesion: 0.12
-Nodes (51): 1. 필수 구현 요구사항 대응표, 3) 웹 UI 계층, add(), api(), applyTeacherState(), boardSection(), bodyRole(), button() (+43 more)
+Cohesion: 0.14
+Nodes (42): add(), api(), applyTeacherState(), boardSection(), bodyRole(), button(), clearBoard(), close() (+34 more)
 
 ### Community 82 - "InkDrawOutline"
 Cohesion: 0.05
 Nodes (3): InkDrawOutline, InkDrawOutliner, Outline
 
 ### Community 85 - "teacher-calendar.js"
-Cohesion: 0.12
-Nodes (34): 테스트, 3. 모양, 지금 상태 (CALMONTH 뒤), 테스트, academicSpans(), addDays(), assignmentBars(), barLabel() (+26 more)
+Cohesion: 0.13
+Nodes (32): 테스트, 지금 상태 (CALMONTH 뒤), academicSpans(), addDays(), assignmentBars(), barLabel(), dateOfKey(), dayKey() (+24 more)
 
 ### Community 86 - "slab"
-Cohesion: 0.19
-Nodes (43): board_rotated(), bed(), case(), caster(), chair(), counter(), handle(), hook() (+35 more)
+Cohesion: 0.10
+Nodes (51): create(), main(), model_for(), review(), board_rotated(), catalog(), bed(), case() (+43 more)
 
 ### Community 87 - "golden_retention_deletion_cloud.py"
 Cohesion: 0.05
-Nodes (45): build(), build_all(), _canon(), _canonical_calls(), _default(), _diff(), _error(), FixedDatetime (+37 more)
+Nodes (47): build(), build_all(), _canon(), _canonical_calls(), _default(), _diff(), _error(), FixedDatetime (+39 more)
 
 ### Community 88 - "sn"
-Cohesion: 0.04
-Nodes (12): ac, an, cn, dn, fn, hn, la, ln (+4 more)
-
-### Community 89 - "ServerGamePipelineTests"
-Cohesion: 0.08
-Nodes (5): search_blob_from_fields(), normalize_ui(), _now_iso(), failed(), broken()
+Cohesion: 0.03
+Nodes (21): ac, an, cn, v(), dn, S(), y(), fn (+13 more)
 
 ### Community 90 - "yt"
 Cohesion: 0.06
@@ -2592,19 +2590,19 @@ Nodes (37): _bad(), ExternalLinkService, _iso(), normalize_host(), _now(), parse
 
 ### Community 92 - "i"
 Cohesion: 0.04
-Nodes (27): cl, ei, t(), s(), G(), H(), O(), U() (+19 more)
+Nodes (26): cl, t(), s(), G(), H(), O(), U(), z() (+18 more)
 
 ### Community 93 - "Ji"
 Cohesion: 0.03
-Nodes (15): Bc, dh(), Lt(), Hc, Jc, ji(), Ji, Kc() (+7 more)
+Nodes (13): ah, bh, Hc, Jc, ji(), Ji, Li, oa (+5 more)
 
 ### Community 94 - "i"
 Cohesion: 0.09
-Nodes (63): a(), ac(), b(), bs(), c(), _c(), cc(), ce() (+55 more)
+Nodes (57): a(), ac(), as(), bs(), _c(), cm(), cs(), ds() (+49 more)
 
 ### Community 95 - "St"
 Cohesion: 0.04
-Nodes (10): cs, ds(), F(), G(), V(), z(), St, Tt (+2 more)
+Nodes (8): ds(), F(), G(), V(), z(), rt, St, Tt
 
 ### Community 96 - "St"
 Cohesion: 0.04
@@ -2612,7 +2610,7 @@ Nodes (3): rt, St, Tt
 
 ### Community 97 - "House"
 Cohesion: 0.08
-Nodes (34): publish(), asian(), contact_sheets(), courtyard_west(), elevated(), facade_house(), font(), gallery() (+26 more)
+Nodes (34): publish(), asian(), contact_sheets(), courtyard_west(), elevated(), facade_house(), font(), House (+26 more)
 
 ### Community 98 - ".error_of"
 Cohesion: 0.09
@@ -2623,44 +2621,44 @@ Cohesion: 0.08
 Nodes (65): makeBrotliDecode(), attachDictionaryChunk(), buildHuffmanTable(), bytesToNibbles(), calculateDistanceAlphabetLimit(), calculateDistanceAlphabetSize(), calculateDistanceLut(), calculateFence() (+57 more)
 
 ### Community 100 - "flowers-groundcovers/source/build_educational_expansion.py"
-Cohesion: 0.07
-Nodes (31): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+23 more)
+Cohesion: 0.12
+Nodes (11): claw(), codingmaze(), hydraulic_piston(), hydraulicarm(), Model, norm(), _raster_triangle(), render() (+3 more)
 
 ### Community 101 - "i"
-Cohesion: 0.03
-Nodes (26): ke(), cl, ei, s(), G(), H(), O(), U() (+18 more)
+Cohesion: 0.04
+Nodes (23): cl, s(), G(), H(), O(), U(), z(), hl (+15 more)
 
 ### Community 102 - "t"
-Cohesion: 0.09
-Nodes (58): a(), b(), bh(), c(), cm(), D(), dt(), E() (+50 more)
+Cohesion: 0.10
+Nodes (52): a(), aa(), ae(), as(), b(), c(), D(), dt() (+44 more)
 
 ### Community 104 - "Ci"
 Cohesion: 0.03
-Nodes (6): Ci, Dh, Il(), Jh, Nh(), ul()
+Nodes (11): Ci, Dh, Jh, s(), B(), I(), k(), O() (+3 more)
 
 ### Community 105 - "3. 구현 및 수정 파일 목록"
-Cohesion: 0.20
-Nodes (8): 2. 7단계 상태 머신 및 보안 불변식 (Security Invariants), 2) 기존 시스템 연동 및 인프라, 3) 교사용 관제 UI, 3. 구현 및 수정 파일 목록, 4) 학생 런타임 진입 및 전용 샌드박스 화면, 4. 형상 및 운영 안전 상태, 5) 전용 단위 및 통합 테스트 스위트, 생각쑥쑥 3.1 · Stable 1.0 — 5번 작업: 외부 서버형 게임 안전 추가 절차 구현 결과
+Cohesion: 0.25
+Nodes (7): 2. 7단계 상태 머신 및 보안 불변식 (Security Invariants), 3) 교사용 관제 UI, 3. 구현 및 수정 파일 목록, 4) 학생 런타임 진입 및 전용 샌드박스 화면, 4. 형상 및 운영 안전 상태, 5) 전용 단위 및 통합 테스트 스위트, 생각쑥쑥 3.1 · Stable 1.0 — 5번 작업: 외부 서버형 게임 안전 추가 절차 구현 결과
 
 ### Community 106 - "XhtmlObject"
 Cohesion: 0.04
 Nodes (18): B, Body, Br, checkStyle(), FontInfo, FontSelector, Html, I (+10 more)
 
 ### Community 107 - "sn"
-Cohesion: 0.04
-Nodes (13): ac, an, cn, dn, y(), fn, hn, la (+5 more)
+Cohesion: 0.03
+Nodes (19): ac, an, cn, dn, fn, hn, Jn, la (+11 more)
 
 ### Community 108 - "sn"
-Cohesion: 0.03
-Nodes (24): ac, an, cn, v(), dn, S(), y(), fn (+16 more)
+Cohesion: 0.04
+Nodes (12): ac, an, cn, dn, fn, hn, la, ln (+4 more)
 
 ### Community 109 - "St"
-Cohesion: 0.03
-Nodes (45): _a(), d(), f(), g(), o(), u(), Bn, ca() (+37 more)
+Cohesion: 0.05
+Nodes (30): _a(), d(), f(), g(), o(), u(), bm, ca() (+22 more)
 
-### Community 110 - "math"
-Cohesion: 0.02
-Nodes (135): image_sheet(), main(), blob(), lance(), tint(), blob(), lance(), tint() (+127 more)
+### Community 110 - "broadleaves-130/source/build_educational_expansion.py"
+Cohesion: 0.06
+Nodes (32): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+24 more)
 
 ### Community 111 - "_Ref"
 Cohesion: 0.12
@@ -2680,11 +2678,11 @@ Nodes (12): BlindPlayRoundTripTests, CheckTests, ContentBase, ContentProjectionT
 
 ### Community 115 - "Kr"
 Cohesion: 0.03
-Nodes (17): ch, Ch, fd, gd, gm, jn(), Jr(), Kr (+9 more)
+Nodes (14): ch, Ch, gm, jn(), Jr(), Kr, lc, li() (+6 more)
 
 ### Community 116 - "ref_node_fs"
 Cohesion: 0.01
-Nodes (178): animals, assert, {chromium}, folder, fs, http, path, server (+170 more)
+Nodes (173): animals, assert, {chromium}, folder, fs, http, path, server (+165 more)
 
 ### Community 117 - "qti_export.py"
 Cohesion: 0.05
@@ -2694,17 +2692,17 @@ Nodes (94): _add(), _add_body_text(), _add_correct_response(), _add_essay(), _ad
 Cohesion: 0.15
 Nodes (48): api(), applySession(), bindEvents(), CATEGORY_LABELS, changeSchool(), clearErrorStatus(), clearFieldErrors(), dateLabel() (+40 more)
 
-### Community 120 - "test_inquiry_teacher_x5.js"
-Cohesion: 0.02
-Nodes (76): assert, {chromium}, fs, game, manifest, out, path, {pathToFileURL} (+68 more)
+### Community 120 - ".read"
+Cohesion: 0.06
+Nodes (5): TestFirebaseLearningExtensions, flaky_step(), start_game(), clone_activity(), student_items()
 
 ### Community 121 - "zu"
-Cohesion: 0.12
-Nodes (55): At(), bi(), bt(), cc(), cn(), dc(), er(), fl() (+47 more)
+Cohesion: 0.15
+Nodes (46): At(), bi(), bt(), dc(), er(), fl(), Ft(), Gn() (+38 more)
 
 ### Community 122 - "furniture-expansion-48/source/build_educational_expansion.py"
-Cohesion: 0.11
-Nodes (10): codingmaze(), inclinedplane(), lever(), Model, norm(), _raster_triangle(), render(), project() (+2 more)
+Cohesion: 0.06
+Nodes (32): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+24 more)
 
 ### Community 123 - "ref_lucide_react"
 Cohesion: 0.08
@@ -2716,31 +2714,31 @@ Nodes (48): App(), EducationalOverlay(), EducationalOverlayProps, drawBackground
 
 ### Community 125 - "tn"
 Cohesion: 0.04
-Nodes (14): _a, dt(), $e(), fl, gl, Ho, Ke(), Ms (+6 more)
+Nodes (13): _a, dt(), $e(), fl, gl, Ho, Ke(), Ms (+5 more)
 
 ### Community 126 - "Codex review — UI navigation refresh"
-Cohesion: 0.03
-Nodes (65): 1300개 건물/시설 에셋 제작 검토 · 2026-10-27, 2026-10-24 EduWorld / marketplace production release verification, 2026-10-24 game admission origin correction, A03 weekly calendar comparison report (2026-10-25), A04 multi-activity lesson flow comparison report (2026-10-25), A05 curriculum governance, A06/A07 recheck and A10 edge request limit (2026-10-25), A07 choice distribution and remediation comparison report (2026-10-25) (+57 more)
+Cohesion: 0.05
+Nodes (43): 1300개 건물/시설 에셋 제작 검토 · 2026-10-27, 2026-10-24 EduWorld / marketplace production release verification, 2026-10-24 game admission origin correction, A03 weekly calendar comparison report (2026-10-25), A04 multi-activity lesson flow comparison report (2026-10-25), A06/A07 recheck and A10 edge request limit (2026-10-25), A07 choice distribution and remediation comparison report (2026-10-25), A09 class-time help-request queue (2026-10-25) (+35 more)
 
 ### Community 127 - "tn"
-Cohesion: 0.04
-Nodes (13): _a, dt(), $e(), fl, gl, Ho, Ke(), Ms (+5 more)
+Cohesion: 0.02
+Nodes (26): _a, Ah, Do, dt(), $e(), fa, fh, fl (+18 more)
 
 ### Community 129 - ".setAttribute"
 Cohesion: 0.04
-Nodes (30): Ah, Ao, bo, ci, clone(), Co, Da, v() (+22 more)
+Nodes (24): Ao, bo, ci, clone(), Co, Da, v(), Ga (+16 more)
 
 ### Community 130 - "Lr"
 Cohesion: 0.02
-Nodes (21): ba, bs, Dh, dp, ep, fc, fp, gp (+13 more)
+Nodes (19): Ir(), bs, dp, ep, fc, fp, gp, hp (+11 more)
 
 ### Community 131 - "golden_api_dispatch_routes.py"
 Cohesion: 0.05
-Nodes (33): body_record(), build_variants(), case_key(), CASES(), describe(), expand(), _fake_bearer(), require_internal_bearer() (+25 more)
+Nodes (34): body_record(), build_variants(), case_key(), CASES(), describe(), expand(), _fake_bearer(), require_internal_bearer() (+26 more)
 
-### Community 132 - "Li"
-Cohesion: 0.06
-Nodes (7): ah, bh, ji(), Li, qm, rh, zm
+### Community 132 - "bh"
+Cohesion: 0.08
+Nodes (8): ah, bh, mu, pu, qm, rh, vm, zm
 
 ### Community 133 - "index-D_tSFk2z.js"
 Cohesion: 0.03
@@ -2755,12 +2753,12 @@ Cohesion: 0.07
 Nodes (59): Join(), go(), api(), ApiError, csvToQuestions(), downloadCsv(), gameBasePath(), gamePath() (+51 more)
 
 ### Community 136 - "i"
-Cohesion: 0.03
-Nodes (30): r(), cl, dl, t(), s(), C(), G(), H() (+22 more)
+Cohesion: 0.04
+Nodes (24): cl, s(), C(), G(), H(), O(), U(), z() (+16 more)
 
-### Community 137 - "golden_save_answer.py"
-Cohesion: 0.03
-Nodes (62): _compiled_rules(), _extract(), _finish(), _guarddog_findings(), _highest(), _now_iso(), _package_identity(), _retire_findings() (+54 more)
+### Community 137 - "GameSharesMixin"
+Cohesion: 0.06
+Nodes (11): GameSharesMixin, _install_shared(), _commit_publish(), submit(), check(), _endpoint(), _Incompatible, _manifest() (+3 more)
 
 ### Community 138 - "cs"
 Cohesion: 0.03
@@ -2774,21 +2772,21 @@ Nodes (28): buildComponentData(), buildHuffmanTable(), decodeScan(), decodeACFir
 Cohesion: 0.08
 Nodes (41): api(), applyContentAnswer(), assertNoAnswerKeys(), AUTH_EMULATOR, authorContentProblem(), cdp(), checks, chooseOptionByText() (+33 more)
 
-### Community 142 - ".seed_problem_share"
-Cohesion: 0.09
-Nodes (6): AutomaticRankingTests, FeaturedTests, GameContentUsageTests, PopularBase, PopularSearchTests, UsageRecordTests
+### Community 142 - "bp"
+Cohesion: 0.06
+Nodes (14): bp, s(), r(), ei(), Gn(), Hd, hm, _i() (+6 more)
 
 ### Community 143 - "test_server_game_gateway.js"
-Cohesion: 0.08
-Nodes (32): assert, assetGateway(), blob(), BS, canonical(), crypto, digestOf(), fakeGame() (+24 more)
+Cohesion: 0.07
+Nodes (34): assert, assetGateway(), blob(), BS, canonical(), crypto, digestOf(), fakeGame() (+26 more)
 
-### Community 144 - "al"
-Cohesion: 0.14
-Nodes (30): Uo(), Io(), Ee(), ae(), al(), am(), bo(), ca() (+22 more)
+### Community 144 - "hl"
+Cohesion: 0.07
+Nodes (61): Uo(), Io(), al(), am(), Bc(), Bi(), bo(), ca() (+53 more)
 
 ### Community 145 - "gt"
 Cohesion: 0.05
-Nodes (48): bi(), bs, Ei(), Et, fi(), gi(), gn(), _i() (+40 more)
+Nodes (48): bi(), bs, ei, Ei(), Et, fi(), gi(), gn() (+40 more)
 
 ### Community 146 - "AnnotationEditorLayer"
 Cohesion: 0.05
@@ -2796,7 +2794,7 @@ Nodes (3): AnnotationEditorLayer, setLayerDimensions(), TextLayer
 
 ### Community 147 - "Ne"
 Cohesion: 0.04
-Nodes (5): Ea(), ec, Ne, re, ta
+Nodes (4): Ea(), ec, Ne, re
 
 ### Community 148 - "drawEditor"
 Cohesion: 0.10
@@ -2815,40 +2813,40 @@ Cohesion: 0.07
 Nodes (34): App(), handleItemPointerDown(), recordUserInteraction(), triggerHintFeedback(), StudentJoinModal(), StudentJoinModalProps, TeacherDashboard(), TeacherDashboardProps (+26 more)
 
 ### Community 152 - "ai"
-Cohesion: 0.07
-Nodes (6): ai, Jl, kl, Ql, vl(), Yl
+Cohesion: 0.06
+Nodes (6): ai, Jt, kl, Ql, vl(), Yl
 
 ### Community 153 - "ClassMaterialsService"
-Cohesion: 0.10
-Nodes (5): ClassMaterialsService, verify_file_signature(), ClassMaterialsServiceTests, make_test_signed_pe(), MarketplaceMaterialsTests
+Cohesion: 0.08
+Nodes (6): ClassMaterialsService, verify_file_signature(), ClassMaterialsServiceTests, make_test_signed_pe(), MarketplaceMaterialsTests, blob_factory()
 
 ### Community 154 - "studentAnswer"
-Cohesion: 0.04
-Nodes (53): 1. 변경 파일과 이유, 기존 변경 보존, 2. 구현 결과와 설계 조정, 3. 실행한 검증과 결과, 4. 스크린샷과 재현 절차, 5. 남은 문제와 후속 작업, PUBLIC-HOME-20261024 report, 기존 변경 보존, 기존 실패 1건 (이번 셀과 무관, 미수정) (+45 more)
+Cohesion: 0.03
+Nodes (63): 1. Result, 3. Behaviour detail, 4. Verification, 5. Known limits and deferred items, A03-WEEKLY-CALENDAR-20261025 report, Existing-screen reuse, Loading, Week rendering (+55 more)
 
 ### Community 155 - "Pt"
-Cohesion: 0.04
-Nodes (7): en, Jt, Mh, Pt, Si(), Ti(), updateMatrixWorld()
+Cohesion: 0.07
+Nodes (5): jt(), Mh, Pt, Bt(), zt()
 
 ### Community 156 - "Jt"
 Cohesion: 0.05
 Nodes (7): ai, Jl, Jt, kl, Ql, vl(), Yl
 
 ### Community 157 - "c"
-Cohesion: 0.15
-Nodes (42): a0(), Al(), b0(), ba(), bu(), c0(), cd(), dh() (+34 more)
+Cohesion: 0.18
+Nodes (38): a0(), Al(), b0(), bu(), c0(), dh(), es(), i0() (+30 more)
 
 ### Community 158 - "zu"
-Cohesion: 0.13
-Nodes (51): At(), bi(), er(), fl(), ft(), fu(), gl(), Gn() (+43 more)
+Cohesion: 0.14
+Nodes (48): At(), bi(), bt(), cc(), dc(), er(), fl(), ft() (+40 more)
 
 ### Community 159 - "DEPLOYMENT_REPORT.md"
-Cohesion: 0.06
-Nodes (27): thinkgrowing Firebase 프로젝트 읽기 전용 점검, 사용자가 직접 설정할 시점, 확인 결과, 설치 파일 서명과 백신 검사, 소스 빌드와 플랫폼 호스팅, 실제 구성 스크립트와 승인 범위, 앱 모듈 변환·검토·실행 운영, 참고한 유지보수 도구 (+19 more)
+Cohesion: 0.04
+Nodes (37): thinkgrowing Firebase 프로젝트 읽기 전용 점검, 사용자가 직접 설정할 시점, 확인 결과, 2026-10-17 최초 설정·실배포 작업 추가 결과 (이하 과거 결과보다 우선), 2026-10-17 후속 보완 및 비파괴적 포트 사전 점검, 6단계 운영 출시 준비 및 사전 점검 현황, Firebase 실행 기반 검증 결과, 이전 기반 검증 기록 (3C 보완 전) (+29 more)
 
-### Community 160 - "MarketplaceCollectionsMixin"
-Cohesion: 0.20
-Nodes (3): MarketplaceCollectionsMixin, persist(), persist()
+### Community 160 - "Bn"
+Cohesion: 0.05
+Nodes (13): Bn, Ha(), jl, C(), I(), R(), lr, nf (+5 more)
 
 ### Community 161 - "SignatureEditor"
 Cohesion: 0.05
@@ -2860,11 +2858,11 @@ Nodes (9): InternalRenderTask, isRefProxy(), makeObj(), Metadata, PDFPageProxy, 
 
 ### Community 163 - "yt"
 Cohesion: 0.06
-Nodes (5): Aa, bt, li(), Ra, yt
+Nodes (6): Aa, bt, li(), Ra, vi(), yt
 
 ### Community 164 - "Mi"
-Cohesion: 0.02
-Nodes (22): ai, bi, M(), Mt(), _i(), ja(), jl, C() (+14 more)
+Cohesion: 0.04
+Nodes (4): _i(), Mi, Si, vi
 
 ### Community 165 - "교사용_프로그램/edu-runner-3d/server.js"
 Cohesion: 0.05
@@ -2879,12 +2877,12 @@ Cohesion: 0.07
 Nodes (5): AlleyGame, checkTeacherServer(), SoundManager, wsConnect(), wsReport()
 
 ### Community 169 - "nc"
-Cohesion: 0.05
-Nodes (5): jo, Ko, nc, qo, yo
+Cohesion: 0.09
+Nodes (5): jo, Ko, _o, qo, yo
 
 ### Community 170 - "LearningSecurityUnitTests"
 Cohesion: 0.05
-Nodes (9): LearningSecurityUnitTests, save(), status(), transaction(), competing_submission(), MockBatch, MockTransaction, identity_error() (+1 more)
+Nodes (8): LearningSecurityUnitTests, save(), status(), transaction(), competing_submission(), MockBatch, MockTransaction, identity_error()
 
 ### Community 171 - "TasksAnnouncementsService"
 Cohesion: 0.12
@@ -2894,41 +2892,41 @@ Nodes (12): _iso(), _now(), _student_sort_key(), _task_uuid(), TasksAnnouncement
 Cohesion: 0.05
 Nodes (32): aiAuthoringScreen, assert, attendanceHarness(), attendanceSource, button(), classViewSource, dashboard, el() (+24 more)
 
-### Community 173 - "ManifestError"
-Cohesion: 0.12
-Nodes (14): build_fragment(), build_manifest(), canonical_bytes(), canonical_json(), decode_value(), encode_document(), encode_value(), fragment_object_path() (+6 more)
+### Community 173 - "golden_problem_packages.py"
+Cohesion: 0.09
+Nodes (28): _attachment_reader(), read(), _author_metadata_cases(), _bundle(), canonical(), capture(), CASE_BUILDERS(), _default() (+20 more)
 
-### Community 174 - "help_requests.py"
-Cohesion: 0.03
-Nodes (35): context_type_from(), latest_need_help(), legacy_assignment_usable(), legacy_request(), public_view(), queue_view(), request_identity(), request_key() (+27 more)
+### Community 174 - "test_lesson_flows.py"
+Cohesion: 0.17
+Nodes (6): run_case(), failed(), LessonFlowGoldenTests, LessonFlowModuleBoundaryTests, lookup(), load_cases()
 
 ### Community 175 - "edu-runner-3d/package.json"
-Cohesion: 0.05
-Nodes (50): Sky, prisma, @prisma/client, socket.io-client, three, dependencies, express@^5.3.0, lucide-react@^1.56.0 (+42 more)
+Cohesion: 0.06
+Nodes (43): Sky, prisma, @prisma/client, socket.io-client, three, dependencies, express@^5.3.0, lucide-react@^1.56.0 (+35 more)
 
 ### Community 176 - "Kr"
-Cohesion: 0.05
-Nodes (8): Ch, gm, jn(), Jr(), Kr, li(), Wn(), Xn()
+Cohesion: 0.02
+Nodes (25): Ah, ch, Ch, cm, fh, Fm, gm, Im() (+17 more)
 
 ### Community 177 - "paper-card-scan.js"
 Cohesion: 0.08
 Nodes (56): 구현 결정, 목표, 시험, 완료 조건, 이미 넣어 둔 것 (Opus, 커밋 24bee763), 카드 QR — 종이 카드 스캔에 QR 대체 인식 넣기 (2026-11-19), 1. Implemented behaviour, 2. Persistence, backup, and migration scope (+48 more)
 
-### Community 178 - "character132_parts.py"
-Cohesion: 0.04
-Nodes (58): model_for(), bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain() (+50 more)
+### Community 178 - "numpy"
+Cohesion: 0.02
+Nodes (135): bridgetest(), circuitboard(), fan_x(), font(), geartrain(), inclinedplane(), lever(), magneticfield() (+127 more)
 
 ### Community 179 - "사용자 요청 모음 — 계획만 (2026-11-22~)"
-Cohesion: 0.06
-Nodes (32): 1. 교사 로그인 카드 색을 대시보드 카드 색으로 바꾸기, 2. 교사 로그인 휴대폰 화면: '어두운 화면' 버튼이 카드와 겹침, 3·4·5번 진행 순서 (초안), 3. 밝은/어두운 화면 버튼을 레퍼런스처럼 바꾸기, 4. 교사 내비게이션 바를 레퍼런스처럼 바꾸기, 7. 주간 시간표·달력에 월간·연간 보기 넣기, 9. 학생 로그인 QR을 바로 열 수 있게 따로 빼기, Opus 추천: 1번 위쪽 막대 버튼 + 화면 가득 띄우기 (+24 more)
+Cohesion: 0.03
+Nodes (58): 1. 교사 로그인 카드 색을 대시보드 카드 색으로 바꾸기, 2. 교사 로그인 휴대폰 화면: '어두운 화면' 버튼이 카드와 겹침, 3·4·5번 진행 순서 (초안), 3. 밝은/어두운 화면 버튼을 레퍼런스처럼 바꾸기, 4. 교사 내비게이션 바를 레퍼런스처럼 바꾸기, 6-1. 원통 돌리기 → Stack Slider처럼, 6-2. 작품 하나 보기 → Hover Tabs처럼, 6-3. 들어갈 때 (바퀴 → 작품 벽) — Refero 조사 결과 (+50 more)
 
 ### Community 180 - "Jn"
 Cohesion: 0.02
-Nodes (21): au, bc(), ch, cu, _d, ef, fd, gd (+13 more)
+Nodes (15): au, bc(), cu, ef, fd, gd, Gh, hu (+7 more)
 
 ### Community 181 - "essay-stage2.js"
 Cohesion: 0.04
-Nodes (59): 4번(이번에 고칠 작은 것만), 9. 검수 뒤 더한 규칙 (2026-11-24) — 이미 있는 자료를 잠그지 않는다, 1. 새 읽기 동작 `ai-promise-status` (온라인 서버), 2. 튜터 교사 화면 (`renderTeacher`), 3. 단계 표시의 모양, 4. 일시 중지·다시 시작 고치기, 5. 메뉴와 이름, 6. 템플릿 화면에서 떼어 내기 (`cloud-learning-ui.js`) (+51 more)
+Nodes (57): 4번(이번에 고칠 작은 것만), 9. 검수 뒤 더한 규칙 (2026-11-24) — 이미 있는 자료를 잠그지 않는다, 1. 새 읽기 동작 `ai-promise-status` (온라인 서버), 2. 튜터 교사 화면 (`renderTeacher`), 4. 일시 중지·다시 시작 고치기, 5. 메뉴와 이름, 6. 템플릿 화면에서 떼어 내기 (`cloud-learning-ui.js`), 7. 그 밖의 표기 (+49 more)
 
 ### Community 182 - "capture_ui_screens.js"
 Cohesion: 0.13
@@ -2943,28 +2941,28 @@ Cohesion: 0.06
 Nodes (29): _apply(), att(), capture(), CASES(), add(), decode(), _default(), dt() (+21 more)
 
 ### Community 186 - "yc"
-Cohesion: 0.08
-Nodes (3): qo, yc, yo
+Cohesion: 0.09
+Nodes (3): rt, xs, yc
 
 ### Community 187 - ".ref"
-Cohesion: 0.17
-Nodes (18): digest(), DirectMigrationService, approve(), cancel(), confirm(), exchange(), seal(), put() (+10 more)
+Cohesion: 0.09
+Nodes (24): digest(), DirectMigrationService, approve(), cancel(), confirm(), exchange(), seal(), put() (+16 more)
 
-### Community 188 - "golden_game_api_local.py"
-Cohesion: 0.08
-Nodes (20): _body(), body_text(), build(), call_text(), CASES(), coverage(), expected(), load() (+12 more)
+### Community 188 - "character132_parts.py"
+Cohesion: 0.09
+Nodes (26): model_for(), arms(), face(), feet(), mascot(), backpack(), bag(), beam() (+18 more)
 
 ### Community 189 - "test_games_collage.js"
 Cohesion: 0.04
 Nodes (46): FAKE_CORRIDOR_DOOR, fileFor(), fs, makeGames(), MODES, path, root, TYPES (+38 more)
 
 ### Community 190 - "ref_path"
-Cohesion: 0.03
-Nodes (68): code, fs, mapPath, path, code, editorPath, fs, path (+60 more)
+Cohesion: 0.02
+Nodes (76): code, fs, mapPath, path, code, fs, path, regPath (+68 more)
 
 ### Community 191 - "Jn"
 Cohesion: 0.02
-Nodes (23): au, bc(), cu, ef, Gh, Gn(), $h(), hm (+15 more)
+Nodes (15): au, bc(), cu, ef, fd, gd, Gh, hu (+7 more)
 
 ### Community 192 - "vote/server.js"
 Cohesion: 0.06
@@ -2974,37 +2972,33 @@ Nodes (26): app, autoPurgeTimer, child_process, crypto, express, fs, generate6Di
 Cohesion: 0.04
 Nodes (45): 1. 가로등 (Street Light), 1. 프로젝트 개요 및 제작 원칙, 2. 32종 에셋 종합 일람표, 2. 공원 벤치 (Park Bench), 3. 분류별 상세 조형 및 사양, 3. 쓰레기통 (Waste & Recycling Bin), • 3색 분리수거 스테이션 (Tri-Sort Civic Recycling Station), 4. 검증 및 품질 보증 요약 (+37 more)
 
-### Community 194 - "At"
-Cohesion: 0.05
-Nodes (3): At, Ko, nc
-
 ### Community 195 - "dashboard"
-Cohesion: 0.04
-Nodes (72): 2. "운영 준비 상태" 카드 (`renderReadiness`, 그리고 `dashboard`의 `readinessCard`), 2. 06 학생 현황 카드 (`dashboard`), 3. Menu vs "오늘" hero, A09-HELP-REQUEST-QUEUE-20261025 report, Backup and schema notes, Changed files, Data flow, Duplicate and repeat-request semantics (+64 more)
+Cohesion: 0.05
+Nodes (68): 2. "운영 준비 상태" 카드 (`renderReadiness`, 그리고 `dashboard`의 `readinessCard`), 1. 공용 SVG 그래프 함수 (`학생용_프로그램/essay.js`, 전역), 2. 06 학생 현황 카드 (`dashboard`), 3. 학습 분석 점수 그래프를 SVG로 (`essay-extra.js` `statisticsView`), 건드리지 말 것, 구현 결정, 시험, 완료 조건 (+60 more)
 
 ### Community 196 - "EssayStage4Tests"
 Cohesion: 0.06
 Nodes (5): EssayStage4Tests, MockHandler, dispatch(), _essay_read_table(), _essay_write_table()
 
-### Community 197 - "2. 서버 (`cloud/class_showcase.py` 중심)"
-Cohesion: 0.14
-Nodes (14): 2-10. 내려주기 (바이너리 GET) `/api/essay/showcase-media`, 2-11. PPTX 슬라이드 (READ 액션) `showcase-media-slides`, 2-12. 목록 등록 (줄 추가만), 2-13. 백업 서비스 (`cloud/backup_service.py`, `cloud/backup_manifest.py`), 2-1. 생성자와 저장소, 2-2. 권한 공통, 2-3. 목록 `list_showcase_items(actor, class_id, view="active")`, 2-4. 상세 `get_showcase_item` (+6 more)
+### Community 197 - "mh"
+Cohesion: 0.08
+Nodes (4): Kc(), mh, ph(), th
 
 ### Community 198 - "i"
 Cohesion: 0.07
-Nodes (62): ac(), ao(), bs(), _c(), cc(), Da(), dc(), dh() (+54 more)
+Nodes (61): ac(), bh(), bs(), _c(), cc(), cm(), co(), dc() (+53 more)
 
 ### Community 199 - "ou"
-Cohesion: 0.10
-Nodes (35): au(), Ci(), Cp(), Du(), ei(), eu(), Fu(), gm() (+27 more)
+Cohesion: 0.16
+Nodes (22): au(), Ci(), Cp(), eu(), Fu(), gm(), gu(), Hu() (+14 more)
 
 ### Community 200 - "de"
-Cohesion: 0.10
-Nodes (47): ad(), ae(), ag(), be(), Br(), Cc(), cg(), D() (+39 more)
+Cohesion: 0.14
+Nodes (33): ad(), ae(), ag(), be(), Br(), cg(), D(), Da() (+25 more)
 
 ### Community 201 - "UI-PLT-06 결과 보고"
-Cohesion: 0.17
-Nodes (11): 2차 완료 확인, 2차 테스트 결과, UI-PLT-06 결과 보고, 건드리지 않은 것, 구현 결정 대응, 완료 확인, 요약, 테스트 결과 (+3 more)
+Cohesion: 0.22
+Nodes (8): UI-PLT-06 결과 보고, 건드리지 않은 것, 구현 결정 대응, 완료 확인, 요약, 테스트 결과, 판단과 편차, 화면 사진과 눈검사
 
 ### Community 202 - "warn"
 Cohesion: 0.02
@@ -3015,8 +3009,8 @@ Cohesion: 0.05
 Nodes (3): AltText, OutputScale, StampEditor
 
 ### Community 204 - "교사용_프로그램/inquiry.js"
-Cohesion: 0.14
-Nodes (50): 탐구실 모둠, api(), ask(), bindEvents(), bindFileViewerEvents(), buildSeatingImport(), changeStage(), closeViewerModal() (+42 more)
+Cohesion: 0.16
+Nodes (46): 탐구실 모둠, 4-1. inquiry.js — 19개 경로, api(), ask(), bindEvents(), buildSeatingImport(), changeStage(), copyText() (+38 more)
 
 ### Community 205 - "학급생활·학습관리 플랫폼 기능 비교 보고서"
 Cohesion: 0.05
@@ -3028,47 +3022,43 @@ Nodes (34): cancel-in-progress, group, GH_TOKEN, RUN_CLASSROOM_TLS_INTEGRATION, 
 
 ### Community 207 - "InquiryService"
 Cohesion: 0.04
-Nodes (20): LocalSharedNotesConcurrencyTests, save(), MockHandler, TestInquiryApiDispatcher, TestTogetherInquiryWorkflow, TestLocalJigsawInquiry, dispatch(), _dispatch_activity_routes() (+12 more)
-
-### Community 208 - "EssayStage3Mixin"
-Cohesion: 0.04
-Nodes (4): EssayError, EssayStage3Mixin, _parse_jpeg_dimensions(), validate_media_content()
+Nodes (21): LocalSharedNotesConcurrencyTests, save(), MockHandler, TestInquiryApiDispatcher, TestTogetherInquiryWorkflow, TestLocalJigsawInquiry, authenticate_actor(), dispatch() (+13 more)
 
 ### Community 209 - "Element"
 Cohesion: 0.05
 Nodes (10): assert, checkNames, clone(), Element, fs, harness(), path, root (+2 more)
 
 ### Community 210 - "f0"
-Cohesion: 0.09
-Nodes (44): jt(), H(), P(), ae(), au(), Ba(), Be(), C() (+36 more)
+Cohesion: 0.11
+Nodes (41): ae(), au(), Be(), C(), ct(), d0(), da(), du() (+33 more)
 
 ### Community 211 - "LocalInquirySubjectServiceTests"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (9): inquiry_subjects(), LocalInquirySubjectBase, LocalInquirySubjectOldDatabaseTests, LocalInquirySubjectServiceTests, connect(), connect(), RecordingConnection, seed_evidence() (+1 more)
 
 ### Community 212 - "th"
-Cohesion: 0.08
-Nodes (59): _0(), Ac(), At(), bg(), d0(), dd(), ds(), e0() (+51 more)
+Cohesion: 0.11
+Nodes (42): ba(), bd(), bg(), Cr(), ds(), e0(), E1(), fc() (+34 more)
 
 ### Community 213 - "Lr"
 Cohesion: 0.03
-Nodes (18): bs, dp, ep, fc, fp, gp, hp, ic (+10 more)
+Nodes (10): bs, fc, Gn(), hm, hp, Lr, r(), op (+2 more)
 
 ### Community 214 - "local-marketplace.js"
 Cohesion: 0.22
 Nodes (23): catalogCard(), closeModuleUninstallModal(), confirmPackageInstall(), displayInspectCard(), executeModuleUninstall(), filterMarketInstalledModules(), handlePackageFileSelect(), initMarketPage() (+15 more)
 
 ### Community 215 - "inspect_server_package"
-Cohesion: 0.08
-Nodes (8): inspect_server_package(), normalize_server_manifest(), validate_server_manifest(), make_zip(), ServerGamePipelineTests, check(), valid_server_manifest(), valid_server_package_files()
+Cohesion: 0.07
+Nodes (18): asset_pack_reasons(), inspect_server_package(), is_asset_pack_id(), is_asset_pack_version(), normalize_asset_packs(), normalize_server_manifest(), parse_asset_pack_config(), _parse_cpu_limit() (+10 more)
 
 ### Community 216 - "PagesMapper"
 Cohesion: 0.07
 Nodes (7): applyOpacity(), ColorConverters, makeArr(), makeColorComp(), MathClamp(), PagesMapper, scaleAndClamp()
 
 ### Community 217 - "README.md"
-Cohesion: 0.07
-Nodes (24): 3.0 주요 변경, 검증 및 제외 범위, 배포 파일, 생각쑥쑥 3.0, 설치와 데이터 보존, 최종 점검에서 보강한 경계, 검증 경계, 생각쑥쑥 3.1 — Stable 1.0 (+16 more)
+Cohesion: 0.05
+Nodes (38): 1. 들어가기, 2. 과제 풀고 제출하기, 3. 글 외의 방법으로 표현하기, 4. 피드백 보고 다시 쓰기, 5. 내 기록과 게임, 생각쑥쑥 3.0 학생 사용설명서, 익명 투표 참여, 학급 게임 입장 (+30 more)
 
 ### Community 218 - "ml"
 Cohesion: 0.06
@@ -3083,7 +3073,7 @@ Cohesion: 0.06
 Nodes (42): autoprefixer, clsx, postcss, @types/qrcode, dependencies, canvas-confetti@^1.9.4, clsx@^2.1.1, lucide-react@^1.16.0 (+34 more)
 
 ### Community 222 - "ml"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (5): Al, el, ml, Rl, Tl()
 
 ### Community 223 - "FormatError"
@@ -3091,20 +3081,20 @@ Cohesion: 0.04
 Nodes (27): assert(), CFF, CFFCharset, CFFCompiler, CFFDict, CFFEncoding, CFFFDSelect, CFFFont (+19 more)
 
 ### Community 224 - "MarketplacePaymentService"
-Cohesion: 0.17
-Nodes (5): MarketplacePaymentService, create(), finalize(), grant(), pending()
+Cohesion: 0.09
+Nodes (9): has_active_entitlement(), MarketplacePaymentService, create(), finalize(), grant(), pending(), PortOneClient, FakePortOne (+1 more)
 
 ### Community 225 - "b22-transition-support/src/verify-storage.js"
 Cohesion: 0.20
 Nodes (5): db, ref, db, {Firestore}, ref
 
 ### Community 227 - "studentHome"
-Cohesion: 0.06
-Nodes (55): renderStudent(), backButton(), loadQuestPlay(), renderPlayer(), showList(), 가-1. 정답 노출 막기 (서버), 가-2. 낸 퀘스트 목록 `interactive-material-runs` (서버, 읽기), 가-3. 배정 취소 `interactive-material-unassign` (서버, 쓰기) (+47 more)
+Cohesion: 0.07
+Nodes (51): renderStudent(), backButton(), loadQuestPlay(), renderPlayer(), showList(), 가-1. 정답 노출 막기 (서버), 가-2. 낸 퀘스트 목록 `interactive-material-runs` (서버, 읽기), 가-3. 배정 취소 `interactive-material-unassign` (서버, 쓰기) (+43 more)
 
 ### Community 228 - ".seed_game_share"
-Cohesion: 0.07
-Nodes (8): MarketplaceCollectionTests, MarketplaceDetailDownloadTests, MarketplaceFitFilterTests, MarketplaceLifecycleTests, MarketplaceReviewFixTests, MarketplaceSearchTests, package_json(), shared_only()
+Cohesion: 0.04
+Nodes (14): MarketplaceCollectionTests, MarketplaceDetailDownloadTests, MarketplaceFitFilterTests, MarketplaceLifecycleTests, MarketplaceReviewFixTests, MarketplaceSearchTests, package_json(), AutomaticRankingTests (+6 more)
 
 ### Community 229 - "B08 QTI 3.0 표준 콘텐츠 내보내기 구현 조사"
 Cohesion: 0.17
@@ -3112,7 +3102,7 @@ Nodes (12): 1. 결정, 2. 변경 전 상태, 3.1 파일, 3.2 API, 3.3 패키지 
 
 ### Community 230 - "InMemoryStorageAdapter"
 Cohesion: 0.06
-Nodes (5): InMemoryStorageAdapter, fs, path, assert, test
+Nodes (3): InMemoryStorageAdapter, assert, test
 
 ### Community 231 - "CanvasBBoxTracker"
 Cohesion: 0.04
@@ -3122,9 +3112,13 @@ Nodes (5): BBoxReader, CanvasBBoxTracker, expandBBox(), PatternInfo, Util
 Cohesion: 0.17
 Nodes (11): 1. 선행 조사 (GitHub, 2026-10-24), 2. 구현 내용, 4. 실행한 검증과 결과, 5. 호환성, EduWorld 3D 단계 4 보고 — 해저·동굴 시각화 심화, 구현 중 발견·수정한 결함, 데이터 (단계 0 계약 준수), 동굴 내부·단면·카메라 (`src/view.js`, `src/map-editor.js`, `src/room.js`) (+3 more)
 
+### Community 233 - "Ne"
+Cohesion: 0.04
+Nodes (4): Ea(), ec, Ne, re
+
 ### Community 235 - "nl"
 Cohesion: 0.08
-Nodes (4): n(), il(), nl, zl
+Nodes (5): n(), il(), nl, parseShapes(), zl
 
 ### Community 236 - "colorful-lab/package.json"
 Cohesion: 0.07
@@ -3144,55 +3138,59 @@ Nodes (17): _email(), _iso(), NotificationService, add(), verify(), _now(), _own
 
 ### Community 240 - "marketplace.js"
 Cohesion: 0.04
-Nodes (75): animatePick(), APP_KINDS, appendCards(), AVAILABILITY_LABELS, BUILTIN_PLAY_LABELS, BUILTIN_PLAY_NOTES, card(), cardFlag() (+67 more)
+Nodes (79): animatePick(), APP_KINDS, appendCards(), applyMode(), AVAILABILITY_LABELS, boot(), BUILTIN_PLAY_LABELS, BUILTIN_PLAY_NOTES (+71 more)
 
 ### Community 241 - "PopupElement"
 Cohesion: 0.06
 Nodes (4): CanvasImagesTracker, PDFDateString, PopupElement, renderRichText()
 
-### Community 242 - "_e"
-Cohesion: 0.11
-Nodes (29): cn(), dc(), _e(), ef(), fa(), Gd(), gu(), ht() (+21 more)
+### Community 242 - "ku"
+Cohesion: 0.17
+Nodes (22): ae(), ao(), ar(), ct(), _e(), it(), ku(), lc() (+14 more)
 
 ### Community 243 - "furniture-200x3/source/build_educational_expansion.py"
 Cohesion: 0.06
 Nodes (32): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+24 more)
 
 ### Community 244 - "ClassroomToolkitService"
-Cohesion: 0.12
-Nodes (13): ClassroomToolkitService, run(), run(), run(), run(), _iso(), _now(), _seconds_left() (+5 more)
+Cohesion: 0.14
+Nodes (10): ClassroomToolkitService, run(), run(), run(), run(), _iso(), _now(), _seconds_left() (+2 more)
 
 ### Community 246 - "annotations"
 Cohesion: 0.05
 Nodes (37): autoscaling.knative.dev/maxScale, autoscaling.knative.dev/minScale, run.googleapis.com/cpu-throttling, run.googleapis.com/execution-environment, run.googleapis.com/ingress, run.googleapis.com/network-interfaces, run.googleapis.com/vpc-access-egress, apiVersion (+29 more)
 
 ### Community 247 - "onboardingView"
-Cohesion: 0.06
-Nodes (31): 1. 설정을 끝냈는지 판정 `teacherSetupDone()` (`essay.js`), 2. 메뉴 (`essay.js`), 3. 계정 화면의 첫 카드 (`recordsView`), 5. 그 밖의 표기, 구현 결정, 목표, 범위, 사용자에게 알릴 것 (검수자가 보고한다) (+23 more)
+Cohesion: 0.04
+Nodes (44): 2. 표 — 다른 카드로 데려가는 경우, 3. 표 — 확인 필요, 5-1. 전수 읽기와 집계 기준, 5-2. 호출자·경계 확인에 읽은 참고 위치, 5. 살펴본 검색어와 각 검색 결과 수, TSB-JUMP-C-20261207 — 숨겨진 카드로 데려가는 동작 조사, 1. Local-only diagnostics menu, 2. Closed-menu focus and cleanup race (+36 more)
 
 ### Community 248 - "BackupRestoreMixin"
 Cohesion: 0.07
 Nodes (17): BackupRestoreMixin, class_ok(), 10. 남은 한계와 후속, 1. 변경/신규 파일, 2. 공개 인터페이스, 3. 정책 JSON (`backupPolicies/{teacher_id}`), 4.1 소유 모델, 4.2 포함 컬렉션(47)과 Storage (+9 more)
 
 ### Community 249 - "build_collection.py"
-Cohesion: 0.19
-Nodes (26): assign(), at_roof(), barrel(), block(), canopy(), chimney(), control_tower(), disk_front() (+18 more)
+Cohesion: 0.17
+Nodes (30): assign(), at_roof(), barrel(), block(), build_one(), canopy(), card(), chimney() (+22 more)
 
 ### Community 250 - "openUtilityPanel"
-Cohesion: 0.03
-Nodes (72): 1. 공통 화면 틀 `mountUtilityShell(group, label, {classPicker = true, className = ''} = {})`, 2. 도구줄 공통화 `buildWorkspaceToolbar({classPicker = true} = {})`, 4. 공통 도우미 (essay.js, 전역 함수), 5. essay.css, 구현 결정, 범위, 완료 조건, 카드 X1 — 공통 바탕 (학급 선택·도우미·글 접기) (+64 more)
+Cohesion: 0.02
+Nodes (113): 사용자 결정 (2026-11-18), 여러 화면 통일 계획 (2026-11-18), 정해 둔 것 / 아직 열린 것, 조사 결과 요약 (2026-11-18 소넷 조사 + 운영 화면 확인), 카드 X1 — 공통 바탕 (학급 선택·도우미·글 접기), 카드 X2 — 추가 화면 정리 (학급 선택 하나로, 디자인 토큰), 카드 X3 — '오늘' 화면 순서·메뉴·앱 목록, 카드 X4 — 개발용 말·이모지·긴 글 (+105 more)
 
 ### Community 251 - "OidcFlowTests"
-Cohesion: 0.08
-Nodes (8): MockCollectionReference, MockDocumentReference, MockQuery, MockSnapshot, Handler, OidcFlowTests, deny(), raiser()
+Cohesion: 0.06
+Nodes (9): OnlineUpdateClassTests, MockCollectionReference, MockDocumentReference, MockQuery, MockSnapshot, Handler, OidcFlowTests, deny() (+1 more)
 
 ### Community 252 - "FakeFirestore"
 Cohesion: 0.06
 Nodes (7): FakeBatch, FakeCollection, FakeDocRef, FakeFirestore, FakeQuery, FakeSnapshot, FakeTransaction
 
+### Community 253 - ".assert_error"
+Cohesion: 0.09
+Nodes (3): AttendanceTests, GuardianMessageTests, GuardianNoticeTests
+
 ### Community 254 - "hl"
-Cohesion: 0.11
-Nodes (36): Ao(), as(), ba(), Bc(), ca(), dl(), Dn(), dp() (+28 more)
+Cohesion: 0.07
+Nodes (52): _a(), Aa(), Ao(), ba(), Bc(), ca(), cc(), cl() (+44 more)
 
 ### Community 255 - "golden_inquiry_routes_cloud.py"
 Cohesion: 0.07
@@ -3212,11 +3210,11 @@ Nodes (36): polygon-clipping, dependencies, canvas-confetti@^1.9.4, lucide-react
 
 ### Community 259 - "Z"
 Cohesion: 0.09
-Nodes (40): au(), bl(), bu(), Du(), eu(), Fu(), gm(), Hu() (+32 more)
+Nodes (37): au(), bl(), bu(), Cp(), Du(), eu(), Fu(), gm() (+29 more)
 
-### Community 260 - "golden_retention_deletion_local.py"
-Cohesion: 0.17
-Nodes (13): _delib(), FixedDatetime, _game(), _games_many(), _Injected, _job(), _legacy_transcripts(), _many_answers() (+5 more)
+### Community 260 - "_base"
+Cohesion: 0.14
+Nodes (20): _answer(), _base(), _delib(), _distinct_counts(), _game(), _games_many(), _grading(), _job() (+12 more)
 
 ### Community 261 - "CanvasDependencyTracker"
 Cohesion: 0.07
@@ -3231,8 +3229,8 @@ Cohesion: 0.12
 Nodes (3): FirebaseStage5Tests, blob(), __init__()
 
 ### Community 265 - "makeLandingPath"
-Cohesion: 0.21
-Nodes (22): LEAF-4: 3D 착륙 (`meadow-landing-path.js`, `meadow-scene.js`), clamp01(), landingTimeline(), landingWobble(), leafScreenFraction(), lerp(), makeLandingPath(), camAt() (+14 more)
+Cohesion: 0.17
+Nodes (24): 시험, 완료 조건, 작업 카드 LEAF-3D — 교사 로그인 성공 뒤 3D 장면: 잎 클로즈업, 나무 반 바퀴, 착지, 2D와 잇기 (2026-11-25), clamp01(), landingTimeline(), leafScreenFraction(), lerp(), makeLandingPath() (+16 more)
 
 ### Community 266 - "MigrationBundleTests"
 Cohesion: 0.07
@@ -3244,11 +3242,11 @@ Nodes (5): AnnotationLayer, BaseSVGFactory, CSSConstants, DOMSVGFactory, EditorA
 
 ### Community 268 - "IdentityError"
 Cohesion: 0.01
-Nodes (240): _dispatch_membership_link(), commit(), _inactive(), _invalid_request(), _validate_membership_body(), AttendanceService, apply(), _iso() (+232 more)
+Nodes (199): defaults(), _default_policy(), validate_restore_target(), _check_apk_archive(), _check_zip_archive(), normalize_search_text(), _int(), _optional_int() (+191 more)
 
 ### Community 269 - "O0"
-Cohesion: 0.13
-Nodes (32): B(), fe(), De(), ct(), se(), Me(), he(), I() (+24 more)
+Cohesion: 0.10
+Nodes (37): B(), fe(), De(), ct(), se(), Me(), H(), he() (+29 more)
 
 ### Community 270 - "expansion-160/source/build_educational_props.py"
 Cohesion: 0.10
@@ -3263,7 +3261,7 @@ Cohesion: 0.10
 Nodes (16): build_atomic_model(), build_bookstand(), build_flask_set(), build_globe(), build_microscope(), build_recycle_bins(), build_solar_exhibit(), build_telescope() (+8 more)
 
 ### Community 273 - "AdaptiveDiagnosticsService"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (6): AdaptiveDiagnosticsService, _derive_recommendation(), _next_teacher_decision(), _now(), _revision(), TestAdaptiveDiagnostics
 
 ### Community 274 - "make"
@@ -3272,15 +3270,15 @@ Nodes (8): Auth, Coll, Db, Doc, make(), settings_rows(), Snap, UseAccountEmailTe
 
 ### Community 275 - "Classroom"
 Cohesion: 0.12
-Nodes (20): checkPassword(), Classroom, Fault, need(), password(), text(), createApplication(), actor() (+12 more)
+Nodes (21): checkPassword(), Classroom, Fault, need(), password(), text(), createApplication(), actor() (+13 more)
 
 ### Community 276 - "nl"
-Cohesion: 0.06
-Nodes (6): n(), dl, il(), Ml(), nl, zl
+Cohesion: 0.08
+Nodes (5): n(), il(), nl, parseShapes(), zl
 
 ### Community 277 - "essay-extra.js"
 Cohesion: 0.03
-Nodes (84): 1. 1A단계 검토 보완 요구사항 및 조치 결과, [1] 신규 단위·통합 시험: `tests/test_tasks_announcements.py`, 1) 환경별 대조 (Codex 재실행 vs Antigravity 보완 후), [2] 가상 브라우저 시험: `tests/test_essay_browser.js`, 2. 변경 및 신규 소스 파일 목록, 2) 웹 UI 계층, 2) 전체 단위·통합 시험 실행 결과 (실제 커맨드 출력), 3) 시험 스위트 (+76 more)
+Nodes (78): 1. 1A단계 검토 보완 요구사항 및 조치 결과, [1] 신규 단위·통합 시험: `tests/test_tasks_announcements.py`, 1) 환경별 대조 (Codex 재실행 vs Antigravity 보완 후), [2] 가상 브라우저 시험: `tests/test_essay_browser.js`, 2. 변경 및 신규 소스 파일 목록, 2) 웹 UI 계층, 2) 전체 단위·통합 시험 실행 결과 (실제 커맨드 출력), 3) 시험 스위트 (+70 more)
 
 ### Community 278 - "B21/B22 SSO·Firestore 운영 준비 결과"
 Cohesion: 0.20
@@ -3299,16 +3297,16 @@ Cohesion: 0.02
 Nodes (81): api(), fields(), list(), task(), addCachedImageOps(), adjustWidths(), amendFallbackToUnicode(), AppearanceStreamEvaluator (+73 more)
 
 ### Community 282 - "statisticsView"
-Cohesion: 0.04
-Nodes (58): 1. 공용 SVG 그래프 함수 (`학생용_프로그램/essay.js`, 전역), 3. 학습 분석 점수 그래프를 SVG로 (`essay-extra.js` `statisticsView`), 건드리지 말 것, 구현 결정, 시험, 완료 조건, 지금 상태 (2026-11-19 조사), 카드 Z4 — '오늘' 06 학생 현황 카드와 SVG 그래프 (2026-11-19) (+50 more)
+Cohesion: 0.03
+Nodes (87): 3-2. 익명 비교 바로가기, A06-STANDARD-EVIDENCE-20261025 report, Aggregation rules, Changed files, Deliberate omissions, Eligibility (which standards can appear), Frontend behavior, Per-standard counts (+79 more)
 
 ### Community 284 - "nl"
-Cohesion: 0.08
-Nodes (5): n(), il(), nl, parseShapes(), zl
+Cohesion: 0.04
+Nodes (9): n(), dl, il(), Ml(), nl, parseShapes(), qo, yo (+1 more)
 
 ### Community 286 - "building_entry.test.cjs"
-Cohesion: 0.05
-Nodes (35): crypto, escape(), fs, http, https, MIME, os, path (+27 more)
+Cohesion: 0.06
+Nodes (34): crypto, fs, path, assert, crypto, fs, path, ROOT (+26 more)
 
 ### Community 288 - "run_game_execution_browser.js"
 Cohesion: 0.11
@@ -3351,12 +3349,12 @@ Cohesion: 0.08
 Nodes (18): assert, clone(), courseAssignments(), Element, fs, keyText(), loadBootUi(), loadStore() (+10 more)
 
 ### Community 299 - "shell-navigation.md"
-Cohesion: 0.04
-Nodes (51): 결과, 교사 화면 항목 메뉴(옆 메뉴) · 2026-12-07, 바꾼 파일, 스크린샷 (로컬 데모 서버, 합성 자료), 알려진 제한, 요청, 참고한 것과 고른 이유 (AGENTS.md: 익숙하지 않은 기능 구현 전 조사), 유지보수 기능 기준선 (+43 more)
+Cohesion: 0.03
+Nodes (68): 결과, 교사 화면 항목 메뉴(옆 메뉴) · 2026-12-07, 바꾼 파일, 숨은 카드로 가는 버튼 점검 (2026-12-07, xingchi 모델), 스크린샷 (로컬 데모 서버, 합성 자료), 알려진 제한, 요청, 참고한 것과 고른 이유 (AGENTS.md: 익숙하지 않은 기능 구현 전 조사) (+60 more)
 
 ### Community 300 - "MockDocRef"
-Cohesion: 0.09
-Nodes (6): MockCollectionRef, MockDocRef, MockDocSnap, MockFirestore, MockQuery, MockTransaction
+Cohesion: 0.06
+Nodes (8): MockCollectionRef, MockDocRef, MockDocSnap, MockFirestore, MockIdentityService, MockQuery, MockTransaction, TestCloudJigsawInquiry
 
 ### Community 301 - ".queue"
 Cohesion: 0.05
@@ -3371,28 +3369,28 @@ Cohesion: 0.14
 Nodes (34): 3. 변경 파일, attachSeafloor(), attachWater(), braidedRivers(), canStep(), closed(), closureCollision(), coastProfile() (+26 more)
 
 ### Community 304 - "f0"
-Cohesion: 0.12
-Nodes (36): ot(), H(), ae(), ao(), ar(), C(), ce(), ct() (+28 more)
+Cohesion: 0.13
+Nodes (35): Rr(), ot(), au(), d0(), da(), du(), f0(), fn() (+27 more)
 
 ### Community 305 - "RuntimeErrorResponse"
 Cohesion: 0.01
-Nodes (119): 1. 아키텍처 요약 및 핵심 근거 파일, 핵심 근거 파일 목록, 게임 실행·소유권, build_module_dir(), build_registry(), CASES(), desc(), load_fixture() (+111 more)
+Nodes (155): _parse_iso_date(), 1) 서비스 및 API 계층, Server, _body(), body_text(), build(), call_text(), CASES() (+147 more)
 
 ### Community 306 - "run_browser_35.js"
 Cohesion: 0.07
 Nodes (20): A08 online answer-record follow-up, Changes, Checks and release state, Scope and decision, Trust limits, assert, {chromium}, fixturePath (+12 more)
 
 ### Community 307 - "ClassShowcaseService"
-Cohesion: 0.08
-Nodes (3): ClassShowcaseService, used(), _now()
+Cohesion: 0.07
+Nodes (5): ClassShowcaseService, used(), _now(), _revision(), TestClassShowcase
 
 ### Community 308 - "run_case"
 Cohesion: 0.06
-Nodes (21): body_text(), build(), call_text(), CASES(), database(), expected(), _fake_start_server(), FakeEssayStore (+13 more)
+Nodes (22): body_text(), build(), call_text(), CASES(), database(), expected(), _fake_start_server(), FakeEssayStore (+14 more)
 
 ### Community 309 - "C. 학습 확장"
-Cohesion: 0.04
-Nodes (48): 10. `audit` (GET), 11. `library-archive` (POST), 12. `privacy-request` (POST), 13. `privacy-requests` (GET), 14. `privacy-review` (POST), 15. `compare` (GET), 16. `common-feedback` (POST), 17. `statistics` (GET) (+40 more)
+Cohesion: 0.14
+Nodes (14): 18. `package-export` (GET), 19. `package-preview` (POST), 20. `package-import` (POST), 21. `scaffold-view` (POST), 22. `lesson-templates` (GET) & `lesson-template-detail` (GET), 23. `lesson-template-clone` (POST), 24. `rubric-templates` (GET), 25. `reflections-summary` (GET) (+6 more)
 
 ### Community 310 - "CloudInquiryService"
 Cohesion: 0.07
@@ -3400,66 +3398,66 @@ Nodes (8): CloudInquiryService, save(), _generate_entry_code(), _ident(), _inqui
 
 ### Community 311 - "run_game_stack.js"
 Cohesion: 0.03
-Nodes (73): checkDir(), checkPorts(), environment(), fs, listening(), ownsMainPort(), path, portFree() (+65 more)
+Nodes (74): name, on, pull_request, push, workflow_dispatch, permissions, contents, permissions (+66 more)
 
 ### Community 312 - "생각쑥쑥 3.0 온라인 게임 실행 범위·검증 보고서"
 Cohesion: 0.06
 Nodes (33): 10.1 Hosting 산출물, 10.2 허용 목록 / 라우팅, 10.3 보안 헤더, 10.4 라이선스 검토, 10. 자산·허용 목록·헤더·라이선스, 11.1 백업 계열 알려진 실패 (이번 게임 작업과 별개), 11.2 백업 범위 누락 해소 (서버 게임 파이프라인 42/43 → 43/43), 11.3 Phase 5 설치 테스트 픽스처 갱신 (+25 more)
 
 ### Community 313 - "golden_lesson_flows.py"
-Cohesion: 0.08
-Nodes (28): _assignment(), _base_docs(), capture(), CASE_BUILDERS(), add(), resume(), decode(), _default() (+20 more)
+Cohesion: 0.21
+Nodes (11): _assignment(), CASE_BUILDERS(), add(), resume(), fixed_clock(), FixedDatetime, _game(), _inquiry() (+3 more)
 
-### Community 314 - "parseObject"
-Cohesion: 0.06
-Nodes (10): Ah, fa, $l, parseObject(), tc, Ts, Wl, xa (+2 more)
+### Community 314 - "qh"
+Cohesion: 0.08
+Nodes (32): Ad(), Ah(), An(), Dh(), b(), k(), T(), Fh() (+24 more)
 
 ### Community 315 - "RecordingHandler"
 Cohesion: 0.13
 Nodes (3): _LogReader, _LogWriter, RecordingHandler
 
 ### Community 316 - "qd"
-Cohesion: 0.11
-Nodes (31): af(), Ai(), Bd(), cf(), co(), df(), Fd(), ff() (+23 more)
+Cohesion: 0.09
+Nodes (38): af(), Ai(), Bd(), bt(), cf(), Cn(), df(), Fd() (+30 more)
 
 ### Community 317 - "rhwp.js"
 Cohesion: 0.05
 Nodes (22): addToExternrefTable0(), _assertClass(), cachedTextDecoder, cachedTextEncoder, decodeText(), extractThumbnail(), getArrayU32FromWasm0(), getClampedArrayU8FromWasm0() (+14 more)
 
 ### Community 318 - ".constructor"
-Cohesion: 0.04
-Nodes (39): jt(), ai, bi, ca(), At(), Bt(), Gt(), Ht() (+31 more)
+Cohesion: 0.03
+Nodes (45): Ga, ai, bi, M(), ca(), At(), Gt(), Ht() (+37 more)
 
 ### Community 319 - "build_urban.py"
 Cohesion: 0.20
 Nodes (22): balcony(), block(), box(), civic_lounge(), common_scale(), court(), frozen_plan(), gallery() (+14 more)
 
-### Community 320 - "thinkgrow-oidc.js"
-Cohesion: 0.13
-Nodes (15): {
+### Community 320 - "b22-transition-support/src/server.js"
+Cohesion: 0.08
+Nodes (26): {
   authorizationCodeGrant, buildAuthorizationUrl, calculatePKCECodeChallenge,
   ClientSecretBasic, discovery, randomNonce, randomState
-}, clearCookie(), createThinkGrowOidcProvider(), authenticateUser(), callback(), logout(), start(), crypto (+7 more)
+}, clearCookie(), createThinkGrowOidcProvider(), authenticateUser(), callback(), logout(), start(), crypto (+18 more)
 
 ### Community 321 - "$"
-Cohesion: 0.07
-Nodes (42): book, coverMark(), coverSeen(), goTo(), maybeCover(), pageFace(), reduce, setCoverShown() (+34 more)
+Cohesion: 0.08
+Nodes (38): book, coverMark(), coverSeen(), maybeCover(), pageFace(), reduce, setCoverShown(), startFlip() (+30 more)
 
-### Community 322 - "Bl"
-Cohesion: 0.10
-Nodes (11): Bl(), b(), M(), S(), T(), S(), Fl, Ol (+3 more)
+### Community 322 - "qh"
+Cohesion: 0.08
+Nodes (32): Ad(), Ah(), An(), Dh(), k(), M(), T(), Fh() (+24 more)
 
 ### Community 323 - "weeklyCalendarView"
 Cohesion: 0.11
-Nodes (44): 3. 편집 칸 (essay.js, 교사), 2. essay.js 바꾸기 (교사일 때만), 정할 것, 지금 달력 (코드로 확인), events(), weeklyCalendarView(), addEvent(), announcementStatusLabel() (+36 more)
+Nodes (43): 3. 편집 칸 (essay.js, 교사), 2. essay.js 바꾸기 (교사일 때만), 지금 달력 (코드로 확인), events(), weeklyCalendarView(), addEvent(), announcementStatusLabel(), assignmentStatusLabel() (+35 more)
 
 ### Community 324 - "Pd"
-Cohesion: 0.10
-Nodes (32): al(), Bo(), da(), dc(), dh(), el(), Et(), _h() (+24 more)
+Cohesion: 0.16
+Nodes (22): al(), Bo(), da(), el(), Et(), hh(), t(), Ii() (+14 more)
 
 ### Community 325 - "jc"
 Cohesion: 0.04
-Nodes (6): jc, Jn, qc, setValue(), ti, Xn()
+Nodes (5): ct(), Es, jc, qc, setValue()
 
 ### Community 327 - "MembershipProjectionTests"
 Cohesion: 0.06
@@ -3467,7 +3465,7 @@ Nodes (9): Col, Db, Handler, MembershipProjectionTests, missing(), NotFound, Que
 
 ### Community 328 - "jc"
 Cohesion: 0.04
-Nodes (5): ct(), Es, jc, qc, setValue()
+Nodes (6): ct(), Es, jc, qc, setValue(), xs
 
 ### Community 330 - "FirebaseCurriculumDataTests"
 Cohesion: 0.19
@@ -3478,8 +3476,8 @@ Cohesion: 0.08
 Nodes (12): assert, catalog, claim(), Element, forAtMost(), fs, loadEssay(), makeDocument() (+4 more)
 
 ### Community 332 - "service_container.py"
-Cohesion: 0.03
-Nodes (100): encode(), invalid(), OfflineDeviceService, issue(), redeem(), text(), uuid_text(), authenticate() (+92 more)
+Cohesion: 0.04
+Nodes (64): student_problem(), encode(), invalid(), OfflineDeviceService, issue(), redeem(), text(), uuid_text() (+56 more)
 
 ### Community 333 - "EssayStage2Mixin"
 Cohesion: 0.03
@@ -3489,29 +3487,25 @@ Nodes (3): canonical_json(), EssayStage2Mixin, stamp()
 Cohesion: 0.06
 Nodes (30): aiAuthoringScreen, assert, css, dashboard, essay, extra, findAll(), fs (+22 more)
 
-### Community 335 - "t"
-Cohesion: 0.09
-Nodes (27): ae(), h(), y(), v(), y(), Bp(), em(), fp() (+19 more)
+### Community 335 - "fp"
+Cohesion: 0.11
+Nodes (12): Bp(), em(), fp(), Gp(), jl(), lp(), pm(), Rp() (+4 more)
 
 ### Community 336 - "jc"
 Cohesion: 0.04
 Nodes (5): ct(), Es, jc, qc, setValue()
 
 ### Community 337 - ".setAttribute"
-Cohesion: 0.04
-Nodes (27): Ao, bo, ci, clone(), Co, Da, Ga, go (+19 more)
-
-### Community 338 - "Pt"
-Cohesion: 0.05
-Nodes (6): jt(), Jt, Mh, Pt, Bt(), zt()
+Cohesion: 0.03
+Nodes (28): Ao, bo, clone(), Co, Da, en, t(), l() (+20 more)
 
 ### Community 339 - "sr"
 Cohesion: 0.05
 Nodes (3): Fc, sr, Vc
 
 ### Community 340 - "action"
-Cohesion: 0.10
-Nodes (73): action(), addToLibrary(), browseMatch(), call(), checkbox(), contentSetSelect(), copyShare(), dataEmit() (+65 more)
+Cohesion: 0.09
+Nodes (76): action(), addToLibrary(), browseMatch(), call(), checkbox(), collage(), collageItems(), contentSetSelect() (+68 more)
 
 ### Community 341 - "PsWasmCompiler"
 Cohesion: 0.24
@@ -3530,16 +3524,20 @@ Cohesion: 0.07
 Nodes (15): assert, connect(), connectOrSkipForOsRestriction(), { createRequire }, { EventEmitter }, fs, http(), path (+7 more)
 
 ### Community 345 - "ResultsApiTests"
-Cohesion: 0.15
-Nodes (7): export(), NormalizeTests, collect(), StoreTests, _clip(), GameResultStore, normalize()
+Cohesion: 0.10
+Nodes (8): export(), NormalizeTests, ResultsApiTests, collect(), StoreTests, _clip(), GameResultStore, normalize()
+
+### Community 346 - "xc"
+Cohesion: 0.08
+Nodes (7): ds(), F(), G(), k(), V(), z(), xc
 
 ### Community 347 - "spaces.js"
-Cohesion: 0.12
-Nodes (38): bindingList(), bySpace(), canMove(), checkFootprint(), choicesAt(), circleBox(), compatible(), connect() (+30 more)
+Cohesion: 0.11
+Nodes (39): bindingList(), bySpace(), canMove(), checkFootprint(), choicesAt(), circleBox(), compatible(), connect() (+31 more)
 
 ### Community 348 - "CoTeacherInviteTests"
-Cohesion: 0.07
-Nodes (26): _iso(), MEMBERLINK — 기존 교사 계정을 학교에 연결하면 교사 앱까지 반영 (2026-11-26), 건드리지 말 것, 건드리지 말 것, 두 서비스 사이의 약속 (두 카드가 똑같이 따른다), 배경, 배포 순서 (사용자가 실행, 구현 범위 밖), 정한 것 (사용자 결정 2026-11-26) (+18 more)
+Cohesion: 0.11
+Nodes (13): _iso(), 1. 온라인 서버: 초대 상태, 2. LAN 서버, 건드리지 말 것, 구현 결정, 시험, 완료 조건, 지금 상태 (2026-11-19 조사) (+5 more)
 
 ### Community 349 - "vo"
 Cohesion: 0.19
@@ -3549,25 +3547,25 @@ Nodes (30): Bi(), co(), Gi(), go(), ho(), Ki(), _o(), Pa() (+22 more)
 Cohesion: 0.07
 Nodes (8): ds(), F(), G(), k(), V(), z(), jo, xc
 
-### Community 351 - "studentAnswer"
-Cohesion: 0.06
-Nodes (37): A02-STUDENT-TODOS-20261025 report, Changed files, Evaluation assignment states, Game state, General-task states, Inquiry activity limitation, Limits, Loading, empty, and error states (+29 more)
+### Community 351 - "WellbeingService"
+Cohesion: 0.14
+Nodes (4): _now(), _today(), WellbeingService, run()
 
 ### Community 352 - "game_content_shares.py"
 Cohesion: 0.09
 Nodes (16): _author_name(), _choice(), _game_id(), GameContentShareService, revive(), reserve(), change(), _iso() (+8 more)
 
-### Community 353 - "IdentityService"
-Cohesion: 0.03
-Nodes (42): AccountSetupService, commit(), data_allowed(), defaults(), normalize_approvals(), normalize_document(), normalize_policy(), _field() (+34 more)
+### Community 353 - "GameEmulatorFixture"
+Cohesion: 0.05
+Nodes (7): GameEmulatorFixture, _package(), GameSharingEmulatorTests, GamePackageEmulatorTests, package_bytes(), PackageFileTests, GameProductEmulatorTests
 
 ### Community 354 - "OfflineDeviceTests"
-Cohesion: 0.17
-Nodes (3): fingerprint(), OfflineDeviceTests, session()
+Cohesion: 0.15
+Nodes (4): fingerprint(), run(), OfflineDeviceTests, session()
 
-### Community 355 - "ServerGameService"
-Cohesion: 0.04
-Nodes (21): asset_pack_reasons(), is_asset_pack_id(), is_asset_pack_version(), load_asset_pack_config(), normalize_asset_packs(), parse_asset_pack_config(), _parse_cpu_limit(), _parse_memory_limit() (+13 more)
+### Community 355 - "Any"
+Cohesion: 0.07
+Nodes (9): search_blob_from_fields(), _now_iso(), _parse_iso(), _safe_id(), failed(), failed(), refused(), release() (+1 more)
 
 ### Community 356 - "glb-loader.js"
 Cohesion: 0.51
@@ -3595,27 +3593,27 @@ Nodes (4): BackupRetentionMixin, FakeBlob, FakePrecondition, FailingBlob
 
 ### Community 363 - "FirestoreStorageAdapter"
 Cohesion: 0.10
-Nodes (4): copy(), digest(), FirestoreStorageAdapter, timestampMillis()
+Nodes (3): copy(), FirestoreStorageAdapter, timestampMillis()
 
 ### Community 364 - "vote_ops.py"
 Cohesion: 0.14
 Nodes (8): TestVoteOperations, backup_vote(), create_timestamped_backup(), get_vote_db_path(), inspect_vote(), list_backups(), main(), restore_vote()
 
 ### Community 365 - "생각쑥쑥 게임 모듈화 0단계 조사 보고서: 현재 구조와 기준선 전수 조사"
-Cohesion: 0.11
-Nodes (19): 2. 관제실 연결 기능 전수 조사표, 4.1 기존 진입 URL 및 게이트웨이 경로, 4.2 학생 참여 코드 및 QR 접속 체계, 4.3 학급별 권한 및 격리 구조 (`game_runtime_scopes`), 4.4 프로세스 수명주기 및 포트 안전 원칙, 4.5 레거시 API 인터페이스, 4.6 데이터 보존, 4. 보존 대상 목록화 (절대 불변 기준선) (+11 more)
+Cohesion: 0.09
+Nodes (23): 2. 관제실 연결 기능 전수 조사표, 3.1 안내 문구 위치, 3.2 실제 구현 연결 체인, 3.3 검증 결론: "반쪽짜리 제한적 동작 (중대한 괴리 존재)", 3. "새 폴더에 두면 자동 감지" 안내의 실제 동작 여부 정밀 검증, 4.1 기존 진입 URL 및 게이트웨이 경로, 4.2 학생 참여 코드 및 QR 접속 체계, 4.3 학급별 권한 및 격리 구조 (`game_runtime_scopes`) (+15 more)
 
 ### Community 366 - "test_menu_m7.js"
 Cohesion: 0.07
 Nodes (23): aiAuthoringScreen, assert, button(), dashboard, el(), essay, fs, harness() (+15 more)
 
-### Community 367 - "pico/server.js"
-Cohesion: 0.06
-Nodes (29): createServer(), clients, createServer(), departed, fs, LOCAL_IP, MIME_TYPES, os (+21 more)
+### Community 367 - "InteractiveMaterialsService"
+Cohesion: 0.16
+Nodes (4): InteractiveMaterialsService, _now(), _revision(), TestInteractiveMaterials
 
 ### Community 368 - "np"
-Cohesion: 0.07
-Nodes (37): an(), bm(), Bp(), dn(), em(), ep(), fn(), gn() (+29 more)
+Cohesion: 0.08
+Nodes (39): an(), ao(), dn(), ep(), fm(), fn(), fs(), gn() (+31 more)
 
 ### Community 369 - "AnnotationStorage"
 Cohesion: 0.10
@@ -3629,9 +3627,9 @@ Nodes (19): arrangedGroups(), assert, curriculumSource, essay, find(), fs, gateF
 Cohesion: 0.07
 Nodes (6): Cd, md, Md(), od, pd, Sd()
 
-### Community 372 - "oe"
-Cohesion: 0.08
-Nodes (53): Aa(), Af(), b1(), bd(), bl(), C1(), ci(), Cr() (+45 more)
+### Community 372 - "jh"
+Cohesion: 0.12
+Nodes (28): Af(), b1(), bl(), C1(), cu(), ec(), f1(), Fl() (+20 more)
 
 ### Community 373 - "test_student_service_worker.js"
 Cohesion: 0.07
@@ -3639,11 +3637,11 @@ Nodes (15): APP_CSS, APP_JS, APP_PAGE, assert, FakeCache, FakeCaches, fs, harnes
 
 ### Community 374 - "be"
 Cohesion: 0.07
-Nodes (43): b(), be(), ae(), ut(), he(), I(), k(), N() (+35 more)
+Nodes (48): b(), be(), ae(), ut(), H(), he(), I(), k() (+40 more)
 
 ### Community 375 - "go"
-Cohesion: 0.19
-Nodes (30): ap(), Bi(), go(), a(), c(), d(), f(), g() (+22 more)
+Cohesion: 0.20
+Nodes (29): ap(), go(), a(), c(), d(), f(), g(), h() (+21 more)
 
 ### Community 376 - "Element"
 Cohesion: 0.05
@@ -3666,16 +3664,16 @@ Cohesion: 0.07
 Nodes (26): 갑각류·연체동물, 공통 제작 기준, 그 밖의 수중 무척추동물, 기존 동물 12개, 기존 모델의 대응 관계, 날개·꽃 주변 관찰 곤충, 농장 가축, 농장·생활권 조류 (+18 more)
 
 ### Community 384 - "BackupConsistencyTests"
-Cohesion: 0.07
-Nodes (4): BackupSplitModuleTests, BackupConsistencyTests, replace_then_copy(), ServerGameStateBackupTests
+Cohesion: 0.09
+Nodes (3): BackupConsistencyTests, replace_then_copy(), ServerGameStateBackupTests
 
-### Community 385 - "pathlib"
-Cohesion: 0.01
-Nodes (77): collection_literals(), source_collection_literals(), ClassFocusModeService, choice_options(), choice_selection(), choice_summary(), _choice_summary_choice(), _choice_summary_fill_in_blank() (+69 more)
+### Community 385 - "MockFirestore"
+Cohesion: 0.02
+Nodes (97): 1) 패키지 JSON DTO 구조 (`think-grow-package/v1`), 2) 환경별 `model_answer` 정책 차이 및 상호 호환 원칙, 3. 데이터 / API / 권한 계약 및 구버전 호환 방식, 3) 호환성 및 거부 정책, 4. 실제 테스트 실행 명령 및 결과, 5. 화면 진입 및 재현 절차, 6. 미확인 사항 및 인계, Antigravity 작업 결과 보고서 — 0단계 — 문항 7종 공유 패키지 보강 (+89 more)
 
 ### Community 386 - "EnhancedCollection"
-Cohesion: 0.04
-Nodes (12): DocSnap, DocumentRef, EnhancedCollection, EnhancedDatabase, new_collection(), Collection, Database, run() (+4 more)
+Cohesion: 0.08
+Nodes (6): DocSnap, DocumentRef, EnhancedCollection, EnhancedDatabase, new_collection(), Transaction
 
 ### Community 387 - "alley8/manifest.json"
 Cohesion: 0.07
@@ -3686,8 +3684,8 @@ Cohesion: 0.07
 Nodes (26): author, category, description, endpoints, health, student, studio, teacher (+18 more)
 
 ### Community 389 - "game-hub.js"
-Cohesion: 0.12
-Nodes (26): closeAlley8Modal(), closeDonutModal(), closeGameHubModal(), closePicoModal(), closeUnifiedGameHubModal(), copyAlley8Url(), copyDonutUrl(), copyGameHubUrl() (+18 more)
+Cohesion: 0.07
+Nodes (84): 게임 실행·소유권, checkAlley8Status(), checkAllGamesStatus(), checkDonutStatus(), checkGameHubEngine(), checkPicoStatus(), closeAlley8Modal(), closeAllGames() (+76 more)
 
 ### Community 390 - "pico/manifest.json"
 Cohesion: 0.07
@@ -3695,11 +3693,11 @@ Nodes (26): author, category, description, endpoints, health, student, studio, t
 
 ### Community 392 - "Mi"
 Cohesion: 0.04
-Nodes (5): Mt(), _i(), Mi, Si, vi
+Nodes (3): Mt(), Mi, Si
 
 ### Community 394 - "GitHub 최신 코드 기준 게임 모듈화 분석·구현 계획"
-Cohesion: 0.07
-Nodes (30): 10. 단계별 구현 계획과 완료 기준, 11. 검수 계획, 12. 유사 오픈소스 조사와 채택 판단, 13. 이번 산출물·후속 착수, 14. OpenCode 브랜치 통합 점검 검토 (2026-11-01), 15. OpenCode 후속 보존·충돌 조사 검토 (2026-11-01), 16. OpenCode graphify 및 G0 보완 검토 (2026-11-01), 17. Cloud Run·회귀 결과 후속 보고 검토 (2026-11-01) (+22 more)
+Cohesion: 0.08
+Nodes (26): 10. 단계별 구현 계획과 완료 기준, 11. 검수 계획, 12. 유사 오픈소스 조사와 채택 판단, 13. 이번 산출물·후속 착수, 14. OpenCode 브랜치 통합 점검 검토 (2026-11-01), 16. OpenCode graphify 및 G0 보완 검토 (2026-11-01), 17. Cloud Run·회귀 결과 후속 보고 검토 (2026-11-01), 18. G0 격리 worktree 생성 완료 (2026-11-01) (+18 more)
 
 ### Community 395 - "XMLParserBase"
 Cohesion: 0.04
@@ -3718,16 +3716,16 @@ Cohesion: 0.07
 Nodes (27): LAND-1·2 구현 결정 (Opus, 2026-11-24), LAND-1 — 문구, 가입 길 나누기, 기능 안내 자리, LAND-2 — 바닥글, LAND-3 결과 (검수 통과, 2026-11-24, 커밋 `b93e60b1`), LAND-3 구현 결정 (Opus, 2026-11-24), LAND-3 — 입자 3D: 점 뽑기, 자세·회전, 첫 화면 모양, LAND-4 구현 결정 (Opus, 2026-11-24), LAND-4 — 입자 3D: 나머지 모양 (+19 more)
 
 ### Community 400 - "FakeIdentity"
-Cohesion: 0.16
-Nodes (6): __init__(), FakeIdentity, decorator(), wrapper(), MockFirestore, seed()
+Cohesion: 0.12
+Nodes (8): authorize_teacher_class(), __init__(), _teacher(), FakeIdentity, decorator(), wrapper(), MockFirestore, seed()
 
 ### Community 401 - "fraction_blitz/manifest.json"
 Cohesion: 0.08
 Nodes (25): author, category, description, endpoints, health, student, studio, teacher (+17 more)
 
 ### Community 402 - "classroom_security.js"
-Cohesion: 0.15
-Nodes (28): exportResults(), server, broadcastToRoom(), exportResults(), server, exportResults(), server, wss (+20 more)
+Cohesion: 0.08
+Nodes (45): exportResults(), getLocalIP(), server, broadcastToRoom(), exportResults(), server, broadcastToRoom(), broadcastToTeacher() (+37 more)
 
 ### Community 403 - "word_match/manifest.json"
 Cohesion: 0.08
@@ -3742,7 +3740,7 @@ Cohesion: 0.08
 Nodes (25): author, category, description, endpoints, health, student, studio, teacher (+17 more)
 
 ### Community 406 - "EssayToolkitMixin"
-Cohesion: 0.24
+Cohesion: 0.22
 Nodes (5): EssayToolkitMixin, _iso(), _now_dt(), _parse_iso(), _seconds_left()
 
 ### Community 407 - "lessons.js"
@@ -3750,8 +3748,8 @@ Cohesion: 0.10
 Nodes (26): crypto, taskFor(), boxesOverlap(), canStep(), checkReadiness(), clone(), collisionBox(), defaultLesson() (+18 more)
 
 ### Community 408 - "ku"
-Cohesion: 0.18
-Nodes (17): ao(), ar(), dt(), Hn(), ku(), ne(), O(), qu() (+9 more)
+Cohesion: 0.12
+Nodes (25): ao(), ar(), De(), dt(), Hn(), i0(), il(), jr() (+17 more)
 
 ### Community 409 - "gn"
 Cohesion: 0.10
@@ -3774,8 +3772,8 @@ Cohesion: 0.20
 Nodes (24): bindControls(), box(), choose(), clearInput(), createPlayer(), createScene(), disposeObject(), drawMinimap() (+16 more)
 
 ### Community 415 - "Pt"
-Cohesion: 0.05
-Nodes (17): bs, Et, jt(), Mh, mt(), ni, pt(), Pt (+9 more)
+Cohesion: 0.08
+Nodes (3): jt(), Mh, Pt
 
 ### Community 416 - "Database"
 Cohesion: 0.08
@@ -3790,8 +3788,12 @@ Cohesion: 0.10
 Nodes (5): FakeCollection, FakeDocRef, FakeQuery, FakeSnapshot, TxFakeDocRef
 
 ### Community 419 - "학생용_프로그램/vendor/three/addons/utils/BufferGeometryUtils.js"
-Cohesion: 0.07
-Nodes (9): computeMikkTSpaceTangents(), computeMorphedAttributes(), deepCloneAttribute(), deinterleaveAttribute(), deinterleaveGeometry(), toCreasedNormals(), Gn(), hm (+1 more)
+Cohesion: 0.12
+Nodes (6): computeMikkTSpaceTangents(), computeMorphedAttributes(), deepCloneAttribute(), deinterleaveAttribute(), deinterleaveGeometry(), toCreasedNormals()
+
+### Community 420 - "FirebaseLearningSecurityIntegrationTests"
+Cohesion: 0.11
+Nodes (3): FirebaseLearningSecurityIntegrationTests, run(), FirebaseStage4Tests
 
 ### Community 422 - "MockCollectionReference"
 Cohesion: 0.09
@@ -3821,65 +3823,65 @@ Nodes (20): bh(), bi(), ch(), fo(), Ge(), gi(), hl(), ht() (+12 more)
 Cohesion: 0.08
 Nodes (24): author, category, description, endpoints, health, student, studio, teacher (+16 more)
 
-### Community 429 - "i"
-Cohesion: 0.07
-Nodes (59): _a(), Aa(), am(), bm(), cl(), dm(), Do(), ep() (+51 more)
+### Community 429 - "np"
+Cohesion: 0.09
+Nodes (47): am(), ap(), b(), bm(), c(), cn(), d(), fh() (+39 more)
 
-### Community 430 - "CloudHelpRequestQueueTests"
-Cohesion: 0.05
-Nodes (6): AiPromiseStatusTests, TeacherReadinessOnlineTests, CloudHelpRequestQueueTests, canonical_json(), sample_problems_7_types(), TestQuestionPackageSharing
+### Community 430 - "TestQuestionPackageSharing"
+Cohesion: 0.11
+Nodes (3): canonical_json(), sample_problems_7_types(), TestQuestionPackageSharing
 
 ### Community 431 - "MockHandler"
 Cohesion: 0.10
 Nodes (5): MockHandler, RouteTests, Handler, TeacherRouteTests, Handler
 
 ### Community 432 - "Hh"
-Cohesion: 0.05
-Nodes (8): eu, gh, Hh, iu, jh, nu, Qh(), tu
+Cohesion: 0.03
+Nodes (12): eu, gh, $h(), Hh, iu, jh, lu, nu (+4 more)
 
 ### Community 433 - "Node"
 Cohesion: 0.08
 Nodes (14): 검수 자료와 재현, 공개 홈페이지 최종 검수 — Codex, 남은 범위, 독립 검증 결과, 발견한 문제와 수정, 범위와 기존 작업 보존, assert, environment() (+6 more)
 
 ### Community 436 - "MockCollectionReference"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (4): MockCollectionReference, MockDocumentReference, MockQuery, MockSnapshot
 
 ### Community 437 - "teacherNavGroups"
-Cohesion: 0.03
-Nodes (96): 1. `TEACHER_NAV_LAYOUT` (이 값 그대로), 2. `teacherNavGroups`, 3. `teacherViewMeta`, 4. `TEACHER_HERO_COPY`, 5. 생각 모으기 화면 제목, 6. '오늘' 화면, 구현 결정, 범위 (+88 more)
+Cohesion: 0.02
+Nodes (138): 1. '오늘' 순서 (`teacherSiteHero`), 3. 메뉴, 4. 앱 목록 페이지 (`cloud/site/apps.*`, `apps-catalog.js`), 구현 결정, 범위, 완료 조건, 카드 X3 — '오늘' 화면 순서·메뉴·앱 목록, 테스트 (+130 more)
 
 ### Community 438 - "a"
-Cohesion: 0.11
-Nodes (34): a(), c0(), Ci(), De(), E0(), El(), Ft(), fu() (+26 more)
+Cohesion: 0.07
+Nodes (48): a(), Ba(), Bs(), c0(), cc(), Ci(), Ds(), E0() (+40 more)
 
 ### Community 439 - "EssayFoundationMixin"
-Cohesion: 0.10
-Nodes (13): 1.1 SQLite 핵심 테이블 (12개, `서버/essay_store.py:59-183` `_initialize`에 정의), 1.2 SQLite 부가 운영 테이블 (코드에 정의된 것만, DB 내용 미확인), 1.3 Firebase 컬렉션 (코드에 확인되는 15개), 1. 데이터 위치 (경로만, 내용 미열람), 2.1 기존 앱 라우터 action 전체 목록, 2. 기존 HTTP 경로 ↔ 서비스 메서드 계약표, 3. 기능 분류와 근거 함수·테스트, 4. Firebase 지원 상태 (제한 범위 + 미완성) (+5 more)
+Cohesion: 0.11
+Nodes (10): answer_id(), Classroom and roster authorization (phase 3A), Core assessment and evaluation workflow boundary (phase 3 core evaluation), Evaluation materials and data governance boundary (phase 4 evaluation materials), Firebase identity, classroom, curriculum, core assessment, evaluation materials, and live services schema (phase 2 + 3 + 4 + 5), Problem-bank and curriculum criteria boundary (phase 3B/3C), Remaining gates before production use, EssayFoundationMixin (+2 more)
 
 ### Community 440 - "m1"
-Cohesion: 0.17
-Nodes (24): It(), _1(), An(), Ar(), bs(), lh(), li(), m1() (+16 more)
+Cohesion: 0.16
+Nodes (25): It(), _1(), ah(), An(), Ar(), bs(), gh(), h() (+17 more)
 
 ### Community 441 - "학생용_프로그램/inquiry.js"
 Cohesion: 0.16
-Nodes (40): 3) 프론트엔드 (UI) 계층, api(), attemptActivity(), attemptJoin(), bindEvents(), checkExistingSession(), checkJigsawGate(), escapeHtml() (+32 more)
+Nodes (42): 3) 프론트엔드 (UI) 계층, api(), attemptActivity(), attemptJoin(), bindEvents(), checkExistingSession(), checkJigsawGate(), escapeHtml() (+34 more)
 
 ### Community 442 - "furniture-expansion-48/source/build_furniture_plus.py"
 Cohesion: 0.17
 Nodes (19): board_panel(), board_rotated(), bookshelf(), cabinet(), carefurniture(), case_body(), catalog(), chair() (+11 more)
 
 ### Community 443 - "golden_retention_deletion_local.py"
-Cohesion: 0.14
-Nodes (12): _call_position(), _case(), CASES(), load_fixture(), _pay(), record(), run_case(), run_sweep_step() (+4 more)
+Cohesion: 0.10
+Nodes (20): backups_listing(), _call_position(), _case(), CASES(), diff_state(), dump_state(), FixedDatetime, _Injected (+12 more)
 
-### Community 444 - "yo"
-Cohesion: 0.09
-Nodes (9): ds(), F(), G(), k(), V(), z(), jo, qo (+1 more)
+### Community 444 - "nc"
+Cohesion: 0.05
+Nodes (5): jo, Ko, nc, qo, yo
 
-### Community 445 - "vec"
-Cohesion: 0.14
-Nodes (7): codingmaze(), Model, norm(), _raster_triangle(), render(), project(), vec()
+### Community 445 - "landscape-wetland-expansion/source/build_educational_expansion.py"
+Cohesion: 0.06
+Nodes (32): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+24 more)
 
 ### Community 446 - "create"
 Cohesion: 0.10
@@ -3889,25 +3891,25 @@ Nodes (45): actionsFor(), boot(), create(), applyFocus(), artSource(), buildInde
 Cohesion: 0.09
 Nodes (23): 0단계 — 기준선·시험 범위 확정, 1. 목표와 현재 판정, 1단계 — 10번 백업 검증 → 11번 온라인 전체 흐름 검증, 2026-10-20 — 기준선 및 읽기 전용 실사이트 점검, 2026-10-20 — 앱 내 브라우저 세션 확인, 2026-10-21 — 1번·8번 선택안 A의 로컬 구현 및 점검, 2026-10-21 실행 현황, 2026-10-22 — GitHub·Cloud Run·Hosting 최신 배포 (+15 more)
 
-### Community 448 - "argparse"
-Cohesion: 0.01
-Nodes (206): 건드리지 말 것, 목표, 완료 조건, 일부러 지운 경로 (정확히 이 3개), 카드 RETIRE-PATHS: 앱 화면 게시가 T5에서 지운 파일을 운영에서도 빼게 하기 (2026-11-18), 테스트 (`tests/test_branch_web_ui_release.py`에 추가·수정), 할 일 (구현 결정), 3-4. rhwp 벤더 파일 (Opus가 이미 넣어 둠 — 고치지 말 것) (+198 more)
+### Community 448 - "builtin_products.py"
+Cohesion: 0.11
+Nodes (18): clear_owner(), _config_ref(), _confirm_real_project(), format_status(), _game_row(), main(), read_config(), _require_explicit_target() (+10 more)
 
 ### Community 449 - "Kn"
-Cohesion: 0.09
-Nodes (5): ai, kl, Ql, vl(), Yl
+Cohesion: 0.07
+Nodes (6): ai, Jl, kl, Ql, vl(), Yl
 
 ### Community 450 - "test_essay_api_local_golden.py"
-Cohesion: 0.12
-Nodes (15): build(), call_text(), CASES(), _client(), expected(), load(), matrix_args(), matrix_paths() (+7 more)
+Cohesion: 0.11
+Nodes (16): body_text(), build(), call_text(), CASES(), _client(), expected(), load(), matrix_args() (+8 more)
 
 ### Community 452 - "MockCollectionReference"
 Cohesion: 0.11
 Nodes (4): MockCollectionReference, MockDocumentReference, MockQuery, MockSnapshot
 
-### Community 453 - "CloudSharedNotesConcurrencyTests"
-Cohesion: 0.08
-Nodes (7): CloudSharedNotesConcurrencyTests, fake_transactional(), FakeTransaction, _TxContention, TxFakeCollection, TxFakeFirestore, TxFakeIdentityService
+### Community 453 - "FakeIdentityService"
+Cohesion: 0.05
+Nodes (11): FakeAuth, FakeFirestore, FakeIdentityService, FakeStorageBlob, FakeStorageBucket, FakeTransaction, CloudSharedNotesConcurrencyTests, fake_transactional() (+3 more)
 
 ### Community 454 - "test_student_inquiry_home.js"
 Cohesion: 0.11
@@ -3920,10 +3922,6 @@ Nodes (12): Commands, compileCharString(), bezierCurveTo(), lineTo(), moveTo(), 
 ### Community 456 - "furniture-200x3/source/build_furniture_plus.py"
 Cohesion: 0.17
 Nodes (18): board_panel(), bookshelf(), cabinet(), carefurniture(), case_body(), catalog(), chair(), counter() (+10 more)
-
-### Community 457 - "parseObject"
-Cohesion: 0.05
-Nodes (12): Ah, fa, Jl, $l, parseObject(), rt, tc, Ts (+4 more)
 
 ### Community 458 - "capture_ui_screens_edge_student.cjs"
 Cohesion: 0.14
@@ -3947,11 +3945,11 @@ Nodes (7): 11번 온라인 전체 흐름 검증 — 진행 중, 2026-10-21 운�
 
 ### Community 464 - "ref_playwright"
 Cohesion: 0.01
-Nodes (241): assert, reachPark(), test, walkTo(), cells, job(), log(), ROOT (+233 more)
+Nodes (225): cells, job(), log(), ROOT, runOnce(), todo, fs, options (+217 more)
 
 ### Community 465 - ".provision"
-Cohesion: 0.11
-Nodes (6): SchoolAdminProvisioningService, write(), write(), create(), ProvisioningTests, failing()
+Cohesion: 0.12
+Nodes (5): SchoolAdminProvisioningService, write(), write(), ProvisioningTests, failing()
 
 ### Community 466 - "capture_ui_screens_edge.cjs"
 Cohesion: 0.12
@@ -3959,23 +3957,23 @@ Nodes (20): apiJson(), card, cookieOf(), {createHash, randomUUID}, edge, {exists
 
 ### Community 467 - "server_game_gateway.js"
 Cohesion: 0.13
-Nodes (33): ALLOWED, atEventBoundary(), createServerGameGateway(), ask(), authorize(), checkOrigin(), forget(), fresh() (+25 more)
+Nodes (31): ALLOWED, atEventBoundary(), createServerGameGateway(), ask(), authorize(), checkOrigin(), forget(), fresh() (+23 more)
 
 ### Community 468 - "createMeadowScene"
-Cohesion: 0.09
-Nodes (36): barkTexture(), bladeGeometry(), buildTree(), grow(), C(), cloudTexture(), COL_KEYS, createMeadowScene() (+28 more)
+Cohesion: 0.08
+Nodes (42): landingWobble(), barkTexture(), bladeGeometry(), buildTree(), grow(), C(), cloudTexture(), COL_KEYS (+34 more)
 
 ### Community 469 - "MockCollectionReference"
 Cohesion: 0.06
 Nodes (7): MockBatch, MockCollectionReference, MockDocumentReference, MockFirestore, MockQuery, MockSnapshot, MockTransaction
 
 ### Community 470 - "OpenJPEG"
-Cohesion: 0.13
-Nodes (11): OpenJPEG(), assignWasmExports(), createWasm(), receiveInstance(), getMemoryBuffer(), getWasmImports(), initRuntime(), postRun() (+3 more)
+Cohesion: 0.08
+Nodes (22): JBig2(), assignWasmExports(), createWasm(), receiveInstance(), getMemoryBuffer(), getWasmImports(), initRuntime(), postRun() (+14 more)
 
 ### Community 472 - "GameSupervisor"
-Cohesion: 0.12
-Nodes (5): Clock, SupervisorTests, GameSupervisor, loop(), install()
+Cohesion: 0.07
+Nodes (9): 7. W4 · 중복, 생성물, 미사용 후보, Clock, FakeProc, OverviewApiTests, SupervisorTests, process_metrics(), GameSupervisor, loop() (+1 more)
 
 ### Community 473 - "room.js"
 Cohesion: 0.24
@@ -3983,19 +3981,19 @@ Nodes (20): attachViewMode(), block(), button(), cells(), classroomControl(), cl
 
 ### Community 474 - "c"
 Cohesion: 0.09
-Nodes (36): As(), au(), bn(), bo(), c(), d1(), f(), f0() (+28 more)
+Nodes (38): As(), au(), bo(), c(), Cl(), d0(), f(), f0() (+30 more)
 
 ### Community 475 - "expansion-96x3/source/build_educational_expansion.py"
 Cohesion: 0.06
-Nodes (32): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+24 more)
+Nodes (35): add_metadata(), bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain() (+27 more)
 
 ### Community 476 - "Document"
 Cohesion: 0.09
 Nodes (5): Collection, Db, Document, Query, Snapshot
 
 ### Community 477 - ".do_GET"
-Cohesion: 0.24
-Nodes (5): 구현 요약, append_message(), ClassroomHTTPHandler, safe_file(), scan_available_games()
+Cohesion: 0.17
+Nodes (5): source(), append_message(), ClassroomHTTPHandler, safe_file(), scan_available_games()
 
 ### Community 478 - "test_inquiry_student_entry.js"
 Cohesion: 0.12
@@ -4009,13 +4007,13 @@ Nodes (4): MockCollection, MockDocRef, MockQuery, MockSnapshot
 Cohesion: 0.17
 Nodes (28): acquire(), applyPowerup(), boot(), cancelCountdown(), endRun(), esc(), gamePath(), getTrackSlope() (+20 more)
 
-### Community 482 - "run_preview"
-Cohesion: 0.11
-Nodes (7): load_fixture(), NormalWorldsUnchangedTests, PreviewMissingAnswerIdTests, PreviewOrphanVersionTests, removed_docs(), run_execute(), run_preview()
+### Community 482 - "us"
+Cohesion: 0.08
+Nodes (15): ci, cs, v(), S(), y(), Jn, g(), pi() (+7 more)
 
 ### Community 483 - "Model"
-Cohesion: 0.07
-Nodes (31): bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain(), hydraulic_piston() (+23 more)
+Cohesion: 0.06
+Nodes (35): add_metadata(), bridgetest(), circuitboard(), claw(), codingmaze(), fan_x(), font(), geartrain() (+27 more)
 
 ### Community 485 - "test_menu_m11.js"
 Cohesion: 0.07
@@ -4034,12 +4032,12 @@ Cohesion: 0.07
 Nodes (19): assert, code, ctx, data, file, fs, log, nodes (+11 more)
 
 ### Community 491 - "EssayFeatureMixin"
-Cohesion: 0.04
-Nodes (5): EssayFeatureMixin, paper_card_token_hash(), stamp(), defaults(), EssaySetupMixin
+Cohesion: 0.06
+Nodes (3): EssayFeatureMixin, paper_card_token_hash(), stamp()
 
 ### Community 492 - "생각쑥쑥 Firebase 전환 6단계: 운영 출시 준비 및 사전 점검 보고서"
 Cohesion: 0.10
-Nodes (20): 1. 개요 및 안전 경계 확인, 2.1 게임별 빌드 사양 및 실제 클린 빌드 실행 결과, 2.2 패키징 및 보안 격리 구조, 2. 외부 게임 원본 소스 클린 빌드 절차 점검 및 실제 실행 결과, 3.1 컨테이너 명세 및 의존성 (`cloud/Dockerfile`), 3.2 `.dockerignore` 결함 수정 내역, 3.3 Firebase Hosting rewrites 전제조건, 3.4 로컬 환경 Docker 제약 및 CI 검증 체계 (+12 more)
+Nodes (21): 1. 개요 및 안전 경계 확인, 2.1 게임별 빌드 사양 및 실제 클린 빌드 실행 결과, 2.2 패키징 및 보안 격리 구조, 2. 외부 게임 원본 소스 클린 빌드 절차 점검 및 실제 실행 결과, 3.1 컨테이너 명세 및 의존성 (`cloud/Dockerfile`), 3.2 `.dockerignore` 결함 수정 내역, 3.3 Firebase Hosting rewrites 전제조건, 3.4 로컬 환경 Docker 제약 및 CI 검증 체계 (+13 more)
 
 ### Community 493 - "g"
 Cohesion: 0.31
@@ -4055,7 +4053,7 @@ Nodes (19): 1-1. 브라우저 검증을 안정적으로 재현, 1-2. 콘텐츠 �
 
 ### Community 496 - "run_game_sandbox_browser.js"
 Cohesion: 0.04
-Nodes (67): assert, fs, os, path, test, extractZip(), fs, http (+59 more)
+Nodes (70): assert, fs, os, path, test, card, dist, edge (+62 more)
 
 ### Community 497 - "ClassExhibitionService"
 Cohesion: 0.13
@@ -4063,39 +4061,39 @@ Nodes (5): ClassExhibitionService, _date_or_none(), month_label(), _now(), _sort
 
 ### Community 498 - "TestShowcaseMedia"
 Cohesion: 0.15
-Nodes (9): mp4_bytes(), pdf_bytes(), png_bytes(), pptx_bytes(), hang_in_default_exhibition(), TestShowcaseMedia, media(), student_sees() (+1 more)
+Nodes (9): 4-1. `tests/test_class_showcase.py`에 추가 (기존 시험은 모두 통과 유지), mp4_bytes(), pdf_bytes(), png_bytes(), hang_in_default_exhibition(), TestShowcaseMedia, media(), student_sees() (+1 more)
 
-### Community 499 - "cloud/README.md"
-Cohesion: 0.07
-Nodes (25): Firebase 전환 기준선 — 2026-10-16, 검증 자료, 기능과 데이터 이전 표, 남은 경계, 보존 상태, 이번 구현 결과, answer_id(), Classroom and roster authorization (phase 3A) (+17 more)
+### Community 499 - "Firebase 전환 기준선 — 2026-10-16"
+Cohesion: 0.29
+Nodes (6): Firebase 전환 기준선 — 2026-10-16, 검증 자료, 기능과 데이터 이전 표, 남은 경계, 보존 상태, 이번 구현 결과
 
 ### Community 500 - "MockDoc"
-Cohesion: 0.10
-Nodes (5): MockCollection, MockDatabase, MockDoc, MockDocSnap, MockQuery
+Cohesion: 0.05
+Nodes (8): MockBlob, MockBucket, MockCloudClient, MockCollection, MockDatabase, MockDoc, MockDocSnap, MockQuery
 
 ### Community 501 - "Bv"
 Cohesion: 0.15
 Nodes (28): at(), Bv(), Ec(), Et(), gm(), gx(), ht(), Le() (+20 more)
 
 ### Community 502 - "guardian-menus.js"
-Cohesion: 0.22
-Nodes (35): avatar(), button(), fmt(), homeLinks(), inboxLinks(), mark(), node(), noticeKey() (+27 more)
+Cohesion: 0.21
+Nodes (38): goTo(), avatar(), button(), fmt(), homeLinks(), inboxLinks(), mark(), node() (+30 more)
 
 ### Community 503 - "renderTouchCanvas"
 Cohesion: 0.06
 Nodes (37): 1. 개요 및 작업 원칙 준수 확인, 1) 수업·공동 운영 (`foundationView`), 2) 맞춤 지원 및 피드백 (`renderStage3TeacherTools`, `renderVoiceFeedbackDisplay`), 2. 수정 및 생성 파일 내역, 3. 시험별 실제 실행 결과 및 증거 (Execution Evidence), 3) 템플릿·약속 및 문제 패키지 (`lessonTemplatesView`), 4) 동료 평가 (`renderPeerReviewCard`, `renderTeacherPeerReviewsPanel`), 4. 화면별 실제 동작 및 확인한 권한·동의·철회 범위 (+29 more)
 
 ### Community 504 - "GAME-S1 — 게임 자료 나눔: 앱 API와 저장"
-Cohesion: 0.10
-Nodes (20): class_material(), 1. 사용 기록 `marketplaceUsage`, 2. 자동 순위 (하루 한 번 묶어 계산), 3. 운영자 추천 `marketplaceFeatured`, 4. 섞는 규칙 — 순수 함수 `mix_popular(auto, featured, limit=10)`, 5. 응답 `marketplace-popular` (교사 로그인 필요, GET), 6. `search`의 `sort=popular`, 7. 공통 (+12 more)
+Cohesion: 0.05
+Nodes (35): class_material(), 1. 사용 기록 `marketplaceUsage`, 2. 자동 순위 (하루 한 번 묶어 계산), 3. 운영자 추천 `marketplaceFeatured`, 4. 섞는 규칙 — 순수 함수 `mix_popular(auto, featured, limit=10)`, 5. 응답 `marketplace-popular` (교사 로그인 필요, GET), 6. `search`의 `sort=popular`, 7. 공통 (+27 more)
 
 ### Community 505 - "build_conifers.py"
 Cohesion: 0.16
 Nodes (17): build(), cone(), create(), foliage_blob(), geometry_hash(), lance(), main(), patch() (+9 more)
 
-### Community 506 - "golden_learning_analysis_local.py"
-Cohesion: 0.11
-Nodes (9): CASES(), digest(), record(), run_case(), squeeze(), squeeze_log(), traced(), LearningAnalysisLocalGoldenTests (+1 more)
+### Community 506 - "EssayService"
+Cohesion: 0.04
+Nodes (34): 3. 현재 구조에서 유지할 부분, create_fixture(), main(), serve(), CASES(), digest(), record(), run_case() (+26 more)
 
 ### Community 507 - "compilerOptions"
 Cohesion: 0.10
@@ -4114,20 +4112,20 @@ Cohesion: 0.07
 Nodes (17): assert, cal, CALENDAR_PATH, calendarSource, Element, ESSAY_PATH, essayContext(), essaySource (+9 more)
 
 ### Community 511 - "ref_node_vm"
-Cohesion: 0.01
-Nodes (97): assert, fs, path, room, test, vm, assert, context (+89 more)
+Cohesion: 0.02
+Nodes (91): assert, context, doc, elements, fs, old, page, path (+83 more)
 
 ### Community 512 - "JBig2"
 Cohesion: 0.16
 Nodes (14): JBig2(), assignWasmExports(), createWasm(), receiveInstance(), findWasmBinary(), getBinarySync(), getMemoryBuffer(), getWasmImports() (+6 more)
 
 ### Community 513 - "vehicle96_parts.py"
-Cohesion: 0.07
-Nodes (69): catalog(), create(), finalise(), main(), model_for(), review(), scale_sheet(), accessibility() (+61 more)
+Cohesion: 0.09
+Nodes (62): accessibility(), aircraft(), boats(), landing(), open_hull(), rail_vehicles(), tailfin(), beam() (+54 more)
 
 ### Community 514 - "pd"
-Cohesion: 0.08
-Nodes (5): md, Md(), od, pd, Sd()
+Cohesion: 0.07
+Nodes (6): Cd, md, Md(), od, pd, Sd()
 
 ### Community 516 - "result.schema.json"
 Cohesion: 0.05
@@ -4151,19 +4149,19 @@ Nodes (19): Gl(), b(), D(), E(), f(), g(), I(), k() (+11 more)
 
 ### Community 521 - "qd"
 Cohesion: 0.09
-Nodes (39): af(), Bd(), cf(), Ct(), d(), df(), Dt(), ef() (+31 more)
+Nodes (33): Bd(), Dn(), Do(), ef(), Fd(), fo(), Gd(), gt() (+25 more)
 
 ### Community 522 - "B21 학교 운영 앱"
 Cohesion: 0.11
 Nodes (18): API 요약, B21 학교 운영 앱, Cloud Run 배포 준비, 개발용 합성 계정, 검증, 기본 실행(운영 fail-closed), 로컬 개발 실행(명시적 opt-in), 로컬 개발 저장과 운영 저장의 구분 (+10 more)
 
 ### Community 524 - "Bs"
-Cohesion: 0.06
-Nodes (19): Ba(), Bl(), b(), S(), T(), Bs, dd, Fa() (+11 more)
+Cohesion: 0.05
+Nodes (21): Ba(), Bl(), b(), S(), T(), Bs, dd, Mt() (+13 more)
 
 ### Community 525 - "FILE_CLEANUP.md"
-Cohesion: 0.10
-Nodes (16): 1. 폴더 내 파일 구성, 2. 단독 실행 방법 (웹 브라우저), 3. Google Apps Script 백엔드 연동 (`Code.gs`), 💻 교사용 실시간 학급 운영 Split-View 대시보드 (Teacher Dashboard), 보존, 복구, 실행 파일 정리 (2026-10-14), 옛 EduRunner 원본 사본 제거 (2026-11-11, W4 후속) (+8 more)
+Cohesion: 0.06
+Nodes (30): 1. 폴더 내 파일 구성, 2. 단독 실행 방법 (웹 브라우저), 3. Google Apps Script 백엔드 연동 (`Code.gs`), 💻 교사용 실시간 학급 운영 Split-View 대시보드 (Teacher Dashboard), 보존, 복구, 실행 파일 정리 (2026-10-14), 옛 EduRunner 원본 사본 제거 (2026-11-11, W4 후속) (+22 more)
 
 ### Community 526 - "생각쑥쑥 전체 구현 기능 목록"
 Cohesion: 0.11
@@ -4178,12 +4176,12 @@ Cohesion: 0.11
 Nodes (17): 1차 구현 범위 — 승인 대상, 건물 출입 기능 — 구현 전 검토안, 건물과 공간의 식별, 공개 구현 사례와 의존성 판단, 구현 방식 비교, 구현자가 지켜야 할 내부 구조, 데이터·파일·변경 범위, 먼저 결정할 내용 (+9 more)
 
 ### Community 529 - "생각쑥쑥 온라인 시범 운영 배포 결과"
-Cohesion: 0.11
-Nodes (17): 1. 사용자가 직접 할 일, 2026-10-22 통합 변경 재배포 검증, 2026-10-23 교사·학생 UI 변경 출시 상태, 2026-10-24 EduWorld·마켓플레이스 통합 배포 완료, 2026-10-24 게임 입장 출처 검사 오류 수정, 2026-10-26 최신 EduWorld·보호자 포털 통합 배포, 2026-10-30 자료 이관·알림·게임 업데이트 배포, 2026-10-31 PortOne 테스트 결제 경로 배포 (+9 more)
+Cohesion: 0.06
+Nodes (32): 1. 사용자가 직접 할 일, 2026-10-22 통합 변경 재배포 검증, 2026-10-23 교사·학생 UI 변경 출시 상태, 2026-10-24 EduWorld·마켓플레이스 통합 배포 완료, 2026-10-24 게임 입장 출처 검사 오류 수정, 2026-10-26 최신 EduWorld·보호자 포털 통합 배포, 2026-10-30 자료 이관·알림·게임 업데이트 배포, 2026-10-31 PortOne 테스트 결제 경로 배포 (+24 more)
 
 ### Community 530 - "test_menu_m9.js"
-Cohesion: 0.04
-Nodes (28): aiAuthoringScreen, assert, clone(), dashboard, drawToday(), Element, essay, fs (+20 more)
+Cohesion: 0.08
+Nodes (22): aiAuthoringScreen, assert, dashboard, essay, fs, headingOf(), lessonRows, nl() (+14 more)
 
 ### Community 531 - "FakeHandler"
 Cohesion: 0.16
@@ -4215,7 +4213,7 @@ Nodes (27): appCard(), effectiveStatus(), el(), eligibleApps(), identityText(), 
 
 ### Community 538 - ".setAttribute"
 Cohesion: 0.03
-Nodes (42): Ao, bo, ca, ci, clone(), Co, Da, v() (+34 more)
+Nodes (35): Ah, Ao, bo, ca, ci, clone(), Co, Da (+27 more)
 
 ### Community 539 - "test_menu_m10.js"
 Cohesion: 0.05
@@ -4223,23 +4221,23 @@ Nodes (33): assert, between(), button(), el(), essay, fs, inquiry, manualSource 
 
 ### Community 540 - "build_source_files"
 Cohesion: 0.03
-Nodes (56): 1. 목표와 작업 장소, 2. 먼저 확인할 파일, 3. 완료된 코드와 확인한 결과, 4. 남은 작업 — 아래 순서대로 구현·검증하라, 5. 종료 시 보고서, A. 최신 통합 검사를 먼저 완성, Antigravity 전달용 — 생각쑥쑥 Firebase 전환 잔여 구현·통합 검증, B. 준비된 학습 UI를 실제 번들에 연결 (+48 more)
+Nodes (55): 1. 목표와 작업 장소, 2. 먼저 확인할 파일, 3. 완료된 코드와 확인한 결과, 4. 남은 작업 — 아래 순서대로 구현·검증하라, 5. 종료 시 보고서, A. 최신 통합 검사를 먼저 완성, Antigravity 전달용 — 생각쑥쑥 Firebase 전환 잔여 구현·통합 검증, B. 준비된 학습 UI를 실제 번들에 연결 (+47 more)
 
 ### Community 541 - "urban-housing-134/manifest.json"
 Cohesion: 0.12
 Nodes (16): assets, count, date, groupCounts, 독립·소규모 주거, 상업·작업·전환 주거, 생활 목적별 독립 주거, 소형·모듈·이동식 주거 (+8 more)
 
 ### Community 543 - "request"
-Cohesion: 0.09
-Nodes (5): ClassroomTests, request(), EssayAssetTests, FileCleanupTests, TestUnifiedHub
+Cohesion: 0.04
+Nodes (26): UI-PLT-12 작업 보고, 구현 요약, 바꾼 파일, 완료 확인, 테스트 결과, 화면 사진, UI-PLT-14 작업 보고, 구현 요약 (+18 more)
 
 ### Community 544 - "meadow-3d/meadow-scene.js"
 Cohesion: 0.15
 Nodes (16): cardRects(), params, photoUrl(), setWeather(), showFallback(), syncCards(), TIER_LABEL, createCardGlass() (+8 more)
 
 ### Community 547 - "mh"
-Cohesion: 0.07
-Nodes (5): dh(), Kc(), mh, ph(), th
+Cohesion: 0.06
+Nodes (7): Bc, dh(), Lt(), Kc(), mh, ph(), th
 
 ### Community 548 - "구현 결정"
 Cohesion: 0.06
@@ -4253,9 +4251,9 @@ Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 552 - "golden_marketplace_search.py"
-Cohesion: 0.13
-Nodes (22): entitlement_id(), ago(), c(), CASES(), add(), content_doc(), decode(), _default() (+14 more)
+### Community 552 - "le"
+Cohesion: 0.12
+Nodes (27): ae(), h(), y(), v(), y(), ce(), dh(), dp() (+19 more)
 
 ### Community 553 - "test_thinkgrow_ui_bundle.js"
 Cohesion: 0.06
@@ -4266,8 +4264,8 @@ Cohesion: 0.12
 Nodes (15): 1.1 독립 익명 투표·룰렛 (Vote & Roulette), 1.2 실시간 게임 룸 (Realtime Game Rooms), 1.3 게임 모듈 카탈로그 및 설치·복구 (Game Modules & Packaging), 1. 레거시 로컬 계약 대조표 (Contract Cross-Reference), 2.1 `polls` (독립 투표), 2.2 `pollVoterHashes` (투표 익명 중복 방지 해시), 2.3 `pollRetentionPolicies` (투표 데이터 보존 정책), 2.4 `gameScopes` (게임 엔진 학급 바인딩) (+7 more)
 
 ### Community 555 - "Kn"
-Cohesion: 0.08
-Nodes (5): fs, gs, Kn, oi(), ys
+Cohesion: 0.04
+Nodes (13): fa, fs, gs, Jl, Kn, $l, oi(), parseObject() (+5 more)
 
 ### Community 556 - "OpenCode 전달용 프롬프트 — 전체 게임 실행 보완 2차"
 Cohesion: 0.12
@@ -4278,8 +4276,8 @@ Cohesion: 0.06
 Nodes (22): assert, assetRoute(), assets, builtins, catalog, {chromium}, DELAY, failures (+14 more)
 
 ### Community 558 - "test_teacher_dashboard_calls.js"
-Cohesion: 0.04
-Nodes (32): AFTER, answerAll(), ANSWERS, assert, ASSIGNMENTS, BODIES, DASHBOARD, EARLY (+24 more)
+Cohesion: 0.06
+Nodes (26): AFTER, ANSWERS, assert, ASSIGNMENTS, BODIES, DASHBOARD, EARLY, ESSAY (+18 more)
 
 ### Community 559 - "test_teacher_stay_view.js"
 Cohesion: 0.07
@@ -4298,24 +4296,24 @@ Cohesion: 0.12
 Nodes (15): assetCount, assets, collection, frontAxis, metersPerGameUnit, overviews, pivot, season (+7 more)
 
 ### Community 575 - "MockClassroomHandler"
-Cohesion: 0.18
-Nodes (3): MockClassroomHandler, TestVoteGatewayRouting, relay()
+Cohesion: 0.09
+Nodes (5): MockClassroomHandler, TestVoteGatewayRouting, TestVoteRuntimeAndService, session_token(), relay()
 
 ### Community 577 - "생각쑥쑥 2.0 실행·검증·복구 안내"
 Cohesion: 0.12
 Nodes (13): 교사 첫 실행·개인 운영 설정 (2026-10-15), 가상 PC·스마트폰 시험, 개인정보 정책과 OpenAI, 검증·승인 관문, 교사·학생 사용 순서, 비파괴 백업·복구와 롤백, 생각쑥쑥 2.0 실행·검증·복구 안내, 실행 환경과 HTTPS (+5 more)
 
 ### Community 578 - "ServerGameLifecyclePhase2Tests"
-Cohesion: 0.09
-Nodes (9): MockBlob, MockBucket, MockCloudClient, ServerGameLifecyclePhase2Tests, status_row(), synthetic_manifest(), synthetic_package_files(), tearDownModule() (+1 more)
+Cohesion: 0.24
+Nodes (8): make_symlink_zip(), make_zip_bomb(), ServerGameLifecyclePhase2Tests, status_row(), synthetic_manifest(), synthetic_package_files(), tearDownModule(), _write_report()
 
 ### Community 579 - "xl"
 Cohesion: 0.13
-Nodes (22): bl(), cl(), Fo(), gl(), je(), _l(), ll(), ol() (+14 more)
+Nodes (22): _a(), bl(), cl(), Fo(), gl(), je(), _l(), ll() (+14 more)
 
 ### Community 580 - "Ls"
-Cohesion: 0.10
-Nodes (4): Ls, i(), sc, yn()
+Cohesion: 0.07
+Nodes (8): Jn, Ls, i(), sc, ti, updateMatrixWorld(), Xn(), yn()
 
 ### Community 581 - "$g"
 Cohesion: 0.23
@@ -4337,13 +4335,13 @@ Nodes (18): answerAll(), assert, DATA_CALLS, Element, ESSAY, fs, harness(), onli
 Cohesion: 0.08
 Nodes (15): assert, context(), Element, ESSAY, {execFileSync}, fs, path, PREPARE (+7 more)
 
-### Community 588 - "verify_market_certificate"
-Cohesion: 0.11
-Nodes (8): canonical_payload(), issue(), signing_key(), ApprovalIssuesCertificateTests, CertificateParityTests, issue(), SigningKeySettingTests, synthetic_key()
+### Community 588 - "GameSubmissionsMixin"
+Cohesion: 0.05
+Nodes (13): AdminReviewer, GameSubmissionsMixin, _mark_rejected(), canonical_payload(), issue(), signing_key(), GameServiceSplitTests, CertificateParityTests (+5 more)
 
 ### Community 589 - "Ls"
-Cohesion: 0.06
-Nodes (7): ct(), Es, Ls, i(), Rs, sc, yn()
+Cohesion: 0.10
+Nodes (4): Ls, i(), sc, yn()
 
 ### Community 590 - "mount"
 Cohesion: 0.08
@@ -4354,20 +4352,20 @@ Cohesion: 0.13
 Nodes (14): 1) 받침대가 있는 지구본 (`ew3d-prop-edu-globe-001-v1`), 1. 프로젝트 개요 및 제작 의도, 2) 삼각대 망원경 (`ew3d-prop-edu-telescope-001-v1`), 2. 좌표계, 단위 및 피벗 사양, 3. 제작 에셋 8종 종합 사양 요약, 3) 현미경 (`ew3d-prop-edu-microscope-001-v1`), 4. 소품별 세부 조형 및 재질 사양, 4) 원자 모형 전시물 (`ew3d-prop-edu-atomicmodel-001-v1`) (+6 more)
 
 ### Community 592 - ".assert_error"
-Cohesion: 0.12
-Nodes (6): AttendanceTests, day(), GuardianAttendanceViewTests, GuardianNoticeTests, SchoolLifeBase, TeacherNoticeTests
+Cohesion: 0.16
+Nodes (5): day(), GuardianAttendanceViewTests, GuardianNoticeTests, SchoolLifeBase, TeacherNoticeTests
 
 ### Community 593 - "ref_node_crypto"
 Cohesion: 0.02
-Nodes (102): assertConfig(), clean(), COLLECTIONS, createFirestoreStore(), digest(), fromStoredSession(), MEAL_ORDER, timestampMillis() (+94 more)
+Nodes (102): clone(), FakeFirestore, Reference, Snapshot, A, allSpecs, assert, byPath (+94 more)
 
 ### Community 594 - "LOGIN-SCREEN-20261023 report"
 Cohesion: 0.11
 Nodes (18): Additional synthetic browser checks, Changed files, Cloud bundle, Headless Chrome CDP, local synthetic data, Initial auth display, LOGIN-SCREEN-20261023 report, Motion conditions and transitions, Not verified / remaining limitations (+10 more)
 
-### Community 595 - "createAppDialog"
-Cohesion: 0.15
-Nodes (18): UI-PLT-12 교사·학생 앱 공통 화면 안 확인 창 + essay.js 바꾸기, 건드리지 말 것, 구현 결정, 목표, 완료 확인, 테스트, appDialog(), appFieldError() (+10 more)
+### Community 595 - "구현 결정"
+Cohesion: 0.06
+Nodes (35): renderStudent(), renderTeacher(), refreshAssignmentOptions(), 건드리지 말 것, 구현 결정, 목표, 완료 조건, 작업 카드 FORMHINT — 빈 칸 확인을 알림창 대신 칸 옆 안내로 (+27 more)
 
 ### Community 596 - "EduWorld 3D 0.4.0 · 독립 학급 개발본"
 Cohesion: 0.13
@@ -4382,60 +4380,64 @@ Cohesion: 0.15
 Nodes (3): CurriculumTests, package(), TeacherReadinessTests
 
 ### Community 600 - "SchoolAdminTeacherService"
-Cohesion: 0.11
-Nodes (9): _exists(), _iso(), _now(), SchoolAdminTeacherService, write(), write(), create(), FakeBridge (+1 more)
+Cohesion: 0.12
+Nodes (6): _iso(), _now(), SchoolAdminTeacherService, write(), FakeBridge, TeacherServiceTests
 
-### Community 601 - "test_evaluation_growth.py"
-Cohesion: 0.10
-Nodes (10): validate_school_record_guidelines(), 3. 변경 및 신규 소스 파일 목록, 3) 프론트엔드 (UI) 계층, 4) 배포 및 테스트 계층, EvaluationGrowthTests, MockGrowthService, SchoolRecordGuidelineTests, MockFirestore (+2 more)
+### Community 601 - "ClassFocusModeService"
+Cohesion: 0.18
+Nodes (4): ClassFocusModeService, _now(), TestClassFocusMode, GuardBehaviourTests
 
 ### Community 602 - ".get_class_game_report"
-Cohesion: 0.11
-Nodes (20): refreshGameReport(), renderGameReport(), reportTable(), A08-GAME-COMMON-REPORT-20261025 report, Aggregation rules, Classification, provenance, ordering, Codex review, Deliberate omissions (+12 more)
+Cohesion: 0.13
+Nodes (23): refreshGameReport(), refreshStatus(), refreshUsage(), renderGameReport(), reportTable(), A08-GAME-COMMON-REPORT-20261025 report, Aggregation rules, Changed files (+15 more)
 
 ### Community 604 - "js/teacher.js"
 Cohesion: 0.24
 Nodes (13): buildRail(), connect(), currentQuizData, DEFAULT_QUIZ_DATA, escapeHtml(), renderAll(), renderCounters(), renderQuizList() (+5 more)
 
 ### Community 605 - "html"
-Cohesion: 0.04
-Nodes (37): analyze(), AppConverter, copy_site(), rewrite(), fail(), fetch(), hosted_package(), localize_external() (+29 more)
+Cohesion: 0.03
+Nodes (60): analyze(), AppConverter, copy_site(), rewrite(), fail(), fetch(), hosted_package(), localize_external() (+52 more)
 
 ### Community 606 - "MarketplaceSearchMixin"
-Cohesion: 0.18
-Nodes (3): MarketplaceSearchMixin, pull(), _iso_text()
+Cohesion: 0.12
+Nodes (7): MarketplaceSearchMixin, game_content_matches(), game_matches(), popular_accepts(), problem_matches(), pull(), normalize_search_text()
 
 ### Community 607 - "test_retention_preview_orphans.py"
-Cohesion: 0.10
-Nodes (16): build_recording(), expected_reads_after_fix(), harness(), _put(), record(), seed_cutoff_boundary(), seed_empty_answer_doc(), seed_missing_mixed() (+8 more)
+Cohesion: 0.06
+Nodes (23): build_recording(), expected_reads_after_fix(), harness(), load_fixture(), NormalWorldsUnchangedTests, PreviewMissingAnswerIdTests, PreviewOrphanVersionTests, _put() (+15 more)
 
 ### Community 608 - "cloud-wellbeing-ui.js"
-Cohesion: 0.05
-Nodes (52): badge(), checkOf(), classSelector(), fieldIn(), initialClassId(), note(), renderGrants(), renderGuardian() (+44 more)
+Cohesion: 0.10
+Nodes (33): api(), button(), dom(), notice(), refresh(), render(), badge(), checkOf() (+25 more)
 
 ### Community 609 - "renderNav"
 Cohesion: 0.08
-Nodes (25): scroller(), renderNav(), 1. 마크업: 펼침면마다 왼쪽 면·오른쪽 면, 1. 장 넘김 (PC, 동작 줄이기 아닐 때), 2. PC 배치(≥960px), 2. 표지 (PC, 동작 줄이기 아닐 때, 탭 한 번에 한 번), 3. 넘기는 방법 (PC), 3. 시험 (+17 more)
+Nodes (25): scroller(), loadHome(), 1. 마크업: 펼침면마다 왼쪽 면·오른쪽 면, 1. 장 넘김 (PC, 동작 줄이기 아닐 때), 2. PC 배치(≥960px), 2. 표지 (PC, 동작 줄이기 아닐 때, 탭 한 번에 한 번), 3. 넘기는 방법 (PC), 3. 시험 (+17 more)
 
-### Community 610 - "Xe"
-Cohesion: 0.09
-Nodes (35): confirmCancel, confirmDialog, confirmField, confirmInput, confirmMessage, confirmOk, confirmTitle, createMarketConfirm() (+27 more)
+### Community 610 - "market-confirm.js"
+Cohesion: 0.19
+Nodes (13): confirmCancel, confirmDialog, confirmField, confirmInput, confirmMessage, confirmOk, confirmTitle, createMarketConfirm() (+5 more)
 
 ### Community 611 - "mix_popular"
 Cohesion: 0.18
 Nodes (9): mix_popular(), 건드리지 말 것, 목표, 완료 조건, 작업 카드 MKPOP — 마켓플레이스 인기 자료 서버: 사용 기록, 자동 순위, 운영자 추천, 섞기, 테스트, 확인 방법 (작성자), entries() (+1 more)
 
-### Community 612 - "test_game_routes_golden.py"
-Cohesion: 0.05
-Nodes (33): dispatch_game_route(), game_content_headers(), _game_get_routes(), _game_post_routes(), ServerGameCloudClient, dispatch_server_game_route(), 배경 (운영에서 확인한 사실), _build_service() (+25 more)
+### Community 612 - "golden_game_routes.py"
+Cohesion: 0.03
+Nodes (45): _assignments(), _groups(), _history(), _int(), _layout(), _now(), _parse_seat_key(), _seat_key() (+37 more)
 
 ### Community 613 - "생각쑥쑥 기능 보존형 구조 안정화 설계"
 Cohesion: 0.10
 Nodes (21): 10. 이번 실행한 검증, 11. 설계 참고와 적용 판단, 12.1 새로 확인한 근거, 12.2 제안별 채택 판단, 12.3 병합·릴리스 방안의 구체화, 12. 공유 채팅 비교와 추가 반영, 13. Codex 서브에이전트 실행 기록, 1. 결정 요약 (+13 more)
 
-### Community 615 - "B12 교사 제어 좌석 배치·모둠 구현 기록 (2026-10-27)"
-Cohesion: 0.17
-Nodes (12): API와 권한, B12 교사 제어 좌석 배치·모둠 구현 기록 (2026-10-27), 검증, 데이터 모델, 동시성·복원, 목적과 경계, 백업·보존·감사, 불변식 (+4 more)
+### Community 614 - "EssayStage4Mixin"
+Cohesion: 0.04
+Nodes (3): EssayStage4Mixin, _is_before_retention_cutoff(), stage4_canonical_json()
+
+### Community 615 - "Oo"
+Cohesion: 0.12
+Nodes (24): ai(), As(), Bf(), ca(), co(), cr(), Df(), di() (+16 more)
 
 ### Community 616 - "랜드마크 64개 구현 계획"
 Cohesion: 0.14
@@ -4450,8 +4452,8 @@ Cohesion: 0.10
 Nodes (22): drawStudent(), drawTeacher(), help(), loadStudentLinks(), navigateExternalWindow(), reserveExternalWindow(), warning(), 1. 메뉴 (+14 more)
 
 ### Community 619 - "2. 서버 (`cloud/class_showcase.py` 중심)"
-Cohesion: 0.08
-Nodes (25): 1-1. `classShowcaseItems` 문서에 더하는 필드, 1-2. 새 컬렉션 `classShowcaseMedia` (교사가 올린 파일), 1-3. 새 컬렉션 `classShowcaseUploadSessions` (조각 업로드 세션, 운영용), 1-4. 종류·형식·크기, 1-5. 답안 미디어 참조 규칙 (source: "answer"), 1. 데이터 모양, 3-1. 공통 모달, 3-2. 미디어 표시 `renderMediaGallery(container, ctx, media)` (+17 more)
+Cohesion: 0.06
+Nodes (31): 1-1. `classShowcaseItems` 문서에 더하는 필드, 1-2. 새 컬렉션 `classShowcaseMedia` (교사가 올린 파일), 1-3. 새 컬렉션 `classShowcaseUploadSessions` (조각 업로드 세션, 운영용), 1-4. 종류·형식·크기, 1-5. 답안 미디어 참조 규칙 (source: "answer"), 1. 데이터 모양, 2-10. 내려주기 (바이너리 GET) `/api/essay/showcase-media`, 2-11. PPTX 슬라이드 (READ 액션) `showcase-media-slides` (+23 more)
 
 ### Community 621 - "make_zip"
 Cohesion: 0.11
@@ -4493,9 +4495,9 @@ Nodes (13): dependencies, express@^4.21.2, qrcode@^1.5.4, socket.io@^4.8.1, desc
 Cohesion: 0.24
 Nodes (11): addOptionInput(), escapeHtml(), loadBackupStatus(), loadRetentionPolicy(), loadServerInfo(), renderJoinCode(), renderResults(), renderRetentionPolicyView() (+3 more)
 
-### Community 633 - "STAB-W0B-GRAPH-20261109 보고서"
-Cohesion: 0.07
-Nodes (22): STAB-W0B-CURRICULUM-20261109 보고서, W0C 후속: 교사 기능 검사 환경, 검증 및 범위, 원인 및 변경, STAB-W0B-FIXTURE-20261109 결과, 근거와 한계, 변경, 수행 검증 (+14 more)
+### Community 633 - "server.cjs"
+Cohesion: 0.09
+Nodes (18): crypto, escape(), fs, http, https, MIME, os, path (+10 more)
 
 ### Community 634 - "renderTeacher"
 Cohesion: 0.24
@@ -4505,17 +4507,13 @@ Nodes (14): note(), renderStudent(), loadSession(), onSend(), onSubmitReflection
 Cohesion: 0.10
 Nodes (22): compareVersion(), node(), parseCatalog(), release(), render(), start(), assert, release() (+14 more)
 
-### Community 636 - "ps"
-Cohesion: 0.27
-Nodes (16): ps(), B(), F(), G(), H(), I(), J(), K() (+8 more)
+### Community 636 - "ws"
+Cohesion: 0.05
+Nodes (39): bi(), bs, ei, Ei(), Et, fi(), gi(), gn() (+31 more)
 
 ### Community 637 - "class-game-signal.js"
 Cohesion: 0.34
 Nodes (13): apply(), bar(), closeFrame(), declaredStudent(), node(), openGame(), poll(), root() (+5 more)
-
-### Community 638 - "offline-app/README.md"
-Cohesion: 0.11
-Nodes (16): 두 저장소와 공통 코드, 사용자 답변에 따른 현행 설계 결정, 아직 필요한 값, 후속 작업 요청, 검사, 설치판 기기 등록 API 구현 — 2026-11-03, 연결한 경로, 운영 활성화 전 필요한 설정 (+8 more)
 
 ### Community 639 - "users"
 Cohesion: 0.13
@@ -4537,13 +4535,17 @@ Nodes (22): assets, completedPhaseCounts, 1, 2, 3, 4, count, plannedCandidates (
 Cohesion: 0.15
 Nodes (12): assetCount, assets, collection, frontAxis, metersPerGameUnit, overviews, staticOnly, totalGLBBytes (+4 more)
 
+### Community 644 - "test_release.py"
+Cohesion: 0.17
+Nodes (9): build(), eligible(), git(), school_doc(), validate_release_identity(), gh(), main(), release_metadata() (+1 more)
+
 ### Community 645 - "EssayCurriculumMixin"
-Cohesion: 0.07
-Nodes (20): release_is_active(), 1. Result, 2.1 Import contract, 2.2 Governance metadata, 2.3 Existing use, 2. What exists today, 3. Why this is blocked, 4. Decisions needed (+12 more)
+Cohesion: 0.17
+Nodes (4): release_is_active(), 8.2 `official_approved` is untrusted and normalized, canonical(), EssayCurriculumMixin
 
 ### Community 647 - "EduWorld 3D: 도시형 월드·도로·교량·교사 체험 및 공유 시연 구현 보고서 (최종 보완 완료)"
-Cohesion: 0.14
-Nodes (13): 1. 개요 및 최근 추가 보완 내역, 1) 격자 및 평행 도로 고도 계산 통일 (`src/map-editor.js`), 1) 구문 검증 (Syntax Check), 2) `MapEditor.render()` 성공 경로 오류 초기화 (`src/map-editor.js`), 2. 세부 구현 및 수정 내역, 2) 핵심 독립 회귀 테스트 (`tests/city_world.test.cjs`), 3) 독립 회귀 테스트 개편 (`tests/city_world.test.cjs`), 3) 프로토타입 전체 Node.js 테스트 스위트 (+5 more)
+Cohesion: 0.15
+Nodes (12): 1. 개요 및 최근 추가 보완 내역, 1) 격자 및 평행 도로 고도 계산 통일 (`src/map-editor.js`), 1) 구문 검증 (Syntax Check), 2) `MapEditor.render()` 성공 경로 오류 초기화 (`src/map-editor.js`), 2. 세부 구현 및 수정 내역, 2) 핵심 독립 회귀 테스트 (`tests/city_world.test.cjs`), 3) 독립 회귀 테스트 개편 (`tests/city_world.test.cjs`), 3) 프로토타입 전체 Node.js 테스트 스위트 (+4 more)
 
 ### Community 649 - "EduWorld assets / first-load performance (phase 2)"
 Cohesion: 0.15
@@ -4555,15 +4557,19 @@ Nodes (12): Add-BucketBinding(), Add-ProjectBinding(), Add-RepositoryBinding(), 
 
 ### Community 651 - "Oo"
 Cohesion: 0.11
-Nodes (26): ai(), ca(), cr(), Ff(), g0(), Hn(), i0(), il() (+18 more)
+Nodes (27): ai(), Bs(), ca(), co(), cr(), Ds(), Ff(), ha() (+19 more)
 
 ### Community 652 - "build_broadleaves.py"
 Cohesion: 0.18
 Nodes (13): catalog(), build(), create(), decoration(), flower(), flowering(), fruit(), leaf() (+5 more)
 
 ### Community 656 - "Element"
-Cohesion: 0.04
-Nodes (29): assert, Element, fs, harness(), path, root, settle(), tick() (+21 more)
+Cohesion: 0.07
+Nodes (11): 1. 방 상태 API: `GET /api/games/{id}/room-status?class_id=`, 3. 학생 실행 셸 페이지(새로 만듦): `cloud/site/game-play.html` + `cloud/site/game-play.js`, 4. 퀴즈 학생 화면, GAME-STOP — 관제실 '방 닫기'를 이미 게임 중인 학생에게도 반영, 구현 결정, 범위 밖, 완료 조건, 지금 상태 (확인함) (+3 more)
+
+### Community 657 - "VoteRuntime"
+Cohesion: 0.18
+Nodes (6): 1. 결론, 2. 근거, 3. 제안, TSB-TESTENV-20261207 Python 시험 실패 원인 교차 확인, setUpModule(), VoteRuntime
 
 ### Community 658 - "B05 학교 관리자 학습 대시보드 구현 기록"
 Cohesion: 0.12
@@ -4589,25 +4595,25 @@ Nodes (37): additionalProperties, maxLength, minLength, type, type, x-maxJsonByt
 Cohesion: 0.09
 Nodes (6): ad, fu, gu, id, rd, td
 
-### Community 664 - "10. 게임 관제실: 처음은 Corridor, 전체 메뉴는 Collage"
-Cohesion: 0.05
-Nodes (39): collage(), collageItems(), gameCover(), gameMode(), hallGames(), hallTotal(), snapshot(), 1. 파일 (+31 more)
+### Community 664 - "구현 결정"
+Cohesion: 0.12
+Nodes (16): 1. 파일, 2. 게임 그림, 3. 복도 장면, 4. HTML 층, 5. 대체 목록 화면 (3D 끔·움직임 줄이기·고대비), 6. 주소와 시작, 7. 색·대비, 건드리지 말 것 (+8 more)
 
 ### Community 665 - "ref_node_path"
 Cohesion: 0.03
-Nodes (130): 10. 알려진 한계, 1. 구성, 2. 요청 흐름, 3. 저장소 계약, 4. 인증 계약, 5. 권한 판정, 6. 도메인 규칙, 7. HTTP·보안 (+122 more)
+Nodes (132): 10. 알려진 한계, 1. 구성, 2. 요청 흐름, 3. 저장소 계약, 4. 인증 계약, 5. 권한 판정, 6. 도메인 규칙, 7. HTTP·보안 (+124 more)
 
 ### Community 666 - "Hh"
-Cohesion: 0.04
-Nodes (12): eu, gh, $h(), Hh, iu, jh, lu, nu (+4 more)
+Cohesion: 0.03
+Nodes (13): eu, gh, $h(), Hh, iu, jh, Jh, lu (+5 more)
 
 ### Community 667 - "cloud/package.json"
 Cohesion: 0.18
 Nodes (11): devDependencies, firebase-tools@15.19.1, engines, node, name, private, scripts, emulators (+3 more)
 
 ### Community 668 - "call"
-Cohesion: 0.15
-Nodes (31): actionButton(), buyTestItem(), call(), collectionControl(), collectionMessage(), decorateDetail(), download(), downloadMaterialFile() (+23 more)
+Cohesion: 0.12
+Nodes (39): actionButton(), buyTestItem(), call(), collectionControl(), collectionMessage(), decorateDetail(), download(), downloadMaterialFile() (+31 more)
 
 ### Community 669 - "openQuestEditor"
 Cohesion: 0.16
@@ -4618,8 +4624,8 @@ Cohesion: 0.12
 Nodes (15): 1. 정리 대상을 적어 두고 나중에 지운다, 2. 지우는 조건 (하나라도 어긋나면 지우지 않는다), 3. 언제 정리가 도나, 4. 서비스를 만들 때 쓰는 값, 5. 마켓 설치 진행 표시, GAME-V4b — 마켓 설치 진행 표시와 옛 게임 서비스 정리, 건드리지 말 것, 고칠 파일 (+7 more)
 
 ### Community 671 - "EduWorld 지도·에셋·수업 운영 로드맵"
-Cohesion: 0.05
-Nodes (33): 1단계 완료: 교사 자유 도로 편집 MVP, 2단계 구현 기반 완료: 실제 에셋 등록·블록아웃·GLB 배포, 4단계 완료: 해저·동굴 시각화 심화, 5단계 완료: 학급 운영과 회차 복구, 6단계 완료: 기기 성능 자동 계측과 조작 보조, 7단계 완료: 다교과 카트리지와 교육과정 공개 게이트, 8단계 구현 완료: Thinkgrow 통합과 출시 준비, EduWorld 지도·에셋·수업 운영 로드맵 (+25 more)
+Cohesion: 0.04
+Nodes (41): 650유형 × 2 후속 추가 · 2026-10-27, 게임 에셋 라이브러리 반영 보고, 게임에서 사용하는 방법, 동물 다리 자세 재수정 · 2026-10-27, 동물 얼굴 데포르메 적용 · 2026-10-27, 랜드마크2차23개 · 2026-10-27, 랜드마크3차23개 · 2026-10-27, 랜드마크 개별 출입구 보강 · 2026-10-28 (+33 more)
 
 ### Community 672 - "FakeDocument"
 Cohesion: 0.09
@@ -4631,15 +4637,11 @@ Nodes (11): 1. 구현 요약, 2. 데이터 경로와 보존, 3. 인증·권한·
 
 ### Community 674 - "BackupService"
 Cohesion: 0.02
-Nodes (37): record(), BackupMediaMixin, BackupPlanMixin, BackupRehearsalMixin, references_exist(), restore_object(), BackupRunEngineMixin, due_period() (+29 more)
-
-### Community 675 - "ExhibitionTests"
-Cohesion: 0.15
-Nodes (5): b64(), ExhibitionBase, ExhibitionRouteTests, ExhibitionTests, webp_bytes()
+Nodes (33): record(), BackupMediaMixin, BackupPlanMixin, BackupRehearsalMixin, references_exist(), restore_object(), BackupRunEngineMixin, claim() (+25 more)
 
 ### Community 676 - "server_game_assets.js"
-Cohesion: 0.12
-Nodes (20): approvedPacks(), clientScript(), crypto, gameAssetClient(), launchAssets(), own(), SCRIPT_UNSAFE, scriptJson() (+12 more)
+Cohesion: 0.11
+Nodes (22): approvedPacks(), clientScript(), crypto, gameAssetClient(), launchAssets(), own(), SCRIPT_UNSAFE, scriptJson() (+14 more)
 
 ### Community 677 - "오픈코드 전달용 프롬프트 — 전체 게임 실행 보완 1차"
 Cohesion: 0.17
@@ -4649,21 +4651,21 @@ Nodes (11): 1. 브라우저·에뮬레이터 검증 기반 안정화, 2. 콘텐�
 Cohesion: 0.13
 Nodes (28): blob_rel(), _build_into(), process(), build_parser(), check_base(), check_previous(), cmd_build(), cmd_plan() (+20 more)
 
-### Community 679 - "1. 새 서버 모듈 `cloud/guardian_school_life.py` (`GuardianSchoolLifeService`)"
-Cohesion: 0.15
-Nodes (12): 1-1. 보호자: 출결 보기 `GET /api/essay/guardian/attendance?link_id=&month=YYYY-MM`, 1-2. 보호자: 알림장·과제 보기 `GET /api/essay/guardian/class-notes?link_id=`, 1-4. 경로, 1. 새 서버 모듈 `cloud/guardian_school_life.py` (`GuardianSchoolLifeService`), 2. 보호자 화면 (`cloud/site/guardian.js`, `guardian.css`), 3. 교사 화면, 건드리지 말 것, 구현 결정 (+4 more)
+### Community 679 - "run_step"
+Cohesion: 0.12
+Nodes (12): _arg(), _Connection, _Cursor, run_step(), actor(), append_message(), authorize(), dispatcher() (+4 more)
 
 ### Community 681 - "document"
-Cohesion: 0.04
-Nodes (66): 1) 로컬 SQLite 보존 삭제 fail-closed 날짜 검증 도입, 1. 종합 판단 및 판정 요약, 2026-10-19 후속 정정 — 학급 연결 AI 초안 직접 삭제 차단, 2) 교사용 학급 미연결 AI 저작 초안 관리 UI 구현, 3) 결과 보고서(`docs/antigravity/feature-upgrade/results/04a-ai-authoring-result.md`) 정정, 3. 조건부 보류 지적사항 보완 상세, 4. 검증 결과 및 테스트 통과 현황, 5. 에뮬레이터 환경의 한계 및 미검증 사항 (+58 more)
+Cohesion: 0.03
+Nodes (78): 1) 로컬 SQLite 보존 삭제 fail-closed 날짜 검증 도입, 1. 종합 판단 및 판정 요약, 2026-10-19 후속 정정 — 학급 연결 AI 초안 직접 삭제 차단, 2) 교사용 학급 미연결 AI 저작 초안 관리 UI 구현, 3) 결과 보고서(`docs/antigravity/feature-upgrade/results/04a-ai-authoring-result.md`) 정정, 3. 조건부 보류 지적사항 보완 상세, 4. 검증 결과 및 테스트 통과 현황, 5. 에뮬레이터 환경의 한계 및 미검증 사항 (+70 more)
 
 ### Community 682 - "다섯 분야 추가 제작 후보 조사"
 Cohesion: 0.17
 Nodes (11): 과학·환경, 교통, 기존 유형으로 제외·경계 처리한 예시, 다섯 분야 추가 제작 후보 조사, 분야별 수량, 산업·제작, 의료·돌봄, 제작 단위 (+3 more)
 
 ### Community 683 - "build_world"
-Cohesion: 0.05
-Nodes (11): build_world(), Collection, ContentGrantTests, Doc, FakeBlob, FakeBucket, FakeDb, FakeIdentity (+3 more)
+Cohesion: 0.06
+Nodes (10): build_world(), Collection, ContentGrantTests, Doc, FakeBlob, FakeBucket, FakeDb, RoomLiveCacheTests (+2 more)
 
 ### Community 685 - "test_weather.py"
 Cohesion: 0.07
@@ -4671,7 +4673,7 @@ Nodes (19): base_times(), choose_preset(), default_service(), dispatch_weather_r
 
 ### Community 686 - "SchoolAdminDashboardService"
 Cohesion: 0.06
-Nodes (15): SchoolAdminDashboardService, create(), DashboardTests, FakeAuth, make_identity(), MockFirestore, MockTransaction, seed_answers() (+7 more)
+Nodes (17): SchoolAdminDashboardService, DashboardTests, FakeAuth, FakeTransactionalIdentity, decorator(), wrapper(), make_identity(), MockFirestore (+9 more)
 
 ### Community 687 - "test_student_boot_calls.js"
 Cohesion: 0.09
@@ -4680,10 +4682,6 @@ Nodes (12): assert, Element, FILES, fs, noUnhandled(), page(), path, reply() (+4
 ### Community 688 - "A04-MULTI-ACTIVITY-LESSON-FLOW-20261025 report"
 Cohesion: 0.09
 Nodes (21): 1. Result, 2.1 Local backend, 2.2 Local inquiry clone, 2.3 Local API, 2.4 Cloud backend, 2.5 Cloud inquiry clone, 2.6 Backup coverage, 2.7 Teacher UI (local and cloud) (+13 more)
-
-### Community 689 - "am"
-Cohesion: 0.07
-Nodes (3): am, Cd, Zp
 
 ### Community 690 - "로컬 → 온라인 직접 이관 v3"
 Cohesion: 0.14
@@ -4694,8 +4692,8 @@ Cohesion: 0.13
 Nodes (12): assert, button(), el(), fs, itemCardFn(), Node, offering, path (+4 more)
 
 ### Community 693 - "game_origin.py"
-Cohesion: 0.11
-Nodes (16): 3. `tests/test_game_sandbox_policy.py`, all_app_origins(), app_hosting(), _compact(), content_rewrites(), dump(), game_csp(), game_entry() (+8 more)
+Cohesion: 0.12
+Nodes (14): all_app_origins(), app_hosting(), _compact(), content_rewrites(), dump(), game_csp(), game_entry(), game_headers() (+6 more)
 
 ### Community 694 - "교사용_프로그램/qrcode.min.js"
 Cohesion: 0.21
@@ -4713,17 +4711,17 @@ Nodes (9): Base, BuildTests, make_assets(), PlanTests, PreviousTests, run(), sha
 Cohesion: 0.17
 Nodes (10): 1. 코드·증거 기준, 2. 잔여 계획서 R01~R10 처리 현황, 3. 실제 Chromium 시험의 통과 시나리오, 4. 성능 — 시험 #3, 5. 데이터·기존 기능 보존, 6. 인수·다음 경계, 결론, 생각쑥쑥 — P0 보완·35개 브라우저 세션 시험 결과 (+2 more)
 
-### Community 698 - "게임 에셋 라이브러리 반영 보고"
-Cohesion: 0.05
-Nodes (34): 650유형 × 2 후속 추가 · 2026-10-27, 게임 에셋 라이브러리 반영 보고, 게임에서 사용하는 방법, 동물 다리 자세 재수정 · 2026-10-27, 동물 얼굴 데포르메 적용 · 2026-10-27, 랜드마크2차23개 · 2026-10-27, 랜드마크3차23개 · 2026-10-27, 랜드마크 개별 출입구 보강 · 2026-10-28 (+26 more)
+### Community 698 - "EduWorld 3D 0.4.0 · 독립 학급 개발본"
+Cohesion: 0.13
+Nodes (15): 20×20의 의미와 지형 편집, EduWorld 3D 0.4.0 · 독립 학급 개발본, Thinkgrow 통합 상태, 가장 빠른 실행, 건물 출입 체험, 검증·출시 판단, 교과별 학습 행동, 라이선스 (+7 more)
 
 ### Community 699 - "생각쑥쑥 — Gemini 제안 보고서와 현행 기능의 차이 분석"
 Cohesion: 0.13
 Nodes (14): 10. 근거 파일, 1. 종합 판단, 2. 분석 범위와 판정 기준, 3. 문제 제작·배포 분야, 4. 함께 탐구실·협동학습 분야, 5. 학습 게임 분야, 6. 학급 경영·신규 확장 분야, 7. 개인정보·안정성 제안과의 차이 (+6 more)
 
 ### Community 701 - "thinkgrow-game-sdk.js"
-Cohesion: 0.08
-Nodes (36): 5-1. SDK 기능 목록 (v1), 5-2. 메시지 형식과 버전 호환, 5-3. 권한 선언, 5-4. 셸의 검증 규칙, 5-5. SDK 배포 위치, 5-6. 로컬 개발용 가짜 실행 화면, 5-7. SDK 테스트, 5-8. 기존 게임 바꾸기 (+28 more)
+Cohesion: 0.06
+Nodes (49): 5-1. SDK 기능 목록 (v1), 5-2. 메시지 형식과 버전 호환, 5-3. 권한 선언, 5-4. 셸의 검증 규칙, 5-5. SDK 배포 위치, 5-6. 로컬 개발용 가짜 실행 화면, 5-7. SDK 테스트, 5-8. 기존 게임 바꾸기 (+41 more)
 
 ### Community 703 - "3. 구현"
 Cohesion: 0.15
@@ -4733,9 +4731,9 @@ Nodes (13): 1. 결정, 2. 변경 전 상태, 3.1 파일, 3.2 저장 구조, 3.3 
 Cohesion: 0.26
 Nodes (19): Gl(), b(), D(), E(), f(), g(), I(), k() (+11 more)
 
-### Community 705 - "game_service_report.py"
-Cohesion: 0.14
-Nodes (8): GameReportMixin, game_entry(), _game_report_label(), _report_earlier(), _report_iso(), _report_later(), _report_sort_key(), Changed files
+### Community 705 - "landscape-wetland-expansion/source/build_flowers.py"
+Cohesion: 0.17
+Nodes (16): basis(), blossom(), build(), create(), grass_blade(), inflorescence(), leaf(), main() (+8 more)
 
 ### Community 706 - "RateLimitPrivacyTests"
 Cohesion: 0.09
@@ -4762,12 +4760,8 @@ Cohesion: 0.18
 Nodes (10): 2026-10-26 진행 확인, A06·A07 재검증 결과, A10 엣지 요청 제한 및 A06·A07 재검증 보고서, A10 엣지 제한, 권장 규칙, 권장 이행 방식, 담당자와 필요한 결정, 변경 및 제한 (+2 more)
 
 ### Community 715 - "_LogDocument"
-Cohesion: 0.12
-Nodes (4): _LogCollection, _LogQuery, _LogStream, RecordingFirestore
-
-### Community 716 - "build_furniture200.py"
-Cohesion: 0.13
-Nodes (8): create(), main(), model_for(), review(), catalog(), Furniture, review(), winding()
+Cohesion: 0.10
+Nodes (5): _LogCollection, _LogDocument, _LogQuery, _LogStream, RecordingFirestore
 
 ### Community 717 - "test_login_leaf_motion.js"
 Cohesion: 0.12
@@ -4791,19 +4785,19 @@ Nodes (10): Get-EmulatorOwners(), Get-FreePort(), Get-ProcessInfo(), Get-Recorde
 
 ### Community 723 - "e"
 Cohesion: 0.03
-Nodes (33): ap, Bc, bd(), bp, s(), r(), e, n() (+25 more)
+Nodes (24): ap, bd(), _d, e, n(), t(), ip, Ip (+16 more)
 
 ### Community 726 - ".copy"
-Cohesion: 0.08
-Nodes (3): Np, Op(), vp
+Cohesion: 0.03
+Nodes (7): jr, Ma(), Np, Op(), ra, rr, vp
 
 ### Community 727 - "Store"
 Cohesion: 0.04
-Nodes (57): 3단계 완료: 학생용 지형 과정 수업 및 서버 동기화, 1. 기준 호출 경로, 2. 소유 데이터와 판정 책임, 3. 확정된 schema 2 호환 계약, 4. 변경과 패키징 규칙, 5. 오픈소스 선행 조사와 채택 범위, 6. 단계 0 완료 근거, EduWorld 3D 단계 0 — 기준선과 데이터 계약 (+49 more)
+Nodes (63): 3단계 완료: 학생용 지형 과정 수업 및 서버 동기화, 1. 기준 호출 경로, 2. 소유 데이터와 판정 책임, 3. 확정된 schema 2 호환 계약, 4. 변경과 패키징 규칙, 5. 오픈소스 선행 조사와 채택 범위, 6. 단계 0 완료 근거, EduWorld 3D 단계 0 — 기준선과 데이터 계약 (+55 more)
 
 ### Community 728 - "assessment_data.py"
 Cohesion: 0.02
-Nodes (124): AIAuthoringService, reserve_job(), generate_synthetic_question(), _iso_now(), redact_pii(), _text(), student_problem(), normalize_authoring_item() (+116 more)
+Nodes (80): AIAuthoringService, reserve_job(), generate_synthetic_question(), _iso_now(), redact_pii(), _text(), normalize_authoring_item(), choice_options() (+72 more)
 
 ### Community 729 - "mount"
 Cohesion: 0.13
@@ -4817,9 +4811,13 @@ Nodes (10): api(), create(), load(), render(), send(), updateButton(), el(), isA
 Cohesion: 0.17
 Nodes (22): ct(), F(), Ig(), c(), et(), h(), ht(), Mt() (+14 more)
 
-### Community 733 - "LocalMigrationBridge"
-Cohesion: 0.29
-Nodes (3): LocalSnapshotTests, LocalMigrationBridge, NoRedirect
+### Community 732 - "test_cloud_game_console_browser.js"
+Cohesion: 0.11
+Nodes (15): assert, assets, builtins, calls, catalog, checks, {chromium}, errors (+7 more)
+
+### Community 733 - "Database"
+Cohesion: 0.11
+Nodes (6): Collection, Database, Ref, Snapshot, GradeReplayTests, ParentReplayTests
 
 ### Community 734 - "bulk_building_entry.test.cjs"
 Cohesion: 0.12
@@ -4862,8 +4860,8 @@ Cohesion: 0.20
 Nodes (9): Antigravity, 공통 보안·데이터 규칙, 서비스 인터페이스, 오픈코어, 온라인 전환 잔여 작업 — 병렬 구현 공통 계약, 저장소와 실행 위치, 최종 인계 형식, 테스트와 동시 실행 (+1 more)
 
 ### Community 744 - "MockFirestoreDB"
-Cohesion: 0.06
-Nodes (11): MockFirestoreCollection, MockFirestoreDB, MockFirestoreDoc, MockFirestoreRef, call_converter_route(), ConverterQueryTests, FakeHandler, FakeIdentity (+3 more)
+Cohesion: 0.09
+Nodes (8): MockFirestoreDB, call_converter_route(), ConverterQueryTests, FakeHandler, FakeIdentity, FakeService, Bucket, MaterialRangeTests
 
 ### Community 746 - "EduWorld 동물 유형 확장 목록"
 Cohesion: 0.20
@@ -4901,10 +4899,6 @@ Nodes (9): 1. 에뮬레이터 종료 대상 분리, 2. 교사 종료·학생 복
 Cohesion: 0.24
 Nodes (9): { chromium }, fs, noHorizontalScroll(), OUT, path, record(), results, scrollThroughPage() (+1 more)
 
-### Community 756 - "FakeBlob"
-Cohesion: 0.09
-Nodes (4): FakeBlob, FakeBucket, Blob, Reader
-
 ### Community 757 - "main"
 Cohesion: 0.17
 Nodes (3): main(), handle_game(), json_response()
@@ -4925,13 +4919,9 @@ Nodes (9): 2026-10-15 로컬 검증 결과, 3.0 첫 개발 묶음 W01~W06, 간�
 Cohesion: 0.44
 Nodes (9): api(), boot(), labelControl(), mountHelp(), node(), refresh(), render(), renderAnswer() (+1 more)
 
-### Community 762 - "ec"
-Cohesion: 0.15
-Nodes (23): _0(), Bl(), cu(), ec(), eu(), g(), gi(), hr() (+15 more)
-
-### Community 763 - "teacherSiteHero"
-Cohesion: 0.03
-Nodes (57): 1. '오늘' 순서 (`teacherSiteHero`), 3. 메뉴, 4. 앱 목록 페이지 (`cloud/site/apps.*`, `apps-catalog.js`), 구현 결정, 범위, 완료 조건, 카드 X3 — '오늘' 화면 순서·메뉴·앱 목록, 테스트 (+49 more)
+### Community 763 - "카드 MENU-M9 — 수업 열고 마치기를 '오늘' 화면으로, 진행 중인 탐구 활동 바로가기"
+Cohesion: 0.12
+Nodes (15): 1. 수업 구역 함수 `lessonRunSection(host)`, 2. '오늘' 화면의 카드 '수업 열고 마치기', 3. 메뉴와 화면 이름, 4. 진행 중인 탐구 활동 띠, 구현 결정, 목표, 범위, 완료 조건 (+7 more)
 
 ### Community 764 - "로컬 Firebase 에뮬레이터 안전 사용 안내 (Windows, demo 전용)"
 Cohesion: 0.22
@@ -5002,20 +4992,20 @@ Cohesion: 0.22
 Nodes (8): 1. Scope delivered, 2. Backend, 3. UI, 4. Verification, 5. Limits / unverified, A10-PUBLIC-SAFETY-20261025 — implementation report, Cloud (Firestore), Local (SQLite)
 
 ### Community 781 - "alley8/server.js"
-Cohesion: 0.13
-Nodes (18): broadcastStudents(), broadcastTeacher(), computeStats(), crypto, departed, fs, generateRoomCode(), getLocalIP() (+10 more)
+Cohesion: 0.06
+Nodes (30): broadcastStudents(), broadcastTeacher(), computeStats(), createServer(), crypto, departed, fs, generateRoomCode() (+22 more)
 
 ### Community 782 - "core.js"
 Cohesion: 0.13
 Nodes (16): command(), crypto, location(), need(), recover(), reset(), activeGoal(), canMove() (+8 more)
 
-### Community 784 - "test_retention_preview_matches_deletion_local.py"
-Cohesion: 0.10
-Nodes (18): _answer(), _base(), _distinct_counts(), _grading(), _media(), _single_gone(), _grade(), PreviewMatchesDeletionTests (+10 more)
+### Community 784 - "roundtrip"
+Cohesion: 0.11
+Nodes (9): _legacy_transcripts(), _grade(), PreviewMatchesDeletionTests, remove_missing_rows(), roundtrip(), world_answer_kept(), world_answers_mixed(), world_legacy_transcripts() (+1 more)
 
 ### Community 785 - "b22-transition-support/tests/auth.test.js"
-Cohesion: 0.08
-Nodes (17): 4.1 인증 계약 ([`AuthProviderInterface`](file:///C:/Users/oswtv/Documents/Codex/thinkgrow-platform-integration/apps/b22-transition-support/src/auth/auth-interface.js)), 4.2 저장소 계약 ([`StorageAdapterInterface`](file:///C:/Users/oswtv/Documents/Codex/thinkgrow-platform-integration/apps/b22-transition-support/src/storage/storage-interface.js)), 4. 인증 및 저장소 인터페이스 계약, AuthProviderInterface, crypto, FutureOIDCAuthProvider, MockDevelopmentAuthProvider, UnconfiguredAuthProvider (+9 more)
+Cohesion: 0.09
+Nodes (14): 4.1 인증 계약 ([`AuthProviderInterface`](file:///C:/Users/oswtv/Documents/Codex/thinkgrow-platform-integration/apps/b22-transition-support/src/auth/auth-interface.js)), 4.2 저장소 계약 ([`StorageAdapterInterface`](file:///C:/Users/oswtv/Documents/Codex/thinkgrow-platform-integration/apps/b22-transition-support/src/storage/storage-interface.js)), 4. 인증 및 저장소 인터페이스 계약, AuthProviderInterface, crypto, FutureOIDCAuthProvider, MockDevelopmentAuthProvider, UnconfiguredAuthProvider (+6 more)
 
 ### Community 786 - "『단어와 사물의 서랍장』 엔트리(Entry) 블록 코딩 프로토타입 구현 가이드"
 Cohesion: 0.22
@@ -5043,7 +5033,7 @@ Nodes (59): create(), applyReveal(), applyT(), barHeight(), buildIndex(), buildS
 
 ### Community 792 - "Kn"
 Cohesion: 0.04
-Nodes (10): Kn, Ma(), oh, qs, ra, ti, vh, ya() (+2 more)
+Nodes (9): Kn, Ma(), oh, qs, ra, ti, vh, ya() (+1 more)
 
 ### Community 793 - "교사 화면 디자인 점검 (2026-12-07)"
 Cohesion: 0.09
@@ -5058,16 +5048,16 @@ Cohesion: 0.06
 Nodes (19): 들판 나무 3D 시험판 (로그인 전환 1단계), 띄우는 법, 알려진 한계 (다음 단계에서 다룰 것), 오픈소스 비교와 선택 (AGENTS.md 조사 규칙), 파일, assert, clearInterval(), fs (+11 more)
 
 ### Community 797 - "test_essay_browser.js"
-Cohesion: 0.05
-Nodes (16): 4) 배포 허용 목록·시험 계층, aiModalHarness(), assert, ASSIGN_PROBLEMS, assignDeployHarness(), Element, fs, harness() (+8 more)
+Cohesion: 0.07
+Nodes (13): aiModalHarness(), assert, ASSIGN_PROBLEMS, assignDeployHarness(), fs, harness(), navigationHarness(), path (+5 more)
 
 ### Community 798 - "test_z5_seating_drag.js"
 Cohesion: 0.08
 Nodes (14): assert, boot(), clone(), Element, fs, makeState(), path, root (+6 more)
 
-### Community 799 - "8. 마켓플레이스 첫 페이지를 인기 자료 소개 페이지로"
-Cohesion: 0.10
-Nodes (20): 8-2. 본 메뉴(모든 자료 찾기)도 인기 자료 페이지와 비슷한 디자인으로, 8-3. 인기 자료 장면 → 본 메뉴로 넘어가는 애니메이션, 8. 마켓플레이스 첫 페이지를 인기 자료 소개 페이지로, Opus 추천: 2번 '포스터 모아 쥐기 + 일어서기', Refero에서 찾은 것 (2026-11-22, Refero MCP로 화면 검색), 고칠 방향 (초안), 고칠 방향 (초안), 넘어가는 때 (+12 more)
+### Community 799 - "extract_pptx_slides"
+Cohesion: 0.16
+Nodes (6): extract_pptx_slides(), _extract_slide_images(), _extract_slide_text(), _order_slide_filenames(), _read_slide_rels_and_notes(), InquiryPptxExtractionTests
 
 ### Community 800 - "facility-expansion-20261027/manifest.json"
 Cohesion: 0.25
@@ -5097,21 +5087,25 @@ Nodes (7): 1. 변경 검토, 2. 수동 조작 확인, 3. 교육과정 검수, 4.
 Cohesion: 0.25
 Nodes (7): A05 — 검수된 공식 교육과정 데이터, Blocking decisions, Goal, Out of scope / prohibited, Required behaviour (not yet satisfiable), Verification for this blocked record, What is already implemented
 
-### Community 807 - "validate_collection.cjs"
-Cohesion: 0.10
-Nodes (18): A, allSpecs, assert, byPath, crypto, fs, game, geometryHashes (+10 more)
+### Community 807 - "리퀴드 글라스(물유리) 화면 개선 조사 보고서"
+Cohesion: 0.11
+Nodes (17): 0. 먼저 알아 둘 말 (쉬운 풀이), 1-1. Glisse (glisse.kelvinzhang.com, github.com/0kzh/glisse), 1-2. Liquid Glass UI (liquidglass.onemorethink.dev, github.com/bilalgursen/liquid-glass), 1-3. MetalForge 효과 3종 (metalforge.xyz/fogglass, /beatglass, /rainglass), 1-4. 한눈에 비교, 1. 참고 사이트별 정리, 2-1. 어디에, 어떻게 만들어져 있나, 2-2. 참고 사이트와 비교한 약점 (구체적으로) (+9 more)
 
 ### Community 808 - "A17-COEDITOR-MATERIALS-20261025 — implementation report"
 Cohesion: 0.25
 Nodes (7): 1. Scope delivered, 2. Local backend, 3. Cloud backend, 4. UI, 5. Verification, 6. Limits / unverified, A17-COEDITOR-MATERIALS-20261025 — implementation report
 
 ### Community 809 - "golden_backup_restore_missing.py"
-Cohesion: 0.05
-Nodes (46): apply_mutation(), _build(), build_world(), bytes_tag(), canonical(), case_calls(), CASES(), _compact() (+38 more)
+Cohesion: 0.03
+Nodes (60): build_fragment(), build_manifest(), canonical_bytes(), canonical_json(), decode_value(), encode_document(), encode_value(), fragment_object_path() (+52 more)
+
+### Community 810 - "EssaySetupTests"
+Cohesion: 0.21
+Nodes (3): EssaySetupTests, defaults(), EssaySetupMixin
 
 ### Community 811 - "SecretStore"
-Cohesion: 0.09
-Nodes (6): 2) 로컬 (SQLite) 계층, PersonalAIAccountTests, EssayAIAuthoringMixin, generate_synthetic_question_local(), EssayAIMixin, SecretStore
+Cohesion: 0.08
+Nodes (9): 2) 로컬 (SQLite) 계층, 3. 변경 및 신규 소스 파일 목록, 3) 프론트엔드 (UI) 계층, 4) 테스트 계층, PersonalAIAccountTests, EssayAIAuthoringMixin, generate_synthetic_question_local(), EssayAIMixin (+1 more)
 
 ### Community 812 - "시설 제작 결과"
 Cohesion: 0.25
@@ -5166,8 +5160,8 @@ Cohesion: 0.06
 Nodes (30): additionalProperties, pattern, type, pattern, type, maxLength, type, additionalProperties (+22 more)
 
 ### Community 825 - "golden_game_share_install.py"
-Cohesion: 0.06
-Nodes (32): CASES(), add(), install_call(), InstallWorld, local_id(), record(), run_install_case(), share() (+24 more)
+Cohesion: 0.05
+Nodes (47): _shared_game_id(), entitlement_id(), CASES(), add(), install_call(), InstallWorld, local_id(), record() (+39 more)
 
 ### Community 826 - "교사용_프로그램/game-content.js"
 Cohesion: 0.39
@@ -5197,10 +5191,6 @@ Nodes (29): 1.1 역할, 1.2 학교 소속, 1.3 학급, 1.4 보호자 연결, 1.5
 Cohesion: 0.15
 Nodes (13): assert, CONVERTED, createElement(), dialogParts(), dialogScript, fakeElement(), fieldNode(), fs (+5 more)
 
-### Community 835 - "StorageAdapterInterface"
-Cohesion: 0.06
-Nodes (5): activities, commonGuide, crypto, { Firestore }, StorageAdapterInterface
-
 ### Community 836 - "marketplace-cover.js"
 Cohesion: 0.13
 Nodes (25): blobToBase64(), canvasBlob(), clamp(), clear(), cropRect(), encodeCover(), ensureAssets(), extractTokens() (+17 more)
@@ -5214,8 +5204,8 @@ Cohesion: 0.12
 Nodes (15): Z1 화면 정리 묶음 (S), Z2 학급 관리 (M), Z3 관찰 기록 입력 (S~M), Z4 학생 현황 카드와 그래프 (M), Z5 자리 배치 끌어 놓기 (M), Z6 공동 교사 관리 (D2에 따라 S~L), Z7 보호자 쪽 (D3에 따라 M~L), Z8 학생 아이디 (D1에 따라) (+7 more)
 
 ### Community 839 - "xh"
-Cohesion: 0.15
-Nodes (22): cn(), ed(), Ee(), eh(), Ha(), e(), hc(), he() (+14 more)
+Cohesion: 0.09
+Nodes (33): Ai(), cd(), cn(), ed(), Ee(), eh(), Fi(), Ha() (+25 more)
 
 ### Community 840 - "notifications.js"
 Cohesion: 0.46
@@ -5242,8 +5232,8 @@ Cohesion: 0.29
 Nodes (6): 검증 도구 보완, 로컬 확인 결과, 최종 결과 (한국 시각 2026-10-22 19:06), 최초 시도와 보존한 중간 상태, 학교 승인 가입 최종 배포 · 2026-10-22, 활성화 연결 보완
 
 ### Community 848 - "golden_backup_rehearse_restore.py"
-Cohesion: 0.04
-Nodes (48): patch_backup_now(), _add_duplicate(), apply_setup(), _build_world(), call_position(), CASES(), decode(), _diff() (+40 more)
+Cohesion: 0.15
+Nodes (14): _build_world(), CASES(), _diff(), digest_of_json(), FrozenDatetime, _in_namespace(), LATER_CASES(), _leftovers() (+6 more)
 
 ### Community 849 - "상업·생활 / 문화·여가 / 교통 650유형 × 2"
 Cohesion: 0.29
@@ -5305,9 +5295,9 @@ Nodes (6): 1. 개요 및 건물 선택 이유, 2. 치수, 축 및 피벗 사양,
 Cohesion: 0.29
 Nodes (6): 0.4.0 지형 확장 검증, 1·2단계: 교사 자유 도로 편집 및 에셋 등록 구조 검증 (`tests/roads_and_assets.test.cjs`), 650개 세부 후보 × 2 모델 (2026-10-27), 건물 출입 1차 구현 (2026-10-26 사용자 승인), 독립 학급 개발본 검증, 지형 카탈로그·프리셋·편집 도구·레이어·과정 검증 (`tests/terrain.test.cjs`)
 
-### Community 864 - "MockHttpHandler"
-Cohesion: 0.06
-Nodes (9): _call(), _Headers, _RawBody, RecordingGameService, method(), RecordingHandler, method(), _WFile (+1 more)
+### Community 864 - "walk.test.cjs"
+Cohesion: 0.12
+Nodes (16): A, assert, {Classroom}, climb(), crypto, fs, game, go() (+8 more)
 
 ### Community 865 - "A03 — 교사·학생 주간 달력 (저장된 일정만)"
 Cohesion: 0.29
@@ -5346,8 +5336,8 @@ Cohesion: 0.07
 Nodes (28): additionalProperties, pattern, type, additionalProperties, properties, required, type, properties (+20 more)
 
 ### Community 874 - "SyntheticBase"
-Cohesion: 0.12
-Nodes (4): FakePortalMaterials, FakeTranslationAI, GuardianLinkAuthorizationTests, SyntheticBase
+Cohesion: 0.15
+Nodes (4): FakeGuardianPortal, FakePortalMaterials, GuardianLinkAuthorizationTests, SyntheticBase
 
 ### Community 876 - "미보유 시설 유형 조사 결과"
 Cohesion: 0.29
@@ -5386,8 +5376,8 @@ Cohesion: 0.29
 Nodes (6): UI-PLT-15 설치판 기기 등록 화면에 실제 거절 이유 보이기, 건드리지 말 것, 구현 결정, 목표, 완료 확인, 테스트
 
 ### Community 886 - "marketplace-poster.js"
-Cohesion: 0.16
-Nodes (20): charCount(), content(), currentTheme(), draw(), drawCorridor(), fontsReady(), hallKindOf(), hashString() (+12 more)
+Cohesion: 0.09
+Nodes (32): charCount(), content(), currentTheme(), draw(), drawCorridor(), fontsReady(), hallKindOf(), hashString() (+24 more)
 
 ### Community 887 - "building_entry_browser.cjs"
 Cohesion: 0.16
@@ -5453,9 +5443,9 @@ Nodes (6): 교육과정 자료와 이중 기준 — 3.0-alpha.2, 문제 출제, 
 Cohesion: 0.14
 Nodes (5): AES128Cipher, AES256Cipher, AESBaseCipher, isArrayEqual(), PDFBase
 
-### Community 904 - "golden_student_support.py"
-Cohesion: 0.17
-Nodes (15): CASES(), hid(), mine(), queue(), R(), reflection(), req(), status() (+7 more)
+### Community 904 - "migrate_game_products.py"
+Cohesion: 0.19
+Nodes (11): _confirm_real_project(), _count_legacy_shares(), main(), _migrate_modules(), _migrate_submissions(), _require_explicit_target(), revert(), run() (+3 more)
 
 ### Community 905 - "🍩 스마트 도넛 카운티 (Smart Donut County)"
 Cohesion: 0.29
@@ -5478,12 +5468,20 @@ Cohesion: 0.33
 Nodes (3): DIAGNOSTIC_SUBJECTS, loadRows(), loadSessions()
 
 ### Community 910 - "GAME-TP — T단계 준비: SDK manifest 받기, 업로드 게임을 게임 사이트에서 강한 CSP로"
-Cohesion: 0.11
-Nodes (14): inline_script_findings(), 1. manifest 맞추기 (`cloud/game_service.py`), 2. 인라인 스크립트 거부 (`cloud/game_package.py` + 제출·설치 경로), 3. 콘텐츠 응답 헤더 (`cloud/game_routes.py`), 4. 게임 사이트 rewrite (`scripts/game_origin.py`, `firebase.production.json`), 5. 실행 셸 (`cloud/site/game-play.js`), GAME-TP — T단계 준비: SDK manifest 받기, 업로드 게임을 게임 사이트에서 강한 CSP로, 구현 결정 (+6 more)
+Cohesion: 0.17
+Nodes (11): 1. manifest 맞추기 (`cloud/game_service.py`), 2. 인라인 스크립트 거부 (`cloud/game_package.py` + 제출·설치 경로), 3. 콘텐츠 응답 헤더 (`cloud/game_routes.py`), 4. 게임 사이트 rewrite (`scripts/game_origin.py`, `firebase.production.json`), 5. 실행 셸 (`cloud/site/game-play.js`), GAME-TP — T단계 준비: SDK manifest 받기, 업로드 게임을 게임 사이트에서 강한 CSP로, 구현 결정, 목표 (+3 more)
+
+### Community 911 - ".constructor"
+Cohesion: 0.03
+Nodes (31): jt(), ai, bi, M(), At(), Bt(), Gt(), Ht() (+23 more)
 
 ### Community 912 - "log"
-Cohesion: 0.14
-Nodes (9): build_runtime(), client_context(), note_student(), proto(), public_origin(), ticket(), upstream_protocol(), FakeProc (+1 more)
+Cohesion: 0.13
+Nodes (14): build_runtime(), client_context(), note_student(), proto(), public_origin(), ticket(), upstream_protocol(), FakeProc (+6 more)
+
+### Community 913 - "InternalRouteTests"
+Cohesion: 0.15
+Nodes (4): Bucket, DB, InternalRouteTests, Tx
 
 ### Community 914 - "Bundled game browser verification — phase 2"
 Cohesion: 0.33
@@ -5534,8 +5532,8 @@ Cohesion: 0.33
 Nodes (5): EduWorld 추가 64유형 · 192개 GLB 제작 결과, 검토, 분류별 수량, 비교 시트, 유형별 목록
 
 ### Community 926 - "load_config"
-Cohesion: 0.13
-Nodes (4): 지금 상태 (코드로 확인함), app_config_module(), game_site_ready(), GameOriginBuildTests
+Cohesion: 0.12
+Nodes (5): 지금 상태 (코드로 확인함), app_config_module(), game_site_ready(), load_config(), GameOriginBuildTests
 
 ### Community 927 - "test_meadow_landing_path.js"
 Cohesion: 0.11
@@ -5589,9 +5587,9 @@ Nodes (5): Completion checks, Follow-up authorization (2026-10-24), Scope, TASK:
 Cohesion: 0.16
 Nodes (14): _engine_state(), _put(), seed_distinct(), seed_full(), seed_game_content_big(), seed(), seed_held(), seed_journal_taken() (+6 more)
 
-### Community 940 - "B15 학생과 직접 대화하는 소크라테스식 AI 튜터 구현 기록 (2026-10-28)"
-Cohesion: 0.25
-Nodes (7): 2. 사용자가 확정한 범위, 3. 비교 참고 (구현 전 조사), 4. 데이터 모델, 5. API와 권한, 6. 검증 결과, B15 학생과 직접 대화하는 소크라테스식 AI 튜터 구현 기록 (2026-10-28), 불변식 (Invariants)
+### Community 940 - "safe_id"
+Cohesion: 0.10
+Nodes (16): MockSocraticTutor, _now(), _revision(), StudentAiTutoringService, safe_id(), ServiceAuditMixin, TeacherStudentGuardMixin, 1. 목적과 경계 (+8 more)
 
 ### Community 941 - "LOGIN-SCREEN-20261023"
 Cohesion: 0.33
@@ -5606,7 +5604,7 @@ Cohesion: 0.33
 Nodes (5): Approved file scope, Goal, Required behavior, TOOLKIT-DASHBOARD-OVERLAP-20261023, Verification
 
 ### Community 944 - "ServerGameStateTests"
-Cohesion: 0.30
+Cohesion: 0.32
 Nodes (3): grant(), key(), ServerGameStateTests
 
 ### Community 945 - "EduWorld 3D stage 8 — Thinkgrow integration and release preparation"
@@ -5647,7 +5645,7 @@ Nodes (5): plugins, rules, react/only-export-components, react/rules-of-hooks, $
 
 ### Community 958 - "GAME-S0 — 샌드박스 점검 테스트"
 Cohesion: 0.09
-Nodes (15): 1. `known_gap(step, reason)` (`tests/known_gap.py`), 2. 에뮬레이터 도우미 믹스인 (`tests/game_emulator_fixture.py`), 4. `tests/run_game_sandbox_browser.js` (헤드리스 Chrome, CDP), 5. `cloud/game_routes.py`, GAME-S0 — 샌드박스 점검 테스트, 건드리지 말 것, 검사 (모두 돌리고 보고), 구현 결정 (+7 more)
+Nodes (17): 1. `known_gap(step, reason)` (`tests/known_gap.py`), 2. 에뮬레이터 도우미 믹스인 (`tests/game_emulator_fixture.py`), 3. `tests/test_game_sandbox_policy.py`, 4. `tests/run_game_sandbox_browser.js` (헤드리스 Chrome, CDP), 5. `cloud/game_routes.py`, GAME-S0 — 샌드박스 점검 테스트, 건드리지 말 것, 검사 (모두 돌리고 보고) (+9 more)
 
 ### Community 959 - "학습 게임 탑재 규격서"
 Cohesion: 0.17
@@ -5658,12 +5656,12 @@ Cohesion: 0.07
 Nodes (16): assert, assignments, css, dashboard, essay, extra, fs, g (+8 more)
 
 ### Community 963 - "nm"
-Cohesion: 0.03
-Nodes (14): ad, bind(), fu, getValue(), gu, im, la(), r() (+6 more)
+Cohesion: 0.04
+Nodes (9): ad, fu, gu, id, im, nm, rd, setValue() (+1 more)
 
 ### Community 964 - ".get_growth_timeline"
-Cohesion: 0.07
-Nodes (6): _count_timeline_items(), _dedupe_timeline_items(), _filter_timeline_items(), _inquiry_subject_sql(), _paginate_timeline_items(), _timeline_sort_key()
+Cohesion: 0.05
+Nodes (14): GrowthTimelineService, 1. 필수 구현 요구사항 대응표, 2) 로컬 (SQLite) 계층, 3. 변경 및 신규 소스 파일 목록, 3) 프론트엔드 (UI) 계층, 4) 배포 및 테스트 계층, 1. 필수 구현 요구사항 대응표, _count_timeline_items() (+6 more)
 
 ### Community 965 - "test_z6_coteacher_view.js"
 Cohesion: 0.07
@@ -5676,6 +5674,10 @@ Nodes (3): merge_environment(), validate_policy(), RuntimeConfigTests
 ### Community 967 - "lesson-entry.js"
 Cohesion: 0.33
 Nodes (5): codeInput, enter, entryToken, loginInput, message
+
+### Community 968 - "_record"
+Cohesion: 0.12
+Nodes (9): call_position(), encode(), injected(), _install_source(), restore(), record(), _record(), tracer() (+1 more)
 
 ### Community 969 - "cloud-games-ui.js"
 Cohesion: 0.39
@@ -6018,8 +6020,8 @@ Cohesion: 0.40
 Nodes (4): A03-SCHEDULE-20261025, Owned files, Rules, Scope
 
 ### Community 1055 - "teacher-nav-lens.js"
-Cohesion: 0.21
-Nodes (26): applyStyle(), attach(), currentVisual(), detach(), dragTo(), edgeScroll(), endPending(), find() (+18 more)
+Cohesion: 0.09
+Nodes (46): candidates(), enter(), fill(), live(), notice(), options(), readDraft(), refresh() (+38 more)
 
 ### Community 1057 - "A08 online answer-record follow-up — 2026-10-25"
 Cohesion: 0.40
@@ -6078,12 +6080,8 @@ Cohesion: 0.15
 Nodes (5): _as_datetime(), cover_version(), MarketplaceCovers, ratio_in_range(), webp_dimensions()
 
 ### Community 1073 - "5. 카드 목록"
-Cohesion: 0.09
-Nodes (23): 5. 카드 목록, GAME-V0 — 확인 못 한 네 가지를 잰다, GAME-V12 — EduWorld 자료 묶음 도구, GAME-V13 — 실행 설명서와 예행, GAME-V14 — 옛 엔진 저장 데이터 옮기기, GAME-V15 — API 이미지에서 5종을 뺀다, GAME-V16 — 문서 정리, GAME-V1 — 서버형 게임 계약 v1을 관문에 넣는다 (+15 more)
-
-### Community 1074 - "test_cross_screen_x3.js"
-Cohesion: 0.11
-Nodes (17): aiAuthoringScreen, assert, dashboard, essay, fs, launcher, navContext(), path (+9 more)
+Cohesion: 0.05
+Nodes (37): 3-1. 원칙, 3-2. 서버형 게임 계약 v1 (게임 컨테이너가 지킬 것), 3-3. 상태 보관 계약, 3-4. 관문·플랫폼에서 고칠 것, 3-5. 게임 저장소 배치 (`thinkgrow-games`), 3-6. 켜지고 꺼지는 흐름, 3-7. LAN(설치판)과의 관계, 3. 목표 구조 (+29 more)
 
 ### Community 1075 - "구현 결정"
 Cohesion: 0.09
@@ -6093,13 +6091,13 @@ Nodes (22): assign(), columnsFor(), layout(), place(), relayout(), 1. 지킬 것
 Cohesion: 0.40
 Nodes (4): 1. 개요 및 목적, 2. 작업 범위, 3. 작업 제약 및 원칙, EduWorld 3D: 도시형 월드·도로·교량·교사 체험 및 공유 시연 구현
 
-### Community 1077 - "createGameSdk"
-Cohesion: 0.21
-Nodes (13): checkNumber(), createGameSdk(), flushProgress(), nextId(), onMessage(), post(), request(), requireUsable() (+5 more)
+### Community 1077 - "retention_deletion_preview_hash"
+Cohesion: 0.18
+Nodes (3): retention_deletion_preview_hash(), RetentionPreviewHashTests, GuardianEngagementRetentionTests
 
 ### Community 1078 - "test_retention_preview_media_count_cloud.py"
-Cohesion: 0.12
-Nodes (10): retention_deletion_preview_hash(), RetentionPreviewHashTests, _answer(), execute(), preview(), PreviewMediaCountTests, _put(), seed_existing_and_missing() (+2 more)
+Cohesion: 0.18
+Nodes (8): _answer(), execute(), preview(), PreviewMediaCountTests, _put(), seed_existing_and_missing(), seed_missing_media_only(), seed_missing_shared()
 
 ### Community 1079 - "_Handler"
 Cohesion: 0.18
@@ -8070,39 +8068,39 @@ Cohesion: 0.50
 Nodes (3): 검증 승인 및 절차, 도시 주거 원안 40유형·134종 제작, 범위
 
 ### Community 1578 - "Bn"
-Cohesion: 0.05
-Nodes (13): Bn, Ha(), jl, C(), I(), R(), lr, nf (+5 more)
+Cohesion: 0.03
+Nodes (20): Bn, Ha(), jl, C(), I(), R(), Kn, lr (+12 more)
 
 ### Community 1579 - "createMeadowScene"
-Cohesion: 0.08
-Nodes (45): 지금 모습과 문제 (코드 기준), barkTexture(), bladeGeometry(), buildTree(), grow(), C(), cloudTexture(), COL_KEYS (+37 more)
+Cohesion: 0.09
+Nodes (40): 지금 모습과 문제 (코드 기준), barkTexture(), bladeGeometry(), buildTree(), grow(), C(), cloudTexture(), COL_KEYS (+32 more)
 
 ### Community 1581 - "MockHandler"
 Cohesion: 0.19
 Nodes (3): MockHandler, RouteTests, SchoolLifeRouteTests
 
 ### Community 1584 - "RecBlob"
-Cohesion: 0.06
-Nodes (12): canon(), digest(), RecBlob, action(), RecBucket, action(), RecCollection, RecDoc (+4 more)
+Cohesion: 0.14
+Nodes (5): RecBlob, action(), RecBucket, action(), action()
 
 ### Community 1585 - "MarketplacePopularStore"
-Cohesion: 0.12
-Nodes (7): as_datetime(), count_recent_teachers(), featured_doc_id(), MarketplacePopularStore, _neg_time(), CountRecentTeachersTests, usage_row()
+Cohesion: 0.07
+Nodes (9): as_datetime(), count_recent_teachers(), featured_doc_id(), MarketplacePopularStore, _neg_time(), MarketplaceRankingMixin, visible(), CountRecentTeachersTests (+1 more)
 
 ### Community 1586 - "theme.js"
 Cohesion: 0.60
 Nodes (3): bind(), set(), sync()
 
 ### Community 1587 - "Antigravity 작업 결과 보고서 — 1B단계 — 공통 수업 도구 (교실 도구)"
-Cohesion: 0.08
-Nodes (24): CollectionRule, 10. GitHub / Firebase 반영 여부, [1] 신규 시험: `tests/test_classroom_toolkit.py`, [2] 가상 브라우저 시험: `tests/test_essay_browser.js`, 2. 완료 조건과 시험 대응표, [3] 게임/권한 회귀: `node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js`, 4. 데이터·API·권한 계약, [4] 전체 Python 회귀: `python -B -m unittest discover -s tests -p "test_*.py"` (+16 more)
+Cohesion: 0.10
+Nodes (17): CollectionRule, 10. GitHub / Firebase 반영 여부, [1] 신규 시험: `tests/test_classroom_toolkit.py`, [2] 가상 브라우저 시험: `tests/test_essay_browser.js`, [3] 게임/권한 회귀: `node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js`, 4. 데이터·API·권한 계약, [4] 전체 Python 회귀: `python -B -m unittest discover -s tests -p "test_*.py"`, [5] 격리 에뮬레이터: `python -B scripts/firebase_local.py test` (+9 more)
 
 ### Community 1590 - "createStateSync"
 Cohesion: 0.22
 Nodes (19): createStateSync(), close(), gameRequest(), note(), open(), parse(), query(), refresh() (+11 more)
 
 ### Community 1664 - "A16-COPY-AND-ASSIGN-20261025 report"
-Cohesion: 0.18
+Cohesion: 0.15
 Nodes (10): 1. What already existed, 2. Implemented orchestration, 3. UI, 4. Verification, 5. Limits and deferred items, A16-COPY-AND-ASSIGN-20261025 report, Idempotency and recovery, Problem path (+2 more)
 
 ### Community 1665 - "test_inquiry_session_check.js"
@@ -8114,20 +8112,20 @@ Cohesion: 0.16
 Nodes (23): assert, center(), chipOf(), { chromium }, delay(), dismissNotice(), fs, mouseDrag() (+15 more)
 
 ### Community 1668 - "FakeLocalService"
-Cohesion: 0.14
-Nodes (5): FakeDb, FakeLocalService, FakeTeacherCheck, Sentinel, UnusedCleanup23aTests
+Cohesion: 0.17
+Nodes (3): FakeDb, FakeLocalService, Sentinel
 
 ### Community 1673 - "2026-11-25 통합 배포 순서표"
 Cohesion: 0.05
 Nodes (26): TGLASS-1: CSS (`학생용_프로그램/essay.css`), TGLASS-2: 목록에서 반복되는 버튼을 보조로 (`학생용_프로그램/essay.js`, `cloud/site/cloud-*-ui.js`, `교사용_프로그램/*.js`), 구현 결정, 목표, 범위, 시험, 완료 조건, 작업 카드 TGLASS — 교사 버튼을 유리 느낌으로 (2026-11-25) (+18 more)
 
 ### Community 1675 - "Kn"
-Cohesion: 0.06
-Nodes (5): fs, Kn, oi(), rt, xs
+Cohesion: 0.09
+Nodes (4): fs, gs, Kn, ys
 
-### Community 1684 - "hl"
-Cohesion: 0.13
-Nodes (31): _a(), aa(), as(), Bc(), cs(), dl(), dm(), Do() (+23 more)
+### Community 1684 - "Element"
+Cohesion: 0.12
+Nodes (6): 1) 로컬(SQLite) 계층, 2) 클라우드(Firestore) 계층, 3. 변경·신규 소스 파일 목록, 4) 배포 허용 목록·시험 계층, Element, toolkitHarness()
 
 ### Community 1735 - "B10 학생 그림 비밀번호 구현"
 Cohesion: 0.12
@@ -8140,10 +8138,6 @@ Nodes (5): _RecordingCollection, MockCollectionReference, MockDocumentReference,
 ### Community 1758 - "test_marketplace_game_content_browser.js"
 Cohesion: 0.14
 Nodes (15): api(), assert, assets(), calls, { chromium }, contentItems, errors, fileFor() (+7 more)
-
-### Community 1760 - "fe"
-Cohesion: 0.15
-Nodes (3): me(), pe(), fe
 
 ### Community 1764 - "save.schema.json"
 Cohesion: 0.08
@@ -8167,31 +8161,35 @@ Nodes (11): assert, clone(), EditorElement, editorFixture(), findPlacement(), fs
 
 ### Community 1769 - "CloudServices"
 Cohesion: 0.07
-Nodes (35): CloudServices, create(), create(), create(), create(), create(), create(), create() (+27 more)
+Nodes (39): CloudServices, create(), create(), create(), create(), create(), create(), create() (+31 more)
 
 ### Community 1770 - "EduWorld 추가 모델 유형·제작 규칙 v1"
 Cohesion: 0.13
 Nodes (14): 17~24: 길·높이·공간 연결, 1~8: 자연물, 25~32: 인물·생물, 33~40: 실내·반실내 가구, 41~48: 미션·조작에 쓰는 물건, 49~56: 생활·문화·역할 놀이 재료, 57~64: 성취·행사·계절·배경, 9~16: 지형·수변의 경계와 특징 (+6 more)
 
 ### Community 1772 - "ClassroomDataService"
-Cohesion: 0.05
-Nodes (14): ClassroomDataService, save(), create(), update(), save(), _safe_id(), _text(), AcademicProfileTests (+6 more)
+Cohesion: 0.03
+Nodes (27): ClassroomDataService, save(), create(), update(), save(), _csv_cell(), _safe_id(), _text() (+19 more)
 
-### Community 1773 - "createExhibitionApp"
-Cohesion: 0.21
-Nodes (23): createExhibitionApp(), buildView2(), setFrame(), enterStage(), frameSpec(), openExhibition(), paperNode(), renderCrumbs() (+15 more)
+### Community 1773 - "cloud-class-showcase-ui.js"
+Cohesion: 0.10
+Nodes (44): createExhibitionApp(), buildView2(), setFrame(), enterStage(), frameSpec(), openExhibition(), paperNode(), renderCrumbs() (+36 more)
 
 ### Community 1774 - "B09 단일 과제 오프라인 열기 구현"
-Cohesion: 0.17
+Cohesion: 0.14
 Nodes (12): 1. 결정, 2. 변경 전 상태, 3.1 파일, 3.2 저장 구조, 3.3 학생용 projection, 3.4 사용자 흐름, 3. 구현, 4. 충돌·동기화 정책 (+4 more)
 
 ### Community 1776 - "교사 로그인 → 대시보드 전환: 잎사귀 + 3D 나무 장면 구현 계획 (2026-11-08 개정)"
 Cohesion: 0.08
 Nodes (23): 1. 참고 영상 정리 (x.com/RobSwish, 16초), 2-1. 로그인 버튼을 누른 순간 (0 ~ 0.7초), 2-2. 서버 응답 기다리는 동안 (반복), 2-3. 로그인 성공 (약 2.6초, 클릭·Esc로 건너뛰기), 2-4. 로그인 실패 (약 1.4초), 2. 전체 흐름, 3-1. 장면 구성, 3-2. 기술 선택 (+15 more)
 
+### Community 1777 - "A09-HELP-REQUEST-QUEUE-20261025 report"
+Cohesion: 0.12
+Nodes (16): A09-HELP-REQUEST-QUEUE-20261025 report, Backup and schema notes, Data flow, Duplicate and repeat-request semantics, Frontend behavior, Legacy `need_help` reflections, Permission boundaries, Review status (+8 more)
+
 ### Community 1778 - "teacher-sidebar.js"
-Cohesion: 0.19
-Nodes (22): body(), cardBox(), cardsIn(), collect(), ensureShell(), headingText(), hide(), make() (+14 more)
+Cohesion: 0.22
+Nodes (19): 대조 메모, body(), choose(), ensureShell(), hide(), make(), measureBar(), paint() (+11 more)
 
 ### Community 1779 - "UI-PLT-15 작업 보고"
 Cohesion: 0.29
@@ -8225,9 +8223,9 @@ Nodes (12): assert, cal, fakeEl(), fs, holidayFile, { monthMatrix, assignmentBar
 Cohesion: 0.17
 Nodes (15): fail(), fetchSourceRoster(), sourceClass(), sourceClasses(), ASSIGNMENT_STATUS, isValidAssignmentStatus(), isValidPeriod(), PERIOD_LABELS (+7 more)
 
-### Community 1789 - "gameHubNode"
-Cohesion: 0.22
-Nodes (17): checkAllGamesStatus(), closeAllGames(), filterInstalledModules(), gameHubNode(), loadInstalledModulesList(), loadServerOverview(), renderGameHubManagement(), renderInstalledModules() (+9 more)
+### Community 1789 - "test_server_game_permissions_browser.js"
+Cohesion: 0.14
+Nodes (15): api(), assert, assets(), base, { chromium }, dialogs, errors, evilManifest (+7 more)
 
 ### Community 1790 - "envelope.schema.json"
 Cohesion: 0.09
@@ -8241,6 +8239,10 @@ Nodes (4): _golden_call(), run_golden_cases(), case(), TestQuestionRulesGoldenCo
 Cohesion: 0.08
 Nodes (64): 1. 교사 대시보드, 1. 빠른 입장 (같은 날 두 번째부터), 2. 장면 미리 만들기와 끊김 줄이기, 3. 공통, 건드리지 말 것, 구현 결정, 목표, 완료 조건 (+56 more)
 
+### Community 1793 - "RecBlob"
+Cohesion: 0.14
+Nodes (3): bytes_tag(), RecBlob, RecBucket
+
 ### Community 1794 - "B06 공식 명부·성적 연동 조사와 CSV 개선 기록"
 Cohesion: 0.13
 Nodes (14): 1.1 조사 방법과 한계, 1.2 공식 출처와 확인 범위, 1.3 확인된 사실, 1.4 확인되지 않은 것, 1.5 결론, 1. 공식 연동 조사, 2. 기존 CSV 기능 점검 결과, 3.1 흐름 (+6 more)
@@ -8251,23 +8253,23 @@ Nodes (12): 1. SDK 스키마 가져오기 (`scripts/sync_game_sdk.py`, 새 파�
 
 ### Community 1796 - "RecordingHandler"
 Cohesion: 0.12
-Nodes (4): body_text(), _LogReader, _LogWriter, RecordingHandler
+Nodes (3): _LogReader, _LogWriter, RecordingHandler
 
 ### Community 1797 - "RecConn"
-Cohesion: 0.15
-Nodes (6): fake_server_route(), install(), connection(), read_connection(), RecConn, Recorder
+Cohesion: 0.16
+Nodes (5): install(), connection(), read_connection(), RecConn, Recorder
 
 ### Community 1800 - "test_app_launcher.js"
 Cohesion: 0.10
 Nodes (8): assert, fs, load(), makeDocument(), Node, path, root, vm
 
-### Community 1801 - "rr"
-Cohesion: 0.06
-Nodes (5): fm(), gr, mm(), pm, rr
+### Community 1801 - "gr"
+Cohesion: 0.11
+Nodes (4): fm(), gr, mm(), pm
 
 ### Community 1802 - "createServer"
-Cohesion: 0.18
-Nodes (5): isDesignatedLiaisonForSchool(), TransitionService, createServer(), assert, test
+Cohesion: 0.23
+Nodes (3): isDesignatedLiaisonForSchool(), TransitionService, createServer()
 
 ### Community 1803 - "load.schema.json"
 Cohesion: 0.10
@@ -8286,44 +8288,44 @@ Cohesion: 0.10
 Nodes (20): additionalProperties, pattern, type, additionalProperties, properties, type, properties, id (+12 more)
 
 ### Community 1808 - "guardian-school-life.js"
-Cohesion: 0.33
-Nodes (14): request(), dayLabel(), kstShift(), kstToday(), monthShift(), schoolLifeBlock(), SL_KINDS, SL_SECTIONS (+6 more)
+Cohesion: 0.30
+Nodes (15): request(), dayLabel(), kstShift(), kstToday(), monthShift(), schoolLifeBlock(), SL_KINDS, SL_SECTIONS (+7 more)
 
 ### Community 1809 - "cache_probe.js"
-Cohesion: 0.05
-Nodes (32): args, blobBytes(), BROWSERS, CASES, chromiumOptions, crypto, fs, http (+24 more)
+Cohesion: 0.11
+Nodes (17): args, blobBytes(), BROWSERS, CASES, chromiumOptions, crypto, fs, http (+9 more)
 
 ### Community 1810 - "dh"
-Cohesion: 0.25
-Nodes (17): _a(), A1(), ao(), eo(), fh(), Fi(), Ii(), lo() (+9 more)
+Cohesion: 0.17
+Nodes (22): _a(), A1(), ao(), cy(), eo(), fd(), fh(), H1() (+14 more)
 
 ### Community 1811 - "A10-INQUIRY-STUDENT-ACTIVITIES-20261025 report"
 Cohesion: 0.17
 Nodes (11): 1. What A02 deferred and how A10 resolves it, 2. Local and cloud response contract, 3. Server implementation, 4. Student home behavior (`학생용_프로그램/essay.js`), 5. Direct entry (`학생용_프로그램/inquiry.js`), 6. Synthetic verification, 7. Files changed by A10, 8. Known limits (+3 more)
 
 ### Community 1812 - "Bs"
-Cohesion: 0.06
-Nodes (19): Ba(), Bs, dd, Fa(), Gs(), ha, jc, ka() (+11 more)
+Cohesion: 0.05
+Nodes (25): Ba(), Bl(), b(), S(), T(), Bs, dd, Fa() (+17 more)
 
 ### Community 1813 - "서버형 게임 5종 분리 계획 (2026-11-20)"
 Cohesion: 0.06
-Nodes (32): 0. 한눈에 보기, 1-1. 엔진 게임 경로 (5종이 지금 도는 길), 1-2. 서버형 게임 경로 (옮겨 갈 길), 1-3. 실서버 (2026-11-20, 읽기만), 1-4. 게임 저장소 `thinkgrow-games`, 1. 지금 구조 (코드와 실서버에서 확인함), 2-1. 표, 2-2. 5종 공통으로 막히는 점 (+24 more)
+Nodes (31): 0. 한눈에 보기, 1-1. 엔진 게임 경로 (5종이 지금 도는 길), 1-2. 서버형 게임 경로 (옮겨 갈 길), 1-3. 실서버 (2026-11-20, 읽기만), 1-4. 게임 저장소 `thinkgrow-games`, 1. 지금 구조 (코드와 실서버에서 확인함), 2-1. 표, 2-2. 5종 공통으로 막히는 점 (+23 more)
 
 ### Community 1815 - "A04 — 여러 활동을 묶는 수업 흐름 저장·재실행"
 Cohesion: 0.33
 Nodes (5): A04 — 여러 활동을 묶는 수업 흐름 저장·재실행, Goal, Out of scope / prohibited, Required behaviour, Verification
 
-### Community 1817 - "cloud-class-showcase-ui.js"
-Cohesion: 0.10
-Nodes (22): createModal(), deletedNote(), enterEffectKind(), makeCoverBlob(), note(), renderMediaGallery(), renderSlideViewer(), renderStudent() (+14 more)
+### Community 1817 - "renderMediaGallery"
+Cohesion: 0.07
+Nodes (29): deletedNote(), renderMediaGallery(), renderSlideViewer(), 4-0. 파일, 4-1. 1단계: 전시회 고르기 바퀴 (works-wheel의 움직임을 다시 만든다), 4-2. 2단계: 전시회 안 작품 벽, 4-3. 3단계: 작품 관람, 4-4. 단계 이동 공통 (+21 more)
 
 ### Community 1818 - "games-door.js"
 Cohesion: 0.25
 Nodes (19): abort(), applyT(), back(), commit(), doorState(), flightRect(), forward(), interceptTab() (+11 more)
 
 ### Community 1819 - "GameRuntime"
-Cohesion: 0.11
-Nodes (4): GameRuntimeTests, StaticEntryHealthTests, 사용하지 않는 게임 모듈 추상화 제거 (2026-11-11, W4), GameRuntime
+Cohesion: 0.07
+Nodes (12): 1. 원인, 2. 재현 결과 (합성, 로컬 Windows, Python 3.12), 3. 영향 (코드 읽기), 4. 수정 (승인됨, 커밋 `fc22e811`), 5. 커밋, 6. 검사 (로컬, Windows, Python 3.12), STAB-HEALTH-STATIC-20261111 · 정적 게임 health가 엔트리 파일 없이도 정상으로 나옴, EngineExportTests (+4 more)
 
 ### Community 1820 - "meadow-3d/vendor/three/addons/math/ImprovedNoise.js"
 Cohesion: 0.43
@@ -8333,37 +8335,41 @@ Nodes (5): fade(), grad(), ImprovedNoise, lerp(), _p
 Cohesion: 0.28
 Nodes (5): mi(), h(), m(), x(), y()
 
+### Community 1825 - "c0"
+Cohesion: 0.18
+Nodes (16): c0(), ea(), El(), Fr(), ii(), iu(), jl(), kt() (+8 more)
+
 ### Community 1826 - "A10 rate-limit privacy and retention follow-up — report"
 Cohesion: 0.40
 Nodes (4): A10 rate-limit privacy and retention follow-up — report, Boundaries, Changes, Verification added (2026-10-25 follow-up)
 
-### Community 1827 - "test_migration_bundle.py"
-Cohesion: 0.23
-Nodes (5): _canonical_record(), _digest(), MigrationMixin, DummyClassroom, DummyIdentity
+### Community 1827 - "renderReceiver"
+Cohesion: 0.17
+Nodes (16): 1. 필수 구현 요구사항 대응표, 2. 완료 조건과 시험 대응표, 3) 웹 UI 계층, 9. 안전 준수 및 미확인 사항 / Codex 재검증 대상, 검토 지적 반영 (2차), 미확인 사항 / Codex 재검증 대상, 안전 준수, chime() (+8 more)
 
 ### Community 1829 - "카드 X4 — 개발용 말·이모지·긴 글"
 Cohesion: 0.20
 Nodes (9): 1. 개발용 말 (조사 4절), 2. 이모지 (조사 5절), 3. 긴 글 (조사 6절), 건드리지 말 것, 구현 결정, 나눔 (같은 브랜치 `task/X4-sonnet`에 순서대로), 완료 조건, 카드 X4 — 개발용 말·이모지·긴 글 (+1 more)
 
 ### Community 1830 - "build_animal160.py"
-Cohesion: 0.04
-Nodes (66): bird(), mammal(), marine(), quadruped(), quadruped_proxy(), special(), Animal, clip_polygon() (+58 more)
+Cohesion: 0.07
+Nodes (43): bird(), mammal(), marine(), quadruped(), quadruped_proxy(), special(), Animal, clip_polygon() (+35 more)
 
-### Community 1831 - "GAME-S1 — 게임 자료 나눔: 앱 API와 저장"
-Cohesion: 0.12
-Nodes (15): API (교사 세션 필수, 문항 공유의 경로 모양을 따른다), GAME-S1 — 게임 자료 나눔: 앱 API와 저장, 건드리지 말 것, 고칠 파일, 구현 결정, 끝났다고 볼 조건, 마켓 검색, 목표 (+7 more)
+### Community 1831 - "capture_z2.js"
+Cohesion: 0.17
+Nodes (13): assert, { chromium }, dark(), fs, newName(), noOverflow(), openCard(), openClasses() (+5 more)
 
-### Community 1833 - "MarketplaceService"
-Cohesion: 0.04
-Nodes (14): builtin_game_from_market_id(), MarketplaceCopyMixin, claim(), MemoryBlobStore, MarketplaceDetailMixin, MarketplaceService, _game_assignment_visible(), 지금 상태 (+6 more)
+### Community 1833 - "_iso_text"
+Cohesion: 0.05
+Nodes (12): MarketplaceCollectionsMixin, persist(), persist(), MarketplaceCopyMixin, claim(), MarketplaceDetailMixin, MarketplaceFitMixin, _duration_bucket() (+4 more)
 
 ### Community 1834 - "A12 — PDF·활동지 주석: implementation report"
 Cohesion: 0.18
 Nodes (10): A12 — PDF·활동지 주석: implementation report, Changed files, Cloud backend (`cloud/learning_extensions.py`), Deferred items and decisions needed, External licensing / operational conditions, Implemented behaviour, Known limits and operational checks, Local backend (`서버/essay_features.py`, `서버/essay_api.py`) (+2 more)
 
-### Community 1835 - "UI-NAV-REFRESH-20261023 report"
-Cohesion: 0.12
-Nodes (15): Changed files, Dropdown and responsive behavior, Local synthetic browser (headless Chrome via CDP, device server fixture), Navigation guard behavior, Not verified / remaining checks, Online build conversion and tests, Online build inspection, Project tests (+7 more)
+### Community 1835 - "10. 게임 관제실: 처음은 Corridor, 전체 메뉴는 Collage"
+Cohesion: 0.13
+Nodes (15): 10. 게임 관제실: 처음은 Corridor, 전체 메뉴는 Collage, 1. 처음 화면 '복도' (Corridor처럼) = 수업 운영, 2. 전체 메뉴 '콜라주' (Collage처럼) = 게임 탐색 + 내 게임, 3. 공통, Collage, Corridor, Opus 추천: 1번 '문 너머 빛으로', 고칠 방향 (초안) (+7 more)
 
 ### Community 1836 - "Antigravity 작업 결과 보고서 — 3단계 — 직소학습·참여 과정 근거"
 Cohesion: 0.14
@@ -8390,8 +8396,12 @@ Cohesion: 0.11
 Nodes (19): 10. 완료 기록(2026-12-02), 1-1. 샌드박스 적용 여부, 1-2. 회수(revoke) 구멍, 1-3. 악성코드 검사, 1. 지금 상태 (코드로 확인함), 2. 샌드박스 계획 (단계 S), 3. 악성코드 검사 계획 (단계 M) — 4개 도구 모두 사용, 4. 패키지·제품·버전 (단계 P) (+11 more)
 
 ### Community 1843 - "Ji"
-Cohesion: 0.06
-Nodes (5): Hc, Jc, Ji, oa, Th()
+Cohesion: 0.04
+Nodes (8): Hc, Jc, ji(), Ji, Li, oa, Th(), zs()
+
+### Community 1845 - "digest"
+Cohesion: 0.21
+Nodes (7): canon(), digest(), enc(), RecDoc, action(), sha(), _state()
 
 ### Community 1846 - "actor"
 Cohesion: 0.33
@@ -8405,9 +8415,9 @@ Nodes (5): FakeBridge, make_service(), payload(), SchoolApplicationRouteTests, S
 Cohesion: 0.06
 Nodes (24): aiAuthoringScreen, assert, css, dashboard, essay, externalHarness(), externalSource, extra (+16 more)
 
-### Community 1849 - "DASHBOARD-OVERVIEW-20261023 report"
-Cohesion: 0.14
-Nodes (13): Changed files, Cloud build, DASHBOARD-OVERVIEW-20261023 report, Dashboard structure, Data sources, permissions, and scope, Graph denominators, Node UI regression, Not verified / remaining limitations (+5 more)
+### Community 1849 - "test_backup_rehearse_restore_golden.py"
+Cohesion: 0.22
+Nodes (6): decode(), outcome_of(), sweep_calls(), sweep_points(), BackupRehearseRestoreGoldenTests, load()
 
 ### Community 1850 - "test_z3_observation_form.js"
 Cohesion: 0.12
@@ -8418,8 +8428,8 @@ Cohesion: 0.16
 Nodes (4): FakeJigsawService, FakeRetentionService, Sentinel, UnusedCleanup23bTests
 
 ### Community 1854 - "GAME-V3b — 서버형 게임 저장본을 백업에 넣는다"
-Cohesion: 0.07
-Nodes (24): engine_state_source(), server_game_state_source(), GAME-V3b — 상태 저장본의 백업과 학급 삭제 (V3 검수에서 생김), GAME-V3b — 서버형 게임 저장본을 백업에 넣는다, 건드리지 말 것, 고칠 파일, 구현 결정, 끝났다고 볼 조건 (+16 more)
+Cohesion: 0.05
+Nodes (33): engine_state_source(), server_game_state_source(), GAME-V3b — 상태 저장본의 백업과 학급 삭제 (V3 검수에서 생김), GAME-V3b — 서버형 게임 저장본을 백업에 넣는다, 건드리지 말 것, 고칠 파일, 구현 결정, 끝났다고 볼 조건 (+25 more)
 
 ### Community 1855 - "Element"
 Cohesion: 0.20
@@ -8458,20 +8468,20 @@ Cohesion: 0.12
 Nodes (12): args, {chromium}, expect(), fs, openLoginMenu(), origin, output, path (+4 more)
 
 ### Community 1868 - "mount"
-Cohesion: 0.15
-Nodes (15): Y3-2 AI 연결 카드 겹침 정리 (온라인), 3. 붙일 자리, alignClassWith(), currentClassId(), fillSubjectOptions(), loadAvailableResources(), mount(), openModal() (+7 more)
+Cohesion: 0.19
+Nodes (11): Y3-2 AI 연결 카드 겹침 정리 (온라인), 3. 붙일 자리, alignClassWith(), currentClassId(), populateClassSelect(), stage4AiProviderCard(), stage4RetentionCard(), loadPolicy() (+3 more)
 
 ### Community 1869 - "World"
 Cohesion: 0.16
 Nodes (3): _FakeTime, _Clock, World
 
+### Community 1870 - "RecFirestore"
+Cohesion: 0.14
+Nodes (3): RecCollection, RecFirestore, RecQuery
+
 ### Community 1872 - "stage6.test.cjs"
 Cohesion: 0.12
 Nodes (7): assert, Element, fs, path, roomHarness(), test, vm
-
-### Community 1873 - "MockBatch"
-Cohesion: 0.11
-Nodes (4): GuardianEngagementRetentionTests, MockBatch, MockFirestore, MockTransaction
 
 ### Community 1874 - "교사 로그인 잎 연출 고치기 — 계획만 (2026-11-23)"
 Cohesion: 0.12
@@ -8489,25 +8499,17 @@ Nodes (15): 1. 서버 설정 `cloud/asset_packs.json`, 2. manifest `asset_packs`
 Cohesion: 0.15
 Nodes (12): 1) 단위 및 통합 테스트 실행, 1) 통합 타임라인 API 계약, 2) 에뮬레이터 환경 차단 및 skip 사항, 2. 완료 조건과 시험 대응표, 2) 원문 경로(origin_path) 계약 및 사용자 역할별 분기 정책, 3) 권한 및 공개 경계 정책, 4. 데이터·API·권한 계약, 5. 실제 실행 명령 및 결과 요약 (+4 more)
 
-### Community 1878 - "capture_public_screens_edge.cjs"
-Cohesion: 0.15
-Nodes (15): card, dist, edge, { existsSync, mkdirSync, mkdtempSync, readFileSync }, { join, resolve }, main(), output, root (+7 more)
-
 ### Community 1882 - "renderAttendance"
-Cohesion: 0.28
-Nodes (15): card(), renderAttendance(), acknowledgeNotice(), applyNotice(), drawNotices(), invalidateView(), load(), loadNotices() (+7 more)
-
-### Community 1883 - "cloudNetworkDiagnosticsPanel"
-Cohesion: 0.16
-Nodes (9): cloudNetworkDiagnosticsPanel(), refresh(), renderInvite(), renderStatus(), saveRun(), summarize(), request(), run() (+1 more)
+Cohesion: 0.09
+Nodes (29): card(), renderAttendance(), acknowledgeNotice(), applyNotice(), drawNotices(), invalidateView(), load(), loadNotices() (+21 more)
 
 ### Community 1884 - "search"
 Cohesion: 0.13
 Nodes (18): whenReady(), activeFilterCount(), clearViews(), isRowMode(), search(), searchRows(), setLoadingStatus(), showRowsEmpty() (+10 more)
 
-### Community 1885 - "JBig2"
-Cohesion: 0.20
-Nodes (11): JBig2(), assignWasmExports(), createWasm(), receiveInstance(), getMemoryBuffer(), getWasmImports(), initRuntime(), postRun() (+3 more)
+### Community 1885 - "new_service"
+Cohesion: 0.18
+Nodes (8): _fail(), FakeAssessment, FakeGame, FakeInquiry, new_service(), assign_game_reflection(), get_lesson_template(), lesson_template_access()
 
 ### Community 1886 - "Y1 — 금방 고칠 것 6가지"
 Cohesion: 0.14
@@ -8541,13 +8543,13 @@ Nodes (6): _LogCollection, _LogDocument, _LogQuery, _LogStream, _LogTransaction,
 Cohesion: 0.10
 Nodes (18): 1. 결과 요약, 2.1 게임 상태·관제실, 2.2 엔진 게이트웨이·복귀 경로, 2.3 테스트, 2.4 태블릿 좌표·재현성·백업 범위, 2.5 문서, 2. 주요 변경 내용, 3. 실행한 검증과 결과 (+10 more)
 
-### Community 1895 - "생각쑥쑥 Firebase 전환 7단계: 최초 설정·배포 게이트"
-Cohesion: 0.13
-Nodes (14): 1. 운영 배포 3단계 작업 분리 (Work Categorization), 2026-10-17 승인 후 적용 변경 — 아래 배포 전 초안보다 우선, 2. 운영 배포 게이트 상세 명세서 (Deployment Gates Table), 3.1 서비스 비상 중지 및 트래픽 차단 절차, 3.2 버전 롤백 절차, 3.3 로컬 LAN 프로그램의 독립 오프라인 운영 모드 (Classroom Continuity), 3.4 비용 급증 대응과 프로젝트 결제 비활성화의 엄격한 분리 (Last Resort Policy), 3.5 비상 차단 후 서비스 정상화 및 안전 복구 절차 (Post-Incident Safe Recovery) (+6 more)
+### Community 1895 - "MockFirestoreRef"
+Cohesion: 0.16
+Nodes (3): MockFirestoreCollection, MockFirestoreDoc, MockFirestoreRef
 
 ### Community 1896 - "NetworkDiagnosticsService"
-Cohesion: 0.14
-Nodes (10): _hash(), NetworkDiagnosticsService, add_participant(), count_ping(), save_report(), _now(), _valid_secret(), FakeIdentity (+2 more)
+Cohesion: 0.11
+Nodes (11): _hash(), NetworkDiagnosticsService, add_participant(), count_ping(), save_report(), _now(), _valid_secret(), FakeHandler (+3 more)
 
 ### Community 1897 - "upgrade"
 Cohesion: 0.25
@@ -8556,10 +8558,6 @@ Nodes (13): clamp01(), currentTheme(), mix(), reducedMotion(), rgba(), upgrade()
 ### Community 1898 - "VerdictTests"
 Cohesion: 0.22
 Nodes (4): blocking_reason(), compute_verdict(), scan_status(), VerdictTests
-
-### Community 1899 - "작업 카드 FORMHINT — 빈 칸 확인을 알림창 대신 칸 옆 안내로"
-Cohesion: 0.15
-Nodes (9): renderStudent(), renderTeacher(), refreshAssignmentOptions(), 건드리지 말 것, 구현 결정, 목표, 완료 조건, 작업 카드 FORMHINT — 빈 칸 확인을 알림창 대신 칸 옆 안내로 (+1 more)
 
 ### Community 1900 - "작업 카드 SHOWENTER — 전시실 들어가기 연출: 처음은 인트로, 그 뒤는 확대 (교사만)"
 Cohesion: 0.09
@@ -8570,8 +8568,12 @@ Cohesion: 0.23
 Nodes (12): assert, fs, history(), load(), node(), path, policy(), root (+4 more)
 
 ### Community 1902 - "구현 결정"
-Cohesion: 0.13
-Nodes (14): 2. 콜라주, 3. 위쪽 막대·조건·검색, 4. 라이트박스, 5. 주소, 6. 공유·관리 보통 페이지, 7. 색·대체 화면, 8. 성능, 건드리지 말 것 (+6 more)
+Cohesion: 0.12
+Nodes (15): 1. 파일, 2. 콜라주, 3. 위쪽 막대·조건·검색, 4. 라이트박스, 5. 주소, 6. 공유·관리 보통 페이지, 7. 색·대체 화면, 8. 성능 (+7 more)
+
+### Community 1903 - "GameScopeStore"
+Cohesion: 0.12
+Nodes (5): ClassSignalApiTests, GameAccountTests, authorize(), _has_expired_session_cookie(), GameScopeStore
 
 ### Community 1904 - "GAME-S2 — 게임 자료 나눔: 관문 연결"
 Cohesion: 0.12
@@ -8589,16 +8591,16 @@ Nodes (13): 1. 권한 확인 캐시 (관문의 `authorize`), 2. 열린 연결의
 Cohesion: 0.15
 Nodes (8): transitionState(), 건드리지 말 것, 넘어가는 때, 완료 조건, 작업 카드 MKTRANS — 인기 자료 장면 ↔ 본 메뉴 넘어가기: '포스터 모아 쥐기 + 일어서기', 지금 상태 (MKFLOOR 뒤), 테스트, 확인 방법 (작성자)
 
-### Community 1909 - "작업 카드 SHOWVIEW — 전시실 작품 하나 보기: 왼쪽 목록 탭 + 오른쪽 큰 액자 (교사만)"
-Cohesion: 0.17
-Nodes (11): 2. 왼쪽 목록과 탭 (PC, 701px 이상), 4. 휴대폰 (700px 이하), 5. 접근성·움직임 줄이기·고대비, 6. 공통, 건드리지 말 것, 구현 결정, 목표 (교사), 완료 조건 (+3 more)
+### Community 1909 - "server_game_cloud.py"
+Cohesion: 0.21
+Nodes (6): _comparable_template(), _cpu_amount(), _last_segment(), runtime_identity_token(), runtime_template_matches(), v2_service()
 
 ### Community 1910 - "B17 학급 작품 전시와 승인 댓글 구현 기록 (2026-10-28)"
 Cohesion: 0.18
 Nodes (10): 1. 목적과 경계, 2. 사용자가 확정한 범위, 3. 비교 참고 (구현 전 조사), 4. 데이터 모델, 5. API와 권한, 6. 검증 결과, 7. 미완료 사항 및 운영상 제한, 8. 2026-10-28 검수 보강 (+2 more)
 
 ### Community 1913 - "GameOriginHeaderTests"
-Cohesion: 0.20
+Cohesion: 0.24
 Nodes (3): GameOriginHeaderTests, parse_csp(), ParseCspTests
 
 ### Community 1914 - "작업 카드 CALHOLI — 교사 달력에 공휴일과 학사 일정(방학·재량휴업일 등) 넣기 (교사만)"
@@ -8629,9 +8631,9 @@ Nodes (10): 1. 플랫폼 제품 설정, 3. 운영 스크립트 `scripts/builtin_
 Cohesion: 0.27
 Nodes (3): RequestConcurrencyTests, request(), _Stop
 
-### Community 1923 - "3. 목표 구조"
-Cohesion: 0.13
-Nodes (14): 3-1. 원칙, 3-2. 서버형 게임 계약 v1 (게임 컨테이너가 지킬 것), 3-3. 상태 보관 계약, 3-4. 관문·플랫폼에서 고칠 것, 3-5. 게임 저장소 배치 (`thinkgrow-games`), 3-6. 켜지고 꺼지는 흐름, 3-7. LAN(설치판)과의 관계, 3. 목표 구조 (+6 more)
+### Community 1923 - "Antigravity 구현 결과 보고서 — 미전환 학습 기능의 Firestore 구현"
+Cohesion: 0.17
+Nodes (11): 1) `cloud/api_server.py` 서비스 주입 및 라우트 등록 패치 제안, 1. 개요 및 인계 상태, 2) `cloud/firestore.indexes.json` 인덱스 추가 제안, 2. 생성 및 수정 파일, 4. 신규 컬렉션 및 Firestore 인덱스 명세, 5. 오프라인 단위 테스트 실행 결과, 6. 미실행 검사 및 사유, 7. 부모 API 서버 및 기존 서비스 연결 패치 제안 (Codex 인계용) (+3 more)
 
 ### Community 1924 - "_FakeDb"
 Cohesion: 0.20
@@ -8653,9 +8655,9 @@ Nodes (11): arranged(), assert, diagUi, essay, fs, navContext(), path, root (+3 
 Cohesion: 0.18
 Nodes (10): ws, WebSocket, dependencies, ws@^8.18.0, description, main, name, scripts (+2 more)
 
-### Community 1931 - "frontend.test.cjs"
-Cohesion: 0.14
-Nodes (7): assert, Element, fs, path, teacherFixture(), test, vm
+### Community 1931 - "B. 운영·비교·분석"
+Cohesion: 0.17
+Nodes (12): 10. `audit` (GET), 11. `library-archive` (POST), 12. `privacy-request` (POST), 13. `privacy-requests` (GET), 14. `privacy-review` (POST), 15. `compare` (GET), 16. `common-feedback` (POST), 17. `statistics` (GET) (+4 more)
 
 ### Community 1933 - "GAME-T1 — drawer-sort를 게임 저장소 패키지로 옮겨 전 과정 통과"
 Cohesion: 0.12
@@ -8669,6 +8671,10 @@ Nodes (10): 2. API (`cloud/game_service.py`), 3. 옛 미니게임 SDK 정리, 5.
 Cohesion: 0.18
 Nodes (10): 1. 배포 스크립트가 API 동시 요청을 80으로 되돌린다, 2. 검토 화면이 신청한 권한을 보여 주지 않는다, GAME-V13b — 전환 전에 코드로 고칠 두 가지 (실행 설명서를 쓰다가 찾음), 건드리지 말 것, 고칠 파일, 끝났다고 볼 조건, 사용자 할 일, 실행 방법 (+2 more)
 
+### Community 1936 - "PolicyTests"
+Cohesion: 0.08
+Nodes (7): build_service(), FakeIdentity, decorator(), PolicyTests, seed(), StorageWriteTests, BackupBodyTests
+
 ### Community 1937 - "Ls"
 Cohesion: 0.10
 Nodes (4): Ls, i(), sc, yn()
@@ -8677,9 +8683,9 @@ Nodes (4): Ls, i(), sc, yn()
 Cohesion: 0.31
 Nodes (8): bezier(), buildPairs(), byAngle(), distance(), gridPoints(), key(), moonPoints(), sunPoints()
 
-### Community 1942 - "popularEnv"
-Cohesion: 0.12
-Nodes (20): applyMode(), boot(), commitMain(), finishReturnedPayment(), goScene(), gotoLogin(), kindLabelOf(), locationKey() (+12 more)
+### Community 1942 - "카드 B22-open — 앱 목록에서 B22가 열리지 않는 문제 (2026-11-20)"
+Cohesion: 0.20
+Nodes (9): gotoLogin(), 1. authorize 실패를 사람이 읽는 화면으로 (`cloud/oidc_provider.py`), 2. 로그인 뒤 돌아가기 (`학생용_프로그램/essay.js`), 건드리지 말 것, 구현 결정, 시험, 완료 조건, 조사 결과 (2026-11-20, 실서버 읽기만) (+1 more)
 
 ### Community 1943 - "게임 전용 사이트(게임 출처) 만들기·배포·되돌리기"
 Cohesion: 0.17
@@ -8693,9 +8699,13 @@ Nodes (6): buildSeafloorStart, code, fs, path, terrainStart, viewPath
 Cohesion: 0.19
 Nodes (15): Cp(), eu(), Fu(), gm(), Ht(), iu(), _m(), Nd() (+7 more)
 
-### Community 1950 - "B13 감정 체크인·지원 후속 관리·보호자 요약 구현 기록 (2026-10-27)"
-Cohesion: 0.09
-Nodes (13): 게임 마켓플레이스 공개 범위, 동작 규칙, 화면 상태, 확인 방법, 1. 판단과 읽는 방법, 2. 이미 있어서 ‘없는 기능’에서 제외한 항목, 3. 들어갔으면 좋은 기능 — 17개, 4. 애매한 기능 — 조건을 확인할 23개 (+5 more)
+### Community 1948 - "webp_bytes"
+Cohesion: 0.27
+Nodes (3): b64(), ExhibitionRouteTests, webp_bytes()
+
+### Community 1950 - "B12 교사 제어 좌석 배치·모둠 구현 기록 (2026-10-27)"
+Cohesion: 0.05
+Nodes (33): API와 권한, B12 교사 제어 좌석 배치·모둠 구현 기록 (2026-10-27), 검증, 데이터 모델, 동시성·복원, 목적과 경계, 백업·보존·감사, 불변식 (+25 more)
 
 ### Community 1952 - "create_library_model.py"
 Cohesion: 0.32
@@ -8741,9 +8751,13 @@ Nodes (7): hubHarness(), makeEl(), modalOf(), openEditQuest(), openNewQuest(), s
 Cohesion: 0.25
 Nodes (8): Cloud Run 준비물, Firebase 전환: 인증·명부·문제은행·교육과정·서술형 평가·평가 자료·실시간 게임/투표 단계, 공개 파일과 보존 경계, 기존 상태 백업, 로컬 시험, 삭제 전 백업의 보존 잠금, 현재 API 계약, 현재 제약과 개인 설정이 필요한 시점
 
+### Community 1971 - "cloud_modules"
+Cohesion: 0.20
+Nodes (5): cloud_modules(), CoreCollectionNamesStayInOnePlaceTests, imports_core_store(), inline_calls_in(), inline_collection_calls()
+
 ### Community 1972 - "RecDB"
 Cohesion: 0.11
-Nodes (3): RecDB, RecDoc, RecQuery
+Nodes (5): digest(), RecDB, RecDoc, RecQuery, _snap_tag()
 
 ### Community 1973 - "생각쑥쑥 3.0 설치·업그레이드·복구 안내"
 Cohesion: 0.25
@@ -8769,9 +8783,13 @@ Nodes (7): code, dStartIdx, dStopIdx, filePath, fs, normCode, path
 Cohesion: 0.25
 Nodes (7): code, filePath, fs, normCode, path, seafloorStart, terrainStart
 
-### Community 1983 - "Read-only inventory: teacher cloud build (no edits made)"
-Cohesion: 0.23
-Nodes (12): api(), button(), dom(), notice(), refresh(), render(), 2. Separate pages: inquiry and vote, 4. Developer jargon visible to teachers (+4 more)
+### Community 1983 - "inline_script_findings"
+Cohesion: 0.27
+Nodes (3): inline_script_findings(), 테스트, InlineScriptFindingTests
+
+### Community 1984 - "EduWorld 3D 단계 4 보고 — 해저·동굴 시각화 심화"
+Cohesion: 0.18
+Nodes (11): 1. 선행 조사 (GitHub, 2026-10-24), 2. 구현 내용, 4. 실행한 검증과 결과, 5. 호환성, EduWorld 3D 단계 4 보고 — 해저·동굴 시각화 심화, 구현 중 발견·수정한 결함, 데이터 (단계 0 계약 준수), 동굴 내부·단면·카메라 (`src/view.js`, `src/map-editor.js`, `src/room.js`) (+3 more)
 
 ### Community 1985 - "GamePackageInspectionTests"
 Cohesion: 0.30
@@ -8785,9 +8803,9 @@ Nodes (13): 1. 새 파일 `학생용_프로그램/teacher-calendar.js` (순수 �
 Cohesion: 0.16
 Nodes (11): assert, classList(), element(), fs, path, root, setup(), switchSource (+3 more)
 
-### Community 1989 - "src/teacher.js"
-Cohesion: 0.29
-Nodes (10): candidates(), enter(), fill(), live(), notice(), options(), readDraft(), refresh() (+2 more)
+### Community 1989 - "apply_setup"
+Cohesion: 0.27
+Nodes (8): _add_duplicate(), apply_setup(), _edit_fragment(), _edit_manifest(), _manifest(), _put_fragment(), cleanup_spy(), _sign()
 
 ### Community 1990 - "1. B20 화상수업·통화방·화면 공유"
 Cohesion: 0.20
@@ -8797,9 +8815,9 @@ Nodes (10): 1.1 실제 구현과 근거, 1.2 기존 기능으로 해결할 수 �
 Cohesion: 0.18
 Nodes (10): 2026-11-30 22:00 UTC 다시 확인 (API 00220-diz, 예제 게임 서비스 타임아웃 300초), 2026-11-30 예행 기록 (예제 게임, 검토자 계정의 시험 학급), 2026-12-01 예행 제출물 회수(5-6), 5-1. zip 만들기, 5-2. 제출 → 검토 → 빌드 → 승인 → 배포, 5-3. 교사 설치 → 방 열기 → 학생 입장, 5-4. 15분 유지, 서버 재시작, 방 닫기, 5-5. 정리 확인 (+2 more)
 
-### Community 1993 - "[최종 통합 명세서 구현체] 초등 맞춤형 다교과 AI 피드백 & 실시간 학급 진단 시스템"
-Cohesion: 0.14
-Nodes (14): 1. 전체 디렉토리 및 파일 아키텍처, 2. 6대 교과 3축 루브릭(Rubric) 레지스트리 규격, 3.1. 백엔드 엔진 (`backend-service/Code.gs`), 3.2. Android 네이티브 브리지 레이어 (Java), 3.3. 코어 쉘 환경 (Java), 3.4. 클라이언트 인터페이스 (Frontend HTML/JS), 3. 핵심 모듈별 역할 및 구현 내용, 4.1. 독립 프로그램 개별 실행 및 실시간 연동 시연 (+6 more)
+### Community 1994 - "thinkgrow-oidc.test.js"
+Cohesion: 0.22
+Nodes (4): assert, callback(), flowCookie(), test
 
 ### Community 1995 - "6-5. 전환 기록"
 Cohesion: 0.18
@@ -8817,9 +8835,9 @@ Nodes (6): createCardGlass(), clearAll(), drawCard(), roundRect(), tick(), wake(
 Cohesion: 0.29
 Nodes (6): classroomPath, code, fs, isCRLF, path, raw
 
-### Community 2002 - "작업 카드 MKCOVER — 마켓플레이스 자료 표지 올리기 + 자동 포스터 부품"
-Cohesion: 0.15
-Nodes (12): 1. 서버: 공통 표지 도움 `cloud/marketplace_covers.py`, 2. 브라우저: 자동 포스터 부품 `cloud/site/marketplace-poster.js`, 3. 브라우저: 표지 고르기 부품 `cloud/site/marketplace-cover.js`, 4. 공통, 건드리지 말 것, 구현 결정, 목표, 완료 조건 (+4 more)
+### Community 2002 - "expansion-160/source/plant_geometry.py"
+Cohesion: 0.28
+Nodes (5): blob(), geometry_hash(), lance(), read_mesh(), tint()
 
 ### Community 2004 - "test_setup_wizard_y3.js"
 Cohesion: 0.18
@@ -8841,10 +8859,6 @@ Nodes (6): tool(), verify(), Completed, GuardDogTests, fake(), fake()
 Cohesion: 0.40
 Nodes (4): $schema, title, type, x-maxJsonBytes
 
-### Community 2018 - "run_showcase_media_browser.js"
-Cohesion: 0.17
-Nodes (11): assert, {chromium}, crypto, fs, http, minimalPdf(), path, PNG (+3 more)
-
 ### Community 2023 - "B22 중학교 전환 지원 앱 (Transition Support App)"
 Cohesion: 0.20
 Nodes (10): 1. 개요 및 설계 원칙, 2. 디렉터리 구조 및 파일별 역할, 3. 환경 변수 및 설정 가이드, 5. 실행 및 검증 방법, 6. Cloud Run 배포 준비, 6. 아직 남아 있는 한계와 후속 승인 필요 사항, B22 중학교 전환 지원 앱 (Transition Support App), 로컬 개발 모드 실행 (모의 인증 활성화) (+2 more)
@@ -8852,10 +8866,6 @@ Nodes (10): 1. 개요 및 설계 원칙, 2. 디렉터리 구조 및 파일별 �
 ### Community 2025 - "run_game_scan_container.sh"
 Cohesion: 0.60
 Nodes (4): fail(), finish(), MSYS_NO_PATHCONV, run_game_scan_container.sh script
-
-### Community 2028 - "gameHubRequest"
-Cohesion: 0.31
-Nodes (13): closeLessonGame(), forceStopLessonGame(), gameHubRequest(), lessonChoice(), lessonForceButton(), lessonMessage(), lessonResultCell(), lessonResultTime() (+5 more)
 
 ### Community 2029 - "school-apply.js"
 Cohesion: 0.83
@@ -8878,16 +8888,20 @@ Cohesion: 0.50
 Nodes (3): retire.js 취약점 목록 출처, 동작 요약, 업로드 게임 악성코드 검사 도구 (GAME-M)
 
 ### Community 2034 - "playLanding"
-Cohesion: 0.15
-Nodes (14): 범위, LEAF-5: 2D와 3D 잇기 (`essay.js`, `teacher-meadow.js`, `login-leaf.js`, CSS), 구현 결정, 범위, 시험, 완료 조건, 작업 카드 LEAF-3D — 교사 로그인 성공 뒤 3D 장면: 잎 클로즈업, 나무 반 바퀴, 착지, 2D와 잇기 (2026-11-25), 구현 결정 (`학생용_프로그램/meadow-scene.js`) (+6 more)
+Cohesion: 0.18
+Nodes (12): 범위, LEAF-4: 3D 착륙 (`meadow-landing-path.js`, `meadow-scene.js`), LEAF-5: 2D와 3D 잇기 (`essay.js`, `teacher-meadow.js`, `login-leaf.js`, CSS), 구현 결정, 범위, 구현 결정 (`학생용_프로그램/meadow-scene.js`), 시험, 완료 조건 (+4 more)
 
-### Community 2036 - "switchGameHubTab"
-Cohesion: 0.26
-Nodes (13): gameHubPage(), gameHubURL(), initGameHubClasses(), initGameHubPage(), openAlley8Modal(), openDonutModal(), openGameHubModal(), openPicoModal() (+5 more)
+### Community 2035 - "load_cases"
+Cohesion: 0.33
+Nodes (4): call(), LearningAnalysisGoldenTests, load_cases(), LocalLearningAnalysisGoldenTests
+
+### Community 2036 - "bindFileViewerEvents"
+Cohesion: 0.44
+Nodes (9): bindFileViewerEvents(), closeViewerModal(), goToSlide(), handleViewerKeydown(), openViewerModal(), renderSlide(), toggleFullscreen(), updatePdfView() (+1 more)
 
 ### Community 2037 - "SGASYNC — 서버형 게임 빌드·배포를 기다리지 않게 바꾸기 (2026-11-28)"
-Cohesion: 0.18
-Nodes (10): B. `cloud/server_game_service.py` — 배포, C. `cloud/server_game_routes.py`, D. `cloud/server_game_cloud.py`, E. `cloud/site/cloud-games.js` (교사 화면, 디자인 바꾸지 말 것 — 문구와 동작만), SGASYNC — 서버형 게임 빌드·배포를 기다리지 않게 바꾸기 (2026-11-28), 건드리지 말 것, 구현 결정, 목표 (+2 more)
+Cohesion: 0.15
+Nodes (12): statusText(), submissionStatusBadge(), B. `cloud/server_game_service.py` — 배포, C. `cloud/server_game_routes.py`, D. `cloud/server_game_cloud.py`, E. `cloud/site/cloud-games.js` (교사 화면, 디자인 바꾸지 말 것 — 문구와 동작만), SGASYNC — 서버형 게임 빌드·배포를 기다리지 않게 바꾸기 (2026-11-28), 건드리지 말 것 (+4 more)
 
 ### Community 2038 - "게임 제품·버전 이전 실행 절차서 (GAME-P2)"
 Cohesion: 0.20
@@ -8898,8 +8912,8 @@ Cohesion: 0.20
 Nodes (9): 1. 목적과 경계, 2. 사용자가 확정한 범위, 3. 비교 참고 (구현 전 조사), 4. 데이터 모델, 5. API와 권한, 6. 검증 결과, 7. 미완료 사항 및 운영상 제한, B14 성취기준 연계 적응형 진단·개인 학습 경로 구현 기록 (2026-10-28) (+1 more)
 
 ### Community 2040 - "_a"
-Cohesion: 0.19
-Nodes (8): _a(), d(), f(), g(), o(), u(), g(), p()
+Cohesion: 0.21
+Nodes (7): _a(), d(), f(), g(), o(), u(), p()
 
 ### Community 2042 - "frame"
 Cohesion: 0.21
@@ -8909,13 +8923,13 @@ Nodes (12): applyLook(), applyTier(), buildGlass(), camDir(), drawFrame(), frame
 Cohesion: 0.20
 Nodes (3): commit(), mutate(), mutate()
 
-### Community 2044 - "jn"
-Cohesion: 0.24
-Nodes (12): jn(), jn(), Cn(), cs(), fd(), On(), Vn(), zd() (+4 more)
+### Community 2044 - "T1"
+Cohesion: 0.13
+Nodes (37): _0(), Aa(), At(), cs(), di(), du(), eu(), g0() (+29 more)
 
-### Community 2045 - "B13 감정 체크인·지원 후속 관리·보호자 요약 구현 기록 (2026-10-27)"
-Cohesion: 0.17
-Nodes (12): API와 권한, B13 감정 체크인·지원 후속 관리·보호자 요약 구현 기록 (2026-10-27), 개인정보·보존 계약, 검증, 데이터 모델, 목적과 경계, 백업·감사, 불변식 (+4 more)
+### Community 2045 - "EssayError"
+Cohesion: 0.25
+Nodes (3): EssayError, _observation_date(), _standard_code()
 
 ### Community 2049 - "check-data.schema.json"
 Cohesion: 0.22
@@ -8926,8 +8940,8 @@ Cohesion: 0.22
 Nodes (8): materialFilterState(), UI-PLT-11 마켓 확인 창을 화면 안 창으로, "앱 종류" 남은 값 정리, 건드리지 말 것, 구현 결정, 대상과 위치, 목표, 완료 확인, 테스트
 
 ### Community 2054 - "생각쑥쑥 게임 모듈화 6단계: 보안·회귀·설치 검증 및 최종 완결 보고서"
-Cohesion: 0.10
-Nodes (15): 2.1 정적 웹 모듈 (`runtime.type == "static"`), 2.2 서버형 모듈 (`runtime.type in ["node_builtin", "node_packaged"]`), 2. 정적 게임과 서버형 게임의 구분 및 관리 모델, 1. 최종 아키텍처 및 모듈 계약 요약, 2. 교사가 실제로 추가할 수 있는 모듈 범위와 제한, 3. 종합 보안 및 격리 매트릭스, 4. 기존 5종 게임 및 행정 도구 기능 동등성 회귀 표, 5.1 자동화 테스트 결과 (+7 more)
+Cohesion: 0.09
+Nodes (18): 1. 아키텍처 요약 및 핵심 근거 파일, 핵심 근거 파일 목록, 2.1 정적 웹 모듈 (`runtime.type == "static"`), 2.2 서버형 모듈 (`runtime.type in ["node_builtin", "node_packaged"]`), 2. 정적 게임과 서버형 게임의 구분 및 관리 모델, 1. 최종 아키텍처 및 모듈 계약 요약, 2. 교사가 실제로 추가할 수 있는 모듈 범위와 제한, 3. 종합 보안 및 격리 매트릭스 (+10 more)
 
 ### Community 2055 - "EduWorld 3D 단계 4 보고 — 해저·동굴 시각화 심화"
 Cohesion: 0.17
@@ -8949,33 +8963,29 @@ Nodes (8): 1. What was missing, 2. Implemented contract, 3. Verification, 4. Lim
 Cohesion: 0.16
 Nodes (3): _GameGlobalPatch, patch_game_global(), GameServicePatchHelperTests
 
-### Community 2060 - "_Query"
-Cohesion: 0.09
-Nodes (6): _Collection, FakeDB, _Query, _Ref, _Snap, _Transaction
+### Community 2061 - "run_case"
+Cohesion: 0.25
+Nodes (4): _error(), _namespace_of(), Recorder, run_case()
 
-### Community 2061 - "RecordingHandler"
-Cohesion: 0.17
-Nodes (3): RecHeaders, RecordingHandler, RecReader
-
-### Community 2065 - "GamePackageEmulatorTests"
-Cohesion: 0.21
-Nodes (3): GamePackageEmulatorTests, package_bytes(), PackageFileTests
+### Community 2065 - "_run_case"
+Cohesion: 0.29
+Nodes (7): _base_docs(), capture(), decode(), _default(), jsonable(), _run_case(), run_id_for()
 
 ### Community 2067 - "bindFileViewerEvents"
-Cohesion: 0.44
-Nodes (9): bindFileViewerEvents(), closeViewerModal(), goToSlide(), handleViewerKeydown(), openViewerModal(), renderSlide(), toggleFullscreen(), updatePdfView() (+1 more)
+Cohesion: 0.57
+Nodes (7): bindFileViewerEvents(), closeViewerModal(), goToSlide(), handleViewerKeydown(), toggleFullscreen(), updatePdfView(), zoomPdf()
 
-### Community 2068 - "s"
-Cohesion: 0.36
-Nodes (7): s(), B(), I(), k(), O(), V(), z()
+### Community 2068 - "PHASE3 계약 인벤토리 — 서술형 평가 API·데이터 계약과 Firebase 전환 범위"
+Cohesion: 0.29
+Nodes (6): 2.1 기존 앱 라우터 action 전체 목록, 2. 기존 HTTP 경로 ↔ 서비스 메서드 계약표, 3. 기능 분류와 근거 함수·테스트, 4. Firebase 지원 상태 (제한 범위 + 미완성), 5. 확인하지 못한 사항, PHASE3 계약 인벤토리 — 서술형 평가 API·데이터 계약과 Firebase 전환 범위
 
-### Community 2069 - "b22-transition-support/tests/oidc-firestore-config.test.js"
-Cohesion: 0.32
-Nodes (5): resolveConfig(), assert, test, assert, test
+### Community 2069 - "앱 모듈 변환·검토·실행 운영"
+Cohesion: 0.29
+Nodes (6): 설치 파일 서명과 백신 검사, 소스 빌드와 플랫폼 호스팅, 실제 구성 스크립트와 승인 범위, 앱 모듈 변환·검토·실행 운영, 참고한 유지보수 도구, 표준 ZIP 계약
 
-### Community 2070 - "showCreateWorkModal"
-Cohesion: 0.43
-Nodes (7): measureDuration(), showCreateWorkModal(), renderFiles(), runQueue(), sha256Hex(), toBase64(), uploadOne()
+### Community 2070 - "A. 수업·공동 운영"
+Cohesion: 0.29
+Nodes (7): 1. `class-grants` (GET), 2. `class-grant-save` (POST), 3. `lesson-preflight` (GET), 4. `lesson-open` (POST), 5. `lesson-close` (POST), 6. `offline-key` (GET), A. 수업·공동 운영
 
 ### Community 2071 - "test_teacher_nav_lens.js"
 Cohesion: 0.20
@@ -8985,9 +8995,9 @@ Nodes (10): assert, classList(), fs, node(), path, root, setup(), source (+2 mor
 Cohesion: 0.25
 Nodes (7): 1. PC 위쪽 빈 띠 (자녀 1명일 때), 2. 내 정보에 보호자 이름 표시, 3. 보완(2026-11-22): 서버가 이름을 채운다, 건드리지 말 것, 완료 조건, 작업 카드 GUARDPC — 보호자 포털 PC 빈 띠·내 정보 이름, 테스트
 
-### Community 2073 - "verify_app_converter_ui.mjs"
-Cohesion: 0.21
-Nodes (11): edge, evaluate(), fixture, output, pending, profile, root, send() (+3 more)
+### Community 2073 - "fix_both_crlf.js"
+Cohesion: 0.29
+Nodes (6): classCode, classroomPath, fs, mapCode, mapPath, path
 
 ### Community 2074 - "3. B22 상급학교 진로·대학 지원·실습 관리"
 Cohesion: 0.25
@@ -9005,9 +9015,9 @@ Nodes (7): 1. Existing search and the gap, 2. Implemented fit model, 3. Search c
 Cohesion: 0.25
 Nodes (7): TEST-PLT-01 작업 보고, 결론, 실행 결과, 실행 환경 메모, 완료 확인, 원인 후보와 근거(확정 아님), 하지 않은 것
 
-### Community 2078 - "checkGameHubEngine"
-Cohesion: 0.23
-Nodes (12): checkAlley8Status(), checkDonutStatus(), checkGameHubEngine(), checkPicoStatus(), copyTextToClipboard(), fetchGameServerStatus(), gameHubMiniRequest(), gameHubNotice() (+4 more)
+### Community 2078 - "Stage 5–6 implementation wave (2026-10-25)"
+Cohesion: 0.29
+Nodes (7): A05 curriculum governance, A11 video time-anchored questions, A12 PDF and worksheet annotations, A13 standalone synthetic paper-card prototype, A17 co-teacher lesson-material workspace, Backup impact of this wave, Stage 5–6 implementation wave (2026-10-25)
 
 ### Community 2079 - "animal_face_style.py"
 Cohesion: 0.22
@@ -9022,12 +9032,8 @@ Cohesion: 0.29
 Nodes (6): 리팩토링 진행 기준, 보존해야 할 경계, 우선 권고, 주요 경로, 프로젝트 구조와 데이터 경계, 현재 모듈화 수준과 추가 필요성
 
 ### Community 2087 - "FakeResponse"
-Cohesion: 0.15
-Nodes (10): FakeResponse, FakeSock, FakeTLSSock, log(), make_connection_class(), close(), getresponse(), __init__() (+2 more)
-
-### Community 2088 - "normalize_search_text"
-Cohesion: 0.29
-Nodes (5): game_content_matches(), game_matches(), popular_accepts(), problem_matches(), normalize_search_text()
+Cohesion: 0.18
+Nodes (6): FakeResponse, make_connection_class(), close(), getresponse(), __init__(), request()
 
 ### Community 2089 - "기술·배포 선택"
 Cohesion: 0.29
@@ -9066,20 +9072,20 @@ Cohesion: 0.29
 Nodes (6): EduWorld 3D 단계 5 보고 — 학급 운영과 회차 복구, 구현 내용, 목표와 기존 기반, 변경 파일, 오픈소스 선행 조사 (GitHub, 2026-10-24), 자동 검증 결과와 제한
 
 ### Community 2099 - "작업 카드 CALYEAR — 교사 달력 연간(학년도) 보기 (교사만)"
-Cohesion: 0.18
-Nodes (10): 1. teacher-calendar.js에 더하기, 2. essay.js, 4. 접근성·키보드, 5. 공통, 건드리지 말 것, 구현 결정, 목표 (교사), 완료 조건 (+2 more)
+Cohesion: 0.15
+Nodes (12): 1. teacher-calendar.js에 더하기, 2. essay.js, 3. 모양, 4. 접근성·키보드, 5. 공통, 건드리지 말 것, 구현 결정, 목표 (교사) (+4 more)
 
 ### Community 2100 - "vn"
 Cohesion: 0.24
 Nodes (8): dr(), hr(), mr(), ov(), sv(), Tm(), vn, xc()
 
+### Community 2107 - "validate_media_content"
+Cohesion: 0.29
+Nodes (3): EssayError, _parse_jpeg_dimensions(), validate_media_content()
+
 ### Community 2108 - "카드 MENU-M10 — 탐구실 '자리 배치 모둠 가져오기', 게임 문항 세트의 '문제은행에서 만들기'"
 Cohesion: 0.20
 Nodes (9): 1. 자리 배치 모둠 가져오기 (`inquiry.js`), 2. 문항 세트 화면의 '문제은행에서 만들기' (두 파일), 게임 문항 세트, 구현 결정, 목표, 범위, 완료 조건, 지금 상태 (조사한 사실) (+1 more)
-
-### Community 2109 - "br"
-Cohesion: 0.18
-Nodes (11): br(), Do(), Dr(), La(), Pe(), Ri(), su(), ta() (+3 more)
 
 ### Community 2110 - "저장·계정·전송 공통 계약 v0.1"
 Cohesion: 0.20
@@ -9088,10 +9094,6 @@ Nodes (10): 2026-11-01 반영: 자격 만료·마켓 게임, 게임 실시간 �
 ### Community 2113 - "draw"
 Cohesion: 0.44
 Nodes (9): callVote(), draw(), control(), drawPoll(), drawWheel(), refresh(), rouletteMotion(), rouletteTargetAngle() (+1 more)
-
-### Community 2114 - "GAME-V3c — 운영 복원이 서버형 게임 저장본을 되살린다"
-Cohesion: 0.20
-Nodes (9): GAME-V3c — 운영 복원이 서버형 게임 저장본을 되살린다, 건드리지 말 것, 고칠 파일, 끝났다고 볼 조건, 배경, 사용자 할 일, 시험, 작업 폴더와 브랜치 (+1 more)
 
 ### Community 2116 - "서버형 게임 옛 서비스 정리 (GAME-V4b)"
 Cohesion: 0.33
@@ -9109,17 +9111,17 @@ Nodes (5): EduWorld 침엽수 85종류 × 2변형, 목록, 재생성, 파일, �
 Cohesion: 0.33
 Nodes (5): A07 — 문항별 공통 오답·재지도 묶음, Goal, Out of scope / prohibited, Required behaviour, Verification
 
-### Community 2120 - "apply_room_fix.js"
-Cohesion: 0.33
-Nodes (5): fs, path, recvIdx, roomCode, roomPath
+### Community 2121 - "golden_extensions_write.py"
+Cohesion: 0.06
+Nodes (17): _action_value(), all_actions(), CASES(), _check_handler_lists(), expected_steps(), _FakeSubService, LoggingAction, _Probe (+9 more)
 
 ### Community 2122 - "Collection"
-Cohesion: 0.12
-Nodes (5): Collection, DB, Ref, Snap, Tx
+Cohesion: 0.20
+Nodes (3): Collection, Ref, Snap
 
-### Community 2126 - "Kh"
-Cohesion: 0.24
-Nodes (6): Gh(), Kh(), a(), d(), Pd(), Yh()
+### Community 2126 - "scripts"
+Cohesion: 0.29
+Nodes (7): scripts, build, db:migrate, dev, postinstall, start, test
 
 ### Community 2128 - "dm"
 Cohesion: 0.22
@@ -9233,97 +9235,105 @@ Nodes (4): 1. Overview & Rationale, 2. Technical Specifications, 3. Key Silhouet
 Cohesion: 0.40
 Nodes (4): A04-FLOW-RESUME-20261025, Owned files, Rules, Scope
 
-### Community 2157 - "expansion-96x3/source/plant_geometry.py"
-Cohesion: 0.28
-Nodes (5): blob(), geometry_hash(), lance(), read_mesh(), tint()
-
-### Community 2159 - "run"
-Cohesion: 0.11
-Nodes (8): backups_listing(), diff_state(), _FakeUuid, Normalizer, _outcome(), run(), sort_set_loop(), _Sqlite3Proxy
+### Community 2157 - "fix_if_else.js"
+Cohesion: 0.33
+Nodes (5): code, filePath, fs, normCode, path
 
 ### Community 2160 - "getFilenameFromContentDispositionHeader"
 Cohesion: 0.46
 Nodes (8): getFilenameFromContentDispositionHeader(), fixupEncoding(), rfc2047decode(), rfc2231getparam(), rfc2616unquote(), rfc5987decode(), textdecode(), toParamRegExp()
 
-### Community 2162 - "바꿀 방향 (2026-11-22 사용자 요청)"
-Cohesion: 0.22
-Nodes (9): 6-1. 원통 돌리기 → Stack Slider처럼, 6-2. 작품 하나 보기 → Hover Tabs처럼, 6-3. 들어갈 때 (바퀴 → 작품 벽) — Refero 조사 결과, 6. 학급 작품 전시실 관람 애니메이션, 공통, 녹화에서 본 것 (바꿀 때 참고), 바꿀 방향 (2026-11-22 사용자 요청), 정한 것 (2026-11-22 사용자 답, 6번 남은 결정) (+1 more)
+### Community 2162 - "run_server_game_library_browser.js"
+Cohesion: 0.33
+Nodes (3): assert, {chromium}, http
 
 ### Community 2167 - "FakeCollection"
 Cohesion: 0.22
 Nodes (3): FakeCollection, FakeDocument, FakeSnap
 
+### Community 2171 - "harness"
+Cohesion: 0.33
+Nodes (5): clone(), drawToday(), harness(), tick(), todayWithActivities()
+
 ### Community 2172 - "생각쑥쑥 3.0 운영자 사용설명서"
 Cohesion: 0.25
 Nodes (8): 3.0 배포와 남은 현장 확인, 계정·권한·정책, 백업과 비밀정보, 보존기간 삭제, 생각쑥쑥 3.0 운영자 사용설명서, 수업 전·후 점검, 외부 AI·음성·OCR, 운영 구조와 접속
 
-### Community 2173 - "생각쑥쑥 3.0 학생 사용설명서"
-Cohesion: 0.25
-Nodes (8): 1. 들어가기, 2. 과제 풀고 제출하기, 3. 글 외의 방법으로 표현하기, 4. 피드백 보고 다시 쓰기, 5. 내 기록과 게임, 생각쑥쑥 3.0 학생 사용설명서, 익명 투표 참여, 학급 게임 입장
+### Community 2173 - "7. 주간 시간표·달력에 월간·연간 보기 넣기"
+Cohesion: 0.40
+Nodes (5): 7. 주간 시간표·달력에 월간·연간 보기 넣기, Refero에서 찾은 달력 디자인 (2026-11-22, Refero MCP로 화면 검색), 고칠 방향 (초안), 정할 것, 확인 방법 (구현할 때)
 
-### Community 2175 - "STAB-HEALTH-STATIC-20261111 · 정적 게임 health가 엔트리 파일 없이도 정상으로 나옴"
-Cohesion: 0.25
-Nodes (7): 1. 원인, 2. 재현 결과 (합성, 로컬 Windows, Python 3.12), 3. 영향 (코드 읽기), 4. 수정 (승인됨, 커밋 `fc22e811`), 5. 커밋, 6. 검사 (로컬, Windows, Python 3.12), STAB-HEALTH-STATIC-20261111 · 정적 게임 health가 엔트리 파일 없이도 정상으로 나옴
+### Community 2175 - "3. 엔드포인트별 실제 계약 및 동작 명세"
+Cohesion: 0.40
+Nodes (5): 31. `support-profile` (GET) & `support-profile-save` (POST), 32. `voice-feedback` (GET) & `voice-feedback-save` (POST), 33. 동료 피드백 6종 액션, 3. 엔드포인트별 실제 계약 및 동작 명세, D. 학생 지원·동료 피드백
 
-### Community 2176 - "test_marketplace_search_golden.py"
-Cohesion: 0.39
-Nodes (3): run_all(), load(), MarketplaceSearchGoldenTests
-
-### Community 2179 - "JoinRoomCodeTests"
-Cohesion: 0.14
-Nodes (12): 1. 방 상태 API: `GET /api/games/{id}/room-status?class_id=`, 2. 서버 확인 추가, 3. 학생 실행 셸 페이지(새로 만듦): `cloud/site/game-play.html` + `cloud/site/game-play.js`, 4. 퀴즈 학생 화면, GAME-STOP — 관제실 '방 닫기'를 이미 게임 중인 학생에게도 반영, 구현 결정, 범위 밖, 완료 조건 (+4 more)
+### Community 2176 - "applyTier"
+Cohesion: 0.60
+Nodes (5): applyTier(), buildGlass(), releaseGlass(), resize(), sizeGlass()
 
 ### Community 2180 - "ctl"
 Cohesion: 0.67
 Nodes (3): ctl(), editorHintId(), labelsOf()
 
-### Community 2181 - "g"
-Cohesion: 0.25
-Nodes (3): g, fakeStore(), s
+### Community 2182 - "It"
+Cohesion: 0.24
+Nodes (6): S(), y(), J(), M(), Ct(), It()
+
+### Community 2186 - "export_v2.js"
+Cohesion: 0.40
+Nodes (4): code, fs, mapPath, path
 
 ### Community 2187 - "통합 게임 운영 — 분리 엔진 / 공통 관리 / 단일 접속"
 Cohesion: 0.25
 Nodes (7): 검증 / 측정 경계, 공통 실행 관리, 교사 / 학급 제한 모드, 구조, 보존 / 복구, 통합 게임 운영 — 분리 엔진 / 공통 관리 / 단일 접속, 화면
 
-### Community 2190 - "furniture-expansion-48/source/plant_geometry.py"
-Cohesion: 0.38
-Nodes (4): blob(), geometry_hash(), lance(), tint()
+### Community 2190 - "fix_adjacent.js"
+Cohesion: 0.40
+Nodes (4): code, fs, p, path
 
 ### Community 2191 - "생각쑥쑥 온라인·설치형 앱 설계"
 Cohesion: 0.29
 Nodes (7): Windows 설치 배포·기기 등록 구현 — 2026-11-03, 게임 모듈화 분석 선행 요청 — 2026-11-01, 등록 서버·서명 수업 후속 구현 — 2026-11-03, 문서, 생각쑥쑥 온라인·설치형 앱 설계, 설치판 다운로드 안내 — 2026-11-03, 현재 확정 방향
 
+### Community 2192 - "fix_root_adjacent.js"
+Cohesion: 0.40
+Nodes (4): code, fs, p, path
+
 ### Community 2193 - "650개 후보 × 2 모델 제작 완료"
-Cohesion: 0.29
-Nodes (6): 650개 후보 × 2 모델 제작 완료, 남은 기능과 범위, 산출물과 등록, 실내 연결, 제작 내용, 확인 근거
+Cohesion: 0.33
+Nodes (5): 650개 후보 × 2 모델 제작 완료, 남은 기능과 범위, 산출물과 등록, 제작 내용, 확인 근거
 
 ### Community 2194 - "apply_map_editor_road_tools_proper.js"
-Cohesion: 0.09
-Nodes (17): code, disposeIdx, editorPath, fs, helperIdx, path, classCode, classroomPath (+9 more)
+Cohesion: 0.29
+Nodes (6): code, disposeIdx, editorPath, fs, helperIdx, path
 
 ### Community 2195 - "전체 게임 실행 보완 — 2차 묶음 검증 보고서"
 Cohesion: 0.29
 Nodes (7): EduWorld 성능·용량 측정, 결과 요약, 다섯 게임 브라우저 결과, 승인 서버 게임 범위와 남은 차단, 재현 명령과 증거, 전체 게임 실행 보완 — 2차 묶음 검증 보고서, 코드 변경
 
-### Community 2196 - "update_demo_section.js"
-Cohesion: 0.29
-Nodes (6): code, eIdx, filePath, fs, path, sIdx
+### Community 2196 - "update_classroom.js"
+Cohesion: 0.40
+Nodes (4): classroomPath, code, fs, path
 
 ### Community 2198 - ".test_17_cloud_route_dispatch_and_origin"
 Cohesion: 0.33
 Nodes (3): dispatch(), identity_error(), send_json()
 
-### Community 2200 - "EduWorld 3D 단계 5 보고 — 학급 운영과 회차 복구"
-Cohesion: 0.29
-Nodes (6): EduWorld 3D 단계 5 보고 — 학급 운영과 회차 복구, 구현 내용, 목표와 기존 기반, 변경 파일, 오픈소스 선행 조사 (GitHub, 2026-10-24), 자동 검증 결과와 제한
+### Community 2199 - "update_map_editor_road_tools.js"
+Cohesion: 0.40
+Nodes (4): code, editorPath, fs, path
+
+### Community 2200 - "Final feature-gap audit A01–A17 (2026-10-25 follow-up wave)"
+Cohesion: 0.40
+Nodes (5): Added in this wave, Classification, Consolidated verification (this wave), Final feature-gap audit A01–A17 (2026-10-25 follow-up wave), Not run / needs a real environment
 
 ### Community 2202 - "과제 내기·채점 화면 개선 계획 (ASSIGN-UI)"
 Cohesion: 0.33
 Nodes (5): 2. 정할 것, 3. 카드, 4. 하지 않을 것, 5. 확인 방법, 과제 내기·채점 화면 개선 계획 (ASSIGN-UI)
 
-### Community 2203 - "기본 게임 6개를 플랫폼 제품으로 돌리기 실행 절차서 (GAME-T4, GAME-T5)"
-Cohesion: 0.20
-Nodes (6): T5 배포 전 확인, 기본 게임 6개를 플랫폼 제품으로 돌리기 실행 절차서 (GAME-T4, GAME-T5), 순서, 알아 둘 것, 어떻게 고르는가, 엔진 게임 5종 (GAME-V15)
+### Community 2203 - "cardsIn"
+Cohesion: 0.60
+Nodes (5): cardBox(), cardsIn(), collect(), headingText(), visible()
 
 ### Community 2204 - "기능 대응표"
 Cohesion: 0.33
@@ -9333,13 +9343,29 @@ Nodes (6): 검증 근거와 한계, 게임 서버 배치와 실시간 교사 현
 Cohesion: 0.33
 Nodes (5): UI-PLT-06 교사 작업 화면 정리: 설계도 스타일, 목록 먼저, 버튼 위계, 건드리지 말 것, 목표, 완료 확인, 테스트
 
+### Community 2206 - "카드 B — 관리실 (thinkgrow-admin)"
+Cohesion: 0.50
+Nodes (4): 건드리지 말 것, 카드 B — 관리실 (thinkgrow-admin), 테스트, 할 일
+
+### Community 2207 - "사용자 답변에 따른 현행 설계 결정"
+Cohesion: 0.50
+Nodes (4): 두 저장소와 공통 코드, 사용자 답변에 따른 현행 설계 결정, 아직 필요한 값, 후속 작업 요청
+
+### Community 2208 - "15. OpenCode 후속 보존·충돌 조사 검토 (2026-11-01)"
+Cohesion: 0.50
+Nodes (4): 15. OpenCode 후속 보존·충돌 조사 검토 (2026-11-01), G0 분기 기반 수정, 구현 검수 보강, 추가 확인 결과와 처리
+
+### Community 2210 - "constructor"
+Cohesion: 0.09
+Nodes (15): bc, compileCubemapShader(), compileEquirectangularShader(), _compileMaterial(), constructor(), d(), u(), ge (+7 more)
+
 ### Community 2211 - "학생용_프로그램/game-entry.js"
 Cohesion: 0.40
 Nodes (5): engines, enterGame(), hashParams, loadClassGames(), searchParams
 
-### Community 2212 - "updateGameHubUI"
-Cohesion: 0.33
-Nodes (6): 3.1 안내 문구 위치, 3.2 실제 구현 연결 체인, 3.3 검증 결론: "반쪽짜리 제한적 동작 (중대한 괴리 존재)", 3. "새 폴더에 두면 자동 감지" 안내의 실제 동작 여부 정밀 검증, renderLeaderboard(), updateGameHubUI()
+### Community 2212 - "사용자 결정·준비 상태 질문 목록"
+Cohesion: 0.50
+Nodes (4): 사용자 결정·준비 상태 질문 목록, 제가 판단·검증할 기술 사항, 제품·운영 결정, 준비 상태·일정 확인
 
 ### Community 2213 - "생각쑥쑥 설치형 오프라인 앱 조사·설계"
 Cohesion: 0.33
@@ -9353,10 +9379,6 @@ Nodes (4): B08–B10 Codex review — 2026-10-27, Passing verification, Regressi
 Cohesion: 0.33
 Nodes (6): 모바일 배포 조건, 목표 전환, 전체 게임 무료 선택 설치·독립 수정 가능성 조사, 판정, 확인한 결합 지점, 후속 검수 조건
 
-### Community 2216 - "apply_add_runtime_exact.js"
-Cohesion: 0.33
-Nodes (5): code, fs, path, regPath, startIdx
-
 ### Community 2217 - "update_student_move.js"
 Cohesion: 0.33
 Nodes (5): code, filePath, fs, path, sIdx
@@ -9369,29 +9391,25 @@ Nodes (5): TSB-TESTENV-20261207 Python 시험 2개 실패 원인 교차 확인 (
 Cohesion: 0.50
 Nodes (4): LLM으로 게임을 규격에 맞추는 프롬프트, 쓰는 순서, 프롬프트 1: 규격에 맞게 고치기, 프롬프트 2: 오류 고치기
 
-### Community 2225 - "UI-PLT-12 작업 보고"
-Cohesion: 0.33
-Nodes (5): UI-PLT-12 작업 보고, 바꾼 파일, 완료 확인, 테스트 결과, 화면 사진
+### Community 2225 - "SYNTHESIS.md"
+Cohesion: 0.50
+Nodes (3): Claude review — teacher card menu: buttons that lead into a hidden card (2026-12-07), Codex review — UI navigation refresh, Teacher map editing — city-building workflow (2026-10-28)
 
-### Community 2229 - "landingFrame"
-Cohesion: 0.40
-Nodes (6): heroRestPose(), landingFrame(), runAnim(), setCam(), easeInOut(), heroShape()
+### Community 2226 - "Codex review — dashboard overview and split login"
+Cohesion: 0.50
+Nodes (4): Codex review — dashboard overview and split login, Follow-up verification — TOOLKIT-DASHBOARD-OVERLAP-20261023, P2 — Fixed classroom-tool launcher covers dashboard content (resolved), Review checks
+
+### Community 2227 - "Findings"
+Cohesion: 0.50
+Nodes (4): Findings, P2 — Dropdown inner height ignores the wrapped header, P2 — Switching dropdowns leaves invisible focusable controls, P2 — Unavailable local diagnosis item opens unrelated settings
 
 ### Community 2230 - "설치판 등록·학생 수업 준비 후속 구현 — 2026-11-03"
-Cohesion: 0.40
-Nodes (5): 검수와 현재 한계, 경로와 보호 경계, 설치판 등록·학생 수업 준비 후속 구현 — 2026-11-03, 실제 서비스, 이어갈 순서
+Cohesion: 0.18
+Nodes (9): 검사, 설치판 기기 등록 API 구현 — 2026-11-03, 연결한 경로, 운영 활성화 전 필요한 설정, 검수와 현재 한계, 경로와 보호 경계, 설치판 등록·학생 수업 준비 후속 구현 — 2026-11-03, 실제 서비스 (+1 more)
 
-### Community 2231 - "fix_map_slope_exact.js"
-Cohesion: 0.40
-Nodes (4): code, fs, mapPath, path
-
-### Community 2232 - "fix_window_listener.js"
-Cohesion: 0.40
-Nodes (4): code, editorPath, fs, path
-
-### Community 2233 - "update_css.js"
-Cohesion: 0.40
-Nodes (4): css, cssPath, fs, path
+### Community 2233 - "settle"
+Cohesion: 0.50
+Nodes (4): answerAll(), helpConfirmButton(), rejectionsDuring(), settle()
 
 ### Community 2234 - "update_map_editor.js"
 Cohesion: 0.40
@@ -9401,29 +9419,29 @@ Nodes (4): code, editorPath, fs, path
 Cohesion: 0.40
 Nodes (4): code, fs, path, teacherPath
 
-### Community 2236 - "STAB-W0B-HTTP-20261109 보고서"
-Cohesion: 0.40
-Nodes (4): STAB-W0B-HTTP-20261109 보고서, 검증과 제한, 근거와 변경, 후속: 자식 종료 상태와 기존 검사 후보
+### Community 2238 - "Android·iPad·iPhone·Mac 검수 대체 조사"
+Cohesion: 0.67
+Nodes (3): Android·iPad·iPhone·Mac 검수 대체 조사, 공식 근거, 권고 검수 순서
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `MSYS_NO_PATHCONV`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 21827 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **457 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 21855 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **454 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ConfigNamespace` connect `ConfigNamespace` to `XFAObject`, `ContentObject`, `pdf.worker.mjs`, `showcase-doc-viewer.mjs`, `ColorSpace`, `cloudNetworkDiagnosticsPanel`, `test_inquiry_teacher_x5.js`?**
-  _High betweenness centrality (0.119) - this node is a cross-community bridge._
+- **Why does `ConfigNamespace` connect `ConfigNamespace` to `XFAObject`, `ContentObject`, `pdf.worker.mjs`, `showcase-doc-viewer.mjs`, `ref_node_fs`, `ColorSpace`, `renderAttendance`?**
+  _High betweenness centrality (0.113) - this node is a cross-community bridge._
 - **Are the 285 inferred relationships involving `IdentityError` (e.g. with `AccountSetupService` and `AdaptiveDiagnosticsService`) actually correct?**
   _`IdentityError` has 285 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `MSYS_NO_PATHCONV` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `XFAObject` be split into smaller, more focused modules?**
   _Cohesion score 0.0053197181160860325 - nodes in this community are weakly interconnected._
-- **Why does `ws()` connect `pt` to `Kn`, `St`, `parseObject`, `parseObject`, `vt`, `Ce`, `js/three.min.js`, `Bs`, `test_inquiry_teacher_x5.js`, `yt`, `Lt`, `tn`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
-- **Should `os` be split into smaller, more focused modules?**
-  _Cohesion score 0.011267938472114805 - nodes in this community are weakly interconnected._
-- **Why does `zs()` connect `Bs` to `학생용_프로그램/vendor/three/three.module.min.js`, `Ci`, `pt`, `Jn`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+- **Why does `ws()` connect `pt` to `Kn`, `St`, `yc`, `parseObject`, `vt`, `Ce`, `Ji`, `ref_node_fs`, `js/three.min.js`, `yt`, `Lt`, `tn`?**
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **Should `handler_for` be split into smaller, more focused modules?**
+  _Cohesion score 0.014797747055811572 - nodes in this community are weakly interconnected._
+- **Why does `IdentityError` connect `IdentityError` to `handler_for`, `SessionTimingTests`, `json`, `CloudInquirySubjectServiceTests`, `run_case`, `ManifestRuntimeTests`, `InternalAuthTests`, `test_guardian_engagement_attendance.py`, `_run_case`, `.get_growth_timeline`, `OrdinaryMediaBackupTests`, `구현 결정`, `MarketplaceCovers`, `MarketplacePopularStore`, `TeacherReadinessOnlineTests`, `_Handler`, `AdminReviewServiceTests`, `GuardianEngagementService`, `EvaluationMaterialsService`, `_clear_room_cache`, `.test_backup_upload_is_create_only_and_readback_verified`, `DailyScheduleTests`, `FakeTranslationAI`, `._write_classroom_actions`, `ServerGameLifecyclePhase2Tests`, `.publish`, `ServerGameStateService`, `golden_extensions_write.py`, `GameSubmissionsMixin`, `.save`, `AdminApplicationBridge`, `SchoolAdminTeacherService`, `ClassFocusModeService`, `ServerGamePipelineTests`, `ExternalLinkService`, `html`, `MarketplaceSearchMixin`, `.error_of`, `golden_game_routes.py`, `handler_for_offline`, `.read`, `A16-COPY-AND-ASSIGN-20261025 report`, `golden_api_dispatch_routes.py`, `JoinRoomCodeTests`, `GameSharesMixin`, `ClassMaterialsService`, `BackupService`, `ExhibitionTests`, `LearningSecurityUnitTests`, `TasksAnnouncementsService`, `build_world`, `golden_problem_packages.py`, `SchoolAdminDashboardService`, `FakeIdentity`, `golden_game_report.py`, `.ref`, `RateLimitPrivacyTests`, `ServerGameStateRestoreTests`, `CloudHelpRequestQueueTests`, `inspect_server_package`, `assessment_data.py`, `GameServiceWiringTests`, `Database`, `MarketplacePaymentService`, `.seed_game_share`, `온라인 전환 잔여 작업 — 병렬 구현 공통 계약`, `MockFirestoreDB`, `ClassroomDataService`, `NotificationService`, `ClassroomToolkitService`, `BackupRestoreMixin`, `OidcFlowTests`, `golden_inquiry_routes_cloud.py`, `RemovedGameTests`, `FirebaseStage5Tests`, `IdentityError`, `FirebaseAccountSetupTests`, `AdaptiveDiagnosticsService`, `make`, `Assessment`, `ProductVersionTests`, `RosterImportTests`, `_iso_text`, `golden_backup_restore_missing.py`, `MockDocRef`, `.queue`, `RuntimeErrorResponse`, `ClassShowcaseService`, `CloudInquiryService`, `test_school_applications_public.py`, `golden_game_share_install.py`, `golden_lesson_flows.py`, `FakeRetentionService`, `.save_student`, `GameVisibilityIntegrationTests`, `Any`, `ModuleBackupScopeTests`, `service_container.py`, `MarketplaceBuiltinGameTests`, `golden_backup_rehearse_restore.py`, `JigsawInquiryMixin`, `CoTeacherInviteTests`, `new_service`, `WellbeingService`, `game_content_shares.py`, `OfflineDeviceTests`, `Any`, `NetworkDiagnosticsService`, `FakeBlob`, `SyntheticBase`, `BackupBase`, `GameContentTests`, `InteractiveMaterialsService`, `VoteService`, `server_game_cloud.py`, `EvaluationAIMixin`, `BackupConsistencyTests`, `MockFirestore`, `migrate_game_products.py`, `PolicyTests`, `FakeIdentity`, `카드 B22-open — 앱 목록에서 B22가 열리지 않는 문제 (2026-11-20)`, `ClassGameReportTests`, `webp_bytes`, `safe_id`, `ShowcaseMediaBackupTests`, `TestQuestionPackageSharing`, `ServerGameStateTests`, `_parse_content_grant_path`, `구현 결정`, `AiPromiseStatusTests`, `builtin_products.py`, `GamePackageInspectionTests`, `EngineTests`, `.get_growth_timeline`, `FakeIdentityService`, `OfflineSubmissionTests`, `GameContentService`, `.provision`, `queue_retired_service`, `.submit_answer`, `ClassExhibitionService`, `TestShowcaseMedia`, `.set_student_jigsaw_exemption`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._

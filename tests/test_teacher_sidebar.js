@@ -115,3 +115,31 @@ test('a jump into a hidden card shows that card first', () => {
   assert.match(js, /addEventListener\('hashchange', revealHash\)/);
   assert.match(js, /r\.attributeName === 'open' && r\.target\.open\) reveal\(r\.target\)/);
 });
+
+test('an action whose result lands in another card shows that card', () => {
+  // TeacherSidebar.choose(title): shown now and after the redraw the action starts; it wins over a fresh card once.
+  assert.match(js, /window\.TeacherSidebar = \{ render, hide, choose \};/);
+  assert.match(js, /if \(asked >= 0\) show\(asked, \{ scroll: true \}\);\n\s+else if \(fresh >= 0\)/);
+  // Picking a folded card from the menu opens it; '#…' links on the page show their target's card.
+  assert.match(js, /:scope > details:not\(\[open\]\)/);
+  assert.match(js, /closest\('#workspace a\[href\^="#"\]'\)/);
+  const calls = {
+    '학생용_프로그램/essay.js': ['나와 공유된 학급', '학생 목록', '보관된 학급', '과제·제출 현황'],
+    'cloud/site/cloud-learning-ui.js': ['문제은행', '과제·제출 현황', '내 수업'],
+    'cloud/site/cloud-attendance-teacher-ui.js': ['학생별 출결'],
+    'cloud/site/cloud-adaptive-diagnostics-ui.js': ['진단 현황 및 추천 검토', '진단 경로 만들기', '진단 경로 수정'],
+    'cloud/site/cloud-class-focus-ui.js': ['현재 집중 상태'],
+    'cloud/site/cloud-interactive-materials-ui.js': ['내 퀘스트', '이 학급에 낸 퀘스트'],
+    'cloud/site/cloud-guardian-teacher-ui.js': ['현재 공유 중인 요약'],
+  };
+  // A new poll is its own card, titled with the poll's own title.
+  assert.match(read('cloud/site/cloud-vote-ui.js'), /globalThis\.TeacherSidebar\?\.choose\(title\.value\.trim\(\)\);\n\s+await refresh\(\);/);
+  for (const [rel, titles] of Object.entries(calls)) {
+    const source = read(rel);
+    for (const title of titles) {
+      assert.ok(source.includes("globalThis.TeacherSidebar?.choose('" + title + "')"), rel + ' shows ' + title);
+      // The named card exists in the code (a typo would silently do nothing).
+      assert.ok(/card\(|section\(|gCard\(/.test(source) && read(rel === 'cloud/site/cloud-learning-ui.js' && title === '문제은행' ? '학생용_프로그램/essay-problem.js' : rel === 'cloud/site/cloud-learning-ui.js' && title === '과제·제출 현황' ? '학생용_프로그램/essay.js' : rel).includes("'" + title + "'"), 'card title exists: ' + title);
+    }
+  }
+});

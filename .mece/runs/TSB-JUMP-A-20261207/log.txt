@@ -3,3 +3,1156 @@
 [0m
 timestamp=2026-12-07T02:50:01.890Z level=WARN run=94081d15 message="duplicate skill name" name=graphify existing=/home/user/school-class-allinone-platform/.agents/skills/graphify/SKILL.md duplicate=/home/user/school-class-allinone-platform/.opencode/skills/graphify/SKILL.md
 timestamp=2026-12-07T02:50:06.841Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=true agent=title mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T02:50:31.197Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T02:50:33.742Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+그래프 지침을 먼저 적용해 관련 코드를 찾고, 지정된 `essay.js`만 읽어 카드 간 이동과 해당 없음 사례를 분류한 뒤 `REPORT.md`만 작성하겠습니다. 시험이나 서버 실행은 하지 않겠습니다.
+[0m# [0mTodos
+[•] 작업 지시와 graphify 절차를 확인한다
+[ ] essay.js의 교사 화면 흐름과 카드 경계를 조사한다
+[ ] 근거와 줄 번호를 정리해 지정된 REPORT.md만 작성한다
+[0m
+[0m→ [0mSkill "graphify"
+[0m
+[0m$ [0mecho "[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context." ; graphify query "In 학생용_프로그램/essay.js, identify teacher view or utility outer card sections, their h2 titles, and any functions or controls that navigate to or update elements in other cards."
+[graphify] knowledge graph at graphify-out/. For focused questions, run graphify query with your question (scoped subgraph, usually much smaller than GRAPH_REPORT.md) instead of grepping raw files. Read GRAPH_REPORT.md only for broad architecture context.
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['controls', 'elements', 'PaperCardScanMixin', 'card()', 'update()', 'View', 'Teacher', 'FUNCTIONS', 'navigate()', 'other', 'ESSAY', 'cardsIn()', '학생용_프로그램/vendor/three/three.module.min.js', 'UtilityModulesX2', '📂 프로그램 구성 안내', 'voteRouter', 'withProblemTitles()', '._computeIntersections()', '.test_reassignment_retires_legacy_identifying_pairs_without_blocking_new_reviews()'] | 2426 nodes found
+
+[!] TRUNCATED: showing 60 of 2426 nodes (~2000-token budget). The answer may be among the 2366 cut nodes — raise the token budget to 75333 to get all 2426 (CLI: --budget 75333, MCP: token_budget=75333). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE controls [src=cloud/site/showcase-doc-viewer.mjs loc=L11 community=showcase-doc-viewer.mjs]
+NODE elements [src=experiments/eduworld-3d-prototype/assets/library/animals/research/face-deformation-plan-2026-10-27/verify_plan.cjs loc=L12 community=ref_node_vm]
+NODE PaperCardScanMixin [src=cloud/learning_ext_cardscan.py loc=L31 community=IdentityError]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE withProblemTitles() [src=학생용_프로그램/essay.js loc=L1906 community=essay.js]
+NODE cardsIn() [src=학생용_프로그램/teacher-sidebar.js loc=L61 community=teacher-sidebar.js]
+NODE 학생용_프로그램/vendor/three/three.module.min.js [src=학생용_프로그램/vendor/three/three.module.min.js loc=L1 community=학생용_프로그램/vendor/three/three.module.min.js]
+NODE View [src=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx loc=L15 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE update() [src=교사용_프로그램/edu-runner-3d/frontend_build/js/game.js loc=L1156 community=update]
+NODE Teacher [src=교사용_프로그램/edu-runner-3d/client/src/types.ts loc=L2 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE voteRouter [src=교사용_프로그램/vote/server.js loc=L567 community=vote/server.js]
+NODE ._computeIntersections() [src=experiments/meadow-3d/vendor/three/three.module.min.js loc=L6 community=Bs]
+NODE FUNCTIONS [src=tests/test_thinkgrow_ui_bundle.js loc=L25 community=test_thinkgrow_ui_bundle.js]
+NODE navigate() [src=tests/game_execution_phase2_harness.js loc=L136 community=game_execution_phase2_harness.js]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE other [src=tests/run_game_stack.js loc=L23 community=run_game_stack.js]
+NODE .test_reassignment_retires_legacy_identifying_pairs_without_blocking_new_reviews() [src=tests/test_firebase_learning_extensions.py loc=L3135 community=LearningSecurityUnitTests]
+NODE UtilityModulesX2 [src=tests/test_utility_modules_x2.py loc=L39 community=2026-11-25 통합 배포 순서표]
+NODE 📂 프로그램 구성 안내 [src=교사용_프로그램/donut/README.md loc=L6 community=🍩 스마트 도넛 카운티 (Smart Donut County)]
+NODE showcase-doc-viewer.mjs [src=cloud/site/showcase-doc-viewer.mjs loc=L1 community=showcase-doc-viewer.mjs]
+NODE updateButtons() [src=cloud/site/showcase-doc-viewer.mjs loc=L46 community=showcase-doc-viewer.mjs]
+NODE load() [src=cloud/site/showcase-doc-viewer.mjs loc=L130 community=showcase-doc-viewer.mjs]
+NODE renderPdfPage() [src=cloud/site/showcase-doc-viewer.mjs loc=L51 community=showcase-doc-viewer.mjs]
+NODE message() [src=cloud/site/showcase-doc-viewer.mjs loc=L27 community=showcase-doc-viewer.mjs]
+NODE renderHwpPage() [src=cloud/site/showcase-doc-viewer.mjs loc=L90 community=showcase-doc-viewer.mjs]
+NODE failed() [src=cloud/site/showcase-doc-viewer.mjs loc=L31 community=showcase-doc-viewer.mjs]
+NODE pageFromHash() [src=cloud/site/showcase-doc-viewer.mjs loc=L38 community=showcase-doc-viewer.mjs]
+NODE move() [src=cloud/site/showcase-doc-viewer.mjs loc=L43 community=showcase-doc-viewer.mjs]
+NODE readBounded() [src=cloud/site/showcase-doc-viewer.mjs loc=L114 community=showcase-doc-viewer.mjs]
+NODE registerTextMeasure() [src=cloud/site/showcase-doc-viewer.mjs loc=L82 community=showcase-doc-viewer.mjs]
+NODE canvas [src=cloud/site/showcase-doc-viewer.mjs loc=L9 community=showcase-doc-viewer.mjs]
+NODE hwpImage [src=cloud/site/showcase-doc-viewer.mjs loc=L10 community=showcase-doc-viewer.mjs]
+NODE larger [src=cloud/site/showcase-doc-viewer.mjs loc=L15 community=showcase-doc-viewer.mjs]
+NODE next [src=cloud/site/showcase-doc-viewer.mjs loc=L13 community=showcase-doc-viewer.mjs]
+NODE previous [src=cloud/site/showcase-doc-viewer.mjs loc=L12 community=showcase-doc-viewer.mjs]
+NODE smaller [src=cloud/site/showcase-doc-viewer.mjs loc=L14 community=showcase-doc-viewer.mjs]
+NODE status [src=cloud/site/showcase-doc-viewer.mjs loc=L8 community=showcase-doc-viewer.mjs]
+NODE learning_ext_cardscan.py [src=cloud/learning_ext_cardscan.py loc=L1 community=IdentityError]
+NODE ._paper_card_view() [src=cloud/learning_ext_cardscan.py loc=L55 community=IdentityError]
+NODE .confirm_paper_card() [src=cloud/learning_ext_cardscan.py loc=L202 community=IdentityError]
+NODE .create_paper_card_session() [src=cloud/learning_ext_cardscan.py loc=L103 community=IdentityError]
+NODE ._paper_card_session_doc() [src=cloud/learning_ext_cardscan.py loc=L41 community=IdentityError]
+NODE .resolve_paper_card() [src=cloud/learning_ext_cardscan.py loc=L170 community=IdentityError]
+NODE ._paper_card_token_hash() [src=cloud/learning_ext_cardscan.py loc=L38 community=IdentityError]
+NODE .get_paper_card_session() [src=cloud/learning_ext_cardscan.py loc=L166 community=IdentityError]
+NODE ._paper_card_roster() [src=cloud/learning_ext_cardscan.py loc=L84 community=IdentityError]
+NODE Paper-card scan sessions; authorization helpers and audit remain service-owned. [src=cloud/learning_ext_cardscan.py loc=L32 community=IdentityError]
+NODE Paper-card scan operations (A13) for ``LearningExtensionsService``.… [src=cloud/learning_ext_cardscan.py loc=L1 community=IdentityError]
+NODE commit() [src=cloud/learning_ext_cardscan.py loc=L216 community=IdentityError]
+NODE showCodeCards() [src=학생용_프로그램/essay.js loc=L2254 community=essay.js]
+NODE beforeNavigate() [src=학생용_프로그램/essay.js loc=L15 community=teacherNavGroups]
+NODE openUtilityPanel() [src=학생용_프로그램/essay.js loc=L1195 community=openUtilityPanel]
+NODE foldCard() [src=학생용_프로그램/essay.js loc=L1423 community=essay.js]
+NODE classView() [src=학생용_프로그램/essay.js loc=L2584 community=essay.js]
+NODE assignmentView() [src=학생용_프로그램/essay.js loc=L2965 community=essay.js]
+NODE recordsView() [src=학생용_프로그램/essay.js loc=L3253 community=essay.js]
+NODE gradeView() [src=학생용_프로그램/essay.js loc=L3126 community=essay.js]
+NODE studentPicturePasswordView() [src=학생용_프로그램/essay.js loc=L2285 community=essay.js]
+NODE leaveCurrentView() [src=학생용_프로그램/essay.js loc=L22 community=openUtilityPanel]
+NODE assignmentHubView() [src=학생용_프로그램/essay.js loc=L2931 community=essay.js]
+... (truncated — 2366 more nodes cut by ~2000-token budget)
+[0m
+[0m→ [0mRead README.md[90m [limit=2000][0m
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*=\s*['"]#|href=['"]#|\.open\s*=\s*true|setAttribute\(\s*['"]open|hidden\s*=\s*false|classList\.remove\(\s*['"]hidden|\.click\s*\(|dispatchEvent|querySelector\s*\(|getElementById\s*\("[90m in 학생용_프로그램 · 57 matches[0m
+[0m→ [0mRead 학생용_프로그램/teacher-sidebar.js[90m [limit=230][0m
+[0m→ [0mRead .mece/cells/TSB-JUMP-A-20261207/TASK.md
+[0m
+[0m$ [0mgraphify query "In 학생용_프로그램/essay.js, trace cross-card interactions involving class records, assignments, grades, teacher settings, focus, scrolling, dialogs, and rendering to other views."
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['Teacher views student records for a specific general task.', 'assignments', 'GRADES', 'Trace', 'views()', 'Settings', 'FOCUS', 'cross()', 'card()', 'Teacher', 'dialogs', 'other', '.records()', 'ESSAY', 'RenderingCancelledException', '학생용_프로그램/vendor/three/three.module.min.js', 'ClassShowcaseService', '📂 프로그램 구성 안내', 'All-or-nothing scoring for interactions whose order matters.'] | 3225 nodes found
+
+[!] TRUNCATED: showing 74 of 3225 nodes (~2000-token budget). The answer may be among the 3151 cut nodes — raise the token budget to 102862 to get all 3225 (CLI: --budget 102862, MCP: token_budget=102862). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE Teacher views student records for a specific general task. [src=서버/essay_tasks.py loc=L359 community=EssayFeatureMixin]
+NODE assignments [src=학생용_프로그램/essay.js loc=L4 community=essay.js]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE GRADES [src=교사용_프로그램/edu-runner-3d/server.js loc=L199 community=교사용_프로그램/edu-runner-3d/server.js]
+NODE Trace [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L50682 community=XFAObject]
+NODE views() [src=experiments/eduworld-3d-prototype/assets/library/buildings/facility-expansion-20261027/source/publish_facilities.py loc=L31 community=json]
+NODE Settings [src=cloud/config.py loc=L15 community=os]
+NODE FOCUS [src=cloud/site/games-corridor.js loc=L66 community=games-corridor.js]
+NODE cross() [src=experiments/eduworld-3d-prototype/assets/library/animals/expansion-160/source/world_common.py loc=L43 community=Asset]
+NODE 학생용_프로그램/vendor/three/three.module.min.js [src=학생용_프로그램/vendor/three/three.module.min.js loc=L1 community=학생용_프로그램/vendor/three/three.module.min.js]
+NODE ClassShowcaseService [src=cloud/class_showcase.py loc=L132 community=ClassShowcaseService]
+NODE All-or-nothing scoring for interactions whose order matters. [src=cloud/qti_export.py loc=L224 community=qti_export.py]
+NODE Teacher [src=교사용_프로그램/edu-runner-3d/client/src/types.ts loc=L2 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE dialogs [src=tests/test_server_game_permissions_browser.js loc=L15 community=run_game_stack.js]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE other [src=tests/run_game_stack.js loc=L23 community=run_game_stack.js]
+NODE RenderingCancelledException [src=cloud/site/vendor/pdfjs/pdf.mjs loc=L1281 community=pdf.mjs]
+NODE 📂 프로그램 구성 안내 [src=교사용_프로그램/donut/README.md loc=L6 community=🍩 스마트 도넛 카운티 (Smart Donut County)]
+NODE .records() [src=tests/test_firebase_backup_modules.py loc=L82 community=ModuleBackupScopeTests]
+NODE .get_general_task_records() [src=서버/essay_tasks.py loc=L358 community=EssayFeatureMixin]
+NODE EssayTasksMixin [src=서버/essay_tasks.py loc=L38 community=json]
+NODE ._get_task_summary_stats() [src=서버/essay_tasks.py loc=L342 community=EssayFeatureMixin]
+NODE coteacherSharedClasses() [src=학생용_프로그램/essay.js loc=L1789 community=essay.js]
+NODE coteacherClassBody() [src=학생용_프로그램/essay.js loc=L1698 community=essay.js]
+NODE foldCard() [src=학생용_프로그램/essay.js loc=L1423 community=essay.js]
+NODE showCodeCards() [src=학생용_프로그램/essay.js loc=L2254 community=essay.js]
+NODE setClassId() [src=학생용_프로그램/essay.js loc=L1814 community=essay.js]
+NODE coteacherReceivedInvites() [src=학생용_프로그램/essay.js loc=L1672 community=essay.js]
+NODE coteacherPermissionText() [src=학생용_프로그램/essay.js loc=L1623 community=essay.js]
+NODE coteacherDateText() [src=학생용_프로그램/essay.js loc=L1633 community=essay.js]
+NODE assignmentStatus() [src=학생용_프로그램/essay.js loc=L1903 community=essay.js]
+NODE recordsView() [src=학생용_프로그램/essay.js loc=L3253 community=essay.js]
+NODE essay.js [src=학생용_프로그램/essay.js loc=L1 community=essay.js]
+NODE classView() [src=학생용_프로그램/essay.js loc=L2584 community=essay.js]
+NODE teacherSetupDone() [src=학생용_프로그램/essay.js loc=L216 community=onboardingView]
+NODE el() [src=학생용_프로그램/essay.js loc=L28 community=essay.js]
+NODE assignmentView() [src=학생용_프로그램/essay.js loc=L2965 community=essay.js]
+NODE openReport() [src=학생용_프로그램/essay.js loc=L3031 community=essay.js]
+NODE gradeView() [src=학생용_프로그램/essay.js loc=L3126 community=essay.js]
+NODE studentPicturePasswordView() [src=학생용_프로그램/essay.js loc=L2285 community=essay.js]
+NODE section() [src=학생용_프로그램/essay.js loc=L1873 community=essay.js]
+NODE openUtilityPanel() [src=학생용_프로그램/essay.js loc=L1195 community=openUtilityPanel]
+NODE render() [src=학생용_프로그램/essay.js loc=L2298 community=essay.js]
+NODE api() [src=학생용_프로그램/essay.js loc=L1300 community=essay.js]
+NODE showError() [src=학생용_프로그램/essay.js loc=L47 community=essay.js]
+NODE button() [src=학생용_프로그램/essay.js loc=L35 community=essay.js]
+NODE isCloudMode() [src=학생용_프로그램/essay.js loc=L207 community=essay.js]
+NODE notice() [src=학생용_프로그램/essay.js loc=L40 community=essay.js]
+NODE beforeNavigate() [src=학생용_프로그램/essay.js loc=L15 community=teacherNavGroups]
+NODE leaveCurrentView() [src=학생용_프로그램/essay.js loc=L22 community=openUtilityPanel]
+NODE add() [src=학생용_프로그램/essay.js loc=L34 community=essay.js]
+NODE navigateTo() [src=학생용_프로그램/essay.js loc=L1110 community=essay.js]
+NODE assignmentHubView() [src=학생용_프로그램/essay.js loc=L2931 community=essay.js]
+NODE refresh() [src=학생용_프로그램/essay.js loc=L1911 community=essay.js]
+NODE field() [src=학생용_프로그램/essay.js loc=L1402 community=essay.js]
+NODE draw() [src=학생용_프로그램/essay.js loc=L3074 community=essay.js]
+NODE credentialModal() [src=학생용_프로그램/essay.js loc=L1243 community=essay.js]
+NODE observationForm() [src=학생용_프로그램/essay.js loc=L1434 community=essay.js]
+NODE option() [src=학생용_프로그램/essay.js loc=L1466 community=essay.js]
+NODE helpNote() [src=학생용_프로그램/essay.js loc=L1884 community=cloud-wellbeing-ui.js]
+NODE drawOrder() [src=학생용_프로그램/essay.js loc=L3013 community=essay.js]
+NODE deploy() [src=학생용_프로그램/essay.js loc=L3023 community=essay.js]
+NODE empty() [src=학생용_프로그램/essay.js loc=L1467 community=essay.js]
+NODE stamp() [src=학생용_프로그램/essay.js loc=L1805 community=essay.js]
+NODE applyImport() [src=학생용_프로그램/essay.js loc=L2750 community=essay.js]
+NODE runPreview() [src=학생용_프로그램/essay.js loc=L2740 community=essay.js]
+NODE lazyFold() [src=학생용_프로그램/essay.js loc=L1581 community=essay.js]
+NODE renderPictureButtons() [src=학생용_프로그램/essay.js loc=L2017 community=essay.js]
+NODE change() [src=학생용_프로그램/essay.js loc=L3029 community=essay.js]
+NODE renderPreview() [src=학생용_프로그램/essay.js loc=L2720 community=essay.js]
+NODE save() [src=학생용_프로그램/essay.js loc=L3223 community=essay.js]
+NODE status() [src=학생용_프로그램/essay.js loc=L1807 community=essay.js]
+NODE mappingPayload() [src=학생용_프로그램/essay.js loc=L2714 community=essay.js]
+NODE cleanup() [src=학생용_프로그램/essay.js loc=L10 community=openUtilityPanel]
+... (truncated — 3151 more nodes cut by ~2000-token budget)
+[0m
+[0m$ [0mgraphify query "In 학생용_프로그램/essay.js, enumerate view render functions and h2 card containers for teacher main and utility screens, especially cards with list/status rerenders and controls that target IDs or selectors."
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['renderCards()', 'renderIdeaCards()', 'renderPeerReviewCard()', 'controls', 'ids', 'card()', 'main()', 'status()', 'render()', 'list()', 'View', 'Teacher', 'containers', 'FUNCTIONS', 'screens', 'TARGET', 'ESSAY', 'cardsIn()', '학생용_프로그램/vendor/three/three.module.min.js', 'UtilityModulesX2', '📂 프로그램 구성 안내', 'split_selectors()'] | 2640 nodes found
+
+[!] TRUNCATED: showing 64 of 2640 nodes (~2000-token budget). The answer may be among the 2576 cut nodes — raise the token budget to 81205 to get all 2640 (CLI: --budget 81205, MCP: token_budget=81205). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE renderCards() [src=교사용_프로그램/paper-card-scan.js loc=L177 community=paper-card-scan.js]
+NODE renderIdeaCards() [src=학생용_프로그램/inquiry.js loc=L403 community=학생용_프로그램/inquiry.js]
+NODE renderPeerReviewCard() [src=학생용_프로그램/essay-stage3.js loc=L623 community=renderTouchCanvas]
+NODE controls [src=cloud/site/showcase-doc-viewer.mjs loc=L11 community=showcase-doc-viewer.mjs]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE render() [src=학생용_프로그램/essay.js loc=L2298 community=essay.js]
+NODE cardsIn() [src=학생용_프로그램/teacher-sidebar.js loc=L61 community=teacher-sidebar.js]
+NODE View [src=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx loc=L15 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE 학생용_프로그램/vendor/three/three.module.min.js [src=학생용_프로그램/vendor/three/three.module.min.js loc=L1 community=학생용_프로그램/vendor/three/three.module.min.js]
+NODE ids [src=experiments/eduworld-3d-prototype/assets/library/buildings/landmarks-64/source/validate_doors.cjs loc=L10 community=validate_phase2.cjs]
+NODE status() [src=scripts/builtin_products.py loc=L84 community=argparse]
+NODE main() [src=scripts/offline_device_rollout.py loc=L189 community=argparse]
+NODE list() [src=cloud/site/app-converter.js loc=L15 community=PartialEvaluator]
+NODE Teacher [src=교사용_프로그램/edu-runner-3d/client/src/types.ts loc=L2 community=교사용_프로그램/edu-runner-3d/client/src/teacher/main.tsx]
+NODE screens [src=tests/capture_ui_screens_edge.cjs loc=L20 community=capture_ui_screens_edge.cjs]
+NODE containers [src=cloud/run-server-game.template.yaml loc=L55 community=annotations]
+NODE FUNCTIONS [src=tests/test_thinkgrow_ui_bundle.js loc=L25 community=test_thinkgrow_ui_bundle.js]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE UtilityModulesX2 [src=tests/test_utility_modules_x2.py loc=L39 community=2026-11-25 통합 배포 순서표]
+NODE TARGET [src=tests/test_week_calendar_dates.js loc=L9 community=ref_playwright]
+NODE split_selectors() [src=tests/test_teacher_glass_buttons.py loc=L14 community=TeacherGlassButtonTests]
+NODE 📂 프로그램 구성 안내 [src=교사용_프로그램/donut/README.md loc=L6 community=🍩 스마트 도넛 카운티 (Smart Donut County)]
+NODE generateAnswerCards() [src=교사용_프로그램/paper-card-scan.js loc=L188 community=paper-card-scan.js]
+NODE paper-card-scan.js [src=교사용_프로그램/paper-card-scan.js loc=L1 community=paper-card-scan.js]
+NODE addCard() [src=교사용_프로그램/paper-card-scan.js loc=L161 community=paper-card-scan.js]
+NODE setStatus() [src=교사용_프로그램/paper-card-scan.js loc=L30 community=paper-card-scan.js]
+NODE checklistComplete() [src=교사용_프로그램/paper-card-scan.js loc=L609 community=paper-card-scan.js]
+NODE syncChecklist() [src=교사용_프로그램/paper-card-scan.js loc=L615 community=paper-card-scan.js]
+NODE renderCurrentStudent() [src=교사용_프로그램/paper-card-scan.js loc=L483 community=paper-card-scan.js]
+NODE renderPending() [src=교사용_프로그램/paper-card-scan.js loc=L509 community=paper-card-scan.js]
+NODE renderResults() [src=교사용_프로그램/paper-card-scan.js loc=L629 community=paper-card-scan.js]
+NODE renderSession() [src=교사용_프로그램/paper-card-scan.js loc=L206 community=paper-card-scan.js]
+NODE boot() [src=교사용_프로그램/paper-card-scan.js loc=L769 community=paper-card-scan.js]
+NODE createSession() [src=교사용_프로그램/paper-card-scan.js loc=L217 community=paper-card-scan.js]
+NODE handleRaw() [src=교사용_프로그램/paper-card-scan.js loc=L259 community=paper-card-scan.js]
+NODE confirmRecord() [src=교사용_프로그램/paper-card-scan.js loc=L553 community=paper-card-scan.js]
+NODE persist() [src=교사용_프로그램/paper-card-scan.js loc=L65 community=paper-card-scan.js]
+NODE api() [src=교사용_프로그램/paper-card-scan.js loc=L44 community=paper-card-scan.js]
+NODE clearPending() [src=교사용_프로그램/paper-card-scan.js loc=L708 community=paper-card-scan.js]
+NODE getDetector() [src=교사용_프로그램/paper-card-scan.js loc=L383 community=paper-card-scan.js]
+NODE loadClasses() [src=교사용_프로그램/paper-card-scan.js loc=L89 community=paper-card-scan.js]
+NODE scanLoop() [src=교사용_프로그램/paper-card-scan.js loc=L422 community=paper-card-scan.js]
+NODE startCamera() [src=교사용_프로그램/paper-card-scan.js loc=L396 community=paper-card-scan.js]
+NODE ensureQrDetector() [src=교사용_프로그램/paper-card-scan.js loc=L359 community=paper-card-scan.js]
+NODE exportCsv() [src=교사용_프로그램/paper-card-scan.js loc=L682 community=paper-card-scan.js]
+NODE loadActivities() [src=교사용_프로그램/paper-card-scan.js loc=L118 community=paper-card-scan.js]
+NODE loadSession() [src=교사용_프로그램/paper-card-scan.js loc=L252 community=paper-card-scan.js]
+NODE readImage() [src=교사용_프로그램/paper-card-scan.js loc=L449 community=paper-card-scan.js]
+NODE rejectRecord() [src=교사용_프로그램/paper-card-scan.js loc=L596 community=paper-card-scan.js]
+NODE nowLabel() [src=교사용_프로그램/paper-card-scan.js loc=L36 community=paper-card-scan.js]
+NODE readManual() [src=교사용_프로그램/paper-card-scan.js loc=L466 community=paper-card-scan.js]
+NODE stopCamera() [src=교사용_프로그램/paper-card-scan.js loc=L437 community=paper-card-scan.js]
+NODE uid() [src=교사용_프로그램/paper-card-scan.js loc=L39 community=paper-card-scan.js]
+NODE warnResolve() [src=교사용_프로그램/paper-card-scan.js loc=L330 community=paper-card-scan.js]
+NODE clearLocal() [src=교사용_프로그램/paper-card-scan.js loc=L84 community=paper-card-scan.js]
+NODE drawQr() [src=교사용_프로그램/paper-card-scan.js loc=L144 community=paper-card-scan.js]
+NODE el() [src=교사용_프로그램/paper-card-scan.js loc=L675 community=paper-card-scan.js]
+NODE loadPolyfillScript() [src=교사용_프로그램/paper-card-scan.js loc=L349 community=paper-card-scan.js]
+NODE restoreLocal() [src=교사용_프로그램/paper-card-scan.js loc=L77 community=paper-card-scan.js]
+NODE 학생용_프로그램/inquiry.js [src=학생용_프로그램/inquiry.js loc=L1 community=학생용_프로그램/inquiry.js]
+NODE renderActivityStatus() [src=학생용_프로그램/inquiry.js loc=L332 community=학생용_프로그램/inquiry.js]
+NODE handleAddCard() [src=학생용_프로그램/inquiry.js loc=L631 community=학생용_프로그램/inquiry.js]
+NODE syncChecklist() [src=학생용_프로그램/inquiry.js loc=L693 community=학생용_프로그램/inquiry.js]
+NODE bindFileViewerEvents() [src=학생용_프로그램/inquiry.js loc=L826 community=bindFileViewerEvents]
+... (truncated — 2576 more nodes cut by ~2000-token budget)
+[0m
+작업 범위와 카드 규칙을 확인했습니다. `essay.js`의 검색에서는 이동·열기 관련 후보가 57곳 잡혔고, 이 중 전역 로그인/메뉴 처리와 교사 화면 카드 내부 이동을 나누어 실제 호출 경로와 카드 제목을 확인하고 있습니다.
+[0m# [0mTodos
+[✓] 작업 지시와 graphify 절차를 확인한다
+[•] essay.js의 교사 화면 흐름과 카드 경계를 조사한다
+[ ] 근거와 줄 번호를 정리해 지정된 REPORT.md만 작성한다
+[0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2410, limit=100][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1620, limit=310][0m
+[0m✱ [0mGrep "scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*['"]#"[90m in 학생용_프로그램 · 23 matches[0m
+[0m✱ [0mGrep "\.open\s*=\s*true|setAttribute\(\s*['"]open|hidden\s*=\s*false|classList\.remove\(\s*['"]hidden"[90m in 학생용_프로그램 · 14 matches[0m
+[0m✱ [0mGrep "\.click\s*\(|dispatchEvent|\.value\s*="[90m in 학생용_프로그램 · 38 matches[0m
+[0m✱ [0mGrep "href"[90m in 학생용_프로그램 · 27 matches[0m
+[0m✱ [0mGrep "querySelector\s*\(|getElementById\s*\("[90m in 학생용_프로그램 · 18 matches[0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1400, limit=220][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2580, limit=340][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=900, limit=220][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=560, limit=140][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2930, limit=240][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=3080, limit=240][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=3230, limit=250][0m
+[0m✱ [0mGrep "assignPreset|classManageRequest|manageRequest|openClassManage"[90m in 학생용_프로그램 · 14 matches[0m
+[0m✱ [0mGrep "replaceChildren\(|\.append\(card\(|card\(parent|foldCard\(parent"[90m in 학생용_프로그램 · 44 matches[0m
+[0m✗ [0mGrep "anonymous-compare|reportExtras\s*=|function reportExtras" failed[90m in .[0m
+[91m[1mError: [0mRipgrep JSON record exceeded 65536 bytes
+[0m✗ [0mGrep "openClassManage\s*\(|openClassManage\(" failed[90m in .[0m
+[91m[1mError: [0mRipgrep JSON record exceeded 65536 bytes
+카드 경계는 `card()`/`foldCard()`가 만드는 `section.card`와 `mountUtilityShell()`의 `.utility-view`, `teacherTabs()`의 `.workspace-content`를 기준으로 추적 중입니다. 현재 유력한 교차 카드 후보는 설정 화면의 `#` 링크, 학급 관리의 처리 기록/공동 교사 자동 스크롤, 과제 배포의 프리셋 포커스, 보고서의 익명 비교 포커스이며, 각각이 실제로 다른 맨 바깥 카드인지 계속 대조하겠습니다.
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1, limit=570][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=700, limit=210][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1110, limit=300][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2280, limit=310][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=1920, limit=510][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=2910, limit=40][0m
+[0m→ [0mRead 학생용_프로그램/essay.js[90m [offset=3318, limit=175][0m
+timestamp=2026-12-07T02:55:46.558Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T02:55:49.336Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m✗ [0mRead .mece/cells/TSB-JUMP-A-20261207/REPORT.md failed[90m [limit=2000][0m
+[91m[1mError: [0mFile not found: /home/user/school-class-allinone-platform/.mece/cells/TSB-JUMP-A-20261207/REPORT.md
+[0m
+[0m$ [0mrg -n 'render\(|openUtilityPanel\(|navigateTo\(|window\.location|location\.assign|href\s*=' "학생용_프로그램/essay.js"
+480:  return render(view);
+634:  const run = go || entry?.back || (()=>render('student-start'));
+660:  if(item.view) return render(item.view);
+661:  if(item.utility) return openUtilityPanel(item.utility, group.label, item.label);
+662:  if(item.href) return navigateTo(item.href);
+706:    const go = () => metroActivate(item, group), back = () => render('student-start');
+837:    link.href = item.href;
+842:      navigateTo(item.href);
+858:      if(item.view) await render(item.view);
+859:      else if(item.utility) await openUtilityPanel(item.utility, group.label, item.label);
+887:        try { await render(group.view); } catch(error) { showError(error); }
+926:    window.TeacherSidebar?.render({context:navContext});
+1110:async function navigateTo(href){
+1117:  window.location.assign(href);
+1192:  try { await openUtilityPanel(target.utility, target.group, target.label); }
+1195:async function openUtilityPanel(kind, group, label){
+1215:    const stopWatching = watchClassChange(content, () => openUtilityPanel('inquiry', group, jigsawEntry ? '함께 탐구실' : label));
+1579:function openClassManage(what){classManageRequest=what;return render('classes');}
+1689:      await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
+1693:      await render('classes');notice('초대를 거절했습니다.');
+1800:    buttons.append(button('이 학급 열기',async()=>{setClassId(room.id);await render('dashboard');}));
+1836:  const after=onClassChange||(()=>render());
+1852:    // render() is not used here, so turn on the teacher app shell (glass cards) the same way render() does for non-dashboard views.
+1963:  await render();
+1977:  await render();
+1999:      if(!editing)await render(view);
+2002:      if(!editing&&currentView===view)await render(view);
+2293:  const screen=mountPicturePasswordScreen(parent,{api,notice,showError,goHome:()=>render('student-home'),
+2298:async function render(view=currentView) {
+2341:  if(item.href) return navigateTo(item.href);
+2342:  if(item.view) return render(item.view);
+2343:  if(item.utility) return openUtilityPanel(item.utility, group.label, item.label);
+2551:  try { await openUtilityPanel('inquiry', found.group.label, found.item.label); }
+2597:        await refresh();setClassId(c.id);await render('classes');notice('「'+c.name+'」 학급을 복원했습니다.');
+2614:      await refresh();await render('classes');notice('학급 정보를 저장했습니다.');
+2627:      setClassId('');await refresh();await render('classes');notice('학급을 보관했습니다.');
+2644:    form.append(button('학급 저장',async()=>{const r=await api('class',{name:name.value,grade:grade.value,section:section.value});setClassId(r.id);await refresh();render('classes');notice('학급을 만들었습니다.');}));
+2666:    await render('classes');
+2759:        credentialModal('CSV 명부 반영 완료',`새 학생 ${result.created_count}명을 추가했습니다. 이미 있던 ${result.skipped_existing}명은 건너뛰었습니다.\n\n번호 · 학생 ID · 접속 코드\n`+lines.join('\n')+'\n\n접속 코드는 이 화면에서만 확인할 수 있습니다. 안전하게 전달한 뒤 닫아 주세요.',()=>render('classes'));
+2866:    button('문항 세트로 돌아가기', () => { const url = gameContentReturnUrl(); gameContentReturn = null; return navigateTo(url); }, true),
+2929:function openAssignmentTab(tab){ assignmentTabRequest = tab; return render('assignments'); }
+2944:    aside = button('종이 카드로 모으기 (시험 중)', () => navigateTo('paper-card-scan.html'), true);
+2955:      await render('assignments');
+3023:  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
+3029:  async function change(id,state){await api('assignment-state',{assignment_id:id,state});await refresh();await render('assignments');}
+3033:  // too. render() still cleans it up when another menu is selected.
+3262:    button(setupFinished?'내 운영 설정 열기':'처음 설정 이어서 하기',()=>render('setup'),true));
+3304:    notify.append(el('h3','알림'),lines,button('알림 설정 열기',()=>navigateTo('/notifications.html'),true),
+3385:  if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');const safeNext=safeLoginNext(nextParam);if(safeNext){location.assign(safeNext);return;}}
+3438:if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};
+[0m
+[0m$ [0mrg -n 'card\(|foldCard\(|section\(|teacherTabs\(|mountUtilityShell\(|workspace-content|utility-view' "학생용_프로그램/essay.js"
+1203:  const content = mountUtilityShell(group, label, {classPicker: kind !== 'settings', className: inquiryKind ? 'inquiry-view' : ''});
+1413:function card(parent, title, index) {
+1423:function foldCard(parent, title, open = false) {
+1677:  const box=card(parent,'받은 초대');
+1792:  const box=card(parent,'나와 공유된 학급');
+1809:// mountUtilityShell() to get the same path + class picker bar as the regular screens.
+1843:function mountUtilityShell(group,label,{classPicker=true,className=''}={}){
+1858:  const content=el('div',null,{className:('utility-view '+className).trim()});
+1873:function section(parent,title,description){
+1874:  const box=card(parent,title);
+2324:  const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
+2604:    const details=foldCard(parent,'학급 관리',manageRequest==='coteachers'),info=el('div',null,{className:'class-manage-section'});
+2636:    const box=card(parent,'보관된 학급');
+2641:    const form=foldCard(parent,'새 학급 만들기',open);
+2656:    const roster=card(parent,'학생 목록 · 공동 학급');
+2661:  const member=card(parent,'학생 등록');
+2673:    const holder=el('div'),importer=foldCard(holder,'학생 명부 CSV 가져오기');
+2801:  const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);
+2849:    const processing=foldCard(parent,'학생별 처리 근거와 허용 기록',manageRequest==='processing');
+2881:function teacherTabs(parent, {label = '', tabs = [], selected, onSelect, aside} = {}) {
+2888:  // Also .workspace-content: essay.css styles cards as direct children of it (see '.workspace-content > section.card').
+2889:  const panel = el('div', null, {className:'teacher-tabpanel workspace-content'});
+2948:  const tabs = teacherTabs(parent, {
+2967:  if(!classId){const only=foldCard(parent,'새 과제 배포',true);empty(only,'학급을 먼저 선택해 주세요.');return;}
+2968:  const list=card(parent,'과제·제출 현황'),classAssignments=assignments.filter(a=>a.class_id===classId);
+3000:  const box=foldCard(parent,'새 과제 배포',!classAssignments.length||!!preset);
+3037:  const report=await api('submissions?assignment_id='+id),box=card(parent,report.problem.title+' · 제출 현황');
+3130:  const box=card(parent,(report.problem.title?report.problem.title+' · ':'')+student.name);
+3254:  const overview=card(parent,'자료·운영 설정');
+3264:  const account=card(parent,'계정·보안','01');account.id='settings-account';
+3265:  const data=card(parent,'자료 내보내기','02');data.id='settings-data';
+3266:  const ai=card(parent,'AI·개인정보','03');ai.id='settings-ai';
+3267:  const records=card(parent,'기록·백업','04');records.id='settings-records';
+3271:    const migration=card(data,'온라인 자료 이관');
+[0m
+[0m$ [0mrg -n -C 1 'scrollIntoView|\.focus\s*\(|scrollTo|location\.hash|href\s*[:=]\s*[\x27\"]#|\.open\s*=\s*true|setAttribute\(\s*[\x27\"]open|hidden\s*=\s*false|classList\.remove\(\s*[\x27\"]hidden|\.click\s*\(|dispatchEvent|\.value\s*=|querySelector\s*\(|getElementById\s*\(' "학생용_프로그램/essay.js"
+1-'use strict';
+2:const $ = id => document.getElementById(id);
+3-const role = document.body.dataset.role;
+--
+69-  dialog.addEventListener('close', () => {
+70:    if (resumeSession) $('login-form')?.querySelector('input')?.focus?.();
+71-  });
+--
+73-  appNoticeDialog = dialog;
+74:  appNoticeMessage = dialog.querySelector('#app-notice-message');
+75-  return dialog;
+--
+94-  if (!target.hasAttribute?.('tabindex')) target.setAttribute('tabindex', '-1');
+95:  try { target.focus({preventScroll:true}); } catch (error) { target.focus(); }
+96-}
+--
+101-  setAuthBodyClass('auth-booting', false);
+102:  auth.hidden = false;
+103-  auth.classList?.remove('auth-leaving', 'auth-entering');
+--
+153-  setAuthBodyClass('auth-view', false);
+154:  if (workspace) workspace.hidden = false;
+155:  if (user && $('logout')) $('logout').hidden = false;
+156-  // 로그인 전환 없이 들어온 교사(새로고침·세션 유지)도 3D 들판 배경을 켠다.
+--
+596-  if(!target) return;
+597:  const focusable = target.matches && target.matches('button,a') ? target : target.querySelector && target.querySelector('button,a');
+598:  try { focusable?.focus({preventScroll:true}); } catch {}
+599-}
+--
+611-    await go();
+612:    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+613-  } catch(error) {
+--
+625-    await go();
+626:    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+627-  } catch(error) {
+--
+647-    if(target){
+648:      try { target.scrollIntoView({block:'nearest', inline:'nearest'}); } catch {}
+649-      await metroMorph(layer, [metroFull(), metroBox(target)], [page, entry.color], 420, 'cubic-bezier(.4,0,.2,1)');
+--
+791-  const root = $('workspace');
+792:  const context = root && typeof root.querySelector === 'function' ? root.querySelector('.page-context') : null;
+793:  if(!context || context.dataset.metroStart === 'true' || context.querySelector('.metro-back')) return;
+794-  const back = el('button', null, {type:'button', className:'metro-back'});
+--
+844-    link.addEventListener('keydown', event => {
+845:      if(event.key === ' '){ event.preventDefault(); link.click(); }
+846-    });
+--
+914-  });
+915:  nav.hidden = false;
+916-  nav.setAttribute('data-role', role);
+--
+918-  if(role === 'teacher') window.TeacherNavLens?.attach(nav, {
+919:    open(wrap){ const trigger = wrap.querySelector('.nav-trigger'), menu = wrap.querySelector('.nav-dropdown'); if(trigger && menu) openPrimaryNav(wrap, trigger, menu, {byHover:true}); },
+920-    close(){ closePrimaryNav(); }
+--
+989-    else if(event.key === 'End') next = items[items.length - 1];
+990:    if(next){ event.preventDefault(); next.focus(); }
+991-  });
+--
+1037-  }
+1038:  menu.hidden = false;
+1039-  setMenuInteractive(menu, true);
+1040:  const menuInner = menu.querySelector('.nav-dropdown-inner');
+1041:  if(menuInner) menuInner.scrollTop = 0;
+1042-  menu.classList.remove('is-open');
+--
+1086-  const focusWasInside = document.activeElement && previous.menu.contains(document.activeElement);
+1087:  if(focus || focusWasInside) previous.trigger.focus();
+1088-  const existingTimer = navHideTimers.get(previous.menu);
+--
+1148-  if(!found) return null;
+1149:  try { history.replaceState(null, '', location.pathname + found.rest + (location.hash || '')); } catch {}
+1150-  return found;
+--
+1167-  const rest = params.toString();
+1168:  try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (location.hash || '')); } catch {}
+1169-}
+--
+1278-      event.preventDefault();
+1279:      closeBtn.click();
+1280-      return;
+--
+1288-      event.preventDefault();
+1289:      focusable[focusable.length - 1].focus();
+1290-    } else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+1291-      event.preventDefault();
+1292:      focusable[0].focus();
+1293-    }
+--
+1404-  if (input.tagName === 'INPUT') input.type = type;
+1405:  if (type !== 'select') input.value = value;
+1406-  if (type === 'checkbox') {
+--
+1458-    const result=await api('observation-create',{class_id:classId,student_id:student,note_text:text,observed_at:dateInput.value,standard_id:standardInput.value.trim()||null,is_public:isPublic});
+1459:    noteInput.value='';standardInput.value='';publicBox.checked=false;counter.textContent='0 / 2000';
+1460-    notice(isPublic?'관찰 기록을 저장했습니다. 학생·보호자에게 공개됩니다.':'관찰 기록을 저장했습니다. 교사만 볼 수 있습니다.');
+--
+1706-  if(!grants.length)empty(list,'아직 공동 교사가 없습니다.');
+1707:  const showForm=(grant)=>{drawCoteacherForm(formHost,room,grants,grant);formHost.scrollIntoView?.({block:'nearest'});};
+1708-  grants.forEach(grant=>{
+--
+1756-  const subjectChecks={};
+1757:  SUBJECT_OPTIONS.forEach(name=>{subjectChecks[name]=field(subjectBox,name,'coteacherSubject','','checkbox');subjectChecks[name].value=name;});
+1758-  form.append(subjectBox);
+--
+1768-    const key=coteacherBundleFor(old.actions,old.subjects,cloud);
+1769:    bundle.value=key;
+1770-    Object.keys(checks).forEach(k=>{checks[k].checked=k==='read'||(old.actions||[]).includes(k);});
+1771-    (old.subjects||[]).forEach(name=>{if(subjectChecks[name])subjectChecks[name].checked=true;});
+1772:    expires.value=coteacherDateInput(old.expires_at!==undefined?old.expires_at:old.expires);
+1773:  }else bundle.value='assist';
+1774-  syncBundle();
+--
+1818-  const select=typeof document!=='undefined'?document.querySelector?.('.class-picker select'):null;
+1819:  if(select&&select.value!==classId)select.value=classId;
+1820:  if(changed&&!silent&&typeof document!=='undefined'&&typeof document.dispatchEvent==='function'&&typeof CustomEvent==='function'){
+1821:    document.dispatchEvent(new CustomEvent(CLASS_CHANGE_EVENT,{detail:{classId}}));
+1822-  }
+--
+1834-  const select=el('select',null,{'ariaLabel':'학급 선택'});
+1835:  option(select,'','학급을 선택해 주세요'); classes.forEach(c=>option(select,c.id,c.name)); select.value=classId;
+1836-  const after=onClassChange||(()=>render());
+1837:  select.onchange=async()=>{try{await beforeNavigate();setClassId(select.value);await after();}catch(error){select.value=classId;showError(error);}};
+1838-  const picker=el('label',null,{className:'class-picker'});
+--
+1928-  if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
+1929:  $('logout').hidden=false; $('identity').textContent=user.name;
+1930-  try{if(role==='student')window.EssayToolkit?.refreshReceiver?.();}catch{}
+--
+1942-  const setupBefore=role==='teacher'&&typeof onboardingView==='function'?teacherSetup:undefined;
+1943:  $('workspace').hidden=false; await refresh();
+1944-  if(role==='student'&&typeof EssayOffline!=='undefined'){
+--
+1973-  if(role!=='student'){await EssayOffline.forgetDevice();offlineSession=false;throw new Error('오프라인 수업은 학생 화면에서만 열 수 있습니다.');}
+1974:  $('logout').hidden=false; $('identity').textContent=(user.name||'오프라인 학생')+' · 오프라인';
+1975:  $('workspace').hidden=false;
+1976-  currentView='student-courses';
+--
+2074-      const authenticated=await api('picture-login',{login,sequence:sequence.slice()});
+2075:      idInput.value='';clearSelection();
+2076-      await acceptLogin(authenticated,begun);
+--
+2122-    const b=button(label,()=>{
+2123:      if(key==='back')codeInput.value=codeInput.value.slice(0,-1);
+2124:      else if(key==='clear')codeInput.value='';
+2125-      else press(key);
+--
+2132-  function pick(login){
+2133:    idInput.value=login;
+2134-    for(const chip of who.querySelectorAll('.login-who-name'))chip.setAttribute('aria-pressed',chip.dataset.login===login?'true':'false');
+2135:    codeInput.value='';keypad.scrollIntoView?.({block:'center',behavior:'smooth'});
+2136-  }
+--
+2145-      const chip=button(login,()=>pick(login),true);chip.type='button';chip.className=(chip.className?chip.className+' ':'')+'login-who-name';
+2146:      chip.dataset.login=login;chip.setAttribute('aria-pressed',idInput.value===login?'true':'false');
+2147:      const remove=button('×',()=>{forgetLogin(login);if(idInput.value===login)idInput.value='';drawWho();},true);
+2148-      remove.type='button';remove.className=(remove.className?remove.className+' ':'')+'login-who-forget';remove.setAttribute('aria-label',login+' 기억 지우기');
+--
+2163-  const {form,idInput,codeInput,who}=studentLoginParts;
+2164:  const fromHash=/^#class=([A-Za-z0-9_-]{16,200})$/.exec(location.hash||'');
+2165-  if(fromHash){
+--
+2190-  const again=button('← 번호 다시 고르기',()=>{
+2191:    selected=null;codeInput.value='';status.textContent='';
+2192-    for(const b of box.querySelectorAll('.class-number'))b.setAttribute('aria-pressed','false');
+2193:    setStep('number');scrollTo?.(0,0);
+2194-  },true);again.type='button';again.className+=' class-code-again';
+--
+2202-  },true);
+2203:  leave.onclick=(o=>()=>{o();back.hidden=false;})(leave.onclick);
+2204-  back.onclick=(o=>()=>{o();back.hidden=true;})(back.onclick);
+--
+2207-    for(const b of box.querySelectorAll('.class-number'))b.setAttribute('aria-pressed',b===tile?'true':'false');
+2208:    codeInput.value='';codeTitle.textContent=student.number+'번';status.textContent='접속 코드 6자리를 누르세요.';
+2209-    setStep('code');
+--
+2211-    // device keyboard on tablets, which is what this flow avoids.
+2212:    codeView.scrollIntoView?.({block:'start',behavior:'smooth'});
+2213-  }
+--
+2219-      const authenticated=await api('class-login',{token,key:selected.key,code:codeInput.value});
+2220:      codeInput.value='';await acceptLogin(authenticated,begun);
+2221-    }catch(error){
+2222:      codeInput.value='';status.textContent='번호나 접속 코드를 확인하고 다시 눌러 주세요.';
+2223-      if(error.code==='CLASS_LINK_INVALID'){try{localStorage.removeItem(CLASS_LINK_KEY);}catch{}setMode(false);box.remove();}
+--
+2256-  const cards=Array.isArray(data?.cards)?data.cards:[];
+2257:  document.getElementById('code-card-overlay')?.remove();
+2258-  const overlay=el('div',null,{className:'code-card-overlay',id:'code-card-overlay'});
+--
+2282-  document.body.append(overlay);
+2283:  bar.querySelector('button')?.focus?.();
+2284-}
+--
+2459-    row.onclick = () => {
+2460:      if(index > 0) groupsFold.open = true;
+2461-      const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+2462:      targets[index].scrollIntoView?.({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+2463-    };
+--
+2609-    if(current&&!GRADE_OPTIONS.some(([v])=>v===current))option(grade,current,current+' (지금 값)');
+2610:    grade.value=current;
+2611-    if(isCloudMode()&&room.academic_revision)info.append(el('p',"학년을 바꾸면 위 '학교급·학년·학기'의 학년도 같이 바뀝니다.",{className:'utility-help'}));
+--
+2631-    details.append(info,coteachers,keep,archived);
+2632:    const archivedLoad=archivedList(archived).then(count=>{if(!count&&!archived.querySelector('.error'))empty(archived,'보관된 학급이 없습니다.');});
+2633:    return Promise.all([archivedLoad,coteacherLoad]).then(()=>{if(manageRequest==='coteachers')coteachers.scrollIntoView?.({block:'start'});});
+2634-  };
+--
+2637-    const count=await archivedList(box);
+2638:    if(!count&&!box.querySelector('.error'))box.remove();
+2639-  };
+--
+2711-      headers.forEach(header=>option(select,header,header));
+2712:      if(headers.includes(previous))select.value=previous;
+2713-    }
+--
+2766-      if(!selected)return;
+2767:      if(selected.size>512*1024){importStatus.textContent='CSV 파일은 512KB 이하만 가져올 수 있습니다.';fileInput.value='';return;}
+2768-      let buffer;
+--
+2770-      catch{
+2771:        resetPreview();csvText='';fileInput.value='';
+2772-        importStatus.textContent='CSV 파일을 읽지 못했습니다.';
+--
+2785-        }catch{
+2786:          resetPreview();csvText='';fileInput.value='';
+2787-          importStatus.textContent="CSV 파일을 읽지 못했습니다. 엑셀에서 'CSV UTF-8'로 다시 저장해 보세요.";
+--
+2794-      const nameAliases=['이름','성명','학생명','학생 이름'],numberAliases=['번호','학번','반번호','학생번호'];
+2795:      nameColumn.value=headers.find(header=>nameAliases.includes(header))||'';
+2796:      numberColumn.value=headers.find(header=>numberAliases.includes(header))||'';
+2797-      if(!headers.length){importStatus.textContent=encodingNote+'CSV 첫 줄에서 열 이름을 찾지 못했습니다.';return;}
+--
+2801-  const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);
+2802:  const heading=box.querySelector('h2');if(heading)heading.append(el('span',students.length+'명',{className:'roster-count'}));
+2803-  if(isCloudMode()&&students.length)box.append(button('접속 코드 카드 인쇄',()=>showCodeCards(classId),true));
+--
+2850-    const processingLoad=lazyFold(processing,()=>processingPermissionsSection(processing));
+2851:    if(manageRequest==='processing'){await processingLoad;processing.scrollIntoView?.({block:'start'});}
+2852-  }
+--
+3007-  const extra=field(bundleBody,'추가 문항','extra','','select');problems.forEach(p=>option(extra,p.id,problemOptionLabel(p)));
+3008:  bundleBody.append(button('문항 넣기',()=>{if(!extra.value||extra.value===problem.value||ordered.includes(extra.value))throw new Error('이미 선택한 문항입니다.');ordered.push(extra.value);drawOrder();},true));
+3009-  const bundleTitle=field(box,'여러 문항 과제 제목','bundleTitle');
+--
+3013-  function drawOrder(){orderBox.replaceChildren();ordered.forEach((id,i)=>{const row=el('div',null,{className:'toolbar'});add(row,el('span',(i+2)+'번 · '+problems.find(p=>p.id===id)?.title),button('위로',()=>{if(i>0){[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];drawOrder();}},true),button('아래로',()=>{if(i+1<ordered.length){[ordered[i],ordered[i+1]]=[ordered[i+1],ordered[i]];drawOrder();}},true),button('빼기',()=>{ordered.splice(i,1);drawOrder();},true));orderBox.append(row);});
+3014:    if(ordered.length)bundleFold.open=true;
+3015-    if(bundleTitle.parentElement)bundleTitle.parentElement.hidden=!ordered.length;}
+--
+3019-  if(preset?.problemId){
+3020:    if(problems.some(p=>p.id===preset.problemId)){problem.value=preset.problemId;box.scrollIntoView?.({block:'start'});target.focus?.();}
+3021-    else notice('고른 문제를 찾지 못했습니다. 목록에서 다시 골라 주세요.');
+--
+3086-    list.replaceChildren();
+3087:    rows.filter(s=>(s.name+' '+s.number).includes(search.value)&&(!preset||(preset==='missing'?!['submitted','resubmission_complete'].includes(s.submission_status):['submitted','resubmission_complete'].includes(s.submission_status)&&(preset!=='pending'||['ungraded','grading'].includes(s.grading_status||'ungraded'))))&&(!submission.value||(s.submission_status||'not_started')===submission.value)&&(!grading.value||(s.grading_status||'ungraded')===grading.value)).sort((a,b)=>sort.value==='submitted'?String(a.submitted_at||'9999').localeCompare(String(b.submitted_at||'9999')):sort.value==='ungraded'?(Number(['graded','published'].includes(a.grading_status))-Number(['graded','published'].includes(b.grading_status))||Number(a.number||9999)-Number(b.number||9999)):Number(a.number||9999)-Number(b.number||9999)).forEach(s=>{
+3088-      const row=el('div',null,{className:'card roster-row report-row'}),main=el('div',null,{className:'report-row-main'});
+--
+3104-  if(opts&&opts.focus==='anonymous'){
+3105:    const panel=parent.querySelector('[data-panel="anonymous-compare"]');
+3106:    if(panel){panel.scrollIntoView?.({block:'start'});const heading=panel.querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus();}}
+3107-  }
+--
+3216-  });
+3217:  const level=field(rubricPane,'성취 수준','level','','select');option(level,'','선택하세요');['매우 잘함','잘함','보통','노력 필요'].forEach(v=>option(level,v,v));level.value=student.grade?.level||'';level.parentElement.hidden=mode!=='level';
+3218-  const sum=el('p');sum.hidden=mode!=='score';rubricPane.append(sum);const update=()=>{sum.textContent='합계 '+Object.values(fields).reduce((n,f)=>n+Number(f.value),0)+'점';};Object.values(fields).forEach(f=>f.oninput=update);update();
+--
+3257-  [['settings-account','계정·보안'],['settings-data','자료 내보내기'],['settings-ai','AI·개인정보'],['settings-records','기록·백업']]
+3258:    .forEach(([id,label])=>jump.append(el('a',label,{href:'#'+id,className:'settings-jump-link'})));
+3259-  // MENU-M7: say whether the first setup is finished; the button always opens the setup screen.
+--
+3279-      const blob=await response.blob(),url=URL.createObjectURL(blob),link=el('a','',{href:url,download:'think-grow-migration.json'});
+3280:      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+3281-      notice('이관 파일을 만들었습니다. 원본 자료는 변경되지 않았습니다.');
+--
+3292-  const current=field(account,'현재 비밀번호','currentPassword','','password'),next=field(account,'새 비밀번호 (12자 이상)','newPassword','','password');
+3293:  account.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();},true));
+3294:  account.append(button('복구 코드 발급',async()=>{const r=await api('account',{action:'issue-recovery',current_password:current.value});current.value='';credentialModal('복구 코드 발급','복구 코드: '+r.recovery_code+'\n안전한 곳에 별도로 보관해 주세요.');},true));
+3295-  const endAll=button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true);
+--
+3334-    emailCard.remove();
+3335:    const head=account.querySelector('.dashboard-card-head');
+3336-    if(head)account.replaceChildren(head,emailCard,...[...account.children].filter(node=>node!==head));
+--
+3401-    exitScale,
+3402:    onRetry:()=>{const field=form.querySelector('input[name="password"]');field?.select?.();field?.focus?.();},
+3403:    onForgot:()=>{const details=$('recovery-form')?.closest?.('details');if(details){details.open=true;details.querySelector('summary')?.focus?.();}},
+3404-    onResubmit:()=>form.requestSubmit?.(),
+--
+3435-$('login-form').onsubmit=async e=>{e.preventDefault();if(classSignin?.active()){await classSignin.submit();return;}const begun=typeof performance!=='undefined'?performance.now():null;let leaf=null,succeeded=false;const launch=studentLaunchFor();const introState={cancelled:false};try{const credentials=Object.fromEntries(new FormData(e.target));leaf=startTeacherLoginLeaf(e.target);const authenticated=await api('login',credentials);succeeded=true;if(!resumeSession&&authenticated?.role==='teacher'){try{sessionStorage.setItem('thinkgrow-login-at',String(Date.now()));}catch(_){}}if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());if(leaf&&!resumeSession&&authenticated?.role==='teacher'){if(teacherIntroSkipped()){loginIntro={reveal:Promise.resolve(),leaf};}else{if(typeof TeacherMeadow!=='undefined')TeacherMeadow.prepare?.();const intro=playTeacherLoginSuccess(leaf,introState);loginIntro=limitTeacherIntro(intro,introState,leaf);}}else{leaf?.close();leaf=null;}if(launch&&!resumeSession&&authenticated?.role==='student')loginIntro={reveal:launch.success(authenticated.name),student:true};e.target.reset();await acceptLogin(authenticated,begun);}catch(error){if(leaf&&!succeeded){await leaf.fail(error);return;}if(launch&&!succeeded&&await launch.fail(error))return;launch?.reset();introState.cancelled=true;if(leaf&&typeof TeacherMeadow!=='undefined')TeacherMeadow.cancel();loginIntro?.stop?.();loginIntro=null;leaf?.close();showError(error);}};
+3436:if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
+3437-if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
+[0m
+[0m$ [0mfor pattern in 'scrollIntoView' '\.focus\s*\(' 'scrollTo' 'location\.hash' "href\s*[:=]\s*['\"]#" '\.open\s*=\s*true' 'setAttribute\(\s*[\x27\"]open' 'hidden\s*=\s*false' 'classList\.remove\(\s*[\x27\"]hidden' '\.click\s*\(' 'dispatchEvent' '\.value\s*=' 'querySelector\s*\(' 'getElementById\s*\('; do count=$(rg -n "$pattern" "학생용_프로그램/essay.js" | wc -l); printf '%s\t%s\n' "$pattern" "$count"; done
+scrollIntoView	9
+\.focus\s*\(	7
+scrollTo	4
+location\.hash	3
+href\s*[:=]\s*['"]#	1
+\.open\s*=\s*true	3
+setAttribute\(\s*[\x27\"]open	0
+hidden\s*=\s*false	11
+classList\.remove\(\s*[\x27\"]hidden	0
+\.click\s*\(	3
+dispatchEvent	2
+\.value\s*=	33
+querySelector\s*\(	16
+getElementById\s*\(	2
+[0m
+[0m→ [0mRead .mece/WAVE.md[90m [limit=1000][0m
+[0m
+[0m$ [0mrg -n --glob '*.js' --glob '!**/vendor/**' 'reportExtras|anonymous-compare' "학생용_프로그램" "교사용_프로그램"
+학생용_프로그램/essay.js:3103:  if(typeof reportExtras==='function')await reportExtras(parent,report);
+학생용_프로그램/essay.js:3105:    const panel=parent.querySelector('[data-panel="anonymous-compare"]');
+학생용_프로그램/essay-extra.js:117:  box.dataset.panel = 'anonymous-compare';
+학생용_프로그램/essay-extra.js:121:    const data = await api('anonymous-compare?assignment_id=' + encodeURIComponent(assignmentId));
+학생용_프로그램/essay-extra.js:390:async function reportExtras(parent,report) {
+[0m
+[0m$ [0mgit status --short -- .mece/cells/TSB-JUMP-A-20261207/REPORT.md .mece/cells/TSB-JUMP-A-20261207/TASK.md "학생용_프로그램/essay.js"
+(no output)
+[0m
+[0m$ [0mgraphify query "Find reportExtras and anonymous-compare implementations: which outer h2 cards they append to the same parent passed by essay.js openReport?"
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['openReport()', 'reportExtras()', 'compare()', 'append()', 'find()', '.parent()', 'ESSAY', 'cardsIn()', 'AnonymousCompareMixin', 'sameOrigin()', 'voteRouter', '.test_registry_conflict_is_passed_on()'] | 453 nodes found
+
+[!] TRUNCATED: showing 71 of 453 nodes (~2000-token budget). The answer may be among the 382 cut nodes — raise the token budget to 13716 to get all 453 (CLI: --budget 13716, MCP: token_budget=13716). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE reportExtras() [src=학생용_프로그램/essay-extra.js loc=L390 community=essay-extra.js]
+NODE openReport() [src=학생용_프로그램/essay.js loc=L3031 community=essay.js]
+NODE compare() [src=experiments/eduworld-3d-prototype/assets/library/buildings/landmarks-64/source/publish_doors.py loc=L22 community=json]
+NODE append() [src=.mece/cells/EW-MISSING-FACILITIES-20261027/check_html.cjs loc=L7 community=check_html.cjs]
+NODE find() [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L59402 community=PartialEvaluator]
+NODE AnonymousCompareMixin [src=cloud/learning_ext_compare.py loc=L46 community=IdentityError]
+NODE cardsIn() [src=학생용_프로그램/teacher-sidebar.js loc=L61 community=teacher-sidebar.js]
+NODE voteRouter [src=교사용_프로그램/vote/server.js loc=L567 community=vote/server.js]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE .parent() [src=cloud/offline_roles.py loc=L149 community=service_container.py]
+NODE sameOrigin() [src=서버/classroom_security.js loc=L53 community=classroom_security.js]
+NODE .test_registry_conflict_is_passed_on() [src=tests/test_school_applications_public.py loc=L106 community=test_school_applications_public.py]
+NODE compareView() [src=학생용_프로그램/essay-extra.js loc=L73 community=essay-extra.js]
+NODE anonymousDisplayPanel() [src=학생용_프로그램/essay-extra.js loc=L114 community=essay-extra.js]
+NODE essay-extra.js [src=학생용_프로그램/essay-extra.js loc=L1 community=essay-extra.js]
+NODE aiBox() [src=학생용_프로그램/essay-extra.js loc=L428 community=essay-extra.js]
+NODE renderHelpRequestsCard() [src=학생용_프로그램/essay-extra.js loc=L81 community=essay-extra.js]
+NODE statisticsView() [src=학생용_프로그램/essay-extra.js loc=L623 community=statisticsView]
+NODE generalTasksView() [src=학생용_프로그램/essay-extra.js loc=L774 community=essay-extra.js]
+NODE studentTasksView() [src=학생용_프로그램/essay-extra.js loc=L1003 community=essay-extra.js]
+NODE announcementsView() [src=학생용_프로그램/essay-extra.js loc=L848 community=essay-extra.js]
+NODE attachmentEditor() [src=학생용_프로그램/essay-extra.js loc=L63 community=essay-extra.js]
+NODE openTaskRecordsModal() [src=학생용_프로그램/essay-extra.js loc=L900 community=essay-extra.js]
+NODE operationsView() [src=학생용_프로그램/essay-extra.js loc=L744 community=onboardingView]
+NODE pendingAttachmentEditor() [src=학생용_프로그램/essay-extra.js loc=L38 community=essay-extra.js]
+NODE studentPrivacyView() [src=학생용_프로그램/essay-extra.js loc=L765 community=essay-extra.js]
+NODE gradeExtras() [src=학생용_프로그램/essay-extra.js loc=L402 community=essay-extra.js]
+NODE standardsEvidenceCard() [src=학생용_프로그램/essay-extra.js loc=L652 community=statisticsView]
+NODE privacyStatusName() [src=학생용_프로그램/essay-extra.js loc=L424 community=essay-extra.js]
+NODE readAttachmentFile() [src=학생용_프로그램/essay-extra.js loc=L29 community=essay-extra.js]
+NODE renderChoiceDistribution() [src=학생용_프로그램/essay-extra.js loc=L454 community=statisticsView]
+NODE studentEvidencePanel() [src=학생용_프로그램/essay-extra.js loc=L685 community=essay-extra.js]
+NODE videoActivityView() [src=학생용_프로그램/essay-extra.js loc=L254 community=essay-extra.js]
+NODE aiProposalState() [src=학생용_프로그램/essay-extra.js loc=L427 community=essay-extra.js]
+NODE openAnnouncementReadsModal() [src=학생용_프로그램/essay-extra.js loc=L979 community=essay-extra.js]
+NODE policyNoticeList() [src=학생용_프로그램/essay-extra.js loc=L5 community=essay-extra.js]
+NODE renderAttachments() [src=학생용_프로그램/essay-extra.js loc=L12 community=essay-extra.js]
+NODE videoClock() [src=학생용_프로그램/essay-extra.js loc=L246 community=essay-extra.js]
+NODE review() [src=학생용_프로그램/essay-extra.js loc=L438 community=essay-extra.js]
+NODE aiKindNames [src=학생용_프로그램/essay-extra.js loc=L425 community=essay-extra.js]
+NODE aiProposalStateNames [src=학생용_프로그램/essay-extra.js loc=L426 community=essay-extra.js]
+NODE policyViewKeys [src=학생용_프로그램/essay-extra.js loc=L4 community=essay-extra.js]
+NODE privacyKindNames [src=학생용_프로그램/essay-extra.js loc=L422 community=essay-extra.js]
+NODE privacyStatusNames [src=학생용_프로그램/essay-extra.js loc=L423 community=essay-extra.js]
+NODE setupPolicyLabels [src=학생용_프로그램/essay-extra.js loc=L2 community=essay-extra.js]
+NODE showCodeCards() [src=학생용_프로그램/essay.js loc=L2254 community=essay.js]
+NODE essay.js [src=학생용_프로그램/essay.js loc=L1 community=essay.js]
+NODE el() [src=학생용_프로그램/essay.js loc=L28 community=essay.js]
+NODE api() [src=학생용_프로그램/essay.js loc=L1300 community=essay.js]
+NODE assignmentView() [src=학생용_프로그램/essay.js loc=L2965 community=essay.js]
+NODE showError() [src=학생용_프로그램/essay.js loc=L47 community=essay.js]
+NODE button() [src=학생용_프로그램/essay.js loc=L35 community=essay.js]
+NODE gradeView() [src=학생용_프로그램/essay.js loc=L3126 community=essay.js]
+NODE notice() [src=학생용_프로그램/essay.js loc=L40 community=essay.js]
+NODE leaveCurrentView() [src=학생용_프로그램/essay.js loc=L22 community=openUtilityPanel]
+NODE add() [src=학생용_프로그램/essay.js loc=L34 community=essay.js]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE field() [src=학생용_프로그램/essay.js loc=L1402 community=essay.js]
+NODE draw() [src=학생용_프로그램/essay.js loc=L3074 community=essay.js]
+NODE option() [src=학생용_프로그램/essay.js loc=L1466 community=essay.js]
+NODE stamp() [src=학생용_프로그램/essay.js loc=L1805 community=essay.js]
+NODE status() [src=학생용_프로그램/essay.js loc=L1807 community=essay.js]
+NODE classView() [src=학생용_프로그램/essay.js loc=L2584 community=essay.js]
+NODE openUtilityPanel() [src=학생용_프로그램/essay.js loc=L1195 community=openUtilityPanel]
+NODE render() [src=학생용_프로그램/essay.js loc=L2298 community=essay.js]
+NODE teacherNavGroups() [src=학생용_프로그램/essay.js loc=L225 community=teacherNavGroups]
+NODE recordsView() [src=학생용_프로그램/essay.js loc=L3253 community=essay.js]
+NODE teacherSiteHero() [src=학생용_프로그램/essay.js loc=L2348 community=teacherSiteHero]
+NODE beforeNavigate() [src=학생용_프로그램/essay.js loc=L15 community=teacherNavGroups]
+NODE coteacherReceivedInvites() [src=학생용_프로그램/essay.js loc=L1672 community=essay.js]
+NODE renderPrimaryNav() [src=학생용_프로그램/essay.js loc=L866 community=teacherNavGroups]
+... (truncated — 382 more nodes cut by ~2000-token budget)
+[0m
+timestamp=2026-12-07T03:00:01.088Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=105, limit=35][0m
+[0m
+[0m$ [0mrg -l --glob '*.js' --glob '*.mjs' --glob '!**/vendor/**' --glob '!학생용_프로그램/essay.js' 'openClassManage|openClassManage|ThinkGrowUI\.openClassManage' .
+./cloud/site/cloud-learning-ui.js
+./학생용_프로그램/essay-foundation.js
+./tests/test_z6_coteacher_view.js
+./tests/test_thinkgrow_ui_bundle.js
+./tests/test_menu_m6.js
+[0m
+[0m→ [0mRead 학생용_프로그램/essay-foundation.js[90m [offset=1, limit=320][0m
+timestamp=2026-12-07T03:04:30.578Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T03:04:33.248Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+[0m
+[0m$ [0mrg -n --glob '*.js' --glob '!**/vendor/**' 'assignPreset|openAssignmentTab|assignmentTabRequest|teacherTabs\(' "학생용_프로그램" "cloud/site"
+학생용_프로그램/essay-problem.js:34:    actions.append(button('수정',()=>editor(p),true),button('과제로 내기',()=>{assignPreset={problemId:p.id};return render('assignments');},true));
+학생용_프로그램/essay-problem.js:414:    add(saveRow,button('문제 저장',async()=>save(p.id)),button('저장 후 과제 내기',async()=>{const saved=await save(p.id);if(saved){assignPreset={problemId:typeof saved==='string'?saved:''};await render('assignments');}},true),more);
+학생용_프로그램/essay-dashboard.js:611:      return openAssignmentTab('general');
+학생용_프로그램/essay.js:6:let assignPreset=null;
+학생용_프로그램/essay.js:2881:function teacherTabs(parent, {label = '', tabs = [], selected, onSelect, aside} = {}) {
+학생용_프로그램/essay.js:2924:// MENU-M4: '과제' screen = tabs 평가 과제 / 일반 과제. assignmentTabRequest is read once.
+학생용_프로그램/essay.js:2925:let assignmentTabRequest = null;
+학생용_프로그램/essay.js:2929:function openAssignmentTab(tab){ assignmentTabRequest = tab; return render('assignments'); }
+학생용_프로그램/essay.js:2930:function assignmentGeneralTabView(parent){ assignmentTabRequest = 'general'; return assignmentHubView(parent); }
+학생용_프로그램/essay.js:2932:  const requested = assignmentTabRequest;
+학생용_프로그램/essay.js:2933:  assignmentTabRequest = null;
+학생용_프로그램/essay.js:2940:  const tab = !assignPreset && (wanted === 'general' || (wanted === 'quest' && questTab)) ? wanted : 'eval';
+학생용_프로그램/essay.js:2948:  const tabs = teacherTabs(parent, {
+학생용_프로그램/essay.js:2954:      assignmentTabRequest = id;
+학생용_프로그램/essay.js:2966:  const preset=assignPreset;assignPreset=null;
+cloud/site/cloud-learning-ui.js:913:    courseHubTabs=teacherTabs(parent,{
+학생용_프로그램/essay-weekly-calendar.js:398:        open:role === 'teacher' ? () => openAssignmentTab('general')
+[0m
+[0m→ [0mRead 학생용_프로그램/essay-extra.js[90m [offset=380, limit=45][0m
+[0m
+[0m$ [0mrg -n 'scrollIntoView' "학생용_프로그램/essay.js" | wc -l
+9
+[0m
+[0m$ [0mrg -n '\.focus\s*\(' "학생용_프로그램/essay.js" | wc -l
+7
+[0m
+[0m$ [0mrg -n 'scrollTo' "학생용_프로그램/essay.js" | wc -l
+4
+[0m
+[0m$ [0mrg -n 'location\.hash' "학생용_프로그램/essay.js" | wc -l
+3
+[0m
+[0m$ [0mrg -n 'href\s*[:=]\s*[\x27\"]#' "학생용_프로그램/essay.js" | wc -l
+1
+[0m
+[0m$ [0mrg -n 'hidden\s*=\s*false|classList\.remove\(\s*[\x27\"]hidden' "학생용_프로그램/essay.js" | wc -l
+11
+[0m
+[0m$ [0mrg -n '\.click\s*\(' "학생용_프로그램/essay.js" | wc -l
+3
+[0m
+[0m$ [0mrg -n '\.open\s*=\s*true|\.open\s*=\s*!!|setAttribute\(\s*[\x27\"]open' "학생용_프로그램/essay.js" | wc -l
+4
+[0m
+[0m$ [0mrg -n 'dispatchEvent' "학생용_프로그램/essay.js" | wc -l
+2
+[0m
+[0m$ [0mrg -n '\.value\s*=' "학생용_프로그램/essay.js" | wc -l
+33
+[0m
+[0m$ [0mrg -n 'querySelector\s*\(' "학생용_프로그램/essay.js" | wc -l
+16
+[0m
+[0m$ [0mrg -n 'href' "학생용_프로그램/essay.js" | wc -l
+27
+[0m
+[0m$ [0mrg -n 'getElementById\s*\(' "학생용_프로그램/essay.js" | wc -l
+2
+[0m
+timestamp=2026-12-07T03:10:22.181Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T03:10:24.848Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+timestamp=2026-12-07T03:12:52.166Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error.type=error error.error.sequence_number=0 error.error.code=upstream_stream_read_error error.error.message="Upstream response stream was interrupted" error.error.param=null
+timestamp=2026-12-07T03:13:02.244Z level=ERROR run=94081d15 message="stream error" providerID=xingchi modelID=gpt-6.1-sol session.id=ses_db1978089ffehc5Vv5wCP2bHQD small=false agent=build mode=primary error.error="AI_APICallError: Service temporarily unavailable"
+정적 근거상 확실한 교차 카드 경로는 설정 바로가기 4개와 익명 비교 포커스 1개입니다. 하나는 버튼이 만든 제출 현황 화면의 동료 카드로 포커스를 옮기고, 네 개는 설정 개요에서 각각 다른 설정 카드의 앵커로 이동합니다. 추가로 현재 `teacher-sidebar.js`의 읽기 전용 코드에는 해당 포커스·스크롤·해시 대상으로 숨은 카드를 선택하는 훅이 있어, 작업 배경의 “숨김 상태 유지” 전제와 구현이 다른 점도 보고서에 구분해 적겠습니다.
+[0m→ [0mRead 학생용_프로그램/teacher-sidebar.js[90m [offset=108, limit=24][0m
+[0m
+[0m$ [0mfor pattern in 'card\s*\(' 'foldCard\s*\(' 'workspace-content|utility-view' 'render\s*\(' 'openUtilityPanel\s*\(' 'scrollIntoView|focus|scrollTo|location\.hash|href\s*[:=]\s*[\x27\"]#|\.open\s*=|setAttribute\(\s*[\x27\"]open|hidden\s*=\s*false|classList\.remove\(\s*[\x27\"]hidden|\.click\s*\(|dispatchEvent|\.value\s*=|querySelector(?:All)?\s*\(|getElementById\s*\(' ; do count=$(rg -n "$pattern" "학생용_프로그램/essay.js" | wc -l); printf '%s\t%s\n' "$pattern" "$count"; done
+card\s*\(	17
+foldCard\s*\(	7
+workspace-content|utility-view	4
+render\s*\(	33
+openUtilityPanel\s*\(	7
+scrollIntoView|focus|scrollTo|location\.hash|href\s*[:=]\s*[\x27\"]#|\.open\s*=|setAttribute\(\s*[\x27\"]open|hidden\s*=\s*false|classList\.remove\(\s*[\x27\"]hidden|\.click\s*\(|dispatchEvent|\.value\s*=|querySelector(?:All)?\s*\(|getElementById\s*\(	140
+[0m
+[0m$ [0mfor pattern in 'scrollIntoView' '\bfocus(\?\.)?\s*\(' 'scrollTo\s*\(' 'location\.hash' 'href\s*[:=]\s*[\x27\"]#' '\.open\s*=' 'setAttribute\(\s*[\x27\"]open' 'hidden\s*=\s*false' 'classList\.remove\(\s*[\x27\"]hidden' 'querySelector(?:All)?\s*\(' 'getElementById\s*\(' '\.click\s*\(' 'dispatchEvent\s*\(' '\.value\s*=' 'href'; do count=$(rg -o "$pattern" "학생용_프로그램/essay.js" | wc -l); printf '%s\t%s\n' "$pattern" "$count"; done
+scrollIntoView	9
+\bfocus(\?\.)?\s*\(	20
+scrollTo\s*\(	2
+location\.hash	3
+href\s*[:=]\s*[\x27\"]#	1
+\.open\s*=	4
+setAttribute\(\s*[\x27\"]open	0
+hidden\s*=\s*false	11
+classList\.remove\(\s*[\x27\"]hidden	0
+querySelector(?:All)?\s*\(	30
+getElementById\s*\(	2
+\.click\s*\(	3
+dispatchEvent\s*\(	1
+\.value\s*=	37
+href	30
+[0m
+[0m✱ [0mGrep "teacher-sidebar|essay.js"[90m in . · 5 matches[0m
+[0m→ [0mRead 서버/essay_bundle_manifest.py[90m [offset=1, limit=40][0m
+[0m✱ [0mGrep "teacher-sidebar"[90m in 학생용_프로그램 · 0 matches[0m
+[0m✗ [0mGrep "teacher-sidebar" failed[90m in .[0m
+[91m[1mError: [0mRipgrep JSON record exceeded 65536 bytes
+[0m
+[0m$ [0mrg -n --glob '*.html' --glob '*.js' --glob '!**/vendor/**' 'teacher-sidebar' "학생용_프로그램" "교사용_프로그램"
+교사용_프로그램/essay.html:12:  <link rel="stylesheet" href="/학생용_프로그램/teacher-sidebar.css">
+교사용_프로그램/essay.html:20:  <script defer src="/학생용_프로그램/teacher-sidebar.js"></script>
+학생용_프로그램/essay.js:925:    // Teacher only: the side list of this screen's cards (teacher-sidebar.js); the top menu stays as it is.
+학생용_프로그램/teacher-sidebar.js:28: * CSS: teacher-sidebar.css, loaded only by the teacher page. It shows only on
+학생용_프로그램/teacher-sidebar.js:213:    aside.id = 'teacher-sidebar';
+[0m
+[0m→ [0mRead 교사용_프로그램/essay.html[90m [offset=1, limit=36][0m
+[0m
+[0m$ [0mfor pattern in 'scrollIntoView' '\bfocus(\?\.)?\s*\(' 'scrollTo' 'location\.hash' 'href\s*[:=]\s*[\x27\"]#' '\.open\s*=\s*true' '\.open\s*=' 'setAttribute\(\s*[\x27\"]open' 'hidden\s*=\s*false' 'classList\.remove\(\s*[\x27\"]hidden' 'querySelector(?:All)?\s*\(' 'getElementById\s*\(' '\.click\s*\(' 'dispatchEvent\s*\(' '\.value\s*=' 'render\s*\(' 'openUtilityPanel\s*\(' 'card\s*\(' 'foldCard\s*\('; do count=$(rg -o "$pattern" "학생용_프로그램/essay.js" | wc -l); printf '%s\t%s\n' "$pattern" "$count"; done
+scrollIntoView	9
+\bfocus(\?\.)?\s*\(	20
+scrollTo	6
+location\.hash	3
+href\s*[:=]\s*[\x27\"]#	1
+\.open\s*=\s*true	3
+\.open\s*=	4
+setAttribute\(\s*[\x27\"]open	0
+hidden\s*=\s*false	11
+classList\.remove\(\s*[\x27\"]hidden	0
+querySelector(?:All)?\s*\(	30
+getElementById\s*\(	2
+\.click\s*\(	3
+dispatchEvent\s*\(	1
+\.value\s*=	37
+render\s*\(	34
+openUtilityPanel\s*\(	7
+card\s*\(	17
+foldCard\s*\(	7
+[0m
+[0m$ [0mrg -n 'scrollTo' "학생용_프로그램/essay.js"
+612:    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+626:    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+1041:  if(menuInner) menuInner.scrollTop = 0;
+2193:    setStep('number');scrollTo?.(0,0);
+[0m
+[0m$ [0mrg -n 'scrollIntoView|\bfocus(\?\.)?\s*\(|scrollTo(\?\.)?\s*\(|location\.hash|href\s*[:=]\s*[\x27\"]#|\.open\s*=\s*true|\.open\s*=|setAttribute\(\s*[\x27\"]open|hidden\s*=\s*false|classList\.remove\(\s*[\x27\"]hidden|style\.display|removeAttribute\(\s*[\x27\"]hidden|toggleAttribute\(\s*[\x27\"](?:hidden|open)' "학생용_프로그램/essay.js"
+70:    if (resumeSession) $('login-form')?.querySelector('input')?.focus?.();
+95:  try { target.focus({preventScroll:true}); } catch (error) { target.focus(); }
+102:  auth.hidden = false;
+154:  if (workspace) workspace.hidden = false;
+155:  if (user && $('logout')) $('logout').hidden = false;
+598:  try { focusable?.focus({preventScroll:true}); } catch {}
+612:    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+626:    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+648:      try { target.scrollIntoView({block:'nearest', inline:'nearest'}); } catch {}
+915:  nav.hidden = false;
+990:    if(next){ event.preventDefault(); next.focus(); }
+1038:  menu.hidden = false;
+1059:  item?.focus?.();
+1087:  if(focus || focusWasInside) previous.trigger.focus();
+1149:  try { history.replaceState(null, '', location.pathname + found.rest + (location.hash || '')); } catch {}
+1168:  try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (location.hash || '')); } catch {}
+1270:    previousFocus?.focus?.();
+1286:      dialog.focus?.();
+1289:      focusable[focusable.length - 1].focus();
+1292:      focusable[0].focus();
+1298:  closeBtn.focus?.();
+1426:  details.open = !!open;
+1707:  const showForm=(grant)=>{drawCoteacherForm(formHost,room,grants,grant);formHost.scrollIntoView?.({block:'nearest'});};
+1929:  $('logout').hidden=false; $('identity').textContent=user.name;
+1943:  $('workspace').hidden=false; await refresh();
+1974:  $('logout').hidden=false; $('identity').textContent=(user.name||'오프라인 학생')+' · 오프라인';
+1975:  $('workspace').hidden=false;
+2068:    if(!login){showError(new Error('학생 ID를 입력해 주세요.'));idInput.focus?.();return;}
+2135:    codeInput.value='';keypad.scrollIntoView?.({block:'center',behavior:'smooth'});
+2164:  const fromHash=/^#class=([A-Za-z0-9_-]{16,200})$/.exec(location.hash||'');
+2193:    setStep('number');scrollTo?.(0,0);
+2196:  const leave=button('학생 ID로 로그인하기',()=>{setMode(false);who.hidden=!who.children.length;idInput.focus?.();},true);
+2203:  leave.onclick=(o=>()=>{o();back.hidden=false;})(leave.onclick);
+2212:    codeView.scrollIntoView?.({block:'start',behavior:'smooth'});
+2283:  bar.querySelector('button')?.focus?.();
+2460:      if(index > 0) groupsFold.open = true;
+2462:      targets[index].scrollIntoView?.({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+2633:    return Promise.all([archivedLoad,coteacherLoad]).then(()=>{if(manageRequest==='coteachers')coteachers.scrollIntoView?.({block:'start'});});
+2851:    if(manageRequest==='processing'){await processingLoad;processing.scrollIntoView?.({block:'start'});}
+2922:  return {bar, panel, focusSelected: () => buttons.find(item => item.id === selectedId)?.btn.focus?.()};
+3014:    if(ordered.length)bundleFold.open=true;
+3020:    if(problems.some(p=>p.id===preset.problemId)){problem.value=preset.problemId;box.scrollIntoView?.({block:'start'});target.focus?.();}
+3106:    if(panel){panel.scrollIntoView?.({block:'start'});const heading=panel.querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus();}}
+3258:    .forEach(([id,label])=>jump.append(el('a',label,{href:'#'+id,className:'settings-jump-link'})));
+3402:    onRetry:()=>{const field=form.querySelector('input[name="password"]');field?.select?.();field?.focus?.();},
+3403:    onForgot:()=>{const details=$('recovery-form')?.closest?.('details');if(details){details.open=true;details.querySelector('summary')?.focus?.();}},
+3436:if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
+[0m
+[0m$ [0mrg -n 'button\(.+(수락|학생 등록·접속|명부에 반영|배포 임시 저장|배포 확정|이 학급 보관|복원)|settings-jump|anonymous-compare|await refresh\(\);await render\(' "학생용_프로그램/essay.js"
+1687:    buttons.append(button('수락',async()=>{
+1689:      await refresh();await render('classes');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
+2595:      row.append(el('strong',c.name),button('복원',async()=>{
+2614:      await refresh();await render('classes');notice('학급 정보를 저장했습니다.');
+2624:    keep.append(button('이 학급 보관',async()=>{
+2627:      setClassId('');await refresh();await render('classes');notice('학급을 보관했습니다.');
+2664:  inline.append(button('학생 등록·접속 정보 발급',async()=>{
+2688:    const applyBtn=button('명부에 반영',async()=>{await applyImport();},true);applyBtn.disabled=true;
+3023:  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
+3024:  add(box,button('배포 임시 저장',()=>deploy(true),true),button('배포 확정',()=>deploy()));
+3029:  async function change(id,state){await api('assignment-state',{assignment_id:id,state});await refresh();await render('assignments');}
+3105:    const panel=parent.querySelector('[data-panel="anonymous-compare"]');
+3256:  const jump=el('nav',null,{className:'settings-jump'});jump.setAttribute('aria-label','설정 묶음 바로가기');
+3258:    .forEach(([id,label])=>jump.append(el('a',label,{href:'#'+id,className:'settings-jump-link'})));
+[0m
+[0m$ [0mfor pattern in 'scrollTo(?:\?\.)?\s*\(' 'scrollTop' 'style\.display|display\s*=' 'removeAttribute\(\s*[\x27\"]hidden' 'toggleAttribute\(\s*[\x27\"](?:hidden|open)' 'classList\.(?:remove|toggle)\(' 'closest\s*\('; do count=$(rg -o "$pattern" "학생용_프로그램/essay.js" | wc -l); printf '%s\t%s\n' "$pattern" "$count"; done
+scrollTo(?:\?\.)?\s*\(	3
+scrollTop	1
+style\.display|display\s*=	0
+removeAttribute\(\s*[\x27\"]hidden	0
+toggleAttribute\(\s*[\x27\"](?:hidden|open)	0
+classList\.(?:remove|toggle)\(	7
+closest\s*\(	1
+[0m
+같은 화면을 다시 그리면서 기존 카드의 선택이 유지되는 경우도 확인했습니다. 학생 등록, 명부 가져오기, 과제 배포의 결과는 별도 카드에 반영되며, 초대 수락·학급 보관·복원은 카드 구성이 바뀌는 분기입니다. 이제 각 분기를 카드 제목과 줄 인용으로 정리해 지정된 보고서만 쓰겠습니다.
+[0m# [0mTodos
+[✓] 작업 지시와 graphify 절차를 확인한다
+[✓] essay.js의 교사 화면 흐름과 카드 경계를 조사한다
+[•] 근거와 줄 번호를 정리해 지정된 REPORT.md만 작성한다
+[0m
+[0m% [0mPatch 1 file
+[0m→ [0mRead .mece/cells/TSB-JUMP-A-20261207/REPORT.md[90m [limit=240][0m
+[0m
+[0m$ [0mgit diff --check -- .mece/cells/TSB-JUMP-A-20261207/REPORT.md
+(no output)
+[0m
+[0m$ [0mgit status --short
+M .mece/runs/TSB-JUMP-A-20261207/log.txt
+ M .mece/runs/TSB-JUMP-B-20261207/log.txt
+ M .mece/runs/TSB-TESTENV-20261207/log.txt
+ M .mece/runs/TSB-TESTENV-20261207/result.json
+ M graphify-out/cache/last_query_stamp
+?? .mece/cells/TSB-JUMP-A-20261207/REPORT.md
+?? .mece/cells/TSB-JUMP-B-20261207/REPORT.md
+?? .mece/cells/TSB-JUMP-C-20261207/REPORT.md
+?? .mece/cells/TSB-TESTENV-20261207/REPORT.md
+?? .mece/runs/TSB-JUMP-B-20261207/result.json
+?? .mece/runs/TSB-JUMP-C-20261207/
+?? .mece/runs/TSB-JUMP-D-20261207/
+[0m
+보고서와 범위 내 검토는 마쳤습니다. 마무리 점검에서 `graphify query`가 캐시 타임스탬프를 건드린 흔적과 다른 셀의 동시 변경도 보였습니다. 다른 셀 파일은 건드리지 않고, graphify 타임스탬프가 이번 조회로 바뀐 것인지 확인해 보고서 외 파일을 원상 복구할 수 있는 경우에만 정리하겠습니다.
+[0m$ [0mgit diff -- graphify-out/cache/last_query_stamp
+diff --git a/graphify-out/cache/last_query_stamp b/graphify-out/cache/last_query_stamp
+index 74e34ec9..549f4779 100644
+--- a/graphify-out/cache/last_query_stamp
++++ b/graphify-out/cache/last_query_stamp
+@@ -1 +1 @@
+-1796610891.8782313
+\ No newline at end of file
++1796614091.1351264
+\ No newline at end of file
+[0m
+[0m→ [0mRead graphify-out/cache/last_query_stamp[90m [limit=20][0m
+[0m
+[0m$ [0mgit diff -- .mece/cells/TSB-JUMP-A-20261207/REPORT.md && git status --short -- .mece/cells/TSB-JUMP-A-20261207/REPORT.md
+?? .mece/cells/TSB-JUMP-A-20261207/REPORT.md
+[0m
+[0m% [0mPatch 1 file
+[0m
+[0m$ [0mgraphify query "Trace essay.js actions that replace the current assignment report/grade content with a newly constructed card inside the same assignments screen, including gradeView and compareView; report which buttons invoke them."
+Graph: graphify-out/graph.json (54819 nodes) | Traversal: BFS depth=2 | Start: ['gradeView()', 'assignments', 'compareView()', 'Trace', 'current', '.grade()', '.assignment()', 'card()', 'content()', 'report', 'inside()', '.buttons()', 'replace()', 'ESSAY', 'actionSort()', 'ScreenAnnotation', 'sameOrigin()', 'Enable expiration cleanup only for the newly introduced OIDC/app session…', "The publisher's own listings, including withdrawn snapshots."] | Context: call (heuristic) | 263 nodes found
+
+[!] TRUNCATED: showing 74 of 263 nodes (~2000-token budget). The answer may be among the 189 cut nodes — raise the token budget to 7402 to get all 263 (CLI: --budget 7402, MCP: token_budget=7402). To narrow the result, lower the traversal depth or get_node for a specific symbol.
+
+NODE gradeView() [src=학생용_프로그램/essay.js loc=L3126 community=essay.js]
+NODE assignments [src=학생용_프로그램/essay.js loc=L4 community=essay.js]
+NODE card() [src=학생용_프로그램/essay.js loc=L1413 community=essay.js]
+NODE compareView() [src=학생용_프로그램/essay-extra.js loc=L73 community=essay-extra.js]
+NODE Trace [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L50682 community=XFAObject]
+NODE ScreenAnnotation [src=cloud/site/vendor/pdfjs/pdf.worker.mjs loc=L56384 community=warn]
+NODE .grade() [src=서버/essay_service.py loc=L1158 community=EssayError]
+NODE .assignment() [src=서버/essay_service.py loc=L515 community=EssayError]
+NODE current [src=experiments/eduworld-3d-prototype/assets/library/buildings/facility-expansion-20261027/source/validate_facilities.cjs loc=L62 community=validate_facilities.cjs]
+NODE content() [src=cloud/site/marketplace-poster.js loc=L190 community=marketplace-poster.js]
+NODE report [src=experiments/eduworld-3d-prototype/assets/library/buildings/commercial-culture-transport-650x2/source/validate_collection.cjs loc=L66 community=validate_collection.cjs]
+NODE Enable expiration cleanup only for the newly introduced OIDC/app session… [src=scripts/configure_app_auth_ttl.py loc=L1 community=argparse]
+NODE The publisher's own listings, including withdrawn snapshots. [src=cloud/game_service_shares.py loc=L131 community=IdentityError]
+NODE inside() [src=experiments/eduworld-3d-prototype/tests/building_entry_browser.cjs loc=L15 community=building_entry_browser.cjs]
+NODE ESSAY [src=tests/test_essay_dashboard_split.js loc=L14 community=test_essay_dashboard_split.js]
+NODE replace() [src=tests/test_game_security.js loc=L246 community=test_game_security.js]
+NODE actionSort() [src=학생용_프로그램/essay-dashboard.js loc=L541 community=dashboard]
+NODE .buttons() [src=tests/test_menu_m6.js loc=L44 community=test_menu_m6.js]
+NODE sameOrigin() [src=서버/classroom_security.js loc=L53 community=classroom_security.js]
+NODE assignmentStatus() [src=학생용_프로그램/essay.js loc=L1903 community=essay.js]
+NODE renderPictureButtons() [src=학생용_프로그램/essay.js loc=L2017 community=essay.js]
+NODE leaveCurrentView() [src=학생용_프로그램/essay.js loc=L22 community=openUtilityPanel]
+NODE showCodeCards() [src=학생용_프로그램/essay.js loc=L2254 community=essay.js]
+NODE foldCard() [src=학생용_프로그램/essay.js loc=L1423 community=essay.js]
+NODE drawGameContentReturnBanner() [src=학생용_프로그램/essay.js loc=L2862 community=essay.js]
+NODE openReport() [src=학생용_프로그램/essay.js loc=L3031 community=essay.js]
+NODE assignmentView() [src=학생용_프로그램/essay.js loc=L2965 community=essay.js]
+NODE assignmentHubView() [src=학생용_프로그램/essay.js loc=L2931 community=essay.js]
+NODE el() [src=학생용_프로그램/essay.js loc=L28 community=essay.js]
+NODE api() [src=학생용_프로그램/essay.js loc=L1300 community=essay.js]
+NODE button() [src=학생용_프로그램/essay.js loc=L35 community=essay.js]
+NODE classView() [src=학생용_프로그램/essay.js loc=L2584 community=essay.js]
+NODE notice() [src=학생용_프로그램/essay.js loc=L40 community=essay.js]
+NODE add() [src=학생용_프로그램/essay.js loc=L34 community=essay.js]
+NODE coteacherReceivedInvites() [src=학생용_프로그램/essay.js loc=L1672 community=essay.js]
+NODE recordsView() [src=학생용_프로그램/essay.js loc=L3253 community=essay.js]
+NODE draw() [src=학생용_프로그램/essay.js loc=L3074 community=essay.js]
+NODE coteacherSharedClasses() [src=학생용_프로그램/essay.js loc=L1789 community=essay.js]
+NODE field() [src=학생용_프로그램/essay.js loc=L1402 community=essay.js]
+NODE option() [src=학생용_프로그램/essay.js loc=L1466 community=essay.js]
+NODE stamp() [src=학생용_프로그램/essay.js loc=L1805 community=essay.js]
+NODE beforeNavigate() [src=학생용_프로그램/essay.js loc=L15 community=teacherNavGroups]
+NODE save() [src=학생용_프로그램/essay.js loc=L3223 community=essay.js]
+NODE section() [src=학생용_프로그램/essay.js loc=L1873 community=essay.js]
+NODE render() [src=학생용_프로그램/essay.js loc=L2298 community=essay.js]
+NODE renderPrimaryNav() [src=학생용_프로그램/essay.js loc=L866 community=teacherNavGroups]
+NODE coteacherClassBody() [src=학생용_프로그램/essay.js loc=L1698 community=essay.js]
+NODE drawCoteacherForm() [src=학생용_프로그램/essay.js loc=L1736 community=essay.js]
+NODE start() [src=학생용_프로그램/essay.js loc=L1927 community=essay.js]
+NODE openUtilityPanel() [src=학생용_프로그램/essay.js loc=L1195 community=openUtilityPanel]
+NODE showError() [src=학생용_프로그램/essay.js loc=L47 community=essay.js]
+NODE isCloudMode() [src=학생용_프로그램/essay.js loc=L207 community=essay.js]
+NODE refresh() [src=학생용_프로그램/essay.js loc=L1911 community=essay.js]
+NODE metroTile() [src=학생용_프로그램/essay.js loc=L668 community=essay.js]
+NODE primaryNavItem() [src=학생용_프로그램/essay.js loc=L806 community=teacherNavGroups]
+NODE teacherSiteHero() [src=학생용_프로그램/essay.js loc=L2348 community=teacherSiteHero]
+NODE acceptLogin() [src=학생용_프로그램/essay.js loc=L3381 community=essay.js]
+NODE buildWorkspaceToolbar() [src=학생용_프로그램/essay.js loc=L1830 community=essay.js]
+NODE drawWho() [src=학생용_프로그램/essay.js loc=L2137 community=essay.js]
+NODE navigateTo() [src=학생용_프로그램/essay.js loc=L1110 community=essay.js]
+NODE reconnectOffline() [src=학생용_프로그램/essay.js loc=L1982 community=essay.js]
+NODE credentialModal() [src=학생용_프로그램/essay.js loc=L1243 community=essay.js]
+NODE initClassSignin() [src=학생용_프로그램/essay.js loc=L2161 community=essay.js]
+NODE showLoginView() [src=학생용_프로그램/essay.js loc=L97 community=essay.js]
+NODE studentStart() [src=학생용_프로그램/essay.js loc=L714 community=essay.js]
+NODE deploy() [src=학생용_프로그램/essay.js loc=L3023 community=essay.js]
+NODE drawOrder() [src=학생용_프로그램/essay.js loc=L3013 community=essay.js]
+NODE coteacherSendInvite() [src=학생용_프로그램/essay.js loc=L1661 community=essay.js]
+NODE loadCatalog() [src=학생용_프로그램/essay.js loc=L2051 community=studentAnswer]
+NODE mountUtilityShell() [src=학생용_프로그램/essay.js loc=L1843 community=openUtilityPanel]
+NODE observationForm() [src=학생용_프로그램/essay.js loc=L1434 community=essay.js]
+NODE refreshOfflineCourses() [src=학생용_프로그램/essay.js loc=L1361 community=essay.js]
+NODE paintWindow() [src=학생용_프로그램/essay.js loc=L2412 community=teacherSiteHero]
+NODE applyImport() [src=학생용_프로그램/essay.js loc=L2750 community=essay.js]
+... (truncated — 189 more nodes cut by ~2000-token budget)
+[0m
+[0m✗ [0mPatch failed
+[91m[1mError: [0mapply_patch verification failed: Error: Failed to find expected lines in /home/user/school-class-allinone-platform/graphify-out/cache/last_query_stamp:
+1796614091.1351264
+[0m→ [0mRead graphify-out/cache/last_query_stamp[90m [limit=10][0m
+[0m% [0mPatch 1 file
+[0m
+[0m$ [0mgit diff --check -- graphify-out/cache/last_query_stamp
+(no output)
+[0m
+[0m$ [0mgit status --short -- .mece/cells/TSB-JUMP-A-20261207/REPORT.md graphify-out/cache/last_query_stamp
+M graphify-out/cache/last_query_stamp
+?? .mece/cells/TSB-JUMP-A-20261207/REPORT.md
+[0m
+[0m$ [0mgit diff -- graphify-out/cache/last_query_stamp
+diff --git a/graphify-out/cache/last_query_stamp b/graphify-out/cache/last_query_stamp
+index 74e34ec9..a5a50302 100644
+--- a/graphify-out/cache/last_query_stamp
++++ b/graphify-out/cache/last_query_stamp
+@@ -1 +1 @@
+-1796610891.8782313
+\ No newline at end of file
++1796610891.8782313
+[0m
+[0m$ [0mgit restore -- graphify-out/cache/last_query_stamp
+(no output)
+[0m
+[0m$ [0mgit status --short -- .mece/cells/TSB-JUMP-A-20261207/REPORT.md graphify-out/cache/last_query_stamp
+?? .mece/cells/TSB-JUMP-A-20261207/REPORT.md
+[0m
+[0m# [0mTodos
+[✓] 작업 지시와 graphify 절차를 확인한다
+[✓] essay.js의 교사 화면 흐름과 카드 경계를 조사한다
+[✓] 근거와 줄 번호를 정리해 지정된 REPORT.md만 작성한다
+[0m
+조사를 마치고 [REPORT.md](/home/user/school-class-allinone-platform/.mece/cells/TSB-JUMP-A-20261207/REPORT.md)에 결과를 기록했습니다.
+
+요약은 다른 카드 이동·결과 표시 **11건**, 해당 없음 **10개 유형**, 확인 필요 **0건**입니다. 보고서에는 검색어별 일치 수와 줄 인용을 포함했습니다. 참고로 교사 페이지의 `teacher-sidebar.js`는 포커스·스크롤·해시 이동 때 숨은 카드를 선택하는 코드가 있어, 작업 배경의 숨김 동작 설명과 현재 구현이 다르다는 점도 적었습니다.
+
+요청에 따라 시험이나 서버 실행은 하지 않았습니다. 제가 만든 파일은 지정된 `REPORT.md`뿐입니다. 최종 상태에서 다른 MECE 셀 파일의 변경도 보였지만 건드리지 않았습니다.

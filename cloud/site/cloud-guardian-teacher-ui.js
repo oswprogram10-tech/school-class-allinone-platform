@@ -173,7 +173,7 @@
         if(!await appConfirm('선택한 주간 요약과 '+recordIds.length+'개 학습 기록을 '+recipient.label+'에게 읽기 전용으로 공유할까요?\n\n성적과 채점 의견은 공유하지 않습니다.',{okLabel:'공유하기'}))return;
         await api('guardian/report',{class_id:classId,student_id:recipient.student_id,guardian_link_id:recipient.id,
           week_start:startInput.value,week_end:endInput.value,summary:summary.value.trim(),record_ids:recordIds,confirmed:true});
-        notice('보호자에게 주간 요약을 공유했습니다.');await renderGuardianSharing(root);
+        notice('보호자에게 주간 요약을 공유했습니다.');globalThis.TeacherSidebar?.choose('현재 공유 중인 요약');await renderGuardianSharing(root);
       }));
     }
 

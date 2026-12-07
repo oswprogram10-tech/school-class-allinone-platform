@@ -37,6 +37,7 @@
   let blocks = [];               // [{card, heading, full, text}]
   const chosen = new Map();      // screen label -> chosen card title
   let lastScreen = null, lastTitles = [];
+  let wanted = '', wantedTimer = 0;               // a card an action asked for; it wins over a fresh card once
   let watcher = null, watchTimer = 0, painting = false;
 
   function make(tag, className, text) {
@@ -162,7 +163,12 @@
         const link = make('button', 'tsb-sub-link', entry.text);
         link.type = 'button';
         if (entry.full !== entry.text) link.title = entry.full;
-        link.addEventListener('click', () => show(index, { scroll: true }));
+        link.addEventListener('click', () => {
+          show(index, { scroll: true });
+          // A folded card (foldCard: section > details) opens when the teacher picks it.
+          const fold = blocks[index] && blocks[index].card.querySelector(':scope > details:not([open])');
+          if (fold) fold.open = true;
+        });
         li.append(link);
         list.append(li);
       });
@@ -174,7 +180,10 @@
       allRow.append(all);
       list.append(allRow);
       body().classList.add('tsb-ready');
-      if (fresh >= 0) show(fresh, { scroll: true });
+      const asked = wanted ? blocks.findIndex(entry => entry.full === wanted) : -1;
+      wanted = '';
+      if (asked >= 0) show(asked, { scroll: true });
+      else if (fresh >= 0) show(fresh, { scroll: true });
       else if (readAll()) show(-1);
       else {
         const keep = chosen.get(context.label);
@@ -222,16 +231,38 @@
     watch();
     window.addEventListener('resize', measureBar, { passive: true });
     window.addEventListener('hashchange', revealHash);
+    // A '#…' link on the page (the settings shortcuts): show the target's card before the browser scrolls.
+    document.addEventListener('click', event => {
+      const link = event.target && event.target.closest && event.target.closest('#workspace a[href^="#"]');
+      const id = link && decodeURIComponent(link.getAttribute('href').slice(1));
+      const target = id && document.getElementById(id);
+      if (target && reveal(target)) { event.preventDefault(); nativeScroll.call(target, { block: 'start' }); if (history.replaceState) history.replaceState(null, '', '#' + id); }
+    }, true);
   }
 
   function render(options) {
     const next = (options && options.context) || {};
     ensureShell();
-    if (next.label !== context.label) blocks = [];
+    if (next.label !== context.label) { blocks = []; wanted = ''; }
     context = { group: next.group || '', label: next.label || '' };
     groupNode.textContent = context.group;
     titleNode.textContent = context.label;
     schedule();
+  }
+
+  // An action that puts its result in another card's list (copy into the problem bank, hand out
+  // an assignment, make a course) names that card; it is shown now and after the screen redraws.
+  // '전체 보기' stays as it is.
+  function choose(title) {
+    if (!title) return;
+    chosen.set(context.label, title);
+    if (readAll()) return;
+    wanted = title;
+    // Only for the redraw this action starts.
+    clearTimeout(wantedTimer);
+    wantedTimer = setTimeout(() => { wanted = ''; }, 5000);
+    const index = blocks.findIndex(entry => entry.full === title);
+    if (index >= 0) show(index, { scroll: true });
   }
 
   function hide() {
@@ -239,5 +270,5 @@
     release();
   }
 
-  window.TeacherSidebar = { render, hide };
+  window.TeacherSidebar = { render, hide, choose };
 })();
