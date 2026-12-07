@@ -410,7 +410,20 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 /* ---- Student search (H2): a search box over the hidden student <select> ---- */
 body[data-role="teacher"] .tc-combo { position: relative; display: block; }
 body[data-role="teacher"] .tc-combo > input[role="combobox"] { width: 100%; box-sizing: border-box; padding-right: 40px; }
-body[data-role="teacher"] select.tc-combo-native { display: none; }
+/* The page's own select stays in the page under the search box, out of sight but not display:none, so code and
+   tools that choose from it (selectOption, .value with a change event) still reach it; the box follows its change. */
+body[data-role="teacher"] select.tc-combo-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
 body[data-role="teacher"] .tc-combo-caret {
   position: absolute;
   right: 16px;

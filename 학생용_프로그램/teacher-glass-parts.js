@@ -299,6 +299,8 @@
       if (li) choose(c.shown[Array.prototype.indexOf.call(list.children, li)]);
     });
     select.addEventListener('change', () => syncCombo(c));
+    // code that puts the cursor on the page's own select lands in the search box instead
+    select.addEventListener('focus', () => input.focus());
     new MutationObserver(() => { if (c.open) draw(input.value); else syncCombo(c); }).observe(select, { childList: true, subtree: true, characterData: true });
     syncCombo(c);
   }
