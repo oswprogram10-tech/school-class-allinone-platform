@@ -94,6 +94,12 @@
     form = document.getElementById('login-form');
     if (!auth || !panel || !inner || !form) return;
     body.classList.add('student-launch');
+    // 빈 칸으로 누르면 브라우저 기본 말풍선(기기 언어에 따라 영어)이 뜨므로 우리말 안내로 바꾼다.
+    form.querySelectorAll('input[required]').forEach(input => {
+      const message = input.name === 'login' ? '로그인 ID를 적어 주세요.' : '접속 코드를 적어 주세요.';
+      input.addEventListener('invalid', () => { if (input.validity.valueMissing) input.setCustomValidity(message); });
+      input.addEventListener('input', () => input.setCustomValidity(''));
+    });
     frame = makeFrame();
     auth.insertBefore(frame, auth.firstChild);
     result = makeResult();
@@ -119,14 +125,20 @@
       eye.className = 'launch-eye';
       eye.setAttribute('aria-label', '접속 코드 보기');
       eye.setAttribute('aria-pressed', 'false');
-      eye.append(svg('0 0 24 24', [EYE]));
-      eye.querySelector('path').setAttribute('fill', 'none');
-      eye.querySelector('path').setAttribute('stroke', 'currentColor');
-      eye.querySelector('path').setAttribute('stroke-width', '1.8');
+      const lineIcon = typeof window.studentIcon === 'function' ? window.studentIcon : null;
+      if (lineIcon) eye.append(lineIcon('eye'));
+      else {
+        eye.append(svg('0 0 24 24', [EYE]));
+        eye.querySelector('path').setAttribute('fill', 'none');
+        eye.querySelector('path').setAttribute('stroke', 'currentColor');
+        eye.querySelector('path').setAttribute('stroke-width', '1.8');
+      }
       eye.addEventListener('click', event => {
         event.preventDefault();
         const show = code.type === 'password';
         code.type = show ? 'text' : 'password';
+        // 보이는 중에는 '가리기' 눈(빗금)으로 바꾼다.
+        if (lineIcon) eye.replaceChildren(lineIcon(show ? 'eye-off' : 'eye'));
         eye.setAttribute('aria-pressed', String(show));
         eye.setAttribute('aria-label', show ? '접속 코드 숨기기' : '접속 코드 보기');
       });
@@ -241,7 +253,11 @@
     const logout = document.createElement('button');
     logout.type = 'button';
     logout.textContent = '로그아웃';
-    menu.append(name, theme, logout);
+    const shut = document.createElement('button');
+    shut.type = 'button';
+    shut.className = 'launch-menu-close';
+    shut.textContent = '닫기';
+    menu.append(name, theme, logout, shut);
     el.append(menu);
     center.setAttribute('aria-controls', 'launch-menu');
     const close = () => { menu.hidden = true; center.setAttribute('aria-expanded', 'false'); };
@@ -265,6 +281,7 @@
       theme.textContent = (toggle && toggle.textContent) || theme.textContent;
     });
     logout.addEventListener('click', () => { close(); const button = document.getElementById('logout'); if (button) button.click(); });
+    shut.addEventListener('click', () => { close(); center.focus(); });
     el.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { close(); center.focus(); } });
     el.addEventListener('click', event => {
       if (!menu.hidden && !menu.contains(event.target) && !center.contains(event.target)) close();
@@ -387,9 +404,12 @@
   }
   function enlarge(tile) {
     const el = tile && tile.closest && tile.closest('.launch-board');
-    if (!el || !active() || reduced() || el.classList.contains('is-entering')) return Promise.resolve(null);
+    // '더 많은 활동' 타일은 판 아래에 있어 화면 전체로 키우지 않는다(essay.js의 색 덮개 전환을 쓴다).
+    if (!el || !tile.classList.contains('launch-tile')) return Promise.resolve(null);
+    if (!active() || reduced() || el.classList.contains('is-entering')) return Promise.resolve(null);
     if (el._closeMenu) el._closeMenu();
     const color = getComputedStyle(tile).backgroundColor;
+    el.style.setProperty('--launch-scroll', el.scrollTop + 'px');
     el.classList.add('is-closing');
     tile.classList.add('is-enlarged');
     return wait(600).then(() => color);

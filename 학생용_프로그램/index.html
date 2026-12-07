@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>학생용 탐구 배움터 — Dimension AI Workspace</title>
+  <title>예전 학급·게임 화면 — 생각쑥쑥</title>
 
   <!-- Typography: DM Sans & Geist (with Inter fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1067,6 +1067,9 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="student-tile.css">
+  <link rel="stylesheet" href="student-legacy.css">
+  <script defer src="student-page.js"></script>
 </head>
 <body>
 
@@ -1078,7 +1081,7 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z"/>
       </svg>
-      <span>Classroom Access Gate</span>
+      <span>수업 참여</span>
     </div>
 
     <h2 class="gate-title">수업 참여 코드 입력</h2>
@@ -1119,13 +1122,13 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z"/>
         </svg>
-        <span>Student Workspace</span>
+        <span>내 생각 쓰기</span>
       </div>
 
       <button class="status-banner-pill btn-game-zone-trigger" onclick="openUnifiedStudentGameModal()" style="cursor: pointer; border: 1px solid rgba(139, 92, 246, 0.45); background: rgba(107, 98, 242, 0.18);" title="학습 게임 플레이존 (통합 멀티플레이 게임관)">
         <span style="font-size:14px;">🎮</span>
         <span>통합 게임존</span>
-        <span class="game-live-badge" id="studentUnifiedGameBadge" style="background:#8b5cf6; color:#fff;">LIVE</span>
+        <span class="game-live-badge" id="studentUnifiedGameBadge" style="background:#8b5cf6; color:#fff;">진행 중</span>
       </button>
 
       <select id="studentPicker" class="student-picker-select" onchange="onStudentChange()">
@@ -1140,18 +1143,18 @@
 
     <div class="sync-status-indicator">
       <span class="sync-dot"></span>
-      <span id="syncText">Live Sync Active</span>
+      <span id="syncText">선생님 화면과 연결됨</span>
     </div>
   </nav>
 
   <!-- 6-Subject Pill Tab Bar -->
   <div class="subject-tab-bar" id="subjectTabs">
-    <button class="subject-tab-pill active" onclick="switchSubject('math')">수학 (math)</button>
-    <button class="subject-tab-pill" onclick="switchSubject('korean')">국어 (korean)</button>
-    <button class="subject-tab-pill" onclick="switchSubject('science')">과학 (science)</button>
-    <button class="subject-tab-pill" onclick="switchSubject('social')">사회 (social)</button>
-    <button class="subject-tab-pill" onclick="switchSubject('english')">영어 (english)</button>
-    <button class="subject-tab-pill" onclick="switchSubject('arts')">예체능 (arts)</button>
+    <button class="subject-tab-pill active" onclick="switchSubject('math')">수학</button>
+    <button class="subject-tab-pill" onclick="switchSubject('korean')">국어</button>
+    <button class="subject-tab-pill" onclick="switchSubject('science')">과학</button>
+    <button class="subject-tab-pill" onclick="switchSubject('social')">사회</button>
+    <button class="subject-tab-pill" onclick="switchSubject('english')">영어</button>
+    <button class="subject-tab-pill" onclick="switchSubject('arts')">예체능</button>
   </div>
 
   <!-- Gradient Hero Horizon Panel (Warm Amber to Cobalt Dusk) -->
@@ -1872,7 +1875,7 @@ function escapeHtml(value) {
     const badge = document.getElementById('studentUnifiedGameBadge');
     if (!badge) return;
     const isAnyActive = isAlley8Available || isDonutAvailable || isPicoAvailable;
-    badge.innerText = isAnyActive ? 'LIVE' : 'PLAY';
+    badge.innerText = isAnyActive ? '진행 중' : '참여하기';
     badge.style.background = isAnyActive ? '#10b981' : '#8b5cf6';
   }
 

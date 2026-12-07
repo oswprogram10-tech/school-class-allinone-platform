@@ -4,6 +4,7 @@
 async function studentCoursesView(parent) {
   await leaveCurrentView();
   parent.replaceChildren();
+  if(typeof studentEnsureContext==='function')studentEnsureContext(parent,'내 수업','수업·차시');
 
   const offline=offlineSession||(typeof EssayOffline!=='undefined'&&EssayOffline.isOffline());
   const box=card(parent,'수업·차시');
@@ -12,8 +13,8 @@ async function studentCoursesView(parent) {
   const listBox=el('div',null,{className:'student-course-list'});
   const localBox=el('div',null,{className:'student-offline-course-list'});
   box.append(
-    el('p',offline?'오프라인 모드입니다. 이 기기에 저장한 수업과 첨부만 열 수 있고, 답안은 기기에 초안으로 저장됩니다. 서버 저장·제출·탐구 활동·게임은 연결 후 이용해 주세요.':'선생님이 공개한 수업을 단원과 차시 순서대로 보여 줍니다. 과제 제출 기록만 진도로 계산하고, 탐구 활동·게임 화면을 열어 본 것은 완료나 성취로 계산하지 않습니다.',{className:'muted'}),
-    el('p','오프라인 보관은 수업 1개 50MB, 기기 전체 150MB, 3수업까지 7일간 유지됩니다. 한도를 넘는 첨부는 저장하지 않고 목록에 표시합니다.',{className:'muted'}),
+    el('p',offline?'지금은 이 기기에 저장한 수업만 열 수 있어요. 답안은 기기에 저장되고, 제출·탐구 활동·게임은 서버에 다시 연결된 뒤에 할 수 있어요.':'선생님이 올린 수업을 단원과 차시 순서로 보여 줘요. 과제를 제출해야 진도가 올라가요.',{className:'muted'}),
+    el('p','이 기기에는 수업 3개까지 7일 동안 저장해 둘 수 있어요.',{className:'muted student-fine-print'}),
     statusLine,listBox,localBox);
 
   let stopped=false;

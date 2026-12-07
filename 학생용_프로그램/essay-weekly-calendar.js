@@ -38,10 +38,12 @@ async function weeklyCalendarView(parent) {
   }
 
   const box = card(parent,'주간 ' + (role === 'teacher' ? '수업' : '일정') + ' 달력');
-  const intro = el('p','저장된 과제 시작·마감, 일반 과제 마감, 알림장 게시 시각과 학급 주간 시간표·게임/탐구 일정을 함께 보여 줍니다. 저장되지 않은 날짜나 교시는 임의로 만들지 않습니다.',{className:'week-calendar-note'});
+  const intro = el('p',role === 'teacher'
+    ? '저장된 과제 시작·마감, 일반 과제 마감, 알림장 게시 시각과 학급 주간 시간표·게임/탐구 일정을 함께 보여 줍니다. 저장되지 않은 날짜나 교시는 임의로 만들지 않습니다.'
+    : '이번 주에 할 과제와 알림장, 우리 반 시간표를 한눈에 볼 수 있어요.',{className:'week-calendar-note'});
   const scope = el('p',role === 'teacher'
     ? '내가 접근할 수 있는 모든 학급을 한 주에 모아 봅니다.'
-    : '내가 받은 과제와 내 학급의 게시 일정·시간표만 표시합니다.',{className:'week-calendar-scope'});
+    : '나에게 온 과제와 우리 반 일정만 보여요.',{className:'week-calendar-scope'});
   const controls = el('div',null,{className:'week-calendar-controls',role:'group',ariaLabel:'달력 주 이동'});
   const previous = button('이전 주',()=>{
     if (teacherCal && calView === 'year') { moveYear(-1); return; }
@@ -329,7 +331,7 @@ async function weeklyCalendarView(parent) {
     const slots = scheduleEntries.filter(entry => entry.kind === 'timetable');
     const note = el('p',slots.length
       ? '요일·교시가 같은 시간표는 매주 반복 표시됩니다.'
-      : '저장된 시간표가 없습니다. 빈 시간표를 임의로 만들지 않았습니다.',{className:'week-calendar-note'});
+      : (role === 'teacher' ? '저장된 시간표가 없습니다. 빈 시간표를 임의로 만들지 않았습니다.' : '선생님이 아직 시간표를 올리지 않았어요.'),{className:'week-calendar-note'});
     if (!slots.length) { add(timetable,heading,note); return; }
     const weekdays = [1,2,3,4,5,6,7].filter(day => day <= 5 || slots.some(slot => slot.weekday === day));
     const maxPeriod = Math.max(1,...slots.map(slot => Number(slot.period) || 1));
@@ -860,6 +862,8 @@ async function weeklyCalendarView(parent) {
     const timetableCount = scheduleEntries.filter(entry => entry.kind === 'timetable').length;
     summary.textContent = loading
       ? '저장된 일정을 확인하는 중입니다.'
+      : role !== 'teacher'
+      ? (weekEvents.length ? '이번 주 일정 ' + weekEvents.length + '개' + (dueCount + taskCount ? ' · 마감 ' + (dueCount + taskCount) + '개' : '') : '이번 주에는 아직 일정이 없어요.')
       : '이번 주 저장된 일정 ' + weekEvents.length + '개 · 과제 시작 ' + startCount + ' · 과제 마감 ' + dueCount
         + ' · 일반 과제 마감 ' + taskCount + ' · 알림장 ' + announcementCount
         + ' · 게임 일정 ' + gameScheduleCount + ' · 탐구 일정 ' + inquiryScheduleCount

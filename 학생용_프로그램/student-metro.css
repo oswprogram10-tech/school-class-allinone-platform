@@ -383,3 +383,6 @@ body[data-role="student"] #login-form input[name="password"] { font-size: 24px; 
 }
 
 body.theme-high-contrast[data-role="student"] #workspace .metro-tile { outline: 2px solid currentColor; outline-offset: -2px; }
+/* 고대비: 큰 숫자가 칸 밖으로 잘리지 않게, 작은 타일 이름은 13px 이상 */
+body.theme-high-contrast[data-role="student"] #workspace .metro-count { font-size: 30cqmin; top: 10px; }
+body.theme-high-contrast[data-role="student"] #workspace .metro-tile-label { font-size: 13px; }

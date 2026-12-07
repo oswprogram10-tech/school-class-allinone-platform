@@ -1,0 +1,126 @@
+/* 예전 학급·게임 화면(학생용 index.html)을 시작 타일 판과 같은 모양으로 바꾼다.
+   index.html에서만 읽고, student-page.js가 body에 붙이는 .student-legacy가 있을 때만 적용한다.
+   어두운 유리 모양 색 값(--color-*)을 밝은 타일 색으로 바꾸고, 둥근 모서리를 모두 각지게 한다. */
+body.student-legacy:not(.theme-high-contrast) {
+  --color-void-canvas: #ffffff;
+  --color-graphite: #f4f1ec;
+  --color-frosted-glass: #f4f1ec;
+  --color-ink-black: #ffffff;
+  --color-snow-white: #1e1919;
+  --color-bone: #1e1919;
+  --color-ash: #2f2a2a;
+  --color-slate: #4d4747;
+  --color-smoke: #3b3535;
+  --color-hairline: #1e1919;
+  --color-hairline-bright: #1e1919;
+  --color-dusk-violet: #892055;
+  --radius-ui: 0;
+  --radius-inputs: 0;
+  --radius-cards: 0;
+  --radius-largecards: 0;
+  --radius-buttons: 0;
+  --shadow-subtle: none;
+  --glass-backdrop: none;
+  --legacy-band: 150px;
+  background-image: none;
+  padding-top: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  word-break: keep-all;
+}
+body.student-legacy:not(.theme-high-contrast) * { box-shadow: none !important; }
+body.student-legacy:not(.theme-high-contrast) .student-page-band {
+  position: relative;
+  z-index: 2100;
+  align-self: stretch;
+  margin-left: calc(-1 * max(12px, var(--sal, 0px)));
+  margin-right: calc(-1 * max(12px, var(--sar, 0px)));
+}
+body.student-legacy:not(.theme-high-contrast) .app-container { max-width: 760px; gap: 16px; }
+
+/* 수업 참여 코드 창: 띠 아래를 덮는 하늘색 타일 */
+body.student-legacy:not(.theme-high-contrast) .gate-overlay {
+  align-items: flex-start;
+  padding-top: calc(var(--legacy-band) + 24px);
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow-y: auto;
+}
+body.student-legacy:not(.theme-high-contrast) .gate-card { background: #f4f1ec; color: #1e1919; border: 0; border-top: 10px solid #3dd3ee; border-radius: 0 !important; animation: none; }
+body.student-legacy:not(.theme-high-contrast) .gate-horizon-glow,
+body.student-legacy:not(.theme-high-contrast) .workspace-glass-card::before,
+body.student-legacy:not(.theme-high-contrast) .feedback-scaffolding-card::before,
+body.student-legacy:not(.theme-high-contrast) .hero-horizon-panel::before { display: none; }
+body.student-legacy:not(.theme-high-contrast) .gate-badge { background: #3dd3ee; border: 0; border-radius: 0; color: #055463; font-size: 14px; font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .gate-title { color: #1e1919; font-size: 30px; font-weight: 700; letter-spacing: -.03em; }
+body.student-legacy:not(.theme-high-contrast) .gate-desc,
+body.student-legacy:not(.theme-high-contrast) .gate-tip { color: #1e1919; font-size: 15px; }
+body.student-legacy:not(.theme-high-contrast) .pin-box { background: #ffffff; border: 2px solid #1e1919; color: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .pin-box:focus { background: #ffffff; border-color: #1e1919; outline: 3px solid #1e1919; transform: none; }
+body.student-legacy:not(.theme-high-contrast) .pin-dash { color: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .gate-error-msg { color: #b3261e; font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .gate-submit-btn { background: #1e1919; color: #ffffff; }
+
+/* 위쪽 줄: 흰 바탕 굵은 선, 단추는 타일 색 */
+body.student-legacy:not(.theme-high-contrast) .floating-top-nav { background: #ffffff; border: 2px solid #1e1919; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 8px 12px; flex-wrap: wrap; gap: 8px; }
+body.student-legacy:not(.theme-high-contrast) .student-badge-group { flex-wrap: wrap; }
+body.student-legacy:not(.theme-high-contrast) .status-banner-pill { min-height: 44px; padding: 0 14px; border: 0; background: #e4dfd6; color: #1e1919; font-size: 15px; font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .status-banner-pill svg { color: #892055; }
+body.student-legacy:not(.theme-high-contrast) .btn-game-zone-trigger { background: #b4dc19 !important; border: 0 !important; color: #175641; }
+body.student-legacy:not(.theme-high-contrast) .game-live-badge { border-radius: 0; font-size: 12px; }
+body.student-legacy:not(.theme-high-contrast) .student-picker-select { min-height: 44px; color: #1e1919; font-size: 15px; font-weight: 600; }
+body.student-legacy:not(.theme-high-contrast) .student-picker-select option { background: #ffffff; color: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .sync-status-indicator { color: #1e1919; font-size: 14px; }
+body.student-legacy:not(.theme-high-contrast) .sync-dot { background: #1f9d5c; border-radius: 0; }
+
+/* 과목 줄 */
+body.student-legacy:not(.theme-high-contrast) .subject-tab-pill { min-height: 44px; padding: 0 18px; border: 2px solid #1e1919; color: #1e1919; font-size: 15px; font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .subject-tab-pill:hover { transform: none; background: #f4f1ec; color: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .subject-tab-pill.active { background: #1e1919; border-color: #1e1919; color: #ffffff; }
+
+/* 과제 제목 칸: 남색 타일 */
+body.student-legacy:not(.theme-high-contrast) .hero-horizon-panel { background: #283750; border: 0; padding: 24px; }
+body.student-legacy:not(.theme-high-contrast) .hero-tag { background: rgba(255, 255, 255, .16); border: 0; color: #ffffff; font-size: 14px; font-weight: 600; }
+body.student-legacy:not(.theme-high-contrast) .task-heading { color: #ffffff; font-size: clamp(22px, 3vw, 30px); font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .teacher-alert-banner { background: #fad24b; border: 0; color: #1e1919; font-weight: 600; }
+
+/* 생각 쓰기 칸 */
+body.student-legacy:not(.theme-high-contrast) .workspace-glass-card { background: #f4f1ec; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.student-legacy:not(.theme-high-contrast) .mic-circle-btn { background: #fa551e; border: 0; }
+body.student-legacy:not(.theme-high-contrast) .mic-circle-btn svg { fill: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .mic-circle-btn.active { background: #892055; animation: none; outline: 4px solid #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .mic-circle-btn.active svg { fill: #ffafa5; }
+body.student-legacy:not(.theme-high-contrast) .mic-circle-btn:hover { transform: none; }
+body.student-legacy:not(.theme-high-contrast) .mic-status-label { color: #1e1919; font-size: 15px; }
+body.student-legacy:not(.theme-high-contrast) textarea { background: #ffffff; border: 2px solid #1e1919; color: #1e1919; font-size: 17px; }
+body.student-legacy:not(.theme-high-contrast) textarea:focus { border-color: #1e1919; outline: 3px solid #283750; }
+body.student-legacy:not(.theme-high-contrast) textarea::placeholder { color: #6b6565; }
+/* 시연용 예시 답 넣기 단추는 학생 화면에서 뺀다 */
+body.student-legacy:not(.theme-high-contrast) .preset-toolbar-row { display: none !important; }
+body.student-legacy:not(.theme-high-contrast) .btn-white-pill-cta { height: 56px; background: #1e1919; color: #ffffff; font-size: 17px; font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .btn-white-pill-cta:hover { transform: none; opacity: 1; background: #3a3333; }
+
+/* AI 생각 발판 칸: 연보라 타일 */
+body.student-legacy:not(.theme-high-contrast) .feedback-scaffolding-card { background: #c8aff0; border: 0; color: #1e1919; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.student-legacy:not(.theme-high-contrast) .feedback-card-title { color: #1e1919; font-size: 18px; font-weight: 700; }
+body.student-legacy:not(.theme-high-contrast) .feedback-card-title svg { fill: #892055; }
+body.student-legacy:not(.theme-high-contrast) .feedback-sub-tag,
+body.student-legacy:not(.theme-high-contrast) .scaffold-step-badge { background: #892055; border: 0; color: #ffffff; font-size: 13px; }
+body.student-legacy:not(.theme-high-contrast) .feedback-body-text,
+body.student-legacy:not(.theme-high-contrast) .scaffold-step-text { color: #1e1919; font-size: 16px; }
+body.student-legacy:not(.theme-high-contrast) .scaffold-step-card { background: rgba(255, 255, 255, .6); border: 0; }
+
+/* 게임 창 */
+body.student-legacy:not(.theme-high-contrast) :is(.game-player-overlay) { background: rgba(255, 255, 255, .96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.student-legacy:not(.theme-high-contrast) :is(.game-player-card, .unified-student-game-card) { background: #ffffff; border: 2px solid #1e1919; color: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .game-close-btn { min-height: 44px; background: #1e1919; color: #ffffff; border: 0; }
+body.student-legacy:not(.theme-high-contrast) .student-game-tab-btn { min-height: 44px; border-radius: 0; color: #1e1919; }
+body.student-legacy:not(.theme-high-contrast) .student-game-tab-btn.active { background: #1e1919; color: #ffffff; }
+
+@media (max-width: 600px) {
+  body.student-legacy:not(.theme-high-contrast) .gate-card { padding: 28px 18px; }
+  body.student-legacy:not(.theme-high-contrast) .gate-title { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.student-legacy * { animation: none !important; transition: none !important; }
+}

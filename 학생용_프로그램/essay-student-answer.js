@@ -56,7 +56,7 @@ async function studentAnswer(parent,id,options={}) {
   }
   const box=card(parent,detail.problem.title);
   const stepBar=el('div',null,{className:'student-step-bar',role:'list',ariaLabel:'학습 진행 단계'});
-  const stepNodes=['1. 문제 읽기','2. 내 생각 쓰기','3. 제출 완료','4. 피드백·성찰'].map(label=>{
+  const stepNodes=['1. 문제 읽기','2. 내 생각 쓰기','3. 제출 완료','4. 돌아보기'].map(label=>{
     const item=el('div',null,{className:'step-item',role:'listitem'});
     const match=/^(\d+)\.\s*(.*)$/.exec(label);
     if(match)item.append(el('span',match[1],{className:'step-index'}),el('span','.',{className:'step-dot'}),el('span',' '+match[2],{className:'step-label'}));
@@ -199,14 +199,14 @@ async function studentAnswer(parent,id,options={}) {
     widgetPane.replaceChildren();
     if(qType==='true_false'){
       const container=el('div',null,{className:'tf-buttons'});
-      const btnTrue=button('⭕ 참 (True)',()=>{
+      const btnTrue=button('⭕ 참',()=>{
         if(answer.disabled)return;
         currentStructured.selected=true;renderStudentWidget();syncFromWidget();
       },currentStructured.selected!==true);
       btnTrue.className='tf-btn'+(currentStructured.selected===true?' selected':'');
       btnTrue.setAttribute('aria-pressed',String(currentStructured.selected===true));
 
-      const btnFalse=button('❌ 거짓 (False)',()=>{
+      const btnFalse=button('❌ 거짓',()=>{
         if(answer.disabled)return;
         currentStructured.selected=false;renderStudentWidget();syncFromWidget();
       },currentStructured.selected!==false);
@@ -407,8 +407,8 @@ async function studentAnswer(parent,id,options={}) {
         if(pending&&pending.submit)pending=null;
         await preserve();
         answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();
-        saved.textContent='오프라인에서는 제출할 수 없습니다. 연결 후 제출해 주세요.';saved.className='error';
-        notice('오프라인에서는 제출할 수 없습니다. 작성한 답안은 기기에 초안으로 보관했습니다. 연결이 돌아오면 초안이 자동 저장되며, 제출은 직접 눌러야 합니다.',true);
+        saved.textContent='인터넷이 연결되면 제출할 수 있어요.';saved.className='error';
+        studentBandNotice('인터넷이 끊겨 아직 제출하지 못했어요. 쓴 답안은 이 기기에 저장했어요. 연결되면 제출하기를 다시 눌러 주세요.','offline');
         return;
       }
       const body=answer.value;
