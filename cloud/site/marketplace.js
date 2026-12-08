@@ -1105,7 +1105,7 @@ function renderGameContentDetail(detail) {
   guide.className = 'collection-note game-content-guide';
   guide.textContent = (typeof detail.import_guide === 'string' && detail.import_guide.trim())
     ? detail.import_guide.trim()
-    : `이 자료는 게임 안에서 가져옵니다. 마켓에서 ${gameName}을(를) 설치한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요.`;
+    : `이 자료는 게임 안에서 가져옵니다. 마켓에서 ${gameName}을(를) 수업에 추가한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요.`;
   detailBody.append(head, meta, guide);
   // No download or copy button here: the body is taken inside the game only.
   const actions = document.createElement('div'); actions.className = 'dialog-actions';
@@ -1170,7 +1170,7 @@ function renderDetail(detail) {
     rows.push(['다운로드 가능 여부', detail.can_download !== false ? 'ZIP 패키지 다운로드 가능' : '다운로드 불가']);
     rows.push(['실행 방식', detail.runtime === 'server' ? '서버형 게임(승인된 격리 실행 환경)' : '정적 게임(브라우저 실행)']);
     rows.push(['ThinkGrow 서버 실행 가능 여부', detail.runtime === 'server'
-      ? (detail.not_ready_reason || '게임 관제실에서 학급에 설치한 뒤 실행 가능')
+      ? (detail.not_ready_reason || '게임 관제실에서 수업에 추가한 뒤 실행 가능')
       : (detail.can_run
         ? '브라우저 직접 실행 가능 (정적 게임)'
         : 'ThinkGrow 서버 직접 실행 미지원 (클라이언트 브라우저 정적 실행)')]);
@@ -1181,10 +1181,10 @@ function renderDetail(detail) {
       : detail.source_type === 'approved_submission' ? '서버 검토자 승인 제출 패키지'
       : detail.source_type === 'approved_catalog' ? '승인 카탈로그와 일치'
       : detail.source_type === 'trusted_signature' ? '프로젝트 서명 검증' : '검증 출처 정보 없음']);
-    rows.push(['설치·실행 준비', detail.runtime === 'server'
-      ? '승인·배포 해시가 일치할 때만 내 계정에 실행본을 설치할 수 있습니다. 수업 실행은 설치 후 게임 관제실의 학급 방에서 시작합니다.'
+    rows.push(['수업 추가·실행 준비', detail.runtime === 'server'
+      ? '승인·배포 해시가 일치할 때만 내 계정에 실행본을 수업에 추가할 수 있습니다. 수업 실행은 수업에 추가 후 게임 관제실의 학급 방에서 시작합니다.'
       : detail.ready_to_run
-      ? '준비됨 — 설치 후 바로 온라인 실행할 수 있습니다.'
+      ? '준비됨 — 수업에 추가한 뒤 바로 온라인 실행할 수 있습니다.'
       : '소스 패키지만 제공 — 파일 수령과 온라인 실행은 별도이며 실행에는 승인된 실행 환경이 필요합니다.']);
     rows.push(['패키지', `${fmtBytes(detail.package_bytes)} · 파일 ${detail.file_count ?? '?'}개 · 해시 ${(detail.package_hash || '').slice(0, 16)}…`]);
     if (detail.runtime !== 'server') {
@@ -1320,11 +1320,11 @@ function renderDetail(detail) {
     actions.append(actionButton('내 문제은행에 담기', true, async () => importProblemCopy(detail)));
   } else if (detail.runtime === 'server') {
     const note = document.createElement('p');
-    note.textContent = '승인·배포 해시가 일치하는 서버형 게임만 내 계정에 설치됩니다. 아래 “설치 후 바로 배정”은 기존 승인·설치 계약으로 실행본을 설치하고 성찰 활동을 배정하며, 수업 시작은 게임 관제실의 학급 방에서 이 설치 ID로 진행합니다.';
+    note.textContent = '승인·배포 해시가 일치하는 서버형 게임만 수업에 추가됩니다. 아래 “수업에 추가하고 바로 배정”은 기존 승인·추가 계약으로 실행본을 수업에 추가하고 성찰 활동을 배정하며, 수업 시작은 게임 관제실의 학급 방에서 이 게임 ID로 진행합니다.';
     actions.append(note);
-    actions.append(actionButton('설치 후 바로 배정', true, async () => installServerGame(detail)));
+    actions.append(actionButton('수업에 추가하고 바로 배정', true, async () => installServerGame(detail)));
   } else {
-    actions.append(actionButton('내 게임에 추가(설치)', true, async () => installStaticGame(detail)));
+    actions.append(actionButton('수업에 추가', true, async () => installStaticGame(detail)));
   }
   if (!(kind === 'game' && detail.runtime === 'server')) {
     actions.append(actionButton('복사 후 바로 배정', true, async () => openCopy(detail)));
@@ -1530,12 +1530,12 @@ async function openCopy(detail) {
   copyResult.replaceChildren();
   // Server games are installed (approved image, own service), never copied; other items are copied.
   const serverInstall = detail.type === 'game' && detail.runtime === 'server';
-  $('copy-title').textContent = serverInstall ? '설치 후 바로 배정' : '복사 후 바로 배정';
-  $('copy-submit').textContent = serverInstall ? '설치 후 배정' : '복사 후 배정';
+  $('copy-title').textContent = serverInstall ? '수업에 추가하고 바로 배정' : '복사 후 바로 배정';
+  $('copy-submit').textContent = serverInstall ? '수업에 추가하고 배정' : '복사 후 배정';
   $('copy-source').textContent = `${detail.title || '(제목 없음)'} · v${detail.version || '?'} · `
     + `${detail.type === 'problem' ? '문항' : '게임'} · ${reviewLabel(detail)}`
     + (detail.type === 'game' && detail.runtime === 'server'
-      ? ' · 승인된 서버형 실행본을 설치한 뒤 배정합니다(철회·미승인·실행 불가 시 차단).' : '');
+      ? ' · 승인된 서버형 실행본을 수업에 추가한 뒤 배정합니다(철회·미승인·실행 불가 시 차단).' : '');
   const select = $('copy-class');
   select.replaceChildren(Object.assign(document.createElement('option'), { value: '', textContent: '학급을 불러오는 중…' }));
   copyDialog.showModal();
@@ -1590,10 +1590,10 @@ async function submitCopy(event) {
     if (result.duplicate) lines.push('이미 처리된 요청입니다. 기존 결과를 표시합니다.');
     if (result.review?.message) lines.push(result.review.message);
     if (result.copy?.problem_count) lines.push(`가져온 문항: ${result.copy.problem_count}개`);
-    if (result.copy?.module_id) lines.push('설치된 게임 모듈: ' + result.copy.module_id
+    if (result.copy?.module_id) lines.push('수업에 추가된 게임 모듈: ' + result.copy.module_id
       + (result.copy.runnable ? ' (승인된 실행 준비됨)' : ' (온라인 실행 가능 여부 미보장)'));
     if (result.copy?.install_contract === 'install_server_game')
-      lines.push('서버형 게임은 승인된 실행본을 내 계정에 설치했습니다. 수업 시작은 게임 관제실에서 이 설치 ID로 학급 방을 열어 진행하세요.');
+      lines.push('서버형 게임은 승인된 실행본을 수업에 추가했습니다. 수업 시작은 게임 관제실에서 이 게임 ID로 학급 방을 열어 진행하세요.');
     const assignment = result.assignment || {};
     const published = result.visible_to_students === true;
     lines.push('배정 상태: ' + (published ? '학생에게 공개됨' : '초안 — 학생에게 아직 비공개'));
@@ -2240,15 +2240,15 @@ async function importProblemCopy(detail) {
   popup('내 문제은행에 사본을 만들었습니다. 교사 화면에서 확인하세요.');
 }
 async function installServerGame(detail) {
-  const confirmed = await marketConfirm('승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 설치되지 않습니다.', { okLabel: '설치하고 배정' });
+  const confirmed = await marketConfirm('승인된 서버형 실행본을 수업에 추가하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 수업에 추가되지 않습니다.', { okLabel: '수업에 추가하고 배정' });
   if (!confirmed) return;
   openCopy(detail);
 }
 async function installStaticGame(detail) {
-  const confirmed = await marketConfirm('이 게임을 내 계정의 설치 목록으로 복사할까요? 상세 내용과 검증 결과를 확인했습니다.', { okLabel: '복사하기' });
+  const confirmed = await marketConfirm('이 게임을 수업에 추가할까요? 상세 내용과 검증 결과를 확인했습니다.', { okLabel: '복사하기' });
   if (!confirmed) return;
   await call('/api/games/shares/' + encodeURIComponent(detail.id) + '/install', { reviewed: true });
-  popup('내 게임 목록에 설치했습니다. 게임 관제실에서 확인하세요.');
+  popup('수업에 추가했습니다. 게임 관제실에서 확인하세요.');
 }
 /* The main button of the picked-up panel: take it into my account (or download a file). The detail is read again first,
    so a priced material goes to the detail panel (the test purchase is there) and nothing is decided from the list row alone. */

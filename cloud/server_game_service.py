@@ -762,10 +762,10 @@ class ServerGameService:
                                 "SERVER_GAME_SHARE_NOT_FOUND")
         status = doc.get("status")
         if status == "revoked" or (doc.get("revocation") or {}).get("revoked_at"):
-            raise IdentityError("승인이 철회된 서버형 게임은 설치·배정할 수 없습니다.", 409,
+            raise IdentityError("승인이 철회된 서버형 게임은 수업에 추가·배정할 수 없습니다.", 409,
                                 "SERVER_GAME_APPROVAL_REVOKED")
         if status != "deployed":
-            raise IdentityError("운영 배포가 완료되지 않은 서버형 게임은 설치·배정할 수 없습니다.",
+            raise IdentityError("운영 배포가 완료되지 않은 서버형 게임은 수업에 추가·배정할 수 없습니다.",
                                 409, "SERVER_GAME_NOT_APPROVED")
         if not self._marketplace_share_is_current(doc):
             raise IdentityError("공유 중인 서버형 게임을 찾을 수 없습니다.", 404,
@@ -774,7 +774,7 @@ class ServerGameService:
                                    {"owner_id": doc.get("owner_id"),
                                     "marketplace_share": share})
         if not self._approval_deployment_is_current({**doc, "id": snap.id}):
-            raise IdentityError("승인·배포 해시 연결을 확인할 수 없어 설치·배정할 수 없습니다.",
+            raise IdentityError("승인·배포 해시 연결을 확인할 수 없어 수업에 추가·배정할 수 없습니다.",
                                 409, "SERVER_GAME_APPROVAL_INVALID")
         deployment = doc.get("deployment") or {}
         url = deployment.get("cloud_run_url")
@@ -1399,7 +1399,7 @@ class ServerGameService:
         snap, doc = self._load_submission(submission_id)
 
         if doc.get("status") != "deployed":
-            raise IdentityError("운영자에 의해 배포 완료(deployed)된 게임만 설치할 수 있습니다.", 409, "SERVER_GAME_NOT_DEPLOYED")
+            raise IdentityError("운영자에 의해 배포 완료(deployed)된 게임만 수업에 추가할 수 있습니다.", 409, "SERVER_GAME_NOT_DEPLOYED")
 
         # The direct submission-ID install endpoint is available to the owner
         # for private games. Other teachers must reach the same item through a
@@ -1407,10 +1407,10 @@ class ServerGameService:
         # not an access grant.
         is_owner = doc.get("owner_id") == teacher_id
         if not is_owner and not self._marketplace_share_is_current(doc):
-            raise IdentityError("비공개 또는 철회된 서버형 게임은 설치할 수 없습니다.",
+            raise IdentityError("비공개 또는 철회된 서버형 게임은 수업에 추가할 수 없습니다.",
                                 404, "SERVER_GAME_SHARE_NOT_FOUND")
         if not self._approval_deployment_is_current({**doc, "id": snap.id}):
-            raise IdentityError("승인·배포 기록을 확인할 수 없어 설치할 수 없습니다.",
+            raise IdentityError("승인·배포 기록을 확인할 수 없어 수업에 추가할 수 없습니다.",
                                 409, "SERVER_GAME_APPROVAL_INVALID")
 
         source_module_id = doc.get("source_module_id")
@@ -1491,16 +1491,16 @@ class ServerGameService:
     def rollback_server_game(self, actor: Dict[str, Any], install_id: str, payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Rollback a server game to its previously backed-up version."""
         teacher_id = self._require_teacher(actor)
-        clean_install_id = _safe_id(install_id, "설치 ID")
+        clean_install_id = _safe_id(install_id, "게임 ID")
 
         module_ref = self.db.collection(MODULES_COLLECTION).document(clean_install_id)
         current_snap = module_ref.get()
         if not current_snap.exists:
-            raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+            raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
 
         current_doc = current_snap.to_dict() or {}
         if current_doc.get("owner_id") != teacher_id:
-            raise IdentityError("본인 계정에 설치된 모듈만 롤백할 수 있습니다.", 403, "MODULE_OWNER_REQUIRED")
+            raise IdentityError("본인 계정에 수업에 추가된 모듈만 롤백할 수 있습니다.", 403, "MODULE_OWNER_REQUIRED")
 
         target_version = (payload or {}).get("target_version") or current_doc.get("previous_version")
         if not target_version:
@@ -1864,7 +1864,7 @@ class ServerGameService:
 
         if not found_module:
             raise IdentityError(
-                f"해당 학급에 설치되어 활성화된 서버형 게임('{game_id}')을 찾을 수 없습니다.",
+                f"해당 학급에 수업에 추가되어 활성화된 서버형 게임('{game_id}')을 찾을 수 없습니다.",
                 404, "GAME_NOT_INSTALLED"
             )
 

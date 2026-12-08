@@ -72,7 +72,7 @@ class MarketplaceSearchMixin:
             "tags": share.get("tags", []), "runtime": "server",
             "source_type": "approved_server_submission", "ready_to_run": False,
             "is_published": True, "can_download": True, "can_run": False,
-            "not_ready_reason": "게임 관제실에서 학급에 설치한 뒤 실행 가능",
+            "not_ready_reason": "게임 관제실에서 수업에 추가한 뒤 실행 가능",
             "version": share.get("version", ""), "package_bytes": share.get("package_bytes"),
             "file_count": share.get("file_count"),
             "published_at": _iso_text(share.get("published_at")),

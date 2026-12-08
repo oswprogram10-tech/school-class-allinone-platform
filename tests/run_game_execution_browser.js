@@ -90,11 +90,11 @@ function startMock() {
       if (url.pathname === '/api/games/catalog') return json(res, { catalog: [
         { id: 'quiz-cards', name: '플래시 퀴즈 카드', version: '1.0.0', author: '합성 카탈로그',
           category: '종합 퀴즈', description: '자리표시자', runtime_type: 'static', can_install: false,
-          unavailable_reason: '게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다.',
+          unavailable_reason: '게임 콘텐츠가 아직 구현되지 않아 수업에 추가할 수 없습니다.',
           requires_operator_approval: false, persists_data: false, transports: ['http'] },
         { id: 'speed-math', name: '스피드 연산 마스터', version: '1.0.0', author: '합성 카탈로그',
           category: '수학', description: '자리표시자', runtime_type: 'static', can_install: false,
-          unavailable_reason: '게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다.',
+          unavailable_reason: '게임 콘텐츠가 아직 구현되지 않아 수업에 추가할 수 없습니다.',
           requires_operator_approval: false, persists_data: false, transports: ['http'] }
       ] });
       if (url.pathname === '/api/games/shares' || url.pathname === '/api/games/shares/mine') return json(res, { shares: [] });
@@ -224,7 +224,7 @@ async function verifyStudentHub(session, label) {
     const alleyState = await session.evaluate("document.querySelector('#console-game-alley8 .room-state').textContent");
     if (alleyState !== '진행 중') fail('alley8 state was ' + alleyState);
     const alleyText = await session.evaluate("document.querySelector('#console-game-alley8').textContent");
-    if (!alleyText.includes('이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.')) fail('retired notice missing');
+    if (!alleyText.includes('이 게임은 마켓에서 수업에 추가해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 수업에 추가해 주세요.')) fail('retired notice missing');
     record('retired engine card shows the market notice');
 
     if (alleyText.includes('THINKGROW_ENGINE_ORIGIN') || alleyText.includes('실행할 수 없습니다')) fail('retired card still complains about the engine environment');
@@ -255,8 +255,8 @@ async function verifyStudentHub(session, label) {
     await session.evaluate("location.hash = '#explore'");
     await session.waitFor("!document.getElementById('panel-explore').hidden && document.getElementById('catalog').textContent.includes('플래시 퀴즈 카드')", 'placeholder catalog');
     const placeholderText = await session.evaluate("document.getElementById('catalog').textContent");
-    if (!placeholderText.includes('게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다.')) fail('placeholder reason missing from catalog');
-    if (await session.evaluate("[...document.querySelectorAll('#catalog button')].some(b=>b.textContent.includes('설치'))")) fail('placeholder install button is still offered');
+    if (!placeholderText.includes('게임 콘텐츠가 아직 구현되지 않아 수업에 추가할 수 없습니다.')) fail('placeholder reason missing from catalog');
+    if (await session.evaluate("[...document.querySelectorAll('#catalog button')].some(b=>b.textContent.includes('수업에 추가'))")) fail('placeholder install button is still offered');
     record('placeholder catalog entries show 미구현 reason and offer no install button');
 
     state.serverEnabled = true;

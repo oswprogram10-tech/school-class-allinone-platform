@@ -91,7 +91,7 @@ class GameRoomsMixin:
         if game_id not in BUILTIN_GAMES:
             module = self._owned_module(actor, game_id)
             if module.get("status") != "installed":
-                raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+                raise IdentityError("수업에 추가된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
 
         from google.cloud.firestore import transactional
 
@@ -115,7 +115,7 @@ class GameRoomsMixin:
                 # preflight alone permits a stale version to start mid-update.
                 current_module = self._owned_module(actor, game_id, tx=transaction)
                 if current_module.get("status") != "installed":
-                    raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+                    raise IdentityError("수업에 추가된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
                 if self._moderation_block(current_module, tx=transaction):
                     raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
                 if _is_pointer(current_module):

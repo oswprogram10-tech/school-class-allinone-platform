@@ -347,14 +347,14 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
 
   const catalog=h.ids.get('catalog');
   assert.match(catalog.textContent,/카탈로그 게임/);
-  assert.match(catalog.textContent,/이미 설치되어 있습니다/);
+  assert.match(catalog.textContent,/이미 수업에 추가되어 있습니다/);
   const games=h.ids.get('games');
   await button(games,'학급 방 열기 · QR/코드 만들기').click();await settle();
   const startCall=h.calls.find(call=>call.action==='/api/games/install-catalog-1/start');
   assert.ok(startCall,'room actions must use the install id, not the catalog id');
   assert.deepEqual(startCall.data,{class_id:'c1'});
   const installed=h.ids.get('installed');
-  await button(installed,'내 설치본 제거').click();await settle();
+  await button(installed,'수업에 추가한 게임 제거').click();await settle();
   const uninstallCall=h.calls.find(call=>call.action==='/api/games/install-catalog-1/uninstall');
   assert.ok(uninstallCall,'uninstall must use the install id');
   assert.deepEqual(uninstallCall.data,{keep_data:true});
@@ -404,14 +404,14 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.ok(h.calls.some(call=>call.action==='/api/games/shares/share-live/report'
     &&call.data.reason==='실제 신고가 아닌 UI 합성 검증'));
   assert.match(h.ids.get('notice').textContent,/신고를 접수/);
-  const installButton=button(detail,'확인한 게임을 내 설치 목록으로 복사');
+  const installButton=button(detail,'확인한 게임을 수업에 추가');
   assert.equal(installButton.disabled,true);
   ack.checked=true;ack.onchange();assert.equal(installButton.disabled,false);
   await installButton.click();await settle();
   const installCall=h.calls.find(call=>call.action==='/api/games/shares/share-live/install');
   assert.ok(installCall);assert.deepEqual(installCall.data,{reviewed:true});
-  assert.match(h.ids.get('notice').textContent,/내 설치 목록으로 복사/);
-  assert.match(detail.textContent,/이미 내 계정의 설치 목록에 복사되어 있습니다/);
+  assert.match(h.ids.get('notice').textContent,/수업에 추가/);
+  assert.match(detail.textContent,/이미 수업에 추가되어 있습니다/);
   assert.ok(detail.querySelector('textarea'),'a teacher can still report a share after installing it');
 
   const search=h.ids.get('share-search').querySelector('input');
@@ -453,13 +453,13 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.match(submissionDetail.textContent,/서버 검토자가 승인한 교사 제출 패키지/);
   assert.match(submissionDetail.textContent,/서명 검증과 검토자 승인은 서로 다른 출처/);
   const submissionAck=submissionDetail.querySelector('#submissionInstallAck');
-  const submissionInstall=button(submissionDetail,'승인된 제출을 내 설치 목록으로 복사');
+  const submissionInstall=button(submissionDetail,'승인된 제출을 수업에 추가');
   assert.equal(submissionInstall.disabled,true);
   submissionAck.checked=true;submissionAck.onchange();assert.equal(submissionInstall.disabled,false);
   await submissionInstall.click();await settle();
   const submissionInstallCall=h.calls.find(call=>call.action==='/api/games/submissions/sub-approved/install');
   assert.ok(submissionInstallCall);assert.deepEqual(submissionInstallCall.data,{reviewed:true});
-  assert.match(h.ids.get('notice').textContent,/승인된 제출을 내 설치 목록으로 복사/);
+  assert.match(h.ids.get('notice').textContent,/승인된 제출을 수업에 추가/);
 
   const reviewList=h.ids.get('review-submissions');
   assert.match(reviewList.textContent,/검토 대기 게임/);
@@ -572,15 +572,15 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.match(p1.textContent,/버전 1\.0\.0에 고정되어 있습니다/);
   assert.match(p1.textContent,/새 버전 1\.1\.0이 있습니다/);
   assert.match(p1.textContent,/공유 받은 게임입니다\. 승인된 공용 파일을 함께 씁니다\./);
-  assert.doesNotMatch(p1.textContent,/독립 설치본/);
+  assert.doesNotMatch(p1.textContent,/독립된 사본/);
   assert.match(cardOf('포인터 ptr-2').textContent,/최신 승인 버전을 따라갑니다 · 지금 버전 1\.0\.0/);
   const p3=cardOf('포인터 ptr-3');
   assert.match(p3.textContent,/이 버전은 검토 결과 사용이 중단되었습니다/);
   button(p3,'버전 관리');
-  assert.match(cardOf('옛 복사 게임').textContent,/독립 설치본으로 저장되어 있습니다/);
+  assert.match(cardOf('옛 복사 게임').textContent,/독립된 사본으로 저장되어 있습니다/);
   assert.equal(cardOf('옛 복사 게임').querySelectorAll('button').some(item=>item.textContent==='버전 관리'),false);
   assert.doesNotMatch(cardOf('카탈로그 설치 게임').textContent,/예전 방식/);
-  assert.match(cardOf('직접 올린 게임').textContent,/예전 방식 설치본\(내 계정 전용 사본\)/);
+  assert.match(cardOf('직접 올린 게임').textContent,/예전 방식으로 추가한 게임\(내 계정 전용 사본\)/);
   assert.equal(cardOf('직접 올린 게임').querySelectorAll('button').some(item=>item.textContent==='버전 관리'),false);
 
   const open1=button(p1,'버전 관리');

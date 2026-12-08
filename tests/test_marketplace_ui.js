@@ -15,22 +15,22 @@ const html = fs.readFileSync(path.join(root, 'cloud', 'site', 'marketplace.html'
 test('A16 server game detail offers approved install-and-assign and keeps download', () => {
   // The server-game branch no longer hides the action behind "file only".
   assert.match(script, /detail\.runtime === 'server'/);
-  assert.match(script, /설치 후 바로 배정/);
-  assert.match(script, /승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요/);
+  assert.match(script, /수업에 추가하고 바로 배정/);
+  assert.match(script, /승인된 서버형 실행본을 수업에 추가하고 선택한 학급에 성찰 활동을 배정할까요/);
   assert.match(script, /openCopy\(detail\)/);
   assert.match(script, /\/api\/marketplace\/copy-and-assign/);
   assert.doesNotMatch(script, /SERVER_GAME_SOURCE_ONLY/);
   assert.doesNotMatch(script, /이 화면에서는 실행하거나 설치하지 않으며/);
   // The copy-and-assign response explains the install contract and room launch.
   assert.match(script, /install_contract === 'install_server_game'/);
-  assert.match(script, /게임 관제실에서 이 설치 ID로 학급 방을 열어 진행하세요/);
+  assert.match(script, /게임 관제실에서 이 게임 ID로 학급 방을 열어 진행하세요/);
   // Download stays available for every kind of item.
   assert.match(script, /'파일 다운로드'/);
   assert.match(script, /download\(kind, detail\.id, detail\.version\)/);
   // Detail text distinguishes approved install from unverified runnable claims.
-  assert.match(script, /승인·배포 해시가 일치할 때만 내 계정에 실행본을 설치할 수 있습니다/);
+  assert.match(script, /승인·배포 해시가 일치할 때만 내 계정에 실행본을 수업에 추가할 수 있습니다/);
   assert.match(script, /승인된 격리 실행 환경/);
-  assert.match(script, /철회·미승인·실행 불가 상태이면 설치되지 않습니다/);
+  assert.match(script, /철회·미승인·실행 불가 상태이면 수업에 추가되지 않습니다/);
   // UI output stays text-only.
   assert.doesNotMatch(script, /innerHTML/);
 });
@@ -39,12 +39,12 @@ test('A16 copy dialog carries the server install warning and existing confirmati
   assert.match(html, /id="copy-dialog"/);
   assert.match(html, /id="copy-reviewed"/);
   assert.match(html, /내용·출처·검토 상태를 확인했습니다/);
-  assert.match(script, /승인된 서버형 실행본을 설치한 뒤 배정합니다/);
+  assert.match(script, /승인된 서버형 실행본을 수업에 추가한 뒤 배정합니다/);
   assert.match(script, /if \(!\$\('copy-reviewed'\)\.checked\)/);
   // The shared dialog names the action by item: server games are installed, everything else copied.
   assert.match(html, /id="copy-submit"/);
-  assert.match(script, /\$\('copy-title'\)\.textContent = serverInstall \? '설치 후 바로 배정' : '복사 후 바로 배정'/);
-  assert.match(script, /\$\('copy-submit'\)\.textContent = serverInstall \? '설치 후 배정' : '복사 후 배정'/);
+  assert.match(script, /\$\('copy-title'\)\.textContent = serverInstall \? '수업에 추가하고 바로 배정' : '복사 후 바로 배정'/);
+  assert.match(script, /\$\('copy-submit'\)\.textContent = serverInstall \? '수업에 추가하고 배정' : '복사 후 배정'/);
 });
 
 test('A15 marketplace detail separates recorded "none" from unrecorded metadata', () => {

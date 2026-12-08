@@ -77,7 +77,7 @@ class GameInstallsMixin:
             guard_snap = snap.reference.get(transaction=transaction)
             guard_data = guard_snap.to_dict() if guard_snap.exists else None
             if not guard_data or not self._submission_still_approved(snap.id, approval, guard_data):
-                raise IdentityError("승인이 철회되었거나 변경된 제출물은 설치할 수 없습니다.",
+                raise IdentityError("승인이 철회되었거나 변경된 제출물은 수업에 추가할 수 없습니다.",
                                     409, "SUBMISSION_APPROVAL_REVOKED")
 
         done = self._install_pointer(
@@ -126,7 +126,7 @@ class GameInstallsMixin:
         publisher_id = _safe_id(share.get("owner_id"), "게시자 ID")
         local_id = _shared_install_id(actor["id"], publisher_id, source_module_id)
         if local_id in BUILTIN_GAMES:
-            raise IdentityError("공유 설치 ID가 내장 게임과 충돌합니다.", 409, "SHARED_GAME_ID_CONFLICT")
+            raise IdentityError("공유 게임 ID가 내장 게임과 충돌합니다.", 409, "SHARED_GAME_ID_CONFLICT")
         local_ref = self.db.collection("gameModules").document(local_id)
         now_iso = datetime.now(timezone.utc).isoformat()
         package_hash = share.get("package_hash")
@@ -136,13 +136,13 @@ class GameInstallsMixin:
             current_share = current_share_snap.to_dict() if current_share_snap.exists else None
             if (not current_share or current_share.get("status") != "published"
                     or current_share.get("package_hash") != package_hash):
-                raise IdentityError("철회되었거나 변경된 공유 게임은 설치할 수 없습니다.", 409,
+                raise IdentityError("철회되었거나 변경된 공유 게임은 수업에 추가할 수 없습니다.", 409,
                                     "SHARED_GAME_WITHDRAWN")
             sub_snap = self.db.collection("gameSubmissions").document(submission_id).get(
                 transaction=transaction)
             current_submission = sub_snap.to_dict() if sub_snap.exists else None
             if not self._submission_share_binding_matches(submission_id, current_submission, current_share):
-                raise IdentityError("승인이 철회되었거나 변경된 제출물의 공유 사본은 설치할 수 없습니다.",
+                raise IdentityError("승인이 철회되었거나 변경된 제출물의 공유 사본은 수업에 추가할 수 없습니다.",
                                     409, "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
 
         done = self._install_pointer(
@@ -221,7 +221,7 @@ class GameInstallsMixin:
             current_version = version_snap.to_dict() if version_snap.exists else None
             if (not current_version or current_version.get("status") != "approved"
                     or not current_version.get("artifact_prefix")):
-                raise IdentityError("승인이 철회되었거나 변경된 제출물은 설치할 수 없습니다.",
+                raise IdentityError("승인이 철회되었거나 변경된 제출물은 수업에 추가할 수 없습니다.",
                                     409, "SUBMISSION_APPROVAL_REVOKED")
             if current_doc and current_doc.get("owner_id") != actor["id"]:
                 raise IdentityError("다른 계정의 모듈은 교체할 수 없습니다.", 403, "MODULE_OWNER_REQUIRED")
@@ -250,11 +250,11 @@ class GameInstallsMixin:
     def install_submission(self, actor, submission_id, payload):
         self._teacher_uid(actor)
         if not isinstance(payload, dict) or payload.get("reviewed") is not True:
-            raise IdentityError("제출 내용과 검증 결과를 확인한 뒤 설치할 수 있습니다.", 400,
+            raise IdentityError("제출 내용과 검증 결과를 확인한 뒤 수업에 추가할 수 있습니다.", 400,
                                 "SUBMISSION_REVIEW_REQUIRED")
         snap, doc = self._load_submission(submission_id)
         if doc.get("owner_id") != actor["id"]:
-            raise IdentityError("본인이 제출한 승인 게임만 설치할 수 있습니다.", 403,
+            raise IdentityError("본인이 제출한 승인 게임만 수업에 추가할 수 있습니다.", 403,
                                 "SUBMISSION_OWNER_REQUIRED")
         approval = doc.get("approval") or {}
         extra = {
@@ -300,7 +300,7 @@ class GameInstallsMixin:
             for item in APPROVED_CATALOG:
                 if item["id"] == requested_catalog and item.get("can_install") is not True:
                     raise IdentityError(
-                        item.get("unavailable_reason") or "현재 설치할 수 없는 카탈로그 항목입니다.",
+                        item.get("unavailable_reason") or "현재 수업에 추가할 수 없는 카탈로그 항목입니다.",
                         403, "CATALOG_GAME_UNAVAILABLE")
         if assessment_override is None:
             assessment = self._assess_package_source(payload, catalog_id=requested_catalog)
@@ -312,7 +312,7 @@ class GameInstallsMixin:
         manifest = inspection["manifest"]
         source_module_id = _safe_id(manifest.get("id"), "모듈 ID")
         if len(source_module_id) > 200:
-            raise IdentityError("모듈 ID가 설치 가능한 길이를 초과했습니다.", 400, "INVALID_MODULE_ID")
+            raise IdentityError("모듈 ID가 사용할 수 있는 길이를 초과했습니다.", 400, "INVALID_MODULE_ID")
         if source_module_id in BUILTIN_GAMES:
             raise IdentityError("내장 게임 ID는 교체할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
 
@@ -320,7 +320,7 @@ class GameInstallsMixin:
         runtime_type = runtime_info["type"]
         if runtime_type != "static":
             raise IdentityError(
-                "클라우드 실행 환경에서는 정적 웹 모듈(static)만 설치할 수 있습니다.",
+                "클라우드 실행 환경에서는 정적 웹 모듈(static)만 수업에 추가할 수 있습니다.",
                 400,
                 "UNSUPPORTED_RUNTIME_TYPE"
             )
@@ -406,7 +406,7 @@ class GameInstallsMixin:
                 guard_snap = guard_ref.get(transaction=transaction)
                 guard_data = guard_snap.to_dict() if guard_snap.exists else None
                 if not guard_data or not guard_ok or not guard_ok(guard_data):
-                    raise IdentityError("승인이 철회되었거나 변경된 제출물은 설치할 수 없습니다.",
+                    raise IdentityError("승인이 철회되었거나 변경된 제출물은 수업에 추가할 수 없습니다.",
                                         409, "SUBMISSION_APPROVAL_REVOKED")
             if current_doc and current_doc.get("owner_id") != actor["id"]:
                 raise IdentityError("다른 계정의 모듈은 교체할 수 없습니다.", 403, "MODULE_OWNER_REQUIRED")
@@ -505,11 +505,11 @@ class GameInstallsMixin:
             # preview) was bound to; the setting itself is not read again.
             module_doc = {"id": game_id, "status": "installed", "builtin_product": True}
             if game_id not in BUILTIN_PRODUCT_SOURCES or not isinstance(grant.get("content_version"), dict):
-                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+                raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
         else:
             module_snap = self.db.collection("gameModules").document(game_id).get()
             if not module_snap.exists or (module_snap.to_dict() or {}).get("status") != "installed":
-                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+                raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
             module_doc = module_snap.to_dict() or {}
             if self._moderation_block(module_doc):
                 raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
@@ -540,7 +540,7 @@ class GameInstallsMixin:
             # Platform-published built-ins are not charged to a teacher's daily quota.
             owner_id = module_doc.get("owner_id")
             if not isinstance(owner_id, str) or not owner_id:
-                raise IdentityError("설치 게임의 소유자를 확인할 수 없습니다.", 503, "GAME_OWNER_UNKNOWN")
+                raise IdentityError("수업에 추가한 게임의 소유자를 확인할 수 없습니다.", 503, "GAME_OWNER_UNKNOWN")
             self._record_game_download(owner_id, len(data))
         ct = mimetypes.guess_type(clean_path)[0] or "application/octet-stream"
         if clean_path.endswith(".html"):
@@ -560,7 +560,7 @@ class GameInstallsMixin:
         if game_id in BUILTIN_GAMES:
             raise IdentityError("기본 내장 게임은 롤백할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_ROLLED_BACK")
         if _is_pointer(self._owned_module(actor, game_id)):
-            raise IdentityError("이 게임은 제품 버전으로 설치되어 있습니다. 버전 고정 기능으로 이전 버전을 선택해 주세요.",
+            raise IdentityError("이 게임은 제품 버전으로 수업에 추가되어 있습니다. 버전 고정 기능으로 이전 버전을 선택해 주세요.",
                                 409, "USE_VERSION_PIN")
 
         payload = payload or {}
@@ -677,7 +677,7 @@ class GameInstallsMixin:
             raise IdentityError("기본 내장 게임에는 버전을 고를 수 없습니다.", 400, "BUILTIN_HAS_NO_VERSIONS")
         module = self._owned_module(actor, game_id)
         if not _is_pointer(module):
-            raise IdentityError("이 게임은 제품 버전으로 설치된 게임이 아닙니다.", 409, "NOT_PRODUCT_POINTER")
+            raise IdentityError("이 게임은 제품 버전으로 수업에 추가된 게임이 아닙니다.", 409, "NOT_PRODUCT_POINTER")
         product_id = (module.get("product_ref") or {}).get("product_id")
         if not isinstance(product_id, str) or not product_id:
             raise IdentityError("이 게임의 제품 정보를 확인할 수 없습니다.", 409, "NOT_PRODUCT_POINTER")
@@ -705,9 +705,9 @@ class GameInstallsMixin:
             current_snap = module_ref.get(transaction=transaction)
             current = current_snap.to_dict() if current_snap.exists else None
             if not current or current.get("owner_id") != actor["id"]:
-                raise IdentityError("내 계정에 설치한 모듈만 관리할 수 있습니다.", 403, "MODULE_OWNER_REQUIRED")
+                raise IdentityError("수업에 추가한 모듈만 관리할 수 있습니다.", 403, "MODULE_OWNER_REQUIRED")
             if not _is_pointer(current) or (current.get("product_ref") or {}).get("product_id") != product_id:
-                raise IdentityError("이 게임은 제품 버전으로 설치된 게임이 아닙니다.", 409, "NOT_PRODUCT_POINTER")
+                raise IdentityError("이 게임은 제품 버전으로 수업에 추가된 게임이 아닙니다.", 409, "NOT_PRODUCT_POINTER")
             if pinned_version is not None:
                 version_snap = self.db.collection(GAME_VERSIONS).document(
                     _version_doc_id(product_id, pinned_version)).get(transaction=transaction)
@@ -799,7 +799,7 @@ class GameInstallsMixin:
         # Delete module metadata
         module_ref = self.db.collection("gameModules").document(game_id)
         if not module_ref.get().exists:
-            raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+            raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
 
         keep_data = bool(payload.get("keep_data", True))
         if keep_data:

@@ -73,7 +73,7 @@ class RemovedGameTests(RemovedBase):
         with self.assertRaises(IdentityError) as raised:
             self.games.start_game(TEACHER_B, "donut", {"class_id": CLASS_B})
         self.assertEqual(str(raised.exception),
-                         "이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 마켓에서 설치한 뒤 방을 다시 열어 주세요.")
+                         "이 게임은 마켓에서 수업에 추가해 쓰도록 바뀌었습니다. 마켓에서 수업에 추가한 뒤 방을 다시 열어 주세요.")
         for present in (True, False):
             self.assertEqual(self.error_of(self.games.set_builtin_in_library, TEACHER_B, "donut", present),
                              (404, "BUILTIN_GAME_NOT_FOUND"))

@@ -331,7 +331,7 @@ class GameSharesMixin:
             raise IdentityError("기본 내장 게임은 공유할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_SHARED")
         module = self._owned_module(actor, module_id)
         if module.get("status") != "installed":
-            raise IdentityError("현재 설치된 게임만 공유할 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+            raise IdentityError("현재 수업에 추가된 게임만 공유할 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
         if module.get("runtime_type") != "static":
             raise IdentityError("정적 게임 모듈만 공유할 수 있습니다.", 400, "UNSUPPORTED_RUNTIME_TYPE")
         if _is_pointer(module):
@@ -355,7 +355,7 @@ class GameSharesMixin:
         if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
                 or runtime["type"] != "static" or entry_file != (
                     str(module.get("entry_file") or "index.html").replace("\\", "/").lstrip("/"))):
-            raise IdentityError("설치본 ZIP의 매니페스트가 현재 모듈 정보와 다릅니다.", 409,
+            raise IdentityError("추가한 게임 ZIP의 매니페스트가 현재 모듈 정보와 다릅니다.", 409,
                                 "SHARED_GAME_SOURCE_MISMATCH")
         files, files_truncated, entry_preview, preview_truncated = self._share_file_index(
             source_bytes, entry_file)
@@ -551,7 +551,7 @@ class GameSharesMixin:
             origin_snap = self.db.collection("gameSubmissions").document(origin_id).get()
             origin = origin_snap.to_dict() if origin_snap.exists else None
         if not origin or origin.get("owner_id") != actor["id"]:
-            raise IdentityError("이 설치본은 본인의 승인된 제출물에서 온 것이 아니라 직접 공유할 수 없습니다.",
+            raise IdentityError("이 게임은 본인의 승인된 제출물에서 온 것이 아니라 직접 공유할 수 없습니다.",
                                 409, "SHARED_GAME_SOURCE_UNAVAILABLE")
         return self.publish_game_share(actor, {**payload, "submission_id": origin_id})
 
@@ -571,7 +571,7 @@ class GameSharesMixin:
         package_hash = str(module.get("package_hash") or "").strip()
         if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)
                 or not re.fullmatch(r"[0-9a-f]{64}", package_hash)):
-            raise IdentityError("설치된 모듈의 버전·해시 정보를 확인할 수 없습니다.", 409,
+            raise IdentityError("수업에 추가된 모듈의 버전·해시 정보를 확인할 수 없습니다.", 409,
                                 "SHARED_GAME_SOURCE_INVALID")
         if not self.bucket:
             raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
@@ -580,7 +580,7 @@ class GameSharesMixin:
         source_blob = self.bucket.blob(source_prefix + "__package.zip")
         if not source_blob.exists():
             raise IdentityError(
-                "현재 설치본의 검증된 ZIP 원본이 없어 공유할 수 없습니다. 같은 검증 패키지를 다시 설치한 뒤 게시해 주세요.",
+                "현재 추가한 게임의 검증된 ZIP 원본이 없어 공유할 수 없습니다. 같은 검증 패키지를 다시 수업에 추가한 뒤 게시해 주세요.",
                 409, "SHARED_GAME_SOURCE_UNAVAILABLE")
         try:
             source_blob.reload()
@@ -596,11 +596,11 @@ class GameSharesMixin:
         except IdentityError:
             raise
         except Exception as exc:
-            raise IdentityError("설치본 ZIP 원본을 읽지 못했습니다.", 503,
+            raise IdentityError("추가한 게임 ZIP 원본을 읽지 못했습니다.", 503,
                                 "SHARED_GAME_SOURCE_UNAVAILABLE") from exc
         if (len(source_bytes) != source_size
                 or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
-            raise IdentityError("설치본 ZIP 원본이 기록된 해시와 다릅니다. 다시 설치한 뒤 시도해 주세요.",
+            raise IdentityError("추가한 게임 ZIP 원본이 기록된 해시와 다릅니다. 다시 수업에 추가한 뒤 시도해 주세요.",
                                 409, "SHARED_GAME_SOURCE_TAMPERED")
         return source_module_id, version, package_hash, source_bytes
 
@@ -617,7 +617,7 @@ class GameSharesMixin:
             if (module.get("package_hash") != source_submission.get("package_hash")
                     or module.get("content_hash") != source_submission.get("content_hash")
                     or module.get("source_module_id") != source_submission.get("source_module_id")):
-                raise IdentityError("설치본과 승인된 제출물의 해시가 다릅니다.", 409,
+                raise IdentityError("추가한 게임과 승인된 제출물의 해시가 다릅니다.", 409,
                                     "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
         else:
             assessment = self._assess_package_source(source_bytes)
@@ -753,7 +753,7 @@ class GameSharesMixin:
         """Copy one published snapshot into the receiving teacher's own module list."""
         self._teacher_uid(actor)
         if not isinstance(payload, dict) or payload.get("reviewed") is not True:
-            raise IdentityError("상세 내용과 검증 결과를 확인한 뒤 설치할 수 있습니다.", 400,
+            raise IdentityError("상세 내용과 검증 결과를 확인한 뒤 수업에 추가할 수 있습니다.", 400,
                                 "SHARED_GAME_REVIEW_REQUIRED")
         share_id = _safe_id(share_id, "공유 게임 ID")
         share_ref = self.db.collection("gameShares").document(share_id)
@@ -762,7 +762,7 @@ class GameSharesMixin:
         if not share:
             raise IdentityError("공유 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
         if share.get("status") != "published":
-            raise IdentityError("철회된 공유 게임은 새로 설치할 수 없습니다.", 409,
+            raise IdentityError("철회된 공유 게임은 새로 수업에 추가할 수 없습니다.", 409,
                                 "SHARED_GAME_WITHDRAWN")
         require_marketplace_access(self.db, actor.get("id"), "game", share_id, share)
         package_hash = str(share.get("package_hash") or "")
@@ -799,7 +799,7 @@ class GameSharesMixin:
         publisher_id = _safe_id(share.get("owner_id"), "게시자 ID")
         local_id = _shared_install_id(actor["id"], publisher_id, source_module_id)
         if local_id in BUILTIN_GAMES:
-            raise IdentityError("공유 설치 ID가 내장 게임과 충돌합니다.", 409, "SHARED_GAME_ID_CONFLICT")
+            raise IdentityError("공유 게임 ID가 내장 게임과 충돌합니다.", 409, "SHARED_GAME_ID_CONFLICT")
         self._enforce_game_storage_quota(actor, local_id, version, package_hash, len(source_bytes))
         version_prefix = self._stage_package_bytes(local_id, version, package_hash,
                                                    source_bytes, entry_file)
@@ -854,7 +854,7 @@ class GameSharesMixin:
             current_share = current_share_snap.to_dict() if current_share_snap.exists else None
             if (not current_share or current_share.get("status") != "published"
                     or current_share.get("package_hash") != package_hash):
-                raise IdentityError("철회되었거나 변경된 공유 게임은 설치할 수 없습니다.", 409,
+                raise IdentityError("철회되었거나 변경된 공유 게임은 수업에 추가할 수 없습니다.", 409,
                                     "SHARED_GAME_WITHDRAWN")
             if source_submission is not None:
                 submission_id = share.get("source_submission_id")
@@ -868,12 +868,12 @@ class GameSharesMixin:
                                       if current_submission_snap.exists else None)
                 if not self._submission_share_binding_matches(
                         submission_id, current_submission, current_share):
-                    raise IdentityError("승인이 철회되었거나 변경된 제출물의 공유 사본은 설치할 수 없습니다.",
+                    raise IdentityError("승인이 철회되었거나 변경된 제출물의 공유 사본은 수업에 추가할 수 없습니다.",
                                         409, "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
             current_doc = current_local_snap.to_dict() if current_local_snap.exists else None
             if current_doc:
                 if current_doc.get("owner_id") != actor["id"]:
-                    raise IdentityError("다른 계정의 설치본은 덮어쓸 수 없습니다.", 403,
+                    raise IdentityError("다른 계정이 추가한 게임은 덮어쓸 수 없습니다.", 403,
                                         "MODULE_OWNER_REQUIRED")
                 if (current_doc.get("version") == version
                         and current_doc.get("package_hash") != package_hash):
@@ -892,7 +892,7 @@ class GameSharesMixin:
                 old_backup_snap = old_backup_ref.get(transaction=transaction)
                 if old_backup_snap.exists and (
                         old_backup_snap.to_dict() or {}).get("package_hash") != current_doc.get("package_hash"):
-                    raise IdentityError("기존 설치 버전 기록과 충돌합니다.", 409,
+                    raise IdentityError("기존 추가 버전 기록과 충돌합니다.", 409,
                                         "MODULE_VERSION_CONFLICT")
                 if not old_backup_snap.exists:
                     transaction.set(old_backup_ref, {**current_doc, "backed_up_at": now_iso})

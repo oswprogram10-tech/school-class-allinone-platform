@@ -104,8 +104,8 @@ const SERVER_ITEM = "{ type: 'game', runtime: 'server', id: 's1', title: '서버
     await page.evaluate(`openCopy(${SERVER_ITEM})`);
     await page.locator('#copy-class option[value="c1"]').waitFor({ state: 'attached' });
     // Server games are installed, not copied: the dialog says so (2026-11-30 rehearsal).
-    assert.equal(await page.locator('#copy-title').textContent(), '설치 후 바로 배정');
-    assert.equal(await page.locator('#copy-form button[type="submit"]').textContent(), '설치 후 배정');
+    assert.equal(await page.locator('#copy-title').textContent(), '수업에 추가하고 바로 배정');
+    assert.equal(await page.locator('#copy-form button[type="submit"]').textContent(), '수업에 추가하고 배정');
     await page.locator('#copy-class').selectOption('c1');
     await page.locator('#copy-reviewed').check();
     const submit = page.locator('#copy-form button[type="submit"]');
@@ -128,7 +128,7 @@ const SERVER_ITEM = "{ type: 'game', runtime: 'server', id: 's1', title: '서버
     await page.locator('#copy-result').filter({ hasText: '1분쯤 걸립니다' }).waitFor();
     assert.equal(await page.locator('#copy-result .copy-retry').count(), 0, 'the retry button is gone while it runs');
     await letRequestFinish(page);
-    await page.locator('#copy-result').filter({ hasText: '서버형 게임은 승인된 실행본을 내 계정에 설치했습니다' }).waitFor();
+    await page.locator('#copy-result').filter({ hasText: '서버형 게임은 승인된 실행본을 수업에 추가했습니다' }).waitFor();
     const keys = calls.filter(c => c.path === '/api/marketplace/copy-and-assign').map(c => c.body.idempotency_key);
     assert.equal(keys.length, 2);
     assert.equal(keys[0], firstKey);
@@ -138,7 +138,7 @@ const SERVER_ITEM = "{ type: 'game', runtime: 'server', id: 's1', title: '서버
     // a changed form is a different request: new key
     await submit.click();
     await letRequestFinish(page);
-    await page.locator('#copy-result').filter({ hasText: '설치했습니다' }).waitFor();
+    await page.locator('#copy-result').filter({ hasText: '수업에 추가했습니다' }).waitFor();
     const third = calls.filter(c => c.path === '/api/marketplace/copy-and-assign').map(c => c.body.idempotency_key)[2];
     assert.notEqual(third, firstKey, 'after a success the next request is new');
 
@@ -161,7 +161,7 @@ const SERVER_ITEM = "{ type: 'game', runtime: 'server', id: 's1', title: '서버
     page = await newPage(browser, '/cloud-games.html#manage');
     await page.waitForFunction(() => typeof document.getElementById('tab-manage') === 'object');
     await page.getByRole('button', { name: '제출 상세와 검증 결과 보기' }).first().click();
-    const install = page.getByRole('button', { name: '배포된 게임을 내 계정에 설치', exact: true });
+    const install = page.getByRole('button', { name: '배포된 게임을 수업에 추가', exact: true });
     await install.waitFor();
     assert.equal(await install.isDisabled(), true, 'locked until the check box is ticked');
     await page.locator('#serverInstallAck').check();

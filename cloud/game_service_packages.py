@@ -98,7 +98,7 @@ class GamePackagesMixin:
         )
         if approved is not None and catalog_id is not None:
             if approved.get("id") != catalog_id or not catalog_installable:
-                raise IdentityError("카탈로그 항목과 패키지 내용이 일치하지 않거나 설치 승인이 필요합니다.",
+                raise IdentityError("카탈로그 항목과 패키지 내용이 일치하지 않거나 추가 승인이 필요합니다.",
                                     403, "PACKAGE_SOURCE_NOT_APPROVED")
             source_type = "approved_catalog"
         elif catalog_installable:

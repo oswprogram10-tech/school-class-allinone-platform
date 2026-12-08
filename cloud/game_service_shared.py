@@ -614,7 +614,7 @@ REMOVED_ENGINE_GAME_TITLES = {
     "edu-runner-3d": "에듀런 3D",
     "eduworld-3d": "EduWorld 3D",
 }
-ENGINE_GAME_RETIRED_MESSAGE = "이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 마켓에서 설치한 뒤 방을 다시 열어 주세요."
+ENGINE_GAME_RETIRED_MESSAGE = "이 게임은 마켓에서 수업에 추가해 쓰도록 바뀌었습니다. 마켓에서 수업에 추가한 뒤 방을 다시 열어 주세요."
 
 
 def _engine_game_retired():
@@ -703,7 +703,7 @@ def builtin_play_kind(spec):
     return "browser"
 
 
-PLACEHOLDER_CATALOG_REASON = "게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다."
+PLACEHOLDER_CATALOG_REASON = "게임 콘텐츠가 아직 구현되지 않아 수업에 추가할 수 없습니다."
 
 APPROVED_CATALOG = [
     {
