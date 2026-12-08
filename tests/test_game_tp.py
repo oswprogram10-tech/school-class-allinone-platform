@@ -26,7 +26,10 @@ from cloud.identity import IdentityError
 
 from cloud import game_package
 from game_emulator_fixture import TEST_KEY_ID, TEST_SEED, TEST_TRUSTED_KEYS
-from 서버.game_crypto import create_package_signature
+try:
+    from game_signing import create_package_signature
+except ImportError:
+    from tests.game_signing import create_package_signature
 import test_firebase_game_submissions as submissions_module
 
 ROOT = Path(__file__).resolve().parents[1]

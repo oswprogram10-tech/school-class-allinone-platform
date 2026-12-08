@@ -44,7 +44,10 @@ except ImportError:
     from tests.game_emulator_fixture import content_via_grant
 from cloud.config import Settings
 from cloud.identity import IdentityError, _digest, _email_key
-from 서버.game_crypto import create_package_signature, ed25519_publickey
+try:
+    from game_signing import create_package_signature, ed25519_publickey
+except ImportError:
+    from tests.game_signing import create_package_signature, ed25519_publickey
 
 TEST_SIGNING_KEY_ID = "synthetic-stage5-cloud-authority"
 TEST_SIGNING_SEED = bytes.fromhex("7e" * 32)

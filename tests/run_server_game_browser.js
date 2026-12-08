@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),http=require('node:http'),https=require('node:https');
 const {execFileSync}=require('node:child_process');
 const {chromium}=require('playwright');
-const WebSocket=require('../교사용_프로그램/pico/node_modules/ws');
+const WebSocket=require('../cloud/node_modules/ws');
 const {createServerGameGateway}=require('../cloud/server_game_gateway');
 const listen=s=>new Promise(resolve=>s.listen(0,'127.0.0.1',()=>resolve(s.address().port)));
 (async()=>{
