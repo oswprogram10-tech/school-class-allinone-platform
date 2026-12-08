@@ -50,7 +50,8 @@ async function openPage(context, url) {
   return page;
 }
 async function openLoginMenu(page) {
-  const toggle = page.locator('.login-toggle');
+  // Since LAND-1 (2026-11-24) the landing nav has two dropdowns (로그인, 시작하기); the login one is #login-menu.
+  const toggle = page.locator('#login-menu .menu-toggle');
   await page.locator('#hero-title').waitFor();
   expect(await toggle.count() === 1, '프론트 사이트에 로그인 메뉴가 없음 (새 화면이 아직 배포되지 않았나요?)');
   await toggle.click();
@@ -101,8 +102,11 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
         await page.screenshot({path: path.join(output, `home-menu-${label}.png`)});
         await page.keyboard.press('Escape');
         expect(await menu.isHidden(), 'Esc로 안 닫힘');
-        const signups = await page.locator('a.pill', {hasText: '학교 가입 신청'}).evaluateAll(a => a.map(x => x.getAttribute('href')));
-        expect(signups.length >= 1 && signups.every(h => h === '/teacher#signup'), '가입 신청 링크: ' + signups.join(', '));
+        const pills = await page.locator('a.pill').evaluateAll(a => a.map(x => [x.textContent.trim(), x.getAttribute('href')]));
+        for (const [text, href] of [['교사 가입', '/teacher#signup'], ['학교 등록 신청', '/school/apply']]) {
+          const found = pills.filter(([t]) => t === text).map(([, h]) => h);
+          expect(found.length >= 1 && found.every(h => h === href), text + ' 링크: ' + (found.join(', ') || '없음'));
+        }
         expect(page.errors.length === 0, '스크립트 오류: ' + page.errors[0]);
       });
     }
