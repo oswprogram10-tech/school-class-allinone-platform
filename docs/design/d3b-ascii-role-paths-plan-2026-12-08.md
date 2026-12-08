@@ -107,7 +107,7 @@
 
 ## 6. 작업 카드
 
-순서: D3B-1 → 2 → 3 → 4 → 5. 한 작업 폴더·한 브랜치에서 차례로 하고, 검수 뒤 병합. 배포는 사용자가 말할 때(D3B-5의 점검표). D3B-6은 배포 2~4주 뒤, D3B-7·8은 결정이 있을 때만.
+순서: D3B-7(사용자 결정으로 먼저) → D3B-1 → 2 → 3 → 4 → 5. 한 작업 폴더·한 브랜치에서 차례로 하고, 검수 뒤 병합. 배포는 사용자가 말할 때(D3B-5의 점검표). D3B-6은 배포 2~4주 뒤, D3B-7·8은 결정이 있을 때만.
 
 공통 규칙(모든 카드): 화면 디자인·문구를 바꾸지 않는다. `.env`·키·인증서·학생·교사 기록·DB 파일을 열지 않는다. `cloud/deployment-state.json`을 고치지 않는다. 배포·푸시 금지. PC가 느리니 시험은 카드에 적은 것만 돌리고 서버·브라우저 시험을 겹쳐 돌리지 않는다.
 
@@ -195,11 +195,35 @@
 - **완료 조건**: `test_domain_switch` 통과, 다음 Hosting 배포 때 반영.
 - **구현 결정**: 이 뒤로는 D-3b 이전 Hosting 버전으로 되돌리면 301을 기억한 브라우저가 404를 본다. 그래서 D-3b 이후 버전끼리만 되돌린다.
 
-### D3B-7 보호자·학교 관리자 경로 (크기 S, 질문 1에서 '옮김'일 때만)
+### D3B-7 보호자·학교 관리자 경로 (크기 M, 2026-12-09 사용자 "옮겨줘" — D3B-1~5보다 먼저 한다)
 
-- **목표**: `/parent/`·`/school/`·`/school/apply/`에서 화면이 바로 열린다.
-- **할 일(정하면 자세히 채움)**: 빌드가 `guardian.html`을 `parent/index.html`로, `school-admin.html`을 `school/index.html`로, `school-apply.html`을 `school/apply/index.html`로 **추가로** 내보낸다(세 화면은 자산 주소가 모두 절대 경로라 위치를 옮겨도 깨지지 않음). 짧은 입구 규칙 3개를 지우고 `^/parent$` 등 슬래시 붙이기만 302로 둔다. 옛 `/guardian.html` 등은 302 넘기기. 링크 42곳(위키 3곳 포함)은 빌드 바꿔 쓰기에 넣지 않고 원본을 고친다.
-- **건드리지 말 것**: 세 화면의 디자인.
+- **목표**: 보호자·학교 관리자·학교 이용 신청 화면이 `/parent/`·`/school/`·`/school/apply/`에서 바로 열린다. 옛 주소(`/guardian.html`·`/school-admin.html`·`/school-apply.html`)는 새 주소로 넘어간다. 화면 모양·문구는 그대로.
+- **정한 것(구현 결정)**:
+  1. **원본 파일 이름은 그대로**(`cloud/site/guardian.html`·`school-admin.html`·`school-apply.html`와 그 css·js). 빌드가 Hosting 결과 경로만 바꾼다. 교사·학생과 같은 방식(가).
+  2. **내보내기**: `scripts/firebase_prepare.py`의 `for path, relative in web_files(root / "cloud" / "site"):` 반복(354줄 근처)에서 이름표 `SITE_PAGE_EXPORT = {"guardian.html": "parent/index.html", "school-admin.html": "school/index.html", "school-apply.html": "school/apply/index.html"}`로 결과 경로만 바꾼다(`canonical_cloud_page` 처리는 그대로). 옛 이름으로는 **내보내지 않는다**(옛 주소는 넘기기가 받는다. Hosting은 넘기기가 정적 파일보다 먼저라 둘 다 있어도 넘기기가 이기지만, 헷갈리지 않게 하나만 둔다). 결과에 `guardian.html`·`school-admin.html`·`school-apply.html`가 있으면 빌드를 멈추는 검사를 더한다.
+  3. **넘기기 규칙**(`firebase.production.json`·`cloud/firebase.json` 앱 사이트 `redirects`, 모두 302):
+     - 짧은 입구 3줄을 바꾼다: `^/parent$`→`/parent/`, `^/school$`→`/school/`, `^/school/apply$`→`/school/apply/`. (지금의 `^/parent/?$`처럼 슬래시 붙은 주소까지 잡으면 새 주소에서 무한 넘기기가 된다. 반드시 슬래시 없는 것만.)
+     - 옛 주소 3줄을 짧은 입구 뒤에 더한다: 정규식 `^/guardian\.html$`→`/parent/`, `^/school-admin\.html$`→`/school/`, `^/school-apply\.html$`→`/school/apply/`(JSON 문자열 안에서는 `\\.`로 적는다).
+     - 교사·학생 짧은 입구 2줄과 `/healthz`·`/readyz` 규칙·순서는 그대로.
+     - 질의(`?invite=…` 등)와 해시(`#me`)가 넘기기 뒤에도 남아야 한다. 해시는 브라우저가 유지한다. 질의는 Firebase Hosting이 넘기기 때 원래 질의를 붙이는지 **로컬 에뮬레이터로 확인**한다(D3B-1 방식: 저장소 밖 임시 폴더, `cloud/`의 firebase-tools, 끝나면 에뮬레이터 종료·임시 폴더 삭제). 에뮬레이터를 못 띄우면 "확인 못 함"으로 적고 진행한다(302라 되돌리기 안전). 질의가 사라지면 멈추고 보고한다.
+  4. **링크는 원본을 고친다**(빌드 바꿔 쓰기 없음). 새 주소는 끝에 슬래시를 붙인 모양으로 쓴다:
+     - `cloud/site/apps.js` 149 `/school-admin.html`→`/school/`
+     - `cloud/site/email-verification.js` 18 `/guardian.html`→`/parent/`
+     - `cloud/site/notifications.js` 52 `/guardian.html#me`→`/parent/#me`
+     - `cloud/site/school-admin.html` 89 `/school-apply.html`→`/school/apply/`
+     - `cloud/site/school-apply.html` 22·97 `/school-admin.html`→`/school/`
+     - `cloud/site/index.html`의 짧은 입구 링크(`/parent`, `/school`, `/school/apply`)→슬래시 붙은 새 주소(한 번 덜 넘김). `/teacher`·`/student`는 그대로.
+     - `cloud/notifications.py` 563 `"/guardian.html"`→`"/parent/"`
+     - 위키 3곳(`wiki/src/content/docs/guardian/index.mdx`, `guardian/signup.mdx`, `start/invite-guardians.mdx`)의 `/guardian.html`→`/parent/`. 위키 원본만 고친다(`wiki/dist`는 git 밖, 배포 전에 `python scripts/wiki_build.py`).
+     - 그 밖에 `git grep -n -E "guardian\.html|school-admin\.html|school-apply\.html" -- cloud wiki/src scripts`로 남은 곳을 찾아, **주소로 쓰인 것만** 고친다. 원본 파일 이름(빌드·시험이 디스크에서 읽는 경로), css 주석, 옛 핫픽스 도구(`scripts/publish_*.py`)와 `scripts/live_school_signup_probe.py`의 안내 문구는 그대로.
+  5. **세 화면 안 상대 경로 확인**: 세 html과 그 화면이 쓰는 js(`school-admin.js`, `guardian*.js` 등)에서 상대 주소(`./x`, `x.js`, `fetch('api/…')`처럼 `/`나 `http`로 시작하지 않는 것)와 `location.pathname`으로 화면을 가리는 코드를 찾는다. 있으면 절대 경로로 고치거나 새 경로에서도 맞게 고친다(지금 html의 `src`·`href`는 모두 절대 경로로 보임).
+  6. **미리보기 서버**(`cloud/api_server.py` `serve_preview`): `/parent/`처럼 슬래시로 끝나는 요청이 결과 폴더의 `index.html`을 주는지 확인하고, 안 주면 그렇게 고친다. 넘기기는 지금처럼 `preview_redirects()`로 처리되고 질의를 붙인다.
+  7. **시험**: 원본 파일을 디스크에서 읽는 시험은 그대로 둔다. 주소로 여는 시험만 새 주소로 바꾼다.
+     - `tests/test_domain_switch.py`: 짧은 입구 기대값(교사·학생은 지금 그대로, 보호자·학교는 슬래시 주소)과 규칙 모양 검사를 새 규칙에 맞춘다. 새 검사: 옛 주소 3줄이 302이고 짧은 입구 뒤, 짧은 입구 3줄의 정규식이 슬래시 붙은 주소(`/parent/`)와 **맞지 않는다**(무한 넘기기 방지), 빌드 결과에 `parent/index.html`·`school/index.html`·`school/apply/index.html`가 있고 옛 이름 세 개가 없다.
+     - 주소로 여는 시험(`tests/test_school_applications_public.py`, `tests/test_guardian_portal_walkthrough.js`, `tests/z7_guardian_site.js`, `tests/test_z7_guardian_school_life.js`, `tests/run_post_deploy_check.js`, `tests/capture_*.js|cjs` 등): `git grep`으로 찾아 열기 주소만 새 주소로. `run_post_deploy_check.js`에는 옛 주소 `/guardian.html?x=1#me`가 `/parent/`로 넘어가는지(질의 유지) 하나를 더한다(실행은 배포 뒤).
+     - `tests/test_guardian_engagement_attendance.py` 등 서버 링크를 보는 시험은 `/parent/` 기대로.
+- **건드리지 말 것**: 세 화면의 디자인·문구, 교사·학생 경로(D3B-2), LAN(`서버/`), 게임 사이트, `cloud/deployment-state.json`, 다른 저장소(운영자 콘솔·교실 PC 앱 — 확인해 보니 옛 주소 링크가 없다).
+- **완료 조건**: `python -B scripts/firebase_prepare.py` 성공, 결과에 새 경로 3개 있고 옛 이름 없음. 통과: `test_domain_switch`, `test_firebase_foundation`, `test_school_applications_public`, `test_guardian_engagement_attendance`, `test_build_patch_anchors`, `test_firebase_build_source`, 고친 Node 시험 파일들(`node --test` 또는 각 파일 실행 방식대로, 하나씩). 마지막에 혼자 `node tests/run_firebase_preview.js` 한 번. 에뮬레이터 확인 결과를 이 문서 끝 "D3B-7 결과"에 적는다.
 
 ### D3B-8 원본까지 영문으로 (크기 L, 나중: 교실 PC판 재작성·폐기 때)
 
@@ -224,7 +248,7 @@
 
 ## 8. 결정이 필요한 질문
 
-1. 보호자·학교 관리자 주소도 옮길까? 지금도 `/guardian.html`·`/school-admin.html`로 영문이라 주소창 문제가 없다. **추천: 이번엔 옮기지 않음**(D3B-7은 원할 때).
+1. ~~보호자·학교 관리자 주소도 옮길까?~~ → **옮김**(2026-12-09 사용자 결정). D3B-7을 먼저 한다.
 2. 옛 주소 넘기기를 301로 바꾸는 시점: **추천: 배포 2~4주 뒤 문제없으면**(D3B-6).
 3. 교실 PC판(LAN, `서버/start_server.py`) 재작성 계획 문서가 없다. 그리고 `thinkgrow-offline-app`은 이 두 폴더를 쓰지 않는다. LAN판을 다시 만들 때(또는 없앨 때) 폴더 실제 이름 바꾸기(D3B-8)를 그 계획에 넣을까?
 4. 배포 시점(D-6처럼 말할 때 한 번에).
@@ -232,3 +256,7 @@
 ## D3B-1 결과
 
 (D3B-1에서 채움)
+
+## D3B-7 결과
+
+(D3B-7에서 채움)
