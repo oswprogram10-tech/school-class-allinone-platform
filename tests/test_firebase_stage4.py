@@ -993,10 +993,11 @@ class FirebaseStage4Tests(unittest.TestCase):
         c1 = self.create_class(t1, "CSV 학급")
         s1 = self.create_student(t1, c1["id"], "=MALICIOUS()", number="+10")
 
-        # The education-office CSV export was removed (2026-12-08); its addresses are gone.
+        # The education-office CSV export was removed (2026-12-08); its addresses are gone and
+        # answer like any unconnected /api/essay/ path (generic 503, nothing exported).
         for removed in ("education-office-csv-preview", "education-office-csv-download"):
-            status, _, _ = self.call(f"/api/essay/{removed}?class_id={c1['id']}", cookie=t1["cookie"])
-            self.assertEqual(status, 404, removed)
+            status, body, _ = self.call(f"/api/essay/{removed}?class_id={c1['id']}", cookie=t1["cookie"])
+            self.assertEqual((status, body.get("code")), (503, "CLOUD_DATA_MIGRATION_PENDING"), removed)
 
         # Standard assessment export CSV
         status, exp_body, _ = self.call(f"/api/essay/export?class_id={c1['id']}", cookie=t1["cookie"])
