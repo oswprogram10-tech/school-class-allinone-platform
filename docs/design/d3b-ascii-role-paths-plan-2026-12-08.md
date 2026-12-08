@@ -244,6 +244,7 @@
 
 **배포**
 1. 앱 Hosting 배포(게임 사이트는 바뀐 것 없음): 새 경로 + 옛 주소 넘기기(302).
+   - 기록: 운영에서 `(?P<rest>` 규칙이 받아들여지는지(배포 명령이 거절하지 않는지), 한글·퍼센트 중 어느 대안이 맞는지(안 맞는 쪽은 D3B-6 때 뺀다). 결과: ____
 2. 바로 확인: `/teacher`·`/student`가 `/teacher/essay.html`·`/student/essay.html`, 옛 주소 3개(D3B-5)와 `https://schoolclassscorecheck.web.app/교사용_프로그램/essay.html`(옛 출처 → thinkgrow.kr → 새 경로).
 3. Cloud Run(`firebase_deploy.py` 기존 절차, 점검 상태 → 확인 → 활성화): 서버 링크(D3B-3).
 4. 확인: `node tests/run_post_deploy_check.js`, `node tests/run_firebase_live.js`, 손으로 교사·학생 로그인과 저장 한 번씩, 학생 로그인 QR·수업 입장 카드 QR 새로 만들어 열기, 연동 앱 오류 화면의 로그인 링크, 학생 화면을 한 번 연 뒤 개발자 도구에서 옛 범위 서비스 워커가 없어졌는지.
@@ -275,6 +276,10 @@
 ## D3B-4 결과
 
 2026-12-09. `학생용_프로그램/essay.html` 등록 스크립트의 `load` 안에 정리 코드를 더했다(옛 범위 이름은 `'학생용' + '_프로그램'` 두 조각으로 실행 때 만듦; 자기 위치가 옛 경로면 아무것도 안 함; 모든 단계 `.catch`). `sw.js`·화면 모양·교사 화면은 그대로. 시험: `test_student_service_worker.js`에 (a)(b) 두 경우 추가(전체 12개 통과), `test_firebase_foundation.py`에 빌드 결과에 두 조각 이름이 남았는지 검사 하나. 빌드의 남은 이름 검사도 통과. 통과 숫자는 아래 보고 참조.
+
+## D3B-5 결과
+
+2026-12-09. `tests/run_post_deploy_check.js`: 교사·학생 `page`를 `/teacher/essay.html`·`/student/essay.html`로, 가입 화면 주소를 `/teacher/essay.html#signup`으로 바꾸고 옛 주소 확인 3개를 더했다(교사 `?view=vote` 질의 유지, 학생 `lesson-entry.html#token=x` → `/student/lesson-entry.html`, `/학생용_프로그램/theme.js` 최종 200·`/student/theme.js`). `tests/run_firebase_live.js` 35줄 → `/teacher/essay.html`. 두 파일 `node --check` 통과. 운영 주소에는 실행하지 않았다(배포 전). 7장 점검표는 그대로이고 1번에 운영 `(?P<rest>` 수락·대안 기록 한 줄만 더했다. 남김: `tests/run_game_execution_live.js`(308·315·680줄)의 옛 주소 판단은 보류.
 
 ## D3B-1 결과
 

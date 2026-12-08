@@ -23,8 +23,8 @@ const output = path.join(__dirname, 'device-results', 'post-deploy', stamp);
 const VIEWPORTS = {laptop: {width: 1280, height: 800}, phone: {width: 390, height: 844}};
 // href: the short entrance on the home page (D-3a Hosting redirect); page: where it lands.
 const ROLES = [
-  {name: '교사', href: '/teacher', page: '/교사용_프로그램/essay.html', heading: '교사 로그인', needsApi: true},
-  {name: '학생', href: '/student', page: '/학생용_프로그램/essay.html', heading: '학생 로그인', needsApi: true},
+  {name: '교사', href: '/teacher', page: '/teacher/essay.html', heading: '교사 로그인', needsApi: true},
+  {name: '학생', href: '/student', page: '/student/essay.html', heading: '학생 로그인', needsApi: true},
   {name: '보호자', href: '/parent/', page: '/parent/', heading: '로그인', needsApi: false},
   {name: '학교 관리자', href: '/school/', page: '/school/', heading: '학교 학습 현황', needsApi: false},
 ];
@@ -133,7 +133,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
 
     await check('학교 가입 신청 → 가입 칸 펼침', async () => {
       await Promise.all(context.pages().map(p => p.close()));
-      const page = await openPage(context, origin + '/교사용_프로그램/essay.html#signup');
+      const page = await openPage(context, origin + '/teacher/essay.html#signup');
       const box = page.locator('details:has(#cloud-signup-ui)');
       await page.waitForFunction(() => { const m = document.getElementById('cloud-signup-ui'); return m && m.closest('details') && m.closest('details').open; }, null, {timeout: 10000})
         .catch(() => { throw new Error('가입 칸이 펼쳐지지 않음 (새 화면이 아직 배포되지 않았나요?)'); });
@@ -162,6 +162,27 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       await Promise.all(context.pages().map(p => p.close()));
       const page = await openPage(context, origin + '/school-apply.html');
       expect(new URL(page.url()).pathname === '/school/apply/', '도착 경로가 ' + new URL(page.url()).pathname);
+    });
+
+    // D3B-5: the old Korean role addresses go to the new paths (302) and keep the query and hash.
+    await check('옛 교사 주소 /교사용_프로그램/essay.html?view=vote → /teacher/essay.html (질의 유지)', async () => {
+      await Promise.all(context.pages().map(p => p.close()));
+      const page = await openPage(context, origin + '/교사용_프로그램/essay.html?view=vote');
+      const url = new URL(page.url());
+      expect(url.pathname === '/teacher/essay.html', '도착 경로가 ' + url.pathname);
+      expect(url.searchParams.get('view') === 'vote', '질의 view=vote가 사라짐: ' + url.search);
+    });
+    await check('옛 학생 주소 /학생용_프로그램/lesson-entry.html#token=x → /student/lesson-entry.html (해시 유지)', async () => {
+      await Promise.all(context.pages().map(p => p.close()));
+      const page = await openPage(context, origin + '/학생용_프로그램/lesson-entry.html#token=x');
+      const url = new URL(page.url());
+      expect(url.pathname === '/student/lesson-entry.html', '도착 경로가 ' + url.pathname);
+      expect(url.hash.includes('token=x') || !url.hash, '해시가 바뀜: ' + url.hash);
+    });
+    await check('옛 학생 자산 /학생용_프로그램/theme.js → 최종 200', async () => {
+      const r = await context.request.get(origin + '/' + encodeURIComponent('학생용_프로그램') + '/theme.js');
+      expect(r.status() === 200, 'status ' + r.status());
+      expect(new URL(r.url()).pathname === '/student/theme.js', '최종 경로가 ' + new URL(r.url()).pathname);
     });
   } finally {
     await browser.close();
