@@ -272,7 +272,7 @@ async function qrLogin(ctx, student, lesson) {
     assert.equal(approved?.status, 'approved');
     await ta.reload(); await ta.locator('#my-submissions').getByRole('button', {name: '제출 상세와 검증 결과 보기'}).click();
     await ta.locator('#submission-detail input[type=checkbox]').check();
-    await ta.locator('#submission-detail').getByRole('button', {name: /내 설치 목록으로 복사/}).click();
+    await ta.locator('#submission-detail').getByRole('button', {name: /수업에 추가/}).click();
     await eventually(async () => (await api(a, '/api/games/status')).games.some(g => g.submission_id === submission.id || g.source_module_id === 'stage2-synthetic-game'), 'approved installation');
     checked('real ZIP inspection/submission; pre-approval install denied; independent reviewer approval and owner install');
     current = 'final'; assert.deepEqual(report.pageErrors, []);

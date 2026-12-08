@@ -114,7 +114,7 @@ class LessonFlowMixin:
                 try:
                     room = self._lesson_flow_launch_room(actor, class_id, step)
                 except IdentityError as error:
-                    blocked = str(error) or "승인·설치된 게임 방을 열 수 없습니다."
+                    blocked = str(error) or "승인되어 수업에 추가된 게임 방을 열 수 없습니다."
                     step_result = {
                         "kind": step.get("kind", ""),
                         "status": "blocked",

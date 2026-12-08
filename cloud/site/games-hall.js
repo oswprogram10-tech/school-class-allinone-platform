@@ -81,7 +81,7 @@
       return out;
     }
     if (game.running) {
-      if (game.retired) out.push({ kind: 'note', label: '이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.' });
+      if (game.retired) out.push({ kind: 'note', label: '이 게임은 마켓에서 수업에 추가해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 수업에 추가해 주세요.' });
       if (game.roomCode) out.push({ kind: 'qr', label: '참여 QR·코드 보기' });
       if (game.canTeacherLaunch) out.push({ kind: 'launch', label: '교사용 게임 화면 열기' });
       out.push({ kind: 'stop', label: '방 닫기' });

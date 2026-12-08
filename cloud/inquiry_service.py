@@ -67,7 +67,7 @@ def _inquiry_subject(value: Any) -> Optional[str]:
 # GAME-V15: the five engine games left the API image. They are now marketplace server games a
 # teacher installs and opens from the game console, so an inquiry mission cannot link or launch them.
 ENGINE_GAME_MISSION_TEACHER_MESSAGE = (
-    "이 게임은 마켓에서 설치해 게임 관제실에서 여는 게임으로 바뀌어 탐구 미션으로 연결할 수 없습니다. "
+    "이 게임은 마켓에서 수업에 추가해 게임 관제실에서 여는 게임으로 바뀌어 탐구 미션으로 연결할 수 없습니다. "
     "다른 게임이나 미션을 골라 주세요."
 )
 ENGINE_GAME_MISSION_STUDENT_MESSAGE = "이 탐구 미션의 게임은 더 열 수 없습니다. 선생님께 알려 주세요."

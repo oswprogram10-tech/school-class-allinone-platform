@@ -153,7 +153,7 @@ async function newPage(browser, target) {
     for (const label of ['파일 다운로드', '복사', '내 문제은행', '내 게임에 추가', '컬렉션']) {
       assert.doesNotMatch(text, new RegExp(label), label + ' must not be offered');
     }
-    assert.equal(await detail.getByRole('button').filter({ hasText: /다운로드|복사|가져오기|설치/ }).count(), 0);
+    assert.equal(await detail.getByRole('button').filter({ hasText: /다운로드|복사|가져오기|수업에 추가/ }).count(), 0);
     assert.equal(await detail.getByRole('button', { name: '나눔 철회' }).count(), 0);
     assert.match(page.url(), /#.*id=a{64}.*type=game_content|#.*type=game_content.*id=a{64}/);
     await detail.getByRole('button', { name: '게임 자료 신고' }).click();   // empty reason: nothing sent
@@ -184,7 +184,7 @@ async function newPage(browser, target) {
     // the server's own guide is replaced by the default one when it is empty
     await cards.nth(2).locator('.mk-card-btn').click();
     await detail.getByText('올린 사람').waitFor();
-    assert.match(await detail.textContent(), /마켓에서 EduWorld 3D을\(를\) 설치한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요/);
+    assert.match(await detail.textContent(), /마켓에서 EduWorld 3D을\(를\) 수업에 추가한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요/);
     await page.locator('#detail-close').click();
 
     // 5) mine list

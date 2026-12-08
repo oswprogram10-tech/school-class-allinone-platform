@@ -294,7 +294,7 @@ class MarketplaceCopyMixin:
                 installed = service.install_server_game(actor, share_id, {"reviewed": True})
                 module_id = installed.get("install_id") or installed.get("module_id")
                 if not module_id:
-                    raise IdentityError("서버형 게임 설치 결과를 확인할 수 없습니다.", 409,
+                    raise IdentityError("서버형 게임을 수업에 추가한 결과를 확인할 수 없습니다.", 409,
                                         "SERVER_GAME_INSTALL_FAILED")
                 progress = {
                     "module_id": module_id,
@@ -313,7 +313,7 @@ class MarketplaceCopyMixin:
                 module = module_snap.to_dict() if module_snap.exists else {}
                 if (not module or module.get("owner_id") != teacher_id
                         or module.get("status") != "installed"):
-                    raise IdentityError("설치된 서버형 게임 사본을 확인할 수 없습니다. 다시 시도해 주세요.",
+                    raise IdentityError("수업에 추가된 서버형 게임 사본을 확인할 수 없습니다. 다시 시도해 주세요.",
                                         409, "SERVER_GAME_MODULE_MISSING")
             assignment = progress.get("assignment")
             if not assignment:
@@ -341,9 +341,9 @@ class MarketplaceCopyMixin:
                 "review": {
                     "required": False, "draft": False, "forced_draft": False,
                     "source_status": "approved_server_submission",
-                    "message": ("승인된 서버형 게임을 내 계정에 설치하고 성찰 활동을 학급에 "
+                    "message": ("승인된 서버형 게임을 수업에 추가하고 성찰 활동을 학급에 "
                                 "배정했습니다. 수업 시작은 기존 게임 운영실의 실행 경로에서 "
-                                "이 설치 ID로 진행합니다."),
+                                "이 게임 ID로 진행합니다."),
                 },
                 "visible_to_students": _game_assignment_visible(assignment),
             }
@@ -384,9 +384,9 @@ class MarketplaceCopyMixin:
             "review": {
                 "required": False, "draft": False, "forced_draft": False,
                 "source_status": self._review(share, "game")["status"],
-                "message": ("승인된 정적 게임을 내 게임 목록에 설치하고 성찰 활동을 "
+                "message": ("승인된 정적 게임을 수업에 추가하고 성찰 활동을 "
                             "학급에 배정했습니다." if runnable else
-                            "게임 사본을 설치했지만 승인 출처가 확인되지 않아 온라인 실행 "
+                            "게임 사본을 수업에 추가했지만 승인 출처가 확인되지 않아 온라인 실행 "
                             "가능 여부를 보장하지 않습니다."),
             },
             "visible_to_students": _game_assignment_visible(assignment),

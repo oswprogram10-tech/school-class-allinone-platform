@@ -513,12 +513,12 @@ browserTest('lightbox: previous / next in the tidy order, numbers, arrows and Es
     // shared game: detail and copy keep the review gate
     await open('공유 게임 하나');
     await page.locator('#gm-lb-actions').getByRole('button', { name: '상세 보기', exact: true }).click();
-    await page.locator('#gm-lb-detail').getByRole('button', { name: '확인한 게임을 내 설치 목록으로 복사', exact: true }).waitFor();
-    assert.equal(await page.locator('#gm-lb-detail').getByRole('button', { name: '확인한 게임을 내 설치 목록으로 복사', exact: true }).isDisabled(), true, 'the explicit review gate stays');
+    await page.locator('#gm-lb-detail').getByRole('button', { name: '확인한 게임을 수업에 추가', exact: true }).waitFor();
+    assert.equal(await page.locator('#gm-lb-detail').getByRole('button', { name: '확인한 게임을 수업에 추가', exact: true }).isDisabled(), true, 'the explicit review gate stays');
     await page.locator('#gm-lb-actions').getByRole('button', { name: '복사', exact: true }).click();
     await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'shareInstallAck', null, { timeout: 4000 });   // 복사 leads to the review checkbox
     await page.locator('#shareInstallAck').check();
-    await page.locator('#gm-lb-detail').getByRole('button', { name: '확인한 게임을 내 설치 목록으로 복사', exact: true }).click();
+    await page.locator('#gm-lb-detail').getByRole('button', { name: '확인한 게임을 수업에 추가', exact: true }).click();
     await page.waitForFunction(() => window.CloudGamesOps.collage().items.some(i => i.shareId === 'sh-1' && i.mine));
     assert.equal(calls('/api/games/shares/sh-1/install').length, 1); assert.deepEqual(calls('/api/games/shares/sh-1/install')[0].body, { reviewed: true });
     // the owner's own share has no copy button

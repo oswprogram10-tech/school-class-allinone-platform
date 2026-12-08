@@ -44,7 +44,7 @@ class MarketplaceDetailMixin:
                            "content_sha256": share.get("content_sha256", ""),
                            "import_count": share.get("import_count") if type(share.get("import_count")) is int else 0,
                            "can_download": False,
-                           "import_guide": "이 자료는 게임 안에서 가져옵니다. 마켓에서 이 게임을 설치한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요."})
+                           "import_guide": "이 자료는 게임 안에서 가져옵니다. 마켓에서 이 게임을 수업에 추가한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요."})
             return detail
         if kind == "problem":
             share = self._problem_share_doc(str(share_id or ""))
@@ -131,7 +131,7 @@ class MarketplaceDetailMixin:
                     "content_sha256": doc.get("content_hash"), "source_type": "approved_server_submission",
                     "ready_to_run": False, "is_owner": doc.get("owner_id") == self._teacher(actor),
                     "is_published": True, "can_download": True, "can_run": False,
-                    "not_ready_reason": "게임 관제실에서 학급에 설치한 뒤 실행 가능",
+                    "not_ready_reason": "게임 관제실에서 수업에 추가한 뒤 실행 가능",
                     "problem_count": None,
                     "package": {"manifest": inspected.get("manifest", {}), "files": files,
                                 "files_truncated": False, "verification": {"sha256": "pinned",

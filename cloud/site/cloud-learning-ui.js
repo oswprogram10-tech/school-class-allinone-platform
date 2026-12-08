@@ -575,7 +575,7 @@ const CloudLearningUI = (() => {
         const reflection = field(refBox,'성찰 문제 (선택, 비우면 새 성찰 문제 생성)','flowReflection','','select');
         option(reflection,'','새 성찰 문제 만들기');
         problems.forEach(problem => option(reflection,problem.id,problem.title + materialLabel(problem)));
-        const launch = field(refBox,'승인·설치된 게임이면 수업 시작 시 게임 방도 함께 열기','flowLaunchRoom','','checkbox');
+        const launch = field(refBox,'승인되어 수업에 추가된 게임이면 수업 시작 시 게임 방도 함께 열기','flowLaunchRoom','','checkbox');
         readRef = () => game.value.trim() ? {game_id:game.value.trim(),reflection_problem_id:reflection.value || undefined,
           launch_room:launch.checked === true} : null;
       } else {

@@ -474,7 +474,7 @@ class CloudInquiryServiceTests(unittest.TestCase):
         self.assertEqual(updated["title"], "도넛 탐구(예전 활동)")
         status = self.service.get_activity(self.teacher, act["id"])["mission_status"]
         self.assertFalse(status["available"])
-        self.assertIn("마켓에서 설치해", status["message"])
+        self.assertIn("마켓에서 수업에 추가해", status["message"])
         self.assertEqual(status["fallback_title"], "도넛 탐험")
 
         self.service.auto_assign_groups(self.teacher, act["id"], group_size=2)

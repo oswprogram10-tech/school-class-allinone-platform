@@ -291,8 +291,8 @@ async function unusedPort() {
     await page.emulateMedia({forcedColors:'active'});
     await page.goto(origin+'/cloud-games.html#explore');
     await page.getByRole('heading',{name:'승인된 게임 카탈로그'}).waitFor();
-    await page.getByRole('button',{name:'내 계정에 설치',exact:true}).click();
-    await page.getByText('이미 설치되어 있습니다.',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'수업에 추가',exact:true}).click();
+    await page.getByText('이미 수업에 추가되어 있습니다.',{exact:true}).waitFor();
     assert.equal(await page.locator('#installed').getByText('상태: installed · 버전 1.0.0',{exact:true}).count(),1,'Only this teacher’s installation should be shown');
     // GAME-P2: version picker on a pointer install.
     pointerShown=true;await page.evaluate(()=>{location.hash='#library';});
@@ -353,7 +353,7 @@ async function unusedPort() {
     // The engine games were removed from the online site: a room left open shows a close-only card, never an engine launch.
     activeGameRooms.set('alley8','1234');await page.evaluate(()=>document.getElementById('game-status-refresh').click());
     const retiredEngine=page.locator('#active-games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
-    await retiredEngine.getByText('이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.',{exact:true}).waitFor();
+    await retiredEngine.getByText('이 게임은 마켓에서 수업에 추가해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 수업에 추가해 주세요.',{exact:true}).waitFor();
     assert.equal(await retiredEngine.getByRole('button',{name:'교사용 게임 화면 열기'}).count(),0,'no engine teacher action');
     assert.equal(await retiredEngine.getByText('실행할 수 없습니다',{exact:false}).count(),0,'no engine environment complaint');
     await retiredEngine.locator('summary').click();

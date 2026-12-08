@@ -132,20 +132,20 @@
         <div class="gm-list-only">
         <div class="discovery-results">
         <section id="builtin-section"><div class="section-heading"><h2>기본 제공 게임</h2></div><div id="builtin-catalog" class="grid"></div></section>
-        <section id="catalog-section"><div class="section-heading"><h2>승인된 게임 카탈로그</h2></div><p class="section-description">설치 가능 여부를 확인하고 내 게임에 추가하세요.</p><div id="catalog" class="grid"></div></section>
+        <section id="catalog-section"><div class="section-heading"><h2>승인된 게임 카탈로그</h2></div><p class="section-description">수업에 추가할 수 있는지 여부를 확인하고 내 게임에 추가하세요.</p><div id="catalog" class="grid"></div></section>
         <section id="shared-section"><div class="section-heading"><h2>교사 게임 자료실</h2><a href="/marketplace.html">마켓플레이스 열기 →</a></div><p class="section-description">공유 게임의 구성과 검증 결과를 확인한 뒤 내 계정으로 복사할 수 있습니다.</p><div id="shared-games" class="grid"></div><div id="gm-list-detail"></div></section>
         </div></div>
       </section>
       <section id="panel-library" data-console-panel="library" role="region" aria-label="내 게임" hidden>
-        <div class="section-heading"><h2>내 설치 게임</h2><a href="#explore">게임 추가하기 →</a></div><p class="section-description">이 계정에서 설치한 모듈입니다. 이전 버전 복원은 서버에 보관된 버전이 있을 때 제공됩니다.</p><div id="installed" class="grid"></div>
+        <div class="section-heading"><h2>수업에 추가한 게임</h2><a href="#explore">게임 추가하기 →</a></div><p class="section-description">이 계정에서 수업에 추가한 모듈입니다. 이전 버전 복원은 서버에 보관된 버전이 있을 때 제공됩니다.</p><div id="installed" class="grid"></div>
       </section>
       <section id="panel-manage" data-console-panel="manage" role="region" aria-label="공유·관리" hidden>
-        <section class="card" id="share"><h2>내 게임 공유 게시</h2><details class="console-help"><summary>공유 가능한 게임과 이용 범위</summary><p>정적 게임은 설치·검증을 통과한 뒤 공유할 수 있습니다. 서버형 게임은 격리 검토와 배포가 완료된 제출 상세에서 권리·개인정보를 다시 확인한 뒤 소스 ZIP만 공유할 수 있습니다. 서버형 ZIP은 이 화면에서 실행하거나 설치하지 않습니다. 외부 URL에서 코드를 가져오는 기능은 제공하지 않습니다.</p></details><div id="share-publish"></div><a href="#server-submissions">서버형 게임 제출 내역에서 공유 설정</a></section>
+        <section class="card" id="share"><h2>내 게임 공유 게시</h2><details class="console-help"><summary>공유 가능한 게임과 이용 범위</summary><p>정적 게임은 검증을 통과한 뒤 공유할 수 있습니다. 서버형 게임은 격리 검토와 배포가 완료된 제출 상세에서 권리·개인정보를 다시 확인한 뒤 소스 ZIP만 공유할 수 있습니다. 서버형 ZIP은 이 화면에서 실행하거나 수업에 추가하지 않습니다. 외부 URL에서 코드를 가져오는 기능은 제공하지 않습니다.</p></details><div id="share-publish"></div><a href="#server-submissions">서버형 게임 제출 내역에서 공유 설정</a></section>
         <section class="card"><h2>교사 제작 게임 제출</h2><details class="console-help"><summary>제출과 검토 절차</summary><p>정적 ZIP 또는 서버형 게임 패키지를 제출할 수 있습니다. 서버형 게임은 독립 격리 컨테이너에서 빌드·배포되며 매니페스트·엔진·진입점·포트·락파일·비밀키 누출을 검사합니다. 제출된 파일은 검토 화면에서 직접 실행되지 않습니다.</p></details><div id="submission-form"></div></section>
-        <section id="server-submissions"><div class="section-heading"><h2>내 게임 제출 내역</h2></div><p class="section-description">승인된 정적 게임은 내 계정에 설치한 뒤 공유할 수 있습니다. 서버형 게임은 검토·승인·운영 배포가 완료된 뒤 소스 공유를 선택할 수 있습니다.</p><div id="my-submissions" class="grid"></div><div id="submission-detail"></div></section>
+        <section id="server-submissions"><div class="section-heading"><h2>내 게임 제출 내역</h2></div><p class="section-description">승인된 정적 게임은 수업에 추가한 뒤 공유할 수 있습니다. 서버형 게임은 검토·승인·운영 배포가 완료된 뒤 소스 공유를 선택할 수 있습니다.</p><div id="my-submissions" class="grid"></div><div id="submission-detail"></div></section>
         <section id="submission-review-section" class="card" hidden><h2>게임 패키지 검토</h2><p>검토 권한이 등록된 교사만 사용할 수 있습니다. 제출자 본인의 패키지는 승인할 수 없으며, 파일은 텍스트 미리보기로 확인합니다.</p><div id="review-submissions" class="grid"></div></section>
-        <section id="share-report-review-section" class="card" hidden><h2>공유 게임 신고 검토</h2><p>신고 내용과 게시 자료를 확인한 뒤 처분을 기록합니다. 게시 중단은 신규 조회·설치를 막지만 이미 복사된 설치본은 자동 삭제하지 않습니다.</p><div id="share-report-review" class="grid"></div></section>
-        <section><div class="section-heading"><h2>내가 공유한 게임</h2></div><p class="section-description">철회해도 원본·감사 기록·이미 복사된 다른 교사의 설치본은 유지됩니다.</p><div id="my-shares" class="grid"></div></section>
+        <section id="share-report-review-section" class="card" hidden><h2>공유 게임 신고 검토</h2><p>신고 내용과 게시 자료를 확인한 뒤 처분을 기록합니다. 게시 중단은 신규 조회·추가를 막지만 이미 복사된 게임은 자동 삭제하지 않습니다.</p><div id="share-report-review" class="grid"></div></section>
+        <section><div class="section-heading"><h2>내가 공유한 게임</h2></div><p class="section-description">철회해도 원본·감사 기록·이미 복사된 다른 교사가 수업에 추가한 게임은 유지됩니다.</p><div id="my-shares" class="grid"></div></section>
         <section id="game-usage" class="card"><h2>내 게임 저장·다운로드 한도</h2><p>사용량을 불러오는 중입니다.</p></section>
       </section>
     </section>

@@ -75,7 +75,7 @@ async function api(route){
   await page.locator('#console-game-fraction_blitz').getByRole('button',{name:'학급 방 열기 · QR/코드 만들기',exact:true}).click();await page.getByRole('dialog').waitFor();
   assert.ok(calls.some(c=>c.path==='/api/games/fraction_blitz/start'&&c.body.class_id==='c1'));record('browser game room start preserves endpoint and class');
   await page.getByRole('button',{name:'닫기',exact:true}).click();
-  {const retired=page.locator('#console-game-alley8');await retired.getByText('이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.',{exact:true}).waitFor();
+  {const retired=page.locator('#console-game-alley8');await retired.getByText('이 게임은 마켓에서 수업에 추가해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 수업에 추가해 주세요.',{exact:true}).waitFor();
   assert.equal(await retired.getByRole('button',{name:'교사용 게임 화면 열기',exact:true}).count(),0);assert.equal(await retired.getByText('실행할 수 없습니다',{exact:false}).count(),0);
   await retired.locator('summary').click();assert.equal(await retired.getByRole('button',{name:'방 닫기',exact:true}).count(),1);await retired.locator('summary').click();assert.equal(await retired.locator('.room-state').textContent(),'진행 중');assert.equal(calls.filter(c=>c.path.endsWith('/engine-ticket')).length,0);record('retired engine card shows the market notice and only the close action; no engine-ticket request');}
   await page.goto(origin+'/cloud-games.html?class_id=c1');await page.locator('#active-room-count').filter({hasText:'2개'}).waitFor();
@@ -96,10 +96,10 @@ async function api(route){
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('과학');assert.equal(await page.locator('#shared-games .card').count(),1);record('search matches education tags');
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('없는게임');assert.equal(await page.locator('#shared-games .card').count(),0);record('search empty state');
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('');await page.locator('#shared-games').getByRole('button',{name:'상세 내용과 검증 결과 보기',exact:true}).click();
-  const installShared=page.locator('#share-detail').getByRole('button',{name:'확인한 게임을 내 설치 목록으로 복사',exact:true});assert.equal(await installShared.isDisabled(),true);
+  const installShared=page.locator('#share-detail').getByRole('button',{name:'확인한 게임을 수업에 추가',exact:true});assert.equal(await installShared.isDisabled(),true);
   await page.locator('#shareInstallAck').check();assert.equal(await installShared.isEnabled(),true);await installShared.click();await goTab('내 게임');await page.locator('#installed .card').filter({hasText:share.title}).waitFor();record('shared installation retains explicit review gate and library entry');
   await goTab('게임 탐색');await cond();await page.locator('#game-source-filter').selectOption('catalog');assert.equal(await page.locator('#catalog .card').filter({hasText:'검토 중 게임'}).getByRole('button').count(),0);record('operator approval restriction remains enforced in UI');
-  await page.locator('#catalog .card').filter({hasText:'정리 퍼즐'}).getByRole('button',{name:'내 계정에 설치',exact:true}).click();
+  await page.locator('#catalog .card').filter({hasText:'정리 퍼즐'}).getByRole('button',{name:'수업에 추가',exact:true}).click();
   await goTab('내 게임');await page.locator('#installed .card').filter({hasText:'정리 퍼즐'}).waitFor();record('catalog installation uses catalog ID and updates library');
   await page.goto(origin+'/cloud-games.html?class_id=c1#share');await page.locator('#gameSubmissionFile').waitFor();assert.equal(await page.evaluate(()=>window.GameConsoleUI.current()),'manage');record('existing marketplace share deep link opens management');
   assert.equal(await page.locator('#submission-review-section').isVisible(),false);assert.equal(await page.locator('#share-report-review-section').isVisible(),false);record('review controls remain hidden for ordinary teacher');

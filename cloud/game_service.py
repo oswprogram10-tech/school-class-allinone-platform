@@ -279,7 +279,7 @@ class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin
         growth = 0 if (install_id, version, package_hash) in entries else package_bytes
         limit = self._configured_nonnegative_limit(GAME_STORAGE_QUOTA_ENV, DEFAULT_GAME_STORAGE_QUOTA_BYTES)
         if used + growth > limit:
-            raise IdentityError("동시에 설치된 버전을 포함하면 게임 저장 한도를 넘습니다.", 413, "GAME_STORAGE_QUOTA_EXCEEDED")
+            raise IdentityError("동시에 추가된 버전을 포함하면 게임 저장 한도를 넘습니다.", 413, "GAME_STORAGE_QUOTA_EXCEEDED")
         return ref, {"owner_id": owner_id, "kind": "storage_commit_guard",
                      "revision": int(previous.get("revision", 0)) + 1,
                      "updated_at": datetime.now(timezone.utc).isoformat()}
@@ -409,13 +409,13 @@ class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin
             snap = self.db.collection("gameModules").document(game_id).get()
             module = snap.to_dict() if snap.exists else None
             if not module:
-                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+                raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
         if module.get("runtime_type") == "server":
             raise IdentityError("서버 게임은 입장권이 필요하지 않습니다.", 400, "CONTENT_GRANT_UNSUPPORTED")
         if module.get("status") != "installed":
-            raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+            raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
         if self._moderation_block(module):
             raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
 
@@ -602,10 +602,10 @@ class GameService(GameStatusMixin, GameReportMixin, GameRoomsMixin, GameSdkMixin
         snap = self.db.collection("gameModules").document(game_id).get(transaction=tx)
         if not snap.exists:
             if required:
-                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+                raise IdentityError("수업에 추가된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
             return None
         module = snap.to_dict() or {}
         if module.get("owner_id") != actor["id"]:
-            raise IdentityError("내 계정에 설치한 모듈만 관리할 수 있습니다. 소유자 미지정 모듈은 운영자 확인이 필요합니다.",
+            raise IdentityError("수업에 추가한 모듈만 관리할 수 있습니다. 소유자 미지정 모듈은 운영자 확인이 필요합니다.",
                                 403, "MODULE_OWNER_REQUIRED")
         return module

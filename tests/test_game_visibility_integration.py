@@ -767,11 +767,11 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         search_res = self.market.search(TEACHER_B, {"type": ["game"], "runtime": ["server"], "q": ["안내 문구"]})
         self.assertEqual(len(search_res["items"]), 1)
         row = search_res["items"][0]
-        self.assertEqual(row["not_ready_reason"], "게임 관제실에서 학급에 설치한 뒤 실행 가능")
+        self.assertEqual(row["not_ready_reason"], "게임 관제실에서 수업에 추가한 뒤 실행 가능")
 
         # Item detail
         detail = self.market.item(TEACHER_B, "game", srv_id)
-        self.assertEqual(detail["not_ready_reason"], "게임 관제실에서 학급에 설치한 뒤 실행 가능")
+        self.assertEqual(detail["not_ready_reason"], "게임 관제실에서 수업에 추가한 뒤 실행 가능")
 
 
     # --------------------------------------------------------------------------
@@ -836,14 +836,14 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         self.assertTrue(row["is_published"])
         self.assertTrue(row["can_download"])
         self.assertFalse(row["can_run"])
-        self.assertEqual(row["not_ready_reason"], "게임 관제실에서 학급에 설치한 뒤 실행 가능")
+        self.assertEqual(row["not_ready_reason"], "게임 관제실에서 수업에 추가한 뒤 실행 가능")
 
         # 7. Teacher B views detail
         detail = self.market.item(TEACHER_B, "game", sub_id)
         self.assertEqual(detail["id"], sub_id)
         self.assertTrue(detail["can_download"])
         self.assertFalse(detail["can_run"])
-        self.assertEqual(detail["not_ready_reason"], "게임 관제실에서 학급에 설치한 뒤 실행 가능")
+        self.assertEqual(detail["not_ready_reason"], "게임 관제실에서 수업에 추가한 뒤 실행 가능")
 
         # 8. Teacher B downloads package ZIP
         with mock.patch("google.cloud.firestore.transactional", passthrough):

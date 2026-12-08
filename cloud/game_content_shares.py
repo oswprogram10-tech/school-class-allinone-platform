@@ -306,7 +306,7 @@ class GameContentShareService:
     def _require_installed(self, teacher_id: str, game_id: str) -> Dict[str, Any]:
         install = self._installed_game(teacher_id, game_id)
         if install is None:
-            raise IdentityError("이 게임을 설치한 교사만 게임 자료 나눔을 이용할 수 있습니다.", 403,
+            raise IdentityError("이 게임을 수업에 추가한 교사만 게임 자료 나눔을 이용할 수 있습니다.", 403,
                                 "GAME_NOT_INSTALLED")
         return install
 
@@ -413,7 +413,7 @@ class GameContentShareService:
         kind = _kind(payload.get("kind"))
         install = self._installed_game(teacher_id, game_id)
         if install is None:
-            raise IdentityError("이 게임을 설치한 교사만 게임 자료를 올릴 수 있습니다.", 403, "GAME_NOT_INSTALLED")
+            raise IdentityError("이 게임을 수업에 추가한 교사만 게임 자료를 올릴 수 있습니다.", 403, "GAME_NOT_INSTALLED")
         if kind not in self._sharing_kinds(teacher_id, game_id):
             raise IdentityError("이 게임은 이 종류의 자료를 나눌 수 없습니다.", 403,
                                 "GAME_CONTENT_SHARING_NOT_ALLOWED")
@@ -652,7 +652,7 @@ class GameContentShareService:
         if not isinstance(game_id, str) or self._installed_game(teacher_id, game_id) is None:
             # A teacher without the game never receives the body (public metadata is in
             # the marketplace search anyway).
-            raise IdentityError("이 게임을 설치한 교사만 게임 자료를 볼 수 있습니다.", 403, "GAME_NOT_INSTALLED")
+            raise IdentityError("이 게임을 수업에 추가한 교사만 게임 자료를 볼 수 있습니다.", 403, "GAME_NOT_INSTALLED")
         from .marketplace_payments import require_marketplace_access
         require_marketplace_access(self.db, teacher_id, "game_content", share_id, share)
         self._reserve(teacher_id, "detail_count", MAX_DETAIL_PER_DAY,
