@@ -150,6 +150,11 @@ class ShortEntranceTests(unittest.TestCase):
         for old in ('href="/parent"', 'href="/school"', 'href="/school/apply"'):
             self.assertNotIn(old, page)
 
+    def test_offline_register_guardian_login_uses_the_new_address(self):
+        source = read("cloud/site/offline-register.js")
+        self.assertIn('login:"/parent/"', source)
+        self.assertNotIn("guardian.html", source)
+
     def test_student_login_qr_uses_the_short_entrance(self):
         source = read("cloud/site/cloud-learning-ui.js")
         self.assertIn("return new URL('/student',base);", source)
