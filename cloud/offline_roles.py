@@ -281,7 +281,7 @@ class OfflineRoleService:
                         raise IdentityError("게임의 허용 연결 주소를 확인해 주세요.", 409, "INVALID_GAME_ORIGINS")
                     allowed_origins = origins
             if not allowed_origins:
-                allowed_origins = ["https://schoolclassscorecheck.web.app", "https://thinkgrow.kr"]
+                allowed_origins = ["https://thinkgrow.kr"]
 
             ticket_payload = {
                 "protocol": 1,

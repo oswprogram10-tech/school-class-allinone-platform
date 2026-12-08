@@ -24,6 +24,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.firebase_deploy import Client,CloudError,PROJECT,NUMBER,REGION,RUNTIME,BUILDER,bind,current_traffic_revision
 from scripts.firebase_prepare import SECRET_PATTERN
+from scripts.public_origin import PUBLIC_ORIGIN
 from scripts.publish_download_page import active,files,wait,read_live,SITE,HOST
 
 SERVICE='thinkgrow-offline-api'
@@ -237,9 +238,9 @@ def main():
         previous={k:state.get(k) for k in ('source_sha256','build_id','image','revision','hosting_version','hosting_release','verified','main_config_sha256')}
         state={'source_sha256':source_hash,'secret_version':state['secret_version'],'previous_releases':state.get('previous_releases',[])+[previous],'update':True}
     if state.get('hosting_release'):
-        await_capability('https://'+PROJECT+'.web.app/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
+        await_capability(PUBLIC_ORIGIN+'/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
         if state.get('main_config_sha256') != main_fingerprint(main_service): raise RuntimeError('Main API changed since bootstrap')
-        catalog=public_get('https://'+PROJECT+'.web.app/downloads/catalog.json')
+        catalog=public_get(PUBLIC_ORIGIN+'/downloads/catalog.json')
         if catalog.get('publication_approved') is not False or catalog.get('releases') != []: raise RuntimeError('Unexpected public application files')
         state['verified']=True;save(state)
         print(json.dumps({k:state.get(k) for k in ('service','uri','revision','hosting_version','credential_key_id','verified','application_files_published')}));return
@@ -314,8 +315,8 @@ def main():
     await_capability(service['uri']+'/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
     assert_main(client,main_service)
     publish_hosting(client,state,update=state.get("update",False))
-    await_capability('https://'+PROJECT+'.web.app/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
-    catalog=public_get('https://'+PROJECT+'.web.app/downloads/catalog.json')
+    await_capability(PUBLIC_ORIGIN+'/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
+    catalog=public_get(PUBLIC_ORIGIN+'/downloads/catalog.json')
     if catalog.get('publication_approved') is not False or catalog.get('releases')!=[]:raise RuntimeError('Unexpected public application files')
     assert_main(client,main_service)
     state['verified']=True;save(state);print(json.dumps({k:state.get(k) for k in ('service','uri','revision','hosting_version','credential_key_id','public_fingerprint','verified','application_files_published')}))

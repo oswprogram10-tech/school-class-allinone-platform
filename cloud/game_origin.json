@@ -1,10 +1,10 @@
 {
-  "comment": "게임 전용 출처(S1/S3) 설정. 값을 바꾼 뒤 `python scripts/game_origin.py --write`로 firebase.production.json·cloud/firebase.json을 다시 만든다. 절차는 docs/game-modules/runbooks/game-origin-site.md. production.game_origin은 게임 사이트의 공개 주소(연결한 도메인)이고, 없으면 <game_site>.web.app을 쓴다. app_origins의 schoolclassscorecheck.web.app은 thinkgrow.kr로 옮기는 동안만 남긴다(도메인 계획 D-7에서 뺀다).",
+  "comment": "게임 전용 출처(S1/S3) 설정. 값을 바꾼 뒤 `python scripts/game_origin.py --write`로 firebase.production.json·cloud/firebase.json을 다시 만든다. 절차는 docs/game-modules/runbooks/game-origin-site.md. production.game_origin은 게임 사이트의 공개 주소(연결한 도메인)이고, 없으면 <game_site>.web.app을 쓴다. 옛 앱 주소(schoolclassscorecheck.web.app)는 thinkgrow.kr로 넘어가므로 app_origins에 넣지 않는다(도메인 계획 D-7).",
   "production": {
     "app_site": "schoolclassscorecheck",
     "game_site": "games-schoolclassscorecheck",
     "game_origin": "https://play.thinkgrow.kr",
-    "app_origins": ["https://thinkgrow.kr", "https://schoolclassscorecheck.web.app"]
+    "app_origins": ["https://thinkgrow.kr"]
   },
   "local": {
     "app_site": "demo-think-grow",

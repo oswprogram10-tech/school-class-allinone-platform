@@ -49,7 +49,7 @@
         {
           "source": "**",
           "headers": [
-            {"key": "Content-Security-Policy", "value": "sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors https://thinkgrow.kr https://schoolclassscorecheck.web.app; object-src 'none'; base-uri 'none'"},
+            {"key": "Content-Security-Policy", "value": "sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors https://thinkgrow.kr; object-src 'none'; base-uri 'none'"},
             {"key": "X-Content-Type-Options", "value": "nosniff"},
             {"key": "Referrer-Policy", "value": "no-referrer"},
             {"key": "Cache-Control", "value": "no-cache"},
