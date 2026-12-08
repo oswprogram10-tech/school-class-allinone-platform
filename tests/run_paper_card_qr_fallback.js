@@ -2,25 +2,16 @@
 // same origin, reads a synthetic QR image, and nothing leaves the origin. Synthetic data only.
 // Usage: node tests/run_paper_card_qr_fallback.js [--shots]   (PNG shots go to CAPTURE_OUT or tmp/screens-paper-card-qr)
 const { chromium } = require('playwright');
-const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { startOnlineStack } = require('./online_browser_stack');
 
 const root = path.resolve(__dirname, '..');
 const browserOptions = require('./browser_launch_options');
-const port = process.env.TEST_PORT || `88${String(Date.now()).slice(-2)}`;
-const fixtureDirectory = process.env.TEST_FIXTURE_DIRECTORY || path.join(__dirname, 'tmp', 'paper-card-qr');
 const out = process.env.CAPTURE_OUT || path.join(root, 'tmp', 'screens-paper-card-qr');
-const base = `http://127.0.0.1:${port}`;
-const pageUrl = `${base}/교사용_프로그램/paper-card-scan.html`;
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-fs.mkdirSync(fixtureDirectory, { recursive: true });
 fs.mkdirSync(out, { recursive: true });
 
-const core = require(path.join(root, '교사용_프로그램', 'paper-card-scan-core.js'));
-const ANSWER = core.encodePayload(core.makeAnswerPayload('B'));
-const STUDENT = core.encodePayload(core.makeTokenPayload('T'.repeat(24)));
 const NEED_STUDENT = () => /학생 카드를 먼저 읽어 주세요/.test(document.querySelector('#scan-status').textContent);
 const NEED_SESSION = () => /1단계에서 수업 세션/.test(document.querySelector('#scan-status').textContent);
 
@@ -47,10 +38,10 @@ function track(page) {
   page.on('request', request => urls.push(request.url()));
   return urls;
 }
-const outside = urls => urls.filter(url => !/^(data|blob|about):/.test(url) && new URL(url).origin !== base);
+const outside = (urls, origin) => urls.filter(url => !/^(data|blob|about):/.test(url) && new URL(url).origin !== origin);
 const vendorHits = (urls, name) => urls.filter(url => url.includes('vendor/barcode-detector/' + name));
-async function open(page) {
-  await page.goto(pageUrl);
+async function open(page, origin) {
+  await page.goto(`${origin}/teacher/paper-card-scan.html`);
   await page.locator('#card-image').waitFor();
 }
 async function feed(page, png, name) {
@@ -58,19 +49,14 @@ async function feed(page, png, name) {
 }
 
 (async () => {
-  let server, browser;
+  let stack, browser;
   const errors = [];
   try {
-    server = spawn(process.env.PYTHON || 'python', ['-B', 'tests/device_server.py', '--port', port,
-      '--results', fixtureDirectory, '--parent-pipe'], { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
-    let ready = false;
-    server.stdout.on('data', data => { if (data.toString().includes('TEST_READY')) ready = true; });
-    server.stderr.on('data', data => process.stderr.write(data));
-    for (let i = 0; i < 600 && !ready; i++) {
-      if (server.exitCode !== null) throw new Error('Test server exited');
-      await delay(500);
-    }
-    assert(ready, 'Test server startup timeout');
+    stack = await startOnlineStack({emulators: false});
+    const base = stack.origin;
+    const core = require(path.join(root, 'dist', 'firebase', 'hosting', 'teacher', 'paper-card-scan-core.js'));
+    const ANSWER = core.encodePayload(core.makeAnswerPayload('B'));
+    const STUDENT = core.encodePayload(core.makeTokenPayload('T'.repeat(24)));
     browser = await chromium.launch(browserOptions);
 
     // 1. No browser detector: the bundled reader loads on first use and reads both card kinds.
@@ -81,7 +67,7 @@ async function feed(page, png, name) {
       const page = await context.newPage();
       page.on('pageerror', error => errors.push(`${width}: ${error.message}`));
       const urls = track(page);
-      await open(page);
+      await open(page, base);
       assert.equal(await page.evaluate(() => typeof window.BarcodeDetector), 'undefined');
       assert.equal(await page.locator('#card-image').isDisabled(), false, 'image input stays on');
       assert.equal(await page.locator('#start-camera').isDisabled(), false, 'camera button stays on');
@@ -96,9 +82,9 @@ async function feed(page, png, name) {
       assert.equal(await page.evaluate(() => typeof window.BarcodeDetector), 'function', 'polyfill registered after loading');
       assert.equal(vendorHits(urls, 'polyfill.js').length, 1, 'polyfill script added once');
       assert.equal(vendorHits(urls, 'zxing_reader.wasm').length, 1, 'wasm comes from the same origin');
-      assert.deepEqual(outside(urls), [], 'no request leaves the origin');
+      assert.deepEqual(outside(urls, base), [], 'no request leaves the origin');
       assert.equal(urls.filter(url => /jsdelivr/i.test(url)).length, 0);
-      const wasm = await page.request.get(`${base}/교사용_프로그램/vendor/barcode-detector/zxing_reader.wasm`);
+      const wasm = await page.request.get(`${base}/teacher/vendor/barcode-detector/zxing_reader.wasm`);
       assert.equal(wasm.headers()['content-type'], 'application/wasm');
       if (process.argv.includes('--shots')) {
         await feed(page, await qrPng(page, ANSWER), 'answer.png');
@@ -124,12 +110,12 @@ async function feed(page, png, name) {
       });
       const page = await context.newPage();
       const urls = track(page);
-      await open(page);
+      await open(page, base);
       await feed(page, await qrPng(page, ANSWER), 'answer.png');
       await page.waitForFunction(NEED_STUDENT, null, { timeout: 30000 });
       assert.deepEqual(await page.evaluate(() => window.__formats), ['qr_code']);
       assert.equal(vendorHits(urls, '').length, 0, 'no vendor file requested');
-      assert.deepEqual(outside(urls), []);
+      assert.deepEqual(outside(urls, base), []);
       console.log('native detector path ok');
       await context.close();
     }
@@ -140,7 +126,7 @@ async function feed(page, png, name) {
       await context.addInitScript(() => { delete window.BarcodeDetector; });
       await context.route('**/vendor/barcode-detector/polyfill.js', route => route.fulfill({ status: 404, body: 'no' }));
       const page = await context.newPage();
-      await open(page);
+      await open(page, base);
       await feed(page, await qrPng(page, ANSWER), 'answer.png');
       await page.waitForFunction(() => /QR 인식을 준비하지 못했습니다\. 카드 번호를 직접 입력해 주세요\./.test(document.querySelector('#scan-status').textContent), null, { timeout: 30000 });
       assert.equal(await page.locator('#manual-input').isVisible(), true);
@@ -151,6 +137,6 @@ async function feed(page, png, name) {
     console.log('PASS paper card QR fallback');
   } finally {
     if (browser) await browser.close();
-    if (server && server.exitCode === null) server.stdin.end();
+    if (stack) await stack.stop();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
