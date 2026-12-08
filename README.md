@@ -102,7 +102,7 @@ Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 
 
 | 무엇을 더했나 | 등록할 곳 |
 | --- | --- |
-| 교실 PC판·온라인판이 함께 쓰는 화면 스크립트(`학생용_프로그램/`, `교사용_프로그램/`) | `서버/essay_bundle_manifest.py`의 순서 목록. `ThinkGrowUI`는 `essay.js`가 끝날 때 만들어지므로 `essay.js` 뒤에 둡니다. 교사만 쓰면 `TEACHER_ONLY`, 학생 화면도 그 이름을 읽으면 `COMMON` |
+| 온라인 Hosting 화면 스크립트(`학생용_프로그램/`, `교사용_프로그램/`) | `scripts/essay_bundle_manifest.py`의 순서 목록. `ThinkGrowUI`는 `essay.js`가 끝날 때 만들어지므로 `essay.js` 뒤에 둡니다. 교사만 쓰면 `TEACHER_ONLY`, 학생 화면도 그 이름을 읽으면 `COMMON` |
 | 위와 같음 | `tests/test_essay_assets.py`의 기대 순서 목록 |
 | 온라인판 전용 화면 스크립트(`cloud/site/*.js`) | `scripts/firebase_prepare.py`의 `essay_bundle`에 `modules.append(...)` 한 줄(공통 순서 뒤에 붙습니다) |
 | 어느 쪽이든 | `essay.js` 전체를 훑어 "이 글자가 없어야 한다"를 확인하는 테스트가 새 파일도 훑게 합니다. 파일 목록을 가진 테스트: `tests/test_teacher_copy_x4.py`(`TEACHER_FILES`), `tests/test_app_dialog.js`(`CONVERTED`) |

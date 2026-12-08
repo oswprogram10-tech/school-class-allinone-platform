@@ -1,4 +1,4 @@
-"""Actual HTTP framing, authorization, and syntax of the startup script bundle."""
+"""Online bundle order, source integrity, and LAN HTTP boundaries."""
 import json
 import subprocess
 import unittest
@@ -8,19 +8,16 @@ from test_classroom_server import request, ROOT
 
 
 class EssayAssetTests(unittest.TestCase):
-    def test_role_bundles_are_complete_javascript_with_exact_lengths(self):
-        for role in ('student', 'teacher'):
-            folder = '학생용_프로그램' if role == 'student' else '교사용_프로그램'
-            response = request('/' + folder + '/essay-app.js', role=role, method='GET')
-            self.assertEqual(response.status, 200)
-            body = response.wfile.getvalue()
-            self.assertEqual(int(response.response_headers['Content-Length']), len(body))
-            self.assertIn('javascript', response.response_headers['Content-Type'])
+    def test_role_bundles_are_complete_javascript_with_expected_order(self):
+        from scripts.firebase_prepare import essay_bundle
+
+        for role, teacher in (('student', False), ('teacher', True)):
+            body = essay_bundle(ROOT, teacher)
             compiled = subprocess.run(['node', '--check'], input=body, capture_output=True)
             self.assertEqual(compiled.returncode, 0, compiled.stderr.decode('utf-8', errors='replace'))
             text = body.decode('utf-8')
-            start = text.index('  const modules = ') + len('  const modules = ')
-            end = text.index(';\n  for(', start)
+            start = text.index('const modules=') + len('const modules=')
+            end = text.index(';\nfor(', start)
             modules = json.loads(text[start:end])
             common = ['essay.js', 'essay-dashboard.js', 'essay-weekly-calendar.js', 'essay-problem.js', 'essay-ai-authoring.js', 'essay-student-answer.js', 'essay-student-home.js', 'essay-student-courses.js', 'essay-extra.js', 'essay-toolkit.js', 'essay-picture-password.js']
             tail = ['essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js', 'essay-stage3.js', 'essay-stage4.js']
@@ -28,34 +25,45 @@ class EssayAssetTests(unittest.TestCase):
                         ['/학생용_프로그램/essay-setup.js', '/교사용_프로그램/qrcode.min.js', '/교사용_프로그램/inquiry.js'] +
                         ['/학생용_프로그램/' + name for name in tail] if role == 'teacher' else
                         ['/학생용_프로그램/' + name for name in ['essay-offline.js', 'class-game-signal.js'] + common + tail])
-            self.assertEqual([module['path'] for module in modules], expected)
+            self.assertEqual([module['path'] for module in modules[:len(expected)]], expected)
+            # The online build patches a few files on purpose (scripts/firebase_prepare.py essay_bundle);
+            # every other module is the source file as is, apart from two plain text replacements.
+            patched = {'/학생용_프로그램/essay.js', '/학생용_프로그램/essay-setup.js',
+                       '/교사용_프로그램/inquiry.js'} if teacher else set()
             for module in modules:
-                self.assertEqual(module['source'], (ROOT / module['path'].lstrip('/')).read_bytes().decode('utf-8-sig'))
+                relative = module['path'].lstrip('/')
+                source_path = ROOT / relative if '/' in relative else ROOT / 'cloud' / 'site' / relative
+                raw = source_path.read_text(encoding='utf-8-sig')
+                if module['path'] in patched:
+                    self.assertTrue(module['source'].strip(), module['path'])
+                    self.assertNotEqual(module['source'], raw, module['path'])
+                else:
+                    expected_source = raw.replace('/api/media-download', '/api/essay/media-download')
+                    if module['path'].endswith('/essay-stage4.js'):
+                        expected_source = expected_source.replace('window.classId', 'classId').replace(
+                            'window.assignments', 'assignments')
+                    self.assertEqual(module['source'], expected_source, module['path'])
 
-    def test_online_bundle_starts_with_the_same_script_order_as_the_lan_bundle(self):
+    def test_online_bundle_starts_with_manifest_order_and_appends_cloud_scripts(self):
         from scripts.firebase_prepare import essay_bundle
-        from 서버.essay_bundle_manifest import essay_script_paths
+        from scripts.essay_bundle_manifest import essay_script_paths
+
         for role, teacher in (('student', False), ('teacher', True)):
-            folder = '교사용_프로그램' if teacher else '학생용_프로그램'
-            local = request('/' + folder + '/essay-app.js', role=role, method='GET').wfile.getvalue().decode('utf-8')
-            start = local.index('  const modules = ') + len('  const modules = ')
-            local_paths = [m['path'] for m in json.loads(local[start:local.index(';\n  for(', start)])]
             online = essay_bundle(ROOT, teacher).decode('utf-8')
             start = online.index('const modules=') + len('const modules=')
             online_paths = [m['path'] for m in json.loads(online[start:online.index(';\nfor(', start)])]
             shared = ['/' + p for p in essay_script_paths(teacher)]
-            self.assertEqual(local_paths, shared)
-            # Online appends cloud-only scripts (cloud/site, e.g. /cloud-*.js, /marketplace-*.js, /apps*.js)
-            # after the shared order; none of them comes from the LAN app folders.
             self.assertEqual(online_paths[:len(shared)], shared)
             extra = online_paths[len(shared):]
             self.assertTrue(all(p.startswith('/') and p.count('/') == 1 and p.endswith('.js') for p in extra), extra)
             self.assertTrue(all((ROOT / 'cloud' / 'site' / p.lstrip('/')).is_file() for p in extra), extra)
 
     def test_loader_preserves_classic_script_hoisting_strictness_and_global_lexicals(self):
-        body = request('/학생용_프로그램/essay-app.js', method='GET').wfile.getvalue().decode('utf-8')
-        start = body.index('  const modules = ') + len('  const modules = ')
-        end = body.index(';\n  for(', start)
+        from scripts.firebase_prepare import essay_bundle
+
+        body = essay_bundle(ROOT, False).decode('utf-8')
+        start = body.index('const modules=') + len('const modules=')
+        end = body.index(';\nfor(', start)
         samples = [
             {'path': '/one.js', 'source': "'use strict'; const lexical='kept'; function shared(){return 'first'}; window.captured=shared();"},
             {'path': '/two.js', 'source': "function shared(){return 'second'}; window.latest=shared(); window.seen=lexical; sloppyMarker=7;"},
