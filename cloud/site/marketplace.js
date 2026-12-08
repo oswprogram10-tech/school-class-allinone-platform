@@ -1182,7 +1182,7 @@ function renderDetail(detail) {
       : detail.source_type === 'approved_catalog' ? '승인 카탈로그와 일치'
       : detail.source_type === 'trusted_signature' ? '프로젝트 서명 검증' : '검증 출처 정보 없음']);
     rows.push(['수업 추가·실행 준비', detail.runtime === 'server'
-      ? '승인·배포 해시가 일치할 때만 내 계정에 실행본을 수업에 추가할 수 있습니다. 수업 실행은 수업에 추가 후 게임 관제실의 학급 방에서 시작합니다.'
+      ? '승인·배포 해시가 일치할 때만 실행본을 수업에 추가할 수 있습니다. 수업 실행은 수업에 추가 후 게임 관제실의 학급 방에서 시작합니다.'
       : detail.ready_to_run
       ? '준비됨 — 수업에 추가한 뒤 바로 온라인 실행할 수 있습니다.'
       : '소스 패키지만 제공 — 파일 수령과 온라인 실행은 별도이며 실행에는 승인된 실행 환경이 필요합니다.']);

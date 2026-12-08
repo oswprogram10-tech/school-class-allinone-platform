@@ -1500,7 +1500,7 @@ class ServerGameService:
 
         current_doc = current_snap.to_dict() or {}
         if current_doc.get("owner_id") != teacher_id:
-            raise IdentityError("본인 계정에 수업에 추가된 모듈만 롤백할 수 있습니다.", 403, "MODULE_OWNER_REQUIRED")
+            raise IdentityError("본인이 수업에 추가한 게임만 롤백할 수 있습니다.", 403, "MODULE_OWNER_REQUIRED")
 
         target_version = (payload or {}).get("target_version") or current_doc.get("previous_version")
         if not target_version:

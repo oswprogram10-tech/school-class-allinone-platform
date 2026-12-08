@@ -809,7 +809,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    if(badge.state === 'published') {
      box.append(node('p','마켓플레이스에 정상 게시 중입니다. 교사 마켓플레이스에서 검색·다운로드할 수 있습니다.'));
    } else if(badge.state === 'private_approved') {
-     box.append(node('p','비공개로 승인이 완료되었습니다. 제출자 계정에 수업에 추가하여 사용할 수 있습니다.'));
+     box.append(node('p','비공개로 승인이 완료되었습니다. 제출한 교사가 수업에 추가해 사용할 수 있습니다.'));
    } else if(badge.state === 'withdrawn') {
      box.append(node('p','마켓플레이스 게시가 철회되었습니다. 신규 검색 및 다운로드가 차단되었습니다.'));
    } else if(badge.state === 'pending_review') {
