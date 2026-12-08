@@ -66,6 +66,14 @@ class EssayApiLocalGoldenTests(unittest.TestCase):
                 for column, got_step, want_step in zip(self.data["columns"], got, want):
                     self.assertEqual(got_step, want_step, f"{path} [{column}]")
 
+    def test_removed_education_office_addresses_answer_like_unknown_actions(self):
+        unknown = [expected(self.data, int(ref)) for ref in self.data["rows"]["/api/essay/unknown-action"].split(" ")]
+        for action in ("education-office-csv-preview", "education-office-csv-download"):
+            path = "/api/essay/" + action
+            self.assertNotIn(path, self.data["rows"])
+            got = [run_case(matrix_args(path, column)) for column in self.data["columns"]]
+            self.assertEqual(got, unknown, path)
+
     def test_targeted_cases_match_recorded_steps(self):
         for case in self.data["cases"]:
             with self.subTest(name=case["name"]):

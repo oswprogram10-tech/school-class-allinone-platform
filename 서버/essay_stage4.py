@@ -6,13 +6,10 @@ W26 (Batched AI Requests & Cost Observability Schema),
 W27 (AI Provider Selection & Boundary Isolation),
 W33 (Growth Portfolio & One-Page Report),
 W34 (Elementary School Record Draft Grounded in MOE Guidelines),
-W35 (Education Office CSV Prototype Adapter),
 and W36 (Conditional Retention & Deletion Policy with Dual-Approval).
 """
-import csv
 import hashlib
 import hmac
-import io
 import json
 import os
 import re
@@ -211,6 +208,8 @@ class EssayStage4Mixin:
                 )''',
                 'CREATE INDEX IF NOT EXISTS school_record_drafts_lookup ON school_record_drafts(class_id, student_id)',
 
+                # Unused since the education-office CSV export was removed (2026-12-08).
+                # Kept so existing PC databases and the retention golden keep the same schema.
                 '''CREATE TABLE IF NOT EXISTS education_office_csv_configs (
                     id TEXT PRIMARY KEY,
                     office_name TEXT NOT NULL,
@@ -1262,105 +1261,6 @@ class EssayStage4Mixin:
             'guideline_warnings': warnings,
             'message': '생활기록부 문안이 성공적으로 승인·확정되었습니다.' if status == 'approved' else '생활기록부 문안이 임시 저장(초안)되었습니다.'
         }
-
-    # --------------------------------------------------------------------------
-    # W35: Education Office CSV Prototype Adapter
-    # --------------------------------------------------------------------------
-    def preview_education_office_csv(self, actor, class_id):
-        """Previews generic education office CSV export with validation and duplicate checks.
-        Explicitly marked as inactive prototype ('미지원/시제품') since official spec is unconfirmed.
-        """
-        with self.read_connection() as db:
-            self.role(db, actor, 'teacher')
-            self.class_access(db, actor, class_id, 'read')
-
-            rows = db.execute(
-                '''SELECT u.id as student_id, m.number, u.display_name as name,
-                          p.subject, p.unit, p.title as problem_title,
-                          g.level, g.total_score, f.body as feedback, g.updated_at
-                   FROM class_members m
-                   JOIN users u ON u.id=m.student_id
-                   LEFT JOIN answers a ON a.student_id=u.id
-                   LEFT JOIN assignments asgn ON asgn.id=a.assignment_id AND asgn.class_id=m.class_id
-                   LEFT JOIN problems p ON p.id=asgn.problem_id
-                   LEFT JOIN answer_versions v ON v.answer_id=a.id
-                   LEFT JOIN grading_results g ON g.answer_version_id=v.id AND g.confirmed=1
-                   LEFT JOIN feedback f ON f.grading_id=g.id
-                   WHERE m.class_id=? AND m.status='active'
-                   ORDER BY CAST(m.number AS INTEGER), u.display_name''',
-                (class_id,)
-            ).fetchall()
-
-            preview_items = []
-            seen_students = set()
-            duplicates = 0
-
-            for r in rows:
-                if (r['student_id'], r['problem_title']) in seen_students:
-                    duplicates += 1
-                seen_students.add((r['student_id'], r['problem_title']))
-
-                preview_items.append({
-                    'number': r['number'],
-                    'name': r['name'],
-                    'subject': r['subject'] or '-',
-                    'unit': r['unit'] or '-',
-                    'problem': r['problem_title'] or '-',
-                    'level': r['level'] or '미평가',
-                    'feedback': r['feedback'] or '',
-                    'date': r['updated_at'] or '-'
-                })
-
-            return {
-                'adapter_status': 'unsupported_prototype',
-                'notice': '교육청 공식 연계 규격이 미확정되어 범용 매핑 시제품 상태입니다. 공식 나이스/하이러닝 직접 연동을 보장하지 않습니다.',
-                'total_rows': len(preview_items),
-                'duplicate_rows': duplicates,
-                'preview_rows': preview_items[:10],
-                'all_rows': preview_items
-            }
-
-    def sanitize_csv_cell(self, val):
-        """Neutralizes spreadsheet formula injection attacks (=, +, -, @, \\t, \\r)
-        and formats strings safely for CSV according to RFC 4180.
-        """
-        if val is None:
-            return ""
-        s = str(val)
-        # Prevent spreadsheet formula injection (=, +, -, @, \t, \r)
-        if s and s[0] in ('=', '+', '-', '@', '\t', '\r'):
-            s = "'" + s
-        return s
-
-    def export_education_office_csv(self, actor, class_id, encoding='utf-8-sig'):
-        """Generates generic CSV string with minimal PII across ALL class records,
-        fully defended against CSV formula injection and conforming to RFC 4180.
-        """
-        prev = self.preview_education_office_csv(actor, class_id)
-        rows_to_export = prev.get('all_rows', prev.get('preview_rows', []))
-
-        output = io.StringIO()
-        writer = csv.writer(output, quoting=csv.QUOTE_ALL, lineterminator='\r\n')
-
-        headers = ["번호", "이름", "교과", "단원", "평가문항", "성취수준", "교사피드백", "평가일자"]
-        writer.writerow([self.sanitize_csv_cell(h) for h in headers])
-
-        for row in rows_to_export:
-            writer.writerow([
-                self.sanitize_csv_cell(row.get('number')),
-                self.sanitize_csv_cell(row.get('name')),
-                self.sanitize_csv_cell(row.get('subject')),
-                self.sanitize_csv_cell(row.get('unit')),
-                self.sanitize_csv_cell(row.get('problem')),
-                self.sanitize_csv_cell(row.get('level')),
-                self.sanitize_csv_cell(row.get('feedback')),
-                self.sanitize_csv_cell(row.get('date')),
-            ])
-
-        csv_text = output.getvalue()
-        if encoding == 'utf-8-sig' and not csv_text.startswith('\ufeff'):
-            csv_text = '\ufeff' + csv_text
-        return csv_text
 
     # --------------------------------------------------------------------------
     # W36: Conditional Retention & Deletion Policy (Dual Approval Workflow)

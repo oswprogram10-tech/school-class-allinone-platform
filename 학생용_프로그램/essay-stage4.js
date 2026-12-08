@@ -3,7 +3,7 @@
 // Think Grow 3.0 Stage 4 Client Module: Learning Expansion & Observability
 // W14 (Local OCR), W24 (Evidence Search), W25 (Virtual Deliberation),
 // W26 (Cost Observability), W27 (Provider Boundary), W33 (Growth Portfolio),
-// W34 (MOE Grounded Record Draft), W35 (Education Office CSV), W36 (Retention Policy)
+// W34 (MOE Grounded Record Draft), W36 (Retention Policy)
 // -----------------------------------------------------------------------------
 
 async function stage4View(parent) {
@@ -11,7 +11,7 @@ async function stage4View(parent) {
 
   const wrap = el('div', null, { className: 'stage4-container' });
   wrap.append(el('h1', '성장 기록·생기부'));
-  wrap.append(el('p', '근거 검색, 가상 협의 피드백, AI 일괄 제안, 성장 포트폴리오, 생기부 문안과 교육청 CSV를 모았습니다. AI 제공자 연결과 데이터 보존·삭제는 설정 → 계정·데이터·백업에 있습니다.', { className: 'muted' }));
+  wrap.append(el('p', '근거 검색, 가상 협의 피드백, AI 일괄 제안, 성장 포트폴리오, 생기부 문안을 모았습니다. AI 제공자 연결과 데이터 보존·삭제는 설정 → 계정·데이터·백업에 있습니다.', { className: 'muted' }));
 
   const currentClassId = classId;
   if (!currentClassId) {
@@ -552,31 +552,6 @@ async function stage4View(parent) {
     }
   }, true));
   w34Card.append(draftOutDiv);
-
-  // ---------------------------------------------------------------------------
-  // 7. W35: Education Office CSV Prototype Adapter
-  // ---------------------------------------------------------------------------
-  const w35Card = card(wrap, '교육청 CSV 내보내기(시험 중)');
-  w35Card.append(el('p', '엑셀에서 열 수 있는 CSV 파일로 내보냅니다.', { className: 'muted' }));
-
-  const csvPrevDiv = el('div');
-  w35Card.append(csvPrevDiv);
-  w35Card.append(button('CSV 미리보기 및 전체 다운로드', async () => {
-    try {
-      const prev = await api('education-office-csv-preview?class_id=' + encodeURIComponent(currentClassId));
-      csvPrevDiv.replaceChildren();
-      const pBox = el('div', null, { className: 'card' });
-      pBox.append(el('p', '전체 학생 행: ' + prev.total_rows + '건 · 중복 행: ' + prev.duplicate_rows + '건'));
-      pBox.append(el('p', prev.notice, { className: 'muted' }));
-
-      pBox.append(button('전체 학생 CSV 다운로드 (UTF-8 BOM)', () => {
-        window.location.href = '/api/essay/education-office-csv-download?class_id=' + encodeURIComponent(currentClassId);
-      }));
-      csvPrevDiv.append(pBox);
-    } catch (err) {
-      showError(err);
-    }
-  }, true));
 
   parent.append(wrap);
 }

@@ -993,27 +993,19 @@ class FirebaseStage4Tests(unittest.TestCase):
         c1 = self.create_class(t1, "CSV 학급")
         s1 = self.create_student(t1, c1["id"], "=MALICIOUS()", number="+10")
 
-        # 1. Preview education office CSV
-        status, prev, _ = self.call(f"/api/essay/education-office-csv-preview?class_id={c1['id']}", cookie=t1["cookie"])
-        self.assertEqual(status, 200, prev)
-        self.assertEqual(prev["adapter_status"], "unsupported_prototype")
+        # The education-office CSV export was removed (2026-12-08); its addresses are gone.
+        for removed in ("education-office-csv-preview", "education-office-csv-download"):
+            status, _, _ = self.call(f"/api/essay/{removed}?class_id={c1['id']}", cookie=t1["cookie"])
+            self.assertEqual(status, 404, removed)
 
-        # 2. Download education office CSV
-        status, body, _ = self.call(f"/api/essay/education-office-csv-download?class_id={c1['id']}", cookie=t1["cookie"])
-        self.assertEqual(status, 200)
-        self.assertTrue(body.startswith(b'\xef\xbb\xbf'), "CSV must start with UTF-8-SIG BOM")
-        text = body.decode("utf-8-sig")
-        # Formula injection characters must be escaped with single quote
-        self.assertIn("'=MALICIOUS()", text)
-        self.assertIn("'+10", text)
-
-        # 3. Standard assessment export CSV
+        # Standard assessment export CSV
         status, exp_body, _ = self.call(f"/api/essay/export?class_id={c1['id']}", cookie=t1["cookie"])
         self.assertEqual(status, 200)
         self.assertTrue(exp_body.startswith(b'\xef\xbb\xbf'))
         exp_text = exp_body.decode("utf-8-sig")
         self.assertIn("과제명", exp_text)
         self.assertIn("'+10", exp_text)
+        self.assertIn("'=MALICIOUS()", exp_text)
 
     def test_retention_policy_dual_approval_and_deletion(self):
         t1 = self.register_teacher("ret-t1")

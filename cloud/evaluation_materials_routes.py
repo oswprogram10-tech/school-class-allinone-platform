@@ -19,8 +19,6 @@ def dispatch_evaluation_materials_route(self, path, *, settings, identity_provid
         "/api/essay/observations",
         "/api/essay/portfolio",
         "/api/essay/school-record-draft",
-        "/api/essay/education-office-csv-preview",
-        "/api/essay/education-office-csv-download",
         "/api/essay/export",
         "/api/essay/retention-policy",
         "/api/essay/retention-delete-preview",
@@ -96,11 +94,6 @@ def dispatch_evaluation_materials_route(self, path, *, settings, identity_provid
                 )
                 self.reply(200, data["content"], mime, headers=headers)
                 return True
-            elif path == "/api/essay/education-office-csv-download":
-                csv_str = svc.export_education_office_csv(actor, query.get("class_id", [""])[0])
-                headers = (("Content-Disposition", 'attachment; filename="education-office-prototype.csv"'),)
-                self.reply(200, csv_str.encode("utf-8-sig"), "text/csv; charset=utf-8", headers=headers)
-                return True
             elif path == "/api/essay/export":
                 csv_str = svc.export_csv(actor, query.get("class_id", [""])[0])
                 headers = (("Content-Disposition", 'attachment; filename="essay-assessments.csv"'),)
@@ -132,8 +125,6 @@ def dispatch_evaluation_materials_route(self, path, *, settings, identity_provid
                 result = svc.generate_growth_portfolio(actor, query.get("class_id", [""])[0], query.get("student_id", [None])[0] or actor.get("id"))
             elif path == "/api/essay/school-record-draft":
                 result = svc.generate_school_record_draft(actor, query.get("class_id", [""])[0], query.get("student_id", [""])[0], query.get("subject", ["과학"])[0])
-            elif path == "/api/essay/education-office-csv-preview":
-                result = svc.preview_education_office_csv(actor, query.get("class_id", [""])[0])
             elif path == "/api/essay/retention-policy":
                 result = svc.get_retention_policy(actor, query.get("class_id", [""])[0])
             elif path == "/api/essay/retention-delete-preview":

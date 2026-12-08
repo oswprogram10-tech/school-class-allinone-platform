@@ -38,6 +38,11 @@ code), from the repository root, with one line:
     python -B -c "import sys; sys.path[:0] = ['.', 'tests']; from golden_essay_api_local import record; record()"
 
 ``record()`` is never called while the tests run; the tests only replay.
+
+2026-12-08: the education-office CSV export was deleted, so its two addresses
+(rows) and its download error case were removed from the fixture by hand; nothing
+else was re-recorded. tests/test_essay_api_local_golden.py checks that both
+addresses now answer exactly like an unknown action.
 """
 import hashlib
 import json
@@ -74,7 +79,7 @@ READS = [
     "transcripts", "support-profile", "voice-feedback", "peer-review-task", "peer-reviews-teacher",
     "peer-reviews-received", "media-integrity", "ocr-available", "evidence-search",
     "ai-cost-observability", "ai-providers", "ai-provider-test", "portfolio", "school-record-draft",
-    "education-office-csv-preview", "retention-policy", "retention-delete-preview", "general-tasks",
+    "retention-policy", "retention-delete-preview", "general-tasks",
     "general-task-records", "announcements", "announcement-reads", "toolkit-state", "growth-timeline",
     "ai-authoring-jobs", "ai-authoring-job",
 ]
@@ -106,7 +111,7 @@ WRITES = [
 # Actions the function handles outside the route tables.
 SPECIAL = [
     "restore-backup", "public-anonymous-compare", "register", "login", "lesson-login", "recover",
-    "logout", "migration-export", "education-office-csv-download", "media-download", "attachment",
+    "logout", "migration-export", "media-download", "attachment",
     "export", "direct-migration-status", "direct-migration-",
 ]
 # Unknown, prefix-only, trailing slash, case, extra segment and other-prefix variants.
@@ -239,7 +244,7 @@ class FakeService:
         if name in ("get_answer_media", "attachment"):
             mime, filename = spec or ("image/png", "합성 사진 1.png")
             return {"mime": mime, "content": b"\x89PNG-synthetic", "name": filename}
-        if name in ("export_education_office_csv", "export_csv"):
+        if name == "export_csv":
             return "번호,이름\n1,합성\n"
         if name == "ai_preview":
             return {"m": name, "_envelope": {"hidden": 1}}
@@ -481,8 +486,7 @@ def CASES():
     add("media_download_empty_query", path=E + "media-download", query="id=m1")
     add("attachment_empty_query", path=E + "attachment", query="id=a1")
     for action, method_name in (("media-download", "get_answer_media"), ("attachment", "attachment"),
-                                ("export", "export_csv"),
-                                ("education-office-csv-download", "export_education_office_csv")):
+                                ("export", "export_csv")):
         add(f"download_error_{action}", path=E + action, raises={method_name: "key"})
     # Route-table values that depend on the request.
     add("ai_authoring_jobs_bad_limit", path=E + "ai-authoring-jobs", query="limit=abc")
