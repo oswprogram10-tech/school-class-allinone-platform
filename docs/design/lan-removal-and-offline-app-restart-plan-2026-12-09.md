@@ -13,13 +13,13 @@
 | | LANRM-2b | 온라인 화면 브라우저 실행기를 LAN 서버 대신 온라인 구성으로 | L |
 | | LANRM-3 | 교실 PC판 코드·시험·도구·CI 단계 지우기 | M |
 | | LANRM-4 | Hosting의 옛 LAN 화면·`게임_서버/` 지우기(온라인 결과가 바뀌는 유일한 카드) | M |
-| | LANRM-PR | 검수·PR·GitHub CI·병합 | — |
-| | LANRM-R | GitHub 릴리스 v2.0·v3.1, 태그 v4.1 지우기(병합 뒤, 직전에 한 번 더 확인) | — |
-| | LANRM-5 | 원본 폴더 영문화(D3B-8), 별도 PR | L |
+| | LANRM-3b | 온라인 게임 서비스의 옛 설치형 호환 검사·승인 인증서 지우기(사용자 답 Q14, API·Hosting 바뀜) | M |
+| | LANRM-R | GitHub 릴리스 v2.0·v3.1, 태그 v4.1(원격·로컬) 지우기(LANRM-3 병합 뒤, 직전에 한 번 더 확인) | — |
+| | LANRM-5 | 원본 폴더 영문화(D3B-8), 삭제 묶음에 포함(사용자 답 Q4) | L |
 | | LANRM-6 | 안내 문서 정리 | S |
 | 설치판 재개 | OFF-0~6 | 아래 5절 | — |
 
-순서: LANRM-1 → 2a → 2b → 3 → 4 → PR·병합 → R → 5 → 6. 설치판 카드는 교실 PC판 삭제와 저장소가 달라 겹치지 않지만, PC가 약하므로 **한 번에 한 묶음씩** 한다.
+카드마다 PR 하나. 차례는 7-2(OpenCode로 동시에 3개 이상).
 
 ## 1. 정한 것
 
@@ -114,12 +114,13 @@
 
 ## 3. 삭제 카드
 
-공통 규칙(모든 LANRM 카드):
-- 작업 폴더 하나(`D:\ThinkGrow-Work\thinkgrow-school-apply-LANRM`, 지금은 문서만 받은 상태 → 카드 시작 때 `git sparse-checkout disable`), 브랜치 `task/LANRM`(이 계획 브랜치에서 갈라짐). 구현은 소넷 card-implementer, 기획·검수는 Opus, 한 번에 카드 하나.
-- 커밋 이메일 `252700324+oswprogram10-tech@users.noreply.github.com`(이 저장소는 로컬 설정에 이미 있음), 끝에 Co-Authored-By 줄.
-- 카드마다 확인: `python -B scripts/firebase_prepare.py`가 성공하고, 고친·지운 것과 관계된 시험만 돌린다(전체 CI는 이 PC에서 돌리지 않음). 마지막에 PR을 열어 GitHub CI 두 개(`Classroom and essay regression`, `Firebase foundation`)가 통과해야 병합.
+공통 규칙(모든 LANRM 카드, 7절 사용자 답 반영):
+- **구현은 OpenCode 세션 여러 개, 조율·검수는 Opus**(사용자 답 Q1). Opus가 카드마다 작업 폴더·브랜치·프롬프트를 만들고 터미널에서 `opencode run`으로 띄운 뒤, 끝나면 `/review-task`로 검수한다. **동시에 3개 이상**(사용자 답). 파일이 겹치는 카드는 같은 차례에 띄우지 않는다(7-2 차례표).
+- **카드마다 브랜치·PR 하나**(사용자 답 Q2): 브랜치 `task/LANRM-<번호>`, 앞 카드가 `main`에 병합된 뒤 그 `main`에서 갈라짐. 작업 폴더는 카드마다 `D:\ThinkGrow-Work\thinkgrow-school-apply-LANRM<번호>`(지금의 `-LANRM` 폴더는 이 계획 문서용).
+- 커밋 이메일 `252700324+oswprogram10-tech@users.noreply.github.com`(이 저장소는 로컬 설정에 이미 있음), 끝에 Co-Authored-By 줄. OpenCode 프롬프트에도 적는다.
+- 카드마다 확인: `python -B scripts/firebase_prepare.py`가 성공하고, 고친·지운 것과 관계된 시험만 돌린다(전체 CI는 이 PC에서 돌리지 않음). PR의 GitHub CI 두 개(`Classroom and essay regression`, `Firebase foundation`)가 통과해야 병합. 푸시는 사용자가 말할 때.
 - **Hosting 결과 비교**: LANRM-1~3(2a·2b 포함)은 `dist/firebase/hosting`의 파일 목록과 내용 해시가 카드 전과 **같아야** 한다(온라인에 아무 변화 없음). LANRM-4만 정해진 파일이 빠진다.
-- 건드리지 말 것: `cloud/` 서버 동작, 배포, 푸시(사용자가 말할 때만), `.env`·키·DB·학생/교사 기록 파일, `D:\ThinkGrow-Work\thinkgrow-platform-integration`.
+- 건드리지 말 것: `cloud/` 서버 동작(LANRM-3b 제외), 배포, 푸시(사용자가 말할 때만), `.env`·키·DB·학생/교사 기록 파일, `D:\ThinkGrow-Work\thinkgrow-platform-integration`.
 
 ### LANRM-1 온라인 빌드를 `서버/`·LAN 원본에서 떼기 (S) — 첫 카드
 
@@ -162,16 +163,21 @@
 - **완료 조건**: Hosting 결과에서 빠진 파일 목록이 이 카드의 목록과 **정확히** 같다(그 밖의 차이 0). 나머지는 LANRM-1과 같은 비교. `run_firebase_preview.js` 한 번 통과.
 - **배포 때 주의**: 이 카드가 배포되면 위 주소가 실제 사이트에서 사라진다. 배포 전 "실제 사이트 파일 목록 비교"에서 이 파일들이 "실제에만 있음"으로 나오는 것은 정상이다.
 
-### LANRM-PR 검수·PR·병합
+### LANRM-3b 온라인 게임 서비스의 옛 설치형 호환 검사·승인 인증서 지우기 (M, 사용자 답 Q14)
 
-- LANRM-1~4를 `task/LANRM` 한 브랜치에서 카드마다 검수한 뒤, 사용자가 말하면 푸시·PR. GitHub CI 두 개 통과 뒤 병합(기존 위임 규칙). 배포는 사용자가 말할 때만(Hosting 바뀜: LANRM-4).
+- **목표**: 옛 설치형(LAN) 게임 설치기와 맞추려고 온라인이 하던 일을 없앤다. 새 설치판은 정적 게임을 `cloud/offline_roles.py`가 따로 서명해 주므로 이것이 필요 없다.
+- **지울 것**: `cloud/local_compat.py`, `cloud/market_certificate.py`, 시험 `test_local_compat_parity.py`·`test_market_certificate.py`, `scripts/firebase_deploy.py` `SOURCE_FILES`와 `.dockerignore` 46·47줄의 두 파일.
+- **고칠 것**: `cloud/game_service.py` 44·45줄, `game_service_shares.py`(20·53·390줄), `game_service_submissions.py`(20·21·159·179·231·355·544·596·643줄 — 승인 인증서 발급 `approval_certificate` 포함), `marketplace_search.py` 64줄, 화면 `cloud/site/marketplace.js`·`cloud-games.js`의 호환 표시, 시험 `test_firebase_game_submissions.py`·`test_game_service_split.py`·`test_marketplace.py`의 해당 기대값. **이미 저장된 문서의 `local_compat`·`approval_certificate` 필드는 지우지 않고 읽을 때 무시**한다(데이터 변경 없음).
+- **사용자에게 따로 물을 것(카드 끝에)**: 운영 환경변수 `THINKGROW_MARKET_CERT_SEED`·`THINKGROW_MARKET_CERT_KEY_ID`와 그 비밀값을 Cloud Run·Secret Manager에서 빼는 일은 운영 변경이라 이 카드에서 하지 않는다.
+- **완료 조건**: `git grep -n -E "local_compat|market_certificate|approval_certificate"`가 `docs/`·옛 기록 밖에서 0건(필드 무시 코드의 주석 제외). 게임 제출·나눔·마켓 검색 시험 통과, `python -B -m unittest tests.test_prepare_online_release`(이미지 파일 목록 검사) 통과. Hosting 결과는 `marketplace.js`·`cloud-games.js`만 바뀜.
+- **배포 때 주의**: API와 Hosting이 함께 바뀐다(API 먼저, 그다음 Hosting).
 
 ### LANRM-R GitHub 릴리스·태그 지우기 (PR 병합 뒤)
 
 - 순서: (1) PR 병합으로 `publish_release` 작업이 없어진 것을 확인 → (2) GitHub 화면에서 릴리스 v2.0·v3.1의 이름·첨부 파일 이름·크기, 태그 v4.1을 읽어 **사용자에게 한 번 더 말하고 "되돌릴 수 없음"을 확인받음** → (3) 릴리스 2개 삭제(내장 브라우저, GitHub 로그인 상태; 이 PC에는 `gh`가 없음) → (4) 원격 태그 3개 삭제 `git push origin :refs/tags/v2.0 :refs/tags/v3.1 :refs/tags/v4.1` → (5) 로컬 태그 삭제(Q12).
 - 릴리스를 지워도 태그는 남으므로 (4)를 따로 한다. 태그를 지워도 커밋은 `main` 기록에 남는다.
 
-### LANRM-5 원본 폴더 영문화 (D3B-8, L) — 삭제 PR 병합 뒤 별도 브랜치
+### LANRM-5 원본 폴더 영문화 (D3B-8, L) — 삭제 묶음에 포함, LANRM-4 병합 뒤
 
 - `git mv 교사용_프로그램 teacher`, `git mv 학생용_프로그램 student`, 참조 고치기, `firebase_prepare.py`의 `ROLE_EXPORT`·`ascii_role_paths` 바꿔 쓰기와 `check_no_old_role_names` 정리, 원본 js 주석의 옛 경로. D3B-4의 옛 서비스 워커 정리 코드와 Hosting의 옛 한글 경로 넘기기는 **남긴다**(D3B-6 301 전환 때 함께 정리).
 - LAN판이 없어진 뒤라 D3B 계획의 "971곳" 중 LAN 몫이 빠져 줄어든다. 시작 전에 다시 센다.
@@ -223,7 +229,7 @@
 | OFF-2 | 첨부·미디어 수업 준비(남은 일 2) | L | OFF-0 |
 | OFF-3 | 교실 수신 2차 relay — 교실 PC판의 자리를 이어받는 카드(남은 일 3). 서버 쪽 `POST /api/offline/v1/submissions/relay`, 교사 앱 교실 키, 학생 앱 교실 연결 | L(3~4장으로 나눔) | Q7 답 |
 | OFF-4 | 설치판 화면을 역할별 온라인 디자인에 맞추기 | M~L | Q9 답 |
-| OFF-5 | 게임: 서버형 게임을 설치판에서 다루는 방식 | M | Q8 답 |
+| OFF-5 | 서버형 게임을 **교사 PC의 격리 컨테이너**에서 직접 돌리기(사용자 답 Q8). 먼저 조사 카드: Windows 교사 PC에서 쓸 격리 방식(Docker Desktop·WSL2·Podman 등) 비교, 설치 부담·관리자 권한·라이선스, 게임 서버 꾸러미(`thinkgrow-games`의 서버형 제품 형식)를 그대로 쓸 수 있는지, 학생 앱이 교실망으로 붙는 방법(OFF-3 교실 수신과 같은 인증서 고정). 그다음 구현 카드 여러 장 | L(조사 M + 구현 L) | OFF-3 |
 | OFF-6 | 정식 서명·업데이트·배포 | L | 서명 계정·인증서(사용자) |
 
 추천 순서: **OFF-1 → OFF-0 → OFF-3 → OFF-2 → OFF-4 → OFF-5 → OFF-6.** OFF-1은 작고, 옛 주소를 언젠가 끊을 때 앱이 멈추는 위험을 먼저 없앤다.
@@ -246,3 +252,40 @@
 | Q12 | 로컬 태그(`v2.0`·`v3.1`·`v4.1`)도 지울까? | 예, 원격과 함께 |
 | Q13 | `게임_서버/`(옛 게임 원본·`game_gateway.js`)도 통째로 지울까? 게임 원본은 `thinkgrow-games` 저장소에 있고, 온라인은 `/game-gateway.js`를 올리지만 부르는 곳이 없다 | 지움(LANRM-4) |
 | Q14 | `cloud/local_compat.py`·`market_certificate.py`(옛 설치형 LAN 게임 설치기와 맞추던 검사, 지금도 온라인 게임 서비스가 씀)는? | 이번엔 그대로 두고 대조 시험의 LAN 절반만 지움. 새 설치판의 게임 규칙을 정할 때(OFF-5) 다시 봄 |
+
+## 7. 사용자 답 (2026-12-09)
+
+### 7-1. 답
+
+| # | 답 | 계획에 반영한 곳 |
+|---|---|---|
+| Q1 | 이 계획으로 진행하되 **OpenCode 세션 여러 개를 띄우고 Opus가 조율**. 동시에 **3개 이상**, Opus가 터미널에서 직접 띄움 | 3절 공통 규칙, 7-2 |
+| Q2 | **카드마다 PR** | 3절 공통 규칙 |
+| Q3 | 첫 화면 둘만 넘기기(`/teacher/index.html`·`/student/index.html` → 각 `essay.html`), 나머지 404 | LANRM-4 |
+| Q4 | 폴더 영문화(D3B-8)를 **삭제 묶음에 같이** | LANRM-5(LANRM-4 뒤 바로) |
+| Q5 | 교실 PC판 자료 옮겨 오기 기능 지움 | LANRM-3(서버 쪽), LANRM-4(학생 화면) |
+| Q6 | `version.json` 파일은 남기고 값만 정리 | LANRM-3 |
+| Q7 | 설치판 교실 안 연결(교실 수신) 계속 목표 | OFF-3 |
+| Q8 | 서버형 게임은 **교사 PC에서 격리된 컨테이너를 만들어 그 안에서 서버를 직접 돌림** | OFF-5 |
+| Q9 | 설치판을 온라인 역할별 디자인에 맞춤, 기능 먼저 | OFF-4(OFF-3 뒤) |
+| Q10 | 설치판 첫 카드 OFF-1(주소 `thinkgrow.kr`로) | 5절 |
+| Q11 | 릴리스 ZIP 받아 두지 않음 | LANRM-R |
+| Q12 | 로컬 태그도 함께 지움 | LANRM-R |
+| Q13 | `게임_서버/` 통째로 지움 | LANRM-4 |
+| Q14 | `cloud/local_compat.py`·`market_certificate.py`도 **지금 같이 지움** | LANRM-3b(새 카드) |
+
+### 7-2. OpenCode 동시 실행 차례표
+
+파일이 겹치지 않는 카드끼리만 같은 차례에 띄운다. 앞 차례 카드가 `main`에 병합돼야 다음 차례 카드의 브랜치를 만든다.
+
+| 차례 | 동시에 띄울 카드 | 먼저 필요한 것 | 겹침 확인 |
+|---|---|---|---|
+| 1 | LANRM-1, LANRM-2a, LANRM-2b, OFF-1(설치판 저장소) | 없음 | 1은 `firebase_prepare.py`·묶음 목록·에세이 시험, 2a는 게임 서명 도우미·게임 시험·`ws`, 2b는 `run_*_browser.js` 4개, OFF-1은 다른 저장소 |
+| 2 | LANRM-3, LANRM-3b, OFF-0 | 차례 1 병합 | 3은 `서버/`·LAN 시험·CI·도구, 3b는 `cloud/game_service*`·마켓 화면·호환 시험 2개(3에서 지우지 않음), OFF-0은 설치판 저장소 |
+| 3 | LANRM-4, (LANRM-R은 LANRM-3 병합 뒤 Opus가 직접, 사용자 확인 후) | 차례 2 병합 | — |
+| 4 | LANRM-5 | LANRM-4 병합 | 폴더 이름 전체를 바꾸므로 혼자 |
+| 5 | LANRM-6, OFF-3(조사·설계부터) | LANRM-5 병합 | — |
+
+- 무거운 일(브라우저 실행기, `cargo` 빌드, `firebase_prepare.py`)이 여러 세션에서 겹치면 PC가 멈출 수 있다. Opus는 세션마다 무거운 시험을 언제 돌리는지 보고 받고, 멈춤이 보이면 동시 개수를 줄이자고 사용자에게 말한다.
+- 이 PC에 `opencode v2.2.5`가 있다(`C:\Users\oswtv\AppData\Roaming\npm\opencode`). 공급자·모델은 사용자가 로그인한 계정을 따른다.
+- 각 세션 프롬프트에 넣을 것: 카드 전문, 작업 폴더·브랜치, 커밋 이메일, 건드리지 말 것, 돌릴 시험, "푸시·배포 금지", 끝나면 작업 폴더에 `REPORT.md`.
