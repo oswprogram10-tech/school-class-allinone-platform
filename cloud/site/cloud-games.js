@@ -536,7 +536,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function renderPublish(){
   sharePublish.replaceChildren();
   const owned=(status.games||[]).filter(g=>!g.is_builtin&&g.module_status==='installed'&&g.runtime_type==='static');
-  if(!owned.length){sharePublish.append(node('p','현재 계정에 수업에 추가한 게임 중 공유할 수 있는 게임이 없습니다. 승인된 카탈로그에서 정적 게임을 먼저 수업에 추가해 주세요.'));return;}
+  if(!owned.length){sharePublish.append(node('p','수업에 추가한 게임 중 공유할 수 있는 게임이 없습니다. 승인된 카탈로그에서 정적 게임을 먼저 수업에 추가해 주세요.'));return;}
   const shareSelect=node('select');shareSelect.id='shareGameSelect';shareSelect.setAttribute('aria-label','공유할 게임');
   shareSelect.append(new Option('공유할 게임 선택',''));
   for(const game of owned){const op=node('option',(game.title||game.id)+' · 버전 '+(game.version||'정보 없음'));op.value=game.id;shareSelect.append(op);}
