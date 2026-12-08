@@ -149,6 +149,12 @@
 - **건드리지 말 것**: `교사용_프로그램/`·`학생용_프로그램/`·`cloud/site/` 원본 파일, LAN(`서버/` 등), 옛 핫픽스 도구와 그 시험, 게임 사이트 설정, `wiki/`.
 - **완료 조건**: `python -B scripts/firebase_prepare.py`(기본 출력 `dist/firebase`)가 성공하고 `dist/firebase/hosting`에 `teacher/essay.html`·`student/essay.html`·`teacher/essay-app.js`·`student/essay-app.js`·`student/sw.js`가 있고 한글 폴더가 없다. 통과: `test_domain_switch`, `test_firebase_foundation`, `test_build_patch_anchors`, `test_prepare_online_release`, `test_firebase_build_source`. 마지막에 혼자 `node tests/run_firebase_preview.js` 한 번.
 - **구현 결정**: 바꿔 쓰기는 문자열 바꾸기(정규식 아님). 원본 쪽 `must_replace` 고정 문구들은 바꿔 쓰기보다 **먼저** 돌므로 그대로 맞는다. `.svg`·이미지·글꼴은 바꾸지 않는다(검사는 함). 검사가 vendor 파일에서 걸리면 그 파일만 예외로 두지 말고 멈추고 보고한다.
+- **이름 붙은 묶음 문법(D3B-1 결과 반영, 2026-12-09 Opus)**:
+  - `firebase.production.json`: 문서 형식 그대로 `(?P<rest>.+)`(운영 RE2).
+  - `cloud/firebase.json`: `(?<rest>.+)`. 로컬 에뮬레이터(`scripts/firebase_local.py`, re2 없이 자바스크립트 정규식)가 `(?P<`에서 죽기 때문. 두 파일의 옛 주소 규칙은 이 차이 하나만 다르다.
+  - `cloud/api_server.py` `preview_redirects()`는 `cloud/firebase.json`을 읽으므로, 컴파일 전에 `(?<이름>`을 `(?P<이름>`으로 바꾼다(파이썬 `re`는 `(?<` 를 뒤쪽 확인으로 읽는다). 뒤쪽 확인 `(?<=`·`(?<!`은 건드리지 않게 `re.sub(r"\(\?<(?=[A-Za-z_])", "(?P<", …)`.
+  - 시험(`test_domain_switch`): 두 파일의 옛 주소 규칙이 `(?<` → `(?P<` 바꾼 뒤 같다; 운영 파일은 `(?P<`만, 로컬 파일은 `(?P<`가 없다; 도착 주소의 `:rest`는 규칙에 같은 이름 묶음이 있다.
+  - 이 카드에서 에뮬레이터를 띄우지 않는다(무거움). 미리보기 확인은 `serve_preview`와 `run_firebase_preview.js`로.
 
 ### D3B-3 서버가 만드는 링크 (크기 S)
 
@@ -238,6 +244,7 @@
 
 **배포**
 1. 앱 Hosting 배포(게임 사이트는 바뀐 것 없음): 새 경로 + 옛 주소 넘기기(302).
+   - 기록: 운영에서 `(?P<rest>` 규칙이 받아들여지는지(배포 명령이 거절하지 않는지), 한글·퍼센트 중 어느 대안이 맞는지(안 맞는 쪽은 D3B-6 때 뺀다). 결과: ____
 2. 바로 확인: `/teacher`·`/student`가 `/teacher/essay.html`·`/student/essay.html`, 옛 주소 3개(D3B-5)와 `https://schoolclassscorecheck.web.app/교사용_프로그램/essay.html`(옛 출처 → thinkgrow.kr → 새 경로).
 3. Cloud Run(`firebase_deploy.py` 기존 절차, 점검 상태 → 확인 → 활성화): 서버 링크(D3B-3).
 4. 확인: `node tests/run_post_deploy_check.js`, `node tests/run_firebase_live.js`, 손으로 교사·학생 로그인과 저장 한 번씩, 학생 로그인 QR·수업 입장 카드 QR 새로 만들어 열기, 연동 앱 오류 화면의 로그인 링크, 학생 화면을 한 번 연 뒤 개발자 도구에서 옛 범위 서비스 워커가 없어졌는지.
@@ -253,9 +260,48 @@
 3. 교실 PC판(LAN, `서버/start_server.py`) 재작성 계획 문서가 없다. 그리고 `thinkgrow-offline-app`은 이 두 폴더를 쓰지 않는다. LAN판을 다시 만들 때(또는 없앨 때) 폴더 실제 이름 바꾸기(D3B-8)를 그 계획에 넣을까?
 4. 배포 시점(D-6처럼 말할 때 한 번에).
 
+## D3B-2 결과
+
+2026-12-09. 바꾼 파일: `scripts/firebase_prepare.py`(ROLE_EXPORT, `ascii_role_paths`, `check_no_old_role_names`), `firebase.production.json`·`cloud/firebase.json`(짧은 입구 도착을 영문으로, 짧은 입구 5개 뒤에 옛 주소 규칙 4개; 운영은 `(?P<rest>.+)`, 로컬은 `(?<rest>.+)`), `cloud/api_server.py`(`preview_redirects`가 `(?<이름>`을 `(?P<이름>`으로 바꿔 컴파일, `serve_preview`가 `:이름`을 묶음 값으로 채움), 시험 `test_domain_switch`·`test_firebase_foundation`·`test_build_patch_anchors`·`test_prepare_online_release`·`run_firebase_preview.js`·`run_edge_offline_service_worker.js`.
+
+- 바꿔 쓰기는 `.html .js .mjs .css`, `wiki/`·`vendor` 제외, 한글·퍼센트(대/소문자) 4종 → 영문. 그 뒤 모든 결과의 이름·내용에 옛 이름이 남으면 `ValueError`.
+- 시험: `test_domain_switch`·`test_firebase_foundation`·`test_build_patch_anchors`·`test_prepare_online_release`·`test_firebase_build_source` 47개 통과. `node tests/run_firebase_preview.js` 1회 통과(옛 한글 주소 → `/teacher/essay.html?view=vote` 넘기기 확인 추가; 이 작업 폴더에는 playwright가 없어 `NODE_PATH`를 주 저장소 `node_modules`로 지정).
+- 카드에 없던 결정: 원본 `교사용_프로그램/교사용_프로그램.html`·`학생용_프로그램/학생용_프로그램.html`(LAN용 `index.html`로 가는 423바이트 이동 쪽지)은 파일 이름에 옛 이름이 들어 있어 검사에 걸렸다. Hosting 결과에서 이 둘을 뺐다(옛 주소로 열면 404). 또 빌더가 옛 산출물 삭제 뒤 빈 폴더(옛 한글 폴더)도 지우게 했다.
+- 남긴 것: Firebase 에뮬레이터는 띄우지 않았다(카드 지시). 운영 Hosting에서 `(?P<rest>` 수락과 한글·퍼센트 중 맞는 쪽은 D3B-5 배포 확인. 원본 한글 주소는 그대로(빌드가 바꿈).
+
+## D3B-3 결과
+
+2026-12-09. `cloud/notifications.py`(푸시 알림 `url` 교사·학생), `cloud/oidc_provider.py`(`_TEACHER_LOGIN`·`_STUDENT_LOGIN`), `cloud/api_server.py`(`student_direct_url` → `/student/`), `cloud/inquiry_service.py`(`launch_url` → `/student/game-entry.html?…`), `cloud/server_game_gateway.js`(학생 돌아가기 → `/student/essay.html`)의 옛 폴더 이름을 영문으로 바꿨다(다섯 파일 모두 옛 이름 0곳, 보호자 `/guardian.html`은 그대로). 시험은 `tests/test_oidc_flow.py` 150줄, `tests/test_server_game_gateway.js` 51·103줄만 새 주소로 바꿨다(다른 시험은 이 다섯 파일의 결과를 옛 주소로 검사하지 않음). `test_server_game_gateway.js`는 학생 돌아가기 주소가 든 시작 화면의 SHA-256(`V3.launch`) 고정값 하나도 새로 계산해 바꿨다(바뀐 것은 주소뿐). 통과: `test_oidc_flow` 7개, `node --test tests/test_server_game_gateway.js` 34개(이 작업 폴더에 `ws`가 없어 `NODE_PATH`를 주 저장소 `cloud/node_modules`로). 배포 순서는 5장 7번(Hosting 먼저, 그다음 Cloud Run).
+
+## D3B-4 결과
+
+2026-12-09. `학생용_프로그램/essay.html` 등록 스크립트의 `load` 안에 정리 코드를 더했다(옛 범위 이름은 `'학생용' + '_프로그램'` 두 조각으로 실행 때 만듦; 자기 위치가 옛 경로면 아무것도 안 함; 모든 단계 `.catch`). `sw.js`·화면 모양·교사 화면은 그대로. 시험: `test_student_service_worker.js`에 (a)(b) 두 경우 추가(전체 12개 통과), `test_firebase_foundation.py`에 빌드 결과에 두 조각 이름이 남았는지 검사 하나. 빌드의 남은 이름 검사도 통과. 통과 숫자는 아래 보고 참조.
+
+## D3B-5 결과
+
+2026-12-09. `tests/run_post_deploy_check.js`: 교사·학생 `page`를 `/teacher/essay.html`·`/student/essay.html`로, 가입 화면 주소를 `/teacher/essay.html#signup`으로 바꾸고 옛 주소 확인 3개를 더했다(교사 `?view=vote` 질의 유지, 학생 `lesson-entry.html#token=x` → `/student/lesson-entry.html`, `/학생용_프로그램/theme.js` 최종 200·`/student/theme.js`). `tests/run_firebase_live.js` 35줄 → `/teacher/essay.html`. 두 파일 `node --check` 통과. 운영 주소에는 실행하지 않았다(배포 전). 7장 점검표는 그대로이고 1번에 운영 `(?P<rest>` 수락·대안 기록 한 줄만 더했다. 남김: `tests/run_game_execution_live.js`(308·315·680줄)의 옛 주소 판단은 보류.
+
 ## D3B-1 결과
 
-(D3B-1에서 채움)
+2026-12-09, 로컬 Hosting 에뮬레이터만(운영 Hosting 아님). firebase-tools 15.19.1(저장소 고정), 자바 21, 포트 5078, 설정 3종(한글+퍼센트 둘 다 / 한글만 / 퍼센트만)과 옛 짧은 입구 설정 1종. 요청은 브라우저처럼 퍼센트 인코딩된 주소를 그대로 보냈고, 모든 넘기기는 302였다. 에뮬레이터는 re2 모듈이 설치되지 않아 자바스크립트 정규식으로 맞춘다(운영은 RE2).
+
+| 항목 | 요청 | 결과 | 운영 확인 |
+|---|---|---|---|
+| (a) 질의 유지 | `/%EA%B5%90…/x.html?view=vote` | 302 → `/teacher/x.html?view=vote`. `&a=%ED%95%9C`처럼 인코딩된 질의도 그대로 이어짐. (`#h`는 curl이 서버로 보내지 않아 시험 불가, 브라우저가 자체로 유지) | 필요(D3B-5) |
+| (b) 폴더만 | `/%EA%B5%90…/`, `/%EA%B5%90…` | 둘 다 302 → `/teacher/essay.html` (학생도 `/student/essay.html`) | 필요(D3B-5) |
+| (c) 한글만 설정 | 퍼센트 인코딩 요청 | 넘김(정상). 에뮬레이터는 경로를 먼저 디코딩한 뒤 정규식에 맞춘다 | 필요(D3B-5) |
+| (c) 퍼센트만 설정 | 퍼센트 인코딩 요청 | 맞지 않음, 404 | 필요(D3B-5) |
+| (d) `:rest`에 `/` 포함 | `/%EA%B5%90…/sub/dir/y.js` | 302 → `/teacher/sub/dir/y.js` (한글 파일 이름도 질의 값도 그대로) | 필요(D3B-5) |
+| (e) 짧은 입구 | `/teacher`, `/teacher/`, `/student`, `/student/` | 모두 302 → `/…/essay.html` (영문 도착 주소라 정상) | 불필요 |
+| (e) 옛 입구의 이중 인코딩 | 옛 설정(도착 주소가 `/%EA%B5%90…/essay.html`)으로 `/teacher` | 15.19.1에서도 `%25EA%25B5…`로 이중 인코딩됨. 원인: superstatic `redirects.js`가 도착 주소에 `encodeURI`를 한 번 더 건다. 운영은 2026-12-09에 정상 확인됨 | 에뮬레이터와 운영이 다름. 새 규칙의 도착 주소는 영문이라 영향 없음 |
+| 기타 | 원시 한글 바이트를 퍼센트 인코딩 없이 보냄(브라우저는 안 이렇게 보냄) | 15.19.1 에뮬레이터가 `URIError`로 죽음(시험 도구 한정) | 해당 없음 |
+| 기타 | 규칙의 `(?P<rest>.+)` | 에뮬레이터가 시작 중 `Invalid group` 오류로 죽음(re2 없이 자바스크립트 정규식을 쓰기 때문). `(?<rest>.+)`로 바꾸면 동작 | 운영은 RE2의 `(?P<…>` 문서 형식이라 필요(D3B-5) |
+
+해석:
+1. 질의가 넘기기에서 **사라지지 않는다**(a). 질의 때문에 계획(옛 경로 HTML 이동 페이지)을 바꿀 필요 없음.
+2. 에뮬레이터 기준으로는 한글 대안만 맞고 퍼센트 대안은 맞지 않는다. 그러나 운영 Hosting이 디코딩 전후 어느 쪽에 맞추는지는 에뮬레이터 결과로 단정하지 못한다(이중 인코딩이 에뮬레이터와 운영에서 달랐던 것처럼). 그래서 5장 3번 규칙은 **두 대안 그대로** 둔다(302라 해가 없고, 안 맞는 쪽은 그냥 쓰이지 않음). 운영에서 어느 쪽이 맞는지 D3B-5 배포 확인에서 보고 D3B-6 때 불필요한 쪽을 뺀다.
+3. D3B-2 주의: 5장 3번의 `(?P<rest>…)`는 로컬 에뮬레이터(`firebase emulators:start`, re2 미설치)에서 시작 단계에 에뮬레이터를 죽인다. 운영 Hosting은 RE2라 `?P<`가 문서 형식이다. 따라서 규칙은 그대로 두되, D3B-2는 (1) 로컬 에뮬레이터를 이 설정으로 띄우지 않거나(미리보기는 `serve_preview` 파이썬 정규식으로 가능) (2) 에뮬레이터에서 필요하면 별도 설정을 쓴다. 운영에서 `(?P<…>` 가 받아들여지는지는 D3B-5 배포 전 확인 항목.
+4. 시험 정리: 임시 폴더 삭제, 에뮬레이터 종료, 5078·4400·4500 포트 닫힘 확인, 내가 띄운 java 프로세스 없음.
 
 ## D3B-7 결과
 

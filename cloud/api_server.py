@@ -9,7 +9,7 @@ import os
 import re
 from http.cookies import SimpleCookie
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from .config import Settings
 from .identity import IdentityError
@@ -80,7 +80,9 @@ def preview_redirects(config=Path(__file__).with_name("firebase.json")):
     owned preview answers /teacher etc. the way Hosting does."""
     hosting = json.loads(Path(config).read_text(encoding="utf-8"))["hosting"]
     site = next(entry for entry in hosting if not entry.get("site", "").startswith("games-"))
-    return tuple((re.compile(rule["regex"]), rule["destination"], int(rule.get("type", 302)))
+    # The local emulator reads JavaScript named groups (?<name>...); Python's re needs (?P<name>...).
+    return tuple((re.compile(re.sub(r"\(\?<(?=[A-Za-z_])", "(?P<", rule["regex"])),
+                  rule["destination"], int(rule.get("type", 302)))
                  for rule in site.get("redirects", ()) if "regex" in rule)
 
 
@@ -569,7 +571,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                         raise IdentityError("교사 권한이 필요합니다.", 403, "ACCESS_DENIED")
                     if settings.onboarding_required:
                         account_setup().require_access(actor)
-                    self.send_json(200, {"student_direct_url": settings.public_origin + "/학생용_프로그램/",
+                    self.send_json(200, {"student_direct_url": settings.public_origin + "/student/",
                                          "storage_measurement": "not_available_in_cloud"})
                 except Exception as error:
                     self.identity_error(error)
@@ -627,7 +629,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
 
         def serve_preview(self, path):
             for pattern, destination, status in redirects:
-                if pattern.fullmatch(path):
+                matched = pattern.fullmatch(path)
+                if matched:
+                    for group, value in matched.groupdict().items():
+                        destination = destination.replace(":" + group, quote(value or "", safe="/"))
                     query = urlsplit(self.path).query
                     self.reply(status, b"", "text/plain; charset=utf-8",
                                (("Location", destination + ("?" + query if query else "")),))

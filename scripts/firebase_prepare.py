@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:  # also run directly as `python scripts/firebase_prepare.py`
@@ -16,6 +17,22 @@ from scripts.public_origin import LEGACY_HOSTS, PUBLIC_ORIGIN  # noqa: E402  (do
 # D3B-7: the guardian / school pages keep their source names; only the Hosting path changes.
 SITE_PAGE_EXPORT = {"guardian.html": "parent/index.html", "school-admin.html": "school/index.html",
                     "school-apply.html": "school/apply/index.html"}
+# D3B-2: the two role folders keep their source names; Hosting serves them under ASCII paths.
+ROLE_EXPORT = {"교사용_프로그램": "teacher", "학생용_프로그램": "student"}
+ROLE_REWRITE_EXTENSIONS = {".html", ".js", ".mjs", ".css"}
+
+
+def _role_rewrite_pairs():
+    pairs = []
+    for old, new in ROLE_EXPORT.items():
+        encoded = quote(old, safe="_")
+        pairs += [(old.encode("utf-8"), new.encode()), (encoded.encode(), new.encode()),
+                  (re.sub(r"%[0-9A-F]{2}", lambda m: m.group(0).lower(), encoded).encode(), new.encode())]
+    return tuple(pairs)
+
+
+ROLE_REWRITE_PAIRS = _role_rewrite_pairs()
+ROLE_OLD_NAMES = tuple(old for old, _ in ROLE_REWRITE_PAIRS)
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 WIKI_EXTENSIONS = WEB_EXTENSIONS | {".pf_index", ".pf_frag", ".pf_text", ".pf_meta", ".pf_split", ".pf_fragment", ".pagefind"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
@@ -27,6 +44,23 @@ GAME_SITE_NOT_FOUND = (
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 주소 오류</title></head>\n'
     '<body><p>게임 주소가 올바르지 않습니다.</p></body>\n</html>\n').encode("utf-8")
 SECRET_PATTERN = re.compile(rb"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
+
+
+def ascii_role_paths(name, data):
+    """D3B-2: rewrite the old Korean role folder names (plain and percent-encoded) in app-site
+    text files. wiki/ and vendor files stay as they are; the leftover check catches them."""
+    parts = name.split("/")
+    if (Path(name).suffix.lower() not in ROLE_REWRITE_EXTENSIONS or parts[0] == "wiki" or "vendor" in parts):
+        return data
+    for old, new in ROLE_REWRITE_PAIRS:
+        data = data.replace(old, new)
+    return data
+
+
+def check_no_old_role_names(entries):
+    for name, data in entries.items():
+        if any(old in name.encode("utf-8") or old in data for old in ROLE_OLD_NAMES):
+            raise ValueError("Hosting 결과에 옛 역할 폴더 이름이 남았습니다: " + name)
 
 
 def web_files(directory):
@@ -313,6 +347,10 @@ def prepare(root, output, origin_kind="production"):
             # vote entry below is replaced by cloud/site/vote.html instead.
             if folder == "교사용_프로그램" and relative.parts[0] == "vote":
                 continue
+            # D3B-2: the LAN address stubs (교사용_프로그램.html etc.) only forward to the LAN
+            # index.html; their file names would keep the old role names in the Hosting result.
+            if relative.as_posix() == folder + ".html":
+                continue
             # Runner routes need the game service and will be enabled in stage 5.
             if relative.parts[0] == "edu-runner-3d":
                 continue
@@ -347,7 +385,7 @@ def prepare(root, output, origin_kind="production"):
                 data = (root / "cloud/site" / cloud_page).read_bytes()
             if path.suffix == ".html":
                 data = canonical_cloud_page(data)
-            add(folder + "/" + relative.as_posix(), data)
+            add(ROLE_EXPORT[folder] + "/" + relative.as_posix(), data)
     # The built-in games run as platform products now (T5): neither site carries game copies.
     # The game site only answers 404 for anything that is not a product content path.
     add("404.html", GAME_SITE_NOT_FOUND, game_entries)
@@ -390,7 +428,10 @@ def prepare(root, output, origin_kind="production"):
         raise ValueError("Teacher entry page is missing from the Hosting build")
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())
     for teacher, folder in ((True, "교사용_프로그램"), (False, "학생용_프로그램")):
-        add(folder + "/essay-app.js", essay_bundle(root, teacher))
+        add(ROLE_EXPORT[folder] + "/essay-app.js", essay_bundle(root, teacher))
+    for name in list(entries):
+        entries[name] = ascii_role_paths(name, entries[name])
+    check_no_old_role_names(entries)
     output.mkdir(parents=True, exist_ok=True)
     for directory, files, key in ((public, entries, "files"), (games_public, game_entries, "games_files")):
         directory.mkdir(exist_ok=True)
@@ -402,6 +443,10 @@ def prepare(root, output, origin_kind="production"):
                     raise ValueError("Invalid previous artifact path")
                 if target.is_file():
                     target.unlink()  # Only this builder's obsolete, generated files.
+                    parent = target.parent
+                    while parent != directory.resolve() and not any(parent.iterdir()):
+                        parent.rmdir()  # empty folders of removed paths (e.g. the old role folders)
+                        parent = parent.parent
         for name, data in sorted(files.items()):
             target = directory / name
             if target.is_symlink() or not target.resolve().is_relative_to(directory.resolve()):

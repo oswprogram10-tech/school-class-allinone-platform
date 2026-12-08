@@ -249,7 +249,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
           'Content-Security-Policy':"default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"+assets.csp});
         const teacher=result.role==='teacher';
         const host=hostingOrigin.replace(/\/$/,'');
-        const back=teacher?host+'/cloud-games.html'+(result.class_id?'?class_id='+encodeURIComponent(result.class_id):''):host+'/학생용_프로그램/essay.html';
+        const back=teacher?host+'/cloud-games.html'+(result.class_id?'?class_id='+encodeURIComponent(result.class_id):''):host+'/student/essay.html';
         const label=teacher?'← 게임 관제실':'← 학생 배움터';
         res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 활동</title>'+
           '<a href="'+escape(back)+'" rel="noreferrer" style="display:inline-block;margin:12px;padding:10px 14px;border-radius:10px;background:#172033;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none">'+escape(label)+'</a>'+

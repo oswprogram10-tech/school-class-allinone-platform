@@ -66,7 +66,7 @@ async function unusedPort() {
     await entry.locator('#hero-title').waitFor({state:'visible'});
     await entry.getByRole('button',{name:'로그인',exact:true}).click();
     await entry.getByRole('menuitem',{name:/^교사/}).click();
-    await entry.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html');
+    await entry.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/teacher/essay.html');
     await entry.locator('#auth').waitFor({state:'visible'});
     assert.equal(await entry.getByRole('heading',{name:'교사 로그인'}).count(),1,'The public home must lead to teacher login');
     assert.equal(await entry.locator('#login-form').isVisible(),true);
@@ -80,7 +80,7 @@ async function unusedPort() {
     await entry.close();
     const lockedTeacher=await context.newPage();
     await lockedTeacher.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
-    await lockedTeacher.goto(origin+'/교사용_프로그램/essay.html');
+    await lockedTeacher.goto(origin+'/teacher/essay.html');
     await lockedTeacher.locator('#primary-nav').waitFor({state:'attached'});
     assert.equal(await lockedTeacher.locator('#primary-nav').isVisible(),false);
     assert.equal(await lockedTeacher.locator('#cloud-game-link').count(),0);
@@ -94,28 +94,34 @@ async function unusedPort() {
     assert.equal(gameNotice,'온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.');
     assert.equal(await lockedGames.locator('#dashboard').isVisible(),false);
     const dashboardLink=lockedGames.getByRole('link',{name:'교사 로그인 화면 열기',exact:true});
-    assert.equal(await dashboardLink.getAttribute('href'),'/교사용_프로그램/essay.html');
+    assert.equal(await dashboardLink.getAttribute('href'),'/teacher/essay.html');
     await dashboardLink.click();
-    await lockedGames.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html');
+    await lockedGames.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/teacher/essay.html');
     await lockedGames.locator('#auth').waitFor({state:'visible'});
     await lockedGames.close();
+    // D3B-2: an old Korean role address (as the browser sends it) lands on the new path and keeps the query.
+    const legacy=await context.newPage();
+    await legacy.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
+    await legacy.goto(origin+'/'+encodeURIComponent('교사용_프로그램')+'/essay.html?view=vote');
+    await legacy.waitForURL(url=>new URL(url).pathname==='/teacher/essay.html'&&new URL(url).searchParams.get('view')==='vote');
+    await legacy.close();
     const directStudent=await context.newPage();
     await directStudent.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
-    await directStudent.goto(origin+'/학생용_프로그램/essay.html');
+    await directStudent.goto(origin+'/student/essay.html');
     await directStudent.locator('#auth').waitFor({state:'visible'});
     assert.equal(await directStudent.locator('#login-form').isVisible(),true);
     assert.equal(await directStudent.locator('#login-form input[name=password]').getAttribute('pattern'),'[0-9]{6}');
     assert.equal(await directStudent.locator('#login-form input[name=password]').getAttribute('maxlength'),'6');
-    await directStudent.goto(origin+'/학생용_프로그램/lesson-entry.html');
-    await directStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/학생용_프로그램/essay.html');
+    await directStudent.goto(origin+'/student/lesson-entry.html');
+    await directStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/student/essay.html');
     await directStudent.locator('#auth').waitFor({state:'visible'});
     assert.equal(await directStudent.locator('#login-form').isVisible(),true);
     await directStudent.close();
     let qrLoginPayload=null;const qrStudent=await context.newPage();
     await qrStudent.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
     await qrStudent.route('**/api/essay/lesson-login',async route=>{qrLoginPayload=route.request().postDataJSON();await route.abort();});
-    await qrStudent.goto(origin+'/학생용_프로그램/lesson-entry.html#token=synthetic-one-use-token');
-    await qrStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/학생용_프로그램/essay.html');
+    await qrStudent.goto(origin+'/student/lesson-entry.html#token=synthetic-one-use-token');
+    await qrStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/student/essay.html');
     await qrStudent.locator('#auth').waitFor({state:'visible'});
     assert.equal(new URL(qrStudent.url()).hash,'');assert.equal(qrLoginPayload,null);
     assert.equal(await qrStudent.locator('#login-form').isVisible(),true);
@@ -192,8 +198,8 @@ async function unusedPort() {
       else return route.fulfill({status:500,contentType:'application/json',body:JSON.stringify({error:'Unexpected data API before approval: '+action})});
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
-    await page.goto(origin+'/교사용_프로그램/essay.html');
-    assert.equal(decodeURIComponent(new URL(page.url()).pathname),'/교사용_프로그램/essay.html','An existing teacher session resumes in the teacher app');
+    await page.goto(origin+'/teacher/essay.html');
+    assert.equal(decodeURIComponent(new URL(page.url()).pathname),'/teacher/essay.html','An existing teacher session resumes in the teacher app');
     await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
     await openTeacherMenu(page,'수업');
     assert.equal(await page.locator('.nav-item[aria-label="생각 모으기"]').count(),1,
@@ -358,7 +364,7 @@ async function unusedPort() {
     // X5b: teachers make polls inside the teacher app (covered by test_vote_ui_x5.js); vote.html is the QR
     // participation page, so a teacher who opens it without a code is sent to the in-app vote screen.
     await page.goto(origin+'/vote.html');
-    await page.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html'&&new URL(url).searchParams.get('view')==='vote');
+    await page.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/teacher/essay.html'&&new URL(url).searchParams.get('view')==='vote');
     const voteLink=origin+'/vote.html#'+new URLSearchParams({class_id:'mock-class',code:samplePoll.join_code}).toString();
     const guest=await context.newPage();let submittedVote=null;
     await guest.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));

@@ -305,14 +305,14 @@ async function joinContentRoom(session, origin, gameId, classId, roomCode) {
 // session and without exposing a teacher route.
 async function verifyStudentHub(session, label) {
   await session.waitFor("document.readyState==='complete'"
-    + " && decodeURIComponent(location.pathname)==='/학생용_프로그램/essay.html'", label + ' student hub route', 30000);
+    + " && location.pathname==='/student/essay.html'", label + ' student hub route', 30000);
   await session.waitFor("(()=>{const workspace=document.getElementById('workspace'),auth=document.getElementById('auth');"
     + "return document.body.dataset.role==='student' && !!workspace && (!workspace.hidden || (!!auth && auth.hidden));})()",
   label + ' student workspace', 30000);
   const role = await session.evaluate("fetch('/api/essay/session',{cache:'no-store'}).then(r=>r.json()).then(v=>v.role)");
   if (role !== 'student') fail(label + ' session role after return: ' + role);
   const teacherLinks = await session.evaluate("[...document.querySelectorAll('a')]"
-    + ".filter(a=>/교사용_프로그램|cloud-games/.test(a.getAttribute('href')||'')).length");
+    + ".filter(a=>/^[/]teacher[/]|교사용_프로그램|cloud-games/.test(a.getAttribute('href')||'')).length");
   if (teacherLinks) fail(label + ' exposes ' + teacherLinks + ' teacher path(s)');
   const navRole = await session.evaluate("document.getElementById('primary-nav')?.dataset.role || ''");
   if (navRole && navRole !== 'student') fail(label + ' nav role ' + navRole);
@@ -677,7 +677,7 @@ async function playContentMode(session, ctx, mode) {
   record('content ' + mode.id + ': student reload shows the finish card and a post-stop answer is rejected');
 
   const contentExitHref = await session.evaluate("document.querySelector('header nav a')?.getAttribute('href')");
-  if (contentExitHref !== '/학생용_프로그램/essay.html') fail(mode.id + ': content exit href was ' + contentExitHref);
+  if (contentExitHref !== '/student/essay.html') fail(mode.id + ': content exit href was ' + contentExitHref);
   await session.evaluate("document.querySelector('header nav a').click()");
   await verifyStudentHub(session, 'content ' + mode.id);
   record('content ' + mode.id + ': student clicks the content exit and reaches the student hub without a teacher path');

@@ -32,7 +32,7 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:path.join(output,'firebase-live-phone.png')});
   await page.setViewportSize({width:1280,height:800});
-  await page.goto(origin+'/교사용_프로그램/essay.html');
+  await page.goto(origin+'/teacher/essay.html');
   await page.getByRole('heading',{name:'교사 로그인',exact:true}).waitFor();
   await page.locator('#login-form button:not([disabled])').waitFor();
   assert.equal(await page.getByRole('link',{name:'학생 입장'}).count(),0);

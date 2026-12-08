@@ -119,8 +119,8 @@ def _claims_for(profile, app):
     return claims
 
 
-_TEACHER_LOGIN = "/교사용_프로그램/essay.html"
-_STUDENT_LOGIN = "/학생용_프로그램/essay.html"  # the student login screen has no `next` support
+_TEACHER_LOGIN = "/teacher/essay.html"
+_STUDENT_LOGIN = "/student/essay.html"  # the student login screen has no `next` support
 _ERROR_PAGE_HEADERS = (
     ("Cache-Control", "no-store"),
     ("X-Frame-Options", "DENY"),

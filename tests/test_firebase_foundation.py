@@ -115,22 +115,39 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn(b'id="hero-title"', body)
         self.assertIn(b'href="/teacher"', body)
         self.assertIn(b'href="/student"', body)
-        status, _, body = self.request(quote("/교사용_프로그램/essay.html"))
+        status, _, body = self.request(quote("/teacher/essay.html"))
         self.assertEqual(status, 200)
         self.assertIn(b'id="login-form"', body)
         self.assertNotIn("로그인 화면으로 이동하고 있습니다".encode(), body)
+        # D3B-2: an old Korean role address (as the browser sends it) is redirected to the new path.
+        status, headers, _ = self.request(quote("/학생용_프로그램/sub/dir/y.js") + "?a=1")
+        self.assertEqual((status, headers["Location"]), (302, "/student/sub/dir/y.js?a=1"))
+
+    def test_build_has_no_old_role_folder_names(self):
+        from scripts.firebase_prepare import ROLE_OLD_NAMES
+        hosting = self.output / "hosting"
+        for path in hosting.rglob("*"):
+            relative = path.relative_to(hosting).as_posix()
+            self.assertFalse(any(old.decode() in relative for old in ROLE_OLD_NAMES), relative)
+            if path.is_file():
+                data = path.read_bytes()
+                self.assertFalse(any(old in data for old in ROLE_OLD_NAMES), relative)
+        for name in ("teacher/essay.html", "student/essay.html", "teacher/essay-app.js",
+                     "student/essay-app.js", "student/sw.js"):
+            self.assertTrue((hosting / name).is_file(), name)
+        self.assertFalse((hosting / "교사용_프로그램").exists() or (hosting / "학생용_프로그램").exists())
 
     def test_built_artifact_excludes_server_files_manifests_and_credentials(self):
         manifest = json.loads((self.output / "build-manifest.json").read_text(encoding="utf-8"))
         names = {entry["path"] for entry in manifest["files"]}
-        self.assertIn("학생용_프로그램/essay-app.js", names)
-        self.assertIn("교사용_프로그램/essay-app.js", names)
+        self.assertIn("student/essay-app.js", names)
+        self.assertIn("teacher/essay-app.js", names)
         self.assertIn("cloud-signup-ui.js", names)
         self.assertIn("email-verification.html", names)
         self.assertIn("email-verification.js", names)
         self.assertIn("cloud-email-verification-ui.js", names)
-        teacher_bundle = (self.output / "hosting/교사용_프로그램/essay-app.js").read_bytes()
-        student_bundle = (self.output / "hosting/학생용_프로그램/essay-app.js").read_bytes()
+        teacher_bundle = (self.output / "hosting/teacher/essay-app.js").read_bytes()
+        student_bundle = (self.output / "hosting/student/essay-app.js").read_bytes()
         self.assertIn(b"/cloud-email-verification-ui.js", teacher_bundle)
         self.assertNotIn(b"/cloud-email-verification-ui.js", student_bundle)
         self.assertIn("game-content-teacher.html", names)
@@ -139,7 +156,7 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn("vendor/pdfjs/pdf.worker.mjs", names)
         self.assertIn("vendor/pdfjs/LICENSE.txt", names)
         self.assertNotIn("vendor/pdfjs/PROVENANCE.json", names)
-        for folder in ("학생용_프로그램", "교사용_프로그램"):
+        for folder in ("student", "teacher"):
             source = (self.output / "hosting" / folder / "inquiry.js").read_text(encoding="utf-8")
             self.assertIn("pdfFrame.src = `/inquiry-pdf-viewer.html?file_id=", source)
         # The teacher inquiry screen now ships inside the teacher bundle (X5a) and is patched there too.
@@ -151,10 +168,10 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn(b"ThinkGrowVoteUi = {rouletteTargetAngle", teacher_bundle)
         self.assertNotIn(b"/cloud-vote-ui.js", student_bundle)
         self.assertNotIn(b"ThinkGrowVoteUi = {rouletteTargetAngle", student_bundle)
-        self.assertNotIn("교사용_프로그램/game-content.html", names)
-        self.assertNotIn("교사용_프로그램/game-content.js", names)
-        self.assertNotIn("학생용_프로그램/game-content.html", names)
-        self.assertNotIn("학생용_프로그램/game-content.js", names)
+        self.assertNotIn("teacher/game-content.html", names)
+        self.assertNotIn("teacher/game-content.js", names)
+        self.assertNotIn("student/game-content.html", names)
+        self.assertNotIn("student/game-content.js", names)
         self.assertFalse(any(name.endswith((".py", ".db", ".sqlite", "server.js", "manifest.json")) for name in names))
         self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
         self.assertFalse(manifest["production_ready"])
@@ -162,19 +179,24 @@ class FirebaseFoundationTests(unittest.TestCase):
     def test_student_service_worker_ships_and_is_registered(self):
         manifest = json.loads((self.output / "build-manifest.json").read_text(encoding="utf-8"))
         names = {entry["path"] for entry in manifest["files"]}
-        self.assertIn("학생용_프로그램/sw.js", names)
-        worker = (self.output / "hosting" / "학생용_프로그램" / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("student/sw.js", names)
+        worker = (self.output / "hosting" / "student" / "sw.js").read_text(encoding="utf-8")
         for asset in ("essay.html", "essay-app.js", "essay.css", "help-request-widget.js"):
             self.assertIn(asset, worker)
-        student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        student = (self.output / "hosting" / "student" / "essay.html").read_text(encoding="utf-8")
         self.assertIn("'serviceWorker' in navigator", student)
         self.assertIn("register('./sw.js')", student)
-        teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        teacher = (self.output / "hosting" / "teacher" / "essay.html").read_text(encoding="utf-8")
         self.assertNotIn("serviceWorker", teacher)
 
+    def test_student_page_keeps_the_split_old_path_for_the_worker_cleanup(self):
+        # D3B-4: the two-piece name survives the build rewrite, so the cleanup still targets the old path.
+        student = (self.output / "hosting" / "student" / "essay.html").read_text(encoding="utf-8")
+        self.assertIn("encodeURI('학생용' + '_프로그램')", student)
+
     def test_login_screen_split_preserves_teacher_and_student_cloud_flows(self):
-        teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
-        student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        teacher = (self.output / "hosting" / "teacher" / "essay.html").read_text(encoding="utf-8")
+        student = (self.output / "hosting" / "student" / "essay.html").read_text(encoding="utf-8")
         for page in (teacher, student):
             self.assertIn('class="login-shell"', page)
             self.assertIn('class="login-story"', page)
@@ -194,7 +216,7 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn("학생 ID와 숫자 접속 코드", student)
         self.assertIn('inputmode="numeric" pattern="[0-9]{6}"', student)
         self.assertIn('required maxlength="6"', student)
-        bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        bundle = (self.output / "hosting" / "teacher" / "essay-app.js").read_text(encoding="utf-8")
         self.assertIn("finishLoginView", bundle)
         self.assertIn("auth-leaving", bundle)
         self.assertIn("start({animateLogin:true,focusAfter:true})", bundle)
@@ -213,7 +235,7 @@ class FirebaseFoundationTests(unittest.TestCase):
         # LAND-2 removed the operator login link from the public home page.
         self.assertNotIn("thinkgrow-admin-schoolclassscorecheck.web.app", root_page)
         self.assertNotIn('id="login-form"', root_page)
-        teacher_page = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        teacher_page = (self.output / "hosting" / "teacher" / "essay.html").read_text(encoding="utf-8")
         self.assertIn('id="primary-nav"', teacher_page)
         self.assertIn('id="brand-home"', teacher_page)
         self.assertTrue((self.output / "hosting" / "cloud-games.html").is_file())
@@ -225,14 +247,14 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn('id="cloud-signup-ui"', teacher_page)
         self.assertNotIn('id="register-form"', teacher_page)
         self.assertNotIn('name="signup_invite"', teacher_page)
-        teacher_bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        teacher_bundle = (self.output / "hosting" / "teacher" / "essay-app.js").read_text(encoding="utf-8")
         self.assertIn("cloud-game-link", teacher_bundle)
         self.assertIn("/cloud-games.html", teacher_bundle)
         self.assertIn("THINK_GROW_CLOUD_GAME_LINKS=true", teacher_bundle)
         # The installed-version marketplace drives the LAN installer; online uses /marketplace.html.
         self.assertIn("marketplace-link", teacher_bundle)
-        self.assertFalse((self.output / "hosting" / "교사용_프로그램" / "local-marketplace.html").exists())
-        self.assertFalse((self.output / "hosting" / "교사용_프로그램" / "local-marketplace.js").exists())
+        self.assertFalse((self.output / "hosting" / "teacher" / "local-marketplace.html").exists())
+        self.assertFalse((self.output / "hosting" / "teacher" / "local-marketplace.js").exists())
         for endpoint in ("signup-school-preview", "join-requests/status", "join-requests/withdraw"):
             self.assertIn(endpoint, teacher_bundle)
 
@@ -255,7 +277,7 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertEqual((status, headers.get("Location")), (302, "/parent/?invite=INV-1"))
 
     def test_hosted_inquiry_upload_uses_supported_json_transport(self):
-        source = (self.output / "hosting" / "학생용_프로그램" / "inquiry.js").read_text(encoding="utf-8")
+        source = (self.output / "hosting" / "student" / "inquiry.js").read_text(encoding="utf-8")
         self.assertIn("file_base64: base64", source)
         self.assertIn("xhr.setRequestHeader('Content-Type', 'application/json')", source)
         self.assertIn("xhr.send(payload)", source)

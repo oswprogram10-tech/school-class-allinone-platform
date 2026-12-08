@@ -48,7 +48,7 @@ test('remote game gateway proxies actual assets, JSON and WebSockets with scoped
   assert.equal(launched.status,200);assert.equal(launched.headers.get('set-cookie'),null);
   const launchHtml=await launched.text();
   assert.match(launchHtml,/sandbox="allow-scripts allow-forms"/);
-  assert.ok(launchHtml.includes('https://synthetic.invalid/학생용_프로그램/essay.html'));
+  assert.ok(launchHtml.includes('https://synthetic.invalid/student/essay.html'));
   assert.ok(!launchHtml.includes('cloud-games.html'));
   exchangeRole='teacher';
   const teacherLaunch=await fetch(origin+'/server-game-launch',{method:'POST',headers:{Origin:'https://synthetic.invalid','Content-Type':'application/x-www-form-urlencoded'},body:'ticket=synthetic-ticket'});
@@ -100,7 +100,7 @@ test('contract v1: iframe capabilities come only from the fixed table, private p
   const page=async()=>{const r=await fetch(origin+prefix+'/index.html',{headers:{origin:'null'}});assert.equal(r.status,200);await r.text();return r.headers.get('content-security-policy');};
   // The launch page as it was before contract v1, byte for byte.
   const before='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 활동</title>'+
-    '<a href="https://synthetic.invalid/학생용_프로그램/essay.html" rel="noreferrer" style="display:inline-block;margin:12px;padding:10px 14px;border-radius:10px;background:#172033;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none">← 학생 배움터</a>'+
+    '<a href="https://synthetic.invalid/student/essay.html" rel="noreferrer" style="display:inline-block;margin:12px;padding:10px 14px;border-radius:10px;background:#172033;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none">← 학생 배움터</a>'+
     '<iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms" style="display:block;width:100%;height:92vh;border:0" src="'+prefix+'/index.html"></iframe>';
   const cspBefore="sandbox allow-scripts allow-forms; default-src "+origin+" data: blob:;";
   for(const value of [undefined,null,{},{modals:false,pointer_lock:false,fullscreen:false,downloads:false}]){
@@ -668,7 +668,8 @@ async function assetGateway(t,getPacks,{allowLocalUpstream=true}={}){
   };
 }
 // Digests of the GAME-V3 gateway's output for the inputs above (cloud/server_game_gateway.js at f621015b).
-const V3={launch:'f61b9be2e37f76f5b462c324afa7b74ae4e024ebaa896a08b5c29aabb892ac11',csp:'c0d85db61667d69c4aa3a19eb18b76cbb023858b0211a3121323ed0ab571e9a0',
+// D3B-3: launch digest recomputed once; the only change is the student back link (/student/essay.html).
+const V3={launch:'65fdb55fa7099a8ef9836c4c8a61d582f0f46356c18d6d361f81f179a919bfcf',csp:'c0d85db61667d69c4aa3a19eb18b76cbb023858b0211a3121323ed0ab571e9a0',
   shim:'68702a360fe124db0122cdbf6f1990b48f5049fc2616dc86ba2a3c7b37dbe048',page:'1cd5076edbbf2765c106c22806582fc02209b72b250ee05115d11ea225086f42'};
 const LAUNCH_CSP="default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'";
 

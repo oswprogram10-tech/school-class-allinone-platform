@@ -132,7 +132,7 @@ class RealPackageTests(unittest.TestCase):
             self.assertIn("firebase.production.json", names)
             self.assertEqual({x for x in names if x.startswith("firebase/games-hosting/")},
                              {"firebase/games-hosting/404.html"})
-            self.assertNotIn("firebase/hosting/교사용_프로그램/vote/public/index.html", names)
+            self.assertNotIn("firebase/hosting/teacher/vote/public/index.html", names)
             self.assertFalse(any(x.startswith(("operator/", "config/", "cloud/")) for x in names))
             self.assertFalse(any(x.endswith((".py", ".db", ".sqlite3")) for x in names))
 
