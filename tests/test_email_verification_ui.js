@@ -18,7 +18,7 @@ function harness({ verified = false, failure = '', differentUser = false, projec
   const calls = [];
   const secret = 'synthetic-id-token';
   const ctx = vm.createContext({
-    document: { getElementById: id => ids[id] }, location: { protocol: 'https:', hostname: 'schoolclassscorecheck.web.app' },
+    document: { getElementById: id => ids[id] }, location: { protocol: 'https:', hostname: 'thinkgrow.kr' },
     fetch: async (url, options) => {
       assert.equal(options.credentials, 'omit');
       assert.equal(options.cache, 'no-store');

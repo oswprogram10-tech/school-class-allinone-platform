@@ -351,7 +351,7 @@ def provision(client):
             raise
         client.request("identitytoolkit.googleapis.com", f"/v2/projects/{PROJECT}/identityPlatform:initializeAuth", "POST", {})
         auth = client.request("identitytoolkit.googleapis.com", auth_path)
-    domains = list(dict.fromkeys(auth.get("authorizedDomains", []) + [f"{PROJECT}.web.app", f"{PROJECT}.firebaseapp.com"]))
+    domains = list(dict.fromkeys(auth.get("authorizedDomains", []) + [f"{PROJECT}.web.app", f"{PROJECT}.firebaseapp.com", "thinkgrow.kr", "admin.thinkgrow.kr"]))
     client.request("identitytoolkit.googleapis.com", auth_path + "?updateMask=signIn.email,authorizedDomains", "PATCH",
                    {"name": f"projects/{PROJECT}/config", "signIn": {"email": {"enabled": True, "passwordRequired": True}}, "authorizedDomains": domains})
     ensure_secret(client, "thinkgrow-master-key", lambda: secrets.token_urlsafe(48))
@@ -660,7 +660,7 @@ def verify_app(client, hosting=False, active=False):
     # Never use the retired common invitation or synthesize an administrator decision.
     raise RuntimeError(
         "School approval is required. Run scripts/live_school_signup_probe.py "
-        "--base-url https://schoolclassscorecheck.web.app --school-id <synthetic-school> "
+        "--base-url https://thinkgrow.kr --school-id <synthetic-school> "
         "--invite-code <one-seat-synthetic-invite> --verify-release --activate-after. "
         "The probe pauses for real administrator approval and checks both endpoints.")
 

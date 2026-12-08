@@ -7,6 +7,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.firebase_deploy import PROJECT, REGION
+from scripts.public_origin import OIDC_ISSUER
 from scripts.school_signup_release import GcloudClient
 
 RUN=ROOT/'.mece/runs/B21-B22-RELEASE-20261029'
@@ -36,7 +37,7 @@ def main():
             raise RuntimeError('A service is already public; review before changing its configuration')
         origin=service['uri']
         env.update({prefix+'_PUBLIC_ORIGIN':origin,prefix+'_AUTH_MODE':'thinkgrow_oidc',
-            prefix+'_OIDC_ISSUER':'https://schoolclassscorecheck.web.app/api/oidc',
+            prefix+'_OIDC_ISSUER':OIDC_ISSUER,
             prefix+'_OIDC_CLIENT_ID':'thinkgrow-'+short+'-v1',prefix+'_OIDC_REDIRECT_URI':origin+'/api/auth/oidc/callback'})
         secret='thinkgrow-'+short+'-client-secret'
         values=[{'name':name,'value':value} for name,value in env.items()]

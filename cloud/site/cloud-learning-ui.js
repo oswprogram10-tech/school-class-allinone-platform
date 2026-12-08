@@ -261,7 +261,8 @@ const CloudLearningUI = (() => {
     if (!status.student_direct_url) throw new Error('학생 입장 주소가 없습니다.');
     const base=new URL(status.student_direct_url,location.origin);
     if (base.origin!==location.origin || !['http:','https:'].includes(base.protocol)) throw new Error('학생 입장 주소를 확인해 주세요.');
-    return new URL('essay.html',base);
+    // D-3a: the short entrance (Hosting redirects it to the student login page).
+    return new URL('/student',base);
   }
   // Student sign-in tools for the selected class: the login-page QR and the class
   // sign-in link (number + code). Shown in 우리 반 → 학생 명단·로그인.

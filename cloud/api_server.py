@@ -6,6 +6,7 @@ import json
 import logging
 import mimetypes
 import os
+import re
 from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -74,6 +75,15 @@ MAINTENANCE_POST_ALLOWLIST = frozenset({
 _LOGGER = logging.getLogger(__name__)
 
 
+def preview_redirects(config=Path(__file__).with_name("firebase.json")):
+    """The local emulator app site's regex redirects (the D-3a short entrances), so the
+    owned preview answers /teacher etc. the way Hosting does."""
+    hosting = json.loads(Path(config).read_text(encoding="utf-8"))["hosting"]
+    site = next(entry for entry in hosting if not entry.get("site", "").startswith("games-"))
+    return tuple((re.compile(rule["regex"]), rule["destination"], int(rule.get("type", 302)))
+                 for rule in site.get("redirects", ()) if "regex" in rule)
+
+
 def maintenance_write_blocked(settings, path, command):
     """Whether the global maintenance gate should refuse this write request."""
     return (settings.service_state == "maintenance"
@@ -93,6 +103,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
         metadata = json.loads(marker.read_text(encoding="utf-8"))
         if metadata.get("generated_by") != "think-grow-firebase-prepare-v1":
             raise ValueError("Preview requires an allowlisted Hosting build")
+    redirects = preview_redirects() if root is not None else ()
 
     services = CloudServices(settings, identity_service, inquiry_service_override)
     identity = services.identity
@@ -615,6 +626,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 self.send_json(404, {"error": "Not found"})
 
         def serve_preview(self, path):
+            for pattern, destination, status in redirects:
+                if pattern.fullmatch(path):
+                    query = urlsplit(self.path).query
+                    self.reply(status, b"", "text/plain; charset=utf-8",
+                               (("Location", destination + ("?" + query if query else "")),))
+                    return
             relative = path.lstrip("/") or "index.html"
             parts = relative.split("/")
             if any(part in {".", ".."} or part.startswith(".") or "\\" in part for part in parts):

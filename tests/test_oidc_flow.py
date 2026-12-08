@@ -36,7 +36,7 @@ class OidcFlowTests(unittest.TestCase):
         self.db=MockFirestore();self.identity=MockIdentityService(self.db)
         self.profile={"id":"teacher-a","name":"합성 교사","role":"teacher","school_id":"school-a","membership_status":"active"}
         self.identity.session=lambda token:dict(self.profile)
-        self.settings=SimpleNamespace(mode="cloud",public_origin="https://schoolclassscorecheck.web.app")
+        self.settings=SimpleNamespace(mode="cloud",public_origin="https://thinkgrow.kr")
         env={"THINKGROW_OIDC_ENABLED":"1","THINKGROW_OIDC_KEY_ID":"synthetic-key","THINKGROW_OIDC_SIGNING_KEY":self.pem}
         for app in ("B21","B22"):
             env.update({f"THINKGROW_OIDC_{app}_CLIENT_ID":app.lower(),f"THINKGROW_OIDC_{app}_CLIENT_SECRET":"synthetic-"+app.lower(),
@@ -73,7 +73,7 @@ class OidcFlowTests(unittest.TestCase):
         self.key.public_key().verify(decode(signature),(header+"."+body).encode(),padding.PKCS1v15(),hashes.SHA256())
         claims=json.loads(decode(body));self.assertEqual(claims["aud"],"b22");self.assertEqual(claims["sub"],"teacher-a")
         self.assertEqual(claims["nonce"],"synthetic-nonce-123456")
-        self.assertEqual(claims["iss"],"https://schoolclassscorecheck.web.app/api/oidc")
+        self.assertEqual(claims["iss"],"https://thinkgrow.kr/api/oidc")
         self.assertEqual(self.exchange(code,verifier).status,400)
         token=response.value["access_token"]
         info=self.call(Handler("/api/oidc/userinfo",headers={"Authorization":"Bearer "+token}))

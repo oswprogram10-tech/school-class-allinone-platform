@@ -111,10 +111,10 @@ class FirebaseFoundationTests(unittest.TestCase):
         status, _, body = self.request("/")
         self.assertEqual(status, 200)
         # The root now serves the public home page; the teacher login app is
-        # reachable from it and still served at its own path.
+        # reachable from it (D-3a short entrance, a Hosting redirect) and still served at its own path.
         self.assertIn(b'id="hero-title"', body)
-        self.assertIn("/교사용_프로그램/essay.html".encode(), body)
-        self.assertIn("/학생용_프로그램/essay.html".encode(), body)
+        self.assertIn(b'href="/teacher"', body)
+        self.assertIn(b'href="/student"', body)
         status, _, body = self.request(quote("/교사용_프로그램/essay.html"))
         self.assertEqual(status, 200)
         self.assertIn(b'id="login-form"', body)
@@ -206,8 +206,9 @@ class FirebaseFoundationTests(unittest.TestCase):
         # without proxying them through itself.
         root_page = (self.output / "hosting" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="hero-title"', root_page)
-        self.assertIn('href="/교사용_프로그램/essay.html"', root_page)
-        self.assertIn('href="/학생용_프로그램/essay.html"', root_page)
+        # D-3a: short entrances; firebase.production.json redirects them to the role pages.
+        self.assertIn('href="/teacher"', root_page)
+        self.assertIn('href="/student"', root_page)
         self.assertIn("online-scope.html", root_page)
         # LAND-2 removed the operator login link from the public home page.
         self.assertNotIn("thinkgrow-admin-schoolclassscorecheck.web.app", root_page)

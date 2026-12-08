@@ -16,7 +16,7 @@ from scripts.school_signup_release import GcloudClient
 GCLOUD=r'C:\Users\oswtv\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd'
 RUN=ROOT/'.mece/runs/B21-B22-RELEASE-20261029'
 CORE=f'/v2/projects/{PROJECT}/locations/{REGION}/services/think-grow-api'
-ISSUER='https://schoolclassscorecheck.web.app/api/oidc'
+from scripts.public_origin import OIDC_ISSUER as ISSUER
 
 def cli(*args):
     result=subprocess.run([GCLOUD,*args,'--project='+PROJECT,'--region='+REGION,'--quiet'],capture_output=True,text=True,timeout=900)

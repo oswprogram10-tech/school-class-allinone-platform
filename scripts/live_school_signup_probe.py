@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 PROJECT = "schoolclassscorecheck"
+from scripts.public_origin import PUBLIC_ORIGIN  # noqa: E402
 REGISTRY = "thinkgrow-school-registry"
 GCLOUD = r"C:\Users\oswtv\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
 
@@ -104,7 +105,7 @@ def run_probe(args):
 
 def _run_probe(args):
     base = args.base_url.rstrip("/")
-    if base not in {"https://schoolclassscorecheck.web.app", "https://signupcheck---think-grow-api-hsadavgjkq-uc.a.run.app"}:
+    if base not in {PUBLIC_ORIGIN, "https://signupcheck---think-grow-api-hsadavgjkq-uc.a.run.app"}:
         raise RuntimeError("Probe target is not an approved teacher endpoint")
     operator = OperatorRequests()
     account_api = "https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT + "/accounts:"
@@ -125,7 +126,7 @@ def _run_probe(args):
     if release:
         from scripts import firebase_deploy as deployment
         from scripts import school_signup_release as gate
-        if base != "https://schoolclassscorecheck.web.app":
+        if base != PUBLIC_ORIGIN:
             raise RuntimeError("Release verification must start through production Hosting")
         release_client = gate.GcloudClient()
         release_state = deployment.load_state()
@@ -159,7 +160,7 @@ def _run_probe(args):
             raise RuntimeError("Cleanup read-back failed")
         deleted.append(database + "/" + collection + "/" + doc_id)
 
-    def call(action, data=None, origin="https://schoolclassscorecheck.web.app"):
+    def call(action, data=None, origin=PUBLIC_ORIGIN):
         response = public.request("POST" if data is not None else "GET", base + "/api/essay/" + action,
             headers={"Origin": origin}, json=data, timeout=40, allow_redirects=False)
         return response.status_code, response.json()
@@ -262,7 +263,7 @@ def _run_probe(args):
             from scripts.app_login_probe import verify_app_logins
             receipt["independent_apps"] = verify_app_logins(public, base, teacher_id, args.school_id, expect)
         if release:
-            for endpoint in (release_state["cloud_run_url"], "https://schoolclassscorecheck.web.app"):
+            for endpoint in (release_state["cloud_run_url"], PUBLIC_ORIGIN):
                 endpoint_checks(endpoint)
             verified_revision = gate.checked_runtime(release_client, image)
             if activate_after:
@@ -271,7 +272,7 @@ def _run_probe(args):
                 verified_revision = gate.activate(release_client, image)
                 activated = True
                 receipt["active_revision"] = verified_revision
-                for endpoint in (release_state["cloud_run_url"], "https://schoolclassscorecheck.web.app"):
+                for endpoint in (release_state["cloud_run_url"], PUBLIC_ORIGIN):
                     endpoint_checks(endpoint, active=True)
                 time.sleep(2)
                 expect("active account revoke", call("account", {"action": "revoke"})[0], 200)

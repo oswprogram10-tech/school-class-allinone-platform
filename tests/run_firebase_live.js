@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const origin='https://schoolclassscorecheck.web.app';
+const origin='https://thinkgrow.kr';
 const output=path.join(__dirname,'device-results');
 const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:false,passed:false,games:[]};
 (async()=>{
@@ -23,8 +23,8 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   page.on('pageerror',e=>errors.push(e.message));
   // Since LAND (2026-11-24) the root is the public landing page; it links to each role's own login page.
   await page.goto(origin);await page.locator('#hero-title').waitFor();
-  assert(await page.locator('a[href="/교사용_프로그램/essay.html"]').count()>=1);
-  assert(await page.locator('a[href="/교사용_프로그램/essay.html#signup"]').count()>=1);
+  assert(await page.locator('a[href="/teacher"]').count()>=1);
+  assert(await page.locator('a[href="/teacher#signup"]').count()>=1);
   assert.equal(await page.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
   fs.mkdirSync(output,{recursive:true});
   await page.screenshot({path:path.join(output,'firebase-live-desktop.png')});

@@ -6,7 +6,12 @@
       "ignore": ["firebase*.json", "**/.*", "**/node_modules/**"],
       "redirects": [
         {"source": "/healthz", "destination": "/health", "type": 302},
-        {"source": "/readyz", "destination": "/ready", "type": 302}
+        {"source": "/readyz", "destination": "/ready", "type": 302},
+        {"regex": "^/teacher/?$", "destination": "/%EA%B5%90%EC%82%AC%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html", "type": 302},
+        {"regex": "^/student/?$", "destination": "/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html", "type": 302},
+        {"regex": "^/parent/?$", "destination": "/guardian.html", "type": 302},
+        {"regex": "^/school/?$", "destination": "/school-admin.html", "type": 302},
+        {"regex": "^/school/apply/?$", "destination": "/school-apply.html", "type": 302}
       ],
       "rewrites": [
         {
@@ -44,7 +49,7 @@
         {
           "source": "**",
           "headers": [
-            {"key": "Content-Security-Policy", "value": "sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors https://schoolclassscorecheck.web.app; object-src 'none'; base-uri 'none'"},
+            {"key": "Content-Security-Policy", "value": "sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors https://thinkgrow.kr https://schoolclassscorecheck.web.app; object-src 'none'; base-uri 'none'"},
             {"key": "X-Content-Type-Options", "value": "nosniff"},
             {"key": "Referrer-Policy", "value": "no-referrer"},
             {"key": "Cache-Control", "value": "no-cache"},

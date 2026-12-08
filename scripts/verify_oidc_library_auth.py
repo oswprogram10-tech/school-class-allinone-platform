@@ -6,11 +6,11 @@ import subprocess
 from scripts.school_signup_release import GcloudClient
 from scripts.stage_app_identity_core import ROOT, RUN, CORE, checks, one_revision
 from scripts.firebase_deploy import PROJECT
+from scripts.public_origin import PUBLIC_ORIGIN
 
 
 def verify(base):
-    if base not in {'https://appfix---think-grow-api-hsadavgjkq-uc.a.run.app',
-                    'https://schoolclassscorecheck.web.app'}:
+    if base not in {'https://appfix---think-grow-api-hsadavgjkq-uc.a.run.app', PUBLIC_ORIGIN}:
         raise RuntimeError('Unapproved endpoint')
     client = GcloudClient()
     services = json.loads((RUN / 'services.json').read_text(encoding='utf-8'))
@@ -67,8 +67,8 @@ def main():
             raise RuntimeError('Image or runtime environment differs')
         try:
             route(client, receipt['candidate_revision'])
-            receipt['hosting_checks'] = checks('https://schoolclassscorecheck.web.app')
-            receipt['real_library_hosting_checks'] = verify('https://schoolclassscorecheck.web.app')
+            receipt['hosting_checks'] = checks(PUBLIC_ORIGIN)
+            receipt['real_library_hosting_checks'] = verify(PUBLIC_ORIGIN)
             receipt['activated'] = True
             path.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
         except Exception:

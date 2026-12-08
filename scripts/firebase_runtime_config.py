@@ -3,6 +3,8 @@ import copy
 import json
 import re
 
+from scripts.public_origin import PROJECT as PRODUCTION_PROJECT, PUBLIC_ORIGIN
+
 REVIEWERS = "THINKGROW_GAME_PACKAGE_REVIEWER_UIDS"
 DEFAULTS = {REVIEWERS: "", "THINKGROW_GAME_STORAGE_QUOTA_BYTES": "262144000",
             "THINKGROW_GAME_DAILY_DOWNLOAD_QUOTA_BYTES": "1073741824"}
@@ -73,6 +75,10 @@ def merge_environment(existing, state, project, activate=False, policy=None):
                 "THINKGROW_BACKUP_SCHEDULER_EMAIL": f"think-grow-backup-scheduler@{project}.iam.gserviceaccount.com"}
     for name, value in defaults.items():
         env.setdefault(name, {"name": name, "value": value})
+    if project == PRODUCTION_PROJECT:
+        # D-2: production answers on thinkgrow.kr. Set it explicitly so the previous
+        # revision's web.app value is not carried over; rollback is the previous revision.
+        env["THINKGROW_PUBLIC_ORIGIN"] = {"name": "THINKGROW_PUBLIC_ORIGIN", "value": PUBLIC_ORIGIN}
     # These deployment controls must never inherit the previous revision's mode.
     for name, value in {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": project,
                         "THINKGROW_TEACHER_SIGNUP_MODE": "school_approval",
