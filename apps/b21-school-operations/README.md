@@ -13,7 +13,7 @@
 
 학생 명부·성적·출결·SSO·비공개 자료 연동은 포함하지 않습니다.
 
-그 밖에 포함하지 않는 것: 수납·결제, 건강정보 처리, 공식 출결, 차량·위치 추적, 문자·메일·푸시, 학생·보호자 계정, B22 기능. 앱 카탈로그의 운영 주소·상태 변경은 실제 배포 후 별도 절차로 진행합니다.
+그 밖에 포함하지 않는 것: 수납·결제, 건강정보 처리, 공식 출결, 차량·위치 추적, 문자·메일·푸시, 학생·보호자 계정, B22 기능. 앱 카탈로그(`cloud/site/apps-catalog.js`)에는 배포된 `run.app` 주소가 '이용 가능'으로 올라가 있습니다.
 
 ## 실행
 
@@ -111,7 +111,13 @@ node --test "tests/**/*.test.js"
 - Cloud Run 로컬 파일 시스템은 영구 저장소가 아닙니다. `b21-school-operations` Firestore named database와 전용 서비스 계정 권한이 연결되기 전에는 일정·급식 API가 503으로 닫힙니다. JSON 개발 저장소를 운영에 연결하지 마세요.
 - OIDC 설정은 `B21_AUTH_MODE=thinkgrow_oidc`, `B21_OIDC_ISSUER`, `B21_OIDC_CLIENT_ID`, `B21_OIDC_REDIRECT_URI` 및 Secret Manager에서 제공하는 `B21_OIDC_CLIENT_SECRET`이 필요합니다. 정확한 값과 배포 순서는 [`docs/app-sso-firestore-deployment.md`](../../docs/app-sso-firestore-deployment.md)를 따릅니다.
 - 최소 인스턴스는 0으로 두어 유휴 인스턴스를 유지하지 않습니다. 사용량에 따라 무료 제공량을 넘는 요금이 발생할 수 있으므로, 실제 생성 전 결제 계정과 비용 알림을 확인합니다.
-- 아직 Cloud Run 서비스, 서비스 계정, 데이터베이스, 비밀값은 생성하지 않았고 배포도 하지 않았습니다.
+
+### 운영 현황 (2026-12-09 확인)
+
+- `schoolclassscorecheck` 프로젝트 `us-central1`에 Cloud Run 서비스 `b21-school-operations`로 배포되어 있습니다.
+- `/api/config` 기준: 운영 모드, 인증 `thinkgrow_oidc`, 저장소 Firestore, 개발용 계정 없음.
+- OIDC issuer는 `https://thinkgrow.kr/api/oidc`입니다(2026-12-08 대표 주소 전환 뒤). 옛 `schoolclassscorecheck.web.app` 주소는 쓰지 않습니다.
+- 학교 관리자는 생각쑥쑥 학교 관리자 화면에서 로그인한 뒤 「외부 사이트·앱」의 B21 카드나 앱 목록(`/apps.html`)에서 엽니다. 로그인 서버는 `school_admin` 역할에만 B21을 허용하므로 교사 로그인으로는 들어올 수 없습니다.
 
 ### 운영 전 필요한 인프라
 
@@ -191,7 +197,6 @@ node --test "tests/**/*.test.js"
 - 실제 ThinkGrow SSO 로그인, 운영 계정, 학교 관리자 소속 검증
 - 운영 데이터베이스 연결·마이그레이션·백업·동시성
 - 실제 브라우저·태블릿에서의 화면 조작, 스크린리더, 네트워크 지연
-- 실제 배포, 도메인, TLS, 리버스 프록시, 운영 모니터링
-- ThinkGrow 앱 카탈로그의 B21 주소·상태 변경(이번 작업 범위 밖)
+- 운영 모니터링·경보
 
-검증은 로컬 합성 데이터와 자동 테스트에 한정됩니다. 커밋·푸시·배포·운영 Firebase 변경은 하지 않았습니다.
+자동 테스트는 로컬 합성 데이터만 씁니다. 운영 확인은 위 「운영 현황」의 공개 설정 응답까지입니다.
