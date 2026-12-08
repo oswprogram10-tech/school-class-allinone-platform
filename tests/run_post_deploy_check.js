@@ -16,16 +16,17 @@ const path = require('node:path');
 
 const args = process.argv.slice(2);
 const option = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
-const origin = (option('--origin') || 'https://schoolclassscorecheck.web.app').replace(/\/$/, '');
+const origin = (option('--origin') || 'https://thinkgrow.kr').replace(/\/$/, '');
 const withApi = !args.includes('--no-api');
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const output = path.join(__dirname, 'device-results', 'post-deploy', stamp);
 const VIEWPORTS = {laptop: {width: 1280, height: 800}, phone: {width: 390, height: 844}};
+// href: the short entrance on the home page (D-3a Hosting redirect); page: where it lands.
 const ROLES = [
-  {name: '교사', href: '/교사용_프로그램/essay.html', heading: '교사 로그인', needsApi: true},
-  {name: '학생', href: '/학생용_프로그램/essay.html', heading: '학생 로그인', needsApi: true},
-  {name: '보호자', href: '/guardian.html', heading: '로그인', needsApi: false},
-  {name: '학교 관리자', href: '/school-admin.html', heading: '학교 학습 현황', needsApi: false},
+  {name: '교사', href: '/teacher', page: '/교사용_프로그램/essay.html', heading: '교사 로그인', needsApi: true},
+  {name: '학생', href: '/student', page: '/학생용_프로그램/essay.html', heading: '학생 로그인', needsApi: true},
+  {name: '보호자', href: '/parent', page: '/guardian.html', heading: '로그인', needsApi: false},
+  {name: '학교 관리자', href: '/school', page: '/school-admin.html', heading: '학교 학습 현황', needsApi: false},
 ];
 const report = {origin, readOnly: true, loggedIn: false, withApi, startedAt: new Date().toISOString(), checks: [], passed: false};
 
@@ -101,7 +102,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
         await page.keyboard.press('Escape');
         expect(await menu.isHidden(), 'Esc로 안 닫힘');
         const signups = await page.locator('a.pill', {hasText: '학교 가입 신청'}).evaluateAll(a => a.map(x => x.getAttribute('href')));
-        expect(signups.length >= 1 && signups.every(h => h === '/교사용_프로그램/essay.html#signup'), '가입 신청 링크: ' + signups.join(', '));
+        expect(signups.length >= 1 && signups.every(h => h === '/teacher#signup'), '가입 신청 링크: ' + signups.join(', '));
         expect(page.errors.length === 0, '스크립트 오류: ' + page.errors[0]);
       });
     }
@@ -111,7 +112,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
         await Promise.all(context.pages().map(p => p.close()));
         const page = await openPage(context, origin + '/');
         await openLoginMenu(page);
-        await Promise.all([page.waitForURL(u => decodeURI(u.pathname) === role.href), page.locator('#login-roles').getByRole('menuitem', {name: new RegExp('^' + role.name)}).click()]);
+        await Promise.all([page.waitForURL(u => decodeURI(u.pathname) === role.page), page.locator('#login-roles').getByRole('menuitem', {name: new RegExp('^' + role.name)}).click()]);
         if (role.needsApi && !withApi) return 'API 없이 실행해 주소만 확인';
         await page.getByRole('heading', {name: role.heading, exact: true}).first().waitFor({state: 'visible', timeout: 20000});
         const form = page.locator('#login-form');

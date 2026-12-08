@@ -27,10 +27,10 @@ test('direct wizard requires both confirmations, never auto-links same-name stud
   const calls=[];
   const env=environment(async(url,options)=>{
     const action=url.split('direct-migration-')[1],payload=JSON.parse(options.body);calls.push({action,payload});
-    const results={list:{snapshots:[]},start:{snapshot_id:'a'.repeat(48),approval_url:'https://schoolclassscorecheck.web.app/migration-connect.html?pair_id=public',verification_code:'1234ABCD'},
+    const results={list:{snapshots:[]},start:{snapshot_id:'a'.repeat(48),approval_url:'https://thinkgrow.kr/migration-connect.html?pair_id=public',verification_code:'1234ABCD'},
       poll:{status:'connected'},status:{status:'uploading'},choices:{classes:[{id:'existing',name:'합성 기존 학급'}],students:[{id:'remote',name:'<img onerror=alert(1)>',number:'1'}],source_students:[{source_id:'source',name:'<img onerror=alert(1)>',number:'1'}]},
       'upload-next':{status:'uploaded'},preview:{preview_hash:'hash',counts:{students:1},attachment_bytes:0,warnings:[]},confirm:{status:'running'},
-      step:{status:'review',cursor:1,total:1,counts:{students:1},review_url:'https://schoolclassscorecheck.web.app/migration-connect.html?job_id=public'}};
+      step:{status:'review',cursor:1,total:1,counts:{students:1},review_url:'https://thinkgrow.kr/migration-connect.html?job_id=public'}};
     return {ok:true,json:async()=>results[action]};
   });
   vm.runInContext(fs.readFileSync(path.join(ROOT,'학생용_프로그램/direct-migration-ui.js'),'utf8'),env.context);

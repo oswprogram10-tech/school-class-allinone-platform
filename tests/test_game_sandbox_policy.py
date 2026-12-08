@@ -223,7 +223,11 @@ class GameOriginHeaderTests(unittest.TestCase):
                ("production", "app_origins", ["https://schoolclassscorecheck.web.app/"]),
                ("production", "app_origins", ["*"]),
                ("local", "app_origins", []),
-               ("production", "game_site", "schoolclassscorecheck")]
+               ("production", "game_site", "schoolclassscorecheck"),
+               ("production", "game_origin", "http://play.thinkgrow.kr"),
+               ("production", "game_origin", "https://play.thinkgrow.kr/"),
+               ("production", "game_origin", "https://thinkgrow.kr"),
+               ("local", "game_origin", "https://play.thinkgrow.kr")]
         with tempfile.TemporaryDirectory() as directory:
             for kind, key, value in bad:
                 config = json.loads(json.dumps(base))
@@ -270,16 +274,21 @@ class GameOriginBuildTests(unittest.TestCase):
         config = game_origin.load_config()
         self.assertNotIn(game_origin.APP_CONFIG_NAME, self.names, "the config belongs to the app site only")
         text = (self.app / game_origin.APP_CONFIG_NAME).read_text(encoding="utf-8")
-        wanted = "null" if not game_origin.game_site_ready(config) else json.dumps(
-            f"https://{config['production']['game_site']}.web.app")
+        # D-2: the game site answers on its connected domain.
+        self.assertEqual(game_origin.production_game_origin(config), "https://play.thinkgrow.kr")
+        wanted = json.dumps(game_origin.production_game_origin(config))
         self.assertIn(f"export const GAME_ORIGIN = {wanted};", text)
         self.assertFalse((ROOT / "cloud" / "site" / game_origin.APP_CONFIG_NAME).exists(), "no source copy: the build makes it")
 
     def test_config_module_for_a_real_site_id(self):
         config = json.loads(json.dumps(game_origin.load_config()))
         config["production"]["game_site"] = "games-synthetic-1"
+        config["production"].pop("game_origin", None)
         text = game_origin.app_config_module(config).decode("utf-8")
         self.assertIn('export const GAME_ORIGIN = "https://games-synthetic-1.web.app";', text)
+        config["production"]["game_origin"] = "https://play.synthetic.test"
+        text = game_origin.app_config_module(config).decode("utf-8")
+        self.assertIn('export const GAME_ORIGIN = "https://play.synthetic.test";', text, "a connected domain wins")
         config["production"]["game_site"] = game_origin.PLACEHOLDER_SITE
         self.assertIn("export const GAME_ORIGIN = null;", game_origin.app_config_module(config).decode("utf-8"))
 

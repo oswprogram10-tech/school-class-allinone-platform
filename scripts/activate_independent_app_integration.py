@@ -10,6 +10,7 @@ import requests
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.firebase_deploy import PROJECT,REGION,bind
+from scripts.public_origin import PUBLIC_ORIGIN
 from scripts.school_signup_release import GcloudClient,route
 from scripts.stage_app_identity_core import CORE,RUN,checks,one_revision
 
@@ -44,7 +45,7 @@ def main():
         app_paths[short]=app_path
     try:
         route(client,receipt['candidate_revision']);switched=True
-        receipt['hosting_checks']=checks('https://schoolclassscorecheck.web.app')
+        receipt['hosting_checks']=checks(PUBLIC_ORIGIN)
         receipt['direct_checks']=checks(service['uri'])
         app_checks={}
         for short,row in services.items():

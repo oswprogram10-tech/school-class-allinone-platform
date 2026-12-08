@@ -29,10 +29,10 @@ class LocalMigrationBridge:
         self.root = Path(service.path).resolve().parent / '.direct-migration-private'
         self.lock = threading.RLock()
         self.credentials = {}
-        self.origin = os.environ.get('THINKGROW_MIGRATION_ORIGIN', 'https://schoolclassscorecheck.web.app').rstrip('/')
+        self.origin = os.environ.get('THINKGROW_MIGRATION_ORIGIN', 'https://thinkgrow.kr').rstrip('/')
         parsed = urlsplit(self.origin)
         allowed_demo = os.environ.get('THINKGROW_MIGRATION_DEMO') == '1' and self.origin == 'http://127.0.0.1:5200'
-        if not allowed_demo and self.origin != 'https://schoolclassscorecheck.web.app':
+        if not allowed_demo and self.origin != 'https://thinkgrow.kr':
             raise service.Error('이관 주소는 지정된 생각쑥쑥 운영 주소만 허용됩니다.', 403)
         if parsed.query or parsed.fragment or parsed.username or parsed.password:
             raise service.Error('이관 서버 주소를 확인해 주세요.', 403)

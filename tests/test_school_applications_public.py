@@ -163,7 +163,8 @@ class SchoolApplicationPageTests(unittest.TestCase):
             self.assertIn(f'name="{name}"', html)
 
     def test_public_pages_link_to_the_application(self):
-        self.assertIn('href="/school-apply.html"',
+        # D-3a: the landing page uses the short entrance (a Hosting redirect).
+        self.assertIn('href="/school/apply"',
                       (ROOT / "cloud/site/index.html").read_text(encoding="utf-8"))
         self.assertIn('href="/school-apply.html"',
                       (ROOT / "cloud/site/school-admin.html").read_text(encoding="utf-8"))

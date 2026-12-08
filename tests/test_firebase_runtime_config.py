@@ -57,6 +57,22 @@ class RuntimeConfigTests(unittest.TestCase):
         self.assertEqual(env["THINKGROW_GAME_STORAGE_QUOTA_BYTES"]["value"], "0")
         self.assertEqual(validate_policy({REVIEWERS: "one,one, two"})[REVIEWERS], "one,two")
 
+    def test_production_public_origin_is_the_connected_domain(self):
+        # D-2: the previous revision's web.app value must not be inherited in production.
+        existing = self.existing()
+        existing["template"]["containers"][0]["env"].append(
+            {"name": "THINKGROW_PUBLIC_ORIGIN", "value": "https://schoolclassscorecheck.web.app"})
+        for state in (existing, None):
+            for activate in (False, True):
+                env = {r["name"]: r for r in merge_environment(state, {}, "schoolclassscorecheck", activate)}
+                self.assertEqual(env["THINKGROW_PUBLIC_ORIGIN"],
+                                 {"name": "THINKGROW_PUBLIC_ORIGIN", "value": "https://thinkgrow.kr"})
+        # Other projects keep their own value or the Firebase default host.
+        env = {r["name"]: r for r in merge_environment(existing, {}, "demo-think-grow")}
+        self.assertEqual(env["THINKGROW_PUBLIC_ORIGIN"]["value"], "https://schoolclassscorecheck.web.app")
+        env = {r["name"]: r for r in merge_environment(None, {}, "demo-think-grow")}
+        self.assertEqual(env["THINKGROW_PUBLIC_ORIGIN"]["value"], "https://demo-think-grow.web.app")
+
     def test_invalid_config_is_rejected(self):
         for config in ([1], {"FIREBASE_WEB_API_KEY": "no"}, {REVIEWERS: "REPLACE_WITH_UID"},
                        {REVIEWERS: "with space"}, {REVIEWERS: ["one"]}):

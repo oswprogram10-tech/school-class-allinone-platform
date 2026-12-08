@@ -1535,7 +1535,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     // 우리 반 → 학생 명단·로그인 holds the sign-in tools: login QR and class sign-in link.
     assert.match(h.mount.textContent,/학생 로그인 · QR과 반 로그인 링크/);
     const qr=h.nodes('a').find(a=>a.textContent==='학생 로그인 화면 열기');assert.ok(qr);
-    assert.equal(new URL(qr.href).pathname,'/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html');
+    // D-3a: the login QR uses the short entrance; Hosting redirects /student to the student login page.
+    assert.equal(new URL(qr.href).pathname,'/student');
     assert.equal(new URL(qr.href).search,'');assert.equal(new URL(qr.href).hash,'');
     assert.match(h.mount.textContent,/QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다/);
     const classLink=h.nodes('a').find(a=>a.textContent==='반 로그인 화면 열기');assert.ok(classLink);

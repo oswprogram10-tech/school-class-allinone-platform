@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {parseCatalog, start} = require("../cloud/site/downloads.js");
-const origin = "https://schoolclassscorecheck.web.app";
+const origin = "https://thinkgrow.kr";
 const release = () => ({status:"published", channel:"stable", role:"teacher", platform:"windows-x86_64", version:"1.0.0", package_type:"installer", url:"/downloads/releases/teacher-1.0.0-setup.exe", bytes:1048576, sha256:"a".repeat(64), released_at:"2026-11-03T00:00:00Z"});
 const catalog = (...releases) => ({schema_version:1, channel:"stable", publication_approved:true, releases});
 test("current catalog cannot expose a development file", () => {

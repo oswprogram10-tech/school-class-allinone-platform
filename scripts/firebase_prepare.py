@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:  # also run directly as `python scripts/firebase_p
 from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shared with the LAN server)
 from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
 from scripts.wiki_build import source_hash as wiki_source_hash  # noqa: E402
+from scripts.public_origin import LEGACY_HOSTS, PUBLIC_ORIGIN  # noqa: E402  (domain plan D-2)
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 WIKI_EXTENSIONS = WEB_EXTENSIONS | {".pf_index", ".pf_frag", ".pf_text", ".pf_meta", ".pf_split", ".pf_fragment"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
@@ -258,8 +259,11 @@ def cloud_student_page(data):
 
 
 def canonical_cloud_page(data):
-    redirect = (b'<script>if(location.hostname==="schoolclassscorecheck.firebaseapp.com")'
-                b'location.replace("https://schoolclassscorecheck.web.app"+location.pathname+location.search+location.hash);</script>')
+    # D-2: the Firebase default hosts stay connected; their pages send visitors to the
+    # same path on the public address (old QR codes and links keep working).
+    hosts = "||".join('location.hostname==="' + host + '"' for host in LEGACY_HOSTS)
+    redirect = ('<script>if(' + hosts + ')location.replace("' + PUBLIC_ORIGIN
+                + '"+location.pathname+location.search+location.hash);</script>').encode("ascii")
     return re.sub(rb'<head(?:\s[^>]*)?>', lambda m: m.group(0) + redirect, data, count=1, flags=re.I)
 
 
