@@ -149,6 +149,12 @@
 - **건드리지 말 것**: `교사용_프로그램/`·`학생용_프로그램/`·`cloud/site/` 원본 파일, LAN(`서버/` 등), 옛 핫픽스 도구와 그 시험, 게임 사이트 설정, `wiki/`.
 - **완료 조건**: `python -B scripts/firebase_prepare.py`(기본 출력 `dist/firebase`)가 성공하고 `dist/firebase/hosting`에 `teacher/essay.html`·`student/essay.html`·`teacher/essay-app.js`·`student/essay-app.js`·`student/sw.js`가 있고 한글 폴더가 없다. 통과: `test_domain_switch`, `test_firebase_foundation`, `test_build_patch_anchors`, `test_prepare_online_release`, `test_firebase_build_source`. 마지막에 혼자 `node tests/run_firebase_preview.js` 한 번.
 - **구현 결정**: 바꿔 쓰기는 문자열 바꾸기(정규식 아님). 원본 쪽 `must_replace` 고정 문구들은 바꿔 쓰기보다 **먼저** 돌므로 그대로 맞는다. `.svg`·이미지·글꼴은 바꾸지 않는다(검사는 함). 검사가 vendor 파일에서 걸리면 그 파일만 예외로 두지 말고 멈추고 보고한다.
+- **이름 붙은 묶음 문법(D3B-1 결과 반영, 2026-12-09 Opus)**:
+  - `firebase.production.json`: 문서 형식 그대로 `(?P<rest>.+)`(운영 RE2).
+  - `cloud/firebase.json`: `(?<rest>.+)`. 로컬 에뮬레이터(`scripts/firebase_local.py`, re2 없이 자바스크립트 정규식)가 `(?P<`에서 죽기 때문. 두 파일의 옛 주소 규칙은 이 차이 하나만 다르다.
+  - `cloud/api_server.py` `preview_redirects()`는 `cloud/firebase.json`을 읽으므로, 컴파일 전에 `(?<이름>`을 `(?P<이름>`으로 바꾼다(파이썬 `re`는 `(?<` 를 뒤쪽 확인으로 읽는다). 뒤쪽 확인 `(?<=`·`(?<!`은 건드리지 않게 `re.sub(r"\(\?<(?=[A-Za-z_])", "(?P<", …)`.
+  - 시험(`test_domain_switch`): 두 파일의 옛 주소 규칙이 `(?<` → `(?P<` 바꾼 뒤 같다; 운영 파일은 `(?P<`만, 로컬 파일은 `(?P<`가 없다; 도착 주소의 `:rest`는 규칙에 같은 이름 묶음이 있다.
+  - 이 카드에서 에뮬레이터를 띄우지 않는다(무거움). 미리보기 확인은 `serve_preview`와 `run_firebase_preview.js`로.
 
 ### D3B-3 서버가 만드는 링크 (크기 S)
 
