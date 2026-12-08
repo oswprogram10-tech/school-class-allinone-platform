@@ -11,7 +11,9 @@ if str(ROOT) not in sys.path:  # also run directly as `python scripts/firebase_p
     sys.path.insert(0, str(ROOT))
 from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shared with the LAN server)
 from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
+from scripts.wiki_build import source_hash as wiki_source_hash  # noqa: E402
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
+WIKI_EXTENSIONS = WEB_EXTENSIONS | {".pf_index", ".pf_frag", ".pf_text", ".pf_meta", ".pf_split", ".pf_fragment"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
 # Public data files that may ship (JSON is otherwise kept out of the bundle).
 WEB_DATA_NAMES = {"korean-holidays.json"}
@@ -36,6 +38,42 @@ def web_files(directory):
             if not path.resolve().is_relative_to(directory.resolve()):
                 raise ValueError("Source file escaped public asset directory")
             yield path, relative
+
+
+def wiki_entries(root):
+    """Return fresh, allowlisted wiki assets under their Hosting ``/wiki/`` path."""
+    wiki_root = Path(root) / "wiki"
+    dist = wiki_root / "dist"
+    if not dist.exists():
+        return {}
+    if dist.is_symlink() or not dist.is_dir():
+        raise ValueError("wiki/dist 심볼릭 링크 또는 폴더가 아닌 경로는 허용하지 않습니다")
+    marker_path = dist / ".source-hash"
+    if marker_path.is_symlink() or not marker_path.is_file():
+        raise ValueError("wiki/dist의 원본 해시가 없습니다. wiki_build.py를 다시 실행하세요")
+    try:
+        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+        expected = marker["source_hash"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError("wiki/dist의 원본 해시를 읽을 수 없습니다. wiki_build.py를 다시 실행하세요") from exc
+    actual, _ = wiki_source_hash(wiki_root)
+    if expected != actual:
+        raise ValueError("wiki/dist가 최신 원본과 다릅니다. wiki_build.py를 다시 실행하세요")
+
+    entries = {}
+    for path in sorted(dist.rglob("*")):
+        relative = path.relative_to(dist)
+        if relative.as_posix() == ".source-hash":
+            continue
+        if path.is_symlink():
+            raise ValueError("위키 배포 파일의 심볼릭 링크는 허용하지 않습니다")
+        if not path.is_file():
+            continue
+        allowed = path.suffix.lower() in WIKI_EXTENSIONS
+        pagefind_file = relative.parts and relative.parts[0] in {"_pagefind", "pagefind"} and path.suffix.lower() == ".json"
+        if allowed or pagefind_file:
+            entries["wiki/" + relative.as_posix()] = path.read_bytes()
+    return entries
 
 
 # Logs the newly registered teacher in after cloud-signup-ui.js completes an approved signup.
@@ -312,6 +350,10 @@ def prepare(root, output, origin_kind="production"):
     for path, relative in web_files(root / "cloud" / "site"):
         # cloud/site/index.html is the public home page and becomes the Hosting root.
         add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+    # The wiki is a separately built static site. Keep it below /wiki/ and do not
+    # let arbitrary source or generated files enter the existing Hosting bundle.
+    for name, data in wiki_entries(root).items():
+        add(name, data)
     # The download catalog is public metadata; other arbitrary JSON remains excluded.
     catalog_path = root / "cloud/site/downloads/catalog.json"
     if catalog_path.exists():

@@ -76,9 +76,10 @@ class TestUnifiedHub(unittest.TestCase):
             'firebase.production.json',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.
         }
-        # Development-only folders: agent rules, the app converter, prototypes and the
-        # code graph. scripts/build_release.py packages only its ROOT_DIRS whitelist.
-        dev_only = {'.agents', '.codex', 'apps', 'experiments', 'graphify-out'}
+        # Development-only folders: agent rules, the app converter, prototypes, the
+        # code graph and the help wiki source (built into Hosting /wiki/ by
+        # scripts/wiki_build.py). scripts/build_release.py packages only its ROOT_DIRS whitelist.
+        dev_only = {'.agents', '.codex', 'apps', 'experiments', 'graphify-out', 'wiki'}
         release = (ROOT / 'scripts' / 'build_release.py').read_text(encoding='utf-8')
         for name in dev_only:
             self.assertNotIn('"' + name + '"', release.split('ROOT_DIRS', 1)[1].split('\n', 1)[0])
