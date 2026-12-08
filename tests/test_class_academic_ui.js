@@ -27,24 +27,23 @@ test('academic class controls save numeric fields and the expected revision only
   box=null;context.classes[0].owner=false;await context.classView(make());assert.equal(box,null);
 });
 
-test('middle school grades stop at 3; elementary goes to 6',async()=>{
-  const controls={};const listeners={};
+test('school level offers 초등학교 only and grades stop at 6',async()=>{
+  const controls={};const options=[];
   const make=()=>({children:[],append(...items){this.children.push(...items);},prepend(item){this.children.unshift(item);}});
   const context={classView:async()=>{},classes:[{id:'c',owner:true,school_level:'middle',grade_level:1}],classId:'c',
-    card:()=>make(),el:(tag,text)=>Object.assign(make(),{text}),option(){},
-    field(parent,label,id,value){return controls[id]={value:String(value),addEventListener(type,fn){listeners[id+':'+type]=fn;}};},
+    card:()=>make(),el:(tag,text)=>Object.assign(make(),{text}),option(select,value,label){options.push([select,value,label]);},
+    field(parent,label,id,value){return controls[id]={value:String(value),addEventListener(){}};},
     button:(label,click)=>({label,click}),api:async()=>{},refresh:async()=>{},render:async()=>{},notice(){}};
   vm.runInNewContext(source,context);
   await context.classView(make());
-  controls.academicSchoolLevel.value='middle';
-  const level=controls.academicSchoolLevel,grade=controls.academicGrade,change=listeners['academicSchoolLevel:change'];
-  assert.equal(grade.max,'3','a saved 중1 class opens with grades 1-3');
-  assert.equal(grade.value,'1','a valid saved grade is kept');
-  level.value='elementary';change();
-  assert.equal(grade.max,'6');
-  grade.value='5';level.value='middle';change();
-  assert.equal(grade.max,'3');
-  assert.equal(grade.value,'','a grade past 3 is cleared when switching to 중학교');
-  grade.value='2';level.value='';change();
-  assert.equal(grade.max,'6');assert.equal(grade.value,'2');
+  const level=controls.academicSchoolLevel,grade=controls.academicGrade;
+  const levels=options.filter(([select])=>select===level).map(([,value,label])=>[value,label]);
+  assert.deepEqual(levels,[['','선택해 주세요'],['elementary','초등학교']]);
+  assert.doesNotMatch(source,/중학|고등|'middle'|'high'/);
+  assert.equal(level.value,'','a class saved earlier as 중학교 opens unselected');
+  assert.equal(grade.max,'6');assert.equal(grade.value,'1');
+  context.classes[0]={id:'c',owner:true,school_level:'elementary',grade_level:9};
+  await context.classView(make());
+  assert.equal(controls.academicSchoolLevel.value,'elementary');
+  assert.equal(controls.academicGrade.value,'','a grade past 6 is cleared');
 });

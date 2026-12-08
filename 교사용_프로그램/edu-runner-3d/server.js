@@ -196,7 +196,7 @@ app.get('/api/auth/me', (req, res) => (req.teacher ? res.json(publicTeacher(req.
 
 /* ---------------- 맵 ---------------- */
 const SUBJECTS = ['국어', '수학', '사회', '과학', '영어', '음악', '미술', '체육', '기타'];
-const GRADES = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년', '중등', '고등', '전학년'];
+const GRADES = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년', '전학년']; // elementary only
 const LICENSES = ['CC-BY', 'CC-BY-NC', 'CC-BY-NC-SA'];
 
 const toApi = (m, tid) => ({

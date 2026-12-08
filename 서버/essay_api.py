@@ -143,15 +143,6 @@ def dispatch(handler):
                 if not secure_request(handler) and not handler.local_teacher():
                     raise EssayError('기기 답안 보관은 HTTPS 또는 이 PC의 localhost에서 사용해 주세요.',403)
             reads = _essay_read_table(service, user, actor, q)
-            if action=='education-office-csv-download':
-                csv_str=service.export_education_office_csv(actor,q('class_id'))
-                data=csv_str.encode('utf-8-sig')
-                handler.send_response(200)
-                handler.send_header('Content-Type','text/csv; charset=utf-8')
-                handler.send_header('Content-Disposition','attachment; filename="education-office-prototype.csv"')
-                handler.end_headers()
-                handler.wfile.write(data)
-                return True
             if action=='media-download':
                 data=service.get_answer_media(actor,q('id'),q('assignment_id') or None)
                 handler.send_response(200)
@@ -292,7 +283,6 @@ def _essay_read_table(service, user, actor, q):
         'ai-provider-test':lambda:service.ai_provider_test_connection(actor,q('provider_id') or 'openai'),
         'portfolio':lambda:service.generate_growth_portfolio(actor,q('class_id'),q('student_id') or (actor['id'] if isinstance(actor,dict) else actor)),
         'school-record-draft':lambda:service.generate_school_record_draft(actor,q('class_id'),q('student_id'),q('subject') or '과학'),
-        'education-office-csv-preview':lambda:service.preview_education_office_csv(actor,q('class_id')),
         'retention-policy':lambda:service.get_retention_policy(actor,q('class_id')),
         'retention-delete-preview':lambda:service.preview_retention_deletion(actor,q('class_id')),
         'general-tasks':lambda:service.get_general_tasks(actor,q('class_id') or None,q('status') or None),

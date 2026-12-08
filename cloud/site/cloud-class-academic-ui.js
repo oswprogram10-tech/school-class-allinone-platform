@@ -9,20 +9,15 @@
     const box = card(parent, room.name + ' · 학교급·학년·학기');
     parent.prepend(box);
     box.append(el('p', room.academic_revision ? '교사가 확인해 저장한 학년 정보입니다.' : '학년 정보 미확인 · 학교급·학년·학기를 선택하고 저장해 주세요.'));
-    box.append(el('p', '대표 교사가 직접 관리합니다. 초6 진학 준비는 초6 2학기 또는 중1 1학기로 확인된 본인 학급 학생만 연결합니다. 진급하거나 학기가 바뀌면 다시 확인해 주세요.'));
+    box.append(el('p', '대표 교사가 직접 관리합니다. 초6 진학 준비는 초6 2학기로 확인된 본인 학급 학생만 연결합니다. 진급하거나 학기가 바뀌면 다시 확인해 주세요.'));
     const level = field(box, '학교급', 'academicSchoolLevel', '', 'select');
-    option(level, '', '선택해 주세요'); option(level, 'elementary', '초등학교'); option(level, 'middle', '중학교');
-    level.value = room.school_level || '';
+    option(level, '', '선택해 주세요'); option(level, 'elementary', '초등학교');
+    // Elementary only (2026-12-08): a class saved earlier at another school level opens unselected until it is saved again.
+    level.value = room.school_level === 'elementary' ? 'elementary' : '';
     const year = field(box, '학년도', 'academicYear', room.academic_year || new Date().getFullYear(), 'number');
     year.min = '2000'; year.max = '2100';
-    const grade = field(box, '학년', 'academicGrade', room.grade_level || '', 'number'); grade.min = '1';
-    // 중학교 is kept only for the 중1 1학기 transition roster (B22), so its grades stop at 3.
-    const fitGrade = () => {
-      grade.max = level.value === 'middle' ? '3' : '6';
-      if (Number(grade.value) > Number(grade.max)) grade.value = '';
-    };
-    fitGrade();
-    level.addEventListener('change', fitGrade);
+    const grade = field(box, '학년', 'academicGrade', room.grade_level || '', 'number'); grade.min = '1'; grade.max = '6';
+    if (Number(grade.value) > 6) grade.value = '';
     const term = field(box, '학기', 'academicTerm', '', 'select');
     option(term, '', '선택해 주세요'); option(term, '1', '1학기'); option(term, '2', '2학기'); term.value = String(room.term || '');
     box.append(button('학년 정보 저장', async () => {

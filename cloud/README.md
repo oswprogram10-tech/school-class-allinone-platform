@@ -4,7 +4,7 @@
 
 실제 Hosting 설정은 저장소 루트의 `firebase.production.json`, demo 설정은 `cloud/firebase.json`이다. CLI의 공개 폴더 경계를 지키기 위해 운영 설정을 루트에 둔다. 운영 공개 상태 확인은 `/health`, `/ready`를 사용한다. 첫 교사 가입 초대 코드는 프로젝트 소유자가 Secret Manager의 `thinkgrow-signup-invite`에서 확인해 비공개로 전달한다. 이 값과 교사 AI 키를 문서·Git·채팅에 붙이지 않는다.
 
-교사 PC 버전과 독립된 클라우드 경로다. Firebase 인증, 학급·학생 명부, 교사별 문제은행, 교육과정 연결, 과제·답안·채점·공개 등 서술형 평가 핵심 API와 함께, 문제 첨부, 답안 미디어/음성, OCR 전사 초안, AI 계정 암호화·가상 협의·비용 관측성, 성장 포트폴리오, 학교생활기록 초안, 교육청 CSV, 2인 승인 보존 정책 등 4단계 평가 자료 API, 그리고 독립 익명 투표·룰렛 및 실시간 게임 룸·상태 동기화/복구·모듈 설치 등 5단계 기능을 구현했다. 최신 합성 데이터 검사 결과는 [검증 결과](VALIDATION.md)에 기록한다. 2026-10-20 현재 서비스는 Firebase에 온라인 시범 운영으로 배포되어 있으며 `/ready`에서 `production_ready: true`로 확인됐다. 다만 `release_scope: limited_online_pilot`, `legacy_feature_parity: false`이므로 모든 기능의 실사용 검증이나 로컬판과의 완전한 동등성을 뜻하지 않는다. 실제 배포와 미검증 범위는 [배포 보고서](DEPLOYMENT_REPORT.md)를 기준으로 한다.
+교사 PC 버전과 독립된 클라우드 경로다. Firebase 인증, 학급·학생 명부, 교사별 문제은행, 교육과정 연결, 과제·답안·채점·공개 등 서술형 평가 핵심 API와 함께, 문제 첨부, 답안 미디어/음성, OCR 전사 초안, AI 계정 암호화·가상 협의·비용 관측성, 성장 포트폴리오, 학교생활기록 초안, 2인 승인 보존 정책 등 4단계 평가 자료 API, 그리고 독립 익명 투표·룰렛 및 실시간 게임 룸·상태 동기화/복구·모듈 설치 등 5단계 기능을 구현했다. 최신 합성 데이터 검사 결과는 [검증 결과](VALIDATION.md)에 기록한다. 2026-10-20 현재 서비스는 Firebase에 온라인 시범 운영으로 배포되어 있으며 `/ready`에서 `production_ready: true`로 확인됐다. 다만 `release_scope: limited_online_pilot`, `legacy_feature_parity: false`이므로 모든 기능의 실사용 검증이나 로컬판과의 완전한 동등성을 뜻하지 않는다. 실제 배포와 미검증 범위는 [배포 보고서](DEPLOYMENT_REPORT.md)를 기준으로 한다.
 
 기능별 보존·이전 목록은 [기준선](BASELINE.md), 실행한 검사와 미확인 범위는 [검증 결과](VALIDATION.md)에 기록했다.
 마켓플레이스의 PortOne **테스트 결제** 연동, 키 설정, 환불·검증 제한은 [테스트 결제 안내](../docs/portone-marketplace-test-payments.md)에 기록했다. 기본은 비활성이며 실제 결제·정산은 포함하지 않는다.

@@ -159,7 +159,7 @@ The API checks the exact configured `Origin` on every identity POST, limits requ
   - School record sentence generation (`GET /api/essay/school-record-draft`, `POST /api/essay/school-record-save`) inspects text against Ministry of Education guidelines to detect dogmatic/speculative language and issues warnings. Final approval requires explicit teacher confirmation (`is_approved: True`); drafts cannot silently become approved records.
 
 - **CSV Formula Injection Defense & UTF-8-SIG BOM**:
-  - Education office CSV exports (`GET /api/essay/education-office-csv-preview`, `GET /api/essay/education-office-csv-download`) and standard assessment exports (`GET /api/essay/export`) prefix user-controlled text cells starting with formula trigger characters (`=`, `+`, `-`, `@`, `\t`, `\r`) with a single quotation mark `'` to prevent DDE/formula injection in spreadsheet software.
+  - Standard assessment exports (`GET /api/essay/export`) prefix user-controlled text cells starting with formula trigger characters (`=`, `+`, `-`, `@`, `\t`, `\r`) with a single quotation mark `'` to prevent DDE/formula injection in spreadsheet software.
   - All CSV files are served with UTF-8-SIG byte order mark (`\ufeff`) for seamless Excel/Hangul compatibility without encoding corruption.
 
 - **Dual-Approval Retention & Secure Deletion**:

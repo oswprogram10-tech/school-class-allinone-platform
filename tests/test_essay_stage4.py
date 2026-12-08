@@ -6,13 +6,10 @@ W26 (Batched AI Requests & Cost Observability Schema),
 W27 (AI Provider Selection & Boundary Isolation),
 W33 (Growth Portfolio & One-Page Report),
 W34 (Elementary School Record Draft Grounded in MOE Guidelines),
-W35 (Education Office CSV Prototype Adapter),
 W36 (Conditional Retention & Deletion Policy with Dual-Approval).
 """
 import base64
-import csv
 import hashlib
-import io
 import json
 import os
 import shutil
@@ -627,79 +624,6 @@ class EssayStage4Tests(unittest.TestCase):
             'is_approved': True
         })
         self.assertGreaterEqual(len(warning_res['guideline_warnings']), 1)
-
-    # --------------------------------------------------------------------------
-    # W35 Tests: Education Office CSV Prototype Adapter (Full Class Export & Safety)
-    # --------------------------------------------------------------------------
-    def test_w35_education_office_csv_adapter(self):
-        """Verifies CSV preview, full export without truncation, RFC 4180 compliance, and formula injection defense."""
-        # Enroll students with formula injection attempts and special characters
-        self.service.student(self.teacher1['id'], {
-            'class_id': self.cls1['id'],
-            'name': '=SUM(1,2)',
-            'number': '91'
-        })
-        self.service.student(self.teacher1['id'], {
-            'class_id': self.cls1['id'],
-            'name': '-cmd|calc!A0',
-            'number': '92'
-        })
-        self.service.student(self.teacher1['id'], {
-            'class_id': self.cls1['id'],
-            'name': '@danger',
-            'number': '93'
-        })
-        self.service.student(self.teacher1['id'], {
-            'class_id': self.cls1['id'],
-            'name': '+82101234',
-            'number': '94'
-        })
-        # Enroll 10 more students to exceed preview limit
-        for i in range(3, 13):
-            self.service.student(self.teacher1['id'], {
-                'class_id': self.cls1['id'],
-                'name': f'일반학생{i}',
-                'number': str(i)
-            })
-
-        prev = self.service.preview_education_office_csv(self.teacher1['id'], self.cls1['id'])
-        self.assertEqual(prev['adapter_status'], 'unsupported_prototype')
-        self.assertIn('범용 매핑 시제품', prev['notice'])
-        self.assertGreaterEqual(prev['total_rows'], 16)
-        self.assertEqual(len(prev['preview_rows']), 10)  # preview is 10 rows
-
-        csv_str = self.service.export_education_office_csv(self.teacher1['id'], self.cls1['id'])
-
-        # BOM verification
-        self.assertTrue(csv_str.startswith('\ufeff'), 'CSV must start with UTF-8 BOM')
-
-        # RFC 4180 parsing verification
-        reader = list(csv.reader(io.StringIO(csv_str.lstrip('\ufeff'))))
-        headers = reader[0]
-        self.assertEqual(headers, ["번호", "이름", "교과", "단원", "평가문항", "성취수준", "교사피드백", "평가일자"])
-
-        # Check all enrolled students are in the exported CSV (no 10-row truncation)
-        names = [r[1] for r in reader[1:]]
-        for i in range(3, 13):
-            self.assertIn(f'일반학생{i}', names)
-
-        # Formula injection defense check:
-        # Values starting with =, +, -, @ must be neutralized with leading '
-        self.assertIn("'=SUM(1,2)", names)
-        self.assertIn("'-cmd|calc!A0", names)
-        self.assertIn("'@danger", names)
-        self.assertIn("'+82101234", names)
-
-        # HTTP API dispatch check
-        t1_token, _ = self.service.login({'login': 'teacher-stage4', 'password': 'stage4-password-123'})
-        h_csv = MockHandler(
-            path=f'/api/essay/education-office-csv-download?class_id={self.cls1["id"]}',
-            method='GET',
-            cookie=f'essay_session={t1_token}'
-        )
-        essay_api.dispatch(h_csv)
-        self.assertEqual(h_csv.status, 200)
-        self.assertEqual(h_csv.sent_headers.get('Content-Type'), 'text/csv; charset=utf-8')
 
     # --------------------------------------------------------------------------
     # W36 Tests: Conditional Retention & Deletion Policy (Dual Cryptographic Auth & Real Deletion)

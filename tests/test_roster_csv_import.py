@@ -497,7 +497,7 @@ class ClientCsvEncodingTests(unittest.TestCase):
 
 
 class ExportPermissionTests(unittest.TestCase):
-    def test_preview_requires_export_action_and_roster_scope(self):
+    def test_export_requires_export_action_and_roster_scope(self):
         calls = []
 
         class FakeIdentity:
@@ -512,6 +512,7 @@ class ExportPermissionTests(unittest.TestCase):
             def __init__(self):
                 self.identity = FakeIdentity()
                 self.db = MockFirestore()
+                self.assessment = None
 
             def _teacher(self, actor):
                 if actor.get("role") != "teacher":
@@ -522,10 +523,10 @@ class ExportPermissionTests(unittest.TestCase):
                 return "uid-a"
 
         export = FakeExport()
-        result = export.preview_education_office_csv(TEACHER, "class-a")
+        result = export.export_csv(TEACHER, "class-a")
         self.assertEqual(calls, [("uid-a", "class-a", "export", True)])
-        self.assertEqual(result["adapter_status"], "unsupported_prototype")
-        self.assertIn("공식", result["notice"])
+        self.assertTrue(result.lstrip("\N{BYTE ORDER MARK}").startswith("과제명"))
+        self.assertFalse(hasattr(export, "preview_education_office_csv"))
 
 
 if __name__ == "__main__":
