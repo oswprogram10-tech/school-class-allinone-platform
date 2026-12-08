@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const roles={teacher:{app:"com.thinkgrow.offline.teacher",role:"teacher",session:"/api/essay/session",login:"/교사용_프로그램/essay.html"},student:{app:"com.thinkgrow.offline.student",role:"student",session:"/api/essay/session",login:"/학생용_프로그램/essay.html"},parent:{app:"com.thinkgrow.offline.parent",role:"guardian",session:"/api/essay/guardian/session",login:"/guardian.html"}};
+const roles={teacher:{app:"com.thinkgrow.offline.teacher",role:"teacher",session:"/api/essay/session",login:"/교사용_프로그램/essay.html"},student:{app:"com.thinkgrow.offline.student",role:"student",session:"/api/essay/session",login:"/학생용_프로그램/essay.html"},parent:{app:"com.thinkgrow.offline.parent",role:"guardian",session:"/api/essay/guardian/session",login:"/parent/"}};
 let selectedAssignments=[];
 let enabled=false,busy=false,actor=null,generation=0,expiresAt=0,timer;
 function message(text){$("status").textContent=text;}

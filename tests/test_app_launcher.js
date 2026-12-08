@@ -223,7 +223,7 @@ function response(status, body) {
     api.renderSignedOut(page, page.elements['apps-list']);
     const links = all(page.elements['apps-list'], 'a');
     assert.deepEqual(links.map(link => link.getAttribute('href')),
-      ['/교사용_프로그램/essay.html', '/학생용_프로그램/essay.html', '/school-admin.html']);
+      ['/교사용_프로그램/essay.html', '/학생용_프로그램/essay.html', '/school/']);
     assert.equal(all(page.elements['apps-list'], 'article').length, 0);
   });
 

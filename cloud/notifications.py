@@ -560,7 +560,7 @@ class NotificationService:
         title, body = EVENTS[event_type]
         target_path = {"teacher": "/교사용_프로그램/essay.html",
                        "student": "/학생용_프로그램/essay.html",
-                       "guardian": "/guardian.html"}.get(role, "/")
+                       "guardian": "/parent/"}.get(role, "/")
         payload = json.dumps({"title": title, "body": body, "url": target_path}, ensure_ascii=False)
         try:
             from pywebpush import WebPushException, webpush
