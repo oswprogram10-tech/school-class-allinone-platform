@@ -272,6 +272,10 @@
 
 2026-12-09. `cloud/notifications.py`(푸시 알림 `url` 교사·학생), `cloud/oidc_provider.py`(`_TEACHER_LOGIN`·`_STUDENT_LOGIN`), `cloud/api_server.py`(`student_direct_url` → `/student/`), `cloud/inquiry_service.py`(`launch_url` → `/student/game-entry.html?…`), `cloud/server_game_gateway.js`(학생 돌아가기 → `/student/essay.html`)의 옛 폴더 이름을 영문으로 바꿨다(다섯 파일 모두 옛 이름 0곳, 보호자 `/guardian.html`은 그대로). 시험은 `tests/test_oidc_flow.py` 150줄, `tests/test_server_game_gateway.js` 51·103줄만 새 주소로 바꿨다(다른 시험은 이 다섯 파일의 결과를 옛 주소로 검사하지 않음). `test_server_game_gateway.js`는 학생 돌아가기 주소가 든 시작 화면의 SHA-256(`V3.launch`) 고정값 하나도 새로 계산해 바꿨다(바뀐 것은 주소뿐). 통과: `test_oidc_flow` 7개, `node --test tests/test_server_game_gateway.js` 34개(이 작업 폴더에 `ws`가 없어 `NODE_PATH`를 주 저장소 `cloud/node_modules`로). 배포 순서는 5장 7번(Hosting 먼저, 그다음 Cloud Run).
 
+## D3B-4 결과
+
+2026-12-09. `학생용_프로그램/essay.html` 등록 스크립트의 `load` 안에 정리 코드를 더했다(옛 범위 이름은 `'학생용' + '_프로그램'` 두 조각으로 실행 때 만듦; 자기 위치가 옛 경로면 아무것도 안 함; 모든 단계 `.catch`). `sw.js`·화면 모양·교사 화면은 그대로. 시험: `test_student_service_worker.js`에 (a)(b) 두 경우 추가(전체 12개 통과), `test_firebase_foundation.py`에 빌드 결과에 두 조각 이름이 남았는지 검사 하나. 빌드의 남은 이름 검사도 통과. 통과 숫자는 아래 보고 참조.
+
 ## D3B-1 결과
 
 2026-12-09, 로컬 Hosting 에뮬레이터만(운영 Hosting 아님). firebase-tools 15.19.1(저장소 고정), 자바 21, 포트 5078, 설정 3종(한글+퍼센트 둘 다 / 한글만 / 퍼센트만)과 옛 짧은 입구 설정 1종. 요청은 브라우저처럼 퍼센트 인코딩된 주소를 그대로 보냈고, 모든 넘기기는 302였다. 에뮬레이터는 re2 모듈이 설치되지 않아 자바스크립트 정규식으로 맞춘다(운영은 RE2).

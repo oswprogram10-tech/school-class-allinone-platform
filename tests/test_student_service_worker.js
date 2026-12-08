@@ -197,3 +197,58 @@ test('after activation every font piece named in the font CSS is downloaded once
   h.state.offline = true;
   assert.equal(await (await h.fetchEvent({ method: 'GET', mode: 'cors', url: pieces[1] })).text(), 'two');
 });
+
+// D3B-4: the registration script in essay.html removes the old-path worker and shell cache.
+function runRegistrationScript(pageHref, { registrations, caches: cacheSpec }) {
+  const html = fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay.html'), 'utf8');
+  const script = [...html.matchAll(/<script>([\s]*?[\s\S]*?)<\/script>/g)]
+    .map(m => m[1]).find(code => code.includes("'serviceWorker' in navigator"));
+  assert.ok(script, 'registration script found');
+  const events = { unregistered: [], deleted: [] };
+  const loads = [];
+  const fakeCaches = {
+    keys: async () => Object.keys(cacheSpec),
+    open: async name => ({
+      keys: async () => cacheSpec[name].map(url => ({ url })),
+      delete: async req => { events.deleted.push([name, req.url]); return true; },
+    }),
+  };
+  const sandbox = {
+    URL, encodeURI, Promise,
+    location: { href: pageHref },
+    navigator: {
+      serviceWorker: {
+        register: async () => ({}),
+        getRegistrations: async () => registrations.map(scope => ({
+          scope, unregister: async () => { events.unregistered.push(scope); return true; },
+        })),
+      },
+    },
+    window: { addEventListener: (type, fn) => { if (type === 'load') loads.push(fn); }, caches: fakeCaches },
+    caches: fakeCaches,
+  };
+  vm.runInNewContext(script, sandbox);
+  assert.equal(loads.length, 1);
+  loads[0]();
+  return new Promise(resolve => setTimeout(() => resolve(events), 30));
+}
+
+const OLD_PATH = '/' + encodeURI('학생용' + '_프로그램') + '/';
+const SPEC = {
+  registrations: [ORIGIN + OLD_PATH, ORIGIN + '/student/'],
+  caches: {
+    'thinkgrow-student-shell-v1': [ORIGIN + OLD_PATH + 'essay.html', ORIGIN + '/student/essay.html'],
+    'other-cache': [ORIGIN + OLD_PATH + 'x.js'],
+  },
+};
+
+test('new student page removes only the old-path registration and cached shell entries', async () => {
+  const events = await runRegistrationScript(ORIGIN + '/student/essay.html', SPEC);
+  assert.deepEqual(events.unregistered, [ORIGIN + OLD_PATH]);
+  assert.deepEqual(events.deleted, [['thinkgrow-student-shell-v1', ORIGIN + OLD_PATH + 'essay.html']]);
+});
+
+test('a page opened on the old path removes nothing', async () => {
+  const events = await runRegistrationScript(ORIGIN + OLD_PATH + 'essay.html', SPEC);
+  assert.deepEqual(events, { unregistered: [], deleted: [] });
+});

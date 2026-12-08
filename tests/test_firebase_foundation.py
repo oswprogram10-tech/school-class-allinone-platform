@@ -189,6 +189,11 @@ class FirebaseFoundationTests(unittest.TestCase):
         teacher = (self.output / "hosting" / "teacher" / "essay.html").read_text(encoding="utf-8")
         self.assertNotIn("serviceWorker", teacher)
 
+    def test_student_page_keeps_the_split_old_path_for_the_worker_cleanup(self):
+        # D3B-4: the two-piece name survives the build rewrite, so the cleanup still targets the old path.
+        student = (self.output / "hosting" / "student" / "essay.html").read_text(encoding="utf-8")
+        self.assertIn("encodeURI('학생용' + '_프로그램')", student)
+
     def test_login_screen_split_preserves_teacher_and_student_cloud_flows(self):
         teacher = (self.output / "hosting" / "teacher" / "essay.html").read_text(encoding="utf-8")
         student = (self.output / "hosting" / "student" / "essay.html").read_text(encoding="utf-8")

@@ -17,6 +17,31 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
+        // D3B-4: drop the worker registration and cached shell left under the old role
+        // folder path. The name is built from two pieces on purpose: the Hosting build
+        // rewrites the whole word, and this value must keep the old path.
+        var legacy = '/' + encodeURI('학생용' + '_프로그램') + '/';
+        var own = new URL('./', location.href).pathname;
+        if (own !== legacy) {
+          navigator.serviceWorker.getRegistrations().then(function (list) {
+            list.forEach(function (r) {
+              if (new URL(r.scope).pathname === legacy) r.unregister().catch(function () {});
+            });
+          }).catch(function () {});
+          if (window.caches) {
+            caches.keys().then(function (names) {
+              names.filter(function (n) { return n.indexOf('thinkgrow-student-shell-') === 0; }).forEach(function (n) {
+                caches.open(n).then(function (cache) {
+                  return cache.keys().then(function (reqs) {
+                    reqs.forEach(function (req) {
+                      if (new URL(req.url).pathname.indexOf(legacy) === 0) cache.delete(req).catch(function () {});
+                    });
+                  });
+                }).catch(function () {});
+              });
+            }).catch(function () {});
+          }
+        }
       });
     }
   </script>
