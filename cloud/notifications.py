@@ -558,8 +558,8 @@ class NotificationService:
             return
         subscriptions = self.db.collection("pushSubscriptions").where("owner_key", "==", owner).stream()
         title, body = EVENTS[event_type]
-        target_path = {"teacher": "/교사용_프로그램/essay.html",
-                       "student": "/학생용_프로그램/essay.html",
+        target_path = {"teacher": "/teacher/essay.html",
+                       "student": "/student/essay.html",
                        "guardian": "/parent/"}.get(role, "/")
         payload = json.dumps({"title": title, "body": body, "url": target_path}, ensure_ascii=False)
         try:

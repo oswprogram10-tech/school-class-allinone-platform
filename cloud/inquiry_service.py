@@ -1863,7 +1863,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
             "room_mode": "shared_class",
             "is_running": is_running,
             "room_notice": "학급 공용 게임 방에 모둠 협력으로 참여합니다.",
-            "launch_url": f"/학생용_프로그램/game-entry.html?activity_id={act['id']}&game_id={expected_game_id}",
+            "launch_url": f"/student/game-entry.html?activity_id={act['id']}&game_id={expected_game_id}",
         }
 
     # --------------------------------------------------------------------------

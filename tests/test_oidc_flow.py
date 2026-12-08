@@ -147,7 +147,7 @@ class OidcFlowTests(unittest.TestCase):
         text=page.body.decode()
         self.assertIn("생각쑥쑥에 먼저 로그인해 주세요",text);self.assertNotIn("<script",text.lower())
         from urllib.parse import quote
-        self.assertIn("/교사용_프로그램/essay.html?next="+quote("/api/oidc/authorize?"+query,safe=""),text)
+        self.assertIn("/teacher/essay.html?next="+quote("/api/oidc/authorize?"+query,safe=""),text)
         self.assertEqual(page.response_headers["Cache-Control"],"no-store")
         self.assertEqual(page.response_headers["X-Frame-Options"],"DENY")
         self.assertIn("default-src 'none'",page.response_headers["Content-Security-Policy"])

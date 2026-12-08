@@ -268,6 +268,10 @@
 - 카드에 없던 결정: 원본 `교사용_프로그램/교사용_프로그램.html`·`학생용_프로그램/학생용_프로그램.html`(LAN용 `index.html`로 가는 423바이트 이동 쪽지)은 파일 이름에 옛 이름이 들어 있어 검사에 걸렸다. Hosting 결과에서 이 둘을 뺐다(옛 주소로 열면 404). 또 빌더가 옛 산출물 삭제 뒤 빈 폴더(옛 한글 폴더)도 지우게 했다.
 - 남긴 것: Firebase 에뮬레이터는 띄우지 않았다(카드 지시). 운영 Hosting에서 `(?P<rest>` 수락과 한글·퍼센트 중 맞는 쪽은 D3B-5 배포 확인. 원본 한글 주소는 그대로(빌드가 바꿈).
 
+## D3B-3 결과
+
+2026-12-09. `cloud/notifications.py`(푸시 알림 `url` 교사·학생), `cloud/oidc_provider.py`(`_TEACHER_LOGIN`·`_STUDENT_LOGIN`), `cloud/api_server.py`(`student_direct_url` → `/student/`), `cloud/inquiry_service.py`(`launch_url` → `/student/game-entry.html?…`), `cloud/server_game_gateway.js`(학생 돌아가기 → `/student/essay.html`)의 옛 폴더 이름을 영문으로 바꿨다(다섯 파일 모두 옛 이름 0곳, 보호자 `/guardian.html`은 그대로). 시험은 `tests/test_oidc_flow.py` 150줄, `tests/test_server_game_gateway.js` 51·103줄만 새 주소로 바꿨다(다른 시험은 이 다섯 파일의 결과를 옛 주소로 검사하지 않음). `test_server_game_gateway.js`는 학생 돌아가기 주소가 든 시작 화면의 SHA-256(`V3.launch`) 고정값 하나도 새로 계산해 바꿨다(바뀐 것은 주소뿐). 통과: `test_oidc_flow` 7개, `node --test tests/test_server_game_gateway.js` 34개(이 작업 폴더에 `ws`가 없어 `NODE_PATH`를 주 저장소 `cloud/node_modules`로). 배포 순서는 5장 7번(Hosting 먼저, 그다음 Cloud Run).
+
 ## D3B-1 결과
 
 2026-12-09, 로컬 Hosting 에뮬레이터만(운영 Hosting 아님). firebase-tools 15.19.1(저장소 고정), 자바 21, 포트 5078, 설정 3종(한글+퍼센트 둘 다 / 한글만 / 퍼센트만)과 옛 짧은 입구 설정 1종. 요청은 브라우저처럼 퍼센트 인코딩된 주소를 그대로 보냈고, 모든 넘기기는 302였다. 에뮬레이터는 re2 모듈이 설치되지 않아 자바스크립트 정규식으로 맞춘다(운영은 RE2).

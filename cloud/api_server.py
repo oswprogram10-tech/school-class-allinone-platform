@@ -571,7 +571,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                         raise IdentityError("교사 권한이 필요합니다.", 403, "ACCESS_DENIED")
                     if settings.onboarding_required:
                         account_setup().require_access(actor)
-                    self.send_json(200, {"student_direct_url": settings.public_origin + "/학생용_프로그램/",
+                    self.send_json(200, {"student_direct_url": settings.public_origin + "/student/",
                                          "storage_measurement": "not_available_in_cloud"})
                 except Exception as error:
                     self.identity_error(error)
