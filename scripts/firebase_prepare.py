@@ -14,7 +14,7 @@ from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
 from scripts.wiki_build import source_hash as wiki_source_hash  # noqa: E402
 from scripts.public_origin import LEGACY_HOSTS, PUBLIC_ORIGIN  # noqa: E402  (domain plan D-2)
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
-WIKI_EXTENSIONS = WEB_EXTENSIONS | {".pf_index", ".pf_frag", ".pf_text", ".pf_meta", ".pf_split", ".pf_fragment"}
+WIKI_EXTENSIONS = WEB_EXTENSIONS | {".pf_index", ".pf_frag", ".pf_text", ".pf_meta", ".pf_split", ".pf_fragment", ".pagefind"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
 # Public data files that may ship (JSON is otherwise kept out of the bundle).
 WEB_DATA_NAMES = {"korean-holidays.json"}

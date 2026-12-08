@@ -72,6 +72,24 @@ class WikiPrepareTests(unittest.TestCase):
             self.assertNotIn("wiki/secret.txt", entries)
             self.assertNotIn("wiki/data.json", entries)
 
+    def test_pagefind_search_module_is_copied(self):
+        # Pagefind loads its search engine from pagefind/wasm.<lang>.pagefind; without it the
+        # wiki search box stays on "Searching..." forever.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_wiki_dist(root, {"index.html": b"home", "pagefind/wasm.unknown.pagefind": b"wasm"})
+            self.assertEqual(wiki_entries(root)["wiki/pagefind/wasm.unknown.pagefind"], b"wasm")
+
+    @unittest.skipUnless((ROOT / "wiki" / "dist").is_dir(), "wiki/dist가 없습니다")
+    def test_real_build_is_copied_whole(self):
+        dist = ROOT / "wiki" / "dist"
+        built = {"wiki/" + p.relative_to(dist).as_posix() for p in dist.rglob("*") if p.is_file()} - {"wiki/.source-hash"}
+        try:
+            copied = set(wiki_entries(ROOT))
+        except ValueError as stale:
+            self.skipTest(str(stale))
+        self.assertEqual(sorted(built - copied), [])
+
     def test_missing_wiki_keeps_existing_prepare_behaviour(self):
         with tempfile.TemporaryDirectory() as temp:
             self.assertEqual(wiki_entries(Path(temp)), {})

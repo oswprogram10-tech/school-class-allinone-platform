@@ -92,6 +92,30 @@ class WikiContentTests(unittest.TestCase):
             for pattern in FORBIDDEN_PATTERNS:
                 self.assertIsNone(pattern.search(text), f"공개 금지 모양: {path}: {pattern.pattern}")
 
+    def test_landing_guide_links_open_existing_wiki_pages(self):
+        # WIKI-10: the landing's 기능 안내 / 자세히 보기 links go to /wiki/ and are shown.
+        landing = (ROOT / "cloud" / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("const GUIDE_READY = true;", landing)
+        self.assertNotIn("/guide.html", landing)
+        source_routes = {route.rstrip("/") + "/" for route in (page_route(path.relative_to(DOCS)) for path in DOCS.rglob("*.mdx"))}
+        guides = re.findall(r'<a [^>]*data-guide="([a-z]*)"[^>]*>', landing)
+        self.assertEqual(sorted(guides), ["", "", "activities", "assignments", "school"])
+        for tag in re.findall(r'<a [^>]*data-guide="[a-z]*"[^>]*>', landing):
+            href = re.search(r'href="([^"]+)"', tag).group(1)
+            self.assertIn(href, source_routes, tag)
+        # The installer's offline submit has no wiki page yet (student/offline is the web app's
+        # connection banner), so that link stays out of the reveal.
+        self.assertRegex(landing, r'<a [^>]*data-guide-later="offline"[^>]*hidden>')
+
+    def test_light_theme_flips_the_custom_gray_scale(self):
+        # Unlayered :root grays beat Starlight's layered light palette, so light mode must set
+        # its own (dark text) scale or the page shows light text on a light background.
+        css = (ROOT / "wiki" / "src" / "styles" / "custom.css").read_text(encoding="utf-8")
+        light = re.search(r":root\[data-theme='light'\]\s*\{(.*?)\}", css, re.S).group(1)
+        for name in ("white", "gray-1", "gray-2", "gray-3", "black"):
+            self.assertIn(f"--sl-color-{name}:", light, name)
+        self.assertIn("--sl-color-white: #070b0d;", light)
+
 
 if __name__ == "__main__":
     unittest.main()
