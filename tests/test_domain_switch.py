@@ -90,6 +90,17 @@ class ShortEntranceTests(unittest.TestCase):
                 self.assertFalse(pattern.match(short + "x"))
             self.assertFalse(re.match("^/school/?$", "/school/apply"))
 
+    def test_local_preview_server_follows_the_short_entrances(self):
+        # tests/run_firebase_preview.js serves the build through cloud.api_server, not Hosting.
+        from cloud.api_server import preview_redirects
+        rules = preview_redirects()
+        for short, source in SHORT.items():
+            for path in (short, short + "/"):
+                hits = [(destination, status) for pattern, destination, status in rules if pattern.fullmatch(path)]
+                self.assertEqual(len(hits), 1, path)
+                self.assertEqual((unquote(hits[0][0]), hits[0][1]), ("/" + source.removeprefix("cloud/site/"), 302), path)
+        self.assertFalse(any(pattern.fullmatch("/teacherx") for pattern, _, _ in rules))
+
     def test_landing_links_use_the_short_entrances(self):
         page = read("cloud/site/index.html")
         for href in ("/teacher", "/teacher#signup", "/student", "/parent", "/school", "/school/apply"):
