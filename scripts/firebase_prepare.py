@@ -357,7 +357,8 @@ def prepare(root, output, origin_kind="production"):
     # The wiki is a separately built static site. Keep it below /wiki/ and do not
     # let arbitrary source or generated files enter the existing Hosting bundle.
     for name, data in wiki_entries(root).items():
-        add(name, data)
+        # D-2: wiki pages opened on the old hosts move to the public address too.
+        add(name, canonical_cloud_page(data) if name.endswith(".html") else data)
     # The download catalog is public metadata; other arbitrary JSON remains excluded.
     catalog_path = root / "cloud/site/downloads/catalog.json"
     if catalog_path.exists():

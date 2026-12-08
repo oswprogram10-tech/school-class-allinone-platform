@@ -39,6 +39,8 @@ class PublicOriginTests(unittest.TestCase):
                          'location.replace("https://thinkgrow.kr"+location.pathname+location.search+location.hash);')
         # The new address itself never redirects (no loop).
         self.assertNotIn('location.hostname==="thinkgrow.kr"', page)
+        # Wiki pages (/wiki/) get the same redirect as the app pages.
+        self.assertIn('canonical_cloud_page(data) if name.endswith(".html") else data', read("scripts/firebase_prepare.py"))
 
     def test_release_tools_use_the_public_address(self):
         probe = read("scripts/live_school_signup_probe.py")
