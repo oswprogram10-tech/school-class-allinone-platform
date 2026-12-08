@@ -34,8 +34,8 @@ class BuildPatchAnchorTests(unittest.TestCase):
 
     def test_current_sources_build_without_missing_anchor(self):
         prepare(ROOT, self.output)
-        self.assertTrue((self.output / "hosting/교사용_프로그램/essay-app.js").is_file())
-        self.assertTrue((self.output / "hosting/학생용_프로그램/essay-app.js").is_file())
+        self.assertTrue((self.output / "hosting/teacher/essay-app.js").is_file())
+        self.assertTrue((self.output / "hosting/student/essay-app.js").is_file())
 
     def test_source_copy_of_the_generated_game_origin_config_fails_build(self):
         with tempfile.TemporaryDirectory() as temp:

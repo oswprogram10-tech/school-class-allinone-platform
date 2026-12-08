@@ -259,6 +259,15 @@
 3. 교실 PC판(LAN, `서버/start_server.py`) 재작성 계획 문서가 없다. 그리고 `thinkgrow-offline-app`은 이 두 폴더를 쓰지 않는다. LAN판을 다시 만들 때(또는 없앨 때) 폴더 실제 이름 바꾸기(D3B-8)를 그 계획에 넣을까?
 4. 배포 시점(D-6처럼 말할 때 한 번에).
 
+## D3B-2 결과
+
+2026-12-09. 바꾼 파일: `scripts/firebase_prepare.py`(ROLE_EXPORT, `ascii_role_paths`, `check_no_old_role_names`), `firebase.production.json`·`cloud/firebase.json`(짧은 입구 도착을 영문으로, 짧은 입구 5개 뒤에 옛 주소 규칙 4개; 운영은 `(?P<rest>.+)`, 로컬은 `(?<rest>.+)`), `cloud/api_server.py`(`preview_redirects`가 `(?<이름>`을 `(?P<이름>`으로 바꿔 컴파일, `serve_preview`가 `:이름`을 묶음 값으로 채움), 시험 `test_domain_switch`·`test_firebase_foundation`·`test_build_patch_anchors`·`test_prepare_online_release`·`run_firebase_preview.js`·`run_edge_offline_service_worker.js`.
+
+- 바꿔 쓰기는 `.html .js .mjs .css`, `wiki/`·`vendor` 제외, 한글·퍼센트(대/소문자) 4종 → 영문. 그 뒤 모든 결과의 이름·내용에 옛 이름이 남으면 `ValueError`.
+- 시험: `test_domain_switch`·`test_firebase_foundation`·`test_build_patch_anchors`·`test_prepare_online_release`·`test_firebase_build_source` 47개 통과. `node tests/run_firebase_preview.js` 1회 통과(옛 한글 주소 → `/teacher/essay.html?view=vote` 넘기기 확인 추가; 이 작업 폴더에는 playwright가 없어 `NODE_PATH`를 주 저장소 `node_modules`로 지정).
+- 카드에 없던 결정: 원본 `교사용_프로그램/교사용_프로그램.html`·`학생용_프로그램/학생용_프로그램.html`(LAN용 `index.html`로 가는 423바이트 이동 쪽지)은 파일 이름에 옛 이름이 들어 있어 검사에 걸렸다. Hosting 결과에서 이 둘을 뺐다(옛 주소로 열면 404). 또 빌더가 옛 산출물 삭제 뒤 빈 폴더(옛 한글 폴더)도 지우게 했다.
+- 남긴 것: Firebase 에뮬레이터는 띄우지 않았다(카드 지시). 운영 Hosting에서 `(?P<rest>` 수락과 한글·퍼센트 중 맞는 쪽은 D3B-5 배포 확인. 원본 한글 주소는 그대로(빌드가 바꿈).
+
 ## D3B-1 결과
 
 2026-12-09, 로컬 Hosting 에뮬레이터만(운영 Hosting 아님). firebase-tools 15.19.1(저장소 고정), 자바 21, 포트 5078, 설정 3종(한글+퍼센트 둘 다 / 한글만 / 퍼센트만)과 옛 짧은 입구 설정 1종. 요청은 브라우저처럼 퍼센트 인코딩된 주소를 그대로 보냈고, 모든 넘기기는 302였다. 에뮬레이터는 re2 모듈이 설치되지 않아 자바스크립트 정규식으로 맞춘다(운영은 RE2).

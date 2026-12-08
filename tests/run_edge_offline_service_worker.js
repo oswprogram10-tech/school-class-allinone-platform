@@ -187,7 +187,7 @@ async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const port = server.address().port;
   const origin = 'http://127.0.0.1:' + port;
-  const appUrl = origin + '/학생용_프로그램/essay.html';
+  const appUrl = origin + '/student/essay.html';
 
   const debugPort = await freePort();
   const browser = spawn(edge, [
