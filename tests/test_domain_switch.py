@@ -14,9 +14,15 @@ from scripts import game_origin  # noqa: E402
 from scripts.firebase_prepare import canonical_cloud_page  # noqa: E402
 from scripts.public_origin import GAME_ORIGIN, LEGACY_HOSTS, OIDC_ISSUER, PUBLIC_ORIGIN  # noqa: E402
 
-SHORT = {"/teacher": "교사용_프로그램/essay.html", "/student": "학생용_프로그램/essay.html",
-         "/parent": "cloud/site/guardian.html", "/school": "cloud/site/school-admin.html",
-         "/school/apply": "cloud/site/school-apply.html"}
+# short entrance -> (source file on disk, path of the Hosting result it must lead to)
+SHORT = {"/teacher": ("교사용_프로그램/essay.html", "/교사용_프로그램/essay.html"),
+         "/student": ("학생용_프로그램/essay.html", "/학생용_프로그램/essay.html"),
+         "/parent": ("cloud/site/guardian.html", "/parent/"),
+         "/school": ("cloud/site/school-admin.html", "/school/"),
+         "/school/apply": ("cloud/site/school-apply.html", "/school/apply/")}
+# D3B-7: old page addresses of the three site pages -> new address (302, after the short entrances)
+OLD_PAGES = {"/guardian.html": "/parent/", "/school-admin.html": "/school/", "/school-apply.html": "/school/apply/"}
+SITE_EXPORT = ("parent/index.html", "school/index.html", "school/apply/index.html")
 
 
 def read(rel):
@@ -72,41 +78,76 @@ class ShortEntranceTests(unittest.TestCase):
     def test_hosting_redirects_each_short_path_to_an_existing_role_page(self):
         for rel in ("firebase.production.json", "cloud/firebase.json"):
             found = {}
+            old_pages = {}
+            order = []
             for rule in self.redirects(rel):
                 if "regex" not in rule:
                     continue
-                match = re.fullmatch(r"\^(/[a-z/]+)/\?\$", rule["regex"])
-                self.assertTrue(match, rule)
-                # 302 while D-3b may still move the role pages; a cached 301 would outlive that.
                 self.assertEqual(rule["type"], 302, rule)
                 self.assertTrue(rule["destination"].isascii(), "percent-encoded Location header")
-                found[match.group(1)] = unquote(rule["destination"])
+                match = re.fullmatch(r"\^(/[a-z/]+)\$|\^(/[a-z/]+)/\?\$", rule["regex"])
+                if match:
+                    path = match.group(1) or match.group(2)
+                    found[path] = unquote(rule["destination"])
+                    order.append(("short", path))
+                    continue
+                old = re.fullmatch(r"\^(/[a-z-]+)\\\.html\$", rule["regex"])
+                self.assertTrue(old, rule)
+                old_pages[old.group(1) + ".html"] = rule["destination"]
+                order.append(("old", old.group(1)))
             self.assertEqual(set(found), set(SHORT), rel)
-            for short, source in SHORT.items():
+            for short, (source, destination) in SHORT.items():
                 self.assertTrue((ROOT / source).is_file(), source)
-                self.assertEqual(found[short], "/" + source.removeprefix("cloud/site/"), (rel, short))
-            for short in SHORT:
+                self.assertEqual(found[short], destination, (rel, short))
+            self.assertEqual(old_pages, OLD_PAGES, rel)
+            kinds = [kind for kind, _ in order]
+            self.assertEqual(kinds, sorted(kinds, key=lambda kind: kind == "old"), "old addresses come after the short entrances")
+            # Short entrances to the new site pages never match the trailing-slash address (no redirect loop).
+            for short in ("/parent", "/school", "/school/apply"):
+                pattern = re.compile("^" + short + "$")
+                self.assertTrue(pattern.match(short))
+                self.assertFalse(pattern.match(short + "/"), short)
+                self.assertFalse(pattern.match(short + "x"))
+            for short in ("/teacher", "/student"):
                 pattern = re.compile("^" + short + "/?$")
                 self.assertTrue(pattern.match(short) and pattern.match(short + "/"))
                 self.assertFalse(pattern.match(short + "x"))
-            self.assertFalse(re.match("^/school/?$", "/school/apply"))
+            self.assertFalse(re.match("^/school$", "/school/apply"))
 
     def test_local_preview_server_follows_the_short_entrances(self):
         # tests/run_firebase_preview.js serves the build through cloud.api_server, not Hosting.
         from cloud.api_server import preview_redirects
         rules = preview_redirects()
-        for short, source in SHORT.items():
-            for path in (short, short + "/"):
-                hits = [(destination, status) for pattern, destination, status in rules if pattern.fullmatch(path)]
+        for short, (source, destination) in SHORT.items():
+            paths = (short, short + "/") if short in ("/teacher", "/student") else (short,)
+            for path in paths:
+                hits = [(target, status) for pattern, target, status in rules if pattern.fullmatch(path)]
                 self.assertEqual(len(hits), 1, path)
-                self.assertEqual((unquote(hits[0][0]), hits[0][1]), ("/" + source.removeprefix("cloud/site/"), 302), path)
+                self.assertEqual((unquote(hits[0][0]), hits[0][1]), (destination, 302), path)
+        for old, new in OLD_PAGES.items():
+            hits = [(target, status) for pattern, target, status in rules if pattern.fullmatch(old)]
+            self.assertEqual(hits, [(new, 302)], old)
+        # The new addresses are served as files, not redirected again.
+        for path in ("/parent/", "/school/", "/school/apply/"):
+            self.assertFalse(any(pattern.fullmatch(path) for pattern, _, _ in rules), path)
         self.assertFalse(any(pattern.fullmatch("/teacherx") for pattern, _, _ in rules))
+
+    def test_build_exports_the_site_pages_to_the_new_paths_only(self):
+        from scripts import firebase_prepare
+        self.assertEqual(firebase_prepare.SITE_PAGE_EXPORT,
+                         {"guardian.html": "parent/index.html", "school-admin.html": "school/index.html",
+                          "school-apply.html": "school/apply/index.html"})
+        source = read("scripts/firebase_prepare.py")
+        self.assertIn("SITE_PAGE_EXPORT.get(relative.as_posix()", source)
+        self.assertIn("for old_name in SITE_PAGE_EXPORT:", source)
 
     def test_landing_links_use_the_short_entrances(self):
         page = read("cloud/site/index.html")
-        for href in ("/teacher", "/teacher#signup", "/student", "/parent", "/school", "/school/apply"):
+        for href in ("/teacher", "/teacher#signup", "/student", "/parent/", "/school/", "/school/apply/"):
             self.assertIn(f'href="{href}"', page)
         for old in ("교사용_프로그램/", "학생용_프로그램/", "guardian.html", "school-admin.html", "school-apply.html"):
+            self.assertNotIn(old, page)
+        for old in ('href="/parent"', 'href="/school"', 'href="/school/apply"'):
             self.assertNotIn(old, page)
 
     def test_student_login_qr_uses_the_short_entrance(self):

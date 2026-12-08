@@ -25,8 +25,8 @@ const VIEWPORTS = {laptop: {width: 1280, height: 800}, phone: {width: 390, heigh
 const ROLES = [
   {name: '교사', href: '/teacher', page: '/교사용_프로그램/essay.html', heading: '교사 로그인', needsApi: true},
   {name: '학생', href: '/student', page: '/학생용_프로그램/essay.html', heading: '학생 로그인', needsApi: true},
-  {name: '보호자', href: '/parent', page: '/guardian.html', heading: '로그인', needsApi: false},
-  {name: '학교 관리자', href: '/school', page: '/school-admin.html', heading: '학교 학습 현황', needsApi: false},
+  {name: '보호자', href: '/parent/', page: '/parent/', heading: '로그인', needsApi: false},
+  {name: '학교 관리자', href: '/school/', page: '/school/', heading: '학교 학습 현황', needsApi: false},
 ];
 const report = {origin, readOnly: true, loggedIn: false, withApi, startedAt: new Date().toISOString(), checks: [], passed: false};
 
@@ -103,7 +103,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
         await page.keyboard.press('Escape');
         expect(await menu.isHidden(), 'Esc로 안 닫힘');
         const pills = await page.locator('a.pill').evaluateAll(a => a.map(x => [x.textContent.trim(), x.getAttribute('href')]));
-        for (const [text, href] of [['교사 가입', '/teacher#signup'], ['학교 등록 신청', '/school/apply']]) {
+        for (const [text, href] of [['교사 가입', '/teacher#signup'], ['학교 등록 신청', '/school/apply/']]) {
           const found = pills.filter(([t]) => t === text).map(([, h]) => h);
           expect(found.length >= 1 && found.every(h => h === href), text + ' 링크: ' + (found.join(', ') || '없음'));
         }
@@ -143,6 +143,25 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       await page.waitForFunction(() => { const r = document.getElementById('school-code-preview-form').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }, null, {timeout: 12000});
       await box.screenshot({path: path.join(output, 'teacher-signup-open.png')});
       expect(page.errors.length === 0, '스크립트 오류: ' + page.errors[0]);
+    });
+
+    // D3B-7: the old page addresses go to the new ones (302) and keep the query.
+    await check('옛 보호자 주소 /guardian.html?x=1#me → /parent/ (질의 유지)', async () => {
+      await Promise.all(context.pages().map(p => p.close()));
+      const page = await openPage(context, origin + '/guardian.html?x=1#me');
+      const url = new URL(page.url());
+      expect(url.pathname === '/parent/', '도착 경로가 ' + url.pathname);
+      expect(url.searchParams.get('x') === '1', '질의 x=1이 사라짐: ' + url.search);
+    });
+    await check('옛 학교 관리자 주소 /school-admin.html → /school/', async () => {
+      await Promise.all(context.pages().map(p => p.close()));
+      const page = await openPage(context, origin + '/school-admin.html');
+      expect(new URL(page.url()).pathname === '/school/', '도착 경로가 ' + new URL(page.url()).pathname);
+    });
+    await check('옛 학교 이용 신청 주소 /school-apply.html → /school/apply/', async () => {
+      await Promise.all(context.pages().map(p => p.close()));
+      const page = await openPage(context, origin + '/school-apply.html');
+      expect(new URL(page.url()).pathname === '/school/apply/', '도착 경로가 ' + new URL(page.url()).pathname);
     });
   } finally {
     await browser.close();

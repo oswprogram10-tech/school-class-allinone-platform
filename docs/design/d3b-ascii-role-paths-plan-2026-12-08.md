@@ -260,3 +260,28 @@
 ## D3B-7 결과
 
 (D3B-7에서 채움)
+
+### 에뮬레이터 확인 (2026-12-09)
+
+저장소 밖 임시 폴더, Hosting 에뮬레이터만(`demo-d3b7`, 포트 5077), `cloud/firebase.json`의 `redirects`를 그대로 사용. 저장소가 고정한 firebase-tools 15.19.1은 이 작업 폴더에 설치돼 있지 않아 전역에 있던 15.34.0으로 띄웠다(Hosting 에뮬레이터만 사용). 끝난 뒤 에뮬레이터 종료(포트 닫힘)와 임시 폴더 삭제를 확인했다.
+
+| 요청 | 결과 |
+|---|---|
+| `/guardian.html?invite=INV-1&x=2` | 302 → `/parent/?invite=INV-1&x=2` (질의 유지) |
+| `/school-admin.html?a=1` | 302 → `/school/?a=1` (질의 유지) |
+| `/school-apply.html` | 302 → `/school/apply/` |
+| `/parent`, `/school`, `/school/apply` | 302 → 슬래시 붙은 주소 |
+| `/parent/`, `/school/`, `/school/apply/`, `/parent/?invite=INV-1` | 200 (넘기지 않음, 무한 넘기기 없음) |
+
+참고(이 카드 범위 밖, 기존 동작): `/teacher` → 한글 폴더 퍼센트 인코딩 도착 주소가 에뮬레이터에서 한 번 더 인코딩(`%25EA…`)되어 나왔다. D3B-1에서 확인할 부분이다.
+
+### 구현 메모
+
+- `scripts/firebase_prepare.py`: `SITE_PAGE_EXPORT`로 `cloud/site` 반복에서 결과 경로만 바꾸고, 옛 이름이 결과에 있으면 `ValueError`. 원본 파일 이름은 그대로.
+- 두 설정 파일: 짧은 입구 3줄을 `^/parent$`·`^/school$`·`^/school/apply$`로, 옛 주소 3줄을 그 뒤에 더함(모두 302).
+- 링크 고침: `apps.js`, `email-verification.js`, `notifications.js`, `school-admin.html`, `school-apply.html`, `index.html`, `cloud/notifications.py`, 위키 3곳. 남긴 것: 디스크의 원본 파일 이름을 쓰는 곳, css 주석, `scripts/publish_*.py`·`live_school_signup_probe.py` 안내 문구, `docs/` 옛 기록.
+- 세 화면과 그 js의 상대 경로: 없음(html은 모두 절대 경로, `location.pathname`은 자기 자신 주소를 다시 쓰는 데만 사용).
+- 미리보기 서버(`serve_preview`): 슬래시로 끝나는 주소에 `index.html`을 이미 주고 있어 고치지 않음. 시험으로 고정(`test_firebase_foundation`).
+- 시험: `test_domain_switch`(새 규칙·무한 넘기기 방지·옛 주소 3줄), `test_firebase_foundation`(새 경로 3개 있고 옛 이름 없음, 미리보기 200·옛 주소 302+질의), `test_school_applications_public`, `test_app_launcher`, `run_post_deploy_check.js`(옛 주소 3개 추가, 실행은 배포 뒤).
+- 고치지 않은 시험: `test_guardian_portal_walkthrough.js`, `z7_guardian_site.js`, `test_z7_guardian_school_life.js`, `capture_*`는 자체 로컬 서버가 원본 파일 이름(`/guardian.html`)을 디스크에서 읽어 주는 방식이라 주소가 아니라 파일 경로다.
+- 위키 원본을 고쳤으므로 `python scripts/wiki_build.py`로 `wiki/dist`를 다시 만들었다(git 밖). 배포 전에도 다시 필요하다.
