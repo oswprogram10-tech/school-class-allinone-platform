@@ -52,6 +52,17 @@ def page_route(relative):
     return "/wiki/" + (path.as_posix().strip("/") + "/" if path.as_posix() != "." else "")
 
 
+LINK_PATTERN = re.compile(r"(?:href|\]\()=[\"']?(/wiki/[^\"' )#]+/?)|\]\((/wiki/[^ )#]+/?)[)]")
+
+
+def linked_routes():
+    linked = set()
+    for path in DOCS.rglob("*.mdx"):
+        for match in LINK_PATTERN.finditer(path.read_text(encoding="utf-8")):
+            linked.add((match.group(1) or match.group(2)).rstrip("/") + "/")
+    return linked
+
+
 class WikiContentTests(unittest.TestCase):
     def test_every_card_page_exists(self):
         missing = [path for path in EXPECTED_PAGES if not (DOCS / path).is_file()]
@@ -64,20 +75,14 @@ class WikiContentTests(unittest.TestCase):
             self.assertRegex(text, r"(?m)^title:\s*\S.+$", path.as_posix())
             self.assertRegex(text, r"(?m)^description:\s*\S.+$", path.as_posix())
 
+    def test_internal_wiki_links_point_to_existing_pages(self):
+        source_routes = {route.rstrip("/") + "/" for route in (page_route(path.relative_to(DOCS)) for path in DOCS.rglob("*.mdx"))}
+        for route in sorted(linked_routes()):
+            self.assertIn(route, source_routes, f"없는 위키 쪽을 가리키는 링크: {route}")
+
+    @unittest.skipUnless(DIST.is_dir(), "wiki/dist가 없습니다(scripts/wiki_build.py로 만든 뒤 확인)")
     def test_internal_wiki_links_resolve_in_build(self):
-        self.assertTrue(DIST.is_dir(), "먼저 scripts/wiki_build.py를 실행하세요.")
-        source_routes = {
-            page_route(path.relative_to(DOCS))
-            for path in DOCS.rglob("*.mdx")
-        }
-        linked = set()
-        link_pattern = re.compile(r"(?:href|\]\()=[\"']?(/wiki/[^\"' )#]+/?)|\]\((/wiki/[^ )#]+/?)[)]")
-        for path in DOCS.rglob("*.mdx"):
-            text = path.read_text(encoding="utf-8")
-            for match in link_pattern.finditer(text):
-                linked.add((match.group(1) or match.group(2)).rstrip("/") + "/")
-        for route in sorted(linked):
-            self.assertIn(route, {item.rstrip("/") + "/" for item in source_routes}, route)
+        for route in sorted(linked_routes()):
             target = DIST / route.removeprefix("/wiki/") / "index.html"
             self.assertTrue(target.is_file(), f"빌드 결과에 없는 위키 링크: {route}")
 
