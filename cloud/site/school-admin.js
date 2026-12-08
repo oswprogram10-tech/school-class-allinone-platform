@@ -55,7 +55,7 @@
   var BRANCHES = [
     { id: "todo", name: "할 일", fig: 1, icon: "bud", seg: 2, t: 0.15, twig: [-54, -24], side: "l",
       dir: [-0.6, -0.8], step: 54, kidSide: "l", kidIcon: "bud" },
-    { id: "sites", name: "외부 사이트", fig: 2, icon: "tendril", seg: 0, t: 0.75, twig: [60, 10], side: "r" },
+    { id: "sites", name: "외부 사이트·앱", fig: 2, icon: "tendril", seg: 0, t: 0.75, twig: [60, 10], side: "r" },
     { id: "teachers", name: "교사", fig: 3, icon: "leaf", seg: 1, t: 0.12, twig: [56, -2], side: "r",
       dir: [0.45, -0.89], step: 42, kidSide: "r", kidIcon: "leaf" },
     { id: "classes", name: "학급", fig: 4, icon: "bud", seg: 1, t: 0.3, twig: [-62, 12], side: "l",
@@ -1742,6 +1742,55 @@
 
   /* Re-rendering replaces the panel's nodes: keep keyboard focus on the same control (by id),
      or on the panel heading when the focused node is gone. */
+  /* ------------------------------------------------------------------ school apps */
+
+  /* Like the teacher's "외부 링크·앱" screen: the catalog apps a school administrator may
+   * open (B21 학교 운영). The catalog is only a list, never an access decision: each app
+   * re-checks the role on its own server through the ThinkGrow login. */
+  function schoolAdminApps() {
+    var catalog = window.THINK_GROW_APP_CATALOG;
+    var apps = catalog && Array.isArray(catalog.apps) ? catalog.apps : [];
+    return apps.filter(function (app) {
+      return app && Array.isArray(app.eligibleRoles) && app.eligibleRoles.indexOf("school_admin") !== -1;
+    });
+  }
+
+  /* A safe HTTPS entry address, or "" when the app must not link (same rule as apps.js). */
+  function appEntryUrl(app) {
+    if (!app || app.status !== "available" || typeof app.entryUrl !== "string") return "";
+    var raw = app.entryUrl.trim();
+    if (!raw || raw.length > 2048 || /[\u0000-\u001f\u007f]/.test(raw)) return "";
+    var url;
+    try { url = new URL(raw); } catch (error) { return ""; }
+    if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return "";
+    return url.href;
+  }
+
+  function renderAppsSection() {
+    var section = el("section", { className: "sa-section sa-apps", "aria-labelledby": "apps-title" }, [
+      el("h2", { id: "apps-title", text: "학교에서 함께 쓰는 앱" }),
+      el("p", { className: "sa-note", text: "앱은 새 탭에서 열립니다. 생각쑥쑥 학교 관리자 계정을 확인한 뒤 앱으로 들어가고, 이용 권한은 각 앱에서 다시 확인합니다." })
+    ]);
+    var list = el("div", { className: "sa-list" });
+    var apps = schoolAdminApps();
+    if (!apps.length) list.appendChild(emptyState("지금 열 수 있는 앱이 없습니다.", "앱이 준비되면 여기에 나타납니다."));
+    apps.forEach(function (app) {
+      var url = appEntryUrl(app);
+      var name = app.name || "이름 없는 앱";
+      var info = el("div", { className: "sa-card-info" }, [
+        el("h3", { text: name }),
+        app.summary ? el("p", { className: "sa-card-meta", text: app.summary }) : null
+      ]);
+      var action = url
+        ? el("a", { className: "sa-btn is-primary", href: url, target: "_blank", rel: "noopener noreferrer",
+            referrerpolicy: "no-referrer", "aria-label": name + " 새 탭에서 열기", text: "앱 열기" })
+        : el("span", { className: "sa-state", text: app.status === "paused" ? "일시 중지" : "준비 중" });
+      list.appendChild(card([info, el("div", { className: "sa-actions" }, [action])], { "data-app-id": String(app.id || "") }));
+    });
+    section.appendChild(list);
+    return section;
+  }
+
   function renderPanel(branch) {
     var panel = $("panel-" + branch);
     var active = document.activeElement;
@@ -1759,7 +1808,7 @@
 
   function drawPanel(branch) {
     if (branch === "todo") renderTodo();
-    else if (branch === "sites") renderSites();
+    else if (branch === "sites") { renderSites(); $("panel-sites").appendChild(renderAppsSection()); }
     else if (branch === "teachers") renderTeachers();
     else if (branch === "classes") renderClasses();
     else if (branch === "stats") renderStats();

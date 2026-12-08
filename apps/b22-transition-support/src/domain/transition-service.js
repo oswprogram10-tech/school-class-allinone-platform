@@ -218,7 +218,7 @@ class TransitionService {
       throw new Error('VALIDATION_ERROR: 성찰 내용은 500자 이하로 작성해 주세요.');
     }
 
-    // Privacy guard: inspect for sensitive personal details (resident ID, phone numbers, addresses, account numbers)
+    // Privacy guard: see _detectSensitivePII for exactly what is blocked.
     const piiCheck = this._detectSensitivePII(text);
     if (piiCheck.hasSensitive) {
       throw new Error(`VALIDATION_ERROR: 민감한 개인정보(${piiCheck.reason})가 감지되었습니다. 성찰에는 개인정보를 적지 마세요.`);
@@ -255,8 +255,9 @@ class TransitionService {
     const cleanTitle = title.trim();
     const cleanContent = content.trim();
 
-    // Check for sensitive personal information
-    const piiCheck = this._detectSensitivePII(cleanContent);
+    // Check for sensitive personal information in both the title and the content
+    // (staff see both).
+    const piiCheck = this._detectSensitivePII(cleanTitle + ' ' + cleanContent);
     if (piiCheck.hasSensitive) {
       throw new Error(`VALIDATION_ERROR: 민감한 개인정보(${piiCheck.reason})가 감지되었습니다. 안전한 질문 내용만 작성해 주세요.`);
     }
@@ -555,17 +556,47 @@ class TransitionService {
     return group;
   }
 
+  /**
+   * Find personal details a student should not write down. Checks, in order:
+   * resident registration numbers, mobile and landline phone numbers, e-mail
+   * addresses, bank account numbers, and home addresses written with a unit or
+   * lot number (아파트 동·호수, 번지, ~번길). Road addresses without such a number
+   * and plain numbers such as dates or scores are allowed on purpose, so that
+   * everyday writing ("3-2로 이겼다", "2026-12-09") is not blocked.
+   */
   _detectSensitivePII(text) {
+    const value = String(text || '');
+
     // Resident Registration Number (주민등록번호)
-    const rrnRegex = /\b\d{6}[- ]?[1-4]\d{6}\b/;
-    if (rrnRegex.test(text)) {
+    if (/(?<!\d)\d{6}[- ]?[1-4]\d{6}(?!\d)/.test(value)) {
       return { hasSensitive: true, reason: '주민등록번호 형태의 숫자' };
     }
 
-    // Phone Number (휴대폰 번호)
-    const phoneRegex = /\b01[016789][- ]?\d{3,4}[- ]?\d{4}\b/;
-    if (phoneRegex.test(text)) {
+    // Mobile and landline phone numbers (휴대폰·집 전화번호)
+    if (/(?<!\d)01[016789][- ]?\d{3,4}[- ]?\d{4}(?!\d)/.test(value)
+        || /(?<![\d-])0(?:2|[3-6][1-5]|70)[- ]\d{3,4}[- ]\d{4}(?!\d)/.test(value)) {
       return { hasSensitive: true, reason: '전화번호' };
+    }
+
+    // E-mail address (전자우편 주소)
+    if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(value)) {
+      return { hasSensitive: true, reason: '전자우편 주소' };
+    }
+
+    // Bank account number (계좌번호): hyphenated digit groups of 10-16 digits,
+    // or 10-16 digits written right after 계좌/통장/은행.
+    const digitCount = (part) => part.replace(/\D/g, '').length;
+    const hyphenated = value.match(/(?<![\d-])\d{2,6}(?:-\d{2,8}){1,3}(?![\d-])/g) || [];
+    const nearKeyword = [...value.matchAll(/(?:계좌|통장|은행)[^\d]{0,12}(\d[\d -]{8,22}\d)/g)].map((match) => match[1]);
+    if (hyphenated.concat(nearKeyword).some((part) => digitCount(part) >= 10 && digitCount(part) <= 16)) {
+      return { hasSensitive: true, reason: '계좌번호' };
+    }
+
+    // Home address with a unit or lot number (집 주소)
+    if (/(?<!\d)\d{1,4}\s?동\s?\d{1,5}\s?호(?!선)/.test(value)
+        || /(?<!\d)\d{1,5}(?:-\d{1,5})?\s?번지/.test(value)
+        || /[가-힣0-9]{1,10}(?:로|길)\s?\d{1,4}\s?번길/.test(value)) {
+      return { hasSensitive: true, reason: '집 주소' };
     }
 
     return { hasSensitive: false };

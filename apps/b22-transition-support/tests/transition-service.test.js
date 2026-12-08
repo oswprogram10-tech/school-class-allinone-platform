@@ -189,3 +189,44 @@ test('School Liaison verification: Only designated liaison can draft and publish
   assert.strictEqual(published.verified_by, '정담당 (mid_school_01)');
   assert.ok(published.verified_at);
 });
+
+test('Privacy guard blocks e-mail, landline, account numbers and home addresses but not everyday numbers', async () => {
+  const service = new TransitionService(new InMemoryStorageAdapter());
+  const blocked = [
+    ['집 전화는 02-123-4567 이에요.', '전화번호'],
+    ['031 1234 5678로 연락 주세요.', '전화번호'],
+    ['메일은 kid.test@example.com 입니다.', '전자우편 주소'],
+    ['엄마 계좌 110-123-456789로 보내요.', '계좌번호'],
+    ['통장 번호는 100212345678 예요.', '계좌번호'],
+    ['우리 집은 햇살아파트 101동 1203호예요.', '집 주소'],
+    ['할머니 댁은 123-4번지입니다.', '집 주소'],
+    ['학교 앞 중앙로12번길로 와요.', '집 주소'],
+  ];
+  for (const [text, reason] of blocked) {
+    assert.deepStrictEqual(service._detectSensitivePII(text), { hasSensitive: true, reason }, text);
+  }
+  const allowed = [
+    '2026-12-09에 중학교 설명회를 들었어요.',
+    '축구 시합에서 3-2로 이겼어요.',
+    '6학년 2반 3번이고 수학 시험은 100점이었어요.',
+    '10:30에 쉬는 시간이 끝나요.',
+    '1동에서 2동으로 이동해서 3층 과학실에 갔어요.',
+    '학교 가는 길 3번째 신호등에서 기다렸어요.',
+  ];
+  for (const text of allowed) {
+    assert.deepStrictEqual(service._detectSensitivePII(text), { hasSensitive: false }, text);
+  }
+});
+
+test('Help request title is also checked for personal details', async () => {
+  const service = new TransitionService(new InMemoryStorageAdapter());
+  const student01 = { id: 'student_01', name: '김민준', role: 'student' };
+  await assert.rejects(
+    () => service.submitHelpRequest(student01, {
+      category: 'GENERAL_QUESTION',
+      title: '010-2222-3333으로 연락 주세요',
+      content: '쉬는 시간이 궁금해요.',
+    }),
+    /민감한 개인정보\(전화번호\)가 감지되었습니다/
+  );
+});

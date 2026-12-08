@@ -24,7 +24,7 @@
 - **학생 안전 및 비교 방지**:
   - 공개 순위, 점수 매기기, 학생 간 경쟁 요소를 제공하지 않습니다.
   - 성적화, 자동 진단, 심리 상태 판정, 자동 학생 분류를 일체 구현하지 않습니다.
-  - 성찰 및 질문 작성 시 민감한 개인정보(주민등록번호, 전화번호 등) 입력을 서버에서 탐지 및 차단(400)합니다.
+  - 성찰과 질문(제목·내용) 작성 시 민감한 개인정보를 서버에서 탐지해 차단(400)합니다. 막는 것: 주민등록번호, 휴대폰·집 전화번호, 전자우편 주소, 계좌번호(하이픈으로 이은 10~16자리 숫자, 또는 `계좌`·`통장`·`은행` 바로 뒤의 10~16자리 숫자), 동·호수·번지·~번길이 들어간 집 주소. 날짜·점수처럼 일상적인 숫자와 번지수 없는 도로명은 일부러 막지 않습니다.
 - **합성 데이터 명시적 표기**:
   - 개발 모드의 모든 학교명, 사용자명, 일정 및 지침은 `[모의/합성]`, `[가상 학교]`로 명확히 표시되어 실제 학교 공식 자료로 오인되지 않도록 보호합니다.
 
@@ -76,7 +76,7 @@ apps/b22-transition-support/
 | `B22_PUBLIC_ORIGIN` | 없음 | 정확한 HTTPS Cloud Run origin. Callback URI 검사와 상태 변경 Origin 검사에 사용합니다. |
 | `B22_FIRESTORE_DATABASE_ID` | 없음 | 반드시 `b22-transition-support`. |
 | `GOOGLE_CLOUD_PROJECT` | 없음 | 명시적인 GCP 프로젝트 ID(또는 `GCLOUD_PROJECT`). |
-| `B22_OIDC_ISSUER` | 없음 | ThinkGrow issuer `https://schoolclassscorecheck.web.app/api/oidc`. |
+| `B22_OIDC_ISSUER` | 없음 | ThinkGrow issuer `https://thinkgrow.kr/api/oidc` (2026-12-08 대표 주소 전환 뒤). |
 | `B22_OIDC_CLIENT_ID` | 없음 | ThinkGrow에 등록할 B22 전용 client ID. |
 | `B22_OIDC_CLIENT_SECRET` | 없음 | Secret Manager에서 주입할 B22 client secret. |
 | `B22_OIDC_REDIRECT_URI` | 없음 | `B22_PUBLIC_ORIGIN` + `/api/auth/oidc/callback`과 정확히 일치해야 합니다. |
@@ -135,14 +135,20 @@ node --test apps/b22-transition-support/tests/*.test.js
 - Cloud Run 파일 시스템은 영구 저장소가 아닙니다. `b22-transition-support` Seoul Firestore DB와 전용 서비스 계정 권한을 연결해야 저장 기능이 동작합니다.
 - Client secret은 Secret Manager에서 Cloud Run 환경변수로 전달합니다. 정확한 변수·DB TTL·IAM·단계별 배포 절차는 [`docs/app-sso-firestore-deployment.md`](../../docs/app-sso-firestore-deployment.md)를 참조하세요.
 - 최소 인스턴스는 0으로 두어 유휴 인스턴스를 유지하지 않습니다. 사용량에 따라 무료 제공량을 넘는 요금이 발생할 수 있으므로, 실제 생성 전 결제 계정과 비용 알림을 확인합니다.
-- 아직 Cloud Run 서비스, 서비스 계정, 데이터베이스, 비밀값은 생성하지 않았고 배포도 하지 않았습니다.
+
+### 운영 현황 (2026-12-09 확인)
+
+- `schoolclassscorecheck` 프로젝트 `us-central1`에 Cloud Run 서비스 `b22-transition-support`로 배포되어 있습니다.
+- `/api/config` 기준: 운영 모드, 모의 인증 꺼짐, OIDC·Firestore 설정 완료. issuer는 `https://thinkgrow.kr/api/oidc`입니다.
+- 로그인 서버는 교사(활성 학교 소속)를 `staff`, 학생을 `student`로 연결합니다. 교사 반 명단은 `/api/oidc/b22-roster`에서 받습니다.
+- `school_liaison`(연계 담당) 역할은 로그인 서버가 아직 발급하지 않아 운영에서는 연계 담당 화면을 열 수 없습니다.
 
 ---
 
 ## 6. 아직 남아 있는 한계와 후속 승인 필요 사항
 
-1. **운영 OIDC·Firestore 설정**: 코드 구현은 끝났지만 실제 client ID/secret, 서명 키, run.app origin, Firestore database, Secret Manager, IAM 및 TTL 정책은 아직 구성되지 않았습니다.
-2. **Cloud Run 생성·배포·통합검증**: 별도 운영 승인 후에만 진행합니다. 현재 실제 계정 로그인, 운영 DB, 모바일 브라우저, 앱 카탈로그 연결은 검증하지 않았습니다.
+1. **운영 OIDC·Firestore 설정**: 구성과 배포는 끝났습니다(위 「운영 현황」).
+2. **통합 검증**: 실제 계정 로그인 흐름, 모바일 브라우저 화면은 아직 사람이 직접 확인하지 않았습니다.
 3. **학생 학년 및 배정 정보 소스 확정**:
    - 생각쑥쑥 세션에는 학년 정보가 없으므로 향후 교육행정 명부 또는 배정 결과를 공식 검증하여 B22에 연계하는 승인 절차가 필요합니다.
 4. **보호자 접근 권한 정책**:
