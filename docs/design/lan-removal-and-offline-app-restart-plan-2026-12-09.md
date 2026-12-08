@@ -24,7 +24,7 @@
 ## 1. 정한 것
 
 - 2026-12-09 사용자 결정: 교실 PC판(LAN판)은 코드와 GitHub 공개 릴리스(v2.0·v3.1)·태그 v4.1까지 모두 지운다. 새 판은 이미 있는 설치판(교사 Windows, 학생 Windows/Android 앱, 서버 `thinkgrow-offline-api`)을 이어서 만든다.
-- 그래서 "교실에서 교사 PC가 학생을 받는 기능"은 `서버/`(파이썬 LAN 서버)가 아니라 **설치판 교사 앱의 '교실 수신'**(설치판 문서 `submission-delivery-design-2026-11-04.md` 2차 "교실 relay")으로 다시 만든다. `서버/` 코드는 옮기지 않는다.
+- 그래서 "교실에서 교사 PC가 학생을 받는 기능"은 `서버/`(파이썬 LAN 서버)가 아니라 **설치판 교사 앱의 '교실 수신'**(설치판 문서 `submission-delivery-design-2026-11-04.md` 2차 "교실 relay")으로 다시 만드는 것을 추천한다(질문 Q7). `서버/` 코드는 옮기지 않는다.
 - 온라인판은 지금처럼 `cloud/`(Cloud Run) + Hosting이다. 온라인 서버(`cloud/`)는 `서버/`를 **불러오지 않는다**(Docker 이미지가 `cloud/`와 `version.json`만 복사, `cloud/local_compat.py` 첫머리 "The cloud image cannot import 서버/"). 주석과 대조 시험에만 이름이 나온다.
 
 ## 2. 조사 결과 — 무엇이 교실 PC판이고 무엇이 온라인과 같이 쓰는가
@@ -202,7 +202,7 @@
 | A4 | 교실 안 연결(교사 PC가 학생 받기)이 없음 | `native-policy.json` `classroom_receipt_keys` 비어 있음, "2차 교실 relay"는 설계만 | 교실 PC판을 지우면 교실 안 연결은 이것뿐이다 → 질문 Q7 |
 | A5 | 온라인 기능이 11-07 뒤 크게 늘었음 | 출석·보호자 포털·코스·탐구·학급 도구·마켓 묶음·학교 관리자·B21/B22 등. 설치판 기능표 `docs/offline-app/feature-matrix.md`는 11-01 기준 | 설치판이 무엇까지 할지 기능표를 다시 맞춰야 함(OFF-0) |
 | A6 | 디자인이 다름 | 설치판은 11-05 공통 토큰(UI-OFF-01). 온라인은 그 뒤 역할별 디자인(교사 풀밭·유리 버튼, 학생 타일·잎 로그인, 학부모 가로 넘김) | 역할별 디자인을 설치판에도 맞출지 → 질문 Q9 |
-| A7 | 설치판 문서의 옛 정보 | `docs/offline-app/README.md`의 저장소 위치(`C:\Users\oswtv\Documents\Codex\…`), "교실망·교사 주 서버 1대" 등 | OFF-0에서 고침 |
+| A7 | 설치판 문서의 옛 정보 | `docs/offline-app/README.md`의 저장소 위치(`C:\Users\oswtv\Documents\Codex\…`), "교실망·교사 주 서버 1대", `feature-matrix.md`의 "기존 로컬·재사용 근거" 열이 곧 지울 `서버/essay_*` 모듈을 가리킴, 설치판 `release/bridge.json` 11·27줄의 `게임_서버/`·`서버/` 분류 규칙 | OFF-0·LANRM-6에서 고침 |
 | A8 | 초등 전용·나이스 없음 | 앱 코드에서 `중학`·`고등`·`나이스`·`NEIS` 검색 0건 | 어긋남 없음 |
 
 ### 4-3. 남은 일(설치판 문서 "남은 순서" + 이번 결정)
