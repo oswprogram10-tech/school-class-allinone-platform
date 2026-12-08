@@ -244,7 +244,7 @@
 
 **배포**
 1. 앱 Hosting 배포(게임 사이트는 바뀐 것 없음): 새 경로 + 옛 주소 넘기기(302).
-   - 기록: 운영에서 `(?P<rest>` 규칙이 받아들여지는지(배포 명령이 거절하지 않는지), 한글·퍼센트 중 어느 대안이 맞는지(안 맞는 쪽은 D3B-6 때 뺀다). 결과: ____
+   - 기록: 운영에서 `(?P<rest>` 규칙이 받아들여지는지(배포 명령이 거절하지 않는지), 한글·퍼센트 중 어느 대안이 맞는지(안 맞는 쪽은 D3B-6 때 뺀다). 결과(2026-12-09 배포): 배포 명령이 `(?P<rest>…)`를 받아들였다. 맞는 쪽은 퍼센트 인코딩 대안(한글 원시 바이트 요청은 404, 브라우저는 늘 퍼센트로 보낸다) → D3B-6 때 한글 대안을 빼도 된다. 앱 Hosting 되돌릴 곳 `f026a45d4902a0fd`, API `think-grow-api-00103-4bl`(되돌릴 곳 `00101-jtd`).
 2. 바로 확인: `/teacher`·`/student`가 `/teacher/essay.html`·`/student/essay.html`, 옛 주소 3개(D3B-5)와 `https://schoolclassscorecheck.web.app/교사용_프로그램/essay.html`(옛 출처 → thinkgrow.kr → 새 경로).
 3. Cloud Run(`firebase_deploy.py` 기존 절차, 점검 상태 → 확인 → 활성화): 서버 링크(D3B-3).
 4. 확인: `node tests/run_post_deploy_check.js`, `node tests/run_firebase_live.js`, 손으로 교사·학생 로그인과 저장 한 번씩, 학생 로그인 QR·수업 입장 카드 QR 새로 만들어 열기, 연동 앱 오류 화면의 로그인 링크, 학생 화면을 한 번 연 뒤 개발자 도구에서 옛 범위 서비스 워커가 없어졌는지.

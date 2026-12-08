@@ -172,12 +172,14 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       expect(url.pathname === '/teacher/essay.html', '도착 경로가 ' + url.pathname);
       expect(url.searchParams.get('view') === 'vote', '질의 view=vote가 사라짐: ' + url.search);
     });
-    await check('옛 학생 주소 /학생용_프로그램/lesson-entry.html#token=x → /student/lesson-entry.html (해시 유지)', async () => {
-      await Promise.all(context.pages().map(p => p.close()));
-      const page = await openPage(context, origin + '/학생용_프로그램/lesson-entry.html#token=x');
-      const url = new URL(page.url());
-      expect(url.pathname === '/student/lesson-entry.html', '도착 경로가 ' + url.pathname);
-      expect(url.hash.includes('token=x') || !url.hash, '해시가 바뀜: ' + url.hash);
+    // The lesson-entry page replaces itself with essay.html when its #token is not a real card,
+    // so check the redirect response itself (the hash never reaches the server; browsers keep it).
+    await check('옛 학생 주소 /학생용_프로그램/lesson-entry.html?a=1 → 302 /student/lesson-entry.html (질의 유지)', async () => {
+      const r = await context.request.get(origin + '/' + encodeURIComponent('학생용_프로그램') + '/lesson-entry.html?a=1', {maxRedirects: 0});
+      expect(r.status() === 302, 'status ' + r.status());
+      const location = new URL(r.headers()['location'] || '', origin);
+      expect(location.pathname === '/student/lesson-entry.html', '도착 경로가 ' + location.pathname);
+      expect(location.search === '?a=1', '질의가 바뀜: ' + location.search);
     });
     await check('옛 학생 자산 /학생용_프로그램/theme.js → 최종 200', async () => {
       const r = await context.request.get(origin + '/' + encodeURIComponent('학생용_프로그램') + '/theme.js');
