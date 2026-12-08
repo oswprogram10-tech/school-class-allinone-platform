@@ -54,14 +54,15 @@ class PublicOriginTests(unittest.TestCase):
 
 
 class GameOriginTests(unittest.TestCase):
-    def test_games_load_from_the_connected_domain_and_both_app_addresses_may_frame_them(self):
+    def test_games_load_from_the_connected_domain_and_only_the_new_app_address_may_frame_them(self):
         config = game_origin.load_config()
         self.assertEqual(game_origin.production_game_origin(config), GAME_ORIGIN)
         self.assertEqual(config["production"]["app_origins"][0], PUBLIC_ORIGIN)
-        self.assertIn("https://schoolclassscorecheck.web.app", config["production"]["app_origins"],
-                      "keep the old app address during the move (D-7 removes it)")
+        self.assertEqual(config["production"]["app_origins"], [PUBLIC_ORIGIN],
+                         "old app hosts redirect to thinkgrow.kr, so only the new address may frame games (D-7)")
         csp = game_origin.game_hosting(json.loads(read("firebase.production.json")))["headers"][0]["headers"][0]["value"]
-        self.assertIn("frame-ancestors https://thinkgrow.kr https://schoolclassscorecheck.web.app;", csp)
+        self.assertIn("frame-ancestors https://thinkgrow.kr;", csp)
+        self.assertNotIn("schoolclassscorecheck.web.app", csp)
 
 
 class ShortEntranceTests(unittest.TestCase):
