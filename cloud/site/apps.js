@@ -146,7 +146,7 @@
     const student = el(doc, 'a', '학생 로그인', 'pill');
     student.setAttribute('href', '/학생용_프로그램/essay.html');
     const admin = el(doc, 'a', '학교 관리자 로그인', 'pill');
-    admin.setAttribute('href', '/school-admin.html');
+    admin.setAttribute('href', '/school/');
     links.append(teacher, student, admin);
     box.append(links);
     root.append(box);

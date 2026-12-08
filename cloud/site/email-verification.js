@@ -15,7 +15,7 @@
     const back = document.getElementById('verification-back');
     if (lead) lead.textContent = '보호자 포털에 가입할 때 쓴 이메일과 비밀번호를 입력하면 인증 메일을 다시 보내거나 인증 상태를 확인할 수 있습니다.';
     if (note) note.textContent = '이메일 인증을 마친 뒤 담임선생님이 자녀 연결을 승인하면 보호자 포털에서 자녀의 소식을 볼 수 있습니다.';
-    if (back) { back.href = '/guardian.html'; back.textContent = '보호자 포털로 돌아가기'; }
+    if (back) { back.href = '/parent/'; back.textContent = '보호자 포털로 돌아가기'; }
     document.title = '생각쑥쑥 · 보호자 이메일 인증';
   }
 

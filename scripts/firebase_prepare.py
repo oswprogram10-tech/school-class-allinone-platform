@@ -13,6 +13,9 @@ from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shar
 from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
 from scripts.wiki_build import source_hash as wiki_source_hash  # noqa: E402
 from scripts.public_origin import LEGACY_HOSTS, PUBLIC_ORIGIN  # noqa: E402  (domain plan D-2)
+# D3B-7: the guardian / school pages keep their source names; only the Hosting path changes.
+SITE_PAGE_EXPORT = {"guardian.html": "parent/index.html", "school-admin.html": "school/index.html",
+                    "school-apply.html": "school/apply/index.html"}
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 WIKI_EXTENSIONS = WEB_EXTENSIONS | {".pf_index", ".pf_frag", ".pf_text", ".pf_meta", ".pf_split", ".pf_fragment", ".pagefind"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
@@ -353,7 +356,11 @@ def prepare(root, output, origin_kind="production"):
     add(game_origin.APP_CONFIG_NAME, game_origin.app_config_module(origin_config, origin_kind))
     for path, relative in web_files(root / "cloud" / "site"):
         # cloud/site/index.html is the public home page and becomes the Hosting root.
-        add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+        name = SITE_PAGE_EXPORT.get(relative.as_posix(), relative.as_posix())
+        add(name, canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+    for old_name in SITE_PAGE_EXPORT:
+        if old_name in entries:
+            raise ValueError("Hosting 결과에 옛 화면 이름이 남았습니다: " + old_name)
     # The wiki is a separately built static site. Keep it below /wiki/ and do not
     # let arbitrary source or generated files enter the existing Hosting bundle.
     for name, data in wiki_entries(root).items():

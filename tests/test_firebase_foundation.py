@@ -236,6 +236,24 @@ class FirebaseFoundationTests(unittest.TestCase):
         for endpoint in ("signup-school-preview", "join-requests/status", "join-requests/withdraw"):
             self.assertIn(endpoint, teacher_bundle)
 
+    def test_site_pages_are_exported_to_the_new_paths_only(self):
+        # D3B-7: sources keep their names; the Hosting result has /parent/, /school/, /school/apply/.
+        hosting = self.output / "hosting"
+        for page in ("parent/index.html", "school/index.html", "school/apply/index.html"):
+            self.assertTrue((hosting / page).is_file(), page)
+        for old in ("guardian.html", "school-admin.html", "school-apply.html"):
+            self.assertFalse((hosting / old).exists(), old)
+        self.assertIn("/guardian.js", (hosting / "parent/index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="/school/apply/"', (hosting / "school/index.html").read_text(encoding="utf-8"))
+        # The preview server answers the trailing-slash address with the folder's index.html
+        # and the old address with a redirect that keeps the query.
+        for path, marker in (("/parent/", b"guardian.js"), ("/school/", b"school-admin.js"), ("/school/apply/", b"school-apply.js")):
+            status, headers, body = self.request(path)
+            self.assertEqual(status, 200, path)
+            self.assertIn(marker, body, path)
+        status, headers, _ = self.request("/guardian.html?invite=INV-1")
+        self.assertEqual((status, headers.get("Location")), (302, "/parent/?invite=INV-1"))
+
     def test_hosted_inquiry_upload_uses_supported_json_transport(self):
         source = (self.output / "hosting" / "학생용_프로그램" / "inquiry.js").read_text(encoding="utf-8")
         self.assertIn("file_base64: base64", source)
