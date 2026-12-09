@@ -103,6 +103,7 @@ def core():
     db.collection("teachers").document(fixture["teachers"]["inactive"]["id"]).update(
         {"active": False, "deactivated_by": "school_admin:seed", "deactivated_at": NOW})
 
+    fixture["secrets"] = [st["code"] for rows in fixture["students"].values() for st in rows]
     save(fixture)
     print("seeded core", {k: len(v) for k, v in fixture["students"].items()})
     return fixture
@@ -123,7 +124,7 @@ def main(parts):
 
 
 if __name__ == "__main__":
-    ALL = ["reset", "core", "assess", "class", "guardian"]
+    ALL = ["reset", "core", "assess", "class", "guardian", "extra"]
     try:
         main(sys.argv[1:] or ALL)
     except ApiError as error:
