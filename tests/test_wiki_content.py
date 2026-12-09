@@ -151,8 +151,10 @@ class WikiPhotoTests(unittest.TestCase):
     def test_remaining_slots_match_the_skipped_list(self):
         _, slots = self.ids_in_docs()
         skipped = self.skipped()
-        self.assertEqual(sorted(slots), sorted(skipped), "남은 사진 자리와 skipped.json이 달라요")
-        for reason in skipped.values():
+        kept = {key: value for key, value in skipped.items() if not (isinstance(value, dict) and value.get("removed"))}
+        self.assertEqual(sorted(slots), sorted(kept), "남은 사진 자리와 skipped.json이 달라요")
+        for value in skipped.values():
+            reason = value["reason"] if isinstance(value, dict) else value
             self.assertTrue(reason.strip())
 
     def test_photo_sizes(self):

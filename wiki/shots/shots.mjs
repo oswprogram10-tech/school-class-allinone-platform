@@ -151,21 +151,19 @@ export const shots = [
   G('guardian-records-02', 'phone', 'records', async (h) => { for (const t of ['출결', '알림장·과제']) { await h.page.locator('summary:visible', { hasText: t }).first().click(); await h.page.waitForTimeout(1000); } await f.scrollTo(h, '출결', 60); }),
   G('guardian-records-03', 'phone', 'records', async (h) => { await h.page.locator('summary:visible', { hasText: '결석·지각·조퇴 알리기' }).first().click(); await h.page.waitForTimeout(1500); await f.scrollTo(h, '결석·지각·조퇴', 60); }),
   G('guardian-messages-01', 'phone', 'messages'),
-  G('guardian-messages-02', 'laptop', 'messages', async (h) => { await h.page.getByText('류서진').first().click().catch(() => {}); await h.page.waitForTimeout(1500); }),
+  G('guardian-messages-02', 'laptop', 'messages', async (h) => { await h.page.locator('.gp-row').first().click(); await h.page.waitForTimeout(1500); }),
   G('guardian-letters-01', 'phone', 'notices'),
   G('guardian-letters-02', 'laptop', 'notices', async (h) => { await h.page.getByText('현장 체험학습 참가 동의').first().evaluate((el) => el.closest('button,a,[role=button],li,article,div').click()); await h.page.waitForTimeout(1500); }),
   G('guardian-settings-01', 'laptop', 'me'),
-  G('guardian-signup-01', 'phone', 'home'),
-  G('about-accessibility-03', 'phone', 'me'),
+  P('guardian-signup-01', 'phone', async (h) => { await h.page.goto(h.BASE + '/parent/'); await h.page.waitForTimeout(1500); await h.page.getByText('초대 코드로 가입').first().click(); await h.page.waitForTimeout(1200); await h.page.getByRole('button', { name: '계정 만들기' }).evaluate((el) => el.scrollIntoView({ block: 'end' })); await h.page.waitForTimeout(800); }),
+  G('about-accessibility-03', 'phone', 'me', async (h) => { await f.scrollTo(h, '화면 밝기', 200); }),
 
   // ================= public / school =================
   P('school-apply-01', 'laptop', async (h) => { await h.page.goto(h.BASE + '/school/apply/'); await h.page.waitForTimeout(1500); }),
-  P('school-apply-02', 'phone', async (h) => { await h.page.goto(h.BASE + '/school/apply/'); await h.page.waitForTimeout(1500); }),
+  P('school-apply-02', 'phone', async (h) => { await h.page.goto(h.BASE + '/school/apply/'); await h.page.waitForTimeout(1500); await h.page.getByRole('button', { name: /신청/ }).last().evaluate((el) => el.scrollIntoView({ block: 'end' })); await h.page.waitForTimeout(800); }),
   P('school-admin-setup-01', 'laptop', async (h) => { await h.page.goto(h.BASE + '/school/'); await h.page.waitForTimeout(2000); }),
   { id: 'school-admin-setup-02', role: 'school-admin', device: 'laptop', run: saNode('todo:requests') },
-  P('start-overview-01', 'laptop', async (h) => { await h.page.goto(h.BASE + '/wiki/start/'); await h.page.waitForTimeout(2000); }),
-  P('about-overview-01', 'phone', async (h) => { await h.page.goto(h.BASE + '/wiki/about/'); await h.page.waitForTimeout(2000); }),
-  P('about-browsers-01', 'phone', async (h) => { await h.page.goto(h.BASE + '/'); await h.page.waitForTimeout(2500); }),
+  P('about-browsers-01', 'phone', async (h) => { await h.page.goto(h.BASE + '/teacher'); await h.page.waitForTimeout(2500); }),
 
   // ---- seeded extras (teacher)
   T('teacher-diagnostics-01', 'laptop', ['수업', '생각 모으기']),
