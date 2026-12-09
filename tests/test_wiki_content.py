@@ -142,6 +142,16 @@ class WikiPhotoTests(unittest.TestCase):
         for path, target, _id in images:
             self.assertTrue((path.parent / target).resolve().is_file(), f"{path}: {target}")
 
+    def test_photo_alt_text_is_a_reader_description(self):
+        # No shooting-checklist wording in the alt text that screen readers read aloud.
+        images, _ = self.ids_in_docs()
+        self.assertGreater(len(images), 0)
+        for path in DOCS.rglob("*.mdx"):
+            for alt in re.findall(r"!\[([^\]]*)\]\([^)]*assets/shots/", path.read_text(encoding="utf-8")):
+                self.assertTrue(alt.strip(), path)
+                for word in ("보여야", "해야 해요", "합성", "가리", "비워"):
+                    self.assertNotIn(word, alt, f"{path}: {alt}")
+
     def test_every_photo_file_is_used(self):
         images, _ = self.ids_in_docs()
         used = {Path(target).name for _p, target, _i in images}

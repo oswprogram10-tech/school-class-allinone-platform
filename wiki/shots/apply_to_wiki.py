@@ -13,6 +13,25 @@ SHOTS = ROOT / "wiki/src/assets/shots"
 SLOT = re.compile(r"^\{/\* 사진: (?P<id>[a-z0-9-]+) \| (?P<device>[^|]+?) \| (?P<desc>.+?) \*/\}\s*$")
 
 
+DROP_SENTENCE = re.compile(r"가리|가려|비워|비우|넣지 않|쓰지 않|써요|드러내지")
+
+
+def clean_alt(text):
+    """Shooting checklist -> a short description for readers and screen readers."""
+    text = re.sub(r"^기기: ", "", text.strip())
+    sentences = [x for x in re.split(r"(?<=[요다])\.\s*", text) if x.strip()]
+    kept = [x.strip() for x in sentences if not DROP_SENTENCE.search(x)]
+    out = " ".join(kept) if kept else text
+    out = out.replace("합성 ", "")
+    out = re.sub(r"\([^)]*(촬영|실제)[^)]*\)", "", out)
+    out = re.sub(r"(모습)이 보여야 해요", r"\1", out)
+    out = re.sub(r"([이가]) 보여야 해요", r"\1 보이는 화면", out)
+    out = re.sub(r"(을|를) 구별할 수 있어야 해요", r"\1 구별해 보여 주는 화면", out)
+    out = re.sub(r"보여야 해요", "보이는 화면", out)
+    out = re.sub(r"[.\s]+$", "", out)
+    return out
+
+
 def shot_file(shot_id, device):
     phone = "휴대폰" in device
     return SHOTS / (shot_id + ("--phone" if phone else "") + ".webp")
@@ -34,8 +53,7 @@ def apply():
             if match:
                 target = shot_file(match["id"], match["device"])
                 if target.exists():
-                    desc = re.sub(r"^기기: ", "", match["desc"]).strip()
-                    desc = re.sub(r"\s+", " ", desc).replace("[", "(").replace("]", ")")
+                    desc = re.sub(r"\s+", " ", clean_alt(match["desc"])).replace("[", "(").replace("]", ")")
                     if out and out[-1].strip():
                         out.append("")
                     out.append(f"![{desc}]({relative(mdx, target)})")
@@ -52,7 +70,27 @@ def apply():
     return replaced, kept
 
 
+IMAGE_LINE = re.compile(r"^!\[([^\]]*)\]\((.*assets/shots/.*)\)\s*$")
+
+
+def clean_existing():
+    """Rewrite the alt text of images that are already in the pages."""
+    changed = 0
+    for mdx in sorted(DOCS.rglob("*.mdx")):
+        lines = mdx.read_text(encoding="utf-8").split(chr(10))
+        for index, line in enumerate(lines):
+            match = IMAGE_LINE.match(line)
+            if match:
+                alt = re.sub(r"\s+", " ", clean_alt(match[1])).replace("[", "(").replace("]", ")")
+                if alt != match[1]:
+                    lines[index] = f"![{alt}]({match[2]})"
+                    changed += 1
+        mdx.write_text(chr(10).join(lines), encoding="utf-8")
+    return changed
+
+
 if __name__ == "__main__":
+    print("alt cleaned:", clean_existing())
     replaced, kept = apply()
     print(json.dumps({"replaced": len(replaced), "kept": len(kept)}, ensure_ascii=False))
     for slot in kept:
