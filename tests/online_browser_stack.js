@@ -34,8 +34,25 @@ function waitForExit(child, timeout = 15000) {
   });
 }
 
+function killProcessTree(child) {
+  if (!child || !Number.isInteger(child.pid) || child.pid <= 0) return;
+  try {
+    spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {stdio: 'ignore', windowsHide: true});
+  } catch {}
+}
+
 async function stopProcess(child, signal, timeout = 15000) {
   if (!child || (child.exitCode !== null && !child.signalCode)) return;
+  if (process.platform === 'win32') {
+    // taskkill /T /F prevents orphaned Java emulator processes on Windows.
+    killProcessTree(child);
+    await waitForExit(child, timeout);
+    if (child.exitCode === null && !child.signalCode) {
+      killProcessTree(child);
+      await waitForExit(child, 5000);
+    }
+    return;
+  }
   try { child.kill(signal); } catch {}
   await waitForExit(child, timeout);
   if (child.exitCode === null && !child.signalCode) {
