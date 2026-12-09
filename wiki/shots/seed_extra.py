@@ -1,4 +1,5 @@
 """Extra features: general task, vote, video activity, inquiry, diagnostics, course plan, external links."""
+import uuid
 from datetime import datetime, timedelta, timezone
 from seed_lib import env_db, teacher_session, Session, student_session, ApiError
 
@@ -49,20 +50,17 @@ def run(fx):
         attempt("status", lambda: t.call("/api/inquiry/activity-status", {"activity_id": act["id"], "status": "in_progress"}))
         extra["inquiry"] = act
 
-    attempt("diagnostic", lambda: t.call("/api/essay/diagnostic-session", {
+    started = attempt("diagnostic", lambda: t.call("/api/essay/diagnostic-session", {
         "action": "start", "class_id": room, "subject_code": "science", "subject": "과학",
         "prompt": "분수의 곱셈 원리를 그림이나 말로 설명해 보세요."}))
-    sess = attempt("diag-state", lambda: t.call(f"/api/essay/diagnostic-sessions?class_id={room}"))
-    sid = None
-    if sess:
-        rows = sess if isinstance(sess, list) else sess.get("sessions", [])
-        active = [r for r in rows if r.get("status") in ("active", "open", None)]
-        sid = (active or rows or [{}])[0].get("id")
+    sid = (started or {}).get("id") or (started or {}).get("session", {}).get("id")
+    if not sid:
+        print("extra diagnostic start response keys:", list((started or {}).keys()))
     if sid:
         for i, st in enumerate(students[:8]):
             s = student_session(st)
             attempt("diag-submit", lambda s=s, i=i: s.call("/api/essay/diagnostic-submit", {
-                "class_id": room, "session_id": sid, "request_id": f"seed-diag-{i}-{NOW.timestamp()}",
+                "class_id": room, "session_id": sid, "request_id": str(uuid.uuid4()),
                 "answer": ["나눠서 곱하면 돼요.", "그림으로 그리면 반으로 나누고 또 나눠요.", "잘 모르겠어요."][i % 3]}))
 
     plan = attempt("course", lambda: t.call("/api/essay/course-plan-create", {
@@ -76,18 +74,16 @@ def run(fx):
                 {"title": "물의 순환", "sessions": [{"title": "순환 모형 만들기", "goal": "물의 순환 과정을 모형으로 나타낸다.", "items": []}]}]}))
         attempt("course-publish", lambda: t.call("/api/essay/course-publish", {"id": plan["id"], "class_id": room, "run_key": "seed-course-1"}))
 
-    # external links: one approved host, one pending host, one link
-    attempt("host1", lambda: t.call("/api/essay/external-links-host-request", {"class_id": room, "host": "learning.example.com", "purpose": "수업에서 함께 보는 학습 사이트"}))
-    attempt("host2", lambda: t.call("/api/essay/external-links-host-request", {"class_id": room, "host": "museum.example.com", "purpose": "체험학습 전에 보는 박물관 안내"}))
-    admin = Session("admin")
-    admin.call("/api/essay/school-admin/login", {"login": fx["schoolAdmin"]["login"], "password": fx["schoolAdmin"]["password"]})
-    hosts = attempt("hosts", lambda: admin.call("/api/essay/school-admin/external-hosts"))
-    if hosts:
-        rows = hosts if isinstance(hosts, list) else hosts.get("hosts", hosts.get("pending", []))
-        fx["extra"]["hosts_probe"] = list(hosts.keys()) if isinstance(hosts, dict) else "list"
-        target = [h for h in rows if "learning" in str(h.get("host", ""))]
-        if target:
-            attempt("host-approve", lambda: admin.call("/api/essay/school-admin/external-hosts/decision", {"host_id": target[0]["id"], "decision": "approve"}))
-    attempt("link", lambda: t.call("/api/essay/external-links-create", {
-        "class_id": room, "title": "물의 순환 학습 사이트", "url": "https://learning.example.com/water", "notice": "수업 시간에 선생님과 함께 열어요.", "expires_in_days": 30}))
+    # external links are skipped: the app passes the teacher id where a uid is expected (see skipped.json)
+    import json
+    from seed_lib import ROOT
+    sys_path = str(ROOT / "tests")
+    import sys
+    sys.path.insert(0, sys_path)
+    from test_firebase_assessment_data import synthetic_package
+    pkg = synthetic_package(count=3, edition="preview-demo-1")
+    pkg["release"]["title"] = "합성 교육과정 자료 미리보기(예시)"
+    out = ROOT / "tmp/wiki-shots/curriculum-preview.json"
+    out.write_text(json.dumps(pkg, ensure_ascii=False), encoding="utf-8")
+    fx["curriculumFile"] = str(out)
     print("extra seed done")

@@ -113,7 +113,7 @@ export async function main() {
   const fx = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
   const only = process.env.ONLY || '';
   const ids = (process.env.IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const todo = shots.filter((s) => (!only || s.role === only) && (!ids.length || ids.includes(s.id)));
+  const todo = shots.filter((s) => !s.skip && (!only || s.role === only) && (!ids.length || ids.includes(s.id)));
   if (!todo.length) { console.log('no shots selected'); return; }
   fs.mkdirSync(OUT, { recursive: true });
 
