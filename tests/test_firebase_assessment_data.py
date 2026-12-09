@@ -741,6 +741,7 @@ class FirebaseAssessmentDataTests(unittest.TestCase):
             status, detail, _ = self.call(f"/api/essay/detail?assignment_id={aid}", cookie=student["cookie"])
             self.assertEqual(status, 200)
             self.assertEqual(detail["problem"]["title"], expected_titles[idx])
+            self.assertEqual(detail["navigation"], [{"assignment_id": a, "position": i} for i, a in enumerate(a_ids)])
 
         # Update assignment state on first assignment -> propagates to whole bundle
         status, st_res, _ = self.call("/api/essay/assignment-state", "POST", {
@@ -753,6 +754,7 @@ class FirebaseAssessmentDataTests(unittest.TestCase):
         status, a2_detail, _ = self.call(f"/api/essay/detail?assignment_id={a_ids[1]}", cookie=student["cookie"])
         self.assertEqual(status, 200)
         self.assertEqual(a2_detail["assignment"]["status"], "closed")
+        self.assertIs(a2_detail["assignment"]["deadline_extended"], False)
 
         # Cleanup must remove the bundle, its child assignments, and the bundle audit event.
         from cloud.identity import IdentityService
@@ -942,11 +944,14 @@ class FirebaseAssessmentDataTests(unittest.TestCase):
         status, detail_a, _ = self.call(f"/api/essay/detail?assignment_id={aid_a}", cookie=student["cookie"])
         self.assertEqual(status, 200, detail_a)
         self.assertTrue(detail_a["assignment"]["has_extension"])
+        self.assertIs(detail_a["assignment"]["deadline_extended"], True)
+        self.assertEqual(detail_a["navigation"], [{"assignment_id": aid_a, "position": 0}])
         self.assertTrue(detail_a["assignment"]["exception"]["allow_resubmission"])
 
         status, detail_b, _ = self.call(f"/api/essay/detail?assignment_id={aid_b}", cookie=student["cookie"])
         self.assertEqual(status, 200, detail_b)
         self.assertNotIn("has_extension", detail_b["assignment"])
+        self.assertIs(detail_b["assignment"]["deadline_extended"], False)
 
         # The student may submit to A but B is still closed for them.
         status, ok_a, _ = self.call("/api/essay/answer", "POST", {
@@ -1171,4 +1176,3 @@ class FirebaseAssessmentDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

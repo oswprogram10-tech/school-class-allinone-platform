@@ -52,9 +52,17 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.64.0
       - name: Install real Chromium
         run: npx playwright install --with-deps chromium
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned local Firebase tools
+        run: npm ci --prefix cloud --ignore-scripts --no-audit --no-fund
+      - name: Build data-free Hosting preview
+        run: python -B scripts/firebase_prepare.py
       - name: 35 browsers and responsive device emulation
         run: node tests/run_browser_35.js
-      - name: Foundation permissions encrypted offline recovery and one-time entry
+      - name: Online foundation permissions encrypted drafts and lesson backups
         run: node tests/run_foundation_browser.js
       - name: Curriculum provenance dual criteria and immutable assignment snapshots
         run: node tests/run_curriculum_browser.js

@@ -844,6 +844,28 @@ class AssessmentDataService:
         result.sort(key=lambda x: str(x.get("created_at") or ""), reverse=True)
         return result
 
+    def _student_bundle_navigation(self, assignment, assignment_id, student_id):
+        bundle_id = assignment.get("bundle_id")
+        if not bundle_id:
+            return [{"assignment_id": assignment_id, "position": 0}]
+
+        navigation = [{"assignment_id": assignment_id,
+                       "position": int(assignment.get("bundle_index") or 0)}]
+        for snap in self.db.collection("assignments").where("bundle_id", "==", bundle_id).stream():
+            if snap.id == assignment_id:
+                continue
+            item = snap.to_dict() or {}
+            if item.get("status") in {"draft", "archived"}:
+                continue
+            if item.get("student_id") and item["student_id"] != student_id:
+                continue
+            if item.get("migration_job_id") and not item.get("migration_reviewed"):
+                continue
+            navigation.append({"assignment_id": snap.id,
+                               "position": int(item.get("bundle_index") or 0)})
+        navigation.sort(key=lambda item: (item["position"], item["assignment_id"]))
+        return navigation
+
     def get_assignment_detail(self, actor, assignment_id):
         assignment, raw_problem = self._authorize_student_assignment(actor, assignment_id)
         student_id = actor["id"]
@@ -906,6 +928,13 @@ class AssessmentDataService:
                 "due_at": _iso(ex.get("due_at")),
                 "allow_resubmission": bool(ex.get("allow_resubmission")),
             }
+        a_clean["deadline_extended"] = False
+        if ex_snap.exists and ex.get("due_at"):
+            due_at = ex["due_at"]
+            due_dt = datetime.fromisoformat(due_at) if isinstance(due_at, str) else due_at
+            if due_dt.tzinfo is None:
+                due_dt = due_dt.replace(tzinfo=timezone.utc)
+            a_clean["deadline_extended"] = due_dt > datetime.now(timezone.utc)
         if answer:
             answer["created_at"] = _iso(answer.get("created_at"))
             answer["updated_at"] = _iso(answer.get("updated_at"))
@@ -932,6 +961,7 @@ class AssessmentDataService:
             "answer": answer,
             "version": version,
             "result": result,
+            "navigation": self._student_bundle_navigation(assignment, assignment_id, student_id),
         }
 
     def submissions(self, actor, assignment_id):
