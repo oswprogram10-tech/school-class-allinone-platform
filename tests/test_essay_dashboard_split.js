@@ -1,6 +1,6 @@
 // 5-3: the teacher's first screen, dashboard(parent), lives in its own file 학생용_프로그램/essay-dashboard.js.
 // It uses the helpers and shared state essay.js declares at top level, so the bundle loads it right after
-// essay.js (서버/essay_bundle_manifest.py). Checks the split, the load order, that the two files run in a vm
+// essay.js (scripts/essay_bundle_manifest.py). Checks the split, the load order, that the two files run in a vm
 // in that order, and that the online build anchors stay in essay.js. Synthetic data only; no network.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -14,7 +14,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const ESSAY = read('학생용_프로그램/essay.js');
 const DASHBOARD_FILE = path.join(ROOT, '학생용_프로그램/essay-dashboard.js');
 const DASHBOARD = fs.existsSync(DASHBOARD_FILE) ? fs.readFileSync(DASHBOARD_FILE, 'utf8') : '';
-const MANIFEST = read('서버/essay_bundle_manifest.py');
+const MANIFEST = read('scripts/essay_bundle_manifest.py');
 const PREPARE = read('scripts/firebase_prepare.py');
 
 test('1. dashboard() is declared once, at top level, in essay-dashboard.js and nowhere in essay.js', () => {
@@ -33,7 +33,7 @@ test('2. essay-dashboard.js starts in strict mode like essay.js', () => {
 
 test('3. the bundle order puts essay-dashboard.js right after essay.js for both roles', () => {
   assert.match(MANIFEST, /"essay\.js", "essay-dashboard\.js"/);
-  const code = 'from 서버.essay_bundle_manifest import essay_script_paths; import json; '
+  const code = 'from scripts.essay_bundle_manifest import essay_script_paths; import json; '
     + 'print(json.dumps([list(essay_script_paths(True)), list(essay_script_paths(False))], ensure_ascii=False))';
   const [teacher, student] = JSON.parse(execFileSync('python', ['-B', '-c', code], {cwd: ROOT, encoding: 'utf8'}));
   for (const [name, list] of [['teacher', teacher], ['student', student]]) {

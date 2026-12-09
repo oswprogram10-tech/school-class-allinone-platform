@@ -1,7 +1,7 @@
 // 5-3: big screen functions of essay.js live in their own files under 학생용_프로그램/ (one row per screen in
 // SCREENS below; the teacher's first screen has its own test, test_essay_dashboard_split.js). Each moved
 // function uses the helpers and shared state essay.js declares at top level, so the bundle loads its file
-// after essay.js and before essay-extra.js (서버/essay_bundle_manifest.py). Checks the split, the load order,
+// after essay.js and before essay-extra.js (scripts/essay_bundle_manifest.py). Checks the split, the load order,
 // that the files run in a vm in page order, and that the online build anchors stay in essay.js.
 // Synthetic data only; no network.
 const test = require('node:test');
@@ -128,7 +128,7 @@ function runInPageOrder() {
 let bundleLists;
 function bundles() {
   if (!bundleLists) {
-    const code = 'from 서버.essay_bundle_manifest import essay_script_paths; import json; '
+    const code = 'from scripts.essay_bundle_manifest import essay_script_paths; import json; '
       + 'print(json.dumps([list(essay_script_paths(True)), list(essay_script_paths(False))], ensure_ascii=False))';
     const [teacher, student] = JSON.parse(execFileSync('python', ['-B', '-c', code], {cwd: ROOT, encoding: 'utf8'}));
     bundleLists = {teacher, student};
