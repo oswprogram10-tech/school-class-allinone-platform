@@ -17,7 +17,7 @@ from cloud.external_links import (
     normalize_host,
     parse_https_url,
 )
-from cloud.identity import IdentityError
+from cloud.identity import IdentityError, IdentityService
 
 
 class Snapshot:
@@ -165,9 +165,15 @@ class Base(unittest.TestCase):
             {"id": "c2", "owner_id": "t2", "active": True, "school_id": "school-b"})
         self.db.collection("classes").document("c3").set(
             {"id": "c3", "owner_id": "t2", "active": True, "school_id": "school-a"})
-        self.identity.teacher_grants[("t1", "c1")] = {"assign", "read"}
-        self.identity.teacher_grants[("t2", "c2")] = {"assign", "read"}
-        self.identity.teacher_grants[("t2", "c3")] = {"assign", "read"}
+        # Teacher app IDs (t1, t2) differ from their Firebase UIDs, as in production:
+        # the class gate is keyed by UID, never by the app ID on the session actor.
+        self.db.collection("teachers").document("t1").set(
+            {"uid": "uid-t1", "name": "김교사", "email": "t1@example.test", "active": True})
+        self.db.collection("teachers").document("t2").set(
+            {"uid": "uid-t2", "name": "이교사", "email": "t2@example.test", "active": True})
+        self.identity.teacher_grants[("uid-t1", "c1")] = {"assign", "read"}
+        self.identity.teacher_grants[("uid-t2", "c2")] = {"assign", "read"}
+        self.identity.teacher_grants[("uid-t2", "c3")] = {"assign", "read"}
         self.identity.student_classes["s1"] = {"c1"}
         self.identity.student_classes["s2"] = {"c2"}
 
@@ -544,6 +550,79 @@ class AdminTests(Base):
         self.service.admin_decide(admin(), {"host_id": host_id, "decision": "approve"})
         self.assertEqual(
             self.db.collection(SCHOOL_HOSTS).document(host_id).get().to_dict()["status"], "active")
+
+
+class RealGateIdentity(FakeIdentity):
+    """FakeIdentity whose teacher class gate is the production IdentityService code."""
+
+    authorize_teacher_class = IdentityService.authorize_teacher_class
+    _teacher_profile = IdentityService._teacher_profile
+    _require_school_decision = IdentityService._require_school_decision
+
+    def __init__(self):
+        super().__init__()
+        self.settings = SimpleNamespace(mode="emulator", onboarding_required=False)
+
+
+class RealTeacherGateTests(Base):
+    """Synthetic data through the real uidMappings -> teachers -> class gate."""
+
+    def setUp(self):
+        self.identity = RealGateIdentity()
+        self.service = ExternalLinkService(self.identity)
+        self.db = self.identity.db
+        self._seed()
+        self._seed_teacher("t1", "uid-t1", "school-a")
+        self._seed_teacher("t2", "uid-t2", "school-b")
+        self._seed_teacher("t3", "uid-t3", "school-a", mapping_active=False)
+        self.db.collection("classes").document("c4").set(
+            {"id": "c4", "owner_id": "t3", "active": True, "school_id": "school-a"})
+
+    def _seed_teacher(self, teacher_id, uid, school, mapping_active=True):
+        self.db.collection("uidMappings").document(uid).set(
+            {"role": "teacher", "active": mapping_active, "app_user_id": teacher_id})
+        self.db.collection("teachers").document(teacher_id).set(
+            {"uid": uid, "name": teacher_id + " 교사", "email": teacher_id + "@example.test",
+             "active": True})
+        self.db.collection("schoolMemberships").document(teacher_id).set(
+            {"state": "active", "school_id": school})
+
+    def test_active_teacher_lists_and_adds_class_links(self):
+        state = self.service.teacher_state(teacher("t1"), "c1")
+        self.assertEqual(state["links"], [])
+        self.approve_host()
+        link = self.service.create_link(teacher("t1"), {
+            "class_id": "c1", "title": "과학 탐구", "url": "https://classroom.google.com/c/abc",
+            "notice": "선생님이 안내한 과학 탐구 사이트입니다.", "expires_in_days": 1})
+        self.assertEqual(link["host"], "classroom.google.com")
+        listed = self.service.teacher_state(teacher("t1"), "c1")
+        self.assertEqual([row["id"] for row in listed["links"]], [link["id"]])
+        created = self.db.collection(CLASS_LINKS).document(link["id"]).get().to_dict()
+        self.assertEqual(created["created_by"], "t1")
+
+    def test_other_school_teacher_is_denied(self):
+        with self.assertRaises(IdentityError) as error:
+            self.service.teacher_state(teacher("t2", "school-b"), "c1")
+        self.assertEqual(error.exception.code, "CLASS_ACCESS_DENIED")
+        # Even the class owner is refused when the class sits in another school.
+        with self.assertRaises(IdentityError) as error:
+            self.service.teacher_state(teacher("t2", "school-b"), "c3")
+        self.assertEqual(error.exception.code, "CLASS_ACCESS_DENIED")
+
+    def test_inactive_teacher_is_denied(self):
+        with self.assertRaises(IdentityError) as error:
+            self.service.teacher_state(teacher("t3"), "c4")
+        self.assertEqual(error.exception.code, "ACCOUNT_INACTIVE")
+        self.db.collection("teachers").document("t1").update({"active": False})
+        with self.assertRaises(IdentityError) as error:
+            self.service.teacher_state(teacher("t1"), "c1")
+        self.assertEqual(error.exception.code, "ACCOUNT_INACTIVE")
+
+    def test_teacher_without_uid_link_is_denied(self):
+        self.db.collection("teachers").document("t1").update({"uid": None})
+        with self.assertRaises(IdentityError) as error:
+            self.service.teacher_state(teacher("t1"), "c1")
+        self.assertEqual(error.exception.code, "ACCOUNT_INACTIVE")
 
 
 class BackupTests(unittest.TestCase):
