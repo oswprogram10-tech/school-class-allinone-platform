@@ -10,7 +10,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:  # also run directly as `python scripts/firebase_prepare.py`
     sys.path.insert(0, str(ROOT))
-from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shared with the LAN server)
+from scripts.essay_bundle_manifest import essay_script_paths  # noqa: E402
 from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
 from scripts.wiki_build import source_hash as wiki_source_hash  # noqa: E402
 from scripts.public_origin import LEGACY_HOSTS, PUBLIC_ORIGIN  # noqa: E402  (domain plan D-2)
@@ -343,8 +343,10 @@ def prepare(root, output, origin_kind="production"):
     teacher_entry_page = None
     for folder in ("교사용_프로그램", "학생용_프로그램"):
         for path, relative in web_files(root / folder):
-            # Express/Socket.IO vote pages belong to the LAN server. The online
-            # vote entry below is replaced by cloud/site/vote.html instead.
+            # Vote pages belong to the LAN server; Hosting adds the reviewed cloud
+            # vote and game-hub pages below without depending on these source files.
+            if folder == "교사용_프로그램" and relative.as_posix() in {"game-hub.html", "vote.html"}:
+                continue
             if folder == "교사용_프로그램" and relative.parts[0] == "vote":
                 continue
             # D3B-2: the LAN address stubs (교사용_프로그램.html etc.) only forward to the LAN
@@ -380,12 +382,13 @@ def prepare(root, output, origin_kind="production"):
                 data = (root / "cloud/site/student-entry.html").read_bytes()
             if folder == "학생용_프로그램" and relative.as_posix() == "lesson-entry.js":
                 data = (root / "cloud/site/student-entry.js").read_bytes()
-            if folder == "교사용_프로그램" and relative.as_posix() in {"game-hub.html", "vote.html"}:
-                cloud_page = "cloud-games.html" if relative.as_posix() == "game-hub.html" else "vote.html"
-                data = (root / "cloud/site" / cloud_page).read_bytes()
             if path.suffix == ".html":
                 data = canonical_cloud_page(data)
             add(ROLE_EXPORT[folder] + "/" + relative.as_posix(), data)
+    # These cloud entry pages are independent of the LAN-only teacher source pages.
+    for page, cloud_page in (("vote.html", "vote.html"), ("game-hub.html", "cloud-games.html")):
+        data = canonical_cloud_page((root / "cloud/site" / cloud_page).read_bytes())
+        add(ROLE_EXPORT["교사용_프로그램"] + "/" + page, data)
     # The built-in games run as platform products now (T5): neither site carries game copies.
     # The game site only answers 404 for anything that is not a product content path.
     add("404.html", GAME_SITE_NOT_FOUND, game_entries)

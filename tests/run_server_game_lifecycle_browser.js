@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { WebSocket, WebSocketServer } = require('../교사용_프로그램/pico/node_modules/ws');
+const WebSocket = require('../cloud/node_modules/ws');
+const WebSocketServer = WebSocket.Server;
 const { createServerGameGateway } = require('../cloud/server_game_gateway');
 const h = require('./game_execution_phase2_harness');
 

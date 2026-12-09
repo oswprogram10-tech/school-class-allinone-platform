@@ -1,8 +1,8 @@
 'use strict';
 // Real loopback HTTP/JSON/WebSocket traffic. No Firebase or Google credentials.
 const {test}=require('node:test'),assert=require('node:assert/strict'),http=require('node:http');
-// The LAN copy's ws package; a work folder without it may supply ws through NODE_PATH.
-const WebSocket=(()=>{try{return require('../교사용_프로그램/pico/node_modules/ws');}catch{return require('ws');}})();
+// The cloud copy is the shared ws 7.x runtime; a work folder without it may supply ws through NODE_PATH.
+const WebSocket=(()=>{try{return require('../cloud/node_modules/ws');}catch{return require('ws');}})();
 const {createServerGameGateway,route,isPrivatePath,sandboxTokens,frameAllow}=require('../cloud/server_game_gateway');
 const listen=s=>new Promise(resolve=>s.listen(0,'127.0.0.1',()=>resolve(s.address().port)));
 test('remote game gateway proxies actual assets, JSON and WebSockets with scoped headers',{timeout:20000},async t=>{

@@ -23,7 +23,10 @@ from cloud import game_package
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
 from cloud.identity import _email_key
-from 서버.game_crypto import create_package_signature, ed25519_publickey
+try:
+    from game_signing import create_package_signature, ed25519_publickey
+except ImportError:
+    from tests.game_signing import create_package_signature, ed25519_publickey
 
 try:
     from game_service_patch import patch_game_global
