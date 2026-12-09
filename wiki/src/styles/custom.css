@@ -161,3 +161,18 @@ body {
     border-radius: 0.9rem;
   }
 }
+
+/* 사진 (WIKI-4): 얇은 테두리와 둥근 모서리, 밝은·어두운 화면 모두 */
+.sl-markdown-content img[src*="/_astro/"] {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.6rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* 휴대폰 사진은 본문 폭 전체로 커지지 않게 */
+.sl-markdown-content img[src*="--phone"] {
+  display: block;
+  max-width: min(320px, 100%);
+  height: auto;
+  margin-inline: auto;
+}

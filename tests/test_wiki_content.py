@@ -117,5 +117,76 @@ class WikiContentTests(unittest.TestCase):
         self.assertIn("--sl-color-white: #070b0d;", light)
 
 
+class WikiPhotoTests(unittest.TestCase):
+    """WIKI-4: the photos that replaced the photo-slot comments."""
+
+    SHOTS = ROOT / "wiki" / "src" / "assets" / "shots"
+    IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]*assets/shots/([a-z0-9-]+?)(--phone)?\.webp)\)")
+    SLOT = re.compile(r"\{/\* 사진: ([a-z0-9-]+) \|")
+
+    def ids_in_docs(self):
+        images, slots = [], []
+        for path in DOCS.rglob("*.mdx"):
+            text = path.read_text(encoding="utf-8")
+            for match in self.IMAGE.finditer(text):
+                images.append((path, match.group(1), match.group(2)))
+            slots.extend(self.SLOT.findall(text))
+        return images, slots
+
+    def skipped(self):
+        import json
+        return json.loads((ROOT / "wiki" / "shots" / "skipped.json").read_text(encoding="utf-8"))
+
+    def test_every_image_the_pages_point_to_exists(self):
+        images, _ = self.ids_in_docs()
+        for path, target, _id in images:
+            self.assertTrue((path.parent / target).resolve().is_file(), f"{path}: {target}")
+
+    def test_photo_alt_text_is_a_reader_description(self):
+        # No shooting-checklist wording in the alt text that screen readers read aloud.
+        images, _ = self.ids_in_docs()
+        self.assertGreater(len(images), 0)
+        for path in DOCS.rglob("*.mdx"):
+            for alt in re.findall(r"!\[([^\]]*)\]\([^)]*assets/shots/", path.read_text(encoding="utf-8")):
+                self.assertTrue(alt.strip(), path)
+                for word in ("보여야", "해야 해요", "합성", "가리", "비워"):
+                    self.assertNotIn(word, alt, f"{path}: {alt}")
+
+    def test_every_photo_file_is_used(self):
+        images, _ = self.ids_in_docs()
+        used = {Path(target).name for _p, target, _i in images}
+        files = {item.name for item in self.SHOTS.glob("*.webp")} if self.SHOTS.is_dir() else set()
+        self.assertEqual(sorted(files - used), [])
+
+    def test_remaining_slots_match_the_skipped_list(self):
+        _, slots = self.ids_in_docs()
+        skipped = self.skipped()
+        kept = {key: value for key, value in skipped.items() if not (isinstance(value, dict) and value.get("removed"))}
+        self.assertEqual(sorted(slots), sorted(kept), "남은 사진 자리와 skipped.json이 달라요")
+        for value in skipped.values():
+            reason = value["reason"] if isinstance(value, dict) else value
+            self.assertTrue(reason.strip())
+
+    def test_photo_sizes(self):
+        files = list(self.SHOTS.glob("*.webp")) if self.SHOTS.is_dir() else []
+        for item in files:
+            self.assertLessEqual(item.stat().st_size, 300 * 1024, item.name)
+        self.assertLessEqual(sum(item.stat().st_size for item in files), 25 * 1024 * 1024)
+
+    def test_shot_list_matches_the_pages_one_to_one(self):
+        images, slots = self.ids_in_docs()
+        page_ids = {i for _p, _t, i in images} | set(slots)
+        text = (ROOT / "wiki" / "shots" / "shots.mjs").read_text(encoding="utf-8")
+        listed = re.findall(r"(?:id: |[TSGP]\()'([a-z0-9-]+)'", text)
+        self.assertEqual(len(listed), len(set(listed)), "shots.mjs에 같은 id가 두 번 있어요")
+        self.assertEqual(sorted(set(listed)), sorted(page_ids))
+
+    def test_photo_script_keeps_to_the_local_emulator(self):
+        for name in ("capture.mjs", "shots.mjs", "flows.mjs", "seed.py", "seed_lib.py"):
+            text = (ROOT / "wiki" / "shots" / name).read_text(encoding="utf-8")
+            for banned in ("thinkgrow.kr", ".web.app", "run.app"):
+                self.assertNotIn(banned, text, name)
+
+
 if __name__ == "__main__":
     unittest.main()

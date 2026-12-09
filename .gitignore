@@ -95,3 +95,6 @@ wiki/.astro/
 
 # Local cloud rollout state is operational metadata, not source.
 cloud/*deployment-state*.json
+
+# wiki photo review page
+wiki/shots/contact-sheet.html
