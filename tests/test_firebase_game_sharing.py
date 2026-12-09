@@ -18,7 +18,10 @@ import zipfile
 
 from cloud import game_package
 from cloud.game_package import inspect_package_signature
-from 서버.game_crypto import create_package_signature, ed25519_publickey
+try:
+    from game_signing import create_package_signature, ed25519_publickey
+except ImportError:
+    from tests.game_signing import create_package_signature, ed25519_publickey
 
 try:
     from game_emulator_fixture import (  # noqa: F401  (re-exported for other importers)
@@ -37,11 +40,13 @@ except ImportError:
 class GamePackageSignatureTests(unittest.TestCase):
     def test_cloud_signature_check_matches_legacy_ed25519_digest(self):
         from cloud import game_package
-        from 서버 import game_crypto
-        from 서버.game_crypto import create_package_signature, ed25519_publickey
-        self.assertEqual(game_package.PROJECT_SIGNING_KEY_ID, game_crypto.PROJECT_SIGNING_KEY_ID)
+        try:
+            from game_signing import create_package_signature, ed25519_publickey
+        except ImportError:
+            from tests.game_signing import create_package_signature, ed25519_publickey
+        self.assertEqual(game_package.PROJECT_SIGNING_KEY_ID, "think-grow-project-2026-10")
         self.assertEqual(game_package.PROJECT_SIGNING_PUBLIC_KEY_HEX,
-                         game_crypto.PROJECT_SIGNING_PUBLIC_KEY_HEX)
+                         "03e3f10d410859bf31f53024bdb84b2a20a0a429aa6df6f7f8ddb9aefd7edd00")
         seed = bytes.fromhex("5a" * 32)
         key_id = "synthetic-test-authority"
         trusted = {key_id: ed25519_publickey(seed).hex()}

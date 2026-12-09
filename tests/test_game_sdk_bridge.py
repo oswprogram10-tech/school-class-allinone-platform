@@ -40,7 +40,10 @@ try:
     from game_service_patch import patch_game_global
 except ImportError:
     from tests.game_service_patch import patch_game_global
-from 서버.game_crypto import create_package_signature
+try:
+    from game_signing import create_package_signature
+except ImportError:
+    from tests.game_signing import create_package_signature
 
 ROOT = Path(__file__).resolve().parents[1]
 
