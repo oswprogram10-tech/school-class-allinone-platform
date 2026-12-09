@@ -7044,6 +7044,31 @@ body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary::after 
 }
 body[data-role="teacher"]:not(.theme-high-contrast) .login-panel details[open] > summary::after { transform: rotate(-135deg); }
 body[data-role="teacher"]:not(.theme-high-contrast) #auth :focus-visible { outline: 3px solid #5ee0a0; outline-offset: 2px; }
+/* 온라인판 가입 신청 카드(cloud-signup-ui.js): 흰 .card 바탕이 유리 패널의 흰 글씨를 가리지 않게 패널 색을 따른다 */
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui .card {
+  margin: 0;
+  padding: 16px 0 4px;
+  border: 0;
+  border-top: 1px solid var(--login-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--login-text);
+  box-shadow: none;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui .card:first-child { border-top: 0; padding-top: 8px; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui h2 { font-size: 18px; font-weight: 800; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui h3 { color: var(--login-text); font-size: 16px; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui p { color: var(--login-muted); }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui [role="status"],
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui code { color: var(--login-text); }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui .card > button,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel #cloud-signup-ui section > button {
+  min-height: 44px;
+  border: 1px solid var(--login-field-line);
+  border-radius: 9999px;
+  background: var(--login-field);
+  color: var(--login-text);
+}
 
 @media (max-width: 900px) {
   body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell { background-size: 100% 100%; }
