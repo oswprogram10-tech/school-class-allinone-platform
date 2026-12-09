@@ -197,10 +197,20 @@ class ExternalLinkService:
                 409, "SCHOOL_MEMBERSHIP_REQUIRED")
         return school_id
 
+    def _teacher_uid(self, actor):
+        # The session actor carries the teacher app ID; the class gate is keyed by
+        # the Firebase UID stored on the teacher profile (as attendance.py does).
+        snapshot = core_store.teacher_doc(self.db, actor["id"]).get()
+        profile = snapshot.to_dict() if snapshot.exists else None
+        uid = profile.get("uid") if profile else None
+        if not profile or profile.get("active") is not True or not isinstance(uid, str) or not uid:
+            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        return uid
+
     def _teacher_room(self, actor, class_id, action="assign"):
         school_id = self._teacher_school(actor)
         class_id = _safe_id(class_id, "학급")
-        room = self.identity.authorize_teacher_class(actor["id"], class_id, action)
+        room = self.identity.authorize_teacher_class(self._teacher_uid(actor), class_id, action)
         room_school = room.get("school_id") if isinstance(room, dict) else None
         if isinstance(room_school, str) and room_school and room_school != school_id:
             raise IdentityError("학급의 학교 소속과 교사의 학교 소속이 다릅니다.",
