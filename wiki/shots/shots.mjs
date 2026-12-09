@@ -17,7 +17,7 @@ const tLogin = async (h) => {
   else { await h.page.goto(h.BASE + '/teacher'); await h.page.locator('button.nav-trigger').first().waitFor({ state: 'visible', timeout: 30000 }); await h.page.waitForTimeout(6000); }
 };
 const T = (id, device, path, opt = {}) => ({
-  id, role: 'teacher', device, account: opt.teacher || 'main-t', teacher: opt.teacher,
+  id, role: 'teacher', device, account: opt.teacher || 'main-t', teacher: opt.teacher, extraPatterns: opt.extraPatterns,
   run: async (h) => {
     await tLogin(h);
     if (path) await f.teacherMenu(h, path[0], path[1]);
@@ -28,8 +28,13 @@ const T = (id, device, path, opt = {}) => ({
   },
 });
 const openGrading = async (h) => {
-  const card = h.page.locator('section, article, div').filter({ has: h.page.getByRole('heading', { name: '서술형 · 증발과 끓음' }) }).last();
-  await card.getByRole('button', { name: /제출 현황/ }).first().click();
+  await h.page.evaluate(() => {
+    const head = [...document.querySelectorAll('h3')].find((e) => e.textContent.includes('서술형 · 증발과 끓음'));
+    let node = head;
+    while (node && !node.querySelector('button')) node = node.parentElement;
+    const buttons = [...node.parentElement.querySelectorAll('button')].filter((b) => /제출 현황/.test(b.textContent));
+    (node.querySelector('button') && [...node.querySelectorAll('button')].find((b) => /제출 현황/.test(b.textContent)) || buttons[0]).click();
+  });
   await h.page.waitForTimeout(3000);
 };
 const openSummary = async (h, text) => { await h.page.locator('summary', { hasText: text }).first().click(); await h.page.waitForTimeout(800); };
@@ -69,7 +74,7 @@ export const shots = [
   T('teacher-thinking-spoon-01', 'laptop', ['과제·평가', '과제'], { scroll: '게임 연계 성찰 과제 배포' }),
   T('teacher-ai-tutor-01', 'laptop', ['과제·평가', 'AI 약속'], { scroll: '학생 동의 현황' }),
   T('teacher-question-bank-01', 'laptop', ['수업 자료', '문제은행']),
-  T('teacher-course-design-01', 'laptop', ['수업 자료', '수업 설계']),
+  T('teacher-course-design-01', 'laptop', ['수업 자료', '수업 설계'], { pre: async (h) => { await h.page.getByText('내 수업').first().click(); await h.page.waitForTimeout(1200); await h.page.getByRole('button', { name: /편집|열기|수정/ }).first().click().catch(() => {}); await h.page.waitForTimeout(1500); } }),
   T('teacher-roster-01', 'laptop', ['우리 반', '학생 명단'], { scroll: '학생 목록' }),
   T('teacher-seating-01', 'laptop', ['우리 반', '자리 배치'], { scroll: '좌석표' }),
   T('teacher-guardians-02', 'laptop', ['우리 반', '보호자 연결'], { scroll: '주간 요약 공유' }),
@@ -143,8 +148,8 @@ export const shots = [
   G('guardian-home-01', 'phone', 'home', async (h) => { await h.page.getByRole('button', { name: /모두 보기|바꾸기/ }).first().click(); await h.page.waitForTimeout(1200); }),
   G('guardian-home-02', 'laptop', 'home'),
   G('guardian-records-01', 'laptop', 'records'),
-  G('guardian-records-02', 'phone', 'records', async (h) => { const b = h.page.getByRole('button', { name: /펼쳐 보기/ }); await b.nth(0).click(); await h.page.waitForTimeout(1200); await b.nth(1).click().catch(() => {}); await h.page.waitForTimeout(1200); await f.scrollTo(h, '학교생활', 60); }),
-  G('guardian-records-03', 'phone', 'records', async (h) => { await h.page.getByRole('button', { name: /펼쳐 보기/ }).nth(2).click(); await h.page.waitForTimeout(1500); await f.scrollTo(h, '결석·지각·조퇴', 60); }),
+  G('guardian-records-02', 'phone', 'records', async (h) => { for (const t of ['출결', '알림장·과제']) { await h.page.locator('summary:visible', { hasText: t }).first().click(); await h.page.waitForTimeout(1000); } await f.scrollTo(h, '출결', 60); }),
+  G('guardian-records-03', 'phone', 'records', async (h) => { await h.page.locator('summary:visible', { hasText: '결석·지각·조퇴 알리기' }).first().click(); await h.page.waitForTimeout(1500); await f.scrollTo(h, '결석·지각·조퇴', 60); }),
   G('guardian-messages-01', 'phone', 'messages'),
   G('guardian-messages-02', 'laptop', 'messages', async (h) => { await h.page.getByText('류서진').first().click().catch(() => {}); await h.page.waitForTimeout(1500); }),
   G('guardian-letters-01', 'phone', 'notices'),
@@ -161,57 +166,29 @@ export const shots = [
   P('start-overview-01', 'laptop', async (h) => { await h.page.goto(h.BASE + '/wiki/start/'); await h.page.waitForTimeout(2000); }),
   P('about-overview-01', 'phone', async (h) => { await h.page.goto(h.BASE + '/wiki/about/'); await h.page.waitForTimeout(2000); }),
   P('about-browsers-01', 'phone', async (h) => { await h.page.goto(h.BASE + '/'); await h.page.waitForTimeout(2500); }),
-  P('teacher-signup-01', 'laptop', async (h) => {
-    await h.page.goto(h.BASE + '/teacher');
-    await h.page.getByText('학교 코드로 가입 신청').first().click();
-    await h.page.locator('input[name=invite_code]').fill('SGI1.demo0001.' + 'a'.repeat(40));
-    await h.page.getByRole('button', { name: '학교 확인' }).click();
-    await h.page.waitForTimeout(2500);
-    await f.scrollTo(h, '학교 코드로 가입 신청', 40);
-  }),
-  P('teacher-signup-02', 'laptop', async (h) => {
-    const rows = await f.registryRequests(); const r = rows.find((x) => x.request_id === 'req-demo-0004');
-    await h.page.goto(h.BASE + '/teacher');
-    await h.page.getByText('학교 코드로 가입 신청').first().click();
-    await h.page.locator('input[name=request_id]').fill(r.request_id);
-    await h.page.locator('input[name=applicant_key]').fill(r.applicant_key);
-    await h.page.getByRole('button', { name: '상태 확인' }).click();
-    await h.page.waitForTimeout(2500);
-    await f.scrollTo(h, '가입 신청 확인', 40);
-  }),
-  P('teacher-signup-03', 'phone', async (h) => {
-    const rows = await f.registryRequests(); const r = rows.find((x) => x.request_id === 'req-demo-0004');
-    await h.page.goto(h.BASE + '/teacher');
-    await h.page.getByText('학교 코드로 가입 신청').first().click();
-    await h.page.locator('input[name=request_id]').fill(r.request_id);
-    await h.page.locator('input[name=applicant_key]').fill(r.applicant_key);
-    await h.page.getByRole('button', { name: '상태 확인' }).click();
-    await h.page.waitForTimeout(2500);
-    await f.scrollTo(h, '승인 완료 · 계정 만들기', 40);
-  }),
 
   // ---- seeded extras (teacher)
   T('teacher-diagnostics-01', 'laptop', ['수업', '생각 모으기']),
-  T('teacher-vote-01', 'laptop', ['수업', '익명 투표'], { scroll: '체험학습 간식 정하기' }),
+  T('teacher-vote-01', 'laptop', ['수업', '익명 투표'], { scroll: 'css=#workspace h2:has-text("체험학습 간식"), #workspace h3:has-text("체험학습 간식")', offset: 60 }),
   T('teacher-video-questions-01', 'laptop', ['수업', '영상 질문 활동']),
-  T('teacher-inquiry-01', 'laptop', ['수업 자료', '함께 탐구실']),
-  T('teacher-inquiry-02', 'laptop', ['수업 자료', '함께 탐구실'], { pre: async (h) => { await h.page.getByRole('button', { name: /관제|열기|입장/ }).first().click(); await h.page.waitForTimeout(2500); } }),
-  T('teacher-course-design-02', 'laptop', ['수업 자료', '수업 설계'], { pre: async (h) => { await h.page.getByRole('button', { name: '학급 공개 현황' }).first().click(); await h.page.waitForTimeout(1500); } }),
+  T('teacher-inquiry-01', 'laptop', ['수업 자료', '함께 탐구실'], { extraPatterns: ['\b[A-Z0-9]{6}\b'] }),
+  T('teacher-inquiry-02', 'laptop', ['수업 자료', '함께 탐구실'], { extraPatterns: ['\b[A-Z0-9]{6}\b'], pre: async (h) => { await h.page.getByRole('button', { name: /관제|열기|입장/ }).first().click(); await h.page.waitForTimeout(2500); } }),
+  T('teacher-course-design-02', 'laptop', ['수업 자료', '수업 설계'], { pre: async (h) => { await h.page.getByText('학급 공개 현황').first().click(); await h.page.waitForTimeout(1500); } }),
   T('teacher-guardians-01', 'phone', ['우리 반', '보호자 연결'], { scroll: '보호자 초대 만들기' }),
   T('teacher-roster-02', 'laptop', ['우리 반', '학생 명단'], { pre: async (h) => { await h.page.locator('summary', { hasText: '관리' }).first().click(); await h.page.waitForTimeout(1000); }, scroll: '학생 목록' }),
   T('first-class-01', 'laptop', ['우리 반', '학생 명단'], { pre: async (h) => openSummary(h, '새 학급 만들기'), scroll: '새 학급 만들기' }),
   T('first-class-03', 'phone', ['우리 반', '학생 명단'], { scroll: '학생 목록' }),
-  T('invite-guardians-01', 'laptop', ['우리 반', '보호자 연결'], { pre: async (h) => { const sel = h.page.locator('select').filter({ has: h.page.locator('option', { hasText: '이름이나 초성으로 찾기' }) }); await h.page.locator('input[type=email]').first().fill('guardian-new@example.invalid'); }, scroll: '보호자 초대 만들기' }),
+  T('invite-guardians-01', 'laptop', ['우리 반', '보호자 연결'], { pre: async (h) => { const sel = h.page.locator('select').filter({ has: h.page.locator('option', { hasText: '이름이나 초성으로 찾기' }) }); await h.page.getByLabel('보호자 이메일').first().fill('guardian-new@example.invalid'); }, scroll: '보호자 초대 만들기' }),
   T('invite-guardians-03', 'laptop', ['우리 반', '보호자 연결'], { scroll: '보호자 연결 요청' }),
   // ---- seeded extras (student)
   S('student-lessons-01', 'laptop', { run: (h, st) => f.studentTile(h, st, '수업·차시') }),
   S('student-video-questions-01', 'laptop', { run: (h, st) => f.studentTile(h, st, '영상 질문 활동') }),
   S('student-video-questions-02', 'phone', { run: async (h, st) => { await f.studentTile(h, st, '영상 질문 활동'); await h.page.getByRole('button', { name: /열기/ }).first().click(); await h.page.waitForTimeout(2500); } }),
   S('student-todo-01', 'phone', { run: (h, st) => f.studentTile(h, st, '내 할 일·알림장') }),
-  P('invite-guardians-02', 'phone', async (h) => { await h.page.goto(h.BASE + '/parent/'); await h.page.waitForTimeout(1500); await h.page.getByRole('button', { name: '초대 코드로 가입' }).click(); await h.page.waitForTimeout(1200); }),
+  P('invite-guardians-02', 'phone', async (h) => { await h.page.goto(h.BASE + '/parent/'); await h.page.waitForTimeout(1500); await h.page.getByText('초대 코드로 가입').first().click(); await h.page.waitForTimeout(1200); }),
   // ---- school admin extras
-  { id: 'school-admin-classes-02', role: 'school-admin', device: 'laptop', run: saNode('classes', async (h) => { await h.page.getByRole('button', { name: /좌석·명단 보기/ }).nth(2).click(); await h.page.waitForTimeout(2000); await f.scrollTo(h, '좌석', 90); }) },
-  { id: 'school-admin-classes-03', role: 'school-admin', device: 'phone', run: saNode('classes', async (h) => { await h.page.getByRole('button', { name: /좌석·명단 보기/ }).nth(2).click(); await h.page.waitForTimeout(2000); await h.page.getByRole('tab', { name: /명단/ }).first().click().catch(() => {}); await h.page.waitForTimeout(1000); await f.scrollTo(h, '명단', 90); }) },
+  { id: 'school-admin-classes-02', role: 'school-admin', device: 'laptop', run: saNode('classes', async (h) => { await h.page.locator('a[aria-label^="5학년 1반"]').first().click(); await h.page.waitForTimeout(2000); await f.scrollTo(h, '좌석', 90); }) },
+  { id: 'school-admin-classes-03', role: 'school-admin', device: 'phone', run: saNode('classes', async (h) => { await h.page.locator('a[aria-label^="5학년 1반"]').first().click(); await h.page.waitForTimeout(2000); await h.page.getByRole('tab', { name: /명단/ }).first().click().catch(() => {}); await h.page.waitForTimeout(1000); await f.scrollTo(h, '명단', 90); }) },
   { id: 'school-admin-dashboard-02', role: 'school-admin', device: 'laptop', run: saNode('stats', async (h) => { await f.scrollTo(h, '주별 게시한 과제', 90); }) },
   { id: 'school-admin-teachers-02', role: 'school-admin', device: 'laptop', run: saNode('teachers', async (h) => { await h.page.locator('button[aria-label$="비활성화"]').first().click(); await h.page.locator('#app-dialog').waitFor({ state: 'visible', timeout: 8000 }); }) },
   { id: 'about-maintenance-01', role: 'school-admin', device: 'laptop', base: MAINT, account: 'maint', run: sa(async () => {}) },
@@ -244,4 +221,7 @@ export const shots = [
   { id: 'teacher-marketplace-02', role: 'skip', device: 'laptop', skip: "위와 같은 이유" },
   { id: 'teacher-question-bank-02', role: 'skip', device: 'laptop', skip: "다른 교사가 공유한 문제를 검토하는 흐름의 시드가 커서 건너뜀" },
   { id: 'teacher-showcase-02', role: 'skip', device: 'laptop', skip: "학생 작품 업로드(미디어 청크 업로드)와 댓글 시드가 커서 건너뜀" },
+  { id: 'teacher-signup-01', role: 'skip', device: 'laptop', skip: "교사 로그인 화면의 가입 신청·상태 확인 카드가 흰 바탕에 흰 글씨라 내용이 보이지 않는 앱 화면 문제(.card 색)가 있어 찍지 않음. 화면은 고치지 않음" },
+  { id: 'teacher-signup-02', role: 'skip', device: 'laptop', skip: "교사 로그인 화면의 가입 신청·상태 확인 카드가 흰 바탕에 흰 글씨라 내용이 보이지 않는 앱 화면 문제(.card 색)가 있어 찍지 않음. 화면은 고치지 않음" },
+  { id: 'teacher-signup-03', role: 'skip', device: 'laptop', skip: "교사 로그인 화면의 가입 신청·상태 확인 카드가 흰 바탕에 흰 글씨라 내용이 보이지 않는 앱 화면 문제(.card 색)가 있어 찍지 않음. 화면은 고치지 않음" },
 ];

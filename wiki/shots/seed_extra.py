@@ -49,6 +49,7 @@ def run(fx):
         attempt("groups", lambda: t.call("/api/inquiry/groups-auto", {"activity_id": act["id"], "group_size": 4}))
         attempt("status", lambda: t.call("/api/inquiry/activity-status", {"activity_id": act["id"], "status": "in_progress"}))
         extra["inquiry"] = act
+        fx["secrets"].append(act.get("entry_code", ""))
 
     started = attempt("diagnostic", lambda: t.call("/api/essay/diagnostic-session", {
         "action": "start", "class_id": room, "subject_code": "science", "subject": "과학",

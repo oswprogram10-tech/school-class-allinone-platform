@@ -165,7 +165,7 @@ class WikiPhotoTests(unittest.TestCase):
         images, slots = self.ids_in_docs()
         page_ids = {i for _p, _t, i in images} | set(slots)
         text = (ROOT / "wiki" / "shots" / "shots.mjs").read_text(encoding="utf-8")
-        listed = re.findall(r"(?:id: |[TSGP]\()'([a-z0-9-]+)'", text)
+        listed = re.findall(r"(?:id: |[TSGP]\()'([a-z0-9-]+)'", text)
         self.assertEqual(len(listed), len(set(listed)), "shots.mjs에 같은 id가 두 번 있어요")
         self.assertEqual(sorted(set(listed)), sorted(page_ids))
 

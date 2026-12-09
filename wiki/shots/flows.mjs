@@ -100,9 +100,10 @@ export async function guardianLogin(h, account) {
 // Scrolls the first visible element that contains `text` (or matches `selector`) near the top.
 export async function scrollTo(h, target, offset = 110) {
   const { page } = h;
-  const loc = typeof target === 'string' && target.startsWith('css=')
+  let loc = typeof target === 'string' && target.startsWith('css=')
     ? page.locator(target.slice(4)).first()
-    : page.getByText(target, { exact: false }).first();
+    : page.locator('h1, h2, h3, summary, legend').filter({ hasText: target }).first();
+  if (!(typeof target === 'string' && target.startsWith('css=')) && !(await loc.count())) loc = page.getByText(target, { exact: false }).first();
   await loc.waitFor({ state: 'attached', timeout: 15000 });
   await loc.evaluate((el, off) => {
     el.scrollIntoView({ block: 'start' });
